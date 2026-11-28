@@ -110,6 +110,22 @@ cast send <contract-address> "setValue(uint256)" 42 \
   --private-key 0xYOUR_PRIVATE_KEY_HEX
 ```
 
+### Foundry and the PQC precompiles
+
+`forge script` and `forge test` run your code in Foundry's local EVM, where QoreChain's precompiles do not exist. A
+call to `pqcVerify` (`0x…0a01`) or `pqcKeyStatus` (`0x…0a02`) there returns empty data. A contract whose constructor
+reads a key with `pqcKeyStatus` (for example to pin it) therefore reverts during `forge script`'s simulation, before
+anything is broadcast, and a fork (`--fork-url`) does not help because forked state does not include the node's
+precompiles.
+
+- **Deploy** such a contract with `forge create … --broadcast` (gas is estimated by the node, which runs the real
+  precompiles), or with `forge script --skip-simulation`.
+- **Test** with mock precompiles installed at the two addresses with `vm.etch`, and keep one check against the real
+  node: an `eth_call` of the contract's creation code (a constructor that runs the check and returns the verdict)
+  executes on the node with the real precompiles and deploys nothing.
+- Fail closed: treat empty or short return data as a failed check (see
+  [Guard against empty return data](./evm-precompiles.md#guard)).
+
 ---
 
 ## Ethers.js
