@@ -80,6 +80,8 @@ Alege exact **o** singură formă de payload per apel:
 | `{ cosmwasm: object }` | `JSON.stringify` apoi octeți UTF-8 (convenția execute-msg QoreChain Native) |
 | `{ svm: { data: Uint8Array \| Hex } }` | octeți bruți (un blob de instrucțiune SVM) |
 
+Pentru o țintă SVM, `svm.data` este chiar instrucțiunea codificată, iar SDK-ul o trimite neschimbată. Construiește-o așa: numărul de conturi (8 octeți, big-endian), apoi pentru fiecare cont adresa de 32 de octeți și un octet de flag-uri (1 semnatar, 2 inscriptibil), apoi lungimea datelor instrucțiunii (8 octeți, big-endian) și datele. Vezi [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+
 Calea EVM importă `viem` în mod leneș (lazy), deci peer-ul opțional `viem` este
 necesar doar atunci când folosești efectiv un payload `{ evm: ... }`.
 

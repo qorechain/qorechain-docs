@@ -75,6 +75,8 @@ Wähle genau **eine** Payload-Form pro Aufruf:
 | `{ cosmwasm: object }` | `JSON.stringify`, dann UTF-8-Bytes (die QoreChain Native-Execute-Msg-Konvention) |
 | `{ svm: { data: Uint8Array \| Hex } }` | rohe Bytes (ein SVM-Instruktions-Blob) |
 
+Bei einem SVM-Ziel ist `svm.data` die kodierte Instruktion selbst; das SDK reicht sie unverändert weiter. Bauen Sie sie so auf: die Anzahl der Konten (8 Byte, Big-Endian), dann je Konto seine 32 Byte lange Adresse und ein Flag-Byte (1 Signer, 2 beschreibbar), dann die Länge der Instruktionsdaten (8 Byte, Big-Endian) und die Daten. Siehe [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+
 Der EVM-Pfad importiert `viem` lazy, sodass der optionale `viem`-Peer nur benötigt wird,
 wenn du tatsächlich einen `{ evm: ... }`-Payload verwendest.
 

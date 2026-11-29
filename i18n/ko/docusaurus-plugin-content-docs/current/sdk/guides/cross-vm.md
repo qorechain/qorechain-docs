@@ -77,6 +77,8 @@ const { messageId, result } = await xvm.call({
 | `{ cosmwasm: object }` | `JSON.stringify` 후 UTF-8 바이트(QoreChain Native execute-msg 관례) |
 | `{ svm: { data: Uint8Array \| Hex } }` | 원시 바이트(SVM 명령어 blob) |
 
+SVM 대상의 경우 `svm.data`는 인코딩된 명령 그 자체이며 SDK는 이를 변경 없이 그대로 전달합니다. 다음 순서로 구성하세요: 계정 수(8바이트, 빅 엔디언), 계정마다 32바이트 주소와 플래그 1바이트(1은 서명자, 2는 쓰기 가능), 명령 데이터의 길이(8바이트, 빅 엔디언), 데이터. [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what)을 참고하세요.
+
 EVM 경로는 `viem`을 지연 임포트하므로, 선택적 `viem` 피어는 실제로 `{ evm: ... }`
 페이로드를 사용할 때만 필요합니다.
 

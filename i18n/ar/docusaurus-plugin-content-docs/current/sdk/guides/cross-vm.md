@@ -76,6 +76,8 @@ const { messageId, result } = await xvm.call({
 | `{ cosmwasm: object }` | `JSON.stringify` ثم بايتات UTF-8 (اصطلاح execute-msg في QoreChain Native) |
 | `{ svm: { data: Uint8Array \| Hex } }` | بايتات خام (كتلة تعليمة SVM) |
 
+عند استهداف SVM يكون `svm.data` هو التعليمة المرمَّزة نفسها، وتمرّرها حزمة SDK كما هي. ابنِها كالتالي: عدد الحسابات (8 بايتات، big-endian)، ثم لكل حساب عنوانه المكوَّن من 32 بايتًا وبايت أعلام واحد (1 موقّع، 2 قابل للكتابة)، ثم طول بيانات التعليمة (8 بايتات، big-endian) ثم البيانات. راجع [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+
 يستورد مسار EVM `viem` بشكل كسول (lazily)، لذا فإن النظير الاختياري `viem`
 مطلوب فقط عندما تستخدم فعليًا حمولة `{ evm: ... }`.
 

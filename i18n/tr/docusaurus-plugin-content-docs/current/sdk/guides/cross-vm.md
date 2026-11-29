@@ -82,6 +82,8 @@ dizisi olarak da dışa aktarılır).
 | `{ cosmwasm: object }` | `JSON.stringify`, ardından UTF-8 baytları (QoreChain Native execute-msg kuralı) |
 | `{ svm: { data: Uint8Array \| Hex } }` | ham baytlar (bir SVM talimat blob'u) |
 
+SVM hedefi için `svm.data`, kodlanmış talimatın kendisidir ve SDK onu değiştirmeden iletir. Şöyle oluşturun: hesap sayısı (8 bayt, big-endian), ardından her hesap için 32 baytlık adresi ve bir bayrak baytı (1 imzacı, 2 yazılabilir), sonra talimat verisinin uzunluğu (8 bayt, big-endian) ve veri. Bkz. [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+
 EVM yolu `viem`'i geç (lazy) içe aktarır, bu nedenle isteğe bağlı `viem` peer'ı
 yalnızca bir `{ evm: ... }` payload'ı gerçekten kullandığınızda gereklidir.
 

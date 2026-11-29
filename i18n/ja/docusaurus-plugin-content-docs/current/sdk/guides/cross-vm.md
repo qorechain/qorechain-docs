@@ -77,6 +77,8 @@ const { messageId, result } = await xvm.call({
 | `{ cosmwasm: object }` | `JSON.stringify` した後 UTF-8 バイト列に変換（QoreChain Native の execute-msg の慣例） |
 | `{ svm: { data: Uint8Array \| Hex } }` | 生のバイト列（SVM 命令ブロブ） |
 
+SVM を対象とする場合、`svm.data` はエンコード済みの命令そのもので、SDK はそれを変更せずに渡します。次の順で組み立てます。アカウント数（8 バイト、ビッグエンディアン）、各アカウントの 32 バイトのアドレスとフラグ 1 バイト（1 は署名者、2 は書き込み可能）、命令データの長さ（8 バイト、ビッグエンディアン）、データ。[Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what) を参照してください。
+
 EVM パスは `viem` を遅延インポートするため、オプションのピア依存 `viem` は、
 `{ evm: ... }` ペイロードを実際に使用するときにのみ必要です。
 

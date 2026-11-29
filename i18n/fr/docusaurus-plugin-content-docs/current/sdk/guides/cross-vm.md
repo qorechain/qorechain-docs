@@ -76,6 +76,8 @@ Choisissez exactement **une** forme de charge utile par appel :
 | `{ cosmwasm: object }` | `JSON.stringify` puis octets UTF-8 (la convention execute-msg de QoreChain Native) |
 | `{ svm: { data: Uint8Array \| Hex } }` | octets bruts (un blob d'instruction SVM) |
 
+Pour une cible SVM, `svm.data` est l'instruction encodée elle-même et le SDK la transmet telle quelle. Construisez-la ainsi : le nombre de comptes (8 octets, big-endian), puis pour chaque compte son adresse de 32 octets et un octet de drapeaux (1 signataire, 2 modifiable), puis la longueur des données de l'instruction (8 octets, big-endian) et les données. Voir [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+
 Le chemin EVM importe `viem` de façon paresseuse ; le pair optionnel `viem` n'est donc nécessaire
 que lorsque vous utilisez réellement une charge utile `{ evm: ... }`.
 
