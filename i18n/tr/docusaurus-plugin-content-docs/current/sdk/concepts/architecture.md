@@ -34,8 +34,9 @@ SDK, bir node ile birkaç uç nokta aracılığıyla iletişim kurar:
   precompile'ları yalnızca test ağında etkindir; ana ağda hiçbiri etkin değildir
   (etkinleştirme bir yönetişim kararı gerektirir, tarih yoktur). Bkz.
   [EVM Precompile'ları](/developer-guide/evm-precompiles#network-status).
-- **SVM JSON-RPC** — SVM çalışma zamanı için Solana uyumlu RPC (herkese açık
-  uç noktalarda salt okunur; SVM işlem gönderimi ağ genelinde devre dışıdır).
+- **SVM JSON-RPC**: SVM çalışma zamanı için Solana uyumlu RPC. Okumalar herkese
+  açık uç noktalarda çalışır. SVM hattı ana ağda kapalı, test ağında açıktır (bkz.
+  [Test Ağında SVM](/developer-guide/svm-testnet-v329)).
 
 Etkinleştiren node'larda `qor_*` JSON-RPC ad alanı, tokenomik, PQC anahtar durumu,
 hibrit-imza modu, VM'ler arası mesajlar ve ağ istatistikleri gibi QoreChain'e özgü
@@ -45,7 +46,7 @@ Herkese açık uç noktalarda bunun yerine REST rotalarını kullanın (örneği
 durumu için `GET /qorechain/pqc/v1/account/{address}` ve yakım istatistikleri için
 `GET /qorechain/burn/v1/stats`).
 
-> **Henüz sunulmuyor:** yayımlanmış hiçbir node sürümü `qor_` JSON-RPC ad alanını sunmaz; bu nedenle bugün her herkese açık uç noktada her `qor_*` çağrısı `-32601` (metot bulunamadı) döndürür. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+> **Genel uç noktalarda yalnızca test ağı:** 29 Kasım 2026'da genel test ağı EVM uç noktası `qor_` ad alanını sunuyordu, genel ana ağ EVM uç noktası ise `-32601` (metot bulunamadı) döndürdü. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 ## Token'lar ve birimler
 
@@ -80,12 +81,15 @@ Türetme yolları için bkz. [Hesaplar ve PQC imzalama](/sdk/concepts/accounts-p
 
 ## VM'ler arası (Cross-VM)
 
-QoreChain'in `x/crossvm` modülü, bir VM'deki sözleşmelerin başka bir VM'de
-eylemleri tetiklemesine olanak tanır. EVM→native yolu, **VM'ler arası köprü
-precompile'ı** (`@qorechain/evm`; herkese açık ağlarda henüz etkin değil)
-aracılığıyla zincir üstünde çalışır ve SDK, tiplenmiş REST okuma yardımcılarının
-(`getCrossVmMessage`, `getPendingCrossVmMessages`, `getCrossVmParams`) yanı sıra
-mesaj durumunu izlemek için `client.qor.getCrossVmMessage(...)`'i sağlar. Herkese
-açık uç noktalarda REST yardımcıları ve `client.qor` sunulmaz; mesajları
-`connectQueryClients(rpc).crossvm` ile okuyun. Bkz.
+QoreChain'in `x/crossvm` modülü, bir VM'deki bir çağıranın başka bir VM'de kod
+çalıştırmasına olanak tanır; bu yalnızca bazı yönlerde ve yalnızca test ağında
+mümkündür; bkz.
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
+EVM'den yapılan çağrılar **VM'ler arası köprü precompile'ı** (`@qorechain/evm`; test
+ağında bir izin listesiyle etkin, ana ağda etkin değil) aracılığıyla zincir üstünde
+çalışır ve SDK, tiplenmiş REST okuma yardımcılarının (`getCrossVmMessage`,
+`getPendingCrossVmMessages`, `getCrossVmParams`) yanı sıra mesaj durumunu izlemek
+için `client.qor.getCrossVmMessage(...)`'i sağlar. Herkese açık ana ağ EVM uç noktası,
+`client.qor` arkasındaki `qor_` çağrılarını sunmaz;
+`connectQueryClients(rpc).crossvm` mesajları konsensüs RPC üzerinden okur. Bkz.
 [VM'ler arası kılavuz](/sdk/guides/cross-vm).

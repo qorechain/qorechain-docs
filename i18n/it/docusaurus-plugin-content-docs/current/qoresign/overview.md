@@ -19,7 +19,7 @@ La versione attuale è la **0.2.0** (pubblicata il 10 e 11 novembre 2026). È pu
 |---|---|
 | **Native** (Cosmos SDK) | Firma e verifica ibride. Per impostazione predefinita la rete richiede la firma ML-DSA-87. |
 | **EVM** | Solo finestra di autorizzazione: l'account registra una chiave ML-DSA-87 e apre dalla corsia Native una finestra di autorizzazione limitata. Le transazioni Ethereum stesse non portano alcuna firma ML-DSA-87. |
-| **SVM** | Non ancora aperta sulla rete (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Non supportata (`LANE_NOT_AVAILABLE`). Sulla rete la lane SVM è chiusa sulla mainnet e aperta sulla testnet. |
 
 La firma ibrida su EVM richiede prima il supporto PQC per singola corsia nella rete. Vedi [Wallet EVM: finestra di autorizzazione](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ Riferimento API: in un clone del repository, esegui `pnpm -C packages/ts docs` (
 ## Ambito e limiti {#scope}
 
 - QoreSign firma in locale. Non custodisce le chiavi per te, non esegue firme threshold o MPC e non firma su hardware wallet.
-- Non esiste una firma EVM ibrida: `assertHybridLane("evm")` genera `LANE_NOT_AVAILABLE`. Gli account EVM usano invece la finestra di autorizzazione. Le transazioni SVM non sono aperte.
+- Non esiste una firma EVM ibrida: `assertHybridLane("evm")` genera `LANE_NOT_AVAILABLE`. Gli account EVM usano invece la finestra di autorizzazione. QoreSign non firma transazioni SVM; la lane SVM è chiusa sulla mainnet e aperta sulla testnet.
 - Rust, Swift, Kotlin e Python non hanno codice di rete. Recuperare i numeri di account, simulare e fare il broadcast resta nella tua app, oppure usa gli helper TypeScript o Go.
 - `inspectTransaction` e `fetchEvmWindow` esistono solo in TypeScript. `inspectTransaction` controlla il livello rispetto alla chiave che il firmatario ha registrato ora, quindi dopo una rotazione della chiave una transazione più vecchia riporta `verified: false`.
 - La derivazione canonica richiede la mnemonica. I wallet che non la hanno (chiavi custodite in hardware) generano una chiave casuale (`pqKeyFromSeed`) o usano la bozza HD, e registrano quella chiave. La mnemonica deve essere in forma canonica (minuscole, spazi singoli); altre grafie vengono rifiutate, non normalizzate.

@@ -63,7 +63,7 @@ QoreChain dokümantasyonu boyunca kullanılan terimlerin, kısaltmaların ve akr
 
 **QCAI** — QoreChain Artificial Intelligence (QoreChain Yapay Zekası). QoreChain'in zincir üstü sezgisel motoru (`x/ai` modülü) ve gelişmiş çıkarım yetenekleri sağlayan zincir dışı QCAI yardımcı bileşeni dahil olmak üzere YZ alt sistemini kapsayan terim.
 
-**QoreChain Native** — QoreChain'in CosmWasm akıllı sözleşme çalışma zamanına verdiği ad: sözleşmeler standart CosmWasm kütüphanelerine karşı Rust ile yazılır ve WebAssembly'ye derlenir. Üç çalışma zamanından biridir (EVM, QoreChain Native, SVM). Sıradan sözleşme yükleme ve örnekleme şu anda her iki ağda da kapalıdır (bkz. [QoreChain Native Geliştirme](/developer-guide/cosmwasm-development)).
+**QoreChain Native** — QoreChain'in CosmWasm akıllı sözleşme çalışma zamanına verdiği ad: sözleşmeler standart CosmWasm kütüphanelerine karşı Rust ile yazılır ve WebAssembly'ye derlenir. Üç çalışma zamanından biridir (EVM, QoreChain Native, SVM). Sözleşme yükleme her iki ağda da sıradan hesaplara kapalıdır (test ağında yönetişim üzerinden yapılır); instantiate ana ağda kapalı, test ağında açıktır (bkz. [QoreChain Native Geliştirme](/developer-guide/cosmwasm-development)).
 
 **QCB** — QoreChain Bridge (QoreChain Köprüsü). QoreChain'in IBC olmayan zincirlere (örneğin Ethereum, Bitcoin, Solana, Avalanche) bağlanmaya yönelik yerel köprü protokolü. QCB, çapraz zincir tasdiki için bir doğrulayıcı tasdik eşiği (10 ML-DSA-87 imzasından 7'si) kullanır. Bkz. [Köprü Mimarisi](/architecture/bridge-architecture).
 

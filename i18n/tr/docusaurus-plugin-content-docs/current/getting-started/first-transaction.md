@@ -10,7 +10,7 @@ sidebar_position: 5
 Bu kılavuz, QOR token gönderme, işlemleri sorgulama ve QoreChain ile yerel, EVM ve SVM arayüzleri üzerinden etkileşim kurma adımlarını anlatır.
 
 :::note
-Aşağıdaki komutlar **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kullanır. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan beri canlıdır ve 18 Kasım 2026'dan beri v3.2.8 sürümünü çalıştırır (test ağı 20 Kasım 2026'dan beri v3.2.9 çalıştırır, 12 Kasım'dan itibaren v3.2.8'in ardından) — ana ağda işlem yaparken **Ana Ağa Bağlanma** sayfasındaki ana ağ zincir kimliğini ve uç noktalarını kullanın.
+Aşağıdaki komutlar **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kullanır. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan beri canlıdır ve 26 Kasım 2026'dan beri v3.2.9 sürümünü çalıştırır (test ağı, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 çalıştırır) — ana ağda işlem yaparken **Ana Ağa Bağlanma** sayfasındaki ana ağ zincir kimliğini ve uç noktalarını kullanın.
 :::
 
 ## Bakiyenizi Kontrol Etme
@@ -286,7 +286,7 @@ Pencere yalnızca EVM hattı için geçerlidir. Cosmos hattı işlemleri her iş
 
 ## SVM RPC Kullanımı
 
-QoreChain'in SVM yürütme ortamı, `8899` portunda Solana uyumlu bir RPC arayüzü sunar. SVM işlem hattı şu anda ağ genelinde devre dışıdır; bu nedenle bugün kullanabileceğiniz kısım bu okuma metodlarıdır.
+QoreChain'in SVM yürütme ortamı, `8899` portunda Solana uyumlu bir RPC arayüzü sunar. SVM işlem hattı ana ağda kapalıdır; bu nedenle orada kullanabileceğiniz kısım bu okuma metodlarıdır. Test ağında hat açıktır; işlem göndermek için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329).
 
 ### Geçerli Slotu Alma
 

@@ -175,7 +175,7 @@ Vous devriez voir l'adresse `qor1...` de votre contrat, un historique avec **une
 }
 ```
 
-Les nombres ci-dessus sont les valeurs lues le 22 novembre 2026 ; utilisez ceux que vous lisez en direct, pas ceux-ci. La proposition 40 a omis `wasm_congestion_factor_micro`, un champ que la réponse en vigueur montre aussi ; suivez la réponse en vigueur et le modèle de la proposition 40, et comparez le résultat avec le tableau de la [Référence inter-VM](/developer-guide/cross-vm-reference#params) après le vote.
+Les nombres ci-dessus sont les valeurs lues le 22 novembre 2026 ; utilisez ceux que vous lisez en direct, pas ceux-ci, y compris tout champ que la réponse en vigueur montre et que ce modèle ne montre pas. La proposition 40 a omis `wasm_congestion_factor_micro`, un champ que la réponse en vigueur montre aussi ; suivez la réponse en vigueur et le modèle de la proposition 40, et comparez le résultat avec le tableau de la [Référence inter-VM](/developer-guide/cross-vm-reference#params) après le vote.
 
 ### Épingles : ce que signifient `code_id` et `history_len` {#pins}
 
@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Vous devriez voir `code_id` égal au vôtre et `admin` vide dans la première réponse, et votre cible `cosmwasm:qor1...` avec son épingle (`code_id`, `history_len` valant `"1"`) dans la seconde. Le 22 novembre 2026, la liste contenait quatre cibles ; la quatrième était `qday-receipts` à `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, épinglée au code 865.
+Vous devriez voir `code_id` égal au vôtre et `admin` vide dans la première réponse, et votre cible `cosmwasm:qor1...` avec son épingle (`code_id`, `history_len` valant `"1"`) dans la seconde. Le 22 novembre 2026, la liste contenait quatre cibles (elle a changé depuis : le 29 novembre 2026, elle contenait cinq entrées `cosmwasm:` et une entrée `svm:`, lisez-la donc en direct) ; la quatrième, le 22 novembre, était `qday-receipts` à `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, épinglée au code 865.
 
 ## Étape 8 : l'appeler depuis un contrat EVM {#call}
 

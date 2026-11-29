@@ -60,20 +60,22 @@ deterministik bir precompile olarak *zincirin içinde* çalışacak şekilde
 tasarlanmıştır (`aiRiskScore` `0x…0B01` adresinde, `aiAnomalyCheck` `0x…0B02`
 adresinde). Bu precompile'lar etkinleştirilene kadar yukarıdaki yardımcılar
 genel ağlarda hata verir (`returned no data ("0x")`; testnet'in
-etkin üç precompile'ı PQC ve konsensüs olanlarıdır, bunlar değil). Bkz.
+etkin precompile'ları arasında bu ikisi yoktur). Bkz.
 [AI pre-flight](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. Birleşik VM'ler arası çağrılar — tek hesap, üç VM, tek işlem
+## 2. Tek bir SDK arayüzünden VM'ler arası çağrılar
 
-**Herhangi bir VM üzerindeki bir sözleşmeyi çağırın ve üç VM'e yayılan
-çağrıları atomik olarak paketleyin.**
+**Bir VM'den diğerine yönelik çağrılar oluşturun ve birkaçını tek bir işlemde
+paketleyin.**
 
 QoreChain; QoreChain Native, EVM ve SVM sözleşmelerini yerleşik bir VM'ler arası
-köprüyle aynı zincir üzerinde çalıştırır. SDK, bunlardan herhangi birini
-çağırmak — ve birden fazla VM'ler arası çağrıyı tek seferde imzalanan tek bir
-atomik işleme paketlemek — için tek bir arayüz sunar.
+köprüyle aynı zincir üzerinde çalıştırır. SDK, `MsgCrossVMCall` için tek bir arayüz
+sunar ve bu türden birkaç çağrıyı tek seferde imzalanan tek bir işlemde
+paketleyebilir. Her yön mevcut değildir: testnet'te izin verilen yönler
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what) bölümünde
+listelenir ve mainnet'te hiçbir VM'ler arası çağrı yapılamaz.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -88,21 +90,21 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **Neden farklı:** QoreChain, üç eş-yerleşik VM'i yerleşik bir köprü modülüyle
-(`crossvm`, ayrıca etkinleştirildiğinde `CrossVMBridge` precompile'ı; mainnet'te etkin değildir; testnet'te bir izin listesiyle etkindir, 7 Kasım 2026'da `eth_call` ile test edildi)
-çalıştırır; böylece tek bir SDK arayüzü üçünü de adresleyebilir. Tek VM'li
-zincirlerde sarmalanacak eşdeğer bir şey yoktur. Bugün bir çağrının erişimi,
-hedeflediği şerit tarafından sınırlanır: `MsgCrossVMCall` mainnet'te
-kapatılmıştır, SVM şeridi kapalıdır ve QoreChain Native yükleme ile örnekleme
-(instantiate) izne tabidir (testnet'te örnekleme açıktır). Bkz. [Cross-VM calls](/sdk/guides/cross-vm).
+(`crossvm`, ayrıca mainnet'te etkin olmayan ve testnet'te bir izin listesiyle etkin olan
+`CrossVMBridge` precompile'ı) çalıştırır; böylece tek bir SDK arayüzü köprüyü kapsar.
+Bugün bir çağrının erişimi ağa, çağırana ve hedefe bağlıdır: mainnet'te
+`MsgCrossVMCall` kapatılmıştır, SVM şeridi kapalıdır ve precompile etkin değildir;
+testnet'te [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what)
+bölümünü izleyin. QoreChain Native yükleme ile örnekleme (instantiate) izne tabidir
+(testnet'te örnekleme açıktır). Bkz. [Cross-VM calls](/sdk/guides/cross-vm).
 
 ---
 
@@ -150,8 +152,8 @@ otomatik kayıt yoktur. Bkz. [Hibrit imzalama](/sdk/guides/quantum-safe).
 ## 4. Birleşik eth-yerel hesaplar — tek anahtar, üç adres, tek bakiye
 
 **Tek bir `eth_secp256k1` anahtarı, üç şeridin tamamında tek bir 20 baytlık
-kimliktir.** (SDK 0.6.0, zincir v3.1.83.) SVM işlem şeridi bugün ağ genelinde
-devre dışıdır ve EVM şeridi bir
+kimliktir.** (SDK 0.6.0, zincir v3.1.83.) SVM işlem şeridi mainnet'te kapalı, testnet'te
+açıktır ve EVM şeridi bir
 [yetkilendirme penceresi](/sdk/guides/evm#evm-window) gerektirir; ortak bakiye
 ve adres eşlemesi bundan bağımsız olarak geçerlidir.
 
@@ -163,7 +165,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **Neden benzersiz:** başka yerlerdeki çoklu VM kurulumlarında her çalışma

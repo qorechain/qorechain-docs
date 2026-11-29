@@ -40,7 +40,7 @@ Inovațiile din spatele lor:
 | Plic | Mesajul sigilat, salvat ca fișier text pe care îl poți trimite oricum vrei |
 | Native | QoreChain Native, lane-ul CosmWasm în care contractele sunt scrise în Rust |
 | Precompile de pod | Un contract încorporat la `0x0000000000000000000000000000000000000901` care permite unui contract EVM să apeleze un contract Native |
-| Listă de aprobări | Contractele Native pe care guvernanța le-a aprobat pentru a fi apelate de pod |
+| Listă de aprobări | Țintele pe care guvernanța le-a aprobat pentru a fi accesate de pod. Acest atelier folosește contractele Native din ea |
 | Fereastră EVM | O permisiune scurtă și limitată de a trimite tranzacții în stil Ethereum dintr-un cont. Deschiderea ei cere o tranzacție semnată cu ambele chei |
 
 :::caution Doar conturi testnet de unică folosință
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argument | Sens |
 | --- | --- |
-| `targetVM` | `1` pentru Native |
+| `targetVM` | `1` pentru Native, valoarea folosită în acest atelier (`2` țintește un program SVM, vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | Adresa `qor1...` a contractului Native |
 | `payload` | Mesajul JSON al contractului Native |
 
-Podul ajunge doar la contractele Native pe care **guvernanța** le-a aprobat. Lista este publică, în parametrii crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), iar fiecare intrare este legată de codul contractului, deci un contract aprobat nu poate fi înlocuit ulterior cu alt cod.
+Pe partea Native, podul ajunge doar la contractele pe care **guvernanța** le-a aprobat. Lista este publică, în parametrii crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), iar fiecare intrare este legată de codul contractului, deci un contract aprobat nu poate fi înlocuit ulterior cu alt cod.
 
 Contractul Native pe care îl vei apela, `qday-receipts`, este pe lista de aprobări a testnet-ului (propunerea de guvernanță 40, code id 865):
 

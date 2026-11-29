@@ -123,7 +123,8 @@ refuzată, deoarece semnăturile ei pot fi falsificate.
   deschide, de pe lane-ul nativ, o fereastră de autorizare EVM limitată
   (înălțime de expirare, număr maxim de tranzacții, valoare maximă). Vezi
   [Portofele EVM: fereastra de autorizare](/qoresign/guides/evm-quantum-ready).
-- Lane-ul SVM: încă neactivat în rețea.
+- Lane-ul SVM: neacoperit de această specificație. În rețea, lane-ul este închis pe
+  mainnet și deschis pe testnet.
 
 ## Vectori de test {#test-vectors}
 

@@ -98,10 +98,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor` (las llamadas JSON-RPC `qor_` tipadas) no se puede usar en los
-endpoints públicos: ninguna compilación de nodo publicada sirve ese espacio de
-nombres, por lo que cada llamada devuelve `-32601` (método no encontrado). Lee a
-través de REST. Consulta
+`client.qor` (las llamadas JSON-RPC `qor_` tipadas) no funciona en el endpoint EVM
+público de la mainnet, que devuelve `-32601` (método no encontrado); el 29 de noviembre de 2026 el
+endpoint público de la testnet servía el espacio de nombres. Lee a través de REST para todo lo que deba
+funcionar en ambas redes. Consulta
 [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ## 4. Enviar una transferencia de QOR {#send-qor}

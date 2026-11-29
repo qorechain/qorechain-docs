@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChainは、開発者向けツールを小さなパッケージとして公開レジストリ(npm、PyPI、crates.io、Goモジュールプロキシ、Maven Central、Swift Package Manager)で公開しています。このページはその索引です。各パッケージの用途、正確なレジストリ名、言語、現在のバージョン、インストールコマンド、ステータス、そして使い方を読める場所をまとめています。QoreChain上でdApp、ウォレット、バックエンド、ロールアップを構築する開発者が、ガイドを読む前に適切なパッケージを選べるようにするためのページです。
 
-表のバージョンは2026年11月4日にレジストリから読み取ったものです。メインネット`qorechain-vladi`はv3.2.8で稼働しています(2026年11月18日に高さ4,273,000で適用、ガバナンス提案17。v3.2.7は11月12日、v3.2.6は11月4日、v3.2.5は10月29日)。テストネット`qorechain-diana`はv3.2.6を10月27日に、v3.2.7を2026年11月6日に、v3.2.8を2026年11月12日に、v3.2.9を2026年11月20日に適用したため、テストネットはメインネット(v3.2.8)より1リリース先行しています。これらの表のパッケージには、そのページに記載がない限り、v3.2.7のメッセージのビルダーはありません。公開済みとして記載されているパッケージはすべてApache-2.0ライセンスです。
+表のバージョンは2026年11月4日にレジストリから読み取ったものです。メインネット`qorechain-vladi`はv3.2.9で稼働しています(2026年11月26日に高さ4,420,000で適用、ガバナンス提案18。v3.2.8は11月18日、v3.2.7は11月12日、v3.2.6は11月4日、v3.2.5は10月29日)。テストネット`qorechain-diana`はv3.2.6を10月27日に、v3.2.7を2026年11月6日に、v3.2.8を2026年11月12日に、v3.2.9を2026年11月20日に、v3.2.10を2026年11月24日に適用したため、テストネットはメインネットより1リリース先行しています。これらの表のパッケージには、そのページに記載がない限り、v3.2.7のメッセージのビルダーはありません。公開済みとして記載されているパッケージはすべてApache-2.0ライセンスです。
 
 ## 革新点 {#innovations}
 
@@ -57,7 +57,7 @@ QoreChainは、開発者向けツールを小さなパッケージとして公�
 
 - **アカウントと鍵:** 読み取りには不要です。送信するには、QORを持つアカウントが必要で(テストネットのQORは[フォーセット](/dashboard/faucet)から入手します)、Nativeレーンではそのアカウントに登録されたML-DSA-87鍵も必要です。
 - **費用:** パッケージは無料です。トランザクションにはネットワーク手数料がかかり、手数料の下限はガスあたり0.1 uqorです。
-- **署名ルール:** Nativeレーンのトランザクションには、ハイブリッド(secp256k1とML-DSA-87)署名が必要です。EVMトランザクションは、ML-DSA-87鍵が登録され、EVM認可ウィンドウが開いているアカウントからのみ受け付けられます。SVMの読み取りは動作しますが、SVMトランザクションはまだ開放されていません。[アカウントとPQC署名](/sdk/concepts/accounts-pqc)を参照してください。
+- **署名ルール:** Nativeレーンのトランザクションには、ハイブリッド(secp256k1とML-DSA-87)署名が必要です。EVMトランザクションは、ML-DSA-87鍵が登録され、EVM認可ウィンドウが開いているアカウントからのみ受け付けられます。SVMの読み取りは動作します。SVMトランザクションはメインネットでは閉鎖され、テストネットでは開放されています([テストネットの SVM](/developer-guide/svm-testnet-v329)を参照)。[アカウントとPQC署名](/sdk/concepts/accounts-pqc)を参照してください。
 - **クイックスタートの規約:** 例では、公開テストネットのフォーセットアカウントを読み取り、公開テスト用フレーズ(`abandon`を11回、続けて`about`)で署名します。このフレーズから導出したアカウントには決して入金しないでください。どのクイックスタートもトランザクションを送信しません。
 
 ### ダッシュボードの開発者ページ {#dashboard-developers}
@@ -87,7 +87,7 @@ QoreChainは、開発者向けツールを小さなパッケージとして公�
 | [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | 公開済み |
 | [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | 公開済み。プロバイダー、フック、`ConnectButton`、PQCステータスバッジ(`PqcStatusBadge`。0.10.0から引き続き`QuantumSafeBadge`も残されています) |
 | [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | 公開済み。viemチェーン定義とEVMウィンドウのヘルパーを含みます([チェーン開発者キット](#group-chain-dev-sdk)を参照) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | 公開済み。稼働中のネットワークでは読み取りのみ |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | 公開済み。SVM レーンはメインネットでは閉鎖(そこでは読み取りのみ)、テストネットでは開放 |
 | [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | 公開済み。7つのテンプレート |
 | [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | 公開済み |
 | [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | 公開済み |
@@ -300,8 +300,8 @@ TypeScriptパッケージには`@qorechain/qoresign/network`サブパスがあ�
 
 ## 制限事項と既知の問題 {#limits}
 
-- **稼働中の2つのネットワークで、チェーンバージョンは同じです。** メインネットはv3.2.8(2026年11月18日以降)、テストネットもv3.2.8(2026年11月12日以降)で稼働しています。テストネットにしかない機能(たとえばEVM PQCプリコンパイル)は、その機能自身のページに明記されています。
-- **まだ利用できないもの:** Asset Kitのネイティブモジュール(予定されていない提案です)、QoreSignとQoreSealのPythonパッケージのWindows向けホイール、SVMトランザクション、メインネットのEVMプリコンパイル(テストネットでのみ有効。レーンごとの一覧は[SDK概要](/sdk/overview)を参照)。
+- **稼働中の2つのネットワークと2つのチェーンバージョン。** メインネットはv3.2.9(2026年11月26日以降)、テストネットはv3.2.10(2026年11月24日以降)で稼働しています。テストネットにしかない機能(たとえばEVM PQCプリコンパイル)は、その機能自身のページに明記されています。
+- **まだ利用できないもの:** Asset Kitのネイティブモジュール(予定されていない提案です)、QoreSignとQoreSealのPythonパッケージのWindows向けホイール、メインネットのSVMトランザクション(このレーンはテストネットでは開放されています)、メインネットのEVMプリコンパイル(テストネットでのみ有効。レーンごとの一覧は[SDK概要](/sdk/overview)を参照)。
 - **QoreSealのレジストリとPQライトクライアント。** チェーンから読み取ったアドレス宛てに暗号化するにはKEM鍵レジストリが必要で、これはテストネットで稼働しており、その読み取りルートはv3.2.5以降メインネットでも応答します(2026年11月4日に再度確認: メインネットに公開された鍵はありませんでした)。PQライトクライアントはどちらのネットワークにも接続せず、そのチェックポイントに対するチェーン側のサポートも予定されていません。
 - **Kotlin 2.3以降。** QoreSignとQoreSealのKotlinおよびAndroidのアーティファクトには、Kotlin 2.3以降のコンパイラが必要です。Kotlin 2.1では、これらに対するコンパイルが失敗します。
 - **Windows向けのホイールはありません。** QoreSignとQoreSealのPythonパッケージのホイールはmacOSとLinux向けのみです。それ以外のプラットフォームではソース配布物からビルドされ、Rustが必要です。

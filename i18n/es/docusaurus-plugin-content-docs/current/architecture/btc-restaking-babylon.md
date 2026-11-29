@@ -139,7 +139,7 @@ Ninguno de los endpoints ni comandos de esta sección se sirve ni está disponib
 
 ### JSON-RPC
 
-> **Aún no se sirve:** ninguna compilación publicada del nodo sirve el namespace JSON-RPC `qor_`, por lo que esta llamada devuelve `-32601` (método no encontrado) en todos los endpoints públicos hoy. Consulte [el namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, no mainnet:** el 29 de noviembre de 2026 el endpoint EVM público de la testnet servía el espacio de nombres `qor_`, y el endpoint EVM público de la mainnet devolvía `-32601` (método no encontrado). Ver [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 | Método                      | Parámetros         | Descripción                                                      |
 | --------------------------- | ------------------ | ---------------------------------------------------------------- |

@@ -44,7 +44,7 @@ akzeptieren die Option `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`); `"auto"`
 Netzwerk ab und benötigt daher den REST-Endpunkt (`rest`) auf
 `qorechain-vladi` / `qorechain-diana`: Es wirft einen Fehler, statt zu raten. Siehe
 [Welche Sign-Bytes-Form?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Die Form hat sich in Chain v3.2.3 oder v3.2.4 (v3.2.4 läuft im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026; v3.2.5 und v3.2.6 haben hier nichts geändert; das Mainnet läuft ab dem 12. November 2026 mit v3.2.7 und seit dem 18. November 2026 mit v3.2.8) nicht geändert: `"auto"`
+Die Form hat sich in Chain v3.2.3 oder v3.2.4 (v3.2.4 läuft im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026; v3.2.5 und v3.2.6 haben hier nichts geändert; das Mainnet lief ab dem 12. November 2026 mit v3.2.7, ab dem 18. November mit v3.2.8 und läuft seit dem 26. November 2026 mit v3.2.9) nicht geändert: `"auto"`
 wird auf beiden Netzwerken zu v2 aufgelöst, weil beide das Upgrade angewendet haben, das darauf umgestellt hat.
 :::
 
@@ -141,7 +141,7 @@ Bewahren Sie den Wiederherstellungscode auf: Ein anderer Code ergibt einen ander
 
 SDK 0.12.0 ist das Client-Release für die Chain **v3.2.5**, die das Mainnet bei
 Höhe 3.906.833 am 29. Oktober 2026 angewendet hat (das Testnet hat sie am 26. Oktober angewendet). Das Mainnet
-läuft seit dem 4. November mit v3.2.6, seit dem 12. November mit v3.2.7 und seit dem 18. November mit v3.2.8; das Testnet lief ab dem 27. Oktober mit v3.2.6, vom 6. bis 12. November mit v3.2.7 und läuft seit dem 12. November mit v3.2.8; das
+lief ab dem 4. November mit v3.2.6, ab dem 12. November mit v3.2.7, ab dem 18. November mit v3.2.8 und läuft seit dem 26. November mit v3.2.9; das Testnet lief ab dem 27. Oktober mit v3.2.6, ab dem 6. November mit v3.2.7, ab dem 12. November mit v3.2.8, ab dem 20. November mit v3.2.9 und läuft seit dem 24. November mit v3.2.10; das
 hybride Signaturformat, Adressen, Dezimalstellen und Memos haben sich nicht geändert, sodass eine
 mit 0.10.0 erstellte Transaktion gültig bleibt. TypeScript, Python, Go, Rust und Java
 wechseln alle auf 0.12.0, ebenso `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -165,8 +165,7 @@ entfernt wurde, dazu Lesezugriffe auf dem Mainnet.
 **Verhaltensänderung, die Sie beim Upgrade prüfen sollten.** Wenn Ihr Code sich auf den
 localhost-Standard verlassen hat, wählen Sie `localnet` oder übergeben Sie `endpoints`. Die öffentlichen Testnet-Endpoints
 sind pro IP ratenbegrenzt, Produktionsverkehr sollte also einen eigenen
-Node betreiben oder verwenden. Kein Preset setzt auf den öffentlichen Netzwerken einen gRPC- oder einen SVM-Endpoint (SVM-Transaktionen
-sind nicht offen), und das Mainnet hat keinen öffentlichen EVM-WebSocket: Code, der
+Node betreiben oder verwenden. Kein Preset setzt auf den öffentlichen Netzwerken einen gRPC- oder einen SVM-Endpoint, und das Mainnet hat keinen öffentlichen EVM-WebSocket: Code, der
 einen davon braucht, schlägt mit einem Fehler fehl, der den zu übergebenden Endpoint nennt, statt auf localhost
 zurückzufallen. In Rust sind die optionalen Endpoints jetzt `Option<String>`; in Python, Go
 und Java ist ein nicht gesetzter Endpoint `None`, ein leerer String bzw. `null`.
@@ -185,8 +184,8 @@ Sprache mit echten Transaktionen auf dem Testnet geprüft. Es hatte keine Builde
 was nach v3.2.4 eingeführt wurde; die Ergänzungen von v3.2.5 kamen mit
 [0.12.0](#whats-new-0120). Das Mainnet lief ab dem 12. November 2026 mit v3.2.7 (Höhe
 4.164.600, Governance-Vorschlag 16; v3.2.6 ab dem 4. November bei Höhe 4.020.000; davor v3.2.5, ab dem 29. Oktober bei Höhe
-3.906.833) und läuft seit dem 18. November 2026 mit v3.2.8 (Höhe 4.273.000, Vorschlag 17); 0.10.0 wurde für v3.2.4 gebaut, und das Signaturformat hat sich bis v3.2.7 nicht
-geändert. Das Testnet hat v3.2.5 und v3.2.6 am 26. und 27. Oktober 2026, v3.2.7 am 6. November und v3.2.8 am 12. November angewendet (kein SDK-Release hat Builder für die Nachrichten von v3.2.7, die seit dem 12. November 2026 im Mainnet sind). Was 0.10.0
+3.906.833), lief ab dem 18. November 2026 mit v3.2.8 (Höhe 4.273.000, Vorschlag 17) und läuft seit dem 26. November 2026 mit v3.2.9 (Höhe 4.420.000, Vorschlag 18); 0.10.0 wurde für v3.2.4 gebaut, und das Signaturformat hat sich bis v3.2.7 nicht
+geändert. Das Testnet hat v3.2.5 und v3.2.6 am 26. und 27. Oktober 2026, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November und v3.2.10 am 24. November angewendet (kein SDK-Release hat Builder für die Nachrichten von v3.2.7, die seit dem 12. November 2026 im Mainnet sind). Was 0.10.0
 brachte (alles davon ist weiterhin in 0.14.0 enthalten):
 
 | Bereich | In 0.10.0 |
@@ -206,7 +205,7 @@ sind jetzt bei 0.14.0.
 ## Was 0.9.0 brachte {#whats-new-090}
 
 SDK 0.9.0 war das Client-Release für die Chain-Versionen **v3.2.2** und **v3.2.3** (das Mainnet
-hat sie bei den Höhen 3,556,788 und 3,662,051 angewendet; das Mainnet lief seit dem 23. Oktober 2026 (Höhe 3.742.566) mit v3.2.4 und lief ab dem 29. Oktober mit v3.2.5, läuft seit dem 4. November mit v3.2.6, lief ab dem 12. November 2026 mit v3.2.7 und läuft seit dem 18. November 2026 mit v3.2.8, und das Testnet läuft seit dem 19. Oktober 2026 mit v3.2.4 oder neuer). Signaturformat,
+hat sie bei den Höhen 3,556,788 und 3,662,051 angewendet; das Mainnet lief seit dem 23. Oktober 2026 (Höhe 3.742.566) mit v3.2.4 und lief ab dem 29. Oktober mit v3.2.5, läuft seit dem 4. November mit v3.2.6, lief ab dem 12. November 2026 mit v3.2.7, lief ab dem 18. November mit v3.2.8 und läuft seit dem 26. November 2026 mit v3.2.9, und das Testnet läuft seit dem 19. Oktober 2026 mit v3.2.4 oder neuer). Signaturformat,
 Adressen, Dezimalstellen, Memos und Gebühren haben sich nicht geändert, sodass die hybride
 v2-Sign-Bytes-Form, die 0.8.1 und neuer signieren, weiterhin die richtige ist.
 Neu ist Folgendes:
@@ -240,7 +239,7 @@ und einige davon kosten eine Gebühr, wenn man sie nicht kennt:
 | --- | --- |
 | Keine Builder für Besitznachweis, eingeschränkte Fenster oder EIP-7702-Zustimmung | Verwenden Sie `qorechaind tx pqc register-key-v2 … --pqc-key <name>`, `open-evm-window --native-only` / `--allowed-targets` und `authorize-evm-delegation` / `clear-evm-delegation` (siehe [EVM-Autorisierungsfenster](/getting-started/first-transaction#evm-window), [EIP-7702-Delegierungen](/architecture/post-quantum-security#eip-7702)) |
 | `ensurePqcRegistered` ohne `status` sendete die Registrierung ungeprüft und meldete Erfolg, wenn ein anderer Schlüssel registriert war | Eine zweite Registrierung für ein Konto, das bereits einen Schlüssel besitzt, wird **abgelehnt, nachdem die Gebühr abgezogen wurde**. Lesen Sie zuerst `GET /qorechain/pqc/v1/account/{address}` und übergeben Sie `status: { registered: found }` |
-| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Sie riefen einen Pfad im Plural `/accounts/` oder den Namensraum `qor_` auf, die die öffentlichen Endpunkte nicht bereitstellen (HTTP 501, `-32601`). Lesen Sie die oben genannte REST-Route im Singular |
+| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Sie riefen einen Pfad im Plural `/accounts/` oder den Namensraum `qor_` auf, die die öffentlichen Endpunkte damals nicht bereitstellten (HTTP 501, `-32601`). Lesen Sie die oben genannte REST-Route im Singular |
 | `TxClient` / `bankSend` sowie die Rollup-, Multilayer- und Cross-VM-Clients signierten nur klassisch | Die Netzwerke lehnen das für jedes Konto mit Schlüssel ab. Senden Sie über `signAndBroadcastHybrid` |
 | Fehlgeschlagene Transaktionen innerhalb eines Blocks verloren ihren Codespace | Lesen Sie die Transaktion über `GET /cosmos/tx/v1beta1/txs/{hash}` |
 | Die exportierte Konstante `VERSION` von 0.8.3 meldete `0.8.0` | Lesen Sie die installierte Version aus `package.json` |

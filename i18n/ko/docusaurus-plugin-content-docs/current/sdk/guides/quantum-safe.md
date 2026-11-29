@@ -25,7 +25,7 @@ SDK는 이를 작고 멱등적인 표면으로 패키징하여 dApp이 **기본�
 `isPqcRegistered` / `getPqcStatus`는 주소에 등록된 PQC 키가 있는지를 읽습니다.
 `createClient`로 구성한 클라이언트가 주어지면 REST(`GET /qorechain/pqc/v1/account/{address}`,
 모든 공개 엔드포인트가 제공)로 읽고, 단독 `QorClient`가 주어지면 `qor_getPQCKeyStatus`
-JSON-RPC 메서드를 사용하는데, **공개 엔드포인트는 이를 제공하지 않으므로**
+JSON-RPC 메서드를 사용하는데, **공개 메인넷 EVM 엔드포인트는 이를 제공하지 않으므로**
 ([`qor_` 네임스페이스](/api-reference/json-rpc-qor_-namespace) 참조), `*.qore.host`에
 대해서는 구성된 클라이언트를 전달하세요. 0.9.0 이전 릴리스는 항상 `qor_` 메서드를
 사용했고 JSON-RPC 오류 `-32601`로 실패했으므로, 그 경우에는 REST 경로를 직접

@@ -93,10 +93,11 @@ moduri:
 | SVM | base58 al celor 20 de bytes completați la dreapta cu 12 bytes zero (32 de bytes) |
 
 Un depozit către **oricare** dintre cele trei ajunge într-un **singur** sold,
-iar cheia este semnatarul pe fiecare lane (pe lane-ul EVM, în interiorul unei
-[ferestre de autorizare](/sdk/guides/evm#evm-window); lane-ul de tranzacții SVM
-este în prezent dezactivat la nivelul întregii rețele, deci SVM este astăzi
-doar în citire):
+iar cheia este semnatarul pe lane-urile Native și EVM (pe lane-ul EVM, în interiorul unei
+[ferestre de autorizare](/sdk/guides/evm#evm-window)). Lane-ul SVM este închis pe
+mainnet, deci acolo SVM este doar în citire; pe testnet este deschis, iar o cheie Solana
+(ed25519) acționează pentru cont doar în interiorul unei
+[ferestre SVM](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -322,7 +323,7 @@ timp ce câștigă protecție post-cuantică. Partea post-cuantică călătoreș
 o extensie `PQCHybridSignature` pe tranzacție.
 
 :::caution Semnarea hibridă este obligatorie pe calea Native
-Începând cu versiunea de chain **v3.2.0** (mainnet-ul și testnet-ul rulează v3.2.8), valoarea implicită a rețelei este `hybrid_signature_mode = required`,
+Începând cu versiunea de chain **v3.2.0** (mainnet-ul rulează v3.2.9, iar testnet-ul v3.2.10), valoarea implicită a rețelei este `hybrid_signature_mode = required`,
 cu `allow_classical_fallback = false`. Semnarea hibridă prin `buildHybridTx` /
 `signAndBroadcastHybrid` (transmite `rest`), sau `signHybridEth` /
 `EthNativeSigner` pentru conturile unificate eth-native, este **obligatorie**

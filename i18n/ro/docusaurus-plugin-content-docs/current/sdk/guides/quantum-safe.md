@@ -27,7 +27,7 @@ hibridă.
 înregistrată. Dacă primesc clientul compus din `createClient`, citesc prin REST
 (`GET /qorechain/pqc/v1/account/{address}`, servit de fiecare endpoint public); dacă
 primesc un `QorClient` simplu, folosesc metoda JSON-RPC `qor_getPQCKeyStatus`, pe care
-**endpoint-urile publice nu o servesc** (vezi
+**endpoint-ul EVM public de mainnet nu o servește** (vezi
 [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace)), așa că față de
 `*.qore.host` transmite clientul compus. Versiunile anterioare lui 0.9.0 foloseau
 întotdeauna metoda `qor_` și eșuau cu eroarea JSON-RPC `-32601`; citește direct ruta

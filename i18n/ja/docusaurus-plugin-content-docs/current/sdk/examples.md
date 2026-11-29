@@ -40,7 +40,7 @@ pnpm --filter @qorechain/example-pqc-hybrid-sign start
 
 クライアントを作成し、公開されているチェーン状態 — ネイティブのバンク残高と
 トークノミクスのスナップショット — を読み取ります。到達可能なノードが必要です。リポジトリのサンプルは
-`client.qor` を通じてスナップショットを読み取りますが、これは公開エンドポイントが
+`client.qor` を通じてスナップショットを読み取りますが、これは公開メインネットの EVM エンドポイントが
 提供していない `qor_` JSON-RPC 呼び出しです。以下のスニペットでは、メインネットとテストネットで
 動作する REST の同等機能（バーン統計）を使用しています。
 
@@ -98,9 +98,9 @@ console.log(result.transactionHash);
 
 `@qorechain/svm` を使って、QoreChain の Solana 互換（SVM）ランタイム上で
 メモ命令付きの SOL 送金を構築します。トランザクションの構築と表示は
-オフラインで行われます。送信には到達可能な SVM JSON-RPC と資金のあるアカウントが必要で、
-公開ネットワークでは成功しません。SVM トランザクションの送信はネットワーク全体で無効化されており、
-公開 SVM エンドポイントは読み取り専用です（[SVM 開発](/developer-guide/svm-development)を参照）。
+オフラインで行われます。送信には到達可能な SVM JSON-RPC と資金のあるアカウントが必要です。
+SVM レーンが閉鎖されているメインネットでは成功しません。テストネットではこのレーンは開放されています
+（[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照）。このページのために、この例からの送信はそこで実行していません。
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -130,7 +130,7 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 `@qorechain/evm`（viem の薄いラッパー）を使って、読み取り専用の QoreChain
 プリコンパイルを呼び出し、ERC-20 残高を読み取ります。EVM チェーン ID は
 `eth_chainId` で自動検出されます。プリコンパイルはメインネットでは有効化されておらず、テストネットで有効なのは
-PQC 検証、PQC 鍵ステータス、コンセンサスパラメーターのものだけです
+PQC 検証、PQC 鍵ステータス、コンセンサスパラメーター、クロス VM ブリッジのものです
 （[ネットワークの状況](/developer-guide/evm-precompiles#network-status)を参照）。プリコンパイルが無効な場合、
 およびプリコンパイルのないノードでは、該当する呼び出しは
 "feature not present" をスローし、呼び出しごとに報告されます。

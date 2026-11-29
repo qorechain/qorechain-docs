@@ -91,10 +91,11 @@ deriva UNA sola chiave `eth_secp256k1` sul percorso HD Ethereum
 | SVM | base58 dei 20 byte con padding a destra di 12 byte zero (32 byte) |
 
 Un deposito su **una qualsiasi** delle tre lane confluisce in **un unico**
-saldo, e l'unica chiave è il firmatario su ogni lane (sulla lane EVM entro una
-[finestra di autorizzazione](/sdk/guides/evm#evm-window); la lane delle
-transazioni SVM è attualmente disattivata su tutta la rete, quindi SVM oggi è
-di sola lettura):
+saldo, e l'unica chiave è il firmatario sulle lane Native ed EVM (sulla lane EVM entro una
+[finestra di autorizzazione](/sdk/guides/evm#evm-window)). La lane SVM è chiusa sulla
+mainnet, quindi lì SVM è di sola lettura; sulla testnet è aperta, e una chiave Solana
+(ed25519) agisce per l'account solo entro una
+[finestra SVM](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -320,7 +321,7 @@ protezione post-quantistica. La parte post-quantistica viaggia come
 estensione `PQCHybridSignature` sulla transazione.
 
 :::caution La firma ibrida è obbligatoria sul percorso Native
-A partire dalla versione **v3.2.0** della chain (la mainnet e la testnet eseguono la v3.2.8), il valore predefinito di rete è
+A partire dalla versione **v3.2.0** della chain (la mainnet esegue la v3.2.9 e la testnet la v3.2.10), il valore predefinito di rete è
 `hybrid_signature_mode = required` con `allow_classical_fallback = false`. La
 firma ibrida tramite `buildHybridTx` / `signAndBroadcastHybrid` (passa `rest`),
 oppure `signHybridEth` / `EthNativeSigner` per gli account unificati

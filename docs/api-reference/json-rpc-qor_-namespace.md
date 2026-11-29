@@ -9,8 +9,8 @@ sidebar_position: 2
 
 The `qor_` namespace was designed to provide QoreChain-specific JSON-RPC methods for querying post-quantum cryptography status, AI analytics, cross-VM messaging, multi-layer state, bridge operations, tokenomics, rollup infrastructure, and PRISM consensus state.
 
-:::warning Served on the testnet from v3.2.9, not on mainnet
-From v3.2.9, the testnet EVM endpoint (`https://evm-testnet.qore.host`) serves all the methods listed on this page. Mainnet runs v3.2.8, and its public EVM endpoint does not list the `qor` namespace: every `qor_` method there, including those in the table below, returns `-32601` (method not found). Checked on 22 November 2026: each of the 26 method names on this page, called on the testnet without arguments, answered either with a result or with an invalid-parameters error naming a missing argument, and none returned `-32601`; on mainnet `qor_getBurnStats` returned `-32601`. Build against the REST routes in the table below for anything that has to work on both networks. Client libraries that expose `client.qor.*` helpers wrap these same methods, so those helpers work on the testnet and fail on mainnet.
+:::warning Served by the public testnet endpoint, not by the public mainnet endpoint
+From v3.2.9, the testnet EVM endpoint (`https://evm-testnet.qore.host`) serves all the methods listed on this page. Mainnet runs v3.2.9, and on 29 November 2026 its public EVM endpoint returned `-32601` (method not found) for all 26 `qor_` methods, while the public testnet endpoint served all 26. Checked earlier, on 22 November 2026: each of the 26 method names on this page, called on the testnet without arguments, answered either with a result or with an invalid-parameters error naming a missing argument, and none returned `-32601`; on mainnet `qor_getBurnStats` returned `-32601`. Build against the REST routes in the table below for anything that has to work on both networks. Client libraries that expose `client.qor.*` helpers wrap these same methods, so those helpers work on the testnet and fail on mainnet.
 :::
 
 ## What is served: `qor_getKEMKey` {#qor-getkemkey}

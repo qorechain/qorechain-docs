@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # 노드 운영자: v3.2.8 체크리스트
 
-릴리스 **v3.2.8**은 두 네트워크에서 실행되고 있습니다. 테스트넷 `qorechain-diana`는 2026년 11월 12일(높이 9,929,500)부터, 메인넷 `qorechain-vladi`는 2026년 11월 18일(높이 4,273,000, 거버넌스 제안 17)부터입니다. 메인넷은 2026년 11월 12일(높이 4,164,600, 거버넌스 제안 16)부터 v3.2.7을 실행했습니다. 이 페이지의 모든 내용은 메인넷 노드에도 적용되며, 별도 표시가 없으면 예제는 테스트넷 엔드포인트를 사용합니다.
+:::note 네트워크는 더 새로운 릴리스를 실행합니다
+메인넷 `qorechain-vladi`는 2026년 11월 26일(높이 4,420,000, 거버넌스 제안 18)부터 **v3.2.9**를, 테스트넷 `qorechain-diana`는 2026년 11월 24일(높이 10,654,800)부터 **v3.2.10**을 실행합니다. 지금 합류하는 노드는 [매니페스트](#manifest)에 명시된 릴리스, 즉 메인넷에서는 v3.2.9, 테스트넷에서는 v3.2.10을 설치합니다. 이 페이지의 설정은 v3.2.8에서 도입되었습니다.
+:::
+
+릴리스 **v3.2.8**은 2026년 11월 12일(높이 9,929,500)에 테스트넷 `qorechain-diana`에, 2026년 11월 18일(높이 4,273,000, 거버넌스 제안 17)에 메인넷 `qorechain-vladi`에 적용되었습니다. 메인넷은 2026년 11월 12일(높이 4,164,600, 거버넌스 제안 16)부터 v3.2.7을 실행했습니다. 이 페이지의 모든 내용은 메인넷 노드에도 적용되며, 별도 표시가 없으면 예제는 테스트넷 엔드포인트를 사용합니다.
 
 이 페이지는 v3.2.8에서 노드 운영자가 확인하고 변경해야 할 사항의 짧은 목록입니다. 번들에 들어 있는 공유 라이브러리, 컨트랙트 런타임 설정, 새로운 `app.toml` 기본값, 새 REST 경로 하나, 그리고 아직 v3.2.7에 있는 노드를 업그레이드하는 단계를 다룹니다. 전체 노드 가이드는 [노드 실행](/developer-guide/running-a-node)을 참고하세요.
 
@@ -15,7 +19,7 @@ sidebar_position: 11
 
 ## 1. `lib/` 폴더 전체를 복사하세요 {#lib-folder}
 
-릴리스 번들에는 `qorechaind`와 공유 라이브러리 네 개가 들어 있는 `lib/` 폴더가 있습니다.
+v3.2.8부터 릴리스 번들에는 `qorechaind`와 `lib/` 폴더가 들어 있습니다. v3.2.8 번들에는 공유 라이브러리가 네 개 있습니다.
 
 | 라이브러리 | 역할 |
 | --- | --- |
@@ -27,7 +31,8 @@ sidebar_position: 11
 개별 파일이 아니라 **폴더 전체**를 복사하세요. Dockerfile의 `COPY lib/ ...` 줄이나 베어메탈 호스트의 `cp -r lib/* ...`는 이후 릴리스에서 라이브러리가 추가되어도 계속 동작하지만, 파일 이름을 나열한 목록은 그렇지 않습니다.
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# mainnet bundle; on the testnet use the bundle its manifest names
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ query_gas_limit = 0
 
 ## 6. 새 경로: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8은 SVM 모듈 파라미터를 위한 읽기 전용 경로를 추가합니다. v3.2.8을 실행하는 노드(두 네트워크 모두)에서 제공되며, 더 오래된 릴리스를 실행하는 노드에서는 HTTP `501`로 응답합니다. 2026년 11월 19일 공개 메인넷은 `enabled` `false`와 함께 `200`으로 응답했습니다. SVM 레인은 메인넷에서 꺼진 상태로 유지됩니다.
+v3.2.8은 SVM 모듈 파라미터를 위한 읽기 전용 경로를 추가합니다. v3.2.8 이상을 실행하는 노드(따라서 두 네트워크 모두)에서 제공되며, 더 오래된 릴리스를 실행하는 노드에서는 HTTP `501`로 응답합니다. 2026년 11월 29일에 메인넷 파라미터는 `enabled` `false`를 표시했습니다. 즉 SVM 레인은 메인넷에서 꺼져 있습니다. 테스트넷에서는 열려 있습니다.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 | 필드 | 의미 |
 | --- | --- |
-| `enabled` | SVM 트랜잭션 레인이 열려 있는지 여부. 업그레이드 이후 테스트넷에서는 `false`이므로, 거버넌스가 다시 열 때까지 SVM 쓰기는 거부됩니다 |
+| `enabled` | SVM 트랜잭션 레인이 열려 있는지 여부. 위의 11월 12일 응답은 `false`를 보여 주는데, 이는 거버넌스 제안 37이 테스트넷에서 레인을 다시 열기 전에 읽은 것입니다. 테스트넷에서는 열려 있고 메인넷에서는 닫혀 있습니다 |
 | `max_program_size`, `max_account_data_size` | 바이트 단위 크기 제한(각각 10,485,760) |
 | `compute_budget_max` | 트랜잭션이 요청할 수 있는 최대 컴퓨트 예산(1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | 스토리지 가격 입력값 |
@@ -109,13 +114,23 @@ SVM 전송 버튼을 보여 주기 전에 `enabled`를 읽으세요. [SVM 개발
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-2026년 11월 12일에는 `version` `3.2.8`, `minCompatible` `3.2.8`, `upgradeType` `height`, `upgradeHeight` `9929500`, 바이너리 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`로 응답했습니다. `binary.url`을 신뢰하기 전에 `version`이 `minCompatible`과 같은지 확인하고, 같은 파일의 `sha256`으로 아카이브를 검증하세요. 메인넷 매니페스트는 `https://download.qore.host/mainnet/latest.json`에 있습니다. 2026년 11월 19일에 읽은 값은 `version` `3.2.8`, `minCompatible` `3.2.7`, `upgradeHeight` `4273000`, 바이너리 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`(107,091,599바이트, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`)였습니다. 메인넷에서는 `minCompatible`이 `version`보다 낮으므로, 설치한 릴리스와 두 값을 모두 비교하세요.
+2026년 11월 29일에 읽었을 때 두 매니페스트에는 다음 값이 명시되어 있었습니다.
+
+| 필드 | 테스트넷(`/testnet/latest.json`) | 메인넷(`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version`과 `minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| 번들 | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| 크기(바이트) | 111,890,694 | 111,751,202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+실시간 매니페스트가 기준 정보입니다. `binary.url`을 신뢰하기 전에 `version`을 `minCompatible`과 대조하고, 같은 파일의 `sha256`으로 아카이브를 검증하세요.
 
 ## 8. 아직 v3.2.7인 노드 업그레이드 {#upgrade-from-v327}
 
-업그레이드 높이는 두 네트워크 모두에서 지났으므로(테스트넷 9,929,500, 메인넷 4,273,000), 아직 v3.2.7인 노드는 해당 높이에서 `UPGRADE "v3.2.8" NEEDED`와 함께 정지합니다. 상태는 유지되며 재동기화할 필요가 없습니다.
+v3.2.8 업그레이드 높이는 두 네트워크 모두에서 지났으므로(테스트넷 9,929,500, 메인넷 4,273,000), 아직 v3.2.7인 노드는 해당 높이에서 `UPGRADE "v3.2.8" NEEDED`와 함께 정지합니다. 상태는 유지됩니다. 매니페스트는 이제 더 새로운 릴리스를 명시하므로, 이만큼 뒤처진 노드는 v3.2.8 이후에도 업그레이드 높이를 더 통과해야 합니다. 테스트넷은 v3.2.9가 10,424,000, v3.2.10이 10,654,800이고, 메인넷은 v3.2.9가 4,420,000입니다([업그레이드](/developer-guide/running-a-node#upgrades) 참조). v3.2.8 높이에서의 단계는 다음과 같습니다.
 
-1. 매니페스트에 명시된 아카이브를 다운로드하고 SHA-256을 검증합니다.
+1. v3.2.8 아카이브를 받아 SHA-256을 검증합니다(메인넷 번들은 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599바이트, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`였습니다).
 2. 노드를 중지합니다.
 3. `qorechaind`를 교체하고 `lib/` 폴더 전체를 복사합니다([1단계](#lib-folder)).
 4. `[wasm] memory_cache_size`를 확인하고([2단계](#memory-cache)), `simulation_gas_limit`, JSON-RPC 네임스페이스, `query_gas_limit`을 결정합니다([4단계와 5단계](#app-toml-defaults)).
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-테스트넷에 새로 합류하는 노드는 v3.2.8 바이너리로 바로 시작합니다. 스테이트 싱크와 피어는 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를, 업그레이드 이력은 [노드 실행](/developer-guide/running-a-node#upgrades)을 참고하세요.
+새 노드에는 이 단계가 필요하지 않습니다. 해당 네트워크의 매니페스트에 명시된 릴리스(메인넷은 v3.2.9, 테스트넷은 v3.2.10)로 바로 시작합니다. 스테이트 싱크와 피어는 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를, 업그레이드 이력은 [노드 실행](/developer-guide/running-a-node#upgrades)을 참고하세요.
 
 ## 제한과 오류
 
@@ -137,7 +152,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enab
 | 공유 라이브러리가 없다는 시작 오류 | `lib/`를 전체 복사하지 않았거나 로더가 그 위치를 가리키지 않습니다 | 1단계 |
 | `memory_cache_size`가 올려졌다는 경고 | 설정된 값이 256 MiB보다 작습니다 | 256 이상으로 설정하세요 |
 | 컨트랙트 디렉터리에 대한 경고 | 컨트랙트 코드가 아직 이전 위치에 있습니다 | 편할 때 `<home>/wasm`으로 옮기세요 |
-| `/qorechain/svm/v1/params`에서 `501` | 노드가 v3.2.8이 아닙니다 | 노드를 업그레이드하세요([8단계](#upgrade-from-v327)) |
+| `/qorechain/svm/v1/params`에서 `501` | 노드가 v3.2.8보다 오래되었습니다 | 노드를 업그레이드하세요([8단계](#upgrade-from-v327)) |
 
 ## 관련 페이지
 

@@ -43,9 +43,9 @@ ile hesabın ML-DSA-87 anahtarını mnemonic'ten türetir, bir kez kaydeder ve h
 yayın yapmadan önce gerçek profil adlarını ve stake'i [Ön ayarlı profiller](/rollups/preset-profiles)
 sayfasından ve canlı modül parametrelerinden alın.
 
-`fullstack-web` şablonu, tokenomik genel bakışını `client.qor` üzerinden okur; bu, genel uç
-noktaların sunmadığı bir `qor_` JSON-RPC çağrısıdır, bu yüzden mainnet ve testnet üzerinde bu
-panel bir hata gösterir; bakiye okuması çalışır. Genel ağlar için bunu
+`fullstack-web` şablonu, tokenomik genel bakışını `client.qor` üzerinden okur; bu, herkese açık
+mainnet EVM uç noktasının sunmadığı bir `qor_` JSON-RPC çağrısıdır, bu yüzden mainnet üzerinde bu
+panel bir hata gösterir (testnet uç noktası ad alanını sunar; panel orada yeniden test edilmedi); bakiye okuması çalışır. Genel ağlar için bunu
 `client.rest.getBurnStats()` gibi bir REST okumasına çevirin.
 
 ## Seçenekler

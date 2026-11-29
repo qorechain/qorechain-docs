@@ -11,7 +11,7 @@ sidebar_position: 1
 
 Rularea și sincronizarea unui nod nu necesită licență. Participarea la partea din recompense este un pas separat: necesită o licență `lightnode_operator`, stake delegat către validatori bonded și o înregistrare pe lanț (vezi [Cum accesați](#how-to-access)).
 
-Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.8` din 18 noiembrie 2026, iar testnet-ul l-a rulat din 12 noiembrie 2026 înainte să treacă la `v3.2.9` pe 20 noiembrie 2026; 3.1.14 funcționează pe `v3.2.8` pe testnet, unde heartbeat-ul returnează codul 0, și nu a fost reverificat pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
+Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.9` din 26 noiembrie 2026, după `v3.2.8` din 18 noiembrie; testnet-ul rulează `v3.2.10` din 24 noiembrie 2026, după `v3.2.8` din 12 noiembrie și `v3.2.9` din 20 noiembrie; 3.1.14 funcționează pe `v3.2.8` pe testnet, unde heartbeat-ul returnează codul 0, și nu a fost reverificat pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
 
 ## Inovații {#innovations}
 
@@ -74,7 +74,7 @@ RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `ht
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Lanț | `qorechain-vladi` (lanț `v3.2.8`) | `qorechain-diana` (lanț `v3.2.8`) |
+| Lanț | `qorechain-vladi` (lanț `v3.2.9`) | `qorechain-diana` (lanț `v3.2.10`) |
 | RPC pentru nod | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pentru interogări | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Versiunea nodului light | 3.1.14 | 3.1.14 |
@@ -98,7 +98,7 @@ Puteți verifica o licență și direct: `GET /qorechain/license/v1/check/<addre
 ### Starea programului de recompense {#reward-program-status}
 
 :::note Înregistrarea este deschisă
-Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.2.8) și pe testnet (`qorechain-diana`, lanțul v3.2.9). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
+Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.2.9) și pe testnet (`qorechain-diana`, lanțul v3.2.10). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
 
 Manifestul de lansare (`https://download.qore.host/<net>/lightnode/latest.json`) conține semnalul oficial în câmpul `registration.open`. Pentru starea curentă interogați `GET /qorechain/license/v1/holders/lightnode_operator` și `GET /qorechain/lightnode/v1/stats` la `https://api.qore.host` (mainnet) sau `https://api-testnet.qore.host` (testnet).
 :::

@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # Operatori de noduri: lista de verificare v3.2.8
 
-Versiunea **v3.2.8** rulează pe ambele rețele: testnet-ul `qorechain-diana` din 12 noiembrie 2026 (înălțimea 9,929,500) și mainnet-ul `qorechain-vladi` din 18 noiembrie 2026 (înălțimea 4,273,000, propunerea de guvernanță 17). Mainnet-ul rulase v3.2.7 din 12 noiembrie 2026 (înălțimea 4,164,600, propunerea de guvernanță 16). Tot ce este pe această pagină se aplică și unui nod de mainnet; exemplele folosesc endpoint-urile de testnet, dacă nu se spune altfel.
+:::note Rețelele rulează versiuni mai noi
+Mainnet-ul `qorechain-vladi` rulează **v3.2.9** din 26 noiembrie 2026 (înălțimea 4,420,000, propunerea de guvernanță 18), iar testnet-ul `qorechain-diana` rulează **v3.2.10** din 24 noiembrie 2026 (înălțimea 10,654,800). Un nod care se alătură acum instalează versiunea pe care o numește [manifestul](#manifest): v3.2.9 pe mainnet, v3.2.10 pe testnet. Setările de pe această pagină au fost introduse de v3.2.8.
+:::
+
+Versiunea **v3.2.8** a ajuns pe testnet-ul `qorechain-diana` la 12 noiembrie 2026 (înălțimea 9,929,500) și pe mainnet-ul `qorechain-vladi` la 18 noiembrie 2026 (înălțimea 4,273,000, propunerea de guvernanță 17). Mainnet-ul rulase v3.2.7 din 12 noiembrie 2026 (înălțimea 4,164,600, propunerea de guvernanță 16). Tot ce este pe această pagină se aplică și unui nod de mainnet; exemplele folosesc endpoint-urile de testnet, dacă nu se spune altfel.
 
 Această pagină este lista scurtă a ceea ce verifică și schimbă un operator de nod pentru v3.2.8: bibliotecile partajate din pachet, setările runtime-ului de contracte, noile valori implicite din `app.toml`, o rută REST nouă și pașii pentru a actualiza un nod aflat încă pe v3.2.7. Pentru ghidul complet al nodului, vedeți [Rularea unui nod](/developer-guide/running-a-node).
 
@@ -15,7 +19,7 @@ Această pagină este lista scurtă a ceea ce verifică și schimbă un operator
 
 ## 1. Copiați tot folderul `lib/` {#lib-folder}
 
-Pachetul de release conține `qorechaind` și un folder `lib/` cu patru biblioteci partajate:
+Începând cu v3.2.8, pachetul de release conține `qorechaind` și un folder `lib/`. Pachetul v3.2.8 are patru biblioteci partajate:
 
 | Bibliotecă | Rol |
 | --- | --- |
@@ -27,7 +31,8 @@ Pachetul de release conține `qorechaind` și un folder `lib/` cu patru bibliote
 Copiați **tot folderul**, nu fișiere individuale. O linie `COPY lib/ ...` într-un Dockerfile sau un `cp -r lib/* ...` pe o gazdă bare-metal continuă să funcționeze când o versiune ulterioară adaugă o bibliotecă; o listă de fișiere numite nu.
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# pachetul de mainnet; pe testnet folosiți pachetul pe care îl numește manifestul său
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ Această setare schimbă doar ce răspunde propriul dumneavoastră nod la intero
 
 ## 6. Rută nouă: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8 adaugă o rută numai pentru citire pentru parametrii modulului SVM. Este servită de nodurile pe v3.2.8 (ambele rețele) și răspunde HTTP `501` pe un nod care rulează o versiune mai veche. La 19 noiembrie 2026, mainnet-ul public a răspuns `200` cu `enabled` `false`: lane-ul SVM rămâne oprit pe mainnet.
+v3.2.8 adaugă o rută numai pentru citire pentru parametrii modulului SVM. Este servită de nodurile pe v3.2.8 și ulterior (deci de ambele rețele) și răspunde HTTP `501` pe un nod care rulează o versiune mai veche. La 29 noiembrie 2026, parametrii mainnet-ului arătau `enabled` `false`: lane-ul SVM este oprit pe mainnet. Pe testnet este deschis.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ Răspunsul de pe testnet din 12 noiembrie 2026:
 
 | Câmp | Semnificație |
 | --- | --- |
-| `enabled` | Dacă lane-ul de tranzacții SVM este deschis. `false` pe testnet de la upgrade, deci scrierile SVM sunt refuzate până când guvernanța îl deschide din nou |
+| `enabled` | Dacă lane-ul de tranzacții SVM este deschis. Răspunsul din 12 noiembrie de mai sus arată `false`, citit înainte ca propunerea de guvernanță 37 să redeschidă lane-ul pe testnet. Este deschis pe testnet și închis pe mainnet |
 | `max_program_size`, `max_account_data_size` | Limite de dimensiune în octeți (10,485,760 fiecare) |
 | `compute_budget_max` | Cel mai mare buget de calcul pe care îl poate cere o tranzacție (1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | Date de intrare pentru prețul stocării |
@@ -109,13 +114,23 @@ Manifestul este sursa de adevăr pentru ce binar se instalează:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-Pe 12 noiembrie 2026 a răspuns cu `version` `3.2.8`, `minCompatible` `3.2.8`, `upgradeType` `height`, `upgradeHeight` `9929500` și binarul `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`. Verificați că `version` este egal cu `minCompatible` înainte de a vă baza pe `binary.url` și verificați arhiva față de `sha256` din același fișier. Manifestul de mainnet este la `https://download.qore.host/mainnet/latest.json`. Citit la 19 noiembrie 2026, indica `version` `3.2.8`, `minCompatible` `3.2.7`, `upgradeHeight` `4273000` și binarul `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 de octeți, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`); pe mainnet `minCompatible` este mai mic decât `version`, așa că comparați ambele cu versiunea instalată.
+Citite la 29 noiembrie 2026, cele două manifeste indicau:
+
+| Câmp | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version` și `minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| Pachet | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| Dimensiune în octeți | 111.890.694 | 111.751.202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+Manifestul live este sursa de adevăr. Verificați `version` față de `minCompatible` înainte de a vă baza pe `binary.url` și verificați arhiva față de `sha256` din același fișier.
 
 ## 8. Actualizați un nod aflat încă pe v3.2.7 {#upgrade-from-v327}
 
-Înălțimea upgrade-ului a trecut pe ambele rețele (testnet 9,929,500; mainnet 4,273,000), deci un nod aflat încă pe v3.2.7 se oprește la acea înălțime cu `UPGRADE "v3.2.8" NEEDED`. Starea lui este păstrată și nu trebuie resincronizat.
+Înălțimea upgrade-ului v3.2.8 a trecut pe ambele rețele (testnet 9,929,500; mainnet 4,273,000), deci un nod aflat încă pe v3.2.7 se oprește la acea înălțime cu `UPGRADE "v3.2.8" NEEDED`. Starea lui este păstrată. Manifestul numește acum o versiune mai nouă, așa că un nod atât de rămas în urmă mai are de trecut alte înălțimi de upgrade după v3.2.8: pe testnet v3.2.9 la 10,424,000 și v3.2.10 la 10,654,800; pe mainnet v3.2.9 la 4,420,000 (vezi [Upgrade-uri](/developer-guide/running-a-node#upgrades)). Pașii pentru înălțimea v3.2.8 sunt:
 
-1. Descărcați arhiva numită în manifest și verificați SHA-256.
+1. Obțineți arhiva v3.2.8 și verificați SHA-256 (pachetul de mainnet a fost `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107.091.599 de octeți, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Opriți nodul.
 3. Înlocuiți `qorechaind` și copiați tot folderul `lib/` ([pasul 1](#lib-folder)).
 4. Verificați `[wasm] memory_cache_size` ([pasul 2](#memory-cache)) și decideți asupra `simulation_gas_limit`, a spațiilor de nume JSON-RPC și a `query_gas_limit` ([pașii 4 și 5](#app-toml-defaults)).
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Un nod nou care se alătură oricărei rețele pornește direct de la binarul v3.2.8; vedeți [Conectarea la Testnet](/getting-started/connecting-to-testnet) pentru state sync și peer-uri și [Rularea unui nod](/developer-guide/running-a-node#upgrades) pentru istoricul upgrade-urilor.
+Un nod nou nu are nevoie de acești pași: pornește de la versiunea pe care o numește manifestul rețelei sale (v3.2.9 pe mainnet, v3.2.10 pe testnet); vedeți [Conectarea la Testnet](/getting-started/connecting-to-testnet) pentru state sync și peer-uri și [Rularea unui nod](/developer-guide/running-a-node#upgrades) pentru istoricul upgrade-urilor.
 
 ## Limite și erori
 
@@ -137,7 +152,7 @@ Un nod nou care se alătură oricărei rețele pornește direct de la binarul v3
 | Eroare la pornire despre o bibliotecă partajată lipsă | `lib/` nu a fost copiat integral sau loader-ul nu indică spre el | Secțiunea 1 |
 | Avertisment că `memory_cache_size` a fost ridicat | Valoarea configurată este sub 256 MiB | Setați 256 sau mai mult |
 | Avertisment despre directorul de contracte | Codul contractelor este încă în vechea locație | Mutați-l în `<home>/wasm` când vă este convenabil |
-| `501` de la `/qorechain/svm/v1/params` | Nodul nu este pe v3.2.8 | Actualizați nodul ([secțiunea 8](#upgrade-from-v327)) |
+| `501` de la `/qorechain/svm/v1/params` | Nodul este mai vechi decât v3.2.8 | Actualizați nodul ([secțiunea 8](#upgrade-from-v327)) |
 
 ## Pagini conexe
 

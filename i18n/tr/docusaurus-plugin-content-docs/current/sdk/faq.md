@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Mainnet yayında mı?
 
 Evet. Mainnet **yayında** (zincir kimliği `qorechain-vladi`, 7 Haziran 2026'dan beri
-canlı) zincir sürümü v3.2.8'i çalıştırıyor (18 Kasım 2026'da 4.273.000 yüksekliğinde uygulandı, yönetişim önerisi 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); testnet 27 Ekim 2026'dan beri v3.2.6'yı 6 Kasım'dan itibaren v3.2.7'yi ve 12 Kasım 2026'dan beri v3.2.8'i çalıştırıyor (9.929.500 yüksekliği). Testnet hazır
+canlı) zincir sürümü v3.2.9'u çalıştırıyor (26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); testnet 24 Kasım 2026'dan beri v3.2.10 çalıştırıyor (10.654.800 yüksekliği; 27 Ekim'den itibaren v3.2.6, 6 Kasım'dan itibaren v3.2.7, 12 Kasım'dan itibaren v3.2.8 ve 20 Kasım'dan itibaren v3.2.9). Testnet hazır
 ayarı (`qorechain-diana`) da kullanılabilir durumda kalmaya devam eder. SDK 0.12.0'dan itibaren her iki hazır
 ayar da herkese açık uç noktaları varsayılan alır; ağı
 `createClient({ network: "mainnet" })` ile seçin ve `endpoints`'i yalnızca kendi düğümünüz için
@@ -56,7 +56,7 @@ npm i @qorechain/svm @solana/web3.js
 ## Bir precompile çağrısı "returned no data" / "feature not present" hatası veriyor
 
 QoreChain EVM precompile'ları düğüme derlenmiştir ancak **mainnet'te etkin
-değildir** ve testnet'te yalnızca üçü etkindir: yalnızca adresleri EVM modülünün
+değildir** ve testnet'te yalnızca bazıları etkindir: yalnızca adresleri EVM modülünün
 `active_static_precompiles` parametresinde listelenmiş olduğu yerlerde yanıt
 verirler. Bu liste mainnet'te boştur; testnet'te PQC doğrulama (`0x…0A01`), PQC
 anahtar durumu (`0x…0A02`) ve konsensüs parametreleri (`0x…0C01`) precompile'larını
@@ -72,8 +72,8 @@ alınması için her precompile çağrısını sarmalayın.
 ## `client.qor` çağrım -32601 ile başarısız oluyor
 
 `client.qor`, genel mainnet EVM uç noktasının sunmadığı `qor_` JSON-RPC ad
-alanını çağırır (mainnet v3.2.8 çalıştırır; oradaki `rpc_modules` yalnızca `eth`,
-`net`, `rpc`, `txpool` ve `web3` listeler). Testnet uç noktası onu v3.2.9'dan itibaren sunar. Bunun yerine bir REST rotası kullanın; örneğin
+alanını çağırır (29 Kasım 2026'da 26 `qor_` yönteminin tamamı için `-32601` döndürdü,
+testnet uç noktası ise 26 yöntemin tamamını sundu). Bunun yerine bir REST rotası kullanın; örneğin
 `client.rest.get(...)` üzerinden `GET /qorechain/pqc/v1/account/{address}` (PQC
 anahtar durumu) veya `GET /qorechain/burn/v1/stats`. Bkz.
 [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
@@ -155,8 +155,8 @@ serileştiriyordu ve zincirin tx kod çözücüsü bunu CheckTx aşamasında red
 ## SDK hangi zincir sürümleriyle çalışır?
 
 SDK **0.12.0**, zincir **v3.2.5** için istemci sürümüdür (mainnet'te 29 Ekim
-2026'dan beri, 3.906.833 yüksekliğinde; testnet'te 26 Ekim'den beri). Mainnet v3.2.8
-çalıştırır (18 Kasım'dan beri), testnet ise v3.2.8 (12 Kasım'dan beri; 6 Kasım'dan beri v3.2.7, 27 Ekim'den beri v3.2.6); imzalama biçimi
+2026'dan beri, 3.906.833 yüksekliğinde; testnet'te 26 Ekim'den beri). Mainnet v3.2.9
+çalıştırır (26 Kasım'dan beri; 18 Kasım'dan itibaren v3.2.8), testnet ise v3.2.10 (24 Kasım'dan beri; 20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6); imzalama biçimi
 v3.2.7'ye kadar değişmedi ve 0.12.0 v3.2.8'e karşı yeniden kontrol edilmedi (v3.2.8 için istemci 0.14.0'dır). 0.12.0'ın v3.2.7 eklemeleri (PQC çoklu imza kaydı, textual imza modu, APR, küme kimliği ve doğrulama anahtarı mesajları) için oluşturucuları yoktur (bunlar mainnet'te 12 Kasım 2026'dan beri vardır) ve imzalama yolu v3.2.7'ye karşı yeniden kontrol edilmedi; bunlar için CLI'yı kullanın. Hibrit işlemler için kesin gas kuralını,
 ML-KEM anahtar kayıt defteri oluşturucularını ve okumasını, soyut hesap okumalarını ve
 denetlenmiş yönetişim parametresi oluşturucularını ekler ([0.12.0'ın ekledikleri](/sdk/install#whats-new-0120) bölümüne bakın);
@@ -169,8 +169,8 @@ SDK **0.8.1 veya daha yenisi** de her iki ağda işlem
 yapar (v2 hibrit sign-bytes biçimi, kayıt, hibrit gönderimler ve EVM penceresi
 değişmeden çalışır), ancak bu oluşturucuların hiçbirine sahip değildir: bunlar için
 CLI'yı kullanın (bkz. [0.9.0 öncesi sürümler](/sdk/install#before-090)). İmzalama biçimi
-v3.2.4, v3.2.5 veya v3.2.6'da değişmedi. Mainnet ve testnet ikisi de v3.2.8 çalıştırır (testnet v3.2.5'i 26 Ekim 2026'da, v3.2.6'yı
-27 Ekim'de, v3.2.7'yi 6 Kasım'da ve v3.2.8'i 12 Kasım'da uyguladı; mainnet v3.2.5'i 29 Ekim'de, v3.2.6'yı 4 Kasım'da v3.2.7'yi 12 Kasım'da ve v3.2.8'i 18 Kasım'da uyguladı); SDK 0.10.0 ve 0.9.0 bunlarda çalışmaya devam eder ancak
+v3.2.4, v3.2.5 veya v3.2.6'da değişmedi. Mainnet v3.2.9, testnet ise v3.2.10 çalıştırır (testnet v3.2.5'i 26 Ekim 2026'da, v3.2.6'yı
+27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da ve v3.2.10'u 24 Kasım'da uyguladı; mainnet v3.2.5'i 29 Ekim'de, v3.2.6'yı 4 Kasım'da, v3.2.7'yi 12 Kasım'da, v3.2.8'i 18 Kasım'da ve v3.2.9'u 26 Kasım'da uyguladı); SDK 0.10.0 ve 0.9.0, v3.2.8'e kadarki yükseltmelerde çalışmaya devam etti ancak
 v3.2.5 eklerinin (ML-KEM anahtar kayıt defteri, kesin gas kuralı) oluşturucularına sahip değildir; bu sürümlerle CLI'yı kullanın veya 0.14.0'a yükseltin. 0.12.0, v3.2.5'e karşı oluşturuldu ve denetlendi.
 
 ## PQC anahtar kaydım reddedildi ama ücret alındı

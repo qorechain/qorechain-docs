@@ -12,13 +12,9 @@ La version **v3.2.9** permet à la ligne de commande Solana standard de dialogue
 Cette page conduit un développeur d'une machine vide jusqu'à un programme déployé et appelé sur le testnet : les nouveautés, les outils, la construction à la main de la preuve de clé, l'ouverture et la fermeture de la fenêtre, le financement d'une clé de déploiement, le déploiement avec `solana` ou `anchor`, l'appel du programme, la lecture du résultat, et un tableau des textes d'erreur réels.
 
 :::note Testnet uniquement, vérifié le 22 novembre 2026
-Tout ce qui suit s'exécute sur le testnet **`qorechain-diana`**, qui fonctionne en v3.2.9 depuis le 20 novembre 2026 (proposition de gouvernance 39, hauteur 10,424,000). La lane compatible Solana (SVM) y est ouverte depuis la proposition de gouvernance 37. **Rien de tout cela ne fonctionne sur le mainnet :** la lane SVM est désactivée sur `qorechain-vladi`, les appels inter-VM restent en pause et l'envoi de code de contrat CosmWasm reste réservé à la gouvernance. Construisez uniquement sur le testnet. Le QOR de test n'a aucune valeur. Utilisez des clés jetables.
+Tout ce qui suit s'exécute sur le testnet **`qorechain-diana`**. Il a reçu la v3.2.9 le 20 novembre 2026 (proposition de gouvernance 39, hauteur 10,424,000) et exécute la v3.2.10 depuis le 24 novembre 2026. La lane compatible Solana (SVM) y est ouverte depuis la proposition de gouvernance 37. **Rien de tout cela ne fonctionne sur le mainnet :** le mainnet exécute la v3.2.9 depuis le 26 novembre 2026, mais la lane SVM est désactivée sur `qorechain-vladi`, les appels inter-VM restent en pause et l'envoi de code de contrat CosmWasm reste réservé à la gouvernance. Construisez uniquement sur le testnet. Le QOR de test n'a aucune valeur. Utilisez des clés jetables.
 
 Les appels de lecture, le devis de frais, la route du nonce et l'exemple de preuve de clé de cette page ont été exécutés sur le testnet réel le 22 novembre 2026. Le flux complet (fenêtre, financement, déploiement, appel, mise à niveau, fermeture) a été exécuté avant la version sur un réseau de test local, avec `solana-cli` 4.0.2 et `anchor-cli` 1.2.2 non modifiés. Voir [Ce qui a été vérifié](#tested) pour la répartition exacte.
-:::
-
-:::caution La passerelle publique ne relaie pas encore les transactions
-Le 22 novembre 2026, `https://svm-testnet.qore.host` a répondu à chaque `sendTransaction` bien formé par `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. Les lectures fonctionnent, les devis de frais fonctionnent, les écritures sont refusées tant que les opérateurs de cette passerelle n'ont pas défini de compte relayeur. Les étapes jusqu'à la fenêtre incluse n'ont pas besoin de passerelle. Pour les étapes qui envoient, voir [Envoyer sans la passerelle publique](#relay) et revérifiez le point d'accès avant de commencer : exécutez la commande de l'[Étape 1](#step-config), puis un `solana transfer` comme à l'[Étape 6](#step-fund).
 :::
 
 ## Nouveautés de la v3.2.9 pour la SVM {#whats-new}
@@ -63,6 +59,7 @@ Règles qui découlent de la conception :
 * Il vous faut une **clé post-quantique enregistrée** avant de pouvoir ouvrir une fenêtre.
 * **Une clé Solana n'autorise qu'un compte à la fois.** Rouvrir une fenêtre remplace l'ancienne et libère sa clé.
 * **Changer ou migrer votre clé post-quantique met fin à la fenêtre.**
+* **Les appels depuis l'EVM ont besoin d'un budget de pont.** Depuis la v3.2.10 sur le testnet, un compte EVM qui appelle un programme SVM via `0x0901` a besoin d'une fenêtre SVM qui admet le programme et dispose d'un budget de pont, en plus d'une fenêtre EVM. Une fenêtre ouverte sans budget de pont n'en a pas. Voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm).
 * Outre le solde natif, la limite de valeur compte aussi le QOR que votre signature contrôle ailleurs : comptes dérivés du vôtre avec une graine, comptes de jetons que vous pouvez fermer, tables de consultation et comptes de chargeur dont vous êtes l'autorité. Dépensé ou remis à quelqu'un d'autre, il est compté. Une clé de fenêtre ne peut jamais sortir l'adresse propre de votre compte de l'état du portefeuille.
 * Lire `getBalance` ou `getAccountInfo` pour la clé de fenêtre affiche votre solde natif tant que la fenêtre est ouverte.
 
@@ -149,7 +146,7 @@ Il vous faut un terminal sous macOS ou Linux, environ 10 QOR de test, et ces out
 | Anchor (facultatif) | `anchor build`, `anchor deploy` | `anchor-cli` 1.2.2 |
 | Node.js 18 ou ultérieur | Le script de preuve de clé et le script d'appel | tout LTS actuel |
 | `@solana/web3.js` 1.x | Appeler le programme | 1.99 |
-| `qorechaind` v3.2.9 | Enregistrer votre clé post-quantique, ouvrir et fermer la fenêtre | le binaire de la version, voir ci-dessous |
+| `qorechaind` v3.2.9 ou ultérieure | Enregistrer votre clé post-quantique, ouvrir et fermer la fenêtre | le binaire de la version, voir ci-dessous |
 
 Vérifiez ce que vous avez :
 
@@ -160,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**À propos de `qorechaind`.** Ouvrir une fenêtre est un message Native qui exige votre signature ML-DSA-87, et la commande `tx pqc open-svm-window` fait partie de la v3.2.9. Le 22 novembre 2026, le manifeste de version du testnet (`https://download.qore.host/testnet/latest.json`) listait encore la version 3.2.8 : le bundle v3.2.9 est donc celui nommé dans le texte de la proposition de gouvernance 39 (`GET https://api-testnet.qore.host/cosmos/gov/v1/proposals/39`). Le binaire de la version est construit pour Linux ; il n'existe pas de binaire macOS empaqueté. Un assistant du SDK pour la fenêtre n'est pas encore publié. Tout le reste de ce guide n'a besoin d'aucun nœud.
+**À propos de `qorechaind`.** Ouvrir une fenêtre est un message Native qui exige votre signature ML-DSA-87, et la commande `tx pqc open-svm-window` fait partie de la v3.2.9 et des versions ultérieures. Prenez le bundle nommé dans le manifeste de version du testnet (`https://download.qore.host/testnet/latest.json`), qui indique la version 3.2.10 (lu le 29 novembre 2026). Le binaire de la version est construit pour Linux ; il n'existe pas de binaire macOS empaqueté. Un assistant du SDK pour la fenêtre n'est pas encore publié. Tout le reste de ce guide n'a besoin d'aucun nœud.
 
 Il vous faut aussi un compte QoreChain avec du QOR de test (obtenez-en auprès du [faucet](/dashboard/faucet)) et une clé post-quantique enregistrée. Si ce n'est pas fait, suivez d'abord [Enregistrer votre clé](/developer-guide/post-quantum-signing#pqc-key-registration). Les commandes ci-dessous appellent la clé du compte `mykey` et sa clé post-quantique `mykey-mldsa`.
 
@@ -367,7 +364,7 @@ qsol balance <DEPLOYER_PUBKEY>
 
 La première ligne montre votre solde Native tel que la clé de fenêtre le voit (en « SOL » : lisez QOR). La deuxième envoie 5 QOR ; l'option `--keypair` fait de la clé de fenêtre le signataire pour cette seule commande, et `--allow-unfunded-recipient` est nécessaire parce que le déployeur ne détient encore rien. La troisième devrait montrer `5 SOL`, soit 5 QOR. Le transfert coûte 5.045 QOR à votre compte en tout : les 5 QOR plus les 0.045 QOR de frais de base, et les compteurs de la fenêtre (`used_txs` 1, `used_value` 5,045,000) le montrent.
 
-Si l'opération est refusée avec `this node relays no Solana transactions`, voir [Envoyer sans la passerelle publique](#relay).
+Pour envoyer sans la passerelle publique, voir [Envoyer sans la passerelle publique](#relay).
 
 ### Étape 7 : construire un petit programme {#step-build}
 
@@ -542,7 +539,7 @@ Pour ouvrir une nouvelle fenêtre pour la même clé, refaites l'Étape 4 : le n
 
 ## Envoyer sans la passerelle publique {#relay}
 
-La passerelle publique `svm-testnet.qore.host` a refusé de relayer le 22 novembre 2026 (voir l'encadré en haut). Il y a deux façons d'envoyer en attendant qu'elle relaie.
+Il y a deux façons d'envoyer une transaction Solana sans la passerelle publique.
 
 **Une transaction isolée par la ligne de commande.** Tout compte natif qui détient du QOR et possède une clé post-quantique enregistrée peut porter une transaction Solana que vous avez signée. Construisez et signez d'abord la transaction Solana, par exemple avec web3.js, et affichez-la en base64 (`tx.serialize().toString("base64")`). Une transaction est valide environ 3,5 minutes après le blockhash qu'elle utilise. Puis :
 
@@ -559,7 +556,7 @@ Mesuré sur le testnet : un simple transfert relayé ainsi a utilisé 327 570 de
 
 Le compte de `--from` est le relayeur. Il signe le porteur et paie son gas, et le payeur de frais Solana le rembourse. Le relayeur n'acquiert aucune autorité sur la transaction Solana. Les frais du porteur doivent être couverts par ce que paie la transaction Solana : 45,000 uqor pour une signature. C'est praticable pour un transfert ou un appel, pas pour le déploiement de nombreuses transactions d'écriture. Cette voie n'a pas été exécutée sur le testnet réel pour cette page.
 
-**Votre propre passerelle.** Un nœud qui suit le testnet et exécute le binaire v3.2.9 sert le JSON-RPC Solana sur le port 8899 et relaie quand la section `[svm-rpc]` de son `app.toml` nomme un relayeur : `relayer-key` (un compte financé du trousseau du nœud, ou plusieurs séparés par des virgules), `relayer-pqc-key` (leurs clés ML-DSA-87 dans le dossier `pqc` du nœud) et `relayer-keyring-backend`. Avec `relayer-key` vide, `sendTransaction` est refusé, comme sur le point d'accès public aujourd'hui. Laissez `relayer-fee` vide : le relayeur fixe alors le prix de chaque porteur d'après ce que paie la transaction Solana, et n'est donc jamais perdant. Copiez tout le dossier `lib/` du bundle de la version. Cette configuration n'a pas été exécutée pour cette page ; voir [Exécuter un nœud](/developer-guide/running-a-node) pour le nœud lui-même.
+**Votre propre passerelle.** Un nœud qui suit le testnet et exécute sa version actuelle (v3.2.10) sert le JSON-RPC Solana sur le port 8899 et relaie quand la section `[svm-rpc]` de son `app.toml` nomme un relayeur : `relayer-key` (un compte financé du trousseau du nœud, ou plusieurs séparés par des virgules), `relayer-pqc-key` (leurs clés ML-DSA-87 dans le dossier `pqc` du nœud) et `relayer-keyring-backend`. Avec `relayer-key` vide, `sendTransaction` est refusé. Laissez `relayer-fee` vide : le relayeur fixe alors le prix de chaque porteur d'après ce que paie la transaction Solana, et n'est donc jamais perdant. Copiez tout le dossier `lib/` du bundle de la version. Cette configuration n'a pas été exécutée pour cette page ; voir [Exécuter un nœud](/developer-guide/running-a-node) pour le nœud lui-même.
 
 ## Limites à prévoir {#limits}
 
@@ -578,7 +575,7 @@ Les textes marqués « live » ont été vus sur le testnet réel le 22 novembre
 
 | Ce que vous voyez | Ce que cela signifie | Que faire |
 | ----------------- | -------------------- | --------- |
-| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (code JSON-RPC `-32603`, live) | La passerelle n'a pas de compte relayeur | Utilisez [votre propre passerelle ou le relais en ligne de commande](#relay), ou attendez les opérateurs |
+| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (code JSON-RPC `-32603`) | La passerelle n'a pas de compte relayeur | Utilisez [votre propre passerelle ou le relais en ligne de commande](#relay) |
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (live, venant de `solana`) | La clé ne détient rien. Lisez SOL comme QOR | Ouvrez la fenêtre et financez la clé, ou ouvrez la fenêtre et utilisez la clé de fenêtre comme signataire |
 | Simulation `InsufficientFundsForFee`, journal `fee payer ... has no account: insufficient fee` (live) | Même cause, vue depuis une simulation | Même correction |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (code `-32602`, live) | Les octets ne sont pas une transaction Solana signée | Envoyez la transaction filaire signée complète, en base64 ou base58 |
@@ -616,14 +613,13 @@ Les textes marqués « live » ont été vus sur le testnet réel le 22 novembre
 | Script de preuve de clé de l'Étape 4 contre l'exemple publié | route du testnet réel, 22 novembre 2026 | signature identique à celle du tableau |
 | Construction du programme avec `cargo build-sbf` (4.0.0, platform tools v1.53) | machine locale, 22 novembre 2026 | `hello.so` de 18,896 octets |
 | Estimation du coût de `solana program deploy` depuis une clé non financée | testnet réel, 22 novembre 2026 | refusé côté client avec dépense de 0.133 QOR et frais de 1.035 QOR |
-| `sendTransaction` d'un transfert bien formé | testnet réel, 22 novembre 2026 | refusé : `this node relays no Solana transactions` |
 | Mise à niveau websocket sur le point d'accès public | testnet réel, 22 novembre 2026 | HTTP 405 |
 | Ouverture de fenêtre, `solana transfer` depuis la clé de fenêtre, déploiement, appel, mise à niveau, changement d'autorité, extension, fermeture, `anchor deploy` et mise à niveau | réseau de test local avant la version, `solana-cli` 4.0.2, `anchor-cli` 1.2.2, `@solana/web3.js` 1.99 | réussi |
-| Les mêmes étapes sur le testnet réel | non exécutées : la passerelle publique n'a rien relayé le 22 novembre 2026, et aucun QOR de test n'a été dépensé pour cette page | non exécuté |
+| Les mêmes étapes sur le testnet réel | non exécutées : aucun QOR de test n'a été dépensé pour cette page | non exécuté |
 
 ## Mainnet {#mainnet}
 
-Le mainnet fonctionne avec une version qui ne contient rien de tout cela : la lane SVM y est désactivée, ses points d'accès SVM publics sont en lecture seule, les appels inter-VM restent en pause et l'envoi de contrats reste réservé à la gouvernance. N'ouvrez pas de fenêtres, ne déployez pas et n'envoyez pas de transactions Solana sur le mainnet ; planifiez uniquement sur le testnet.
+Le mainnet exécute la v3.2.9 depuis le 26 novembre 2026, mais rien de tout cela ne peut y être utilisé : la lane SVM est désactivée, ses points d'accès SVM publics sont en lecture seule, les appels inter-VM restent en pause et l'envoi de contrats reste réservé à la gouvernance. N'ouvrez pas de fenêtres, ne déployez pas et n'envoyez pas de transactions Solana sur le mainnet ; planifiez uniquement sur le testnet.
 
 ## Voir aussi {#see-also}
 
@@ -632,5 +628,5 @@ Le mainnet fonctionne avec une version qui ne contient rien de tout cela : la la
 * [JSON-RPC compatible Solana](/api-reference/json-rpc-solana-compatible) : la liste des méthodes.
 * [Signature post-quantique](/developer-guide/post-quantum-signing) : enregistrer et utiliser votre clé ML-DSA-87.
 * [Référence de la fenêtre d'autorisation EVM](/developer-guide/evm-window-reference) : la même idée pour les clés de style Ethereum.
-* [Interopérabilité inter-VM](/developer-guide/cross-vm-interoperability) : appels entre SVM, EVM et QoreChain Native.
+* [Interopérabilité inter-VM](/developer-guide/cross-vm-interoperability#who-can-call-what) : les appels inter-VM qui existent, y compris les appels vers la SVM.
 * [Historique des versions](/appendix/version-history#v329) : ce que la v3.2.9 a changé.

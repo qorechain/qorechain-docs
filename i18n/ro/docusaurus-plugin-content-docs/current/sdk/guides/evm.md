@@ -236,8 +236,8 @@ punct de intrare ERC-4337), `stakingValidators` (validatori `qorvaloper1...` că
 fereastra poate delega sau redelega prin precompile-ul de staking) și `ibcReceivers`
 (destinatari ICS-20, fiecare scris `"<channel>/<receiver>"`). Constructorul verifică
 formatul și refuză duplicatele înainte de orice semnare. Setați-le doar pe o rețea care
-rulează v3.2.8: un nod sub această versiune refuză mesajul.
-`fetchEvmWindow` nu returnează aceste trei liste, iar ruta REST a ferestrei nu le returnează nici ea în v3.2.8: păstrați valorile cu care ați deschis fereastra. Un apel de această
+rulează v3.2.8 sau ulterior (ambele rulează): un nod sub această versiune refuză mesajul.
+`fetchEvmWindow` nu returnează aceste trei liste. Ruta REST a ferestrei nu le returna în v3.2.8; începând cu v3.2.9, interogarea ferestrei din lanț le returnează (verificat pe mainnet la 29 noiembrie 2026, vezi [cele trei liste de domeniu din interogare](/developer-guide/evm-window-reference#window-query-lists)). Un apel de această
 formă (cu toate cele trei liste setate) a fost rulat pe
 testnet pe 12 noiembrie 2026 cu SDK 0.14.0 și a reușit cu cod 0 (195.233 gaz folosit); citirea
 înapoi prin REST a listat `allowed_targets` și nu a returnat celelalte două liste:
@@ -309,12 +309,12 @@ QoreChain definește precompile apelabile din contracte la adrese fixe. Spațiul
 `precompiles` oferă legături tipizate, iar adresele și ABI-urile sunt
 exportate.
 
-> **Inactive pe mainnet; trei pe testnet.** Precompilele QoreChain sunt compilate
+> **Inactive pe mainnet; patru pe testnet.** Precompilele QoreChain sunt compilate
 > în nod, dar niciuna nu este activată pe mainnet (`qorechain-vladi`). Pe testnet
 > (`qorechain-diana`), lista `active_static_precompiles` conține `0x…0A01`
 > (verificare PQC), `0x…0A02` (starea cheii PQC) și `0x…0C01` (parametrii de
-> consens), verificat la 27 octombrie 2026; perechea AI (`0x…0B01`, `0x…0B02`) nu este activă pe niciuna dintre rețele, iar
-> puntea cross-VM (`0x…0901`) nu era activă pe niciuna pe 27 octombrie (lista testnet-ului o conținea și pe ea din 4 noiembrie și tot o conținea pe 7 noiembrie 2026; pe testnet este activă cu o listă de permisiuni și a fost testat un `eth_call` doar-citire pe 7 noiembrie 2026; lista mainnet-ului este goală). Un apel către
+> consens), verificat la 27 octombrie 2026; perechea AI (`0x…0B01`, `0x…0B02`) nu este activă pe niciuna dintre rețele. Puntea
+> cross-VM (`0x…0901`) este activă pe testnet cu o listă de permisiuni (nu era în listă pe 27 octombrie; a fost din 4 noiembrie) și nu este activă pe mainnet. Un apel către
 > o adresă inactivă returnează date goale, deci acele helpere aruncă eroare. Vezi
 > [Precompile EVM: Starea rețelei](/developer-guide/evm-precompiles#network-status).
 
@@ -349,8 +349,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 ABI-urile precompilelor sunt exportate ca `IQORE_PQC_ABI`, `IQORE_AI_ABI` și
 `IQORE_CONSENSUS_ABI`.
 
-> Acolo unde o precompilă nu este activă (mainnet: toate; testnet: perechea AI și
-> puntea cross-VM), sau pe un
+> Acolo unde o precompilă nu este activă (mainnet: toate; testnet: dintre cele de
+> mai sus, perechea AI), sau pe un
 > nod fără precompilele QoreChain, aceste apeluri aruncă o eroare „feature not
 > present”. Tratează acest lucru per apel.
 

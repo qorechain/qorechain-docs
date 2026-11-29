@@ -10,7 +10,7 @@ sidebar_position: 7
 Bir Ethereum işlemi yalnızca bir secp256k1 imzası taşır, başka hiçbir şey taşımaz; bu yüzden QoreChain'in diğer tüm işlemlerden istediği kuantum sonrası (ML-DSA-87) imzayı taşıyamaz. **EVM yetkilendirme penceresi** bu boşluğu kapatır. Hesap önce kuantum sonrası anahtarıyla imzalanmış **olan** bir QoreChain Native mesajıyla sınırlı bir pencere açar; EVM hattı da hesabın sıradan MetaMask, ethers.js, Hardhat veya Foundry işlemlerini yalnızca pencere onları kapsadığı sürece kabul eder. Bu sayfa, bir pencerenin **v3.2.8** sürümünde nasıl davrandığının eksiksiz başvurusudur.
 
 :::note v3.2.8 nerede çalışır
-**`qorechain-vladi`** ana ağı 18 Kasım 2026'dan beri **v3.2.8** çalıştırır (yönetişim önerisi 17, yükseklik 4.273.000); **`qorechain-diana`** test ağı v3.2.8'i 12 Kasım 2026'dan beri çalıştırdı ve 20 Kasım 2026'dan beri v3.2.9 çalıştırır. Aşağıda "v3.2.8" olarak işaretlenen seçenekler ve kurallar her ikisinde de geçerlidir; "v3.2.9" olarak işaretlenen sorgu listeleri yalnızca test ağındadır. v3.2.8'in altındaki bir düğüm, yeni listeleri ayarlayan bir pencere mesajını reddeder. Bu sayfadaki denetimler ve test çalıştırmaları test ağında yapıldı.
+**`qorechain-vladi`** ana ağı 26 Kasım 2026'dan beri **v3.2.9** çalıştırır (yönetişim önerisi 18, yükseklik 4.420.000); **`qorechain-diana`** test ağı 24 Kasım 2026'dan beri **v3.2.10** çalıştırır. Aşağıda "v3.2.8" olarak işaretlenen seçenekler ve kurallar her ikisinde de geçerlidir; "v3.2.9" olarak işaretlenen sorgu listeleri de öyle. v3.2.8'in altındaki bir düğüm, yeni listeleri ayarlayan bir pencere mesajını reddeder. Bu sayfadaki denetimler ve test çalıştırmaları test ağında yapıldı.
 :::
 
 ## Neden önemli {#why}
@@ -86,7 +86,7 @@ curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_window/<qor1-address>
 
 Penceresi olmayan bir hesap, `found: false` ile HTTP 200 yanıtı verir; bu yüzden rotayı yoklamak güvenlidir. Her sayı bir JSON dizesidir. Saklanmış bir pencere süresi dolmuş veya tükenmiş olabilir: `live`, pencerenin geçerli yükseklikte hâlâ en az bir sıfır değerli işlem daha kabul edip etmeyeceğini söyler.
 
-### Sorgudaki üç kapsam listesi (test ağı, v3.2.9) {#window-query-lists}
+### Sorgudaki üç kapsam listesi (v3.2.9) {#window-query-lists}
 
 v3.2.9'dan itibaren pencere sorgusu, yalnızca `allowed_targets` değil, pencerenin açıldığı kapsamın tamamını döndürür. Yanıtta üç alan daha vardır; hepsi dize listesidir:
 
@@ -96,13 +96,13 @@ v3.2.9'dan itibaren pencere sorgusu, yalnızca `allowed_targets` değil, pencere
 | `staking_validators` | 15 | Pencerenin delege etmeye veya yeniden delege etmeye izin verdiği `qorvaloper1...` doğrulayıcıları |
 | `ibc_receivers` | 16 | Yerel QOR IBC transferinin gidebileceği `<channel>/<receiver>` hedefleri |
 
-Boş bir liste, pencerenin o listeden hiçbiri olmadan açıldığı anlamına gelir; bu da o türden eylemi reddeder. Böylece bir pencerenin neye izin verdiğini, onu açarken kullandığınız değerleri saklamadan geri okuyabilirsiniz. Bu yalnızca test ağında çalışır: ana ağ v3.2.8 çalıştırır ve pencere sorgusu bu üç alanı döndürmez. 22 Kasım 2026'da test ağı REST'ine karşı kontrol edildi: penceresi olmayan bir adres `found: false` ile yanıt verdi; `allowed_targets`, `validators`, `staking_validators` ve `ibc_receivers` hepsi boş liste olarak mevcuttu. Boş olmayan listelere sahip bir pencere bu sayfa için geri okunmadı.
+Boş bir liste, pencerenin o listeden hiçbiri olmadan açıldığı anlamına gelir; bu da o türden eylemi reddeder. Böylece bir pencerenin neye izin verdiğini, onu açarken kullandığınız değerleri saklamadan geri okuyabilirsiniz. Her iki ağ da bunları döndüren bir sürüm çalıştırır: ana ağda 29 Kasım 2026'da kontrol edildiğinde sorgu `validators`, `staking_validators` ve `ibc_receivers` döndürdü. 22 Kasım 2026'da test ağı REST'ine karşı kontrol edildi: penceresi olmayan bir adres `found: false` ile yanıt verdi; `allowed_targets`, `validators`, `staking_validators` ve `ibc_receivers` hepsi boş liste olarak mevcuttu. Boş olmayan listelere sahip bir pencere bu sayfa için geri okunmadı.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_window/<qor1-address>
 ```
 
-Yanıtta üç alan adını görmelisiniz. Eksiklerse eriştiğiniz düğüm v3.2.9'dan eskidir (örneğin ana ağ uç noktası).
+Yanıtta üç alan adını görmelisiniz. Eksiklerse eriştiğiniz düğüm v3.2.9'dan eskidir.
 
 ### TypeScript {#typescript}
 
@@ -151,7 +151,7 @@ console.log(w.live, w.remainingBlocks, w.remainingTxs, w.remainingValue);
 await tx.signAndBroadcast([closeEvmWindowMsg(account.address)], "auto");
 ```
 
-`openEvmWindowMsg`, herhangi bir şey imzalanmadan önce sınırları ve liste biçimlerini denetler; bu yüzden bir hata, reddedilmiş bir işleme mal olmak yerine yerelde başarısız olur. `MAX_EVM_WINDOW_BLOCKS` ve `MAX_EVM_WINDOW_TXS` sınırları dışa aktarır. Geri okuma (`fetchEvmWindow`) sınırları, sayaçları ve v3.2.3 kapsamını (`nativeOnly`, `allowedTargets`) döndürür; `validators` (sözleşme adresleri), `stakingValidators` (`qorvaloper1...`) ve `ibcReceivers` (`"<channel>/<receiver>"`) v3.2.8 listelerini taşıyan SDK 0.14.0'dan itibaren oluşturucu tarafından kabul edilir; geri okuma bunları döndürmez, v3.2.8'deki REST pencere rotası da döndürmez (test ağı bunları v3.2.9'dan itibaren döndürür, bkz. [sorgudaki üç kapsam listesi](#window-query-lists)), bu yüzden bir v3.2.8 ağını okurken pencereyi açtığınız değerleri saklayın. Üç listeyi yalnızca v3.2.8 çalıştıran bir ağ için ayarlayın: bunun altındaki bir düğüm, onları ayarlayan bir pencere mesajını reddeder. Hibrit imzalı bir `connectTx` ile kuantum sonrası anahtar önceden kayıtlı olmalıdır.
+`openEvmWindowMsg`, herhangi bir şey imzalanmadan önce sınırları ve liste biçimlerini denetler; bu yüzden bir hata, reddedilmiş bir işleme mal olmak yerine yerelde başarısız olur. `MAX_EVM_WINDOW_BLOCKS` ve `MAX_EVM_WINDOW_TXS` sınırları dışa aktarır. Geri okuma (`fetchEvmWindow`) sınırları, sayaçları ve v3.2.3 kapsamını (`nativeOnly`, `allowedTargets`) döndürür; `validators` (sözleşme adresleri), `stakingValidators` (`qorvaloper1...`) ve `ibcReceivers` (`"<channel>/<receiver>"`) v3.2.8 listelerini taşıyan SDK 0.14.0'dan itibaren oluşturucu tarafından kabul edilir; geri okuma bunları döndürmez, v3.2.8'deki REST pencere rotası da döndürmez (düğümler bunları v3.2.9'dan itibaren döndürür, bkz. [sorgudaki üç kapsam listesi](#window-query-lists)), bu yüzden v3.2.9'dan eski bir düğümü okurken pencereyi açtığınız değerleri saklayın. Üç listeyi yalnızca v3.2.8 veya sonrasını çalıştıran bir ağ için ayarlayın: bunun altındaki bir düğüm, onları ayarlayan bir pencere mesajını reddeder. Hibrit imzalı bir `connectTx` ile kuantum sonrası anahtar önceden kayıtlı olmalıdır.
 
 ### Test ağında denendi {#tested}
 
@@ -164,7 +164,7 @@ await tx.signAndBroadcast([closeEvmWindowMsg(account.address)], "auto");
 | `nativeOnly: true` ile yeniden açma | kod 0, 187,803 gaz kullanıldı. Yeni pencere eskisinin yerini aldı: `native_only: true`, yeni bir `opened_height` |
 | Kapatma | kod 0, 170,468 gaz kullanıldı. Geri okuma: `found: false` |
 
-Aynı gün SDK 0.14.0 ile, `allowedTargets` (izin verilen bir hedef adresi), `stakingValidators` (bir doğrulayıcı operatör adresi) ve `ibcReceivers` (bir `channel-0/...` çifti) ile açılan bir pencere kod 0 ve 195,233 gaz kullanımıyla başarılı oldu. REST geri okuması `allowed_targets` değerini listeledi ve `found: true`, `live: true` döndürdü; v3.2.8'de `validators`, `staking_validators` veya `ibc_receivers` listelerini döndürmedi (test ağında v3.2.9'dan itibaren döndürür, bkz. [sorgudaki üç kapsam listesi](#window-query-lists)), bu yüzden bir v3.2.8 ağında pencereyi açtığınız değerleri saklayın.
+Aynı gün SDK 0.14.0 ile, `allowedTargets` (izin verilen bir hedef adresi), `stakingValidators` (bir doğrulayıcı operatör adresi) ve `ibcReceivers` (bir `channel-0/...` çifti) ile açılan bir pencere kod 0 ve 195,233 gaz kullanımıyla başarılı oldu. REST geri okuması `allowed_targets` değerini listeledi ve `found: true`, `live: true` döndürdü; v3.2.8'de `validators`, `staking_validators` veya `ibc_receivers` listelerini döndürmedi (v3.2.9'dan itibaren döndürür, bkz. [sorgudaki üç kapsam listesi](#window-query-lists)), bu yüzden bundan eski bir düğüme karşı pencereyi açtığınız değerleri saklayın.
 
 `fetchEvmWindow` aynı alanları camel case biçiminde döndürdü (`openedHeight`, `remainingBlocks`, `nativeOnly`, `allowedTargets`). Açma ve kapatma hibrit imzalı Cosmos işlemleridir; bu yüzden bir hesabın gönderdiği ilk işlem için önce anahtarının kaydedilmesi gerekir.
 
@@ -327,7 +327,7 @@ Test ağı 12 Kasım 2026'da `tx_max_gas` **30000000** ve `precompile_input_max_
 | Pencere `max_txs` | 1,000 | Bir penceredeki en fazla işlem |
 | Liste girdileri | liste başına 16 | `allowed_targets`, `validators`, `staking_validators`, `ibc_receivers` |
 
-Yanıt ayrıca yönetişimin belirlediği değerleri içeren bir `limits` nesnesi taşır; yürürlükteki değerler olan üst düzey `tx_max_gas` ve `precompile_input_max_bytes` değerlerini okuyun. Rota v3.2.8'den itibaren sunulur ve her iki ağ da v3.2.8 çalıştırır. Herkese açık ana ağ, v3.2.8'i uygulamadan önce, 12 Kasım 2026'da `501 Not Implemented` yanıtı verdi; 19 Kasım 2026'da `tx_max_gas` `30000000` ve `precompile_input_max_bytes` `16384` ile `200` yanıtı verdi.
+Yanıt ayrıca yönetişimin belirlediği değerleri içeren bir `limits` nesnesi taşır; yürürlükteki değerler olan üst düzey `tx_max_gas` ve `precompile_input_max_bytes` değerlerini okuyun. Rota v3.2.8'den itibaren sunulur, dolayısıyla her iki ağ da onu sunar. Herkese açık ana ağ, v3.2.8'i uygulamadan önce, 12 Kasım 2026'da `501 Not Implemented` yanıtı verdi; 19 Kasım 2026'da `tx_max_gas` `30000000` ve `precompile_input_max_bytes` `16384` ile `200` yanıtı verdi.
 
 Normal bir gaz fiyatında açılan bir pencere de azami ücreti sayar: 100 gwei ücret tavanında 30,000,000 gaz limiti, bir işlem için `max_value` hesabına 3 QOR sayar.
 

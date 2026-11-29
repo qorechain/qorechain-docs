@@ -124,7 +124,8 @@ taklit edilebilir.
   sınırlı bir EVM yetkilendirme penceresi açabilir (bitiş yüksekliği, en fazla
   işlem, en fazla değer). Bkz.
   [EVM cüzdanları: yetkilendirme penceresi](/qoresign/guides/evm-quantum-ready).
-- SVM hattı: ağda henüz açık değil.
+- SVM hattı: bu belirtimin kapsamında değildir. Ağda hat ana ağda
+  kapalı, test ağında açıktır.
 
 ## Test vektörleri {#test-vectors}
 

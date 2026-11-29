@@ -56,20 +56,21 @@ if (!preflight.safe) {
 프리컴파일(`0x…0B01`의 `aiRiskScore`, `0x…0B02`의 `aiAnomalyCheck`)로
 *체인 내부에서* 실행되도록 설계되었습니다. 해당 프리컴파일이 활성화되기 전까지
 위의 헬퍼는 퍼블릭 네트워크에서 오류를 발생시킵니다
-(`returned no data ("0x")`. 테스트넷에서 활성화된 세 프리컴파일은 PQC와 컨센서스용이며 이것들이 아닙니다). [AI 사전 검사](/sdk/guides/ai-preflight)를
+(`returned no data ("0x")`. 테스트넷의 활성 프리컴파일에는 이 두 가지가 포함되지 않습니다). [AI 사전 검사](/sdk/guides/ai-preflight)를
 참조하세요.
 
 ---
 
-## 2. 통합 크로스 VM 호출 — 하나의 계정, 세 개의 VM, 하나의 트랜잭션
+## 2. 하나의 SDK 인터페이스에서 크로스 VM 호출
 
-**어떤 VM의 컨트랙트든 호출하고, 세 VM 전체에 걸친 호출을 원자적으로
-배치하세요.**
+**한 VM에서 다른 VM으로의 호출을 구성하고, 여러 개를 하나의 트랜잭션에 담으세요.**
 
 QoreChain은 QoreChain Native, EVM, SVM 컨트랙트를 네이티브 크로스 VM 브리지와 함께
-같은 체인에서 실행합니다. SDK는 이들 중 어느 것이든 호출할 수 있는 하나의
-인터페이스를 제공합니다 — 그리고 여러 크로스 VM 호출을 한 번의 서명으로
-하나의 원자적 트랜잭션에 담을 수 있습니다.
+같은 체인에서 실행합니다. SDK는 `MsgCrossVMCall`을 위한 하나의 인터페이스를 제공하며
+이러한 호출 여러 개를 한 번 서명하는 하나의 트랜잭션에 담을 수 있습니다. 모든 방향이
+존재하는 것은 아닙니다. 테스트넷에서 허용되는 방향은
+[누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)에
+나열되어 있으며, 메인넷에서는 크로스 VM 호출을 할 수 없습니다.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -84,20 +85,21 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **이것이 특별한 이유:** QoreChain은 세 개의 공존 VM을 네이티브 브리지
-모듈(`crossvm`, 그리고 활성화되면 `CrossVMBridge` 프리컴파일, 메인넷에서는 활성화되어 있지 않으며 테스트넷에서는 허용 목록과 함께 활성화되어 있으며 2026년 11월 7일 `eth_call`로 테스트함)과 함께
-실행하므로, 하나의 SDK 인터페이스로 세 VM 모두를 다룰 수 있습니다. 단일 VM
-체인에는 감쌀 만한 대응물이 없습니다. 현재 호출의 도달 범위는 대상 레인에
-의해 제한됩니다. `MsgCrossVMCall`은 메인넷에서 꺼져 있고, SVM 레인은
-꺼져 있으며, QoreChain Native 업로드와 인스턴스화는 허가제입니다(테스트넷에서는 인스턴스화가 열려 있음).
+모듈(`crossvm`, 그리고 메인넷에서는 활성화되어 있지 않고 테스트넷에서는 허용 목록과 함께
+활성화된 `CrossVMBridge` 프리컴파일)과 함께 실행하므로, 하나의 SDK 인터페이스가 이 브리지를
+다룹니다. 현재 호출의 도달 범위는 네트워크, 호출자, 대상에 따라 달라집니다. 메인넷에서는
+`MsgCrossVMCall`이 꺼져 있고, SVM 레인은 닫혀 있으며, 프리컴파일은 활성화되어 있지 않습니다.
+테스트넷에서는 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를
+따르세요. QoreChain Native 업로드와 인스턴스화는 허가제입니다(테스트넷에서는 인스턴스화가
+열려 있음).
 [크로스 VM 호출](/sdk/guides/cross-vm)을 참조하세요.
 
 ---
@@ -147,8 +149,8 @@ import { PqcStatusBadge } from "@qorechain/react";
 ## 4. 통합 eth 네이티브 계정 — 하나의 키, 세 개의 주소, 하나의 잔액
 
 **하나의 `eth_secp256k1` 키가 세 레인 모두에서 하나의 20바이트
-아이덴티티입니다.** (SDK 0.6.0, 체인 v3.1.83.) SVM 트랜잭션 레인은 현재
-네트워크 전체에서 비활성화되어 있고, EVM 레인에는
+아이덴티티입니다.** (SDK 0.6.0, 체인 v3.1.83.) SVM 트랜잭션 레인은 메인넷에서
+닫혀 있고 테스트넷에서는 열려 있으며, EVM 레인에는
 [승인 창](/sdk/guides/evm#evm-window)이 필요합니다. 공유 잔액과 주소 매핑은
 이와 무관하게 유지됩니다.
 
@@ -160,7 +162,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **고유한 이유:** 다른 곳의 멀티 VM 구성에서는 각 런타임이 자체 계정

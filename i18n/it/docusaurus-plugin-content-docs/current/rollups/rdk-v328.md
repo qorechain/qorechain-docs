@@ -11,7 +11,7 @@ La release v3.2.8 di QoreChain cambia il modo in cui i rollup si regolano (settl
 
 :::note Attiva su entrambe le reti
 
-La v3.2.8 gira sulla testnet pubblica `qorechain-diana` dal 12 novembre 2026 e sulla mainnet `qorechain-vladi` dal 18 novembre 2026 (proposta di governance 17, altezza 4.273.000). Gli esempi sono stati eseguiti sulla testnet.
+La v3.2.8 è arrivata sulla testnet pubblica `qorechain-diana` il 12 novembre 2026 e sulla mainnet `qorechain-vladi` il 18 novembre 2026 (proposta di governance 17, altezza 4.273.000); entrambe le reti eseguono ora release successive. Gli esempi sono stati eseguiti sulla testnet.
 
 :::
 

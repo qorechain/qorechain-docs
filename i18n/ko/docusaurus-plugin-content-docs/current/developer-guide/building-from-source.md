@@ -68,7 +68,7 @@ QoreChain은 **오픈 코어** 모델을 따릅니다:
 
 두 빌드 모두 동일한 `qorechaind` 바이너리 이름을 생성하고 동일한 CLI 명령을 노출합니다. 차이점은 해당 인터페이스 뒤에 있는 keeper 로직의 런타임 동작에 있습니다.
 
-[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core)의 `v3.2.6` 태그는 가장 최근의 공개 오픈 코어 소스 태그입니다. 메인넷은 2026년 11월 18일부터 v3.2.8을 실행하고 있고(테스트넷은 2026년 11월 12일부터), 공개 `v3.2.7` 및 `v3.2.8` 태그는 아직 없습니다. 공개 빌드는 스텁 keeper를 사용하므로 합의 상태를 재현할 수 없으며, 따라서 노드는 이 태그로 빌드한 바이너리가 아니라 매니페스트(`latest.json`, [download.qore.host](https://download.qore.host/mainnet/latest.json))에 명시된 릴리스 번들을 사용해야 합니다.
+[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core)의 `v3.2.8` 태그는 가장 최근의 공개 오픈 코어 소스 태그입니다. 네트워크는 더 새로운 릴리스를 실행합니다. 메인넷은 2026년 11월 26일부터 v3.2.9를, 테스트넷은 2026년 11월 24일부터 v3.2.10을 실행합니다. 공개 빌드는 스텁 keeper를 사용하므로 합의 상태를 재현할 수 없으며, 따라서 노드는 이 태그로 빌드한 바이너리가 아니라 매니페스트(`latest.json`, [download.qore.host](https://download.qore.host/mainnet/latest.json))에 명시된 릴리스 번들을 사용해야 합니다.
 
 ## 커뮤니티 빌드
 
@@ -112,7 +112,7 @@ CGO_ENABLED=1 go test ./x/svm/... -count=1 -v
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-`init` 명령은 오류 없이 `~/.qorechaind/`에 제네시스 파일과 노드 구성을 생성해야 합니다. 위 예시는 **`qorechain-diana`** 테스트넷에 대해 초기화합니다. 메인넷의 경우, 운영 중인 네트워크인 `--chain-id qorechain-vladi`로 대체하세요(이 글을 쓰는 시점의 노드 릴리스 **v3.2.4**, 테스트넷은 **v3.2.6**을 실행합니다).
+`init` 명령은 오류 없이 `~/.qorechaind/`에 제네시스 파일과 노드 구성을 생성해야 합니다. 위 예시는 **`qorechain-diana`** 테스트넷에 대해 초기화합니다. 메인넷의 경우, 운영 중인 네트워크인 `--chain-id qorechain-vladi`로 대체하세요(2026년 11월 26일부터 노드 릴리스 **v3.2.9**, 테스트넷은 **v3.2.10**을 실행합니다).
 
 ## Docker 빌드
 

@@ -11,7 +11,7 @@ QoreChain v3.2.8 sürümü rollup'ların nasıl mutabakata vardığını değiş
 
 :::note Her iki ağda da çalışıyor
 
-v3.2.8, herkese açık `qorechain-diana` test ağında 12 Kasım 2026'dan beri, `qorechain-vladi` ana ağında 18 Kasım 2026'dan beri çalışmaktadır (yönetişim önerisi 17, yükseklik 4.273.000). Örnekler test ağında çalıştırıldı.
+v3.2.8, herkese açık `qorechain-diana` test ağına 12 Kasım 2026'da, `qorechain-vladi` ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı; her iki ağ da artık daha sonraki sürümleri çalıştırır. Örnekler test ağında çalıştırıldı.
 
 :::
 

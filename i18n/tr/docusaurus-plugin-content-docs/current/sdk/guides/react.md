@@ -30,7 +30,7 @@ işleyemez. Gönderimler için SDK'nin hibrit `TxClient`'ını kullanın
 [Hibrit imzalama](/sdk/guides/quantum-safe#register-in-one-call)). `usePqcStatus` ve `<PqcStatusBadge/>`,
 durumu sağlayıcının oluşturulmuş istemcisiyle `getPqcStatus` üzerinden okur; bu çağrı SDK 0.9.0'dan
 itibaren REST üzerinden okur (`/qorechain/pqc/v1/account/{address}`), bu nedenle
-`*.qore.host` karşısında çalışırlar (kit 0.8.x, genel uç noktaların sunmadığı
+`*.qore.host` karşısında çalışırlar (kit 0.8.x, genel uç noktaların o dönemde sunmadığı
 `qor_getPQCKeyStatus`'ı okuyordu ve orada bir anahtarı doğrulayamıyordu). Bakiye okumaları
 (`useBalance`) ve cüzdan bağlantısı çalışır.
 :::

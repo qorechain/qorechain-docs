@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain rulează un mediu de execuție complet compatibil cu EVM pe QoreChain EVM Engine, permițându-vă să implementați și să interacționați cu contracte inteligente Solidity folosind uneltele obișnuite. Modulul EVM expune o interfață JSON-RPC pe **portul 8545** (WebSocket pe **8546**) care suportă fluxurile de lucru standard de dezvoltare Ethereum.
 
 :::note
-Exemplele de mai jos vizează rețeaua mainnet **`qorechain-vladi`** (chain ID EVM **9801**), activă din 7 iunie 2026, care rulează versiunea de nod **v3.2.8** la momentul scrierii (aplicată prin propunerea de guvernanță 17 la înălțimea 4.273.000, pe 18 noiembrie 2026; v3.2.7 fusese aplicată prin propunerea 16 la înălțimea 4.164.600, pe 12 noiembrie 2026; v3.2.6 fusese aplicată prin propunerea 15 la înălțimea 4.020.000, pe 4 noiembrie 2026; v3.2.5 fusese aplicată la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 fusese aplicată la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026). Testnet-ul **`qorechain-diana`** rulează **v3.2.9** din 20 noiembrie 2026, după v3.2.8 din 12 noiembrie, deci este cu o versiune înaintea mainnet-ului (v3.2.4 de la înălțimea 8.337.253, pe 19 octombrie 2026, v3.2.5 la înălțimea 8.890.800, pe 26 octombrie, v3.2.6 la înălțimea 8.970.638, pe 27 octombrie, v3.2.7 la înălțimea 9.594.600, pe 6 noiembrie, v3.2.8 la înălțimea 9.929.500, pe 12 noiembrie, v3.2.9 la înălțimea 10.424.000, pe 20 noiembrie); folosiți acolo chain ID EVM **9800**. Acolo unde această pagină descrie ceva care diferă între rețele (precompilatele testnet-ului, tokenurile de test Fest), spune acest lucru. Exemplele de cod folosesc `http://localhost:8545` pentru un nod pe care îl rulați singuri; endpointul public de mainnet este `https://evm.qore.host`, iar cel de testnet este `https://evm-testnet.qore.host`.
+Exemplele de mai jos vizează rețeaua mainnet **`qorechain-vladi`** (chain ID EVM **9801**), activă din 7 iunie 2026, care rulează versiunea de nod **v3.2.9** (aplicată prin propunerea de guvernanță 18 la înălțimea 4.420.000, pe 26 noiembrie 2026; v3.2.8 fusese aplicată prin propunerea 17 la înălțimea 4.273.000, pe 18 noiembrie 2026; v3.2.7 fusese aplicată prin propunerea 16 la înălțimea 4.164.600, pe 12 noiembrie 2026; v3.2.6 fusese aplicată prin propunerea 15 la înălțimea 4.020.000, pe 4 noiembrie 2026; v3.2.5 fusese aplicată la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 fusese aplicată la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026). Testnet-ul **`qorechain-diana`** rulează **v3.2.10** din 24 noiembrie 2026 (înălțimea 10.654.800), deci este cu o versiune înaintea mainnet-ului (v3.2.4 de la înălțimea 8.337.253, pe 19 octombrie 2026, v3.2.5 la înălțimea 8.890.800, pe 26 octombrie, v3.2.6 la înălțimea 8.970.638, pe 27 octombrie, v3.2.7 la înălțimea 9.594.600, pe 6 noiembrie, v3.2.8 la înălțimea 9.929.500, pe 12 noiembrie, v3.2.9 la înălțimea 10.424.000, pe 20 noiembrie, v3.2.10 la înălțimea 10.654.800, pe 24 noiembrie); folosiți acolo chain ID EVM **9800**. Acolo unde această pagină descrie ceva care diferă între rețele (precompilatele testnet-ului, tokenurile de test Fest), spune acest lucru. Exemplele de cod folosesc `http://localhost:8545` pentru un nod pe care îl rulați singuri; endpointul public de mainnet este `https://evm.qore.host`, iar cel de testnet este `https://evm-testnet.qore.host`.
 :::
 
 :::caution O tranzacție EVM necesită o cheie PQC înregistrată și o fereastră de autorizare deschisă
@@ -32,7 +32,7 @@ Exemplele de mai jos vizează rețeaua mainnet **`qorechain-vladi`** (chain ID E
 | Chain ID (testnet)          | `9800` (`qorechain-diana`)                 |
 | Simbol monedă               | `QOR`                                      |
 
-Citirile specifice QoreChain sunt servite prin REST (`api.qore.host`); spațiul de nume JSON-RPC `qor_` descris [mai jos](#custom-qor_-namespace) **nu este activat** pe endpointurile publice și nici în configurația implicită a nodului. Lista implicită `api` a unui nod inițializat de curând (v3.2.3 și ulterior) este `eth,net,web3`; `txpool` este opțional (opt-in), deoarece publică tranzacțiile în așteptare ale nodului.
+Citirile specifice QoreChain sunt servite prin REST (`api.qore.host`). Spațiul de nume JSON-RPC `qor_` descris [mai jos](#custom-qor_-namespace) este servit de endpointul EVM public al testnet-ului, dar nu de cel public de mainnet (29 noiembrie 2026), și nu se află în configurația implicită a nodului. Lista implicită `api` a unui nod inițializat de curând (v3.2.3 și ulterior) este `eth,net,web3`; `txpool` este opțional (opt-in), deoarece publică tranzacțiile în așteptare ale nodului.
 
 Începând cu versiunea de nod v3.2.4 (mainnet din 23 octombrie 2026, testnet din 19 octombrie 2026), un nod își limitează propriul server JSON-RPC: corpurile de cerere de peste 256 KiB sunt refuzate (HTTP 413), nu se servesc mai mult de 256 de cereri simultan (HTTP 503 peste această limită), iar un filtru `eth_getLogs` sau `eth_newFilter` cu mai mult de 4 poziții de topic, 1000 de alternative într-o singură poziție sau 1000 de adrese este refuzat. Limitele sunt setări locale ale nodului, în secțiunea `[json-rpc]` din `app.toml`; vezi [Rularea unui nod](/developer-guide/running-a-node#exposing-endpoints-for-integration).
 
@@ -273,7 +273,7 @@ Tranzacțiile EVM sunt semnate cu **ECDSA clasic (secp256k1)**, așa că MetaMas
 Pentru securitate post-cuantică în cadrul contractelor:
 
 * **Precompilatul PQC Verify** (`0x0000...0A01`) verifică pe chain semnături ML-DSA-87 din Solidity. Este **activ pe testnet** (activat prin propunerea de guvernanță 21, aprobată la 27 octombrie 2026) și **neactiv pe mainnet** la momentul scrierii. Vedeți [Precompilate EVM: starea rețelelor](/developer-guide/evm-precompiles#network-status).
-* **Mesajele cross-VM** de la EVM către QoreChain Native sau SVM sunt tranzacții din lane-ul Cosmos și poartă semnătura hibridă ca oricare altele; vedeți [Interoperabilitate Cross-VM](/developer-guide/cross-vm-interoperability) pentru disponibilitatea lor curentă.
+* **Apelurile cross-VM** din EVM trec prin precompilatul punții `0x0901`, în interiorul unei tranzacții EVM, deci contul are nevoie de o fereastră EVM care îl listează (doar testnet; pe mainnet nu se poate face niciun apel cross-VM). Un apel în SVM de la un cont fără cod are nevoie și de o fereastră SVM. Vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 Începând cu versiunea de nod v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` și `eth_feeHistory` sunt mai fiabile, inclusiv pentru blocurile care conțin o tranzacție EVM eșuată. Pe 7 noiembrie 2026, cele trei metode au răspuns normal pe endpoint-ul public al testnet-ului (nu au fost rulate din nou pe mainnet după upgrade-ul din 12 noiembrie 2026).
 
@@ -371,10 +371,10 @@ Cu SDK-ul TypeScript (0.8.2 și ulterior): `openEvmWindowMsg`, `closeEvmWindowMs
 
 ## Spațiul de nume personalizat `qor_` {#custom-qor_-namespace}
 
-QoreChain extinde JSON-RPC cu un spațiu de nume `qor_` pentru interogări specifice chain-ului. Metodele de mai jos sunt planificate:
+QoreChain extinde JSON-RPC cu un spațiu de nume `qor_` pentru interogări specifice chain-ului. Exemple de metode ale sale:
 
-:::warning Încă nu este servit
-Metodele din tabelul de mai jos sunt planificate și nu sunt servite: fiecare returnează `-32601` (metodă negăsită). Singura metodă servită a spațiului de nume este `qor_getKEMKey`, și doar unde nodul listează `qor` în spațiile sale de nume: observat la 7 noiembrie 2026, testnet-ul listează `qor` și răspunde, în timp ce endpointul public de mainnet listează doar `eth`, `net`, `rpc`, `txpool` și `web3` și răspunde `-32601`. Vedeți [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace) pentru stare și pentru alternativele REST (de exemplu `GET /qorechain/pqc/v1/account/{address}` pentru starea cheii PQC).
+:::warning Testnet, nu mainnet
+La 29 noiembrie 2026, endpointul EVM public al testnet-ului servea toate cele 26 de metode `qor_`, iar endpointul EVM public de mainnet a returnat `-32601` (metodă negăsită) pentru toate cele 26. Vedeți [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace) pentru lista metodelor și pentru alternativele REST (de exemplu `GET /qorechain/pqc/v1/account/{address}` pentru starea cheii PQC).
 :::
 
 | Metodă                        | Descriere                                                            |
@@ -403,6 +403,6 @@ curl -X POST http://localhost:8545 \
 
 ## Pașii următori
 
-* [Precompilate EVM](/developer-guide/evm-precompiles) — Referință pentru interfețele de precompilate QoreChain (trei active pe testnet, niciuna pe mainnet)
+* [Precompilate EVM](/developer-guide/evm-precompiles) — Referință pentru interfețele de precompilate QoreChain (patru pe lista activă a testnet-ului, niciunul pe mainnet)
 * [Interoperabilitate Cross-VM](/developer-guide/cross-vm-interoperability) — Apeluri cross-VM și disponibilitatea lor curentă
 * [Abstractizarea contului](/developer-guide/account-abstraction) — Autentificatoare pentru portofele conectate și reguli de cheltuire (activat pe testnet, dezactivat pe mainnet)

@@ -10,7 +10,7 @@ sidebar_position: 7
 Gas abstraction lets a user pay a transaction fee in an accepted non-native token instead of QOR. The fee-conversion code is part of the chain, but **no non-native token is accepted on either network today**, so every fee is paid in QOR. This page explains what is live, how conversion works as built, and what you do instead.
 
 :::caution Not usable yet: pay every fee in uqor
-On mainnet (**`qorechain-vladi`**) and on the testnet (**`qorechain-diana`**), mainnet on node release **v3.2.8** (since 18 November 2026, v3.2.7 from 12 November) and the testnet on **v3.2.8** (since 12 November 2026, v3.2.7 from 6 November, v3.2.6 before; the accepted-token list below was last re-read on mainnet on 4 November 2026 and on the testnet on 27 October 2026):
+On mainnet (**`qorechain-vladi`**) and on the testnet (**`qorechain-diana`**), mainnet on node release **v3.2.9** (since 26 November 2026, v3.2.8 from 18 November, v3.2.7 from 12 November) and the testnet on **v3.2.10** (since 24 November 2026, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 before; the accepted-token list below was last re-read on mainnet on 4 November 2026 and on the testnet on 27 October 2026):
 
 * The live accepted-token list contains **only `uqor`**. Fee conversion switched on with v3.2.2, but nothing else is listed, the per-block conversion cap is `0` (conversion off) and the conversion float holds no balance. A fee paid in any other denomination is refused with a "denom not accepted for fee payment" error, in simulation as well as in a real transaction.
 * No IBC channel exists on mainnet, and the testnet's single test channel does not make any `ibc/…` token an accepted fee token (the list is `uqor` only), so there is nothing but `uqor` to pay with.
@@ -63,7 +63,7 @@ curl -s "https://api.qore.host/qorechain/gasabstraction/v1/conversion_rate?denom
 curl -s https://api.qore.host/qorechain/gasabstraction/v1/float
 ```
 
-`conversion_rate` reports `rate`, `effective_rate` (the rate less the premium), `price_source`, and whether the token is `usable` at this height, with a `reason` when it is not. `float` reports the float's address and balances and the current block's usage against `block_cap`. The `qor_getGasAbstractionConfig` JSON-RPC method is not served on any public endpoint (see [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace)); use REST or gRPC.
+`conversion_rate` reports `rate`, `effective_rate` (the rate less the premium), `price_source`, and whether the token is `usable` at this height, with a `reason` when it is not. `float` reports the float's address and balances and the current block's usage against `block_cap`. On 29 November 2026 the public testnet EVM endpoint served the JSON-RPC method `qor_getGasAbstractionConfig` and the public mainnet endpoint did not (see [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace)); on mainnet use REST or gRPC.
 
 ---
 

@@ -8,28 +8,31 @@ sidebar_position: 4
 # Ghid Cross-VM
 
 QoreChain rulează **EVM, SVM și QoreChain Native una lângă alta**, iar modulul `x/crossvm`
-permite unui singur cont nativ să invoce un contract pe oricare dintre ele. SDK-ul
+permite unui apelant de pe una dintre ele să apeleze cod pe alta. Nu există toate direcțiile:
+vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). SDK-ul
 oferă un utilitar de nivel înalt `createCrossVMClient` pentru a construi, semna și
-difuza aceste apeluri — inclusiv împachetarea mai multora într-o **singură
-tranzacție atomică pe toate cele trei VM-uri** — plus utilitare de citire tipizate
-pentru a urmări starea mesajelor. Rutarea EVM→nativ inițiată *din interiorul
-EVM-ului* rulează în continuare on-chain prin **precompile-ul bridge cross-VM** din
-`@qorechain/evm`.
+difuza aceste apeluri, inclusiv împachetarea mai multora într-o **singură
+tranzacție**, plus utilitare de citire tipizate pentru a urmări starea mesajelor. Apelurile
+inițiate *din interiorul EVM-ului* rulează on-chain prin
+**precompile-ul bridge cross-VM** din `@qorechain/evm`.
 
 :::caution Ce funcționează astăzi
-Apelurile cross-VM sunt disponibile doar în măsura în care este disponibilă calea
-țintă:
-
-- `MsgCrossVMCall` este oprit de circuit breaker-ul lanțului pe **mainnet**
-  (`GET /cosmos/circuit/v1/disable_list` listează `/qorechain.crossvm.v1.MsgCrossVMCall`);
-  este activat pe testnet.
-- Calea de tranzacții SVM este dezactivată la nivelul întregii rețele, încărcarea și
-  instanțierea QoreChain Native sunt cu permisiuni (și nu există contracte pe mainnet), iar
+- Pe **mainnet** nu se poate face niciun apel cross-VM: `MsgCrossVMCall` este oprit de
+  circuit breaker-ul lanțului
+  (`GET /cosmos/circuit/v1/disable_list` listează `/qorechain.crossvm.v1.MsgCrossVMCall`),
   precompile-ul bridge EVM nu este activ (vezi
-  [Precompile-uri EVM](/developer-guide/evm-precompiles#network-status)).
-- Utilitarele REST tipizate de citire de mai jos apelează rute pe care gateway-ul
-  public nu le servește. Citește în schimb mesajele cu
-  `connectQueryClients(rpc).crossvm`.
+  [Precompile-uri EVM](/developer-guide/evm-precompiles#network-status)), lista de
+  permisiuni a punții este goală, iar lane-ul SVM este închis (verificat la 29 noiembrie 2026).
+- Pe **testnet** mesajul este activat, precompile-ul este activ cu o listă de permisiuni,
+  iar lane-ul SVM este deschis. Un cont nativ de 20 de octeți poate apela QoreChain Native, EVM și
+  SVM. Un contract QoreChain Native poate apela EVM, dar **nu** și SVM, iar programele SVM
+  nu pot apela celelalte VM-uri. Un apel SVM cu acest mesaj trebuie să fie mesajul propriu
+  al contului (nu trimis în baza unei permisiuni authz) și nu poate transporta fonduri.
+- Încărcarea și instanțierea QoreChain Native sunt cu permisiuni (și nu există contracte
+  pe mainnet; instanțierea este deschisă pe testnet).
+- Gateway-urile publice servesc rutele REST pe care le apelează utilitarele tipizate de citire de mai jos.
+  Utilitarele nu au fost rulate pe ele pentru această pagină; clientul de interogare tipizat
+  (`connectQueryClients(rpc).crossvm`) citește prin RPC-ul de consens.
 - Ca orice tranzacție pe calea Native, un apel cross-VM trebuie să poarte semnătura
   hibridă: conectează clientul de semnare cu perechea de chei a contului
   (`client.connectTx(signer, { pqcKeypair })`, SDK 0.9.0 sau mai nou), astfel încât clientul
@@ -95,12 +98,14 @@ const msg = xvm.buildCall({
 });
 ```
 
-## Tranzacții atomice triple-VM
+## Mai multe apeluri într-o singură tranzacție
 
 `callAtomic` împachetează mai multe mesaje `MsgCrossVMCall` într-un **singur corp
-de tranzacție**, astfel încât să se execute atomic sub o singură semnătură —
-titlul triple-VM. O singură semnătură, apeluri pe EVM + SVM + QoreChain Native care toate
-ajung împreună sau deloc:
+de tranzacție** sub o singură semnătură. Cu apelurile sincrone implicite, toate
+ajung împreună sau deloc (apelurile `async` puse în coadă nu sunt atomice între blocuri). Fiecare apel
+trebuie să fie într-o direcție pe care expeditorul are voie să o facă, vezi
+[Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). Exemplul
+apelează EVM și QoreChain Native dintr-un cont nativ:
 
 ```ts
 const { messageIds, result } = await xvm.callAtomic([
@@ -109,7 +114,6 @@ const { messageIds, result } = await xvm.callAtomic([
     targetContract: "0xToken",
     evm: { abi: erc20Abi, functionName: "transfer", args: ["0xRecipient", 2n] },
   },
-  { targetVm: "svm", targetContract: "Prog...", svm: { data: instructionBytes } },
   { targetVm: "cosmwasm", targetContract: "qor1c...", cosmwasm: { ping: {} } },
 ]);
 ```
@@ -117,8 +121,8 @@ const { messageIds, result } = await xvm.callAtomic([
 ## Citirea înapoi a unui mesaj
 
 `getMessage` citește un mesaj cross-VM după id, preferând clientul de interogare
-tipizat și revenind la metoda JSON-RPC `qor_getCrossVMMessage` (pe care endpoint-urile
-publice nu o servesc). Transmite-i clientul de interogare tipizat, care citește prin
+tipizat și revenind la metoda JSON-RPC `qor_getCrossVMMessage` (pe care endpoint-ul EVM
+public de mainnet nu o servește). Transmite-i clientul de interogare tipizat, care citește prin
 RPC-ul de consens:
 
 ```ts
@@ -138,10 +142,9 @@ const pending = await queries.crossvm.pendingMessages();
 ## Citirea stării mesajelor cross-VM
 
 `@qorechain/sdk` exportă învelișuri REST tipizate peste `x/crossvm`. Acestea apelează
-`/qorechain/crossvm/v1/{message/{id},pending,params}`, pe care gateway-ul public
-**nu** le servește (`Not Implemented` pe `api.qore.host` și `api-testnet.qore.host`),
-așa că aruncă `QoreHttpError` față de endpoint-urile publice. Sunt destinate nodurilor
-care expun acele rute; pe rețelele publice folosește `connectQueryClients` de mai sus.
+`/qorechain/crossvm/v1/{message/{id},pending,params}`, pe care gateway-urile publice
+`api.qore.host` și `api-testnet.qore.host` le servesc. Învelișurile nu au fost rulate pe
+ele pentru această pagină; dacă unul eșuează, folosește `connectQueryClients` de mai sus.
 
 ```ts
 import {
@@ -170,10 +173,10 @@ const params = await getCrossVmParams(client.rest);
 Acestea returnează forme tipizate: `CrossVmMessage`, `CrossVmMessageResponse`,
 `PendingCrossVmMessagesResponse` și `CrossVmParamsResponse`.
 
-De asemenea, poți citi un mesaj prin spațiul de nume JSON-RPC `qor_`, odată ce
-nodurile îl servesc:
+De asemenea, poți citi un mesaj prin spațiul de nume JSON-RPC `qor_`, pe un nod care
+îl servește:
 
-> **Încă nu este servit:** nicio versiune lansată de nod nu servește spațiul de nume JSON-RPC `qor_`, așa că acest apel returnează `-32601` (metodă negăsită) pe fiecare endpoint public astăzi. Vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Doar testnet pe endpoint-urile publice:** la 29 noiembrie 2026, endpoint-ul EVM public al testnet-ului servea spațiul de nume `qor_`, iar endpoint-ul EVM public de mainnet a returnat `-32601` (metodă negăsită). Vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```ts
 const m = await client.qor.getCrossVmMessage(messageId);
@@ -181,7 +184,7 @@ const m = await client.qor.getCrossVmMessage(messageId);
 
 ## Precompile-ul bridge EVM
 
-Rutarea EVM→nativ se execută on-chain prin precompile-ul bridge cross-VM, expus în
+Apelurile din EVM se execută on-chain prin precompile-ul bridge cross-VM, expus în
 `@qorechain/evm`:
 
 ```ts
@@ -197,7 +200,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 > (citit la 7 noiembrie 2026); pe 7 noiembrie 2026 un `eth_call` doar-citire către el a ajuns la un contract din lista permisă și a fost refuzat („is not allowlisted") pentru orice altă țintă. Vezi
 > [Precompile-uri EVM: Starea rețelei](/developer-guide/evm-precompiles#network-status).
 
-Odată activ, un contract Solidity (sau viem) apelează precompile-ul la acea adresă
-pentru a ruta un mesaj către stratul nativ, apoi îi urmărește starea cu utilitarele
-de citire de mai sus. Vezi [ghidul EVM](/sdk/guides/evm) pentru lista completă de
+Acolo unde este activ (astăzi pe testnet), un contract Solidity (sau viem) apelează
+precompile-ul la acea adresă pentru a rula un contract QoreChain Native sau un program SVM din
+lista de permisiuni în aceeași tranzacție (vezi
+[EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Vezi [ghidul EVM](/sdk/guides/evm) pentru lista completă de
 precompile-uri.

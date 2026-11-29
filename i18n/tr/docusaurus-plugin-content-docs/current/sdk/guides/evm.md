@@ -245,9 +245,9 @@ bir ERC-4337 giriş noktası), `stakingValidators` (pencerenin staking precompil
 üzerinden delege edebileceği veya yeniden delege edebileceği `qorvaloper1...`
 doğrulayıcıları) ve `ibcReceivers` (her biri `"<channel>/<receiver>"` biçiminde yazılan
 ICS-20 alıcıları). Oluşturucu biçimi denetler ve herhangi bir şey imzalanmadan önce
-yinelenenleri reddeder. Bunları yalnızca v3.2.8 çalıştıran bir ağda ayarlayın: bunun
-altındaki bir düğüm mesajı reddeder. `fetchEvmWindow` bu üç listeyi döndürmez ve REST pencere rotası da v3.2.8'de
-bunları döndürmez: pencereyi açtığınız değerleri saklayın. Üç listenin de ayarlandığı bir çağrı, 12 Kasım 2026'da SDK 0.14.0 ile
+yinelenenleri reddeder. Bunları yalnızca v3.2.8 veya sonrasını çalıştıran bir ağda ayarlayın (ikisi de çalıştırır): bunun
+altındaki bir düğüm mesajı reddeder. `fetchEvmWindow` bu üç listeyi döndürmez. REST pencere rotası v3.2.8'de bunları
+döndürmüyordu; v3.2.9'dan itibaren zincirin pencere sorgusu döndürür (29 Kasım 2026'da mainnet'te kontrol edildi, bkz. [sorgudaki üç kapsam listesi](/developer-guide/evm-window-reference#window-query-lists)). Üç listenin de ayarlandığı bir çağrı, 12 Kasım 2026'da SDK 0.14.0 ile
 test ağında çalıştırıldı ve kod 0 ile başarılı oldu (195,233 gaz kullanıldı); REST geri okuması `allowed_targets`
 değerini listeledi ve diğer iki listeyi döndürmedi:
 
@@ -316,12 +316,12 @@ sayfasındaki CLI biçimlerini kullanın.
 QoreChain, sabit adreslerde sözleşmeden çağrılabilir ön derlemeler tanımlar. `precompiles`
 ad alanı tipli bağlamalar sağlar ve adresler ile ABI'ler dışa aktarılır.
 
-> **Mainnet'te etkin değil; testnet'te üçü etkin.** QoreChain ön derlemeleri düğüme
+> **Mainnet'te etkin değil; testnet'te dördü etkin.** QoreChain ön derlemeleri düğüme
 > derlenmiştir ancak hiçbiri mainnet'te (`qorechain-vladi`) etkinleştirilmemiştir.
 > Testnet'te (`qorechain-diana`) `active_static_precompiles` listesi
 > `0x…0A01` (PQC verify), `0x…0A02` (PQC key status) ve `0x…0C01` (consensus
 > params) adreslerini içerir (27 Ekim 2026'da kontrol edildi); AI çifti (`0x…0B01`, `0x…0B02`)
-> her iki ağda da etkin değildir ve cross-VM köprüsü (`0x…0901`) 27 Ekim'de her ikisinde de etkin değildi (testnet listesi onu 4 Kasım'dan itibaren de içeriyordu ve 7 Kasım 2026'da hâlâ içeriyordu; testnet'te bir izin listesiyle etkindir ve 7 Kasım 2026'da salt okunur bir `eth_call` test edildi; mainnet'in listesi boştur). Etkin olmayan bir
+> her iki ağda da etkin değildir. Cross-VM köprüsü (`0x…0901`) testnet'te bir izin listesiyle etkindir (27 Ekim'de listede yoktu; 4 Kasım'dan itibaren vardı) ve mainnet'te etkin değildir. Etkin olmayan bir
 > adrese yapılan çağrı boş veri döndürür, bu nedenle bu yardımcılar hata fırlatır. Bkz.
 > [EVM Ön Derlemeleri: Ağ durumu](/developer-guide/evm-precompiles#network-status).
 
@@ -356,8 +356,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 Ön derleme ABI'leri `IQORE_PQC_ABI`, `IQORE_AI_ABI` ve
 `IQORE_CONSENSUS_ABI` olarak dışa aktarılır.
 
-> Bir ön derlemenin etkin olmadığı yerlerde (mainnet: hepsi; testnet: AI çifti ve
-> cross-VM köprüsü) veya
+> Bir ön derlemenin etkin olmadığı yerlerde (mainnet: hepsi; testnet: yukarıdakiler
+> arasında AI çifti) veya
 > QoreChain ön derlemeleri olmayan bir düğümde, bu çağrılar bir "feature not
 > present" hatası fırlatır. Bunu çağrı başına ele alın.
 

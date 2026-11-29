@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain betreibt eine vollständig EVM-kompatible Ausführungsumgebung auf der QoreChain EVM Engine und ermöglicht es, Solidity-Smart-Contracts mit vertrauten Werkzeugen bereitzustellen und mit ihnen zu interagieren. Das EVM-Modul stellt eine JSON-RPC-Schnittstelle auf **Port 8545** bereit (WebSocket auf **8546**), die gängige Ethereum-Entwicklungsworkflows unterstützt.
 
 :::note
-Die folgenden Beispiele richten sich an das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das seit dem 7. Juni 2026 live ist und zum Zeitpunkt der Erstellung das Node-Release **v3.2.8** ausführt (angewendet durch Governance-Vorschlag 17 auf Höhe 4.273.000 am 18. November 2026; v3.2.7 war durch Vorschlag 16 auf Höhe 4.164.600 am 12. November 2026 angewendet worden; v3.2.6 war durch Vorschlag 15 auf Höhe 4.020.000 am 4. November 2026 angewendet worden; v3.2.5 war auf Höhe 3.906.833 am 29. Oktober 2026 und v3.2.4 war auf Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 auf Höhe 3.662.051 am 20. Oktober 2026 angewendet worden). Das **`qorechain-diana`**-Testnet läuft seit dem 20. November 2026 mit **v3.2.9**, nach v3.2.8 ab dem 12. November, ist dem Mainnet also ein Release voraus (v3.2.4 seit Höhe 8.337.253 am 19. Oktober 2026, v3.2.5 auf Höhe 8.890.800 am 26. Oktober, v3.2.6 auf Höhe 8.970.638 am 27. Oktober, v3.2.7 auf Höhe 9.594.600 am 6. November, v3.2.8 auf Höhe 9.929.500 am 12. November, v3.2.9 auf Höhe 10.424.000 am 20. November); verwenden Sie dort die EVM-Chain-ID **9800**. Wo diese Seite etwas beschreibt, das sich zwischen den Netzwerken unterscheidet (die Testnet-Precompiles, die Fest-Test-Token), sagt sie es. Die Codebeispiele verwenden `http://localhost:8545` für einen selbst betriebenen Node; der öffentliche Mainnet-Endpunkt ist `https://evm.qore.host` und der Testnet-Endpunkt ist `https://evm-testnet.qore.host`.
+Die folgenden Beispiele richten sich an das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das seit dem 7. Juni 2026 live ist und das Node-Release **v3.2.9** ausführt (angewendet durch Governance-Vorschlag 18 auf Höhe 4.420.000 am 26. November 2026; v3.2.8 war durch Vorschlag 17 auf Höhe 4.273.000 am 18. November 2026 angewendet worden; v3.2.7 war durch Vorschlag 16 auf Höhe 4.164.600 am 12. November 2026 angewendet worden; v3.2.6 war durch Vorschlag 15 auf Höhe 4.020.000 am 4. November 2026 angewendet worden; v3.2.5 war auf Höhe 3.906.833 am 29. Oktober 2026 und v3.2.4 war auf Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 auf Höhe 3.662.051 am 20. Oktober 2026 angewendet worden). Das **`qorechain-diana`**-Testnet läuft seit dem 24. November 2026 mit **v3.2.10** (Höhe 10.654.800), ist dem Mainnet also ein Release voraus (v3.2.4 seit Höhe 8.337.253 am 19. Oktober 2026, v3.2.5 auf Höhe 8.890.800 am 26. Oktober, v3.2.6 auf Höhe 8.970.638 am 27. Oktober, v3.2.7 auf Höhe 9.594.600 am 6. November, v3.2.8 auf Höhe 9.929.500 am 12. November, v3.2.9 auf Höhe 10.424.000 am 20. November, v3.2.10 auf Höhe 10.654.800 am 24. November); verwenden Sie dort die EVM-Chain-ID **9800**. Wo diese Seite etwas beschreibt, das sich zwischen den Netzwerken unterscheidet (die Testnet-Precompiles, die Fest-Test-Token), sagt sie es. Die Codebeispiele verwenden `http://localhost:8545` für einen selbst betriebenen Node; der öffentliche Mainnet-Endpunkt ist `https://evm.qore.host` und der Testnet-Endpunkt ist `https://evm-testnet.qore.host`.
 :::
 
 :::caution Eine EVM-Transaktion benötigt einen registrierten PQC-Schlüssel und ein offenes Autorisierungsfenster
@@ -32,7 +32,7 @@ Zwei weitere Regeln gelten seit v3.2.2 im Mainnet: **Ungeschützte Transaktionen
 | Chain-ID (Testnet)      | `9800` (`qorechain-diana`)                 |
 | Währungssymbol          | `QOR`                                      |
 
-QoreChain-spezifische Lesezugriffe werden über REST (`api.qore.host`) bereitgestellt; der [unten](#custom-qor_-namespace) beschriebene JSON-RPC-Namespace `qor_` ist auf den öffentlichen Endpunkten und in der Standard-Node-Konfiguration **nicht aktiviert**. Die Standardliste `api` eines frisch initialisierten Nodes (v3.2.3 und später) lautet `eth,net,web3`; `txpool` muss ausdrücklich aktiviert werden, weil es die ausstehenden Transaktionen des Nodes veröffentlicht.
+QoreChain-spezifische Lesezugriffe werden über REST (`api.qore.host`) bereitgestellt. Der [unten](#custom-qor_-namespace) beschriebene JSON-RPC-Namespace `qor_` wird vom öffentlichen Testnet-EVM-Endpunkt bereitgestellt, aber nicht vom öffentlichen Mainnet-Endpunkt (29. November 2026), und er ist nicht Teil der Standard-Node-Konfiguration. Die Standardliste `api` eines frisch initialisierten Nodes (v3.2.3 und später) lautet `eth,net,web3`; `txpool` muss ausdrücklich aktiviert werden, weil es die ausstehenden Transaktionen des Nodes veröffentlicht.
 
 Ab dem Node-Release v3.2.4 (Mainnet seit 23. Oktober 2026, Testnet seit 19. Oktober 2026) begrenzt ein Node seinen eigenen JSON-RPC-Server: Anfragekörper über 256 KiB werden abgelehnt (HTTP 413), es werden nicht mehr als 256 Anfragen gleichzeitig bedient (darüber hinaus HTTP 503), und ein `eth_getLogs`- oder `eth_newFilter`-Filter mit mehr als 4 Topic-Positionen, 1000 Alternativen in einer Position oder 1000 Adressen wird abgelehnt. Die Grenzen sind node-lokale Einstellungen im Abschnitt `[json-rpc]` der `app.toml`; siehe [Einen Node betreiben](/developer-guide/running-a-node#exposing-endpoints-for-integration).
 
@@ -273,7 +273,7 @@ EVM-Transaktionen werden mit **klassischem ECDSA (secp256k1)** signiert, sodass 
 Für Post-Quanten-Sicherheit innerhalb von Contracts:
 
 * Das **PQC-Verify-Precompile** (`0x0000...0A01`) verifiziert ML-DSA-87-Signaturen on-chain aus Solidity heraus. Es ist **im Testnet aktiv** (aktiviert durch Governance-Vorschlag 21, angenommen am 27. Oktober 2026) und zum Zeitpunkt der Erstellung **im Mainnet nicht aktiv**. Siehe [EVM-Precompiles: Netzwerkstatus](/developer-guide/evm-precompiles#network-status).
-* **Cross-VM-Nachrichten** von der EVM zu QoreChain Native oder SVM sind Transaktionen der Cosmos-Lane und tragen wie jede andere die hybride Signatur; ihre aktuelle Verfügbarkeit finden Sie unter [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability).
+* **Cross-VM-Aufrufe** von der EVM laufen über das Bridge-Precompile `0x0901` innerhalb einer EVM-Transaktion, daher benötigt das Konto ein EVM-Fenster, das es aufführt (nur Testnet; im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden). Ein Aufruf in die SVM von einem Konto ohne Code benötigt außerdem ein SVM-Fenster. Siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 Ab Node-Release v3.2.7 (Testnet seit dem 6. November 2026, Mainnet seit dem 12. November 2026) sind `eth_getBlockByNumber`, `eth_getBlockReceipts` und `eth_feeHistory` zuverlässiger, auch für Blöcke, die eine fehlgeschlagene EVM-Transaktion enthalten. Am 7. November 2026 antworteten die drei Methoden auf dem öffentlichen Endpunkt des Testnets normal (nach dem Upgrade des Mainnets vom 12. November 2026 dort nicht erneut ausgeführt).
 
@@ -371,10 +371,10 @@ Mit dem TypeScript-SDK (ab 0.8.2): `openEvmWindowMsg`, `closeEvmWindowMsg`, `fet
 
 ## Benutzerdefinierter `qor_`-Namespace {#custom-qor_-namespace}
 
-QoreChain erweitert JSON-RPC um einen `qor_`-Namespace für kettenspezifische Abfragen. Die folgenden Methoden sind geplant:
+QoreChain erweitert JSON-RPC um einen `qor_`-Namespace für kettenspezifische Abfragen. Beispiele für seine Methoden:
 
-:::warning Noch nicht bereitgestellt
-Die Methoden in der folgenden Tabelle sind geplant und werden nicht bereitgestellt: Jede liefert `-32601` (Methode nicht gefunden). Die einzige bereitgestellte Methode des Namespace ist `qor_getKEMKey`, und nur dort, wo der Node `qor` in seinen Namespaces listet: Beobachtet am 7. November 2026, listet das Testnet `qor` und beantwortet sie, während der öffentliche Mainnet-Endpunkt nur `eth`, `net`, `rpc`, `txpool` und `web3` listet und mit `-32601` antwortet. Siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace) für den Status und die REST-Alternativen (zum Beispiel `GET /qorechain/pqc/v1/account/{address}` für den Status des PQC-Schlüssels).
+:::warning Testnet, nicht Mainnet
+Am 29. November 2026 stellte der öffentliche Testnet-EVM-Endpunkt alle 26 `qor_`-Methoden bereit, und der öffentliche Mainnet-EVM-Endpunkt lieferte für alle 26 `-32601` (Methode nicht gefunden). Siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace) für die Methodenliste und die REST-Alternativen (zum Beispiel `GET /qorechain/pqc/v1/account/{address}` für den Status des PQC-Schlüssels).
 :::
 
 | Methode                      | Beschreibung                                                       |
@@ -403,6 +403,6 @@ curl -X POST http://localhost:8545 \
 
 ## Nächste Schritte
 
-* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Precompile-Schnittstellen von QoreChain (drei im Testnet aktiv, keine im Mainnet)
+* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Precompile-Schnittstellen von QoreChain (vier auf der aktiven Liste des Testnets, keine im Mainnet)
 * [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability) — Cross-VM-Aufrufe und ihre aktuelle Verfügbarkeit
 * [Kontenabstraktion](/developer-guide/account-abstraction) — Authenticators für verknüpfte Wallets und Ausgabenregeln (im Testnet aktiviert, im Mainnet deaktiviert)

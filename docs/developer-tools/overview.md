@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain publishes its developer tooling as small packages on the public registries (npm, PyPI, crates.io, the Go module proxy, Maven Central and Swift Package Manager). This page is the index: what each package is for, its exact registry name, language, current version, install command and status, and where to read how to use it. It is for developers who build dApps, wallets, backends and rollups on QoreChain and want to pick the right package before they read a guide.
 
-Versions in the tables were read from the registries on 4 November 2026. Mainnet `qorechain-vladi` runs v3.2.8 (applied 18 November 2026 at height 4,273,000, governance proposal 17; v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October). Testnet `qorechain-diana` applied v3.2.6 on 27 October, v3.2.7 on 6 November v3.2.8 on 12 November 2026 and v3.2.9 on 20 November 2026, so the testnet is one release ahead of mainnet (v3.2.8). No package in these tables has builders for the v3.2.7 messages unless its page says so. Every package listed as published is licensed Apache-2.0.
+Versions in the tables were read from the registries on 4 November 2026. Mainnet `qorechain-vladi` runs v3.2.9 (applied 26 November 2026 at height 4,420,000, governance proposal 18; v3.2.8 on 18 November, v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October). Testnet `qorechain-diana` applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November and v3.2.10 on 24 November 2026, so the testnet is one release ahead of mainnet. No package in these tables has builders for the v3.2.7 messages unless its page says so. Every package listed as published is licensed Apache-2.0.
 
 ## Innovations {#innovations}
 
@@ -57,7 +57,7 @@ Install one package and run its quickstart against the public testnet first. Rea
 
 - **Account and keys:** none for reads. To send, you need an account with QOR (testnet QOR comes from the [Faucet](/dashboard/faucet)) and, on the native lane, an ML-DSA-87 key registered for it.
 - **Cost:** the packages are free. Transactions pay the network fee; the fee floor is 0.1 uqor per gas.
-- **Signature rules:** a native-lane transaction must carry a hybrid (secp256k1 plus ML-DSA-87) signature. An EVM transaction is accepted only from an account with a registered ML-DSA-87 key and an open EVM authorization window. SVM reads work and SVM transactions are not open yet. See [Accounts and PQC signing](/sdk/concepts/accounts-pqc).
+- **Signature rules:** a native-lane transaction must carry a hybrid (secp256k1 plus ML-DSA-87) signature. An EVM transaction is accepted only from an account with a registered ML-DSA-87 key and an open EVM authorization window. SVM reads work. SVM transactions are closed on mainnet and open on the testnet (see [SVM on the Testnet](/developer-guide/svm-testnet-v329)). See [Accounts and PQC signing](/sdk/concepts/accounts-pqc).
 - **Quickstart conventions:** the examples read the public testnet faucet account and sign with the public test phrase (`abandon` eleven times, then `about`). Never fund an account derived from that phrase. No quickstart sends a transaction.
 
 ### The dashboard developer page {#dashboard-developers}
@@ -87,7 +87,7 @@ Guides: [SDK overview](/sdk/overview), [Install](/sdk/install), [React guide](/s
 | [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | Published |
 | [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton` and the PQC status badge (`PqcStatusBadge`, and `QuantumSafeBadge` kept from 0.10.0) |
 | [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | Published. Includes the viem chain definitions and EVM window helpers (see [Chain developer kit](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Published. Reads only on the live networks |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Published. The SVM lane is closed on mainnet (reads only there) and open on the testnet |
 | [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | Published. Seven templates |
 | [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | Published |
 | [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
@@ -300,8 +300,8 @@ For a scoped npm name keep the `@`, for example `https://registry.npmjs.org/@qor
 
 ## Limits and known issues {#limits}
 
-- **Two live networks, one chain version.** Mainnet runs v3.2.8 (since 18 November 2026) and so does the testnet (since 12 November 2026). A feature that exists only on testnet (the EVM PQC precompiles, for example) is marked on its own page.
-- **Not live yet:** the Asset Kit native modules (a proposal that is not scheduled), Windows wheels for the QoreSign and QoreSeal Python packages, SVM transactions, and the EVM precompiles on mainnet (they are active on testnet only; see the [SDK overview](/sdk/overview) for the lane-by-lane list).
+- **Two live networks, two chain versions.** Mainnet runs v3.2.9 (since 26 November 2026) and the testnet v3.2.10 (since 24 November 2026). A feature that exists only on testnet (the EVM PQC precompiles, for example) is marked on its own page.
+- **Not live yet:** the Asset Kit native modules (a proposal that is not scheduled), Windows wheels for the QoreSign and QoreSeal Python packages, SVM transactions on mainnet (the lane is open on the testnet), and the EVM precompiles on mainnet (they are active on testnet only; see the [SDK overview](/sdk/overview) for the lane-by-lane list).
 - **QoreSeal registry and the PQ light client.** Encrypting to an address read from the chain needs the KEM key registry, live on testnet, and its read route answers on mainnet since v3.2.5 (checked again on 4 November 2026: no key had been published on mainnet). The PQ light client does not connect to either network; no chain support for its checkpoints is scheduled.
 - **Kotlin 2.3 or later.** The QoreSign and QoreSeal Kotlin and Android artifacts need the Kotlin 2.3 or later compiler; Kotlin 2.1 fails to compile against them.
 - **No Windows wheels.** The QoreSign and QoreSeal Python packages have wheels for macOS and Linux only; other platforms build from the source distribution, which needs Rust.

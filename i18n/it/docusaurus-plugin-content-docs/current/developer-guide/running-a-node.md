@@ -26,8 +26,8 @@ Il binario corrente, il genesis, i peer, i seed e un trust point per lo state-sy
 I campi del manifest includono `binary` (url + sha256), `genesis` (url + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (un trust point aggiornato ogni ora) e `minCompatible`. I passaggi di installazione e collegamento riportati di seguito recuperano questo manifest e ne usano i valori correnti.
 :::
 
-:::caution Usa la release indicata dal manifest: v3.2.8 sulla mainnet e sulla testnet
-Un nodo che si sincronizza dal genesis o che effettua il replay da uno snapshot attraversa diversi upgrade di governance (vedi [Upgrade](#upgrades) più sotto), quindi installa sempre il binario a cui punta il manifest: contiene tutti i gestori di upgrade. Sulla **mainnet** `version` del manifest è `3.2.8` e `minCompatible` è `3.2.7` (la v3.2.8 è stata applicata all'altezza 4.273.000 il 18 novembre 2026, proposta di governance 17, dopo la v3.2.7 all'altezza 4.164.600 il 12 novembre 2026), quindi un nodo che si unisce ora richiede la v3.2.8: un binario più vecchio si ferma a un'altezza di upgrade che non conosce. La release è il bundle `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 byte, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`, letto dal manifest il 19 novembre 2026; il manifest live è la fonte di verità). Il manifest consiglia che i nodi nuovi si uniscano tramite state sync. Contiene `qorechaind` e `lib/` con `libqorepqc.so`, `libqoresvm.so` e `libwasmvm.x86_64.so`. Un nodo ancora sulla v3.2.7 si è fermato all'altezza 4.273.000 con `UPGRADE "v3.2.8" NEEDED`: installa il bundle e riavvia, e il suo stato viene mantenuto. Non è pianificato alcun altro upgrade della mainnet (`current_plan` è `null`, verificato il 19 novembre 2026); quando il manifest nomina una release più recente, è quella da installare. Sulla **testnet** `minCompatible` e `version` del manifest sono entrambi `3.2.8` (la v3.2.5 è stata applicata all'altezza 8.890.800 il 26 ottobre 2026, la v3.2.6 all'altezza 8.970.638 il 27 ottobre, la v3.2.7 all'altezza 9.594.600 il 6 novembre e la v3.2.8 all'altezza 9.929.500 il 12 novembre), quindi un nodo che si unisce alla testnet richiede almeno il binario v3.2.8 e poi l'upgrade v3.2.9 (applicato all'altezza 10.424.000 il 20 novembre 2026 dalla proposta di governance 39; il manifest riportava ancora 3.2.8 quando è stato controllato il 22 novembre 2026, quindi prendi il bundle v3.2.9 indicato nel campo `info` del piano in `GET /cosmos/gov/v1/proposals/39` su `https://api-testnet.qore.host` e copia l'intera cartella `lib/`): prendi nome, dimensione e SHA-256 del bundle dal manifest live della testnet, che è la fonte di verità (il 7 novembre 2026, sulla v3.2.7, indicava `qorechaind-v3.2.7-b3-linux-amd64.tar.gz`, 99.472.930 byte, SHA-256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Un nodo testnet ancora sulla v3.2.7 si ferma all'altezza 9.929.500 con `UPGRADE "v3.2.8" NEEDED`: sostituisci `qorechaind` e copia l'intera cartella `lib/` del bundle, poi riavvialo; il suo stato viene mantenuto e non ha bisogno di risincronizzarsi. Entrambe le reti eseguono la v3.2.8, quindi le note sulla v3.2.8 valgono anche per i nodi della mainnet. Non eseguire un binario testnet contro la mainnet né il contrario: ogni directory contiene la propria release (vedi [Upgrade](#upgrades)). Il manifest viene promosso deliberatamente (prima sulla testnet, poi sulla mainnet dopo un periodo di stabilizzazione), quindi controlla il suo campo `"version"` rispetto a `minCompatible` prima di fidarti di `binary.url`.
+:::caution Usa la release indicata dal manifest: v3.2.9 sulla mainnet, v3.2.10 sulla testnet
+Un nodo che si sincronizza dal genesis o che effettua il replay da uno snapshot attraversa diversi upgrade di governance (vedi [Upgrade](#upgrades) più sotto), quindi installa sempre il binario a cui punta il manifest: contiene tutti i gestori di upgrade. Sulla **mainnet** `version` e `minCompatible` del manifest sono entrambi `3.2.9` (la v3.2.9 è stata applicata all'altezza 4.420.000 il 26 novembre 2026, proposta di governance 18), quindi un nodo che si unisce ora richiede la v3.2.9: un binario più vecchio si ferma a un'altezza di upgrade che non conosce. La release è il bundle `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` (111.751.202 byte, SHA-256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`, letto dal manifest il 29 novembre 2026; il manifest live è la fonte di verità). Il bundle contiene `qorechaind` e una cartella `lib/` di librerie condivise; copia l'intera cartella. I nodi nuovi dovrebbero unirsi tramite state sync (vedi [Bootstrap rapido](#fast-bootstrap)). Un nodo ancora sulla v3.2.8 si è fermato all'altezza 4.420.000 con `UPGRADE "v3.2.9" NEEDED`: installa il bundle e riavvia, e il suo stato viene mantenuto. Sulla **testnet** `version` e `minCompatible` del manifest sono entrambi `3.2.10` (applicata all'altezza 10.654.800 il 24 novembre 2026 dalla proposta accelerata 43 della testnet), quindi un nodo che si unisce alla testnet richiede la v3.2.10. La release è il bundle `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 byte, SHA-256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`, letto il 29 novembre 2026). Un nodo testnet ancora sulla v3.2.9 si ferma all'altezza 10.654.800 con `UPGRADE "v3.2.10" NEEDED`: sostituisci `qorechaind`, copia l'intera cartella `lib/` del bundle e riavvialo. Le [impostazioni dei nodi della v3.2.8](#v328-node) valgono per le release successive su entrambe le reti. Non eseguire un binario testnet contro la mainnet né il contrario: ogni directory contiene la propria release (vedi [Upgrade](#upgrades)). Confronta `version` del manifest con `minCompatible` prima di fidarti di `binary.url`.
 
 Un binario compilato dai sorgenti pubblici (la build community) si rifiuta di avviarsi su entrambe le reti pubbliche (dalla v3.2.3 in poi): non può verificare le firme post-quantum e non può rieseguire fedelmente i blocchi delle reti. Usa solo l'archivio di release.
 
@@ -43,7 +43,7 @@ Dalla v3.2.1 contano due impostazioni: mantieni l'orologio di sistema sincronizz
 | Chiave di consenso       | Nessuna                                      | Chiave di consenso ed25519 (da proteggere)    |
 | Produzione blocchi    | No                                              | Sì — propone e firma i blocchi         |
 | Staking / slashing  | Non applicabile                                  | Self-delegation, rischio di slashing |
-| Scopo principale     | Servire RPC/REST/gRPC/EVM (e SVM in sola lettura) alle integrazioni     | Proteggere la rete (si applicano le ricompense di staking)           |
+| Scopo principale     | Servire RPC/REST/gRPC/EVM (e SVM) alle integrazioni     | Proteggere la rete (si applicano le ricompense di staking)           |
 | Esposizione pubblica     | Endpoint RPC/EVM tipicamente esposti             | Validator nascosto dietro sentry node       |
 
 ---
@@ -52,8 +52,8 @@ Dalla v3.2.1 contano due impostazioni: mantieni l'orologio di sistema sincronizz
 
 | Rete  | Chain ID            | EVM chain ID         | Note                          |
 | -------- | ------------------- | -------------------- | ------------------------------ |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Primaria — live dal 7 giu 2026; release del nodo v3.2.8 (dal 18 nov 2026) |
-| Testnet  | `qorechain-diana`   | `9800`               | Prova qui le integrazioni per prima cosa; release del nodo v3.2.9 (dal 20 nov 2026; v3.2.8 dal 12 nov) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Primaria — live dal 7 giu 2026; release del nodo v3.2.9 (dal 26 nov 2026) |
+| Testnet  | `qorechain-diana`   | `9800`               | Prova qui le integrazioni per prima cosa; release del nodo v3.2.10 (dal 24 nov 2026) |
 
 Sostituisci il `--chain-id` appropriato per la rete di destinazione in tutta questa guida. Gli esempi usano di default la mainnet.
 
@@ -75,7 +75,7 @@ Un SSD NVMe è vivamente consigliato: lo stato della chain e gli store EVM/SVM s
 
 ### Docker Compose
 
-Un deployment solo nodo con Docker Compose. Non esiste alcuna immagine `qorechaind` pubblicata pubblicamente da scaricare (non è pubblicato nulla sotto l'organizzazione Docker Hub del progetto). Il `Dockerfile` nel repository pubblico compila il binario **community** (senza libreria post-quantum, keeper stub): è adatto allo sviluppo locale ma non può seguire la mainnet né la testnet, e dalla v3.2.3 si rifiuta di avviarsi su di esse. Per un nodo di rete, compila la tua immagine a partire dall'**archivio di release** indicato in `latest.json`, taggala con la versione della release (**v3.2.6** sia sulla mainnet sia sulla testnet, al momento della stesura), poi monta un volume persistente per i dati della chain:
+Un deployment solo nodo con Docker Compose. Non esiste alcuna immagine `qorechaind` pubblicata pubblicamente da scaricare (non è pubblicato nulla sotto l'organizzazione Docker Hub del progetto). Il `Dockerfile` nel repository pubblico compila il binario **community** (senza libreria post-quantum, keeper stub): è adatto allo sviluppo locale ma non può seguire la mainnet né la testnet, e dalla v3.2.3 si rifiuta di avviarsi su di esse. Per un nodo di rete, compila la tua immagine a partire dall'**archivio di release** indicato in `latest.json`, taggala con la versione della release (**v3.2.9** sulla mainnet e **v3.2.10** sulla testnet; l'esempio seguente è per la mainnet), poi monta un volume persistente per i dati della chain:
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -92,7 +92,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.8 release/
+docker build -t qorechain-node:v3.2.9 release/
 ```
 
 L'archivio contiene `qorechaind` e una directory `lib/` con le sue librerie condivise (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` e, dalla v3.2.8, `libwasmvmqore_v1.x86_64.so`). Copia l'intera directory `lib/`, non i singoli file; l'immagine qui sopra è solo `linux/amd64`, come l'archivio di release.
@@ -101,7 +101,7 @@ L'archivio contiene `qorechaind` e una directory `lib/` con le sue librerie cond
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.8
+    image: qorechain-node:v3.2.9
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -220,7 +220,7 @@ qorechaind start --minimum-gas-prices=0.1uqor
 
 ---
 
-## Avvio rapido (Fast Bootstrap)
+## Avvio rapido (Fast Bootstrap) {#fast-bootstrap}
 
 La sincronizzazione dal genesis può richiedere molto tempo. Usa lo **state sync** come modo predefinito per unirti; uno **snapshot** è solo un ripiego (lo snapshot della mainnet risale al 21 agosto 2026 e la testnet non ne pubblica nessuno).
 
@@ -290,24 +290,27 @@ Le modifiche al consenso arrivano come **upgrade di governance coordinati**: una
 | v3.2.6 | altezza 4.020.000 (4 nov 2026, proposta di governance 15) | altezza 8.970.638 (27 ott 2026) |
 | v3.2.7 | altezza 4.164.600 (12 nov 2026, proposta di governance 16) | altezza 9.594.600 (6 nov 2026, proposta di governance 33) |
 | v3.2.8 | altezza 4.273.000 (18 nov 2026, proposta di governance 17) | altezza 9.929.500 (12 nov 2026, proposta di governance 36) |
-| v3.2.9 | non applicata (solo testnet) | altezza 10.424.000 (20 nov 2026, proposta di governance 39) |
+| v3.2.9 | altezza 4.420.000 (26 nov 2026, proposta di governance 18) | altezza 10.424.000 (20 nov 2026, proposta di governance 39) |
+| v3.2.10 | non applicata | altezza 10.654.800 (24 nov 2026, proposta di governance accelerata 43) |
 
 **Cosa ha fatto l'operatore di un nodo per la v3.2.4 (altezza mainnet 3.742.566).** La proposta di governance 13 ha chiamato il piano `v3.2.4` all'altezza 3.742.566 (applicato il 23 ottobre 2026): i nodi sono rimasti sulla v3.2.3 fino a quell'altezza, si sono fermati lì e sono ripartiti sulla v3.2.4. Per il prossimo upgrade coordinato i passaggi sono gli stessi:
 
 1. Controlla il manifest (`https://download.qore.host/mainnet/latest.json`): finché non nomina la nuova release non c'è nulla da installare, e un binario dalla directory della testnet non è la release della mainnet.
 2. Quando il manifest nomina la release, scarica l'archivio dal suo `binary.url`, verifica lo `sha256` (anche il testo della proposta pubblica lo sha256 del binario) e preparalo **prima** dell'altezza. Controlla `GET /cosmos/upgrade/v1beta1/current_plan` per il piano in sospeso (`name` e `height`) e l'altezza corrente con `GET /status` sull'RPC.
 3. All'altezza del piano un nodo ancora sul vecchio binario **si ferma** (è il comportamento previsto del modulo di upgrade, non un guasto); un nodo già sul nuovo binario applica il gestore di upgrade e prosegue. Se il tuo si è fermato per primo, sostituisci il binario e riavvia. Dopo l'upgrade, `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` restituisce l'altezza invece di `0` (3742566 sulla mainnet, 8337253 sulla testnet).
-4. Un nodo che si unisce ora alla mainnet installa la release che il manifest nomina (v3.2.8 al momento della stesura; controlla `version` rispetto a `minCompatible`).
+4. Un nodo che si unisce ora alla mainnet installa la release che il manifest nomina (v3.2.9 il 29 novembre 2026; controlla `version` rispetto a `minCompatible`).
 
 Firma delle transazioni, indirizzi, decimali, memo e commissioni non sono cambiati dalla v3.2.4.
 
 **v3.2.5 sulla mainnet (altezza 3.906.833, 29 ottobre 2026, proposta di governance 14).** Sono valsi gli stessi passaggi: il manifest ha nominato `3.2.5` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.4 si è fermato all'altezza del piano con `UPGRADE "v3.2.5" NEEDED`. La soluzione è installare il bundle v3.2.5 (include `qorechaind` e le librerie condivise in `lib/` insieme; tienili affiancati) e riavviare; lo stato del nodo viene mantenuto.
 
-**v3.2.6 sulla mainnet (altezza 4.020.000, 4 novembre 2026, proposta di governance 15).** Sono valsi gli stessi passaggi: il manifest nomina `3.2.6` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.5 si ferma all'altezza del piano con `UPGRADE "v3.2.6" NEEDED`; installa il bundle v3.2.6 e riavvia. La firma (sign-bytes v2), gli indirizzi, i decimali, i memo e le commissioni non cambiano, e il manifest chiede agli operatori di mantenere l'orologio sincronizzato tramite NTP. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.6` restituisce `{"height":"4020000"}` sulla mainnet. Non è pianificato alcun altro upgrade della mainnet.
+**v3.2.6 sulla mainnet (altezza 4.020.000, 4 novembre 2026, proposta di governance 15).** Sono valsi gli stessi passaggi: il manifest nominava `3.2.6` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.5 si è fermato all'altezza del piano con `UPGRADE "v3.2.6" NEEDED`; installa il bundle v3.2.6 e riavvia. La firma (sign-bytes v2), gli indirizzi, i decimali, i memo e le commissioni non cambiano, e il manifest chiede agli operatori di mantenere l'orologio sincronizzato tramite NTP. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.6` restituisce `{"height":"4020000"}` sulla mainnet.
 
-**v3.2.7 sulla mainnet (altezza 4.164.600, 12 novembre 2026, proposta di governance 16).** Sono valsi gli stessi passaggi: il manifest nomina `3.2.7` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.6 si ferma all'altezza del piano con `UPGRADE "v3.2.7" NEEDED`; installa il bundle v3.2.7 e riavvia. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.7` restituisce `{"height":"4164600"}` sulla mainnet. L'upgrade ha attivato undici funzionalità di protocollo (multisig post-quantistico ibrido, 2.000 gas fissi per ogni verifica post-quantistica, l'evento della finestra EVM, i messaggi delle chiavi di verifica RDK e diverse correzioni su indirizzi SVM e cross-VM), 101 in totale. La lane SVM, la chiamata cross-VM e l'upload e l'istanziazione CosmWasm restano spenti sulla mainnet.
+**v3.2.7 sulla mainnet (altezza 4.164.600, 12 novembre 2026, proposta di governance 16).** Sono valsi gli stessi passaggi: il manifest nominava `3.2.7` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.6 si è fermato all'altezza del piano con `UPGRADE "v3.2.7" NEEDED`; installa il bundle v3.2.7 e riavvia. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.7` restituisce `{"height":"4164600"}` sulla mainnet. L'upgrade ha attivato undici funzionalità di protocollo (multisig post-quantistico ibrido, 2.000 gas fissi per ogni verifica post-quantistica, l'evento della finestra EVM, i messaggi delle chiavi di verifica RDK e diverse correzioni su indirizzi SVM e cross-VM), 101 in totale. La lane SVM, la chiamata cross-VM e l'upload e l'istanziazione CosmWasm restano spenti sulla mainnet.
 
-**v3.2.8 sulla mainnet (altezza 4.273.000, 18 novembre 2026, proposta di governance 17).** Sono valsi gli stessi passaggi: il manifest nomina `3.2.8` come `version` (il suo `minCompatible` è `3.2.7`), e un nodo ancora sulla v3.2.7 si ferma all'altezza del piano con `UPGRADE "v3.2.8" NEEDED`; installa il bundle v3.2.8, compresa l'intera cartella `lib/`, e riavvia (vedi [Runtime dei contratti nella v3.2.8](#v328-node) e la [checklist v3.2.8 per gli operatori di nodo](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` restituisce `{"height":"4273000"}` sulla mainnet (letto il 19 novembre 2026). La lane SVM resta spenta sulla mainnet e il circuit breaker lì mette ancora in pausa la chiamata cross-VM e l'upload e l'istanziazione CosmWasm.
+**v3.2.8 sulla mainnet (altezza 4.273.000, 18 novembre 2026, proposta di governance 17).** Sono valsi gli stessi passaggi: il manifest nominava `3.2.8` come `version` (con `minCompatible` `3.2.7`), e un nodo ancora sulla v3.2.7 si è fermato all'altezza del piano con `UPGRADE "v3.2.8" NEEDED`; installa il bundle v3.2.8, compresa l'intera cartella `lib/`, e riavvia (vedi [Runtime dei contratti nella v3.2.8](#v328-node) e la [checklist v3.2.8 per gli operatori di nodo](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` restituisce `{"height":"4273000"}` sulla mainnet (letto il 19 novembre 2026). La lane SVM resta spenta sulla mainnet e il circuit breaker lì mette ancora in pausa la chiamata cross-VM e l'upload e l'istanziazione CosmWasm.
+
+**v3.2.9 sulla mainnet (altezza 4.420.000, 26 novembre 2026, proposta di governance 18).** Sono valsi gli stessi passaggi: il manifest nomina `3.2.9` sia come `version` sia come `minCompatible`, e un nodo ancora sulla v3.2.8 si è fermato all'altezza del piano; installa il bundle v3.2.9, compresa l'intera cartella `lib/`, e riavvia. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.9` restituisce `{"height":"4420000"}` sulla mainnet. La lane SVM resta spenta sulla mainnet, e il circuit breaker lì mette ancora in pausa la chiamata cross-VM e l'upload e l'istanziazione CosmWasm (verificato il 29 novembre 2026).
 
 Leggi il registro live con `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` (`0` = non applicato) e qualsiasi piano in sospeso con `GET /cosmos/upgrade/v1beta1/current_plan`. La v3.2.2 ha aggiornato le dipendenze del motore di consenso, del Cosmos SDK (v0.53.8) e di IBC, e i controlli più severi sulle transazioni dell'SDK fanno sì che quella release sostituisca il binario precedente all'altezza di upgrade anziché nodo per nodo. Firma delle transazioni, indirizzi, decimali, memo e commissioni non sono cambiati nella v3.2.2 né nella v3.2.3.
 
@@ -337,7 +340,7 @@ pruning = "default"
 
 ### Runtime dei contratti nella v3.2.8 {#v328-node}
 
-Un nodo sulla release v3.2.8 (entrambe le reti) richiede: l'intera directory `lib/` del bundle (contiene `libwasmvmqore` accanto a `libwasmvm`, `libqorepqc` e `libqoresvm`); un `[wasm] memory_cache_size` di almeno 256 MiB (un valore inferiore viene portato a 256 con un avviso, quindi pianifica la memoria); e la directory del codice dei contratti in `<home>/wasm` (una directory del codice esistente altrove continua a funzionare con un avviso). Un nuovo `app.toml` imposta inoltre `simulation_gas_limit = 50000000` ed espone i namespace JSON-RPC `eth,net,web3`.
+Un nodo sulla release v3.2.8 o successiva (quindi oggi ogni nodo su entrambe le reti) richiede: l'intera directory `lib/` del bundle (contiene `libwasmvmqore` accanto a `libwasmvm`, `libqorepqc` e `libqoresvm`); un `[wasm] memory_cache_size` di almeno 256 MiB (un valore inferiore viene portato a 256 con un avviso, quindi pianifica la memoria); e la directory del codice dei contratti in `<home>/wasm` (una directory del codice esistente altrove continua a funzionare con un avviso). Un nuovo `app.toml` imposta inoltre `simulation_gas_limit = 50000000` ed espone i namespace JSON-RPC `eth,net,web3`.
 
 ### Limiti del nodo (`app.toml`) {#node-limits}
 
@@ -391,7 +394,7 @@ api = "eth,net,web3,txpool"
 
 **Limiti JSON-RPC nella release di nodo v3.2.4.** Un nodo che esegue il binario v3.2.4 (testnet dal 19 ottobre 2026; mainnet dal 23 ottobre 2026) limita il proprio server JSON-RPC. Sono impostazioni locali al nodo nella sezione `[json-rpc]` di `app.toml` e non influenzano il consenso: `http-body-limit` (default 262144 byte, 256 KiB; un corpo di richiesta più grande viene rifiutato con HTTP 413 prima di essere letto), `max-concurrent-requests` (default 256; le richieste oltre questo limite ricevono subito HTTP 503) e `max-open-connections` (un valore mancante o zero ora significa 1000, non illimitato). Inoltre, l'argomento filtro di `eth_getLogs` e `eth_newFilter` viene rifiutato quando elenca più di 4 posizioni di topic, più di 1000 alternative in una posizione o più di 1000 indirizzi. Un integratore che invia al proprio nodo richieste batch o di deploy di contratti molto grandi dovrebbe verificare che la sua richiesta più grande rientri nel limite del corpo e alzarlo se necessario.
 
-Gli endpoint pubblici servono i namespace `eth_`, `net_`, `web3_` e `txpool_` (solo stato); un nodo inizializzato dalla v3.2.3 o successiva usa di default `eth,net,web3` e lascia fuori `txpool` (pubblica le transazioni in sospeso del nodo), quindi aggiungilo solo se ti serve. Il namespace `qor_` non è servito da nessuna build del nodo rilasciata, quindi non aggiungerlo (vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace)).
+Gli endpoint pubblici servono i namespace `eth_`, `net_`, `web3_` e `txpool_` (solo stato); un nodo inizializzato dalla v3.2.3 o successiva usa di default `eth,net,web3` e lascia fuori `txpool` (pubblica le transazioni in sospeso del nodo), quindi aggiungilo solo se ti serve. Il 29 novembre 2026 l'endpoint EVM pubblico della testnet serviva tutti i 26 metodi `qor_` e l'endpoint EVM pubblico della mainnet restituiva `-32601` (metodo non trovato) per tutti e 26 (vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace)).
 
 E il listener RPC in `config.toml`:
 
@@ -456,7 +459,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Best practice operative
 
-1. **Fissa la versione della chain.** Esegui la release consigliata dal manifest (**v3.2.8** sia sulla mainnet sia sulla testnet al momento della stesura), segui le release ufficiali per gli aggiornamenti coordinati e mantieni l'orologio di sistema sincronizzato tramite NTP.
+1. **Fissa la versione della chain.** Esegui la release consigliata dal manifest (**v3.2.9** sulla mainnet e **v3.2.10** sulla testnet il 29 novembre 2026), segui le release ufficiali per gli aggiornamenti coordinati e mantieni l'orologio di sistema sincronizzato tramite NTP.
 
 2. **Esegui nodi ridondanti.** Gestisci almeno due nodi dietro un load balancer in modo che un singolo riavvio o una risincronizzazione non interrompano il traffico di integrazione.
 

@@ -126,7 +126,8 @@ abgelehnt, weil sich seine Signaturen fälschen lassen.
   EVM-Autorisierungsfenster öffnen (Ablaufhöhe, maximale Transaktionen,
   maximaler Wert). Siehe
   [EVM-Wallets: Autorisierungsfenster](/qoresign/guides/evm-quantum-ready).
-- SVM-Lane: im Netzwerk noch nicht geöffnet.
+- SVM-Lane: von dieser Spezifikation nicht abgedeckt. Im Netzwerk ist die Lane im
+  Mainnet geschlossen und im Testnet offen.
 
 ## Testvektoren {#test-vectors}
 

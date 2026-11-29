@@ -12,7 +12,7 @@ sidebar_position: 10
 تشرح هذه الصفحة كيف تقرأ حالة المسار، وكيف تعمل البرامج والحسابات والإيجار (rent)، وكيف تسجّل محفظة SVM مفتاحًا ما بعد كمومي، وماذا تعني حدود الحضانة، وأي الأمثلة يمكن تشغيله اليوم.
 
 :::note شبكة الاختبار أولًا، والمسار مفتوح فيها منذ المقترح 37
-يعمل v3.2.8 على شبكة الاختبار **`qorechain-diana`** منذ 12 نوفمبر 2026 وعلى الشبكة الرئيسية **`qorechain-vladi`** منذ 18 نوفمبر 2026 (مقترح الحوكمة 17، الارتفاع 4,273,000). و**يبقى المسار مطفأً على الشبكة الرئيسية** (ففي 19 نوفمبر 2026 أظهر `GET /qorechain/svm/v1/params` هناك `enabled` بقيمة `false`). أغلقت الترقية المسار على شبكة الاختبار (فشلت كتابات SVM ورُفضت `MsgRegisterSVMPQCKey`). و**اجتاز مقترح الحوكمة 37 وفتحه على `qorechain-diana`**: ضبط `enabled: true`، وأبقى المعاملات الأخرى كما كانت، ورفع إيقاف قاطع الدائرة عن `MsgExecuteProgram` وعن الاستدعاءات عبر الأنوية الافتراضية. وعند التحقق في 12 نوفمبر 2026 بعد التصويت أظهر `GET /qorechain/svm/v1/params` القيمة `enabled: true`، ولم تحتوِ قائمة قاطع الدائرة إلا على `/cosmwasm.wasm.v1.MsgStoreCode`. ويبقى JSON-RPC العام لـ SVM للقراءة فقط. اقرأ دائمًا الحالة الحيّة أولًا (القسم التالي) ولا تفترضها.
+وصل v3.2.8 إلى شبكة الاختبار **`qorechain-diana`** في 12 نوفمبر 2026 وإلى الشبكة الرئيسية **`qorechain-vladi`** في 18 نوفمبر 2026 (مقترح الحوكمة 17، الارتفاع 4,273,000). واليوم تعمل شبكة الاختبار بالإصدار v3.2.10 والشبكة الرئيسية بالإصدار v3.2.9. و**المسار مطفأ على الشبكة الرئيسية** (أظهر `GET /qorechain/svm/v1/params` هناك `enabled` بقيمة `false`، جرى التحقق في 29 نوفمبر 2026). أغلقت الترقية المسار على شبكة الاختبار (فشلت كتابات SVM ورُفضت `MsgRegisterSVMPQCKey`). و**اجتاز مقترح الحوكمة 37 وفتحه على `qorechain-diana`**: ضبط `enabled: true`، وأبقى المعاملات الأخرى كما كانت، ورفع إيقاف قاطع الدائرة عن `MsgExecuteProgram` وعن الاستدعاءات عبر الأنوية الافتراضية. وعند التحقق في 12 نوفمبر 2026 بعد التصويت أظهر `GET /qorechain/svm/v1/params` القيمة `enabled: true`، ولم تحتوِ قائمة قاطع الدائرة إلا على `/cosmwasm.wasm.v1.MsgStoreCode`. اقرأ دائمًا الحالة الحيّة أولًا (القسم التالي) ولا تفترضها.
 :::
 
 ## لماذا يهم هذا {#why}
@@ -73,7 +73,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/cluster_info
 
 ## JSON-RPC العام لـ SVM والكتابة {#public-rpc}
 
-تجيب نقطتا النهاية العامتان `https://svm.qore.host` و`https://svm-testnet.qore.host` عن القراءات. وترحّلان `sendTransaction` فقط حين يكون للبوابة مفتاح relayer مضبوط؛ وفي 22 نوفمبر 2026 لم يكن للبوابة العامة لشبكة الاختبار مفتاح، فرفضت الكتابة (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329#relay)). ولإرسال معاملات SVM ترسل المعاملة الحاملة بنفسك أو تشغّل عقدتك الخاصة، التي تخدم JSON-RPC المتوافق مع Solana على المنفذ 8899 افتراضيًا (انظر [تطوير SVM](/developer-guide/svm-development#json-rpc-server))، ويجب أن يكون المسار نفسه مفتوحًا على الشبكة التي تتبعها تلك العقدة. أما القراءات فتعمل الآن:
+تجيب نقطتا النهاية العامتان `https://svm.qore.host` و`https://svm-testnet.qore.host` عن القراءات. ولا ترحّل البوابة `sendTransaction` إلا حين يكون لها مفتاح relayer مضبوط. يمكنك أيضًا إرسال المعاملة الحاملة بنفسك (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329#relay)) أو تشغيل عقدتك الخاصة، التي تخدم JSON-RPC المتوافق مع Solana على المنفذ 8899 افتراضيًا (انظر [تطوير SVM](/developer-guide/svm-development#json-rpc-server))، ويجب أن يكون المسار نفسه مفتوحًا على الشبكة التي تتبعها تلك العقدة. أما القراءات فتعمل الآن:
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**لم يُختبر بعد على الشبكة الحية:** يحتاج هذا المثال إلى عقدة تشغّلها بنفسك (المسار مفتوح على شبكة الاختبار). أما مقابل نقطة النهاية العامة فيُرفض الإرسال. وتعمل الاستدعاءات للقراءة فقط (`client.getBalance` و`client.getAccountInfo` و`client.getSignaturesForAddress`) مقابل `https://svm-testnet.qore.host` لأن `createSvmClient({ rpcUrl })` يقبل أي عنوان.
+**لم يُختبر بعد على الشبكة الحية:** يحتاج هذا المثال إلى عقدة تشغّلها بنفسك (المسار مفتوح على شبكة الاختبار). وتعمل الاستدعاءات للقراءة فقط (`client.getBalance` و`client.getAccountInfo` و`client.getSignaturesForAddress`) مقابل `https://svm-testnet.qore.host` لأن `createSvmClient({ rpcUrl })` يقبل أي عنوان.
 
 Python وGo وRust وJava: محوّلات SVM في هذه اللغات تبني الرسائل نفسها؛ وستضيف إصدارة SDK لاحقة دوال v3.2.8 المساعدة. وإلى ذلك الحين استخدم واجهة سطر أوامر العقدة أعلاه أو الرسالة الخام. ويستطيع أي مكتبة عميل Solana كذلك التخاطب مع المنفذ 8899 في عقدتك الخاصة لأن مجموعة الدوال متوافقة مع Solana.
 
@@ -238,10 +238,10 @@ await tx.signAndBroadcast(
 
 ## الحدود الحالية لنقطة نهاية SVM في شبكة الاختبار {#endpoint-limits}
 
-المسار مفتوح، لكن JSON-RPC العام لـ SVM لا يتصرف بعدُ كعقدة Solana كاملة. خطّط وفق هذه الحدود:
+المسار مفتوح على شبكة الاختبار، لكن JSON-RPC الخاص بـ SVM ليس عقدة Solana كاملة. خطّط وفق هذه النقاط:
 
-- **تعيد `getLatestBlockhash` تجزئة الكتلة على هيئة 64 حرفًا ست عشريًا**، لا بصيغة base58 كما تفعل عقد Solana (قُرئت في 12 نوفمبر 2026: `blockhash` ‏`e8d4...d449`، و`lastValidBlockHeight` ‏9944659). والعميل الذي يتوقع base58 عليه أن يحوّلها. ومن المخطط إجراء تغيير.
-- **تُحمل معاملات Solana السلكية** في `MsgSolanaTransaction` منذ الإصدار v3.2.9 على شبكة الاختبار (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329)). وفي v3.2.8 تُنشر البرامج وتُستدعى برسائل Cosmos ‏`MsgDeployProgram` و`MsgExecuteProgram`، موقّعة بالتوقيع الهجين كأي معاملة في مسار Cosmos (انظر دوال TypeScript المساعدة أعلاه).
+- **صيغة `getLatestBlockhash` تعتمد على الإصدار.** في 12 نوفمبر 2026 (v3.2.8) أعادت شبكة الاختبار العامة تجزئة الكتلة على هيئة 64 حرفًا ست عشريًا (`blockhash` ‏`e8d4...d449`، و`lastValidBlockHeight` ‏9944659). وفي 22 نوفمبر 2026 (v3.2.9) أعادت blockhash بصيغة base58 من 44 حرفًا (انظر [ما الذي جرى التحقق منه](/developer-guide/svm-testnet-v329#tested)).
+- **تُحمل معاملات Solana السلكية** في `MsgSolanaTransaction` منذ الإصدار v3.2.9؛ ولا يمكن استخدامها إلا على شبكة الاختبار، لأن المسار مطفأ على الشبكة الرئيسية (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329)). وفي v3.2.8 تُنشر البرامج وتُستدعى برسائل Cosmos ‏`MsgDeployProgram` و`MsgExecuteProgram`، موقّعة بالتوقيع الهجين كأي معاملة في مسار Cosmos (انظر دوال TypeScript المساعدة أعلاه).
 - **يستطيع مفتاح أجنبي تفويض إجراء SVM عبر مُرحِّل (relayer).** يوقّع التفويض ملخّصًا مرتبطًا بالسلسلة (النطاق `qorechain-svm-auth-v3`) متى فعّلت الشبكة ميزة البروتوكول `svm-relayed-chain-bound`؛ ويبنيه `@qorechain/wallet-adapter` 0.6.0 بالدالة `authSignBytesV3`، وتقرأ `resolveSvmAuthVersion` أي صيغة تريدها الشبكة.
 
 ## الأخطاء والرفض {#errors}
@@ -251,7 +251,7 @@ await tx.signAndBroadcast(
 | `SVM module is disabled` (الرمز 11) | المسار مغلق (الشبكة الرئيسية، أو شبكة الاختبار قبل المقترح 37) | اقرأ `enabled`؛ ولا تعِد المحاولة |
 | رُفضت `MsgRegisterSVMPQCKey` بالخطأ `SVM account ... not found` (codespace باسم `svm`، الرمز 3) | حساب SVM غير موجود بعد | أنشئ الحساب أولًا ثم سجّل مفتاحه |
 | رُفضت `MsgRegisterSVMPQCKey` والمسار مغلق | المسار مغلق | سجّل بعد فتح المسار |
-| رُفضت دالة كتابة على `svm.qore.host` أو `svm-testnet.qore.host` | لا مفتاح relayer للبوابة العامة | أرسل المعاملة الحاملة بنفسك أو استخدم عقدتك الخاصة (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329#relay)) |
+| رفضت بوابة دالة كتابة | المسار مغلق على تلك الشبكة، أو لا مفتاح relayer مضبوط للبوابة | اقرأ `enabled`. وعلى شبكة الاختبار أرسل المعاملة الحاملة بنفسك أو استخدم عقدتك الخاصة (انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329#relay)) |
 | `svm custody cap exceeded` (الرمز 23) | المخزون عند سقفه | أعد المحاولة لاحقًا أو بمبلغ أقل |
 | `airdrop rate limit exceeded` (الرمز 19) | استُدعيت `requestAirdrop` كثيرًا (شبكة الاختبار فقط) | انتظر |
 | `blockhash expired` (الرمز 20) | تجزئة الكتلة الحديثة قديمة جدًا | اجلب واحدة جديدة ووقّع من جديد |
@@ -272,12 +272,12 @@ await tx.signAndBroadcast(
 
 ## الشبكة الرئيسية {#mainnet}
 
-تعمل الشبكة الرئيسية بالإصدار v3.2.8 (منذ 18 نوفمبر 2026) ومسار SVM مطفأ فيها، ونقاط نهاية SVM العامة للقراءة فقط. لا تبنِ على المسار في الشبكة الرئيسية؛ وخطّط وفق شبكة الاختبار وحدها.
+تعمل الشبكة الرئيسية بالإصدار v3.2.9 (منذ 26 نوفمبر 2026) ومسار SVM مطفأ فيها، ونقطة نهاية SVM العامة فيها للقراءة فقط. لا تبنِ على المسار في الشبكة الرئيسية؛ وخطّط وفق شبكة الاختبار وحدها.
 
 ## انظر أيضًا {#see-also}
 
 * [تطوير SVM](/developer-guide/svm-development): نظرة عامة على المسار وخادم JSON-RPC وQOR الأصلي بوحدة lamports.
 * [JSON-RPC المتوافق مع Solana](/api-reference/json-rpc-solana-compatible): قائمة الدوال.
 * [التوقيع ما بعد الكمومي](/developer-guide/post-quantum-signing): التوقيع الهجين الذي تحتاجه كل معاملة في المسار الأصلي.
-* [قابلية التشغيل البيني عبر الأنوية الافتراضية](/developer-guide/cross-vm-interoperability): الاستدعاءات بين SVM وEVM وQoreChain Native.
+* [قابلية التشغيل البيني عبر الأنوية الافتراضية](/developer-guide/cross-vm-interoperability#who-can-call-what): استدعاءات cross-VM الموجودة، ومنها الاستدعاءات إلى SVM.
 * [مشغّلو العقد: قائمة تحقق v3.2.8](/developer-guide/node-operators-v328): ترقية عقدة.

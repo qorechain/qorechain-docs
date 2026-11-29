@@ -139,7 +139,7 @@ Niciunul dintre endpoint-urile sau comenzile din această secțiune nu este serv
 
 ### JSON-RPC
 
-> **Încă neservit:** nicio versiune lansată a nodului nu servește namespace-ul JSON-RPC `qor_`, așa că acest apel returnează `-32601` (metodă negăsită) pe fiecare endpoint public astăzi. Vezi [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nu mainnet:** la 29 noiembrie 2026, endpoint-ul EVM public al testnet-ului servea namespace-ul `qor_`, iar endpoint-ul EVM public de mainnet a returnat `-32601` (method not found). Vezi [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 | Metodă                      | Parametri         | Descriere                                                      |
 | --------------------------- | ------------------ | ---------------------------------------------------------------- |

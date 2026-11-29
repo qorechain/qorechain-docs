@@ -59,8 +59,8 @@ Başlık, hangi ağda olduğunuzu gösterir ve geçiş yapmanıza olanak tanır.
 
 | Ağ | Chain ID | Ne zaman kullanılır |
 | --- | --- | --- |
-| **Mainnet** | `qorechain-vladi` | Gerçek değer için canlı ağ (7 Haziran 2026'dan beri canlı, 12 Kasım 2026'dan beri zincir v3.2.7 çalıştırıyor). Non-custodial: kendi cüzdanınızı bağlarsınız. |
-| **Testnet** | `qorechain-diana` | Dashboard tarafından yönetilen bir test cüzdanı ve [Faucet](/dashboard/faucet) ile ücretsiz ortam (20 Kasım 2026'dan beri zincir v3.2.9 çalıştırıyor). |
+| **Mainnet** | `qorechain-vladi` | Gerçek değer için canlı ağ (7 Haziran 2026'dan beri canlı, 26 Kasım 2026'dan beri zincir v3.2.9 çalıştırıyor). Non-custodial: kendi cüzdanınızı bağlarsınız. |
+| **Testnet** | `qorechain-diana` | Dashboard tarafından yönetilen bir test cüzdanı ve [Faucet](/dashboard/faucet) ile ücretsiz ortam (24 Kasım 2026'dan beri zincir v3.2.10 çalıştırıyor). |
 
 Yerel token **QOR**'dur (temel birim `uqor`, 1 QOR = 10^6 uqor). Yeniyseniz, testnet ile başlayın, Faucet'ten token talep edin ve mainnet'e geçmeden önce ilk bir transfer deneyin.
 

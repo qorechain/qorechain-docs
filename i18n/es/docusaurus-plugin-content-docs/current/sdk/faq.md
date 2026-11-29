@@ -10,7 +10,7 @@ sidebar_position: 8
 ## ¿Está la mainnet en funcionamiento?
 
 Sí. La mainnet está **en funcionamiento** (id de cadena `qorechain-vladi`, en
-funcionamiento desde el 7 de junio de 2026) y ejecuta la versión de cadena v3.2.8 (aplicada en la altura 4,273,000 el 18 de noviembre de 2026, propuesta de gobernanza 17; la v3.2.7 se aplicó en la altura 4,164,600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4,020,000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 se aplicó en la altura 3,906,833 el 29 de octubre de 2026 y la v3.2.4 en la altura 3,742,566 el 23 de octubre de 2026); la testnet ejecuta v3.2.6 desde el 27 de octubre de 2026, v3.2.7 desde el 6 de noviembre y v3.2.8 desde el 12 de noviembre de 2026 (altura 9,929,500). El preajuste de testnet (`qorechain-diana`)
+funcionamiento desde el 7 de junio de 2026) y ejecuta la versión de cadena v3.2.9 (aplicada en la altura 4,420,000 el 26 de noviembre de 2026, propuesta de gobernanza 18; la v3.2.8 se aplicó en la altura 4,273,000 el 18 de noviembre de 2026, propuesta de gobernanza 17; la v3.2.7 se aplicó en la altura 4,164,600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4,020,000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 se aplicó en la altura 3,906,833 el 29 de octubre de 2026 y la v3.2.4 en la altura 3,742,566 el 23 de octubre de 2026); la testnet ejecuta v3.2.10 desde el 24 de noviembre de 2026 (altura 10,654,800; v3.2.6 desde el 27 de octubre, v3.2.7 desde el 6 de noviembre, v3.2.8 desde el 12 de noviembre y v3.2.9 desde el 20 de noviembre). El preajuste de testnet (`qorechain-diana`)
 también sigue disponible. Desde el SDK 0.12.0 ambos preajustes usan por defecto los
 endpoints públicos; selecciona la red con `createClient({ network: "mainnet" })` y
 sobrescribe `endpoints` solo para tu propio nodo. Consulta
@@ -56,7 +56,7 @@ npm i @qorechain/svm @solana/web3.js
 ## Una llamada a un precompilado lanza "returned no data" / "feature not present"
 
 Los precompilados EVM de QoreChain están compilados en el nodo pero **no están
-activos en la mainnet**, y solo tres están activos en la testnet: solo responden donde
+activos en la mainnet**, y solo algunos están activos en la testnet: solo responden donde
 sus direcciones figuran en el parámetro `active_static_precompiles` del módulo EVM.
 Esa lista está vacía en la mainnet; en la testnet contiene los precompilados de
 verificación PQC (`0x…0A01`), de estado de clave PQC (`0x…0A02`) y de parámetros de
@@ -72,8 +72,8 @@ el error se maneje por llamada.
 ## Mi llamada a `client.qor` falla con -32601
 
 `client.qor` llama al espacio de nombres JSON-RPC `qor_`, que el endpoint EVM
-público de mainnet no sirve (mainnet ejecuta v3.2.8; `rpc_modules` allí solo lista
-`eth`, `net`, `rpc`, `txpool` y `web3`). El endpoint de la testnet lo sirve desde v3.2.9. Usa en su lugar una ruta REST, por ejemplo
+público de mainnet no sirve (el 29 de noviembre de 2026 devolvió `-32601` para los 26 métodos `qor_`,
+mientras que el endpoint de la testnet sirvió los 26). Usa en su lugar una ruta REST, por ejemplo
 `GET /qorechain/pqc/v1/account/{address}` (estado de la clave PQC) o
 `GET /qorechain/burn/v1/stats`, mediante `client.rest.get(...)`. Consulta
 [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
@@ -159,8 +159,8 @@ eth-native).
 
 El SDK **0.12.0** es la versión de cliente para la cadena **v3.2.5** (la mainnet
 desde el 29 de octubre de 2026 en la altura 3,906,833; la testnet desde el 26 de
-octubre). La mainnet ejecuta la v3.2.8
-(desde el 18 de noviembre) y la testnet la v3.2.8 (desde el 12 de noviembre; la v3.2.7 desde el 6 de noviembre, la v3.2.6 desde el 27 de octubre); el formato de firma no
+octubre). La mainnet ejecuta la v3.2.9
+(desde el 26 de noviembre; la v3.2.8 desde el 18 de noviembre) y la testnet la v3.2.10 (desde el 24 de noviembre; la v3.2.9 desde el 20 de noviembre, la v3.2.8 desde el 12 de noviembre, la v3.2.7 desde el 6 de noviembre, la v3.2.6 desde el 27 de octubre); el formato de firma no
 cambió hasta la v3.2.7, y la 0.12.0 no se volvió a comprobar contra la v3.2.8 (la 0.14.0 es el cliente para la v3.2.8). La 0.12.0 no tiene constructores para las novedades de la v3.2.7 (el registro de multifirma PQC, el modo de firma textual, el APR, la identidad de clúster y los mensajes de verification key), que están en la mainnet desde el 12 de noviembre de 2026, y su ruta de firma no se volvió a comprobar contra la v3.2.7; usa la CLI para ellos. Añade la regla exacta de gas para las transacciones híbridas, los
 constructores y la lectura del registro de claves ML-KEM, las lecturas de cuentas
 abstractas y los constructores verificados de parámetros de gobernanza (consulta
@@ -175,8 +175,8 @@ también opera en ambas redes (la forma v2 de los sign-bytes híbridos, el regis
 los envíos híbridos y la ventana EVM funcionan sin cambios), pero no tiene ninguno
 de esos constructores: usa la CLI para ellos (consulta
 [Versiones anteriores a la 0.9.0](/sdk/install#before-090)). El formato de firma no
-cambió en v3.2.4, v3.2.5 ni v3.2.6. La mainnet y la testnet ejecutan v3.2.8 (la testnet aplicó la v3.2.5 el 26 de octubre
-de 2026, la v3.2.6 el 27 de octubre, la v3.2.7 el 6 de noviembre y la v3.2.8 el 12 de noviembre; la mainnet aplicó la v3.2.5 el 29 de octubre, la v3.2.6 el 4 de noviembre, la v3.2.7 el 12 de noviembre y la v3.2.8 el 18 de noviembre). El SDK 0.10.0 y el 0.9.0 siguen funcionando en ellas, pero no tienen constructores para las
+cambió en v3.2.4, v3.2.5 ni v3.2.6. La mainnet ejecuta v3.2.9 y la testnet v3.2.10 (la testnet aplicó la v3.2.5 el 26 de octubre
+de 2026, la v3.2.6 el 27 de octubre, la v3.2.7 el 6 de noviembre, la v3.2.8 el 12 de noviembre, la v3.2.9 el 20 de noviembre y la v3.2.10 el 24 de noviembre; la mainnet aplicó la v3.2.5 el 29 de octubre, la v3.2.6 el 4 de noviembre, la v3.2.7 el 12 de noviembre, la v3.2.8 el 18 de noviembre y la v3.2.9 el 26 de noviembre). El SDK 0.10.0 y el 0.9.0 siguieron funcionando durante las actualizaciones hasta la v3.2.8, pero no tienen constructores para las
 novedades de la v3.2.5 (el registro de claves ML-KEM, la regla exacta de gas); con esas versiones usa la CLI, o actualiza a la 0.14.0. La 0.12.0 se construyó y se verificó contra la v3.2.5.
 
 ## Mi registro de clave PQC fue rechazado pero se cobró la comisión

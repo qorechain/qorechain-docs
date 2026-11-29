@@ -45,8 +45,9 @@ de [Perfiles predefinidos](/rollups/preset-profiles) y de los parámetros del m�
 de difundir.
 
 La plantilla `fullstack-web` lee el resumen de tokenomics mediante `client.qor`, una
-llamada JSON-RPC `qor_` que los endpoints públicos no sirven, por lo que en mainnet y
-testnet ese panel muestra un error; la lectura del saldo funciona. Cámbiala por una lectura REST
+llamada JSON-RPC `qor_` que el endpoint EVM público de la mainnet no sirve, por lo que en
+mainnet ese panel muestra un error (el endpoint de la testnet sirve el espacio de nombres; el
+panel no se volvió a probar allí); la lectura del saldo funciona. Cámbiala por una lectura REST
 como `client.rest.getBurnStats()` para las redes públicas.
 
 ## Opciones

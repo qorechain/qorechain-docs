@@ -40,7 +40,7 @@ The innovations behind them:
 | Envelope | The sealed message, saved as a text file you can send any way you like |
 | Native | QoreChain Native, the CosmWasm lane where contracts are written in Rust |
 | Bridge precompile | A built-in contract at `0x0000000000000000000000000000000000000901` that lets an EVM contract call a Native contract |
-| Allowlist | The Native contracts that governance has approved for the bridge to reach |
+| Allowlist | The targets that governance has approved for the bridge to reach. This workshop uses the Native contracts on it |
 | EVM window | A short, limited permission to send Ethereum-style transactions from an account. Opening it needs a transaction signed with both keys |
 
 :::caution Throwaway testnet accounts only
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argument | Meaning |
 | --- | --- |
-| `targetVM` | `1` for Native |
+| `targetVM` | `1` for Native, the value this workshop uses (`2` targets an SVM program, see [EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | The `qor1...` address of the Native contract |
 | `payload` | The Native contract's JSON message |
 
-The bridge only reaches Native contracts that **governance** has approved. The list is public, in the crossvm parameters (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), and each entry is pinned to the contract's code, so an approved contract cannot be swapped for different code later.
+On the Native side, the bridge only reaches contracts that **governance** has approved. The list is public, in the crossvm parameters (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), and each entry is pinned to the contract's code, so an approved contract cannot be swapped for different code later.
 
 The Native contract you will call, `qday-receipts`, is on the testnet allowlist (governance proposal 40, code id 865):
 

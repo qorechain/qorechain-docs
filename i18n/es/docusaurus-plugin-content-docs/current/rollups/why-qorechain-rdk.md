@@ -14,7 +14,7 @@ construidas en torno a la Layer 1 de QoreChain y no en torno a las herramientas:
 
 - una capa de liquidación **post-cuántica**,
 - primitivas de asesoría de **IA/RL on-chain** (QCAI), y
-- un runtime de **triple VM** con llamadas entre VMs.
+- un runtime de **triple VM**, con llamadas entre VMs en [algunas direcciones](/developer-guide/cross-vm-interoperability#who-can-call-what) (solo testnet; ninguna en la mainnet).
 
 :::caution Etapa temprana: lee la columna de estado
 Todavía no se ha creado ningún rollup en ninguna de las dos redes (comprobado el
@@ -30,7 +30,7 @@ Go, Rust y Java.
 | --- | --- | --- |
 | **Recibos de liquidación** | 🟡 Etapa temprana | Los anclajes se firman con ML-DSA-87, el esquema post-cuántico de la Main Chain; todavía no existen anclajes, así que el verificador actual (que comprueba contra la cadena) nunca se ha ejecutado con un anclaje real |
 | **QCAI Rollup Copilot** | 🟡 Todavía no disponible en los endpoints públicos | Servicios de asesoría de IA/RL on-chain que los endpoints públicos no exponen hoy |
-| **Llamadas entre VMs multi-VM** | 🟡 Todavía no utilizable en las redes en vivo | Un precompile entre VMs que no está activado en la mainnet y está activo con una lista de permitidos en la testnet (el codificador desde la 0.6.0 coincide con el formato de la cadena), y la subida de QoreChain Native está cerrada |
+| **Llamadas entre VMs multi-VM** | 🟡 No utilizable en la mainnet | Un precompile entre VMs que no está activado en la mainnet y está activo con una lista de permitidos en la testnet (el codificador desde la 0.6.0 coincide con el formato de la cadena), y la subida de QoreChain Native está cerrada |
 
 ---
 
@@ -106,7 +106,7 @@ El helper `encodeCrossVmCalldata` (desde la 0.6.0) construye el calldata para
 formato que decodifica el nodo (la 0.5.0 y anteriores codificaban una forma de dos
 argumentos con un selector distinto, que nunca habría podido llegar al precompile).
 Puedes codificar la misma llamada tú mismo, como se muestra con viem (`targetVM` 1
-es QoreChain Native, el único destino admitido):
+es QoreChain Native, el destino que cubren estas herramientas):
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -144,12 +144,12 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-Hoy, `ok` por sí solo no demuestra nada: mientras el precompile no tenga código,
+En la mainnet, `ok` por sí solo no demuestra nada: donde el precompile no está activo,
 la llamada devuelve éxito con datos vacíos y no ejecuta nada, así que confirma el
 efecto en el contrato de destino.
 
 Genera un proyecto inicial con `npm create qorechain-rollup my-app -- --template multivm-rollup`.
-(Solo EVM↔QoreChain Native; las llamadas cruzadas SVM son aparte.)
+(La plantilla cubre solo de EVM a QoreChain Native. Para las llamadas hacia la SVM y todas las demás direcciones, consulta [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what).)
 
 ---
 

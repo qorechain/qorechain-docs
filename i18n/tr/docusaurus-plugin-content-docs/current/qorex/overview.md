@@ -244,7 +244,7 @@ Günlük kullanım için (aksi belirtilmedikçe uygulama ve eklenti, mainnet ve 
 - Her mesajı, ücreti, harcama limitlerini ve son kullanma süresini gösteren ve QoreX'in görüntüleyemediği şeyleri reddeden onay ekranları; dApp'ler için **`signAndBroadcast`**; İptal özellikli **Bağlı siteler** (eklenti); **EVM erişim penceresi** - bkz. [Güvenlik ve Kurtarma](/qorex/security-and-recovery) ve [Tarayıcı Eklentisi](/qorex/browser-extension).
 - Düzeltmeler: fonlanmış bir hesap "Hesaplarınız" listesinden anlık olarak kaybolabiliyordu (1.0.9); Android donanım Geri tuşu artık bir ekran geri gidiyor (1.1.1); kurtarma ifadesi Android 14 ve sonrasında erişilebilirlik hizmeti olmayan hizmetlerden gizleniyor (1.1.6).
 
-QoreX, 7 Haziran 2026'dan beri canlı olan ve 18 Kasım 2026'dan beri zincir **v3.2.8** sürümünü çalıştıran (v3.2.7, 12 Kasım 2026'dan; v3.2.6, 4 Kasım 2026'dan; v3.2.5, 29 Ekim 2026'dan; v3.2.4, 23 Ekim 2026'dan) mainnet `qorechain-vladi` üzerinde çalışır. İmza biçimi, adresler, ondalık basamaklar ve memolar bu yükseltmelerde değişmez. QoreX 1.2.4 / 0.4.3, v3.2.8 kuralları (EVM penceresi kapsamı, gas sınırları ve ağın gas fiyatı) için işleme ekledi, bu yüzden QoreX'i güncel tutun.
+QoreX, 7 Haziran 2026'dan beri canlı olan ve 26 Kasım 2026'dan beri zincir **v3.2.9** sürümünü çalıştıran (v3.2.8, 18 Kasım 2026'dan; v3.2.7, 12 Kasım 2026'dan; v3.2.6, 4 Kasım 2026'dan; v3.2.5, 29 Ekim 2026'dan; v3.2.4, 23 Ekim 2026'dan) mainnet `qorechain-vladi` üzerinde çalışır. İmza biçimi, adresler, ondalık basamaklar ve memolar v3.2.8'e kadarki yükseltmelerde değişmedi. QoreX 1.2.4 / 0.4.3, v3.2.8 kuralları (EVM penceresi kapsamı, gas sınırları ve ağın gas fiyatı) için işleme ekledi, bu yüzden QoreX'i güncel tutun.
 
 ## Geliştiriciler için {#developers}
 

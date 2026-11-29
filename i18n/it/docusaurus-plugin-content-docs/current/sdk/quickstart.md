@@ -98,10 +98,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor` (le chiamate JSON-RPC `qor_` tipizzate) non è utilizzabile sugli
-endpoint pubblici: nessuna build del nodo rilasciata serve quel namespace,
-quindi ogni chiamata restituisce `-32601` (metodo non trovato). Leggi invece
-tramite REST. Vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+`client.qor` (le chiamate JSON-RPC `qor_` tipizzate) non funziona sull'endpoint EVM
+pubblico della mainnet, che restituisce `-32601` (metodo non trovato); il 29 novembre 2026
+l'endpoint pubblico della testnet serviva il namespace. Per tutto ciò che deve funzionare
+su entrambe le reti leggi tramite REST. Vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ## 4. Inviare un trasferimento QOR {#send-qor}
 

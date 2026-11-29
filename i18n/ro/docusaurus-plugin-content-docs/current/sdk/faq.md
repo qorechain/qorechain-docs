@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Este mainnet-ul activ?
 
 Da. Mainnet-ul este **activ** (chain id `qorechain-vladi`, activ din 7 iunie 2026)
-și rulează versiunea de chain v3.2.8 (aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea de guvernanță 17; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026 și v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.2.6 din 27 octombrie 2026, v3.2.7 din 6 noiembrie și v3.2.8 din 12 noiembrie 2026 (înălțimea 9.929.500). Presetul de testnet
+și rulează versiunea de chain v3.2.9 (aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026 și v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.2.10 din 24 noiembrie 2026 (înălțimea 10.654.800; v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie și v3.2.9 din 20 noiembrie). Presetul de testnet
 (`qorechain-diana`) rămâne de asemenea disponibil. Începând cu SDK 0.12.0, ambele preseturi folosesc implicit
 endpoint-urile publice; selectați rețeaua cu
 `createClient({ network: "mainnet" })` și suprascrieți `endpoints` doar pentru
@@ -57,7 +57,7 @@ npm i @qorechain/svm @solana/web3.js
 ## Un apel de precompile aruncă „returned no data" / „feature not present"
 
 Precompile-urile EVM QoreChain sunt compilate în nod, dar **nu sunt active
-pe mainnet**, iar pe testnet sunt active doar trei: răspund doar acolo unde
+pe mainnet**, iar pe testnet sunt active doar unele: răspund doar acolo unde
 adresele lor sunt listate în parametrul `active_static_precompiles` al modulului
 EVM. Lista aceea este goală pe mainnet; pe testnet conține precompile-urile PQC
 verify (`0x…0A01`), PQC key status (`0x…0A02`) și consensus-parameters (`0x…0C01`)
@@ -73,8 +73,8 @@ eroarea să fie tratată per apel.
 ## Apelul meu `client.qor` eșuează cu -32601
 
 `client.qor` apelează namespace-ul JSON-RPC `qor_`, pe care endpoint-ul EVM
-public de mainnet nu îl servește (mainnet-ul rulează v3.2.8; `rpc_modules` de acolo
-listează doar `eth`, `net`, `rpc`, `txpool` și `web3`). Endpoint-ul de testnet îl servește începând cu v3.2.9. Folosiți în schimb o rută
+public de mainnet nu îl servește (la 29 noiembrie 2026 a returnat `-32601` pentru toate cele 26
+de metode `qor_`, în timp ce endpoint-ul testnet-ului le-a servit pe toate 26). Folosiți în schimb o rută
 REST, de exemplu `GET /qorechain/pqc/v1/account/{address}` (starea cheii PQC) sau
 `GET /qorechain/burn/v1/stats`, prin `client.rest.get(...)`. Vedeți
 [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
@@ -157,8 +157,8 @@ vechi sunt respinse on-chain, pe fiecare cale (inclusiv eth-native).
 ## Cu ce versiuni de chain funcționează SDK-ul?
 
 SDK **0.12.0** este versiunea de client pentru chain **v3.2.5** (mainnet din 29 octombrie
-2026, la înălțimea 3.906.833; testnet din 26 octombrie). Mainnet-ul rulează v3.2.8
-(din 18 noiembrie), iar testnet-ul v3.2.8 (din 12 noiembrie; v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie); formatul de semnare nu s-a
+2026, la înălțimea 3.906.833; testnet din 26 octombrie). Mainnet-ul rulează v3.2.9
+(din 26 noiembrie; v3.2.8 din 18 noiembrie), iar testnet-ul v3.2.10 (din 24 noiembrie; v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie); formatul de semnare nu s-a
 schimbat până la v3.2.7, iar 0.12.0 nu a fost reverificat față de v3.2.8 (0.14.0 este clientul pentru v3.2.8). 0.12.0 nu are constructori pentru adăugirile v3.2.7 (înregistrarea multisig PQC, modul de semnare textual, APR, identitatea clusterului și mesajele de cheie de verificare), care sunt pe mainnet din 12 noiembrie 2026, iar calea sa de semnare nu a fost reverificată față de v3.2.7; folosiți CLI-ul pentru ele. Adaugă regula exactă de gaz pentru
 tranzacțiile hibride, constructorii și citirea registrului de chei ML-KEM, citirile
 de cont abstract și constructorii verificați pentru parametrii de guvernanță (vedeți
@@ -174,8 +174,8 @@ sign-bytes hibride, înregistrarea, trimiterile hibride și fereastra EVM funcț
 neschimbat), dar nu are niciunul dintre acei constructori: folosiți CLI-ul pentru ei
 (vedeți
 [Versiuni anterioare lui 0.9.0](/sdk/install#before-090)). Formatul de semnare nu s-a schimbat
-în v3.2.4, v3.2.5 sau v3.2.6. Mainnet-ul și testnet-ul rulează ambele v3.2.8 (testnet-ul a aplicat v3.2.5 pe 26 octombrie 2026,
-v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie și v3.2.8 pe 12 noiembrie; mainnet-ul a aplicat v3.2.5 pe 29 octombrie, v3.2.6 pe 4 noiembrie, v3.2.7 pe 12 noiembrie și v3.2.8 pe 18 noiembrie). SDK 0.10.0 și 0.9.0 continuă să funcționeze pe ele, dar nu au constructori pentru
+în v3.2.4, v3.2.5 sau v3.2.6. Mainnet-ul rulează v3.2.9, iar testnet-ul v3.2.10 (testnet-ul a aplicat v3.2.5 pe 26 octombrie 2026,
+v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie și v3.2.10 pe 24 noiembrie; mainnet-ul a aplicat v3.2.5 pe 29 octombrie, v3.2.6 pe 4 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.8 pe 18 noiembrie și v3.2.9 pe 26 noiembrie). SDK 0.10.0 și 0.9.0 au continuat să funcționeze prin upgrade-urile până la v3.2.8, dar nu au constructori pentru
 adăugirile v3.2.5 (registrul de chei ML-KEM, regula exactă de gaz); cu acele versiuni folosiți CLI-ul sau actualizați la 0.14.0. 0.12.0 a fost construit și verificat împotriva v3.2.5.
 
 ## Înregistrarea cheii mele PQC a fost refuzată, dar taxa a fost luată

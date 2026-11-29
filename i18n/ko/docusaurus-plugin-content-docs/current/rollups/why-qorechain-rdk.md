@@ -14,7 +14,7 @@ sidebar_position: 2
 
 - **포스트 양자(post-quantum)** 정산 레이어,
 - **온체인 AI/RL** 자문 프리미티브(QCAI),
-- 크로스 VM 호출을 지원하는 **트리플 VM** 런타임.
+- [일부 방향](/developer-guide/cross-vm-interoperability#who-can-call-what)의 크로스 VM 호출을 지원하는 **트리플 VM** 런타임(테스트넷 전용. 메인넷에는 없음).
 
 :::caution 초기 단계: 상태 열을 확인하세요
 아직 어느 네트워크에서도 롤업이 생성된 적이 없습니다(2026년 10월 27일 확인).
@@ -29,7 +29,7 @@ TypeScript, Python, Go, Rust, Java로 제공됩니다.
 | --- | --- | --- |
 | **정산 영수증** | 🟡 초기 단계 | 앵커는 메인 체인의 포스트 양자 방식인 ML-DSA-87로 서명되며, 아직 앵커는 존재하지 않으므로 (체인에 대해 검사하는) 현재 검증기는 실제 앵커에 대해 실행된 적이 없음 |
 | **QCAI Rollup Copilot** | 🟡 아직 공개 엔드포인트에서 사용할 수 없음 | 현재 공개 엔드포인트가 노출하지 않는 온체인 AI/RL 자문 서비스 |
-| **멀티 VM 크로스 VM 호출** | 🟡 아직 라이브 네트워크에서 사용할 수 없음 | 메인넷에서는 활성화되지 않았고 테스트넷에서는 허용 목록과 함께 활성화된 크로스 VM 프리컴파일(0.6.0 이후의 인코더는 체인의 레이아웃과 일치함), 그리고 닫혀 있는 QoreChain Native 업로드 |
+| **멀티 VM 크로스 VM 호출** | 🟡 메인넷에서 사용할 수 없음 | 메인넷에서는 활성화되지 않았고 테스트넷에서는 허용 목록과 함께 활성화된 크로스 VM 프리컴파일(0.6.0 이후의 인코더는 체인의 레이아웃과 일치함), 그리고 닫혀 있는 QoreChain Native 업로드 |
 
 ---
 
@@ -107,7 +107,7 @@ RDK에는 EVM(Solidity) 컨트랙트에서 `0x…0901`에 고정된 프리컴파
 calldata를 만들며, 이는 노드가 디코딩하는 레이아웃입니다(0.5.0 이하는 셀렉터가
 다른 두 인수 형태로 인코딩했으며, 이는 프리컴파일에 도달할 수 없었습니다).
 같은 호출을 직접 인코딩할 수도 있습니다. 여기서는 viem을 사용하며,
-`targetVM` 1은 QoreChain Native로 유일하게 지원되는 대상입니다:
+`targetVM` 1은 이 툴링이 다루는 대상인 QoreChain Native입니다:
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -145,12 +145,12 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-현재로서는 `ok`만으로는 아무것도 증명되지 않습니다: 프리컴파일에 코드가 없는
-동안 호출은 빈 데이터와 함께 성공을 반환하고 아무것도 실행하지 않으므로,
+메인넷에서는 `ok`만으로는 아무것도 증명되지 않습니다: 프리컴파일이 활성화되지 않은
+곳에서 호출은 빈 데이터와 함께 성공을 반환하고 아무것도 실행하지 않으므로,
 대상 컨트랙트에서 그 효과를 확인하세요.
 
 `npm create qorechain-rollup my-app -- --template multivm-rollup`으로 스타터를
-스캐폴딩하세요. (EVM↔QoreChain Native만 해당; SVM 크로스 호출은 별도입니다.)
+스캐폴딩하세요. (이 템플릿은 EVM에서 QoreChain Native로의 호출만 다룹니다. SVM으로의 호출과 그 밖의 모든 방향은 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요.)
 
 ---
 

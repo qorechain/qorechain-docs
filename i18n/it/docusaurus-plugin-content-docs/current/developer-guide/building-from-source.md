@@ -68,7 +68,7 @@ QoreChain segue un modello **open-core**:
 
 Entrambe le build producono un binario con lo stesso nome, `qorechaind`, ed espongono gli stessi comandi CLI. La differenza sta nel comportamento a runtime della logica dei keeper dietro tali interfacce.
 
-Il tag `v3.2.6` di [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) è l'ultimo tag open-core pubblico; la mainnet esegue la v3.2.8 dal 18 novembre 2026 (e la testnet dal 12 novembre 2026) e non esiste ancora un tag pubblico `v3.2.7` né `v3.2.8`. La build pubblica usa keeper stub e non può riprodurre lo stato di consenso, quindi un nodo deve usare il bundle di release indicato nel manifest (`latest.json` su [download.qore.host](https://download.qore.host/mainnet/latest.json)), non un binario compilato da questo tag.
+Il tag `v3.2.8` di [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) è l'ultimo tag pubblico del sorgente open-core. Le reti eseguono release più recenti: la mainnet la v3.2.9 dal 26 novembre 2026 e la testnet la v3.2.10 dal 24 novembre 2026. La build pubblica usa keeper stub e non può riprodurre lo stato di consenso, quindi un nodo deve usare il bundle di release indicato nel manifest (`latest.json` su [download.qore.host](https://download.qore.host/mainnet/latest.json)), non un binario compilato da questo tag.
 
 ## Build della community
 
@@ -112,7 +112,7 @@ Dopo una build riuscita, verifica il binario:
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-Il comando `init` dovrebbe creare un file genesis e la configurazione del nodo in `~/.qorechaind/` senza errori. L'esempio sopra inizializza rispetto alla testnet **`qorechain-diana`** — per la mainnet, sostituisci con `--chain-id qorechain-vladi`, la rete attiva (release del nodo **v3.2.4** al momento della stesura; la testnet esegue la **v3.2.6**).
+Il comando `init` dovrebbe creare un file genesis e la configurazione del nodo in `~/.qorechaind/` senza errori. L'esempio sopra inizializza rispetto alla testnet **`qorechain-diana`** — per la mainnet, sostituisci con `--chain-id qorechain-vladi`, la rete attiva (release del nodo **v3.2.9** dal 26 novembre 2026; la testnet esegue la **v3.2.10**).
 
 ## Build con Docker
 

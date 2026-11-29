@@ -68,7 +68,7 @@ QoreChain sigue un modelo **open-core**:
 
 Ambas compilaciones producen el mismo binario llamado `qorechaind` y exponen los mismos comandos de CLI. La diferencia está en el comportamiento en tiempo de ejecución de la lógica de los keepers detrás de esas interfaces.
 
-La etiqueta `v3.2.6` de [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) es la última etiqueta pública del código fuente open-core; la mainnet ejecuta v3.2.8 desde el 18 de noviembre de 2026 (y la testnet desde el 12 de noviembre de 2026) y todavía no hay una etiqueta pública `v3.2.7` ni `v3.2.8`. La compilación pública usa keepers stub y no puede reproducir el estado de consenso, así que un nodo debe usar el paquete de la versión indicado en el manifiesto (`latest.json` en [download.qore.host](https://download.qore.host/mainnet/latest.json)), no un binario compilado a partir de esta etiqueta.
+La etiqueta `v3.2.8` de [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) es la última etiqueta pública del código fuente open-core. Las redes ejecutan versiones más recientes: la mainnet v3.2.9 desde el 26 de noviembre de 2026 y la testnet v3.2.10 desde el 24 de noviembre de 2026. La compilación pública usa keepers stub y no puede reproducir el estado de consenso, así que un nodo debe usar el paquete de la versión indicado en el manifiesto (`latest.json` en [download.qore.host](https://download.qore.host/mainnet/latest.json)), no un binario compilado a partir de esta etiqueta.
 
 ## Compilación comunitaria
 
@@ -112,7 +112,7 @@ Tras una compilación exitosa, verifica el binario:
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-El comando `init` debería crear un archivo de génesis y una configuración de nodo en `~/.qorechaind/` sin errores. El ejemplo anterior se inicializa contra la testnet **`qorechain-diana`** — para mainnet, sustituye por `--chain-id qorechain-vladi`, la red en vivo (versión de nodo **v3.2.4** en el momento de escribir esto; la testnet ejecuta **v3.2.6**).
+El comando `init` debería crear un archivo de génesis y una configuración de nodo en `~/.qorechaind/` sin errores. El ejemplo anterior se inicializa contra la testnet **`qorechain-diana`** — para mainnet, sustituye por `--chain-id qorechain-vladi`, la red en vivo (versión de nodo **v3.2.9** desde el 26 de noviembre de 2026; la testnet ejecuta **v3.2.10**).
 
 ## Compilación con Docker
 

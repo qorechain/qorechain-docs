@@ -10,7 +10,7 @@ sidebar_position: 5
 Questa guida illustra l'invio di token QOR, l'interrogazione delle transazioni e l'interazione con QoreChain attraverso le sue interfacce native, EVM e SVM.
 
 :::note
-I comandi seguenti utilizzano la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è attiva dal 7 giugno 2026 ed esegue la release v3.2.8 dal 18 novembre 2026 (la testnet esegue la v3.2.9 dal 20 novembre 2026, dopo la v3.2.8 dal 12 novembre) — sostituisci il chain ID e gli endpoint della mainnet riportati nella pagina **Connessione alla mainnet** quando esegui transazioni sulla mainnet.
+I comandi seguenti utilizzano la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è attiva dal 7 giugno 2026 ed esegue la release v3.2.9 dal 26 novembre 2026 (la testnet esegue la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre) — sostituisci il chain ID e gli endpoint della mainnet riportati nella pagina **Connessione alla mainnet** quando esegui transazioni sulla mainnet.
 :::
 
 ## Verifica del saldo
@@ -286,7 +286,7 @@ La finestra si applica solo alla lane EVM. Le transazioni della lane Cosmos port
 
 ## Utilizzo di SVM RPC
 
-L'ambiente di esecuzione SVM di QoreChain espone un'interfaccia RPC compatibile con Solana sulla porta `8899`. La lane di transazione SVM è attualmente disabilitata a livello di rete, quindi questi metodi di lettura sono la parte che puoi usare oggi.
+L'ambiente di esecuzione SVM di QoreChain espone un'interfaccia RPC compatibile con Solana sulla porta `8899`. La lane di transazione SVM è chiusa sulla mainnet, quindi lì questi metodi di lettura sono la parte che puoi usare. Sulla testnet la lane è aperta; per inviare transazioni, vedi [SVM sulla testnet](/developer-guide/svm-testnet-v329).
 
 ### Ottenere lo slot corrente
 

@@ -10,13 +10,13 @@ sidebar_position: 4
 QoreChain include un ambiente di esecuzione **Solana Virtual Machine (SVM)**, che consente agli sviluppatori di distribuire ed eseguire programmi SBF/BPF utilizzando gli strumenti Solana con cui hanno già familiarità. Il modulo SVM espone un'interfaccia JSON-RPC compatibile con Solana sulla **porta 8899**, che `qorechaind start` avvia automaticamente (vedi [JSON-RPC Server](#json-rpc-server) qui sotto).
 
 :::note
-I comandi seguenti utilizzano la mainnet **`qorechain-vladi`** (attiva dal 7 giugno 2026), che esegue la release del nodo **v3.2.8** dal 18 novembre 2026 (proposta di governance 17, altezza 4.273.000; la v3.2.7 dal 12 novembre 2026; la v3.2.6 dal 4 novembre 2026; la v3.2.5 dal 29 ottobre 2026, la v3.2.4 dal 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.2.9 (dal 20 novembre 2026; la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026). **Le transazioni SVM sono aperte sulla testnet** (proposta di governance 37) e **spente sulla mainnet**, quindi i comandi `tx svm` di questa pagina possono andare a buon fine solo sulla testnet; per il percorso completo sulla testnet vedi [SVM sulla Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
+I comandi seguenti utilizzano la mainnet **`qorechain-vladi`** (attiva dal 7 giugno 2026), che esegue la release del nodo **v3.2.9** dal 26 novembre 2026 (proposta di governance 18, altezza 4.420.000; la v3.2.8 dal 18 novembre 2026; la v3.2.7 dal 12 novembre 2026; la v3.2.6 dal 4 novembre 2026; la v3.2.5 dal 29 ottobre 2026, la v3.2.4 dal 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.2.10 (dal 24 novembre 2026; la v3.2.9 dal 20 novembre, la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026). **Le transazioni SVM sono aperte sulla testnet** (proposta di governance 37) e **spente sulla mainnet**, quindi i comandi `tx svm` di questa pagina possono andare a buon fine solo sulla testnet; per il percorso completo sulla testnet vedi [SVM sulla Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
 
-:::note Stato della lane SVM (verificato il 22 novembre 2026)
-Sulla testnet **`qorechain-diana`** la lane SVM è **aperta** dalla proposta di governance 37 (12 novembre 2026), e la release v3.2.9 aggiunge le transazioni wire Solana e le finestre SVM: vedi [SVM sulla Testnet](/developer-guide/svm-testnet-v329). Sulla mainnet **`qorechain-vladi`** la lane è **spenta**: qualsiasi transazione `x/svm` lì restituisce `code 11, "SVM module is disabled"`. Leggi `GET /qorechain/svm/v1/params` e controlla `enabled` prima di sviluppare.
+:::note Stato della lane SVM
+Sulla testnet **`qorechain-diana`** la lane SVM è **aperta** dalla proposta di governance 37 (12 novembre 2026), e la release v3.2.9 ha aggiunto le transazioni wire Solana e le finestre SVM: vedi [SVM sulla Testnet](/developer-guide/svm-testnet-v329). Sulla mainnet **`qorechain-vladi`** la lane è **spenta**: qualsiasi transazione `x/svm` lì restituisce `code 11, "SVM module is disabled"`. Leggi `GET /qorechain/svm/v1/params` e controlla `enabled` prima di sviluppare.
 :::
 
 ## Panoramica
@@ -45,9 +45,9 @@ A partire dalla versione della chain **v3.1.82**, l'interfaccia SVM è un'**inte
 * **I trasferimenti del System Program spostano QOR nativo** — un'istruzione di trasferimento in stile Solana sposta gli stessi fondi che sposterebbe un `MsgSend` Cosmos o un trasferimento EVM.
 * **Forma dell'indirizzo SVM** — l'indirizzo SVM di un account sono i suoi 20 byte dell'account allineati a destra fino a 32 byte e codificati in base58. Tutte e tre le forme di indirizzo (`qor1...`, `0x...`, base58) fanno riferimento allo stesso account.
 
-**Release v3.2.8 (testnet dal 12 novembre 2026, mainnet dal 18 novembre 2026).** L'upgrade chiude la lane SVM su `qorechain-diana`: le scritture SVM falliscono, `MsgRegisterSVMPQCKey` viene rifiutato e il JSON-RPC SVM rifiuta i metodi di scrittura sugli id di chain pubblici, finché un voto di governance non la riapre (la testnet ha un interruttore governato). Sulla mainnet la lane resta spenta (letto il 19 novembre 2026: `enabled` `false`). I client dovrebbero leggere lo stato della lane dai parametri del modulo SVM (`enabled`) prima di proporre azioni SVM.
+**Release v3.2.8 (testnet dal 12 novembre 2026, mainnet dal 18 novembre 2026).** L'upgrade ha chiuso la lane SVM su `qorechain-diana` (le scritture SVM fallivano, `MsgRegisterSVMPQCKey` veniva rifiutato e il JSON-RPC SVM rifiutava i metodi di scrittura sugli id di chain pubblici), finché la proposta di governance 37 non l'ha riaperta lì. Sulla mainnet la lane è spenta (`enabled` `false`, verificato il 29 novembre 2026). I client dovrebbero leggere lo stato della lane dai parametri del modulo SVM (`enabled`) prima di proporre azioni SVM.
 
-Gli endpoint pubblici (`https://svm.qore.host`, `https://svm-testnet.qore.host`) servono le letture. Il 22 novembre 2026 il gateway pubblico della testnet non faceva da relay a `sendTransaction` (rispondeva che non è impostata alcuna chiave relayer), quindi per inviare transazioni SVM sulla testnet invii tu stesso la transazione di trasporto oppure esegui il tuo nodo (porta 8899). Vedi [SVM sulla Testnet](/developer-guide/svm-testnet-v329#relay). Sulla mainnet la lane è spenta.
+Gli endpoint pubblici (`https://svm.qore.host`, `https://svm-testnet.qore.host`) servono le letture. Un gateway fa da relay a `sendTransaction` solo quando ha una chiave relayer impostata. Per i modi di inviare transazioni sulla testnet senza il gateway pubblico (invia tu stesso la transazione di trasporto, oppure esegui il tuo nodo sulla porta 8899), vedi [SVM sulla testnet](/developer-guide/svm-testnet-v329#relay). Sulla mainnet la lane è spenta.
 
 ---
 
@@ -86,7 +86,7 @@ I valori predefiniti sono `enable = true` e `address = "127.0.0.1:8899"`, quindi
 | `getHealth`                         | Controllo dello stato dell'endpoint SVM         |
 | `getGenesisHash`                    | Hash di genesi del cluster (dalla v3.2.7: testnet dal 6 novembre 2026, mainnet dal 12 novembre 2026; base58) |
 
-**Identità del cluster (v3.2.7).** I wallet che seguono il Wallet Standard hanno bisogno di un'identità del cluster stabile. Dalla release v3.2.7 (testnet dal 6 novembre 2026, mainnet dal 12 novembre 2026) il nodo serve l'hash di genesi del cluster e il suo chain id del Wallet Standard. Sulla testnet il 7 novembre 2026, `GET /qorechain/svm/v1/cluster_info` ha risposto con `chain_id` `qorechain-diana`, un `genesis_hash`, un `caip2_chain_id` (`solana:` seguito dai primi 32 caratteri dell'hash di genesi) e `execution_enabled` `false`, e `getGenesisHash` su `https://svm-testnet.qore.host` ha restituito lo stesso hash di genesi. L'hash è derivato dal chain id, non da un vero cluster Solana. **L'esecuzione SVM resta disattivata su entrambe le reti**; questo serve solo a identificare il cluster. Il 12 novembre 2026 la stessa route sulla mainnet ha risposto `200` con `chain_id` `qorechain-vladi`, un proprio hash di genesi e `execution_enabled` `false`.
+**Identità del cluster (v3.2.7).** I wallet che seguono il Wallet Standard hanno bisogno di un'identità del cluster stabile. Dalla release v3.2.7 (testnet dal 6 novembre 2026, mainnet dal 12 novembre 2026) il nodo serve l'hash di genesi del cluster e il suo chain id del Wallet Standard. Sulla testnet il 7 novembre 2026, `GET /qorechain/svm/v1/cluster_info` ha risposto con `chain_id` `qorechain-diana`, un `genesis_hash`, un `caip2_chain_id` (`solana:` seguito dai primi 32 caratteri dell'hash di genesi) e `execution_enabled` `false`, e `getGenesisHash` su `https://svm-testnet.qore.host` ha restituito lo stesso hash di genesi. L'hash è derivato dal chain id, non da un vero cluster Solana. A quella data l'esecuzione SVM era disattivata su entrambe le reti; oggi è aperta sulla testnet e disattivata sulla mainnet. La route in sé serve solo a identificare il cluster. Il 12 novembre 2026 la stessa route sulla mainnet ha risposto `200` con `chain_id` `qorechain-vladi`, un proprio hash di genesi e `execution_enabled` `false`.
 
 ---
 
@@ -246,12 +246,17 @@ I programmi che superano il compute budget vengono interrotti e la transazione v
 
 ## Interoperabilità Cross-VM
 
-I programmi SVM sono progettati per comunicare con i contratti EVM e QoreChain Native tramite il messaggio `MsgCrossVMCall` del modulo `x/crossvm` (la chain determina da sola la lane di origine). Le chiamate cross-VM sono in pausa sulla mainnet e lì la lane SVM è spenta, quindi sulla mainnet non esiste alcun percorso cross-VM SVM. Sulla testnet la lane SVM è aperta e le regole della v3.2.9 sono in [SVM sulla Testnet](/developer-guide/svm-testnet-v329). Vedi [Interoperabilità Cross-VM](/developer-guide/cross-vm-interoperability) per lo stato attuale, il ciclo di vita dei messaggi e il comportamento in caso di timeout.
+I programmi SVM non effettuano chiamate verso l'EVM o i contratti QoreChain Native. Le chiamate nell'altra direzione, **verso** un programma SVM, esistono solo sulla testnet:
+
+* un contratto o un account EVM, tramite la precompile del bridge `0x0901`, verso un programma presente nell'allowlist della governance (vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm));
+* un account QoreChain Native con indirizzo di 20 byte, con `MsgCrossVMCall`.
+
+Un contratto QoreChain Native non può chiamare l'SVM. Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM e la lane SVM è spenta. Vedi [Chi può chiamare cosa](/developer-guide/cross-vm-interoperability#who-can-call-what) per la tabella completa e le regole.
 
 ---
 
 ## Prossimi passi
 
-* [Interoperabilità Cross-VM](/developer-guide/cross-vm-interoperability) — Comunicazione tra SVM, EVM e QoreChain Native
+* [Interoperabilità Cross-VM](/developer-guide/cross-vm-interoperability#who-can-call-what) — Quali chiamate cross-VM esistono, comprese quelle verso l'SVM
 * [Sviluppo EVM](/developer-guide/evm-development) — Smart contract Solidity su QoreChain
 * [Sviluppo QoreChain Native](/developer-guide/cosmwasm-development) — Contratti WebAssembly basati su Rust

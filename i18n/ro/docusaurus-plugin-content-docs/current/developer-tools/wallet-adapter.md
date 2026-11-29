@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semnați tranzacția EVM, deoarece deschiderea unei ferestre avansează secvența contului, care este și nonce-ul său EVM. Începând cu 0.6.0, `openEvmWindowMsg` primește și domeniul ferestrei: `nativeOnly`, `allowedTargets` și, pe o rețea care rulează lanțul v3.2.8, `validators`, `stakingValidators` și `ibcReceivers`. Context: [Fereastra de autorizare EVM](/sdk/guides/evm#evm-window) și [Prima tranzacție](/getting-started/first-transaction#evm-window).
+Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semnați tranzacția EVM, deoarece deschiderea unei ferestre avansează secvența contului, care este și nonce-ul său EVM. Începând cu 0.6.0, `openEvmWindowMsg` primește și domeniul ferestrei: `nativeOnly`, `allowedTargets` și, pe o rețea care rulează lanțul v3.2.8 sau ulterior, `validators`, `stakingValidators` și `ibcReceivers`. Context: [Fereastra de autorizare EVM](/sdk/guides/evm#evm-window) și [Prima tranzacție](/getting-started/first-transaction#evm-window).
 
 ### Alte puncte de intrare
 
@@ -167,7 +167,7 @@ Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semna�
 
 ## Ce schimbă 0.6.0 {#whats-new-060}
 
-0.6.0 (12 noiembrie 2026) adaugă suport pentru lanțul v3.2.8 (testnet-ul îl rulează din 12 noiembrie 2026, mainnet-ul din 18 noiembrie 2026). Regulile noi se aplică pe o rețea de îndată ce rulează v3.2.8, ceea ce fac acum ambele rețele (testnet-ul rulează v3.2.9 din 20 noiembrie 2026, pentru care wallet-adapter 0.6.0 nu a fost scris).
+0.6.0 (12 noiembrie 2026) adaugă suport pentru lanțul v3.2.8 (testnet-ul îl rulează din 12 noiembrie 2026, mainnet-ul din 18 noiembrie 2026). Regulile noi se aplică pe o rețea de îndată ce rulează v3.2.8, ceea ce fac acum ambele rețele (ambele rulează astăzi versiuni ulterioare, mainnet-ul v3.2.9 și testnet-ul v3.2.10, pentru care wallet-adapter 0.6.0 nu a fost scris).
 
 **Schimbări care rup compatibilitatea.**
 
@@ -243,7 +243,7 @@ Sursa: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorech
 - **Semnează; nu transmite, nu înregistrează chei și nu deschide ferestre.** Nu există nicio funcție care să înregistreze cheia ML-DSA-87 și nimic nu deschide o fereastră EVM în locul dumneavoastră.
 - **Dovada de posesie.** Înainte de 0.6.0, o înregistrare de cheie făcută cu acest pachet nu purta una. Începând cu 0.6.0, funcțiile de legare o cer (vezi [Ce schimbă 0.6.0](#whats-new-060)); lanțul refuză o legare fără ea de îndată ce rulează v3.2.8 și verifică dovada când este prezentă pe rețelele anterioare ([Dovadă de posesie](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` este retrasă** (0.3.0) și aruncă mereu o eroare. Conturile care au înregistrat o cheie cu ea ar trebui să o rotească cu `rotateFromLegacyWalletKey`.
-- **Domeniul ferestrei.** Înainte de 0.6.0, `openEvmWindowMsg` nu avea câmpuri de domeniu; câmpurile `validators`, `stakingValidators` și `ibcReceivers` au efect doar pe o rețea care rulează lanțul v3.2.8.
+- **Domeniul ferestrei.** Înainte de 0.6.0, `openEvmWindowMsg` nu avea câmpuri de domeniu; câmpurile `validators`, `stakingValidators` și `ibcReceivers` au efect doar pe o rețea care rulează lanțul v3.2.8 sau ulterior.
 - **`qoreChainInfo` folosește implicit testnet-ul.** Transmiteți mereu `chainId` pentru mainnet.
 - **Nonce-urile autentificatorilor.** Nicio interogare nu expune încă secvența de autentificator a cheii legate, deci trebuie să o urmăriți dumneavoastră; lanțul răspunde cu `abstractaccount` cod 11 când valoarea este greșită. Modulul de autentificatori este activat pe testnet și dezactivat pe mainnet (vedeți [Prezentarea generală a SDK-ului](/sdk/overview)).
 - **Dependențe peer cosmjs 0.32.** SDK-ul folosește cosmjs 0.39; instalarea ambelor într-un singur proiect dă o eroare `ERESOLVE`, așa că țineți-le separate sau folosiți `--legacy-peer-deps`.

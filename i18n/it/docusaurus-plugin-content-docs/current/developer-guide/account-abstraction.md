@@ -14,7 +14,7 @@ Il modulo di account astratti è **disattivato sulla mainnet `qorechain-vladi`**
 :::
 
 :::note
-I comandi seguenti usano la mainnet **`qorechain-vladi`** (attiva dal 7 giugno 2026), che esegue la release del nodo **v3.2.8** (applicata all'altezza 4.273.000 il 18 novembre 2026, proposta di governance 17; la v3.2.7 è stata applicata all'altezza 4.164.600 il 12 novembre 2026, proposta 16; la v3.2.6 è stata applicata all'altezza 4.020.000 il 4 novembre 2026, proposta 15; la v3.2.5 è stata applicata all'altezza 3.906.833 il 29 ottobre 2026, proposta 14, e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.2.9 (dal 20 novembre 2026; la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026).
+I comandi seguenti usano la mainnet **`qorechain-vladi`** (attiva dal 7 giugno 2026), che esegue la release del nodo **v3.2.9** (applicata all'altezza 4.420.000 il 26 novembre 2026, proposta di governance 18; la v3.2.8 è stata applicata all'altezza 4.273.000 il 18 novembre 2026, proposta 17; la v3.2.7 è stata applicata all'altezza 4.164.600 il 12 novembre 2026, proposta 16; la v3.2.6 è stata applicata all'altezza 4.020.000 il 4 novembre 2026, proposta 15; la v3.2.5 è stata applicata all'altezza 3.906.833 il 29 ottobre 2026, proposta 14, e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.2.10 (dal 24 novembre 2026; la v3.2.9 dal 20 novembre, la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026).
 :::
 
 :::caution Ogni transazione sulla lane Cosmos richiede la co-firma ibrida post-quantistica
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Collegare una chiave nella v3.2.8: esempio completo {#link-example-v328}
 
-Questa sezione percorre un collegamento completo sulla testnet **`qorechain-diana`**, che esegue la v3.2.9 dal 20 novembre 2026, dopo la v3.2.8 dal 12 novembre. La mainnet esegue la v3.2.8 (dal 18 novembre 2026), ma il suo modulo di astrazione dell'account era spento all'ultimo controllo (27 ottobre 2026), quindi nulla di tutto questo vi si applicava in quel controllo. In breve: la chiave che colleghi deve firmare un breve testo per mostrare che accetta di essere collegata, una chiave che può muovere valore richiede una regola di spesa sull'account, e quando una chiave collegata in seguito spende, una spesa fallita viene segnalata all'interno di una transazione riuscita.
+Questa sezione percorre un collegamento completo sulla testnet **`qorechain-diana`**, che esegue la v3.2.10 dal 24 novembre 2026 (la procedura risale alla v3.2.8, che la testnet ha eseguito dal 12 novembre). La mainnet esegue la v3.2.9 (dal 26 novembre 2026; la v3.2.8 dal 18 novembre), ma il suo modulo di astrazione dell'account era spento all'ultimo controllo (27 ottobre 2026), quindi nulla di tutto questo vi si applicava in quel controllo. In breve: la chiave che colleghi deve firmare un breve testo per mostrare che accetta di essere collegata, una chiave che può muovere valore richiede una regola di spesa sull'account, e quando una chiave collegata in seguito spende, una spesa fallita viene segnalata all'interno di una transazione riuscita.
 
 Perché è importante: dalla v3.2.8 il titolare della chiave partecipa al collegamento, quindi una chiave può essere collegata solo da chi la detiene davvero, e una chiave che può muovere valore è sempre limitata da un tetto sull'account.
 
@@ -489,7 +489,7 @@ Sulla mainnet l'elenco degli account è vuoto. La testnet elenca alcuni account 
 
 ### JSON-RPC
 
-> **Non ancora servito:** nessuna build del nodo rilasciata serve il namespace JSON-RPC `qor_`, quindi `qor_getAbstractAccount` restituisce `-32601` (metodo non trovato) su ogni endpoint pubblico oggi. Usa le route REST qui sopra o la CLI. Vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, non mainnet:** il 29 novembre 2026 l'endpoint EVM pubblico della testnet serviva il namespace `qor_`, incluso `qor_getAbstractAccount`, e l'endpoint EVM pubblico della mainnet restituiva `-32601` (metodo non trovato). Per la mainnet usa le route REST qui sopra o la CLI. Vedi [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ### Esempio di Risposta dell'Account
 

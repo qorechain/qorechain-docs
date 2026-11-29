@@ -144,7 +144,7 @@ Bir dağıtım penceresini `--native-only` veya `--allowed-targets` ile daraltma
 ## Test ağında ne farklı {#diana-notes}
 
 - **CosmWasm** test ağında yalnızca yönetişimle onaylanmış kodları kabul eder; bu yüzden orada kendi sözleşmenizi yükleyemezsiniz. Açık yol Solidity'dir.
-- **SVM** kullanılamaz.
+- **SVM** işlemleri test ağında açıktır ancak bu kılavuzun kapsamında değildir. Bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329).
 - Ana ağ aynı şekilde çalışır; zincir kimliği 9801 ve `https://evm.qore.host` kullanılır, ancak test ağıyla başlayın.
 
 ## Yaygın hatalar {#errors}

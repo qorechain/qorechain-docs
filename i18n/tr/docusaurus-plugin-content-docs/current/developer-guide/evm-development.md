@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain, QoreChain EVM Motoru üzerinde tam EVM uyumlu bir yürütme ortamı çalıştırır ve bu sayede tanıdık araçları kullanarak Solidity akıllı sözleşmelerini dağıtmanıza ve onlarla etkileşime geçmenize olanak tanır. EVM modülü, standart Ethereum geliştirme iş akışlarını destekleyen bir JSON-RPC arayüzünü **8545 portunda** (WebSocket için **8546** portunda) sunar.
 
 :::note
-Aşağıdaki örnekler, 7 Haziran 2026'dan beri canlı olan ve yazım sırasında **v3.2.8** düğüm sürümünü çalıştıran (yönetişim önerisi 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulandı; v3.2.7, öneri 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, öneri 15 ile 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**) hedef almaktadır. **`qorechain-diana`** test ağı 20 Kasım 2026'dan beri, 12 Kasım'dan itibaren v3.2.8'in ardından **v3.2.9** çalıştırır, yani ana ağdan bir sürüm öndedir (v3.2.4: 19 Ekim 2026'da 8.337.253 yüksekliğinden beri, v3.2.5: 26 Ekim'de 8.890.800 yüksekliğinde, v3.2.6: 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.7: 6 Kasım'da 9.594.600 yüksekliğinde, v3.2.8: 12 Kasım'da 9.929.500 yüksekliğinde, v3.2.9: 20 Kasım'da 10.424.000 yüksekliğinde); orada EVM zincir kimliği **9800**'ü kullanın. Bu sayfa ağlar arasında farklılık gösteren bir şeyi (testnet precompile'ları, Fest test token'ları) anlattığında bunu belirtir. Kod örnekleri, kendi çalıştırdığınız bir düğüm için `http://localhost:8545` adresini kullanır; herkese açık ana ağ uç noktası `https://evm.qore.host`, test ağı uç noktası ise `https://evm-testnet.qore.host` adresidir.
+Aşağıdaki örnekler, 7 Haziran 2026'dan beri canlı olan ve **v3.2.9** düğüm sürümünü çalıştıran (yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı; v3.2.8, öneri 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı; v3.2.7, öneri 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, öneri 15 ile 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**) hedef almaktadır. **`qorechain-diana`** test ağı 24 Kasım 2026'dan beri (yükseklik 10.654.800) **v3.2.10** çalıştırır, yani ana ağdan bir sürüm öndedir (v3.2.4: 19 Ekim 2026'da 8.337.253 yüksekliğinden beri, v3.2.5: 26 Ekim'de 8.890.800 yüksekliğinde, v3.2.6: 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.7: 6 Kasım'da 9.594.600 yüksekliğinde, v3.2.8: 12 Kasım'da 9.929.500 yüksekliğinde, v3.2.9: 20 Kasım'da 10.424.000 yüksekliğinde, v3.2.10: 24 Kasım'da 10.654.800 yüksekliğinde); orada EVM zincir kimliği **9800**'ü kullanın. Bu sayfa ağlar arasında farklılık gösteren bir şeyi (testnet precompile'ları, Fest test token'ları) anlattığında bunu belirtir. Kod örnekleri, kendi çalıştırdığınız bir düğüm için `http://localhost:8545` adresini kullanır; herkese açık ana ağ uç noktası `https://evm.qore.host`, test ağı uç noktası ise `https://evm-testnet.qore.host` adresidir.
 :::
 
 :::caution Bir EVM işlemi, kayıtlı bir PQC anahtarı ve açık bir yetkilendirme penceresi gerektirir
@@ -32,7 +32,7 @@ v3.2.2'den beri ana ağda iki kural daha geçerlidir: **korumasız (EIP-155 önc
 | Zincir kimliği (test ağı) | `9800` (`qorechain-diana`)               |
 | Para birimi sembolü     | `QOR`                                      |
 
-QoreChain'e özgü okumalar REST üzerinden (`api.qore.host`) sunulur; [aşağıda](#custom-qor_-namespace) açıklanan `qor_` JSON-RPC ad alanı, herkese açık uç noktalarda ve varsayılan düğüm yapılandırmasında **etkin değildir**. Yeni başlatılmış bir düğümün varsayılan `api` listesi (v3.2.3 ve sonrası) `eth,net,web3`'tür; `txpool` isteğe bağlıdır, çünkü düğümün bekleyen işlemlerini yayınlar.
+QoreChain'e özgü okumalar REST üzerinden (`api.qore.host`) sunulur. [Aşağıda](#custom-qor_-namespace) açıklanan `qor_` JSON-RPC ad alanı genel test ağı EVM uç noktasında sunulur, ancak genel ana ağ uç noktasında sunulmaz (29 Kasım 2026) ve varsayılan düğüm yapılandırmasında yer almaz. Yeni başlatılmış bir düğümün varsayılan `api` listesi (v3.2.3 ve sonrası) `eth,net,web3`'tür; `txpool` isteğe bağlıdır, çünkü düğümün bekleyen işlemlerini yayınlar.
 
 v3.2.4 düğüm sürümünden itibaren (mainnet'te 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri) bir düğüm kendi JSON-RPC sunucusunu sınırlar: 256 KiB'tan büyük istek gövdeleri reddedilir (HTTP 413), aynı anda en fazla 256 istek sunulur (bunun ötesinde HTTP 503) ve 4'ten fazla topic konumu, tek bir konumda 1000 alternatif veya 1000 adres içeren bir `eth_getLogs` ya da `eth_newFilter` filtresi reddedilir. Sınırlar, `app.toml` dosyasının `[json-rpc]` bölümündeki düğüm-yerel ayarlardır; bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node#exposing-endpoints-for-integration).
 
@@ -273,7 +273,7 @@ EVM işlemleri **klasik ECDSA (secp256k1)** ile imzalanır; bu nedenle MetaMask,
 Sözleşmeler içinde kuantum-sonrası güvenlik için:
 
 * **PQC Verify precompile'ı** (`0x0000...0A01`), Solidity'den zincir üzerinde ML-DSA-87 imzalarını doğrular. **Test ağında etkindir** (27 Ekim 2026'da kabul edilen yönetişim önerisi 21 ile etkinleştirildi) ve yazım sırasında ana ağda **etkin değildir**. Bkz. [EVM Precompile'ları: Ağ durumu](/developer-guide/evm-precompiles#network-status).
-* EVM'den QoreChain Native veya SVM'ye giden **VM'ler arası mesajlar** Cosmos şeridi işlemleridir ve diğerleri gibi hibrit imza taşır; mevcut kullanılabilirlikleri için bkz. [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability).
+* EVM'den yapılan **VM'ler arası çağrılar**, bir EVM işleminin içinde `0x0901` köprü precompile'ından geçer; bu nedenle hesabın onu listeleyen bir EVM penceresine ihtiyacı vardır (yalnızca test ağı; ana ağda hiçbir VM'ler arası çağrı yapılamaz). Kodu olmayan bir hesaptan SVM'ye yapılan çağrı ayrıca bir SVM penceresi gerektirir. Bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 Düğüm sürümü v3.2.7'den itibaren (6 Kasım 2026'dan beri testnet'te, 12 Kasım 2026'dan beri ana ağda) `eth_getBlockByNumber`, `eth_getBlockReceipts` ve `eth_feeHistory`, başarısız bir EVM işlemi içeren bloklar için de daha güvenilirdir. 7 Kasım 2026'da üç yöntem de testnet'in genel uç noktasında normal yanıt verdi (ana ağda 12 Kasım 2026 tarihli yükseltmeden sonra yeniden çalıştırılmadı).
 
@@ -371,10 +371,10 @@ TypeScript SDK ile (0.8.2 ve sonrası): `openEvmWindowMsg`, `closeEvmWindowMsg`,
 
 ## Özel `qor_` Ad Alanı {#custom-qor_-namespace}
 
-QoreChain, zincire özgü sorgular için JSON-RPC'yi bir `qor_` ad alanıyla genişletir. Aşağıdaki yöntemler planlanmıştır:
+QoreChain, zincire özgü sorgular için JSON-RPC'yi bir `qor_` ad alanıyla genişletir. Yöntemlerinden örnekler:
 
-:::warning Henüz sunulmuyor
-Aşağıdaki tablodaki yöntemler planlanmıştır ve sunulmaz: her biri `-32601` (yöntem bulunamadı) döndürür. Ad alanının sunulan tek yöntemi `qor_getKEMKey`'dir ve yalnızca düğümün ad alanları arasında `qor` listelediği yerde: 7 Kasım 2026'da gözlemlendiği üzere test ağı `qor` listeler ve yanıt verir, genel ana ağ uç noktası ise yalnızca `eth`, `net`, `rpc`, `txpool` ve `web3` listeler ve `-32601` döndürür. Durum ve REST alternatifleri için (örneğin PQC anahtar durumu için `GET /qorechain/pqc/v1/account/{address}`) bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+:::warning Test ağı, ana ağ değil
+29 Kasım 2026'da genel test ağı EVM uç noktası 26 `qor_` yönteminin tamamını sunuyordu, genel ana ağ EVM uç noktası ise 26'sının tamamı için `-32601` (yöntem bulunamadı) döndürdü. Yöntem listesi ve REST alternatifleri için (örneğin PQC anahtar durumu için `GET /qorechain/pqc/v1/account/{address}`) bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 :::
 
 | Yöntem                       | Açıklama                                                          |
@@ -403,6 +403,6 @@ curl -X POST http://localhost:8545 \
 
 ## Sonraki Adımlar
 
-* [EVM Precompile'ları](/developer-guide/evm-precompiles) — QoreChain precompile arayüzleri için başvuru (testnet'te üçü etkin, mainnet'te hiçbiri etkin değil)
+* [EVM Precompile'ları](/developer-guide/evm-precompiles) — QoreChain precompile arayüzleri için başvuru (testnet'in etkin listesinde dördü var, mainnet'te hiçbiri yok)
 * [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) — VM'ler arası çağrılar ve mevcut kullanılabilirlikleri
 * [Hesap Soyutlaması](/developer-guide/account-abstraction) — Bağlı cüzdan doğrulayıcıları ve harcama kuralları (testnet'te etkin, mainnet'te devre dışı)

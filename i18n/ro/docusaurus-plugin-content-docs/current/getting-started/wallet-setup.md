@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain acceptă mai multe tipuri de portofele în mediile sale de execuție native, EVM și SVM. Alege portofelul care se potrivește cazului tău de utilizare.
 
 :::note
-Valorile de mai jos acoperă atât mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, activ din 7 iunie 2026, versiunea v3.2.8 din 18 noiembrie 2026), cât și testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea v3.2.9 din 20 noiembrie 2026, după v3.2.8 din 12 noiembrie). Endpoint-urile publice pentru ambele rețele sunt listate în [Rețele](/appendix/networks#public-endpoints).
+Valorile de mai jos acoperă atât mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, activ din 7 iunie 2026, versiunea v3.2.9 din 26 noiembrie 2026), cât și testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie). Endpoint-urile publice pentru ambele rețele sunt listate în [Rețele](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recomandat) {#qorex}
@@ -117,8 +117,8 @@ Proiectat astfel încât să nu fii nevoit să îți expui cheia rădăcină pen
 
 ## Portofele Solana (SVM)
 
-:::caution Trimiterea tranzacțiilor SVM este dezactivată momentan
-Calea de execuție SVM este **dezactivată în prezent la nivelul întregii rețele pentru trimiterea tranzacțiilor** — nu trimite tranzacții printr-un portofel compatibil cu Solana către QoreChain în acest moment. Citirea soldurilor/slot-urilor poate funcționa în continuare; vezi [SVM Development](/developer-guide/svm-development) pentru stadiul actual.
+:::caution Tranzacții SVM: închise pe mainnet, deschise pe testnet
+Calea de execuție SVM este **închisă pe mainnet**, așa că nu trimite tranzacții printr-un portofel compatibil cu Solana către `qorechain-vladi`. Citirea soldurilor și a slot-urilor funcționează. Calea este **deschisă pe testnet**; modul de trimitere a tranzacțiilor în format Solana acolo este descris în [SVM pe testnet](/developer-guide/svm-testnet-v329). Vezi [Dezvoltare SVM](/developer-guide/svm-development) pentru stadiul actual.
 :::
 
 Mediul de execuție SVM al QoreChain este compatibil cu instrumentele standard Solana, iar **soldul nativ QOR al contului este vizibil direct pe interfața SVM** (în lamports, 9 zecimale; 1 uqor = 1.000 lamports). Conectează orice portofel sau bibliotecă compatibilă cu Solana.
@@ -128,13 +128,13 @@ Mediul de execuție SVM al QoreChain este compatibil cu instrumentele standard S
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-Endpoint-urile publice SVM sunt **doar pentru citire**; trimiterea tranzacțiilor necesită propriul tău nod. Vezi [SVM Development](/developer-guide/svm-development) pentru detalii.
+Endpoint-ul public SVM de mainnet este **doar pentru citire**. Pentru tranzacții SVM pe testnet, vezi [SVM pe testnet](/developer-guide/svm-testnet-v329) și [Dezvoltare SVM](/developer-guide/svm-development).
 
 ## Portofele cu suport PQC (obligatoriu pe calea Cosmos)
 

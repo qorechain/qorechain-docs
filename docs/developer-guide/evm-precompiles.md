@@ -17,14 +17,14 @@ The six QoreChain precompiles below are **compiled into the node**, but the EVM 
 
 | Precompile | Address | `qorechain-vladi` (mainnet) | `qorechain-diana` (testnet) |
 | --- | --- | --- | --- |
-| CrossVM Bridge | `0x…0901` | Not active | **Active** with an allowlist (list read 7 November 2026; an `eth_call` after the v3.2.7 upgrade reached an allowlisted contract and was refused for one outside the list; see [Multi-VM](/rollups/multi-vm)) |
+| CrossVM Bridge | `0x…0901` | Not active | **Active** with an allowlist (list read 7 November 2026; an `eth_call` after the v3.2.7 upgrade reached an allowlisted contract and was refused for one outside the list; see [Multi-VM](/rollups/multi-vm)). Since v3.2.10 it also reaches allowlisted SVM programs ([EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | PQC Verify | `0x…0A01` | Not active | **Active** (since 27 October 2026) |
 | PQC Key Status | `0x…0A02` | Not active | **Active** (since 27 October 2026) |
 | AI Risk Score | `0x…0B01` | Not active | Not active |
 | AI Anomaly Check | `0x…0B02` | Not active | Not active |
 | PRISM Consensus Params | `0x…0C01` | Not active | **Active** (since 27 October 2026) |
 
-Status as read from the live `active_static_precompiles` parameter on 27 October 2026 (mainnet re-read on 4 November 2026, after v3.2.6: still empty; both networks re-read on 7 November 2026: mainnet empty, testnet listing `0x…0901`, `0x…0A01`, `0x…0A02` and `0x…0C01`). It is a chain parameter changed by governance, so each network's list changes only when a governance proposal passes; the testnet list was set by proposal 21, and no mainnet proposal changes it at the time of writing. The v3.2.3 release (mainnet, 20 October 2026) put the hardened versions of the CrossVM bridge and the AI anomaly precompile into the binary behind a protocol feature, but did not activate any precompile, and neither v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026) nor v3.2.6 (mainnet since 4 November 2026) nor v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026) nor v3.2.8 (testnet since 12 November 2026, mainnet since 18 November 2026) changes that: the mainnet list was read again on 12 November 2026 and was still empty (not re-read after the v3.2.8 upgrade). The read-only PQC and consensus precompiles come first, the AI pair once their read-only, fixed-point path is in place, and the CrossVM bridge last. This table lists only what is applied: a proposal that is still in its voting period is not a status.
+Status as read from the live `active_static_precompiles` parameter on 27 October 2026 (mainnet re-read on 4 November 2026, after v3.2.6: still empty; both networks re-read on 7 November 2026: mainnet empty, testnet listing `0x…0901`, `0x…0A01`, `0x…0A02` and `0x…0C01`). It is a chain parameter changed by governance, so each network's list changes only when a governance proposal passes; the testnet list was set by proposal 21. The v3.2.3 release (mainnet, 20 October 2026) put the hardened versions of the CrossVM bridge and the AI anomaly precompile into the binary behind a protocol feature, but did not activate any precompile, and neither v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026) nor v3.2.6 (mainnet since 4 November 2026) nor v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026) nor v3.2.8 (testnet since 12 November 2026, mainnet since 18 November 2026) changes that: the mainnet list was read again on 12 November 2026 and was still empty. On 29 November 2026, with mainnet on v3.2.9, it was empty too. This table lists only what is applied: a proposal that is still in its voting period is not a status.
 
 Check the live list yourself (an empty list means none is active):
 
@@ -46,7 +46,7 @@ require(ok && ret.length >= 96, "precompile not active");
 
 Do not send value to these addresses. They are not payable, and value sent to an inactive precompile address stays there with no way to recover it.
 
-On the testnet, a quick check that the three active precompiles answer (with Foundry's `cast`; on mainnet these addresses return empty data instead):
+On the testnet, a quick check that three of the active precompiles answer (with Foundry's `cast`; on mainnet these addresses return empty data instead):
 
 ```bash
 RPC=https://evm-testnet.qore.host
@@ -81,7 +81,7 @@ Gas figures are what the node charges once a precompile is active (per byte mean
 
 | Precompile              | Address                                      | Base Gas        | Description                                      |
 | ----------------------- | -------------------------------------------- | --------------- | ------------------------------------------------ |
-| **CrossVM Bridge**      | `0x0000000000000000000000000000000000000901` | 50,000 + 4/byte | Synchronous cross-VM calls (EVM to QoreChain Native)     |
+| **CrossVM Bridge**      | `0x0000000000000000000000000000000000000901` | 50,000 + 4/byte | Synchronous cross-VM calls (EVM to QoreChain Native; also to SVM on the testnet) |
 | **PQC Verify**          | `0x0000000000000000000000000000000000000a01` | 25,000 + 8/byte | Verify ML-DSA-87 post-quantum signatures         |
 | **PQC Key Status**      | `0x0000000000000000000000000000000000000a02` | 2,500           | Check if an account has a registered PQC key     |
 | **AI Risk Score**       | `0x0000000000000000000000000000000000000b01` | 50,000          | Get AI-generated risk score for transaction data |
@@ -306,10 +306,10 @@ From v3.2.6 (both networks run it or a later release; the precompile itself is a
 ### CrossVM Bridge — Call QoreChain Native from EVM
 
 :::warning
-The CrossVM bridge precompile is **not active on mainnet** and is active on the testnet (read 7 November 2026), where a read-only `eth_call` through it was run on 7 November 2026 on the testnet after its v3.2.7 upgrade: a target on the allowlist reaches the contract, a target outside it is refused with `is not allowlisted` (details in [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)). On mainnet it stays off, with cross-VM calls, even though mainnet runs v3.2.8 since 18 November 2026, until a separate governance decision. The binary since v3.2.3 carries a hardened version of it that: refuses a `STATICCALL`; runs the nested call on a gas meter bounded by what the calling frame has left and journals it, so a revert in the calling contract also undoes the QoreChain Native side; reaches only allowlisted QoreChain Native targets (EVM targets are refused); and honours the cross-VM circuit breaker. Until a governance proposal activates it on mainnet there is no synchronous EVM-to-QoreChain Native path there; see [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) for the `MsgCrossVMCall` message path, which is itself switched off on mainnet today.
+The CrossVM bridge precompile is **not active on mainnet** and is active on the testnet (read 7 November 2026), where a read-only `eth_call` through it was run on 7 November 2026 on the testnet after its v3.2.7 upgrade: a target on the allowlist reaches the contract, a target outside it is refused with `is not allowlisted` (details in [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)). On mainnet it stays off, with cross-VM calls, even though mainnet runs v3.2.9 since 26 November 2026, until a separate governance decision. The binary since v3.2.3 carries a hardened version of it that: refuses a `STATICCALL`; runs the nested call on a gas meter bounded by what the calling frame has left and journals it, so a revert in the calling contract also undoes the QoreChain Native side; reaches only allowlisted QoreChain Native targets (EVM targets are refused); and honours the cross-VM circuit breaker. Until a governance proposal activates it on mainnet there is no synchronous EVM-to-QoreChain Native path there; see [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) for the `MsgCrossVMCall` message path, which is itself switched off on mainnet today.
 :::
 
-The node decodes calldata as `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (4-byte selector, then the ABI-encoded arguments). The only supported use is EVM to QoreChain Native (`targetVM` = 1); the ABI may still change before activation. The `@qorechain/rdk` helper `encodeCrossVmCalldata` encodes this layout from 0.6.0 (earlier releases encoded a different function), and its `isCrossVmPrecompileActive` reads the live `active_static_precompiles` list; see [Multi-VM](/rollups/multi-vm).
+The node decodes calldata as `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (4-byte selector, then the ABI-encoded arguments). `targetVM` `1` is a QoreChain Native contract. `targetVM` `2` is an SVM program, on the testnet since v3.2.10 (see [EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). `0` (the EVM) is refused. The rest of this section covers QoreChain Native targets. The `@qorechain/rdk` helper `encodeCrossVmCalldata` encodes this layout from 0.6.0 (earlier releases encoded a different function), and its `isCrossVmPrecompileActive` reads the live `active_static_precompiles` list; see [Multi-VM](/rollups/multi-vm).
 
 **Gas cost:** 50,000 base + 4 gas per byte of input, plus the target contract execution cost. See [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) for details.
 

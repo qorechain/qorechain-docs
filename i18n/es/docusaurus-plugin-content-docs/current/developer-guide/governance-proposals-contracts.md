@@ -175,7 +175,7 @@ Deberías ver la dirección de tu contrato `qor1...`, un historial con **una** e
 }
 ```
 
-Los números de arriba son los valores leídos el 22 de noviembre de 2026; usa los que leas en vivo, no estos. La propuesta 40 dejó fuera `wasm_congestion_factor_micro`, un campo que la respuesta en vivo también muestra; sigue la respuesta en vivo y la plantilla de la propuesta 40 y compara el resultado con la tabla de [Referencia entre VM](/developer-guide/cross-vm-reference#params) tras la votación.
+Los números de arriba son los valores leídos el 22 de noviembre de 2026; usa los que leas en vivo, no estos, incluido cualquier campo que la respuesta en vivo muestre y esta plantilla no. La propuesta 40 dejó fuera `wasm_congestion_factor_micro`, un campo que la respuesta en vivo también muestra; sigue la respuesta en vivo y la plantilla de la propuesta 40 y compara el resultado con la tabla de [Referencia entre VM](/developer-guide/cross-vm-reference#params) tras la votación.
 
 ### Pines: qué significan `code_id` y `history_len` {#pins}
 
@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Deberías ver `code_id` como el tuyo y `admin` vacío en la primera respuesta, y tu destino `cosmwasm:qor1...` con su pin (`code_id`, `history_len` de `"1"`) en la segunda. El 22 de noviembre de 2026 la lista tenía cuatro destinos; el cuarto era `qday-receipts` en `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fijado al código 865.
+Deberías ver `code_id` como el tuyo y `admin` vacío en la primera respuesta, y tu destino `cosmwasm:qor1...` con su pin (`code_id`, `history_len` de `"1"`) en la segunda. El 22 de noviembre de 2026 la lista tenía cuatro destinos (ha cambiado desde entonces: el 29 de noviembre de 2026 tenía cinco entradas `cosmwasm:` y una entrada `svm:`, así que léela en vivo); el cuarto el 22 de noviembre era `qday-receipts` en `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fijado al código 865.
 
 ## Paso 8: llámalo desde un contrato EVM {#call}
 

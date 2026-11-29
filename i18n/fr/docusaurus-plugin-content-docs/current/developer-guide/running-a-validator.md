@@ -10,7 +10,7 @@ sidebar_position: 9
 Ce guide explique comment créer un validateur sur le réseau QoreChain, comprendre la conception de la classification des pools, enregistrer une clé PQC (signatures hybrides ML-DSA-87, FIPS 204), et surveiller votre nœud.
 
 :::note
-Ce guide cible le mainnet **`qorechain-vladi`** (EVM chain ID **9801**), actif depuis le 7 juin 2026, qui exécute la version de nœud **v3.2.8** (appliquée par la proposition de gouvernance 17 à la hauteur 4 273 000 le 18 novembre 2026, après la v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026, la v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, la v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et la v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026). Un validateur doit exécuter le binaire v3.2.8 (`version` du manifeste du mainnet est 3.2.8 et son `minCompatible` est 3.2.7, lu le 19 novembre 2026) ; un nœud encore en v3.2.7 s'est arrêté à la hauteur 4 273 000 et a besoin du bundle v3.2.8 (voir [Exécuter un nœud : mises à niveau](/developer-guide/running-a-node#upgrades)). Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute la v3.2.9 depuis le 20 novembre 2026, après la v3.2.8 du 12 novembre, avant le mainnet, qui exécute la v3.2.8 (après la v3.2.7 le 6 novembre, la v3.2.6 le 27 octobre et la v3.2.5 le 26 octobre ; le `minCompatible` de son manifeste est 3.2.8, voir la note sur le testnet dans [Exécuter un nœud](/developer-guide/running-a-node#upgrades)) et est recommandé pour répéter votre configuration avant la mise en production. Remplacez `--chain-id` par la valeur appropriée pour votre réseau cible. Les temps de bloc diffèrent : environ 3,1 s sur le mainnet (les 1 000 derniers blocs ont pris 52 minutes 21 secondes le 27 octobre 2026) et environ 1,3 s sur le testnet ; les deux varient, convertissez donc les nombres de blocs en durée pour chaque réseau.
+Ce guide cible le mainnet **`qorechain-vladi`** (EVM chain ID **9801**), actif depuis le 7 juin 2026, qui exécute la version de nœud **v3.2.9** (appliquée par la proposition de gouvernance 18 à la hauteur 4 420 000 le 26 novembre 2026, après la v3.2.8 à la hauteur 4 273 000 le 18 novembre 2026, la v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026, la v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, la v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et la v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026). Un validateur doit exécuter le binaire v3.2.9 (`version` et `minCompatible` du manifeste du mainnet valent tous deux 3.2.9, lu le 29 novembre 2026) ; un nœud encore en v3.2.8 s'est arrêté à la hauteur 4 420 000 et a besoin du bundle v3.2.9 (voir [Exécuter un nœud : mises à niveau](/developer-guide/running-a-node#upgrades)). Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute la v3.2.10 depuis le 24 novembre 2026 (la v3.2.9 à partir du 20 novembre, la v3.2.8 à partir du 12 novembre ; `version` et `minCompatible` de son manifeste valent tous deux 3.2.10, voir la note sur le testnet dans [Exécuter un nœud](/developer-guide/running-a-node#upgrades)) et est recommandé pour répéter votre configuration avant la mise en production. Remplacez `--chain-id` par la valeur appropriée pour votre réseau cible. Les temps de bloc diffèrent : environ 3,1 s sur le mainnet (les 1 000 derniers blocs ont pris 52 minutes 21 secondes le 27 octobre 2026) et environ 1,3 s sur le testnet ; les deux varient, convertissez donc les nombres de blocs en durée pour chaque réseau.
 :::
 
 :::caution Utilisez le binaire de release, pas une compilation depuis les sources
@@ -198,7 +198,7 @@ qorechaind query qca config
 
 Via JSON-RPC :
 
-> **Pas encore servi :** aucune version de nœud publiée ne sert l'espace de noms JSON-RPC `qor_`, cet appel renvoie donc `-32601` (method not found) sur tous les endpoints publics aujourd'hui. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, pas le mainnet :** le 29 novembre 2026, l'endpoint EVM public du testnet servait l'espace de noms `qor_`, et l'endpoint EVM public du mainnet renvoyait `-32601` (method not found). Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \
@@ -360,7 +360,7 @@ qorechaind query reputation params
 
 Via JSON-RPC :
 
-> **Pas encore servi :** aucune version de nœud publiée ne sert l'espace de noms JSON-RPC `qor_`, cet appel renvoie donc `-32601` (method not found) sur tous les endpoints publics aujourd'hui. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, pas le mainnet :** le 29 novembre 2026, l'endpoint EVM public du testnet servait l'espace de noms `qor_`, et l'endpoint EVM public du mainnet renvoyait `-32601` (method not found). Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \

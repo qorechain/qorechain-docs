@@ -88,9 +88,10 @@ SDK **0.6.0**(체인 v3.1.83) 이후, `deriveUnifiedAccount(mnemonic, index = 0)
 | SVM | 12개의 0바이트로 오른쪽 패딩된 20바이트의 base58 (32바이트) |
 
 세 레인 중 **어느 것**에 예치하든 **하나**의 잔액으로 합쳐지며, 이 키는
-모든 레인에서 서명자가 됩니다(EVM 레인에서는
-[승인 창](/sdk/guides/evm#evm-window) 안에서만 가능하며, SVM 트랜잭션 레인은
-현재 네트워크 전체에서 비활성화되어 있어 SVM은 오늘 기준으로 읽기 전용입니다):
+Native 레인과 EVM 레인에서 서명자가 됩니다(EVM 레인에서는
+[승인 창](/sdk/guides/evm#evm-window) 안에서만 가능합니다). SVM 레인은 메인넷에서
+닫혀 있으므로 그곳에서 SVM은 읽기 전용입니다. 테스트넷에서는 열려 있으며, Solana(ed25519)
+키는 [SVM 윈도우](/developer-guide/svm-testnet-v329#window) 안에서만 계정을 대신해 동작합니다:
 
 ```ts
 import {
@@ -310,7 +311,7 @@ const ok = pqcVerify(keypair.publicKey, message, signature);
 전달됩니다.
 
 :::caution Native 경로에서는 하이브리드 서명이 필수입니다
-체인 버전 **v3.2.0**(메인넷과 테스트넷 모두 v3.2.8 실행 중) 이후, 네트워크
+체인 버전 **v3.2.0**(메인넷은 v3.2.9, 테스트넷은 v3.2.10 실행 중) 이후, 네트워크
 기본값은 `hybrid_signature_mode = required`이며
 `allow_classical_fallback = false`입니다. `buildHybridTx` /
 `signAndBroadcastHybrid`(`rest` 전달)를 통한 하이브리드 서명 —

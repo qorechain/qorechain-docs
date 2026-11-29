@@ -7,18 +7,29 @@ sidebar_position: 5
 
 # Interopérabilité inter-VM
 
-L'**architecture triple-VM** de QoreChain (EVM, QoreChain Native, SVM) est conçue pour permettre aux contrats intelligents de n'importe quelle machine virtuelle de communiquer avec les contrats de n'importe quelle autre VM. Le module `x/crossvm` fournit un message d'appel avec un chemin dans la même transaction et un chemin en file d'attente.
+QoreChain exécute trois machines virtuelles : l'EVM, QoreChain Native (le runtime CosmWasm) et la SVM. Le module `x/crossvm` et le précompilé du pont CrossVM permettent à un appelant de l'une d'elles d'appeler du code sur une autre. Tous les sens n'existent pas, et la réponse diffère entre les deux réseaux ; commencez donc par le tableau ci-dessous.
 
-:::caution Ce qui fonctionne aujourd'hui
-Les appels inter-VM ne sont disponibles que dans la mesure où leur lane cible l'est :
+## Qui peut appeler quoi {#who-can-call-what}
 
-* `MsgCrossVMCall` est **désactivé sur le mainnet** par le coupe-circuit (`qorechaind query circuit disabled-list`) ; il est activé sur le testnet.
-* La **lane SVM est désactivée** pour les transactions sur les deux réseaux, de sorte qu'une branche SVM ne peut pas s'exécuter.
-* Le **téléversement QoreChain Native est soumis à autorisation** sur les deux réseaux et **l'instanciation est soumise à autorisation sur le mainnet**, qui ne contient aucun code de contrat stocké ; il n'y a donc encore aucun contrat QoreChain Native à appeler sur le mainnet. Sur le testnet, la gouvernance a stocké quelques contrats revus que n'importe quel compte peut instancier (voir [Développement QoreChain Native](/developer-guide/cosmwasm-development)) ; une cible QoreChain Native peut donc y exister.
-* Le **précompilé EVM synchrone n'est pas actif sur le mainnet** et est **actif sur le testnet** avec une liste d'autorisation de contrats QoreChain Native examinés (lu le 7 novembre 2026 ; un appel en lecture seule via ce précompilé a été exécuté sur le testnet après sa mise à niveau v3.2.7, voir ci-dessous). Une version renforcée figure dans le binaire depuis la v3.2.3. (Le 27 octobre 2026, la gouvernance du testnet a activé trois autres précompilés, PQC Verify, PQC Key Status et PRISM Consensus Params, et le pont CrossVM a rejoint la liste du testnet au 4 novembre ; le mainnet n'en a aucun d'actif.)
+**Mainnet `qorechain-vladi` (version v3.2.9) :** aucun appel inter-VM ne peut être effectué. `MsgCrossVMCall` est désactivé par le coupe-circuit, le précompilé du pont CrossVM n'est pas actif, la liste d'autorisation du pont est vide et la voie SVM est fermée (vérifié le 29 novembre 2026).
 
-Sur le mainnet, les routes REST du module (`/qorechain/crossvm/v1/...`) ne sont pas servies par la passerelle publique (`501`) ; lisez les messages avec la CLI ou un client de requêtes gRPC/ABCI.
-:::
+**Testnet `qorechain-diana` (version v3.2.10) :**
+
+| Appelant | Vers QoreChain Native | Vers l'EVM | Vers la SVM |
+| ------ | ------------------- | ------ | ------ |
+| Contrat EVM | Oui, via le précompilé `0x0901`, contrats de la liste d'autorisation | Même lane | Oui, via `0x0901`, programmes de la liste d'autorisation |
+| Compte EVM | Oui, via `0x0901`, contrats de la liste d'autorisation | Même lane | Oui, via `0x0901`, programmes de la liste d'autorisation, avec une fenêtre EVM **et** une fenêtre SVM |
+| Compte natif (adresse de 20 octets) | Oui, avec `MsgCrossVMCall` | Oui, avec `MsgCrossVMCall` | Oui, avec `MsgCrossVMCall` |
+| Contrat QoreChain Native | Même lane | Oui, avec `MsgCrossVMCall` | **Non** |
+| Programme SVM | **Non** | **Non** | Même lane |
+
+* **La liste d'autorisation de la gouvernance s'applique au précompilé.** Elle borne ce que la lane EVM peut atteindre via `0x0901`. Un compte qui signe son propre `MsgCrossVMCall` n'est pas limité par cette liste.
+* **Un contrat QoreChain Native ne peut pas appeler la SVM.** Seul un compte de 20 octets le peut, et une adresse de contrat fait 32 octets.
+* **Les programmes SVM ne font aucun appel vers les deux autres lanes**, et le pont n'a aucun chemin en file d'attente vers la SVM.
+* **Un appel natif vers la SVM** doit être le propre message du compte : il est refusé lorsqu'un autre compte l'envoie sous un grant authz. Il ne peut pas transporter de fonds, et il est refusé tant que la lane SVM ou ses messages sont désactivés par le coupe-circuit. Constaté sur le testnet le 23 novembre 2026 : un appel vers le programme Memo (transaction `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, hauteur 10,632,139, code 0).
+* **Un contrat QoreChain Native atteint via `0x0901` ne peut pas rappeler l'EVM.** Un appel vers la propre lane de l'appelant est refusé.
+
+---
 
 :::note
 Les points de terminaison ci-dessous pointent par défaut vers un nœud local. Sur le mainnet, utilisez les points de terminaison RPC de **`qorechain-vladi`** (RPC Cosmos **26657**, JSON-RPC EVM **8545**) ; le testnet est **`qorechain-diana`**.
@@ -26,23 +37,13 @@ Les points de terminaison ci-dessous pointent par défaut vers un nœud local. S
 
 ---
 
-## Aperçu de l'architecture
+## Chemins {#paths}
 
-```
- EVM (Solidity)     QoreChain Native (Rust/Wasm)     SVM (BPF)
-      |                        |                        |
-      |--- sync (precompile) ->|                        |
-      |                        |                        |
-      |<-- async (EndBlocker) -|-- async (EndBlocker) ->|
-      |                        |                        |
-      |<------------ async (EndBlocker) ----------------|
-```
-
-| Chemin             | Direction       | Synchronisation           | Mécanisme                       |
-| ---------------- | --------------- | ---------------- | ------------------------------- |
-| **Synchrone**  | EVM vers QoreChain Native | Même transaction | Précompilé à `0x0000...0901` (actif sur le testnet, pas sur le mainnet ; voir ci-dessous) |
-| **Message, par défaut** | Toute VM vers toute autre VM | Même transaction | `MsgCrossVMCall` ; l'appel s'exécute immédiatement et un échec annule toute la transaction |
-| **Message, en file d'attente**  | Toute VM vers toute autre VM | Bloc suivant (ou plus tard) | `MsgCrossVMCall` avec `async` activé ; le message attend dans la file |
+| Chemin | D'où et vers où | Synchronisation | Mécanisme |
+| ---- | ----------- | ------ | --------- |
+| **Précompilé** | De l'EVM vers QoreChain Native ou la SVM | Même transaction | Précompilé à `0x0000...0901` (testnet uniquement) |
+| **Message, par défaut** | Comptes natifs et contrats QoreChain Native, comme dans le tableau ci-dessus | Même transaction | `MsgCrossVMCall` ; un échec annule toute la transaction |
+| **Message, en file d'attente** | `MsgCrossVMCall` avec `async` activé ; indisponible du pont EVM vers la SVM | Bloc suivant (ou plus tard) | Le message attend dans la file |
 
 ---
 
@@ -51,12 +52,12 @@ Les points de terminaison ci-dessous pointent par défaut vers un nœud local. S
 Le chemin synchrone utilise un **précompilé** EVM à l'adresse `0x0000000000000000000000000000000000000901`. Il est conçu pour permettre aux contrats Solidity d'appeler des contrats QoreChain Native et de recevoir une réponse au sein de la même transaction.
 
 :::warning Non actif sur le mainnet ; actif sur le testnet avec une liste d'autorisation
-Le précompilé du pont CrossVM n'est **pas actif** sur `qorechain-vladi` : un appel à `0x…0901` y réussit et renvoie des données vides. Sur `qorechain-diana`, la liste `active_static_precompiles` contient `0x…0901` (lu le 7 novembre 2026) ; un `eth_call` en lecture seule via ce précompilé a été exécuté le 7 novembre 2026 sur le testnet, après sa mise à niveau v3.2.7 (résultats ci-dessous). Le binaire v3.2.3 embarque une version renforcée (elle refuse un `STATICCALL`, impute son appel imbriqué au gas du cadre appelant et le consigne dans le journal afin qu'un revert EVM annule aussi le côté QoreChain Native, n'atteint que des cibles QoreChain Native figurant sur une liste d'autorisation, et respecte le coupe-circuit inter-VM), mais elle ne s'exécute que là où une proposition approuvée par la gouvernance l'a ajoutée à la liste active (le testnet jusqu'ici, pas le mainnet). Sur le mainnet, le précompilé et les appels inter-VM restent désactivés, même si le mainnet exécute la v3.2.8 (depuis le 18 novembre 2026), jusqu'à une décision de gouvernance distincte. L'exemple ci-dessous est la disposition que le nœud décode ; il ne peut pas s'exécuter sur le mainnet tant que le précompilé n'y est pas actif. Sur le testnet, il peut être appelé, dans les limites de la liste d'autorisation (section suivante). Voir [Précompilés EVM : état du réseau](/developer-guide/evm-precompiles#network-status).
+Le précompilé CrossVM bridge **n'est pas actif** sur `qorechain-vladi` : un appel à `0x…0901` y réussit et renvoie des données vides. Sur `qorechain-diana`, il figure dans la liste `active_static_precompiles`. Le précompilé refuse un `STATICCALL`, impute son appel imbriqué au gas du cadre appelant et le journalise, de sorte qu'un revert EVM annule aussi l'autre côté, n'atteint que les cibles de la liste autorisée et respecte le circuit breaker cross-VM. Il ne s'exécute que là où une proposition de gouvernance l'a ajouté à la liste active, ce qui n'est le cas que sur le testnet. Sur le mainnet, qui exécute la v3.2.9, le précompilé et les appels cross-VM restent désactivés. L'exemple ci-dessous est le format que le nœud décode ; sur le testnet, il peut être appelé dans les limites de la liste autorisée (section suivante). Voir [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Exemple Solidity
 
-Le nœud décode l'entrée du précompilé comme un sélecteur de 4 octets suivi des arguments encodés en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (sélecteur `0x3c11078c`). `targetVM` vaut `1` pour un contrat QoreChain Native (QoreChain Native est le runtime CosmWasm ; `0` désigne l'EVM, que le pont renforcé refuse comme cible). `targetContract` est l'adresse bech32 du contrat sous forme de chaîne, et `payload` est le message d'exécution du contrat sous forme d'octets JSON UTF-8. Le précompilé renvoie les octets de réponse bruts de la cible.
+Le nœud décode l'entrée du précompilé comme un sélecteur de 4 octets suivi des arguments encodés en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (sélecteur `0x3c11078c`). `targetVM` vaut `1` pour un contrat QoreChain Native et `2` pour un programme SVM (testnet, voir [De l'EVM vers la SVM](#evm-to-svm)) ; `0` désigne l'EVM, que le pont refuse comme cible. Pour une cible QoreChain Native, `targetContract` est l'adresse bech32 du contrat sous forme de chaîne, et `payload` est le message d'exécution du contrat sous forme d'octets JSON UTF-8. Depuis la v3.2.5, le précompilé renvoie la réponse de la cible sous la forme `abi.encode(bytes)` ; décodez-la avec `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -81,23 +82,38 @@ contract CrossVMCaller {
         // While the precompile is not active, the call succeeds with empty data
         // and nothing executes; treat an empty reply as a failure.
         require(ret.length > 0, "cross-VM precompile not active or empty reply");
-        return ret;
+        return abi.decode(ret, (bytes));
     }
 }
 ```
 
 C'est la disposition que le nœud décode ; c'est la même que celle que construit l'encodeur `@qorechain/rdk`, et le contrat ci-dessus correspond au modèle de départ de [Multi-VM](/rollups/multi-vm). Des fonds ne peuvent pas être joints via le précompilé (le chemin par message `MsgCrossVMCall` accepte `--funds`). L'exemple ne peut rien faire aujourd'hui sur le mainnet, car le précompilé n'y est pas actif. Sur le testnet, il fonctionne dans les limites de la liste d'autorisation décrite ci-après ; le contrat d'exemple lui-même n'a pas été déployé pour cette page, l'appel ci-dessous a été fait directement avec `eth_call`.
 
-Là où le précompilé est actif, il exécute le contrat QoreChain Native immédiatement et renvoie le résultat. (L'assistant `encodeCrossVmCalldata` de `@qorechain/rdk`, disponible à partir de la 0.6.0 et dans l'actuelle 0.8.0, construit les calldata ; voir [Multi-VM](/rollups/multi-vm).) Coût en gas : **50 000 de base + 4 par octet d'entrée + coût d'exécution**.
+Là où le précompilé est actif, il exécute le contrat QoreChain Native immédiatement et renvoie le résultat. (L'assistant `encodeCrossVmCalldata` de `@qorechain/rdk`, disponible à partir de la 0.6.0, construit les calldata ; voir [Multi-VM](/rollups/multi-vm).) Coût en gas : **50 000 de base + 4 par octet d'entrée + coût d'exécution**.
 
-### Comportement sur le testnet (liste d'autorisation, vérifié le 7 novembre 2026) {#testnet-allowlist}
+### Liste d'autorisation du testnet {#testnet-allowlist}
 
-Sur `qorechain-diana` (version de nœud v3.2.9 depuis le 20 novembre 2026, après la v3.2.8 du 12 novembre), le précompilé n'atteint que les contrats QoreChain Native figurant sur la liste d'autorisation du pont. `GET /qorechain/crossvm/v1/params` les liste dans `bridge_allowed_targets` (trois entrées le 7 novembre 2026, écrites `cosmwasm:qor1...`), à côté de `enabled` `true`, `max_message_size` 65536, `max_queue_size` 1000 et `queue_timeout_blocks` 100. Deux requêtes `eth_call` en lecture seule vers `0x…0901` avec `executeCrossVMCall(1, target, 0x7b7d)` ont été exécutées le 7 novembre 2026 :
+Sur `qorechain-diana`, le précompilé n'atteint que les cibles figurant sur la liste d'autorisation du pont, que la gouvernance du testnet maintient. `GET /qorechain/crossvm/v1/params` les liste dans `bridge_allowed_targets` : les contrats QoreChain Native sous la forme `cosmwasm:qor1...` et les programmes SVM sous la forme `svm:<program>`. La liste évolue avec les propositions de gouvernance ; lisez-la donc en direct. Le 29 novembre 2026, elle contenait cinq contrats QoreChain Native et un programme SVM, le System program (`svm:11111111111111111111111111111111`).
+
+Deux requêtes `eth_call` en lecture seule vers `0x…0901` avec `executeCrossVMCall(1, target, 0x7b7d)`, exécutées le 7 novembre 2026, montrent les deux résultats :
 
 * **Cible hors de la liste d'autorisation :** revert avec `cross-VM bridge call refused: target cosmwasm:qor1... is not allowlisted`.
-* **Cible sur la liste d'autorisation :** l'appel atteint le contrat (le nœud renvoie l'erreur propre au contrat pour le message `{}` vide : `Error parsing into type cw20::msg::Cw20ExecuteMsg`). Cela montre que la route fonctionne ; aucune transaction inter-VM modifiant l'état n'a été envoyée via le précompilé pour cette page.
+* **Cible sur la liste d'autorisation :** l'appel atteint le contrat (le nœud renvoie l'erreur propre au contrat pour le message `{}` vide : `Error parsing into type cw20::msg::Cw20ExecuteMsg`).
 
-Sur le mainnet, le précompilé (`0x…0901`) et les appels inter-VM restent **désactivés** (coupe-circuit) même si le mainnet exécute la v3.2.8 (depuis le 18 novembre 2026, proposition de gouvernance 17, hauteur 4,273,000), jusqu'à une décision de gouvernance distincte.
+Sur le mainnet, le précompilé (`0x…0901`) et les appels inter-VM restent **désactivés**, et la liste d'autorisation est vide.
+
+### De l'EVM vers la SVM (testnet) {#evm-to-svm}
+
+Depuis la v3.2.10, un contrat ou un compte EVM sur le testnet peut appeler un programme SVM de la liste d'autorisation via `0x0901` avec `targetVM` `2`.
+
+* **Comment appeler.** Un `CALL` simple, sans valeur ; `STATICCALL` et `DELEGATECALL` sont refusés. L'appel s'exécute dans la même transaction, et un revert EVM annule son effet côté SVM.
+* **Qui signe côté SVM.** Un contrat agit en tant que sa propre adresse SVM canonique et ne peut marquer que cette adresse comme signataire.
+* **Un compte sans code** (y compris un compte avec une délégation EIP-7702) a besoin à la fois d'une [fenêtre EVM](/developer-guide/evm-window-reference) qui liste `0x0901` et d'une [fenêtre SVM](/developer-guide/svm-testnet-v329) qui admet le programme et dispose d'un budget de pont. Le budget de pont est fixé lorsque le compte ouvre lui-même la fenêtre SVM (`qorechaind tx pqc open-svm-window` avec `--bridge-max-txs` et `--bridge-max-value`) ; une fenêtre ouverte sans lui, ou avant la v3.2.10, n'en a pas. Le budget pour le compte d'autrui (on-behalf) n'est jamais utilisé pour cela.
+* **Épinglage des programmes.** Une entrée de la liste d'autorisation épingle le hash du code et le slot de déploiement du programme, sauf si seule la gouvernance peut mettre le programme à niveau. Les programmes qui utilisent l'ancienne ABI sont refusés.
+* **Frais.** Un appel réussi paie les frais fixes SVM (1,400 uqor par défaut) et une charge par octet pour la réponse, en plus du gas EVM.
+* **Coupe-circuit.** L'appel est refusé tant que `MsgCrossVMCall`, `MsgExecuteProgram` ou `MsgSolanaTransaction` est désactivé.
+
+Constaté sur le testnet : depuis un contrat, transaction `0x854b8a8cc27f2ee1a6658b9ca17401b03425c771a5b1b3d212f12a02ae9f5584` (hauteur 10,657,956) ; depuis un compte avec les deux fenêtres, transaction `0xe71c85e422c0414423bc72ae877816a789ecea6d32a602a200d5b74e6a6696ba` (hauteur 10,657,933).
 
 ### Ce que la v3.2.7 change pour les appels inter-VM {#v327}
 
@@ -111,7 +127,7 @@ Ces changements s'appliquent sur le testnet depuis le 6 novembre 2026 et sur le 
 
 ## Chemin par message (`MsgCrossVMCall`)
 
-Les autres appels inter-VM utilisent la transaction `MsgCrossVMCall`. La chaîne détermine la lane source à partir de l'expéditeur ; le message ne porte donc que la VM cible, le contrat cible, la charge utile et d'éventuels fonds. Par défaut, l'appel s'exécute immédiatement dans la transaction, et toute la transaction est annulée si la cible échoue. Avec l'indicateur `async`, le message est au contraire mis en file d'attente et traité par la passe de file de fin de bloc du module lors d'un bloc ultérieur (voir le cycle de vie ci-dessous). Comme indiqué plus haut, ce message est désactivé sur le mainnet.
+Les comptes natifs et les contrats QoreChain Native effectuent des appels inter-VM avec le message `MsgCrossVMCall`. La chaîne détermine la lane source à partir de l'expéditeur ; le message ne porte donc que la VM cible, le contrat cible, la charge utile et d'éventuels fonds. Par défaut, l'appel s'exécute immédiatement dans la transaction, et toute la transaction est annulée si la cible échoue. Avec l'indicateur `async`, le message est au contraire mis en file d'attente et traité par la passe de file de fin de bloc du module lors d'un bloc ultérieur (voir le cycle de vie ci-dessous). Comme indiqué plus haut, ce message est désactivé sur le mainnet.
 
 ### CLI
 
@@ -122,10 +138,10 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
   --payload 0a0b0c --from mykey --generate-only > tx.json
 ```
 
-Autres options : `--funds <coins>` (cibles QoreChain Native uniquement) et `--async` pour mettre l'appel en file d'attente au lieu de l'exécuter immédiatement. Signez et diffusez `tx.json` avec `tx pqc cosign` (voir [Signature post-quantique](/developer-guide/post-quantum-signing)) ; le plancher de frais est de 0.1 uqor par gas. Un appel vers la propre lane de l'appelant est refusé (depuis la v3.2.3).
+Autres options : `--funds <coins>` (cibles QoreChain Native uniquement) et `--async` pour mettre l'appel en file d'attente au lieu de l'exécuter immédiatement. Signez et diffusez `tx.json` avec `tx pqc cosign` (voir [Signature post-quantique](/developer-guide/post-quantum-signing)) ; le plancher de frais est de 0.1 uqor par gas. Un appel vers la propre lane de l'appelant est refusé (depuis la v3.2.3). Pour les sens qui existent, voir [Qui peut appeler quoi](#who-can-call-what).
 
 :::caution Désactivé sur le mainnet
-`MsgCrossVMCall` est désactivé sur le mainnet par le coupe-circuit ; la commande ne peut donc pas y aboutir aujourd'hui. (Les binaires de release antérieurs à la v3.2.3 construisaient en outre un message qui échouait à sa propre validation parce que la VM source était vide ; le binaire v3.2.3 corrige ce point.) Sur le testnet, le message est activé, mais la voie SVM est désactivée, de sorte qu'une cible SVM n'est pas atteignable ; une cible EVM l'est, ainsi qu'une cible QoreChain Native une fois qu'un contrat y a été instancié.
+`MsgCrossVMCall` est désactivé sur le mainnet par le coupe-circuit ; la commande ne peut donc pas y aboutir aujourd'hui. (Les binaires de release antérieurs à la v3.2.3 construisaient en outre un message qui échouait à sa propre validation parce que la VM source était vide ; les binaires ultérieurs corrigent ce point.) Sur le testnet, le message est activé et la voie SVM est ouverte, dans les limites des règles de [Qui peut appeler quoi](#who-can-call-what).
 :::
 
 ---
@@ -154,7 +170,7 @@ Depuis la v3.2.3, un appel en file d'attente qui échoue est annulé dans son in
 
 ### Appels asynchrones vers CosmWasm (v3.2.8) {#async-calls}
 
-À partir de la version v3.2.8 (les deux réseaux l'exécutent ; sur le mainnet, `MsgCrossVMCall` est suspendu pour l'instant), un appel asynchrone vers CosmWasm est prépayé et mis en file avec des limites :
+À partir de la version v3.2.8 (sur les deux réseaux ; sur le mainnet, `MsgCrossVMCall` est suspendu pour l'instant), un appel asynchrone vers CosmWasm est prépayé et mis en file avec des limites :
 
 | Champ de `MsgCrossVMCall` | Signification |
 | ------------------------- | ------------- |
@@ -217,7 +233,7 @@ qorechaind query crossvm params
 
 ### JSON-RPC
 
-> **Pas encore servi :** aucune version publiée du nœud ne sert l'espace de noms JSON-RPC `qor_` ; cet appel renvoie donc `-32601` (méthode introuvable) sur tous les points de terminaison publics aujourd'hui. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet uniquement sur les points de terminaison publics :** le 29 novembre 2026, le point de terminaison EVM public du testnet servait l'espace de noms `qor_` et le point de terminaison EVM public du mainnet renvoyait `-32601` (méthode introuvable). Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \
@@ -251,7 +267,7 @@ curl -X POST http://localhost:8545 \
 
 ## Considérations de conception
 
-**Atomicité :** Les appels synchrones (EVM vers QoreChain Native via précompilé) sont conçus pour être atomiques : si l'un des deux côtés échoue (revert), l'ensemble de la transaction est annulé. Le précompilé renforcé consigne l'appel imbriqué dans le journal, de sorte qu'un revert dans le contrat appelant annule aussi le côté QoreChain Native ; il n'est actif que sur le testnet. Les appels asynchrones ne sont **pas atomiques** d'un bloc à l'autre ; concevez vos contrats pour gérer les états `Failed` et `Timed Out` avec élégance.
+**Atomicité :** Un appel synchrone est atomique : si l'un des deux côtés échoue, l'ensemble de la transaction est annulé. Un appel via le précompilé est consigné dans le journal avec le cadre EVM, de sorte qu'un revert dans le contrat appelant annule aussi le côté QoreChain Native ou SVM ; le précompilé n'est actif que sur le testnet. Les appels asynchrones ne sont **pas atomiques** d'un bloc à l'autre ; concevez vos contrats pour gérer les états `Failed` et `Timed Out` avec élégance.
 
 **Ordonnancement :** Les messages de la file sont traités en FIFO à chaque passage de l'EndBlocker. Il n'existe aucune garantie d'ordonnancement entre différentes VM sources.
 
@@ -259,7 +275,7 @@ curl -X POST http://localhost:8545 \
 
 * **Cibles EVM :** appels de fonction encodés en ABI
 * **Cibles QoreChain Native :** messages execute encodés en JSON
-* **Cibles SVM :** données d'instruction BPF encodées en hexadécimal
+* **Cibles SVM :** une instruction avec ses comptes, empaquetée comme suit : le nombre de comptes (8 octets, big-endian), puis pour chaque compte son adresse de 32 octets et un octet d'indicateurs (1 signataire, 2 modifiable), puis la longueur des données d'instruction (8 octets, big-endian) et les données. Seule la propre adresse SVM de l'appelant peut être marquée comme signataire, et les octets en trop à la fin sont refusés.
 
 ---
 

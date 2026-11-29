@@ -92,10 +92,11 @@ identité rendue de trois manières :
 | SVM | base58 des 20 octets complétés à droite par 12 octets nuls (32 octets) |
 
 Un dépôt vers **n'importe laquelle** des trois adresses arrive dans **un seul**
-solde, et la clé unique est le signataire sur chaque voie (sur la voie EVM, à
-l'intérieur d'une [fenêtre d'autorisation](/sdk/guides/evm#evm-window) ; la voie
-de transaction SVM est actuellement désactivée sur l'ensemble du réseau, donc
-SVM est en lecture seule aujourd'hui) :
+solde, et la clé unique est le signataire sur les voies Native et EVM (sur la voie EVM, à
+l'intérieur d'une [fenêtre d'autorisation](/sdk/guides/evm#evm-window)). La voie SVM est
+fermée sur le mainnet, donc la SVM y est en lecture seule ; sur le testnet, elle est ouverte, et une clé
+Solana (ed25519) n'agit pour le compte qu'à l'intérieur d'une
+[fenêtre SVM](/developer-guide/svm-testnet-v329#window) :
 
 ```ts
 import {
@@ -321,7 +322,7 @@ transaction.
 
 :::caution La signature hybride est obligatoire sur le chemin Native
 Depuis la version **v3.2.0** de la chaîne (le mainnet
-et le testnet exécutent la v3.2.8), la valeur par défaut du réseau est
+exécute la v3.2.9 et le testnet la v3.2.10), la valeur par défaut du réseau est
 `hybrid_signature_mode = required` avec `allow_classical_fallback = false`. La
 signature hybride via `buildHybridTx` / `signAndBroadcastHybrid` (passez
 `rest`), ou `signHybridEth` / `EthNativeSigner` pour les comptes unifiés

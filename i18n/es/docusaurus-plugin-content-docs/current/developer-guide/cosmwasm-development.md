@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain admite contratos inteligentes **QoreChain Native**. QoreChain Native es el nombre que QoreChain da a su runtime **CosmWasm**: los desarrolladores escriben programas seguros y aislados (sandboxed) en Rust con las bibliotecas estándar de CosmWasm (`cosmwasm-std`) y los compilan a WebAssembly. Los contratos QoreChain Native se ejecutan junto con los programas EVM y SVM dentro de la arquitectura triple-VM de QoreChain.
 
 :::note
-Los comandos siguientes usan la mainnet **`qorechain-vladi`** (activa desde el 7 de junio de 2026), que ejecuta la versión de nodo **v3.2.8** desde el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000; v3.2.7 desde el 12 de noviembre de 2026; v3.2.6 desde el 4 de noviembre de 2026; v3.2.5 desde el 29 de octubre de 2026, v3.2.4 desde el 23 de octubre de 2026). Sustituya `--chain-id qorechain-diana` para la testnet, que ejecuta la v3.2.9 (desde el 20 de noviembre de 2026; v3.2.8 desde el 12 de noviembre, v3.2.4 desde el 19 de octubre de 2026).
+Los comandos siguientes usan la mainnet **`qorechain-vladi`** (activa desde el 7 de junio de 2026), que ejecuta la versión de nodo **v3.2.9** desde el 26 de noviembre de 2026 (propuesta de gobernanza 18, altura 4,420,000; v3.2.8 desde el 18 de noviembre de 2026; v3.2.7 desde el 12 de noviembre de 2026; v3.2.6 desde el 4 de noviembre de 2026; v3.2.5 desde el 29 de octubre de 2026, v3.2.4 desde el 23 de octubre de 2026). Sustituya `--chain-id qorechain-diana` para la testnet, que ejecuta la v3.2.10 (desde el 24 de noviembre de 2026; v3.2.9 desde el 20 de noviembre, v3.2.8 desde el 12 de noviembre, v3.2.4 desde el 19 de octubre de 2026).
 :::
 
 :::caution La subida y la instanciación de código requieren permiso explícito en la mainnet; la testnet difiere
@@ -220,10 +220,10 @@ pub fn query(
 
 ## Llamadas entre VMs
 
-Las llamadas entre VMs se envían como transacciones `MsgCrossVMCall` a través del módulo `x/crossvm`; consulte [Interoperabilidad entre VMs](/developer-guide/cross-vm-interoperability) para conocer el ciclo de vida del mensaje. Los contratos QoreChain Native no tienen un enlace dedicado del lado del contrato para iniciar una llamada entre VMs (no existe un mensaje personalizado `QoreChainMsg` que los contratos puedan emitir), por lo que un contrato no puede llamar a un contrato EVM o SVM desde dentro de su punto de entrada `execute`. Desde v3.2.3 se rechaza una llamada hacia el propio carril del llamante, y una llamada en cola que falla no deja efectos secundarios.
+Un contrato QoreChain Native puede llamar a la **EVM** despachando un mensaje de cadena `MsgCrossVMCall` consigo mismo como remitente, de forma síncrona (el valor por defecto) o en cola; consulte [De contrato QoreChain Native a contrato EVM](/developer-guide/cross-vm-reference#wasm-to-evm). No existe un enlace dedicado del lado del contrato para esto (no existe un mensaje personalizado `QoreChainMsg` que los contratos puedan emitir). Un contrato QoreChain Native **no puede llamar hacia la SVM**. Desde v3.2.3 se rechaza una llamada hacia el propio carril del llamante, y una llamada en cola que falla no deja efectos secundarios. Un contrato al que se llegó a través del puente `0x0901` no puede volver a llamar a la EVM. Para cada dirección, consulte [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
-:::caution Las llamadas entre VMs están actualmente desactivadas en mainnet
-`MsgCrossVMCall` está en la lista del interruptor de circuito de la mainnet (`qorechaind query circuit disabled-list`), y el carril SVM está desactivado en ambas redes, por lo que la ruta entre VMs hoy no es utilizable para transacciones ordinarias.
+:::caution Las llamadas entre VMs están desactivadas en la mainnet
+`MsgCrossVMCall` está en la lista del interruptor de circuito de la mainnet (`qorechaind query circuit disabled-list`) y el carril SVM está desactivado allí, por lo que no se puede hacer ninguna llamada entre VMs en la mainnet (comprobado el 29 de noviembre de 2026). En la testnet el mensaje de llamada está habilitado.
 :::
 
 ---
@@ -272,6 +272,6 @@ Esto invoca el punto de entrada `migrate` en el nuevo código con el estado exis
 
 ## Próximos pasos
 
-* [Interoperabilidad entre VMs](/developer-guide/cross-vm-interoperability) — Llame a contratos EVM y SVM desde QoreChain Native
+* [Interoperabilidad entre VMs](/developer-guide/cross-vm-interoperability#who-can-call-what) — Qué llamadas entre VMs existen, incluidas las llamadas de QoreChain Native a la EVM
 * [Desarrollo con SVM](/developer-guide/svm-development) — Despliegue programas BPF en QoreChain
-* [Precompilados EVM](/developer-guide/evm-precompiles) — Referencia de los precompilados de Solidity (ninguno está activo en la mainnet; tres están activos en la testnet)
+* [Precompilados EVM](/developer-guide/evm-precompiles) — Referencia de los precompilados de Solidity (ninguno está activo en la mainnet; cuatro están en la lista de activos de la testnet)

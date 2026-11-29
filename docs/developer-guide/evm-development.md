@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain runs a fully EVM-compatible execution environment on the QoreChain EVM Engine, allowing you to deploy and interact with Solidity smart contracts using familiar tooling. The EVM module exposes a JSON-RPC interface on **port 8545** (WebSocket on **8546**) that supports standard Ethereum development workflows.
 
 :::note
-The examples below target the **`qorechain-vladi`** mainnet (EVM chain ID **9801**), live since 7 June 2026, which runs node release **v3.2.8** at the time of writing (applied by governance proposal 17 at height 4,273,000 on 18 November 2026; v3.2.7 had been applied by proposal 16 at height 4,164,600 on 12 November 2026; v3.2.6 had been applied by proposal 15 at height 4,020,000 on 4 November 2026; v3.2.5 had been applied at height 3,906,833 on 29 October 2026 and v3.2.4 had been applied at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). The **`qorechain-diana`** testnet has run **v3.2.9** since 20 November 2026, after v3.2.8 from 12 November, so it is one release ahead of mainnet (v3.2.4 since height 8,337,253 on 19 October 2026, v3.2.5 at height 8,890,800 on 26 October, v3.2.6 at height 8,970,638 on 27 October, v3.2.7 at height 9,594,600 on 6 November, v3.2.8 at height 9,929,500 on 12 November, v3.2.9 at height 10,424,000 on 20 November); use EVM chain ID **9800** there. Where this page describes something that differs between the networks (the testnet precompiles, the Fest test tokens), it says so. The code samples use `http://localhost:8545` for a node you run yourself; the public mainnet endpoint is `https://evm.qore.host` and the testnet endpoint is `https://evm-testnet.qore.host`.
+The examples below target the **`qorechain-vladi`** mainnet (EVM chain ID **9801**), live since 7 June 2026, which runs node release **v3.2.9** (applied by governance proposal 18 at height 4,420,000 on 26 November 2026; v3.2.8 had been applied by proposal 17 at height 4,273,000 on 18 November 2026; v3.2.7 had been applied by proposal 16 at height 4,164,600 on 12 November 2026; v3.2.6 had been applied by proposal 15 at height 4,020,000 on 4 November 2026; v3.2.5 had been applied at height 3,906,833 on 29 October 2026 and v3.2.4 had been applied at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). The **`qorechain-diana`** testnet has run **v3.2.10** since 24 November 2026 (height 10,654,800), so it is one release ahead of mainnet (v3.2.4 since height 8,337,253 on 19 October 2026, v3.2.5 at height 8,890,800 on 26 October, v3.2.6 at height 8,970,638 on 27 October, v3.2.7 at height 9,594,600 on 6 November, v3.2.8 at height 9,929,500 on 12 November, v3.2.9 at height 10,424,000 on 20 November, v3.2.10 at height 10,654,800 on 24 November); use EVM chain ID **9800** there. Where this page describes something that differs between the networks (the testnet precompiles, the Fest test tokens), it says so. The code samples use `http://localhost:8545` for a node you run yourself; the public mainnet endpoint is `https://evm.qore.host` and the testnet endpoint is `https://evm-testnet.qore.host`.
 :::
 
 :::caution An EVM transaction needs a registered PQC key and an open authorisation window
@@ -32,7 +32,7 @@ Two more rules apply on mainnet since v3.2.2: **unprotected (pre-EIP-155) transa
 | Chain ID (testnet)   | `9800` (`qorechain-diana`)                 |
 | Currency symbol      | `QOR`                                      |
 
-QoreChain-specific reads are served over REST (`api.qore.host`); the `qor_` JSON-RPC namespace described [below](#custom-qor_-namespace) is **not enabled** on the public endpoints or in the default node configuration. The default `api` list of a freshly initialised node (v3.2.3 and later) is `eth,net,web3`; `txpool` is opt-in, because it publishes the node's pending transactions.
+QoreChain-specific reads are served over REST (`api.qore.host`). The `qor_` JSON-RPC namespace described [below](#custom-qor_-namespace) is served by the public testnet EVM endpoint but not by the public mainnet one (29 November 2026), and it is not in the default node configuration. The default `api` list of a freshly initialised node (v3.2.3 and later) is `eth,net,web3`; `txpool` is opt-in, because it publishes the node's pending transactions.
 
 From node release v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026) a node bounds its own JSON-RPC server: request bodies over 256 KiB are refused (HTTP 413), no more than 256 requests are served at once (HTTP 503 beyond that), and an `eth_getLogs` or `eth_newFilter` filter with more than 4 topic positions, 1000 alternatives in one position or 1000 addresses is refused. The limits are node-local settings in the `[json-rpc]` section of `app.toml`; see [Running a Node](/developer-guide/running-a-node#exposing-endpoints-for-integration).
 
@@ -273,7 +273,7 @@ EVM transactions are signed with **classical ECDSA (secp256k1)**, so MetaMask, H
 For post-quantum security inside contracts:
 
 * The **PQC Verify precompile** (`0x0000...0A01`) verifies ML-DSA-87 signatures on-chain from Solidity. It is **active on the testnet** (activated by governance proposal 21, passed 27 October 2026) and **not active on mainnet** at the time of writing. See [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
-* **Cross-VM messages** from EVM to QoreChain Native or SVM are Cosmos-lane transactions and carry the hybrid signature like any other; see [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) for their current availability.
+* **Cross-VM calls** from the EVM go through the `0x0901` bridge precompile inside an EVM transaction, so the account needs an EVM window that lists it (testnet only; on mainnet no cross-VM call can be made). A call into the SVM from an account without code also needs an SVM window. See [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 From node release v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` and `eth_feeHistory` are more reliable, also for blocks that contain a failed EVM transaction. On 7 November 2026 the three methods answered normally on the testnet's public endpoint (not re-run on mainnet after its 12 November 2026 upgrade).
 
@@ -371,10 +371,10 @@ With the TypeScript SDK (0.8.2 and later): `openEvmWindowMsg`, `closeEvmWindowMs
 
 ## Custom `qor_` Namespace {#custom-qor_-namespace}
 
-QoreChain extends the JSON-RPC with a `qor_` namespace for chain-specific queries. The methods below are planned:
+QoreChain extends the JSON-RPC with a `qor_` namespace for chain-specific queries. Examples of its methods:
 
-:::warning Not served yet
-The methods in the table below are planned and not served: each returns `-32601` (method not found). The only served method of the namespace is `qor_getKEMKey`, and only where the node lists `qor` in its namespaces: observed on 7 November 2026, the testnet lists `qor` and answers it, while the public mainnet endpoint lists only `eth`, `net`, `rpc`, `txpool` and `web3` and answers `-32601`. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace) for the status and the REST alternatives (for example `GET /qorechain/pqc/v1/account/{address}` for PQC key status).
+:::warning Testnet, not mainnet
+On 29 November 2026 the public testnet EVM endpoint served all 26 `qor_` methods, and the public mainnet EVM endpoint returned `-32601` (method not found) for all 26. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace) for the method list and the REST alternatives (for example `GET /qorechain/pqc/v1/account/{address}` for PQC key status).
 :::
 
 | Method                      | Description                                                       |
@@ -403,6 +403,6 @@ curl -X POST http://localhost:8545 \
 
 ## Next Steps
 
-* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the QoreChain precompile interfaces (three active on the testnet, none on mainnet)
+* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the QoreChain precompile interfaces (four on the testnet's active list, none on mainnet)
 * [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) — Cross-VM calls and their current availability
 * [Account Abstraction](/developer-guide/account-abstraction) — Linked-wallet authenticators and spending rules (enabled on the testnet, disabled on mainnet)

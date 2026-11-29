@@ -30,7 +30,7 @@ transazione su mainnet o testnet. Per gli invii usa il `TxClient` ibrido dell'SD
 [Firma ibrida](/sdk/guides/quantum-safe#register-in-one-call)). `usePqcStatus` e `<PqcStatusBadge/>` leggono lo stato tramite
 `getPqcStatus` con il client composto del provider, che dall'SDK 0.9.0 legge tramite
 REST (`/qorechain/pqc/v1/account/{address}`), quindi funzionano contro `*.qore.host`
-(il kit 0.8.x leggeva `qor_getPQCKeyStatus`, che gli endpoint pubblici non servono, e
+(il kit 0.8.x leggeva `qor_getPQCKeyStatus`, che allora gli endpoint pubblici non servivano, e
 non poteva confermare una chiave lì). Le letture del saldo (`useBalance`) e la connessione
 al wallet funzionano.
 :::

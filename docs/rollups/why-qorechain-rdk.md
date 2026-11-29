@@ -14,7 +14,7 @@ QoreChain's Layer 1 rather than the tooling:
 
 - a **post-quantum** settlement layer,
 - **on-chain AI/RL** advisory primitives (QCAI), and
-- a **triple-VM** runtime with cross-VM calls.
+- a **triple-VM** runtime, with cross-VM calls in [some directions](/developer-guide/cross-vm-interoperability#who-can-call-what) (testnet only; none on mainnet).
 
 :::caution Early stage: read the status column
 No rollup has been created on either network yet (checked 27 October 2026). The
@@ -28,7 +28,7 @@ Rust, and Java.
 | --- | --- | --- |
 | **Settlement receipts** | 🟡 Early stage | Anchors are signed with ML-DSA-87, the Main Chain's post-quantum scheme; no anchors exist yet, so the current verifier (which checks against the chain) has never been run on a real anchor |
 | **QCAI Rollup Copilot** | 🟡 Not available on the public endpoints yet | On-chain AI/RL advisory services that the public endpoints do not expose today |
-| **Multi-VM cross-VM calls** | 🟡 Not usable on the live networks yet | A cross-VM precompile that is not activated on mainnet, active with an allowlist on the testnet (the encoder since 0.6.0 matches the chain's layout), and QoreChain Native upload is closed |
+| **Multi-VM cross-VM calls** | 🟡 Not usable on mainnet | A cross-VM precompile that is not activated on mainnet, active with an allowlist on the testnet (the encoder since 0.6.0 matches the chain's layout), and QoreChain Native upload is closed |
 
 ---
 
@@ -100,7 +100,7 @@ The helper `encodeCrossVmCalldata` (since 0.6.0) builds calldata for
 `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)`, the layout
 the node decodes (0.5.0 and earlier encoded a two-argument form with a different
 selector, which could never have reached the precompile). You can encode the same call
-yourself, shown here with viem (`targetVM` 1 is QoreChain Native, the only supported target):
+yourself, shown here with viem (`targetVM` 1 is QoreChain Native, the target this tooling covers):
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -138,12 +138,12 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-`ok` alone proves nothing today: while the precompile has no code, the call returns
+On mainnet `ok` alone proves nothing: where the precompile is not active, the call returns
 success with empty data and executes nothing, so confirm the effect on the target
 contract.
 
 Scaffold a starter with `npm create qorechain-rollup my-app -- --template multivm-rollup`.
-(EVM↔QoreChain Native only; SVM cross-calls are separate.)
+(The template covers EVM to QoreChain Native only. For calls into the SVM and every other direction, see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).)
 
 ---
 

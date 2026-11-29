@@ -68,7 +68,7 @@ QoreChain folgt einem **Open-Core**-Modell:
 
 Beide Builds erzeugen denselben Binärnamen `qorechaind` und stellen identische CLI-Befehle bereit. Der Unterschied liegt im Laufzeitverhalten der Keeper-Logik hinter diesen Schnittstellen.
 
-Der Tag `v3.2.6` von [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) ist der neueste öffentliche Open-Core-Quell-Tag; das Mainnet führt v3.2.8 seit dem 18. November 2026 aus (und das Testnet seit dem 12. November 2026), und es gibt noch keinen öffentlichen Tag `v3.2.7` oder `v3.2.8`. Der öffentliche Build verwendet Stub-Keeper und kann den Konsenszustand nicht reproduzieren; ein Node muss daher das im Manifest genannte Release-Bundle (`latest.json` unter [download.qore.host](https://download.qore.host/mainnet/latest.json)) verwenden, nicht eine aus diesem Tag gebaute Binärdatei.
+Der Tag `v3.2.8` von [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) ist der neueste öffentliche Open-Core-Quell-Tag. Die Netzwerke führen neuere Releases aus: das Mainnet v3.2.9 seit dem 26. November 2026 und das Testnet v3.2.10 seit dem 24. November 2026. Der öffentliche Build verwendet Stub-Keeper und kann den Konsenszustand nicht reproduzieren; ein Node muss daher das im Manifest genannte Release-Bundle (`latest.json` unter [download.qore.host](https://download.qore.host/mainnet/latest.json)) verwenden, nicht eine aus diesem Tag gebaute Binärdatei.
 
 ## Community-Build
 
@@ -112,7 +112,7 @@ Tests, die die nativen Bibliotheken oder die proprietären Keeper ausführen, we
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-Der Befehl `init` sollte ohne Fehler eine Genesis-Datei und eine Knotenkonfiguration in `~/.qorechaind/` erstellen. Das obige Beispiel initialisiert gegen das **`qorechain-diana`**-Testnet — für das Mainnet ersetzen Sie `--chain-id qorechain-vladi`, das Live-Netzwerk (Knoten-Release **v3.2.4** zum Zeitpunkt der Erstellung; das Testnet läuft mit **v3.2.6**).
+Der Befehl `init` sollte ohne Fehler eine Genesis-Datei und eine Knotenkonfiguration in `~/.qorechaind/` erstellen. Das obige Beispiel initialisiert gegen das **`qorechain-diana`**-Testnet — für das Mainnet ersetzen Sie `--chain-id qorechain-vladi`, das Live-Netzwerk (Knoten-Release **v3.2.9** seit dem 26. November 2026; das Testnet läuft mit **v3.2.10**).
 
 ## Docker-Build
 

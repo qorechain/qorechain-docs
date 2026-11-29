@@ -98,10 +98,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor` (apelurile JSON-RPC `qor_` tipizate) nu poate fi folosit pe
-endpoint-urile publice: niciun build de nod publicat nu servește acel
-namespace, așa că fiecare apel returnează `-32601` (method not found). Citiți
-în schimb prin REST. Consultați
+`client.qor` (apelurile JSON-RPC `qor_` tipizate) nu funcționează pe endpoint-ul EVM
+public de mainnet, care returnează `-32601` (method not found); la 29 noiembrie 2026,
+endpoint-ul public al testnet-ului servea namespace-ul. Pentru orice trebuie să funcționeze
+pe ambele rețele, citiți prin REST. Consultați
 [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ## 4. Trimiterea unui transfer QOR {#send-qor}

@@ -37,8 +37,8 @@ source for the full, runnable program.
 
 Create a client and read public chain state — a native bank balance and a
 tokenomics snapshot. Needs a reachable node. The repository example reads the
-snapshot through `client.qor`, a `qor_` JSON-RPC call that the public endpoints do
-not serve; the snippet below uses the REST equivalent (the burn statistics), which
+snapshot through `client.qor`, a `qor_` JSON-RPC call that the public mainnet EVM
+endpoint does not serve; the snippet below uses the REST equivalent (the burn statistics), which
 works on mainnet and testnet.
 
 ```ts
@@ -95,10 +95,10 @@ console.log(result.transactionHash);
 
 Build a SOL transfer with a memo instruction on QoreChain's Solana-compatible
 (SVM) runtime, using `@qorechain/svm`. Builds and prints the transaction
-offline. Sending needs a reachable SVM JSON-RPC and a funded account, and cannot
-succeed on the public networks: SVM transaction submission is disabled
-network-wide and the public SVM endpoints are read-only (see
-[SVM Development](/developer-guide/svm-development)).
+offline. Sending needs a reachable SVM JSON-RPC and a funded account. It cannot
+succeed on mainnet, where the SVM lane is closed. The lane is open on the testnet
+(see [SVM on the Testnet](/developer-guide/svm-testnet-v329)); sending from this
+example was not run there for this page.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -128,7 +128,7 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 Use `@qorechain/evm` (a thin layer over viem) to call read-only QoreChain
 precompiles and read an ERC-20 balance. The EVM chain id is auto-detected via
 `eth_chainId`. The precompiles are not active on mainnet, and on the testnet only
-the PQC verify, PQC key status and consensus-parameters ones are (see
+the PQC verify, PQC key status, consensus-parameters and cross-VM bridge ones are (see
 [Network status](/developer-guide/evm-precompiles#network-status)); where a
 precompile is inactive, and on a node without them, those calls throw "feature not present",
 reported per-call.

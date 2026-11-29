@@ -30,7 +30,7 @@ Mainnet oder Testnet keine Transaktion platzieren. Senden Sie mit dem hybriden `
 [Hybrides Signieren](/sdk/guides/quantum-safe#register-in-one-call)). `usePqcStatus` und `<PqcStatusBadge/>` lesen den Status über
 `getPqcStatus` mit dem zusammengesetzten Client des Providers, der seit SDK 0.9.0 über
 REST liest (`/qorechain/pqc/v1/account/{address}`), sodass sie gegen `*.qore.host` funktionieren
-(Kit 0.8.x las `qor_getPQCKeyStatus`, das die öffentlichen Endpunkte nicht bereitstellen, und
+(Kit 0.8.x las `qor_getPQCKeyStatus`, das die öffentlichen Endpunkte damals nicht bereitstellten, und
 konnte dort einen Schlüssel nicht bestätigen). Guthabenabfragen (`useBalance`) und die Wallet-Verbindung
 funktionieren.
 :::

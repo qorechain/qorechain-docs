@@ -8,25 +8,31 @@ sidebar_position: 4
 # دليل Cross-VM
 
 تشغّل QoreChain **EVM وSVM وQoreChain Native جنبًا إلى جنب**، وتتيح وحدة `x/crossvm`
-لحساب أصلي واحد استدعاء عقد على أيٍّ منها. يوفّر الـ SDK
-مساعِدًا عالي المستوى هو `createCrossVMClient` لبناء هذه الاستدعاءات وتوقيعها وبثها —
-بما في ذلك تجميع عدة استدعاءات في **معاملة ذرّية واحدة عبر الأنظمة الافتراضية الثلاثة جميعًا** —
-بالإضافة إلى مساعِدات قراءة مُنمَّطة لتتبع حالة الرسالة. ما يزال توجيه EVM→الأصلي
-المُنطلق *من داخل EVM* يجري على السلسلة عبر **precompile جسر cross-VM**
+لمستدعٍ على إحداها استدعاء شيفرة على أخرى. ليست كل الاتجاهات موجودة:
+انظر [من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what). يوفّر الـ SDK
+مساعِدًا عالي المستوى هو `createCrossVMClient` لبناء هذه الاستدعاءات وتوقيعها وبثها،
+بما في ذلك تجميع عدة استدعاءات في **معاملة واحدة**،
+بالإضافة إلى مساعِدات قراءة مُنمَّطة لتتبع حالة الرسالة. وتجري الاستدعاءات
+المُنطلقة *من داخل EVM* على السلسلة عبر **precompile جسر cross-VM**
 في `@qorechain/evm`.
 
 :::caution ما الذي يعمل اليوم
-لا تتوفّر استدعاءات cross-VM إلا بقدر توفّر المسار المستهدف:
-
-- `MsgCrossVMCall` معطَّلة بواسطة قاطع الدائرة (circuit breaker) الخاص بالسلسلة على **الشبكة الرئيسية**
-  (يسرد `GET /cosmos/circuit/v1/disable_list` الرسالة `/qorechain.crossvm.v1.MsgCrossVMCall`)؛
-  وهي مفعّلة على الشبكة التجريبية.
-- مسار معاملات SVM معطَّل على مستوى الشبكة كلها، ورفع عقود QoreChain Native وإنشاء
-  نسخ منها خاضعان لصلاحيات (ولا توجد عقود على الشبكة الرئيسية)، كما أن
-  precompile جسر EVM غير فعّال (انظر
-  [EVM Precompiles](/developer-guide/evm-precompiles#network-status)).
-- تستدعي مساعِدات القراءة المُنمَّطة عبر REST الواردة أدناه مسارات لا تخدمها البوابة العامة.
-  اقرأ الرسائل باستخدام `connectQueryClients(rpc).crossvm` بدلًا من ذلك.
+- على **الشبكة الرئيسية** لا يمكن إجراء أي استدعاء cross-VM: `MsgCrossVMCall` معطَّلة بواسطة
+  قاطع الدائرة الخاص بالسلسلة
+  (يسرد `GET /cosmos/circuit/v1/disable_list` الرسالة `/qorechain.crossvm.v1.MsgCrossVMCall`)،
+  وprecompile جسر EVM غير فعّال (انظر
+  [EVM Precompiles](/developer-guide/evm-precompiles#network-status))، وقائمة سماح
+  الجسر فارغة، ومسار SVM مغلق (جرى التحقق في 29 نوفمبر 2026).
+- على **شبكة الاختبار** الرسالة مفعّلة، والـ precompile نشط مع قائمة سماح،
+  ومسار SVM مفتوح. يستطيع حساب أصلي من 20 بايت استدعاء QoreChain Native وEVM
+  وSVM. ويستطيع عقد QoreChain Native استدعاء EVM لكن **ليس** SVM، ولا تستطيع برامج
+  SVM استدعاء الآلات الأخرى. ويجب أن يكون استدعاء SVM بهذه الرسالة رسالة الحساب
+  نفسه (لا تُرسل بموجب تفويض authz) ولا يمكنه حمل أموال.
+- رفع عقود QoreChain Native وإنشاء نسخ منها خاضعان لصلاحيات (ولا توجد عقود
+  على الشبكة الرئيسية؛ وإنشاء النسخ مفتوح على شبكة الاختبار).
+- تقدّم البوابات العامة مسارات REST التي تستدعيها مساعِدات القراءة المُنمَّطة أدناه. ولم
+  تُشغَّل المساعِدات عليها لأجل هذه الصفحة؛ أما عميل الاستعلام المُنمَّط
+  (`connectQueryClients(rpc).crossvm`) فيقرأ عبر RPC الإجماع.
 - مثل كل معاملة على المسار الأصلي (Native)، يجب أن تحمل استدعاءات cross-VM التوقيع
   الهجين: صِل عميل التوقيع بزوج مفاتيح الحساب
   (`client.connectTx(signer, { pqcKeypair })`، SDK 0.9.0 أو أحدث) كي يوقّع عميل cross-VM
@@ -88,12 +94,14 @@ const msg = xvm.buildCall({
 });
 ```
 
-## معاملات ذرّية ثلاثية الأنظمة الافتراضية
+## عدة استدعاءات في معاملة واحدة
 
 تجمع `callAtomic` عدة رسائل `MsgCrossVMCall` في **جسم معاملة واحد**
-بحيث تُنفَّذ ذرّيًا تحت توقيع واحد — وهي الميزة البارزة للأنظمة الثلاثة. توقيع
-واحد، واستدعاءات عبر EVM + SVM + QoreChain Native تنجح جميعًا معًا
-أو لا تنجح إطلاقًا:
+تحت توقيع واحد. ومع الاستدعاءات المتزامنة الافتراضية تنجح جميعها
+معًا أو لا تنجح إطلاقًا (الاستدعاءات المصطفّة `async` ليست ذرّية عبر الكتل). ويجب أن يكون كل استدعاء
+في اتجاه يُسمح للمرسِل بإجرائه، انظر
+[من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what). يستدعي المثال
+EVM وQoreChain Native من حساب أصلي:
 
 ```ts
 const { messageIds, result } = await xvm.callAtomic([
@@ -102,7 +110,6 @@ const { messageIds, result } = await xvm.callAtomic([
     targetContract: "0xToken",
     evm: { abi: erc20Abi, functionName: "transfer", args: ["0xRecipient", 2n] },
   },
-  { targetVm: "svm", targetContract: "Prog...", svm: { data: instructionBytes } },
   { targetVm: "cosmwasm", targetContract: "qor1c...", cosmwasm: { ping: {} } },
 ]);
 ```
@@ -110,8 +117,8 @@ const { messageIds, result } = await xvm.callAtomic([
 ## قراءة رسالة مرة أخرى
 
 تقرأ `getMessage` رسالة cross-VM حسب المعرّف، مع تفضيل عميل الاستعلام المُنمَّط
-والرجوع إلى طريقة JSON-RPC المسمّاة `qor_getCrossVMMessage` (التي لا تخدمها نقاط
-النهاية العامة). مرّر لها عميل الاستعلام المُنمَّط، الذي يقرأ عبر RPC الإجماع:
+والرجوع إلى طريقة JSON-RPC المسمّاة `qor_getCrossVMMessage` (التي لا تخدمها نقطة
+نهاية EVM العامة على الشبكة الرئيسية). مرّر لها عميل الاستعلام المُنمَّط، الذي يقرأ عبر RPC الإجماع:
 
 ```ts
 import { connectQueryClients } from "@qorechain/sdk";
@@ -130,10 +137,9 @@ const pending = await queries.crossvm.pendingMessages();
 ## قراءة حالة رسائل cross-VM
 
 يُصدِّر `@qorechain/sdk` أغلفة REST مُنمَّطة فوق `x/crossvm`. وهي تستدعي
-`/qorechain/crossvm/v1/{message/{id},pending,params}`، التي لا تخدمها البوابة العامة
-(`Not Implemented` على `api.qore.host` و`api-testnet.qore.host`)،
-لذا ترمي `QoreHttpError` مقابل نقاط النهاية العامة. وهي مخصّصة للعقد
-التي تكشف هذه المسارات؛ وعلى الشبكات العامة استخدم `connectQueryClients` الموضَّحة أعلاه.
+`/qorechain/crossvm/v1/{message/{id},pending,params}`، التي تقدّمها البوابتان العامتان
+`api.qore.host` و`api-testnet.qore.host`. ولم تُشغَّل الأغلفة عليهما
+لأجل هذه الصفحة؛ فإن فشل أحدها فاستخدم `connectQueryClients` أعلاه.
 
 ```ts
 import {
@@ -162,10 +168,10 @@ const params = await getCrossVmParams(client.rest);
 تُرجِع هذه أشكالًا مُنمَّطة: `CrossVmMessage` و`CrossVmMessageResponse` و
 `PendingCrossVmMessagesResponse` و`CrossVmParamsResponse`.
 
-يمكنك أيضًا قراءة رسالة عبر مساحة الأسماء `qor_` في JSON-RPC، متى بدأت العقد
-بخدمتها:
+يمكنك أيضًا قراءة رسالة عبر مساحة الأسماء `qor_` في JSON-RPC، على عقدة
+تخدمها:
 
-> **لم تُخدَّم بعد:** لا يوجد أي إصدار منشور للعقدة يخدم مساحة الأسماء `qor_` في JSON-RPC، لذا يعيد هذا الاستدعاء `-32601` (الطريقة غير موجودة) على كل نقطة نهاية عامة اليوم. انظر [مساحة الأسماء `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **على نقاط النهاية العامة، لشبكة الاختبار فقط:** في 29 نوفمبر 2026 قدّمت نقطة نهاية EVM العامة على شبكة الاختبار مساحة الأسماء `qor_`، وأرجعت نقطة نهاية EVM العامة على الشبكة الرئيسية `-32601` (الطريقة غير موجودة). انظر [مساحة الأسماء `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```ts
 const m = await client.qor.getCrossVmMessage(messageId);
@@ -173,7 +179,7 @@ const m = await client.qor.getCrossVmMessage(messageId);
 
 ## precompile جسر EVM
 
-يُنفَّذ توجيه EVM→الأصلي على السلسلة عبر precompile جسر cross-VM،
+تُنفَّذ الاستدعاءات من EVM على السلسلة عبر precompile جسر cross-VM،
 المكشوف في `@qorechain/evm`:
 
 ```ts
@@ -189,6 +195,7 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 > وفي 7 نوفمبر 2026 بلغ استدعاء `eth_call` للقراءة فقط إليه عقدًا مدرجًا في قائمة السماح، ورُفض لأي هدف آخر ("is not allowlisted"). انظر
 > [EVM Precompiles: حالة الشبكة](/developer-guide/evm-precompiles#network-status).
 
-متى أصبح فعّالًا، يستدعي عقد Solidity (أو viem) الـ precompile عند ذلك العنوان
-لتوجيه رسالة إلى الطبقة الأصلية، ثم يتتبّع حالتها بمساعِدات القراءة
-أعلاه. راجع [دليل EVM](/sdk/guides/evm) للحصول على قائمة precompiles الكاملة.
+حيثما يكون فعّالًا (شبكة الاختبار اليوم)، يستدعي عقد Solidity (أو viem) الـ precompile
+عند ذلك العنوان لتشغيل عقد QoreChain Native أو برنامج SVM مدرج في قائمة السماح في
+المعاملة نفسها (انظر
+[EVM إلى SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). راجع [دليل EVM](/sdk/guides/evm) للحصول على قائمة precompiles الكاملة.

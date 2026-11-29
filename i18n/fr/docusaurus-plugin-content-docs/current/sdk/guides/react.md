@@ -30,7 +30,7 @@ transaction sur le mainnet ni sur le testnet. Pour les envois, utilisez le `TxCl
 [Signature hybride](/sdk/guides/quantum-safe#register-in-one-call)). `usePqcStatus` et `<PqcStatusBadge/>` lisent le statut via
 `getPqcStatus` avec le client composé du provider, qui depuis le SDK 0.9.0 lit via
 REST (`/qorechain/pqc/v1/account/{address}`) ; ils fonctionnent donc contre `*.qore.host`
-(le kit 0.8.x lisait `qor_getPQCKeyStatus`, que les endpoints publics ne servent pas, et
+(le kit 0.8.x lisait `qor_getPQCKeyStatus`, que les endpoints publics ne servaient pas à l'époque, et
 ne pouvait pas y confirmer une clé). Les lectures de solde (`useBalance`) et la connexion
 du wallet fonctionnent.
 :::

@@ -90,9 +90,11 @@ const second = await deriveNativeAccount(mnemonic, { accountIndex: 1 });
 | SVM | ترميز base58 للبايتات العشرين مع حشو 12 بايت صفرية على اليمين (32 بايت) |
 
 الإيداع إلى **أي** من العناوين الثلاثة يصل إلى رصيد **واحد**، والمفتاح الواحد
-هو الموقِّع على كل مسار (على مسار EVM داخل
-[نافذة تفويض](/sdk/guides/evm#evm-window)؛ أما مسار معاملات SVM فهو معطّل
-حاليًا على مستوى الشبكة كلها، لذا فإن SVM للقراءة فقط اليوم):
+هو الموقِّع على مساري Native وEVM (على مسار EVM داخل
+[نافذة تفويض](/sdk/guides/evm#evm-window)). ومسار SVM مغلق على
+الشبكة الرئيسية، لذا فإن SVM للقراءة فقط هناك؛ أما على شبكة الاختبار فهو مفتوح، ولا يتصرف مفتاح
+Solana ‏(ed25519) باسم الحساب إلا داخل
+[نافذة SVM](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -307,7 +309,7 @@ const ok = pqcVerify(keypair.publicKey, message, signature);
 الجزء ما بعد الكمومي كامتداد `PQCHybridSignature` على المعاملة.
 
 :::caution التوقيع الهجين مطلوب على مسار Native
-اعتبارًا من إصدار السلسلة **v3.2.0** (تعمل الشبكة الرئيسية وشبكة الاختبار بالإصدار v3.2.8)،
+اعتبارًا من إصدار السلسلة **v3.2.0** (تعمل الشبكة الرئيسية بالإصدار v3.2.9 وشبكة الاختبار بالإصدار v3.2.10)،
 الإعداد الافتراضي للشبكة هو
 `hybrid_signature_mode = required` مع `allow_classical_fallback = false`.
 التوقيع الهجين عبر `buildHybridTx` / `signAndBroadcastHybrid` (مرِّر `rest`)،

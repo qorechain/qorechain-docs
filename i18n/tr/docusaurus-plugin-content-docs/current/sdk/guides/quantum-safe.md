@@ -25,7 +25,7 @@ Native yol işlemi hibrit imzayı taşımalıdır.
 `isPqcRegistered` / `getPqcStatus`, bir adresin kayıtlı bir PQC anahtarına sahip olup
 olmadığını okur. `createClient`'tan oluşturulan istemci verildiğinde REST üzerinden okurlar
 (`GET /qorechain/pqc/v1/account/{address}`, her genel uç nokta tarafından sunulur);
-çıplak bir `QorClient` verildiğinde ise **genel uç noktaların sunmadığı**
+çıplak bir `QorClient` verildiğinde ise **genel mainnet EVM uç noktasının sunmadığı**
 `qor_getPQCKeyStatus` JSON-RPC yöntemini kullanırlar (bkz.
 [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace)); bu nedenle
 `*.qore.host` karşısında oluşturulmuş istemciyi geçin. 0.9.0 öncesi sürümler her zaman

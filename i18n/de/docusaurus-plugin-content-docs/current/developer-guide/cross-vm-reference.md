@@ -9,14 +9,14 @@ sidebar_position: 9
 
 Ein Cross-VM-Aufruf lässt Code auf einer virtuellen Maschine einen Contract auf einer anderen ausführen: ein Account oder ein QoreChain Native-Contract ruft einen EVM-Contract auf, ein Account ruft einen QoreChain Native-Contract (CosmWasm) auf, ein Solidity-Contract ruft einen QoreChain Native-Contract auf und so weiter. Es gibt zwei Wege. Ein **synchroner** Aufruf läuft innerhalb Ihrer eigenen Transaktion und liefert die Antwort sofort zurück. Ein **asynchroner** Aufruf kommt in eine Warteschlange und läuft in einem späteren Block.
 
-Diese Seite ist die Referenz zu Feldern, Kosten und Limits für Release v3.2.8, mit einem durchgespielten Beispiel für jede Richtung. Die Konzepte, der Lebenszyklus und das ältere Verhalten stehen in [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability); die SDK-Anleitung steht im [Cross-VM-Leitfaden](/sdk/guides/cross-vm).
+Diese Seite ist die Referenz zu Feldern, Kosten und Limits für Release v3.2.8, mit durchgespielten Beispielen. Nicht jede Richtung existiert: Siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Die Konzepte, der Lebenszyklus und das ältere Verhalten stehen in [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability); die SDK-Anleitung steht im [Cross-VM-Leitfaden](/sdk/guides/cross-vm).
 
 :::note Wo v3.2.8 läuft
-Das Mainnet **`qorechain-vladi`** führt **v3.2.8** seit dem 18. November 2026 aus (Governance-Vorschlag 17, Höhe 4,273,000); das Testnet **`qorechain-diana`** führte v3.2.8 ab dem 12. November 2026 aus und führt seit dem 20. November 2026 v3.2.9 aus, das Cross-VM-Regeln für die SVM hinzufügt (siehe [v3.2.9](/appendix/version-history#v329)). Im Mainnet ist `MsgCrossVMCall` vorerst pausiert, der Aufruf kann dort also nicht gesendet werden. Die Beispiele und die Prüfungen unten wurden im Testnet ausgeführt.
+Das Mainnet **`qorechain-vladi`** führt seit dem 26. November 2026 **v3.2.9** aus (Governance-Vorschlag 18, Höhe 4,420,000); das Testnet **`qorechain-diana`** führt seit dem 24. November 2026 **v3.2.10** aus (Höhe 10,654,800). Beide enthalten die hier beschriebenen Regeln von v3.2.8 (das Testnet führte v3.2.8 ab dem 12. November aus, das Mainnet ab dem 18. November). Im Testnet gibt es seit v3.2.10 Aufrufe von der EVM in die SVM (siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden. Die folgenden Beispiele und Prüfungen wurden im Testnet auf den jeweils daneben genannten Releases ausgeführt.
 :::
 
 :::caution Ist die Aufrufnachricht gerade verfügbar?
-Im Testnet wurde `MsgCrossVMCall` durch das Upgrade pausiert. Der Governance-Vorschlag 37 wurde angenommen und hat die Pause aufgehoben, daher ist der Aufruf im Testnet offen (geprüft am 12. November 2026: Die Circuit-Breaker-Liste enthält nur `/cosmwasm.wasm.v1.MsgStoreCode`). Im Mainnet ist er vorerst pausiert (die Circuit-Breaker-Liste dort enthält weiterhin `MsgCrossVMCall`, gelesen am 19. November 2026). Ob der Aufruf zu einem bestimmten Zeitpunkt verfügbar ist, zeigen zwei Dinge: die Modulparameter (`enabled`) und die Circuit-Breaker-Liste. Prüfen Sie beides, bevor Sie darauf aufbauen:
+Im Testnet wurde `MsgCrossVMCall` durch das Upgrade pausiert. Der Governance-Vorschlag 37 wurde angenommen und hat die Pause aufgehoben, daher ist der Aufruf im Testnet offen (geprüft am 12. November 2026: Die Circuit-Breaker-Liste enthält nur `/cosmwasm.wasm.v1.MsgStoreCode`). Im Mainnet ist er pausiert (die Circuit-Breaker-Liste dort enthält `MsgCrossVMCall`, geprüft am 29. November 2026). Ob der Aufruf zu einem bestimmten Zeitpunkt verfügbar ist, zeigen zwei Dinge: die Modulparameter (`enabled`) und die Circuit-Breaker-Liste. Prüfen Sie beides, bevor Sie darauf aufbauen:
 
 ```bash
 # Module parameters: look for "enabled": true
@@ -56,14 +56,16 @@ Welchen der beiden Modi ein Aufruf nutzen darf, hängt davon ab, wer ihn absetzt
 | Aufrufer | Ziel | Synchron | Asynchron |
 | --- | --- | --- | --- |
 | Account (signiert die Transaktion) | EVM, QoreChain Native | Ja (Standard) | Ja |
+| Konto mit 20-Byte-Adresse (Testnet) | SVM | Ja, als eigene Nachricht des Kontos, ohne Gelder | Auf dieser Seite nicht behandelt |
 | QoreChain Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt | EVM | Ja (`async` false, der Standard) | Ja |
 | QoreChain Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt | QoreChain Native | Abgelehnt (eigene Lane) | Abgelehnt (eigene Lane) |
-| Contract, den die EVM-Bridge bei `0x0901` aufgerufen hat (unterhalb der Bridge) | SVM | Ja | Nicht verwendet |
-| Contract, den die EVM-Bridge bei `0x0901` aufgerufen hat (unterhalb der Bridge) | EVM | Nicht verwendet | Ja |
+| QoreChain-Native-Contract | SVM | Nicht möglich | Nicht möglich |
+| QoreChain-Native-Contract, der über `0x0901` erreicht wurde | EVM | Abgelehnt | Abgelehnt |
+| SVM-Programm | EVM, QoreChain Native | Nicht möglich | Nicht möglich |
 
-Ein QoreChain Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt, kann die EVM auf beide Arten aufrufen. Synchron (`async` false, der Standard) läuft auf dem eigenen Gas der Transaktion, die Antwort kommt in `MsgCrossVMCallResponse.data` zurück, und ein Fehler macht die gesamte Transaktion rückgängig. Asynchron stellt den Aufruf in die Warteschlange. Beides wurde zuvor im Testnet ausgeführt: der synchrone Aufruf bei Blockhöhe 9,795,779 und der asynchrone Aufruf bei Blockhöhe 9,795,783.
+Die Tabelle behandelt `MsgCrossVMCall`. EVM-Contracts und -Konten rufen stattdessen über das Bridge-Precompile `0x0901` innerhalb der EVM-Transaktion auf: Siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden.
 
-Die Formel "synchron zur SVM, asynchron zur EVM" gilt nur unterhalb der Bridge bei `0x0901`: Für einen Contract, den die EVM-Bridge aufgerufen hat, darf das, was dieser Contract absetzt, synchron zur SVM und asynchron zur EVM gehen. Es ist keine Regel für einen Contract, der als er selbst handelt und gegenüber der EVM beide Modi nutzen darf.
+Ein QoreChain-Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt, kann die EVM auf beide Arten aufrufen. Synchron (`async` false, der Standard) läuft auf dem eigenen Gas der Transaktion, die Antwort kommt in `MsgCrossVMCallResponse.data` zurück, und ein Fehler macht die gesamte Transaktion rückgängig. Asynchron stellt den Aufruf in die Warteschlange. Beides wurde zuvor im Testnet ausgeführt: der synchrone Aufruf bei Blockhöhe 9,795,779 und der asynchrone Aufruf bei Blockhöhe 9,795,783.
 
 ## Felder von MsgCrossVMCall {#fields}
 
@@ -73,7 +75,7 @@ Type-URL `/qorechain.crossvm.v1.MsgCrossVMCall`.
 | ----- | ------ | ------- |
 | `sender` | 1 | Ihre `qor1...`-Adresse. Sie signiert die Nachricht. |
 | `source_vm` | 2 | Wird von der Chain ignoriert. Die Chain ermittelt selbst, woher der Aufruf kommt. Wird weiterhin gesendet, damit ältere Knoten die Nachricht akzeptieren. |
-| `target_vm` | 3 | `evm`, `cosmwasm` oder `svm`. Ein Aufruf in die eigene Lane wird abgelehnt. Die SVM-Lane ist im Testnet seit Vorschlag 37 offen und im Mainnet aus; siehe [SVM-Lane](/developer-guide/svm-lane-v328). Für diese Seite wurde kein Aufruf in die SVM ausgeführt. |
+| `target_vm` | 3 | `evm`, `cosmwasm` oder `svm`. Ein Aufruf in die eigene Lane wird abgelehnt. Ein Aufruf in `svm` ist nur für ein Konto mit 20-Byte-Adresse möglich, und zwar im Testnet (die SVM-Lane ist im Mainnet aus); siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Für diese Seite wurde kein Aufruf in die SVM ausgeführt. |
 | `target_contract` | 4 | Eine EVM-Adresse (`0x` und 40 Hex-Ziffern, keine Precompile-Adresse) oder eine `qor1...`-Contract-Adresse. |
 | `payload` | 5 | Die Aufrufdaten: ABI-kodiert für die EVM, die JSON-Execute-Nachricht als UTF-8 für QoreChain Native. Höchstens `max_message_size` Bytes (65,536). |
 | `funds` | 6 | Anzuhängende Coins (nur für QoreChain Native-Ziele). |
@@ -139,8 +141,8 @@ Am 12. November 2026 mit `200` beantwortet, mit diesen Feldern:
 | `max_message_size` | `65536` | Größte Payload in Bytes. |
 | `max_queue_size` | `1000` | Höchstzahl gleichzeitig eingereihter Aufrufe. |
 | `queue_timeout_blocks` | `100` | Blöcke, bevor ein nicht ausgeführter Aufruf abläuft. |
-| `bridge_allowed_targets` | vier Einträge `cosmwasm:qor1...` im Testnet (22. November 2026), leer im Mainnet | Die QoreChain Native-Contracts, die die Bridge `0x0901` aufrufen darf. Leer hält die Bridge geschlossen. |
-| `bridge_target_pins` | ein Eintrag pro Ziel: `target`, `code_id`, `history_len` | Der Code, den jedes erlaubte Ziel weiterhin ausführen muss, damit die Bridge es aufrufen kann. |
+| `bridge_allowed_targets` | im Testnet fünf Einträge `cosmwasm:qor1...` und ein Eintrag `svm:` (das System-Programm) (29. November 2026; er ändert sich per Governance, lesen Sie ihn daher live), im Mainnet leer | Die QoreChain-Native-Contracts und SVM-Programme, die die Bridge `0x0901` aufrufen darf. Leer hält die Bridge geschlossen. |
+| `bridge_target_pins` | für ein fixiertes QoreChain-Native-Ziel: `target`, `code_id`, `history_len` | Der Code, den ein fixiertes Ziel weiterhin ausführen muss, damit die Bridge es aufrufen kann. Zu den SVM-Programm-Pins siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Aufrufe in der Warteschlange, die ein Absender halten darf. |
 | `max_cosmos_tx_gas` | `"50000000"` | Das meiste Gas, das eine Native-Transaktion angeben darf. |
 | `record_retention_blocks` | `"100000"` | Wie lange der Eintrag eines abgeschlossenen Aufrufs aus der Warteschlange aufbewahrt wird. |
@@ -317,9 +319,9 @@ contract CrossVMCaller {
 
 Regeln für die Bridge:
 
-- Nur einfacher `CALL`, kein Wert, Selektor `0x3c11078c`. `STATICCALL`, `DELEGATECALL` und Ziel-VM `0` oder `2` führen zu einem Revert.
+- Nur einfacher `CALL`, kein Wert, Selektor `0x3c11078c`. `STATICCALL`, `DELEGATECALL` und Ziel-VM `0` führen zu einem Revert. Ziel-VM `2` ist die SVM: Sie funktioniert im Testnet seit v3.2.10 im Rahmen der Regeln unter [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). Das obige Beispiel verwendet Ziel-VM `1`.
 - Das Ziel muss in `bridge_allowed_targets` stehen (und ab v3.2.8 weiterhin den Code ausführen, an den es gepinnt ist). Lesen Sie beides mit der oben genannten Params-Route.
-- **Der Aufrufer braucht ein Fenster, das `0x0901` aufführt.** Jeder Account, der eine Transaktion an die Bridge sendet, muss ein offenes [EVM-Autorisierungsfenster](/developer-guide/evm-window-reference) haben, dessen `allowed_targets` `0x0000000000000000000000000000000000000901` enthält (und den Contract, der sie aufruft, falls Sie über einen aufrufen). Öffnen Sie eines so, mit einer Grenze, die zu Ihrer Sitzung passt:
+- **Der Aufrufer braucht ein Fenster, das `0x0901` aufführt.** Jeder Account, der eine Transaktion an die Bridge sendet, muss ein offenes [EVM-Autorisierungsfenster](/developer-guide/evm-window-reference) haben, dessen `allowed_targets` `0x0000000000000000000000000000000000000901` enthält (und den Contract, der sie aufruft, falls Sie über einen aufrufen). Ein Konto ohne Code, das in die SVM aufruft, benötigt außerdem ein [SVM-Fenster](/developer-guide/svm-testnet-v329), das das Programm zulässt und ein Bridge-Budget hat. Öffnen Sie das EVM-Fenster so, mit einer Grenze, die zu Ihrer Sitzung passt:
 
 ```bash
 qorechaind tx pqc open-evm-window 600 5 10qor \
@@ -355,7 +357,7 @@ Was Sie wissen sollten, bevor Sie sich darauf verlassen:
 - Die EVM sieht den Contract als die **letzten 20 Bytes** seiner 32-Byte-Adresse. Stellen Sie sicher, dass der EVM-Contract nicht davon abhängt, dass `msg.sender` ein normaler Account ist.
 - Ab v3.2.8 schlägt ein Aufruf fehl (und wird berechnet), wenn der Aufrufer danach mehr native QOR hielte als zu Beginn. EVM-Contracts für diese Richtung sollten einen ERC-20-Token zahlen oder ein im Aufruf genanntes 20-Byte-Konto, nicht native QOR an `msg.sender`.
 - Ein Contract, der als er selbst handelt, wird nicht durch ein EVM-Fenster begrenzt. Ein unter einem Authz-Grant eines Accounts abgesetzter Aufruf wird es; siehe unten.
-- Unterhalb der Bridge `0x0901` wird ein `MsgCrossVMCall` nur von einem Contract akzeptiert, der als er selbst handelt, und ein Authz-`MsgExec` kann dort keinen für einen anderen Account tragen.
+- Ein QoreChain-Native-Contract, der über `0x0901` erreicht wurde, kann nicht zurück in die EVM aufrufen. Unterhalb der Bridge kann ein Authz-`MsgExec` keinen `MsgCrossVMCall` für ein anderes Konto tragen.
 
 Beide Modi wurden zuvor im Testnet ausgeführt (synchron bei Blockhöhe 9,795,779, asynchron bei Blockhöhe 9,795,783). Der Rust-Code auf Contract-Seite, der diese Nachricht absetzt, wurde für diese Seite nicht ausgeführt.
 
@@ -394,7 +396,7 @@ Eine Umwandlung eines ERC-20-Tokens unter einem Authz-Grant (`MsgConvertERC20`) 
 | Aufruf von `0x0901` ohne ein Fenster, das es aufführt | Abgelehnt |
 | Ziel von `0x0901` nicht in `bridge_allowed_targets`, oder Code seit dem Pinnen geändert | Revert: `cross-VM bridge call refused: target ... is not allowlisted` für ein nicht aufgeführtes Ziel |
 | `MsgCrossVMCall` auf der Circuit-Breaker-Liste | Transaktion abgelehnt; Aufrufe in der Warteschlange bleiben ausstehend |
-| Ein Aufruf in die SVM | Die Lane ist im Testnet seit Vorschlag 37 offen und im Mainnet aus; für diese Seite wurde kein Aufruf in die SVM ausgeführt (noch nicht gegen das Live-Netzwerk getestet) |
+| Ein Aufruf in die SVM | Nur Testnet, da die Lane im Mainnet aus ist. Ein QoreChain-Native-Contract kann keinen ausführen; siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Für diese Seite wurde kein Aufruf in die SVM ausgeführt |
 
 Ein auf einem fehlgeschlagenen Aufruf in der Warteschlange verzeichneter Fehler enthält einfachen Text ohne Quelldatei-Annotation.
 

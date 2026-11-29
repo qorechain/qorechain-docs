@@ -14,7 +14,7 @@ Katmanı (Layer 1) etrafında inşa edilmiş, QoreChain'e özgü üç yetenek ek
 
 - **kuantum sonrası (post-quantum)** bir yerleşim katmanı,
 - **zincir üstü AI/RL** danışma temel bileşenleri (QCAI) ve
-- zincirler arası VM çağrılarına sahip **üçlü-VM** çalışma zamanı.
+- [bazı yönlerde](/developer-guide/cross-vm-interoperability#who-can-call-what) zincirler arası VM çağrılarına sahip **üçlü-VM** çalışma zamanı (yalnızca test ağı; ana ağda hiçbiri yoktur).
 
 :::caution Erken aşama: durum sütununu okuyun
 Henüz hiçbir ağda rollup oluşturulmadı (27 Ekim 2026 itibarıyla kontrol edildi).
@@ -29,7 +29,7 @@ herhangi bir kit işinizi görür; buradaki yetenekler RDK'nın bunun üzerine e
 | --- | --- | --- |
 | **Yerleşim makbuzları** | 🟡 Erken aşama | Sabitlemeler (anchor), Ana Zincirin kuantum sonrası şeması olan ML-DSA-87 ile imzalanır; henüz sabitleme yok, dolayısıyla zincire karşı kontrol yapan güncel doğrulayıcı gerçek bir sabitleme üzerinde hiç çalıştırılmadı |
 | **QCAI Rollup Copilot** | 🟡 Genel uç noktalarda henüz mevcut değil | Genel uç noktaların bugün sunmadığı zincir üstü AI/RL danışma servisleri |
-| **Çoklu-VM zincirler arası VM çağrıları** | 🟡 Canlı ağlarda henüz kullanılamaz | Mainnet'te etkinleştirilmemiş, test ağında bir izin listesiyle etkin bir zincirler arası VM precompile'ı (0.6.0'dan beri kodlayıcı zincirin yerleşimiyle eşleşir) ve kapalı QoreChain Native yüklemesi |
+| **Çoklu-VM zincirler arası VM çağrıları** | 🟡 Mainnet'te kullanılamaz | Mainnet'te etkinleştirilmemiş, test ağında bir izin listesiyle etkin bir zincirler arası VM precompile'ı (0.6.0'dan beri kodlayıcı zincirin yerleşimiyle eşleşir) ve kapalı QoreChain Native yüklemesi |
 
 ---
 
@@ -104,7 +104,7 @@ sözleşme çağrısı mainnet'te hiçbir etki olmadan başarılı olur; testnet
 için çağrı verisi (calldata) oluşturur (0.5.0 ve öncesi, farklı bir seçiciye sahip
 iki argümanlı bir biçimi kodluyordu; bu, precompile'a hiçbir zaman ulaşamazdı).
 Aynı çağrıyı kendiniz de kodlayabilirsiniz; burada viem ile gösterilmiştir
-(`targetVM` 1, desteklenen tek hedef olan QoreChain Native'dır):
+(`targetVM` 1, bu araçların kapsadığı hedef olan QoreChain Native'dır):
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -142,13 +142,14 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-Bugün tek başına `ok` hiçbir şey kanıtlamaz: precompile'ın kodu olmadığı sürece
+Mainnet'te tek başına `ok` hiçbir şey kanıtlamaz: precompile'ın etkin olmadığı yerde
 çağrı boş veriyle başarı döndürür ve hiçbir şey yürütmez; bu nedenle etkiyi hedef
 sözleşme üzerinde doğrulayın.
 
 `npm create qorechain-rollup my-app -- --template multivm-rollup` komutuyla bir
-başlangıç projesi iskeleti oluşturun. (Yalnızca EVM↔QoreChain Native; SVM zincirler
-arası çağrıları ayrıdır.)
+başlangıç projesi iskeleti oluşturun. (Şablon yalnızca EVM'den QoreChain Native'a yapılan çağrıları kapsar. SVM'ye yapılan
+çağrılar ve diğer tüm yönler için bkz.
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).)
 
 ---
 

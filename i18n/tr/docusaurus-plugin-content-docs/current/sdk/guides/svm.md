@@ -18,14 +18,17 @@ oluşturucuları ekler.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution SVM işlem gönderimi devre dışıdır
-SVM yürütme şeridi, işlem gönderimi için ağ genelinde devre dışıdır
-(`code 11, "SVM module is disabled"`) ve herkese açık SVM RPC uç noktaları
-salt okunurdur. Okumalar (`getBalance`, `getAccountInfo`, `getSlot`,
+:::caution Ana ağda kapalı, test ağında açık
+**Ana ağda** SVM şeridi kapalıdır (`GET /qorechain/svm/v1/params` içinde `enabled`
+değeri `false`, 29 Kasım 2026'da kontrol edildi): bir SVM işlemi
+`code 11, "SVM module is disabled"` ile reddedilir. **Test ağında** şerit açıktır.
+Test ağının Solana biçimli işlemleri nasıl kabul ettiği, bir Solana anahtarının
+QoreChain hesabınız adına hareket etmek için ihtiyaç duyduğu kuantum sonrası SVM
+penceresi dahil, [Test Ağında SVM](/developer-guide/svm-testnet-v329) sayfasında
+anlatılır. Okumalar (`getBalance`, `getAccountInfo`, `getSlot`,
 `getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) çalışır. Henüz SVM üzerinde bir transfer veya program dağıtım
-akışı oluşturmayın: aşağıdaki oluşturma, imzalama ve gönderme yardımcıları istemci
-kütüphanesi yüzeyidir ve bugün herkese açık ağlarda bir işlemi zincire işleyemez.
+`getLatestBlockhash`) herkese açık SVM uç noktalarında çalışır. Aşağıdaki gönderme
+yardımcıları bu sayfa için test ağı şeridine karşı çalıştırılmadı.
 Bkz. [SVM Geliştirme](/developer-guide/svm-development).
 :::
 
@@ -58,8 +61,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## SOL transferi
 
-İmzasız bir transfer oluşturun (çevrimdışı). Gönderme eksiksizlik için gösterilmiştir,
-ancak SVM işlem şeridi devre dışıyken herkese açık ağlarda başarılı olamaz:
+İmzasız bir transfer oluşturun (çevrimdışı). Gönderme eksiksizlik için gösterilmiştir;
+SVM şeridinin kapalı olduğu ana ağda başarılı olamaz:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

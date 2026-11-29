@@ -29,24 +29,29 @@ Accounts, balances, and tokens are shared across the runtimes, and the chain
 includes the IBC module for cross-chain interoperability (no IBC channel is
 open on mainnet; the testnet has one open `transfer` channel to a test chain, checked 27 October 2026).
 
-:::note What works on the live networks today (mainnet and the testnet run v3.2.8)
+:::note What works on the live networks today (mainnet runs v3.2.9, the testnet v3.2.10)
 **Works:** reads on every lane, hybrid-signed Native transactions, unified
 accounts, EVM transactions inside an
 [authorization window](/sdk/guides/evm#evm-window), and SVM reads.
-**Not available yet:** the EVM precompiles on mainnet (none is active there; the
-testnet has three active, PQC verify, PQC key status and consensus parameters, and
-the AI pair and the cross-VM bridge are inactive on both), the `qor_` JSON-RPC
-namespace, SVM transactions, cross-VM calls on mainnet (`MsgCrossVMCall` is
-switched off by the circuit breaker), QoreChain Native upload and instantiate for ordinary
-accounts (on the testnet, instantiate is open and upload is not), the authenticator /
-abstract-account flows on mainnet (module switched off there, enabled on the
-testnet), xQORE and gas abstraction. Each guide repeats the caveat where it
-applies. Checked against the live endpoints on 27 October 2026; on 7 November 2026 mainnet's active-precompile list was still empty, while the testnet's list also held the cross-VM bridge `0x…0901` (active with an allowlist; a read-only `eth_call` was tested on 7 November 2026).
+**On the testnet only:** SVM transactions (see
+[SVM on the Testnet](/developer-guide/svm-testnet-v329)), cross-VM calls, in the
+directions listed in [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what),
+and the `qor_` JSON-RPC namespace on the public EVM endpoint.
+**Not available on mainnet:** the EVM precompiles (none is active there), SVM
+transactions, cross-VM calls, the `qor_` JSON-RPC namespace on the public EVM
+endpoint, and the authenticator / abstract-account flows (module switched off there,
+enabled on the testnet).
+**Also limited:** the AI precompile pair is inactive on both networks (the testnet has
+PQC verify, PQC key status, consensus parameters and the cross-VM bridge `0x…0901`
+active, the bridge with an allowlist), QoreChain Native upload and instantiate are not
+open to ordinary accounts (on the testnet, instantiate is open and upload is not), and
+xQORE and gas abstraction are not available. Each guide repeats the caveat where it
+applies.
 
 The published SDK (0.14.0, 12 November 2026) signs in the form both networks verify
 (v2 hybrid sign-bytes, resolved from chain state), and the signing format,
 addresses, decimals, memos and fees did not change in v3.2.3, v3.2.4, v3.2.5 or v3.2.6 (mainnet ran v3.2.7 from 12 November 2026,
-height 4,164,600, governance proposal 16, after v3.2.6 on 4 November, and has run v3.2.8 since 18 November 2026, height 4,273,000, governance proposal 17; the testnet since 27 October, and since 6 November the testnet ran v3.2.7 since 12 November it ran v3.2.8 and since 20 November it runs v3.2.9, which add messages that SDK 0.14.0 has builders for; the new rules apply from v3.2.8 on both networks; the v3.2.7 messages are on mainnet from 12 November 2026). It carries
+height 4,164,600, governance proposal 16, after v3.2.6 on 4 November, ran v3.2.8 from 18 November 2026, height 4,273,000, governance proposal 17, and runs v3.2.9 since 26 November 2026, height 4,420,000, governance proposal 18; the testnet applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November and v3.2.9 on 20 November, and runs v3.2.10 since 24 November 2026; SDK 0.14.0 has builders for the v3.2.8 additions, and the new v3.2.8 rules apply on both networks; the v3.2.7 messages are on mainnet from 12 November 2026). It carries
 the client side of the later post-quantum rules (the proof of possession on key
 registration, scoped EVM windows, EIP-7702 consent messages) and of v3.2.4 (staking
 tiers, the authenticator nonce, protocol feature switches) and v3.2.5 (exact gas for
@@ -82,10 +87,11 @@ QoreChain**, because they are built on protocol features no other Layer 1 has:
   from deterministic EVM precompiles, so a wallet or dApp can warn (or block)
   *before* signing. The AI precompiles are not active yet on mainnet or testnet. See
   [AI pre-flight](/sdk/guides/ai-preflight).
-- **Unified cross-VM calls** — one account, three VMs, one transaction.
-  `createCrossVMClient` calls a contract on any VM and `callAtomic` packs several
-  cross-VM calls into a single atomic transaction signed once. See
-  [Cross-VM calls](/sdk/guides/cross-vm).
+- **Cross-VM calls from one interface** (testnet; not available on mainnet).
+  `createCrossVMClient` builds calls into another VM and `callAtomic` packs several
+  of them into a single transaction signed once. Not every direction exists, see
+  [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what) and the
+  [Cross-VM guide](/sdk/guides/cross-vm).
 - **Hybrid-signing DX** — register a signer's ML-DSA-87 key in one idempotent
   call (`ensurePqcRegistered` / `migrateToHybrid`), with a drop-in React badge.
   See [Hybrid signing](/sdk/guides/quantum-safe).

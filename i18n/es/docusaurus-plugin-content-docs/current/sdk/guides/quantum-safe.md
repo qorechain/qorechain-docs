@@ -26,7 +26,7 @@ transacción), y después cada transacción de la ruta Native debe llevar la fir
 registrada. Con el cliente compuesto de `createClient` leen por REST
 (`GET /qorechain/pqc/v1/account/{address}`, servida por todos los endpoints públicos); con
 un `QorClient` simple usan el método JSON-RPC `qor_getPQCKeyStatus`, que **los
-endpoints públicos no sirven** (consulta
+endpoint EVM público de la mainnet no sirve** (consulta
 [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace)), así que contra
 `*.qore.host` pasa el cliente compuesto. Las versiones anteriores a la 0.9.0 usaban siempre el
 método `qor_` y fallaban con el error JSON-RPC `-32601`; allí lee directamente la ruta

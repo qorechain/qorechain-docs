@@ -10,7 +10,7 @@ sidebar_position: 11
 Everything an exchange, custodian, or payment integrator needs to list QOR and process deposits and withdrawals: choosing an interface, detecting deposits safely, and signing withdrawals.
 
 :::note
-This guide targets the **`qorechain-vladi`** mainnet (live since 7 June 2026; node release **v3.2.8** at the time of writing, applied at height 4,273,000 on 18 November 2026 by governance proposal 17, after v3.2.7 at height 4,164,600 on 12 November 2026, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). Rehearse the full flow on the **`qorechain-diana`** testnet first. It has run **v3.2.8** since 12 November 2026, six days before mainnet (v3.2.7 from 6 November, v3.2.6 from 27 October, v3.2.5 applied on 26 October), and it has run v3.2.4 since 19 October 2026, so the v3.2.2 to v3.2.4 changes listed below apply to both networks (endpoints for both networks are in [Networks](/appendix/networks#public-endpoints)). If you run your own full node, keep it on the release the download manifest recommends and never below its `minCompatible` (**3.2.7** on mainnet and **3.2.8** on the testnet, read on 19 November 2026; the mainnet manifest's `version` is 3.2.8): an outdated node cannot follow the chain's upgrades and stops at the upgrade height; see [Running a Node](/developer-guide/running-a-node#upgrades).
+This guide targets the **`qorechain-vladi`** mainnet (live since 7 June 2026; node release **v3.2.9**, applied at height 4,420,000 on 26 November 2026 by governance proposal 18, after v3.2.8 at height 4,273,000 on 18 November 2026, v3.2.7 at height 4,164,600 on 12 November 2026, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). Rehearse the full flow on the **`qorechain-diana`** testnet first. It runs **v3.2.10** since 24 November 2026 (v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October, v3.2.5 applied on 26 October), and it has run v3.2.4 since 19 October 2026, so the v3.2.2 to v3.2.4 changes listed below apply to both networks (endpoints for both networks are in [Networks](/appendix/networks#public-endpoints)). If you run your own full node, keep it on the release the download manifest recommends and never below its `minCompatible` (**3.2.9** on mainnet and **3.2.10** on the testnet, read on 29 November 2026; on each network the manifest's `version` is the same): an outdated node cannot follow the chain's upgrades and stops at the upgrade height; see [Running a Node](/developer-guide/running-a-node#upgrades).
 
 **What changed for integrators in v3.2.2 and v3.2.3** (signing format, addresses, decimals, memos and fees are all unchanged):
 
@@ -40,12 +40,12 @@ QoreChain is a single chain with **one unified native-QOR balance** exposed thro
 | Address | `qor1...` (bech32) | `0x...` (Ethereum) | Solana base58 (same key) |
 | Decimals (native QOR) | **6** (`uqor`) | **18** (wei-style) | **9** (lamports; 1 uqor = 1,000 lamports) |
 | Tooling | Cosmos SDK / CosmJS | **Standard Ethereum** (ethers/web3, MetaMask) | `@solana/web3.js` |
-| Withdrawal signing | **Hybrid PQC required** (ML-DSA-87 + secp256k1) | **Standard secp256k1 / EIP-155, but only inside an open PQC authorisation window** (registered ML-DSA key + a window opened by a hybrid-signed Cosmos message) | via Cosmos tx or on-node submission (lane currently disabled) |
+| Withdrawal signing | **Hybrid PQC required** (ML-DSA-87 + secp256k1) | **Standard secp256k1 / EIP-155, but only inside an open PQC authorisation window** (registered ML-DSA key + a window opened by a hybrid-signed Cosmos message) | via Cosmos tx or on-node submission (lane closed on mainnet) |
 | Memo / tag support | **Yes** (shared address + memo) | No (one address per user) | No (one address per user) |
 | Deposit detection | scan `MsgSend` events | scan blocks via `eth_getBlockByNumber` | `getBalance` / `getSignaturesForAddress` |
 | Best for | Cosmos-native platforms | **Platforms with existing EVM integration** | Solana-tooling platforms |
 
-**Recommendation:** use **Path A (Cosmos)** for withdrawals; it is the native route and has memo-based shared deposit addresses. Since v3.2.0 the EVM lane (Path B) also requires a registered ML-DSA-87 key and an open, bounded **EVM authorisation window** that can only be opened with a hybrid-signed Cosmos-lane message, so an EVM withdrawal rail needs the same post-quantum signing stack as Path A **plus** window management (see [Path B](#path-b-evm) and the [EVM authorisation window](/developer-guide/evm-development#evm-window)). Path B remains fine for **deposit detection** with standard Ethereum tooling. Path C (SVM) is a full native-QOR interface on paper, but **its transaction lane is currently disabled network-wide** (see [Path C](#path-c-svm)) — use Path A, or Path B for deposit detection, until it reopens.
+**Recommendation:** use **Path A (Cosmos)** for withdrawals; it is the native route and has memo-based shared deposit addresses. Since v3.2.0 the EVM lane (Path B) also requires a registered ML-DSA-87 key and an open, bounded **EVM authorisation window** that can only be opened with a hybrid-signed Cosmos-lane message, so an EVM withdrawal rail needs the same post-quantum signing stack as Path A **plus** window management (see [Path B](#path-b-evm) and the [EVM authorisation window](/developer-guide/evm-development#evm-window)). Path B remains fine for **deposit detection** with standard Ethereum tooling. Path C (SVM) is a native-QOR interface, but **its transaction lane is closed on mainnet** (see [Path C](#path-c-svm)). On mainnet use Path A, or Path B for deposit detection.
 
 The three interfaces are **not mutually exclusive** — funds sent to the `0x`, `qor1`, or SVM form of the same key are the same balance.
 
@@ -173,15 +173,15 @@ Standard Ethereum integration against `https://evm.qore.host` (chain ID **9801**
 
 ## Path C — SVM (Solana-compatible) {#path-c-svm}
 
-:::caution SVM lane currently disabled
-The SVM execution lane is **currently disabled network-wide for transaction submission** as of chain version v3.1.89 (22 August) — any transaction to it returns `code 11, "SVM module is disabled"`. Do **not** stand up a deposit/withdrawal rail on Path C until the lane reopens — this is a compile-time disable, not a runtime parameter, so it cannot be turned back on by a governance vote; it's expected to stay off until an external audit clears it. Use **Path A (Cosmos)** or **Path B (EVM)** instead. Read endpoints (e.g. `getBalance`) may still respond, but do not build deposit detection or withdrawal flows against SVM while transaction submission is disabled.
+:::caution SVM lane closed on mainnet
+The SVM transaction lane is **closed on mainnet** (`enabled` `false` in the SVM parameters, checked on 29 November 2026): a transaction to it returns `code 11, "SVM module is disabled"`. It is open on the testnet, where you can try it. Do **not** stand up a mainnet deposit or withdrawal rail on Path C while the lane is closed; use **Path A (Cosmos)** or **Path B (EVM)** instead. Read endpoints (for example `getBalance`) may still respond, but do not build mainnet deposit detection or withdrawal flows against SVM while the lane is closed. Read `GET /qorechain/svm/v1/params` for the current state.
 :::
 
 As of v3.1.82 the SVM interface serves **native QOR** (see [Native QOR on the SVM Interface](/developer-guide/svm-development#native-qor)):
 
 * **Balances:** `getBalance` returns lamports (÷ 10⁹ for QOR; 1 uqor = 1,000 lamports).
 * **Deposits:** `getSignaturesForAddress` gives the transaction history for an address; System Program transfers move native QOR.
-* Public endpoints (`https://svm.qore.host`, `https://svm-testnet.qore.host`) are **read-only**; submit transactions through your own node.
+* The public mainnet endpoint (`https://svm.qore.host`) is **read-only**. For submitting on the testnet, see [SVM on the Testnet](/developer-guide/svm-testnet-v329#relay).
 
 ## Flow summary {#flow-summary}
 

@@ -144,7 +144,7 @@ Non restringere una finestra di distribuzione con `--native-only` o `--allowed-t
 ## Cosa cambia sulla testnet {#diana-notes}
 
 - **CosmWasm** sulla testnet accetta solo codici approvati dalla governance, quindi non puoi caricare lì un tuo contratto. Solidity è il percorso aperto.
-- **SVM** non è disponibile.
+- Le transazioni **SVM** sono aperte sulla testnet ma questa guida non le tratta. Vedi [SVM sulla testnet](/developer-guide/svm-testnet-v329).
 - La mainnet funziona allo stesso modo con chain ID 9801 e `https://evm.qore.host`, ma inizia dalla testnet.
 
 ## Errori comuni {#errors}

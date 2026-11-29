@@ -17,15 +17,17 @@ tipizzati, build/firma/invio di trasferimenti SOL e builder minimali di istruzio
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution L'invio di transazioni SVM è disabilitato
-La corsia di esecuzione SVM è disabilitata su tutta la rete per l'invio di transazioni
-(`code 11, "SVM module is disabled"`), e gli endpoint RPC SVM pubblici sono
-di sola lettura. Le letture (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) funzionano. Non costruire ancora un flusso di trasferimento o di deploy di programmi su
-SVM: gli helper di build, firma e invio qui sotto costituiscono la superficie della libreria client
-e oggi non possono portare a buon fine una transazione sulle reti pubbliche. Vedi
-[Sviluppo SVM](/developer-guide/svm-development).
+:::caution Chiusa sulla mainnet, aperta sulla testnet
+Sulla **mainnet** la lane SVM è chiusa (`enabled` è `false` in
+`GET /qorechain/svm/v1/params`, verificato il 29 novembre 2026): una transazione SVM viene
+rifiutata con `code 11, "SVM module is disabled"`. Sulla **testnet** la lane è aperta.
+Come la testnet accetta transazioni in formato Solana, compresa la finestra SVM
+post-quantistica di cui una chiave Solana ha bisogno per agire per il tuo account QoreChain, è descritto in
+[SVM sulla testnet](/developer-guide/svm-testnet-v329). Le letture (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) funzionano sugli endpoint SVM
+pubblici. Per questa pagina gli helper di invio qui sotto non sono stati eseguiti sulla lane
+della testnet. Vedi [Sviluppo SVM](/developer-guide/svm-development).
 :::
 
 ## Creare un client
@@ -57,8 +59,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## Trasferire SOL
 
-Costruisci un trasferimento non firmato (offline). L'invio è mostrato per completezza, ma
-non può riuscire sulle reti pubbliche finché la corsia delle transazioni SVM è disabilitata:
+Costruisci un trasferimento non firmato (offline). L'invio è mostrato per completezza;
+non può riuscire sulla mainnet, dove la lane SVM è chiusa:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

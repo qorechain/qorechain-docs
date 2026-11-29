@@ -10,7 +10,7 @@ sidebar_position: 5
 Acest ghid parcurge trimiterea de token-uri QOR, interogarea tranzacțiilor și interacțiunea cu QoreChain prin interfețele sale native, EVM și SVM.
 
 :::note
-Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 și rulează versiunea v3.2.8 din 18 noiembrie 2026 (testnet-ul rulează v3.2.9 din 20 noiembrie 2026, după v3.2.8 din 12 noiembrie) — înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
+Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 și rulează versiunea v3.2.9 din 26 noiembrie 2026 (testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie) — înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
 :::
 
 ## Verificarea soldului
@@ -286,7 +286,7 @@ Fereastra se aplică doar lane-ului EVM. Tranzacțiile de pe lane-ul Cosmos poar
 
 ## Utilizarea SVM RPC
 
-Mediul de execuție SVM al QoreChain expune o interfață RPC compatibilă cu Solana pe portul `8899`. Lane-ul de tranzacții SVM este momentan dezactivat la nivelul întregii rețele, deci aceste metode de citire sunt partea pe care o puteți folosi astăzi.
+Mediul de execuție SVM al QoreChain expune o interfață RPC compatibilă cu Solana pe portul `8899`. Lane-ul de tranzacții SVM este închis pe mainnet, deci acolo aceste metode de citire sunt partea pe care o puteți folosi. Pe testnet lane-ul este deschis; pentru a trimite tranzacții, vezi [SVM pe testnet](/developer-guide/svm-testnet-v329).
 
 ### Obținerea slotului curent
 

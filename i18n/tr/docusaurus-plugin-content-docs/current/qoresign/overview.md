@@ -19,7 +19,7 @@ Güncel sürüm **0.2.0**'dır (10 ve 11 Kasım 2026'da yayımlandı). TypeScrip
 |---|---|
 | **Yerel** (Cosmos SDK) | Hibrit imzalama ve doğrulama. Ağ, ML-DSA-87 imzasını varsayılan olarak zorunlu tutar. |
 | **EVM** | Yalnızca yetkilendirme penceresi: hesap bir ML-DSA-87 anahtarı kaydeder ve yerel hattan sınırlı bir yetkilendirme penceresi açar. Ethereum işlemlerinin kendisi ML-DSA-87 imzası taşımaz. |
-| **SVM** | Ağda henüz açık değil (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Desteklenmiyor (`LANE_NOT_AVAILABLE`). Ağda SVM rayı ana ağda kapalı, test ağında açıktır. |
 
 Hibrit EVM imzalama için önce ağda hat başına PQC desteği gerekir. Bkz. [EVM cüzdanları: yetkilendirme penceresi](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ API referansı: deponun bir kopyasında `pnpm -C packages/ts docs` (TypeScript),
 ## Kapsam ve sınırlar {#scope}
 
 - QoreSign yerel olarak imzalar. Sizin yerinize anahtar tutmaz, eşik veya MPC imzalama yapmaz ve donanım cüzdanlarında imzalama yapmaz.
-- Hibrit EVM imzası yoktur: `assertHybridLane("evm")` `LANE_NOT_AVAILABLE` hatası verir. EVM hesapları bunun yerine yetkilendirme penceresini kullanır. SVM işlemleri açık değildir.
+- Hibrit EVM imzası yoktur: `assertHybridLane("evm")` `LANE_NOT_AVAILABLE` hatası verir. EVM hesapları bunun yerine yetkilendirme penceresini kullanır. QoreSign SVM işlemlerini imzalamaz; SVM rayı ana ağda kapalı, test ağında açıktır.
 - Rust, Swift, Kotlin ve Python'da ağ kodu yoktur. Hesap numaralarını getirme, simüle etme ve yayınlama uygulamanızda kalır; ya da TypeScript veya Go yardımcılarını kullanın.
 - `inspectTransaction` ve `fetchEvmWindow` yalnızca TypeScript'te vardır. `inspectTransaction`, katmanı imzalayanın şu an kayıtlı olan anahtarına karşı denetler; bu yüzden bir anahtar döndürmesinden sonra eski bir işlem `verified: false` bildirir.
 - Kanonik türetme mnemonic'i gerektirir. Mnemonic'i olmayan cüzdanlar (donanımda tutulan anahtarlar) rastgele bir anahtar üretir (`pqKeyFromSeed`) ya da HD taslağını kullanır ve o anahtarı kaydeder. Mnemonic kanonik biçimde olmalıdır (küçük harf, tek boşluk); başka yazımlar normalleştirilmez, reddedilir.

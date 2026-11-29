@@ -10,7 +10,7 @@ sidebar_position: 5
 This guide walks through sending QOR tokens, querying transactions, and interacting with QoreChain across its native, EVM, and SVM interfaces.
 
 :::note
-The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) has been live since 7 June 2026 and runs release v3.2.8 since 18 November 2026 (the testnet has run v3.2.9 since 20 November 2026, after v3.2.8 from 12 November) — substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page when transacting on mainnet.
+The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) has been live since 7 June 2026 and runs release v3.2.9 since 26 November 2026 (the testnet has run v3.2.10 since 24 November 2026, after v3.2.9 from 20 November) — substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page when transacting on mainnet.
 :::
 
 ## Check Your Balance
@@ -286,7 +286,7 @@ The window applies to the EVM lane only. Cosmos-lane transactions already carry 
 
 ## Using SVM RPC
 
-QoreChain's SVM execution environment exposes a Solana-compatible RPC interface on port `8899`. The SVM transaction lane is currently disabled network-wide, so these read methods are the part you can use today.
+QoreChain's SVM execution environment exposes a Solana-compatible RPC interface on port `8899`. The SVM transaction lane is closed on mainnet, so these read methods are the part you can use there. On the testnet the lane is open; to send transactions, see [SVM on the Testnet](/developer-guide/svm-testnet-v329).
 
 ### Get the Current Slot
 

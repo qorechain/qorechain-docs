@@ -240,8 +240,8 @@ the account's own actions, such as a validator module or an ERC-4337 entry point
 `stakingValidators` (`qorvaloper1...` validators the window may delegate or redelegate to
 through the staking precompile) and `ibcReceivers` (ICS-20 receivers, each written
 `"<channel>/<receiver>"`). The builder checks the format and refuses duplicates before
-anything is signed. Set them only on a network that runs v3.2.8: a node below it refuses
-the message. `fetchEvmWindow` does not return these three lists, and the REST window route does not return them either in v3.2.8: keep the values you opened the window with. A call setting all three
+anything is signed. Set them only on a network that runs v3.2.8 or later (both do): a node below it refuses
+the message. `fetchEvmWindow` does not return these three lists. The REST window route did not return them in v3.2.8; from v3.2.9 the chain's window query returns them (checked on mainnet on 29 November 2026, see [the three scope lists in the query](/developer-guide/evm-window-reference#window-query-lists)). A call setting all three
 lists was run on the testnet on 12 November 2026 with SDK 0.14.0 and succeeded with code 0 (195,233 gas used); the
 REST read-back listed `allowed_targets` and did not return the other two lists:
 
@@ -311,12 +311,12 @@ QoreChain defines contract-callable precompiles at fixed addresses. The
 `precompiles` namespace provides typed bindings, and the addresses and ABIs are
 exported.
 
-> **Not active on mainnet; three on the testnet.** The QoreChain precompiles are
+> **Not active on mainnet; four on the testnet.** The QoreChain precompiles are
 > compiled into the node but none is activated on mainnet (`qorechain-vladi`).
 > On the testnet (`qorechain-diana`) the `active_static_precompiles` list holds
 > `0x…0A01` (PQC verify), `0x…0A02` (PQC key status) and `0x…0C01` (consensus
-> params), checked 27 October 2026; the AI pair (`0x…0B01`, `0x…0B02`) is not active on either network, and the
-> cross-VM bridge (`0x…0901`) was not active on either on 27 October (the testnet list also held it from 4 November and still did on 7 November 2026; on the testnet it is active with an allowlist and a read-only `eth_call` was tested on 7 November 2026; mainnet's list is empty). A call to an
+> params), checked 27 October 2026; the AI pair (`0x…0B01`, `0x…0B02`) is not active on either network. The
+> cross-VM bridge (`0x…0901`) is active on the testnet with an allowlist (it was not in the list on 27 October; it was from 4 November) and not active on mainnet. A call to an
 > inactive address returns empty data, so those helpers throw. See
 > [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 
@@ -351,8 +351,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 The precompile ABIs are exported as `IQORE_PQC_ABI`, `IQORE_AI_ABI`, and
 `IQORE_CONSENSUS_ABI`.
 
-> Where a precompile is not active (mainnet: all of them; testnet: the AI pair and
-> the cross-VM bridge), or on a node
+> Where a precompile is not active (mainnet: all of them; testnet: among those
+> above, the AI pair), or on a node
 > without the QoreChain precompiles, these calls throw a "feature not present"
 > error. Handle that per-call.
 

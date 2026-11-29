@@ -30,7 +30,7 @@ transacción en la mainnet ni en la testnet. Para los envíos usa el `TxClient` 
 [Firma híbrida](/sdk/guides/quantum-safe#register-in-one-call)). `usePqcStatus` y `<PqcStatusBadge/>` leen el estado mediante
 `getPqcStatus` con el cliente compuesto del proveedor, que desde el SDK 0.9.0 lee por
 REST (`/qorechain/pqc/v1/account/{address}`), así que funcionan contra `*.qore.host`
-(el kit 0.8.x leía `qor_getPQCKeyStatus`, que los endpoints públicos no sirven, y
+(el kit 0.8.x leía `qor_getPQCKeyStatus`, que los endpoints públicos no servían entonces, y
 no podía confirmar una clave allí). Las lecturas de saldo (`useBalance`) y la conexión de la
 cartera funcionan.
 :::

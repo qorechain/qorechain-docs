@@ -14,7 +14,7 @@ The abstract-account module is **switched off on the `qorechain-vladi` mainnet**
 :::
 
 :::note
-The commands below use the **`qorechain-vladi`** mainnet (live since 7 June 2026), which runs node release **v3.2.8** (applied at height 4,273,000 on 18 November 2026, governance proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.2.9 (since 20 November 2026; v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
+The commands below use the **`qorechain-vladi`** mainnet (live since 7 June 2026), which runs node release **v3.2.9** (applied at height 4,420,000 on 26 November 2026, governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.2.10 (since 24 November 2026; v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
 :::
 
 :::caution Every Cosmos-lane transaction needs the hybrid post-quantum cosign
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Linking a key in v3.2.8: worked example {#link-example-v328}
 
-This section walks through one complete link on the **`qorechain-diana` testnet**, which runs v3.2.9 since 20 November 2026, after v3.2.8 from 12 November. The mainnet runs v3.2.8 too (since 18 November 2026), but its abstract-account module was switched off when last checked (27 October 2026), so none of this applied there at that check. In short: the key you link has to sign a short text to show it agrees to be linked, a key that can move value needs a spending rule on the account, and when a linked key later spends, a failed spend is reported inside a successful transaction.
+This section walks through one complete link on the **`qorechain-diana` testnet**, which runs v3.2.10 since 24 November 2026 (the walkthrough dates from v3.2.8, which the testnet ran from 12 November). The mainnet runs v3.2.9 (since 26 November 2026; v3.2.8 from 18 November), but its abstract-account module was switched off when last checked (27 October 2026), so none of this applied there at that check. In short: the key you link has to sign a short text to show it agrees to be linked, a key that can move value needs a spending rule on the account, and when a linked key later spends, a failed spend is reported inside a successful transaction.
 
 Why it matters: from v3.2.8 the holder of the key takes part in the link, so a key can only be linked by someone who actually holds it, and a key that can move value is always bounded by a limit on the account.
 
@@ -489,7 +489,7 @@ On mainnet the account list is empty. The testnet lists a few accounts (four on 
 
 ### JSON-RPC
 
-> **Not served yet:** no released node build serves the `qor_` JSON-RPC namespace, so `qor_getAbstractAccount` returns `-32601` (method not found) on every public endpoint today. Use the REST routes above or the CLI. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, not mainnet:** on 29 November 2026 the public testnet EVM endpoint served the `qor_` namespace, including `qor_getAbstractAccount`, and the public mainnet EVM endpoint returned `-32601` (method not found). For mainnet use the REST routes above or the CLI. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
 
 ### Example Account Response
 

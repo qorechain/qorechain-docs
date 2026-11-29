@@ -11,7 +11,7 @@ QoreChain release v3.2.8 changes how rollups settle. Rollups can now put their d
 
 :::note Live on both networks
 
-v3.2.8 runs on the public testnet `qorechain-diana` since 12 November 2026 and on mainnet `qorechain-vladi` since 18 November 2026 (governance proposal 17, height 4,273,000). The examples were run on the testnet.
+v3.2.8 reached the public testnet `qorechain-diana` on 12 November 2026 and mainnet `qorechain-vladi` on 18 November 2026 (governance proposal 17, height 4,273,000); both networks now run later releases. The examples were run on the testnet.
 
 :::
 

@@ -9,8 +9,8 @@ sidebar_position: 6
 
 Los contratos QoreChain Native (el nombre que QoreChain da a su runtime CosmWasm) se tarifan según lo que cuesta ejecutarlos a un validador. Desde la versión **v3.2.8** el precio de una llamada a un contrato depende de tres cosas: si el código del contrato ya está cargado en memoria en el bloque actual, cuánta actividad de contratos tiene el bloque y cuánta memoria toca la llamada. Las subidas de código están acotadas en tamaño y forma.
 
-:::note Primero en la testnet
-v3.2.8 se ejecuta en la testnet **`qorechain-diana`** desde el 12 de noviembre de 2026. La mainnet (`qorechain-vladi`) la aplicará con una actualización de gobernanza posterior, así que las cifras de abajo describen la testnet hoy y la mainnet tras esa actualización. Todos los comandos usan `--chain-id qorechain-diana`; sustituye por `qorechain-vladi` cuando la mainnet se haya actualizado.
+:::note Dónde se aplican estas reglas
+v3.2.8 llegó a la testnet **`qorechain-diana`** el 12 de noviembre de 2026 y a la mainnet (`qorechain-vladi`) el 18 de noviembre de 2026, y las versiones que las redes ejecutan hoy (v3.2.10 en la testnet, v3.2.9 en la mainnet) son posteriores. Las cifras de abajo se midieron en la testnet. Todos los comandos usan `--chain-id qorechain-diana`. La subida de código y la instanciación siguen cerradas en la mainnet.
 :::
 
 ## Por qué importa {#why}

@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain, **QoreChain Native** akıllı sözleşmelerini destekler. QoreChain Native, QoreChain'in **CosmWasm** çalışma zamanına verdiği addır: geliştiriciler standart CosmWasm kütüphanelerine (`cosmwasm-std`) karşı güvenli, sandbox'lanmış Rust programları yazar ve bunları WebAssembly'ye derler. QoreChain Native sözleşmeleri, QoreChain'in üçlü VM mimarisi içinde EVM ve SVM programlarıyla birlikte çalışır.
 
 :::note
-Aşağıdaki komutlar, 7 Haziran 2026'dan beri yayında olan ve 18 Kasım 2026'dan beri **v3.2.8** düğüm sürümünü çalıştıran (yönetişim önerisi 17, yükseklik 4.273.000; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını kullanır. v3.2.9 çalıştıran (20 Kasım 2026'dan beri; v3.2.8 12 Kasım'dan beri, v3.2.4 19 Ekim 2026'dan beri) test ağı için `--chain-id qorechain-diana` kullanın.
+Aşağıdaki komutlar, 7 Haziran 2026'dan beri yayında olan ve 26 Kasım 2026'dan beri **v3.2.9** düğüm sürümünü çalıştıran (yönetişim önerisi 18, yükseklik 4.420.000; v3.2.8 18 Kasım 2026'dan beri; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını kullanır. v3.2.10 çalıştıran (24 Kasım 2026'dan beri; v3.2.9 20 Kasım'dan beri, v3.2.8 12 Kasım'dan beri, v3.2.4 19 Ekim 2026'dan beri) test ağı için `--chain-id qorechain-diana` kullanın.
 :::
 
 :::caution Kod yükleme ve örnekleme ana ağda açık izin gerektirir; test ağı farklıdır
@@ -220,10 +220,10 @@ pub fn query(
 
 ## VM'ler Arası Çağrılar
 
-VM'ler arası çağrılar, `x/crossvm` modülü aracılığıyla `MsgCrossVMCall` işlemleri olarak gönderilir; mesaj yaşam döngüsü için [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) sayfasına bakın. QoreChain Native sözleşmelerinin bugün VM'ler arası çağrı başlatmak için sözleşme tarafında bir bağlaması (binding) yoktur (sözleşmelerin yayabileceği özel bir `QoreChainMsg` mesajı bulunmaz); bu nedenle bir sözleşme, kendi `execute` giriş noktasının içinden bir EVM veya SVM sözleşmesini çağıramaz. v3.2.3'ten itibaren çağıranın kendi şeridine yapılan bir çağrı reddedilir ve başarısız olan sıraya alınmış bir çağrı geride hiçbir yan etki bırakmaz.
+Bir QoreChain Native sözleşmesi, göndericisi kendisi olan bir `MsgCrossVMCall` zincir mesajı göndererek **EVM**'yi senkron (varsayılan) veya kuyruğa alınmış biçimde çağırabilir; bkz. [QoreChain Native sözleşmesinden EVM sözleşmesine](/developer-guide/cross-vm-reference#wasm-to-evm). Bunun için sözleşme tarafında özel bir bağlama (binding) yoktur (sözleşmelerin yayabileceği özel bir `QoreChainMsg` mesajı bulunmaz). Bir QoreChain Native sözleşmesi **SVM'yi çağıramaz**. v3.2.3'ten itibaren çağıranın kendi şeridine yapılan bir çağrı reddedilir ve başarısız olan sıraya alınmış bir çağrı geride hiçbir yan etki bırakmaz. `0x0901` köprüsü üzerinden ulaşılan bir sözleşme EVM'yi geri çağıramaz. Tüm yönler için bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
-:::caution VM'ler arası çağrılar şu anda ana ağda kapalıdır
-`MsgCrossVMCall`, ana ağın devre kesici listesindedir (`qorechaind query circuit disabled-list`) ve SVM şeridi her iki ağda da devre dışıdır; dolayısıyla VM'ler arası yol bugün sıradan işlemler için kullanılamaz.
+:::caution VM'ler arası çağrılar ana ağda kapalıdır
+`MsgCrossVMCall`, ana ağın devre kesici listesindedir (`qorechaind query circuit disabled-list`) ve SVM şeridi orada kapalıdır; dolayısıyla ana ağda hiçbir VM'ler arası çağrı yapılamaz (29 Kasım 2026'da kontrol edildi). Test ağında çağrı mesajı etkindir.
 :::
 
 ---
@@ -272,6 +272,6 @@ Bu, mevcut sözleşme durumuyla yeni kod üzerindeki `migrate` giriş noktasın�
 
 ## Sonraki Adımlar
 
-* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) — QoreChain Native'dan EVM ve SVM sözleşmelerini çağırın
+* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what) — QoreChain Native'dan EVM'ye yapılanlar dahil hangi VM'ler arası çağrıların var olduğu
 * [SVM Geliştirme](/developer-guide/svm-development) — QoreChain üzerinde BPF programları dağıtın
-* [EVM Precompile'ları](/developer-guide/evm-precompiles) — Solidity precompile'ları için başvuru (ana ağda hiçbiri etkin değil; test ağında üç tanesi etkin)
+* [EVM Precompile'ları](/developer-guide/evm-precompiles) — Solidity precompile'ları için başvuru (ana ağda hiçbiri etkin değil; test ağının etkin listesinde dört tanesi var)

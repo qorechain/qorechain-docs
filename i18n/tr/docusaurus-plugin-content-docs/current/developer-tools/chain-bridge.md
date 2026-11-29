@@ -126,7 +126,7 @@ await client.pin(record, pins, Date.now());
 ### Chain bridge {#limits-chain-bridge}
 
 - **EVM dağıtımları açık bir pencere gerektirir.** `deployEvm` standart bir Ethereum işlemi gönderir. Zincir v3.2.0'dan beri EVM rayı bir işlemi yalnızca kayıtlı bir ML-DSA-87 anahtarı ve açık bir EVM yetkilendirme penceresi olan bir hesaptan kabul eder ve bridge'de pencere açan bir yöntem yoktur. Onu çağırmadan önce pencereyi başka araçlarla açın ([cüzdan adaptörü](/developer-tools/wallet-adapter#evm-window), SDK veya QoreX); aksi halde işlem reddedilir (codespace `pqc`, kod 26, 27 veya 28). Bu, zincir kurallarını ve paket kaynağını izler; bu sayfa için canlı bir ağda denenmedi. Paket README'si EVM rayını hâlâ muaf diye adlandırıyor, bu güncel değildir.
-- **`deploySvm`**, şu an her iki ağda da işlem kabul etmeyen SVM rayını hedefler.
+- **`deploySvm`**, ana ağda kapalı olan SVM rayını hedefler. Ray test ağında açıktır (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)); bu yöntem bu sayfa için ona karşı çalıştırılmadı.
 - **Sözleşme yükleme yöntemleri vardır ama belgelenmemiştir.** Kaynakta ayrıca QoreChain Native sözleşmeleri için `storeWasm`, `instantiateWasm` ve `deployWasm` vardır; bunlar tiplerde veya README'de yoktur. Yükleme, canlı ağlarda sıradan hesaplar için yalnızca yönetişimle yapılabilir, bu yüzden sıradan bir hesap için ret bekleyin.
 - **Anahtar sunucuda türetilir.** Mnemonic sizin işleminizde kalır. Onu günlüklerden ve kaynak denetiminden uzak tutun ve kişisel bir cüzdan olarak yeniden kullanmayın.
 - **Bir kayıt ücretsiz değildir.** Bridge anahtarı ilk kullanımda kendisi kaydeder; para taşıyan bir hat önceden kayıt yapmalı ve ilk çekimden önce sonucu `GET /qorechain/pqc/v1/account/{address}` ile doğrulamalıdır.

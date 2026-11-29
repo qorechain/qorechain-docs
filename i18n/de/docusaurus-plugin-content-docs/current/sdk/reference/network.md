@@ -13,7 +13,7 @@ sidebar_position: 1
 | --- | --- |
 | Netzwerk-Voreinstellung | `mainnet` |
 | Chain-ID | `qorechain-vladi` (live seit 7. Juni 2026) |
-| Chain-Version (19. November 2026) | v3.2.8 (seit Höhe 4.273.000, 18. November 2026, Governance-Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November angewendet, v3.2.5 bei Höhe 3.906.833 am 29. Oktober und v3.2.4 bei Höhe 3.742.566 am 23. Oktober angewendet). SDK 0.14.0 ist der Client für v3.2.8; SDK 0.12.0 ist der Client für v3.2.5 und funktioniert auf v3.2.6 und v3.2.7 (das Signaturformat hat sich nicht geändert); 0.10.0 war der Client für v3.2.4 |
+| Chain-Version | v3.2.9 (seit Höhe 4.420.000, 26. November 2026, Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November angewendet, v3.2.5 bei Höhe 3.906.833 am 29. Oktober und v3.2.4 bei Höhe 3.742.566 am 23. Oktober angewendet). SDK 0.14.0 ist der Client für v3.2.8; SDK 0.12.0 ist der Client für v3.2.5 und funktioniert auf v3.2.6 und v3.2.7 (das Signaturformat hat sich nicht geändert); 0.10.0 war der Client für v3.2.4 |
 | EVM-Chain-ID | `9801` |
 | Anzeige-Token | `QOR` |
 | Basis-Denomination | `uqor` |
@@ -27,7 +27,7 @@ sidebar_position: 1
 | --- | --- |
 | Netzwerk-Voreinstellung | `testnet` |
 | Chain-ID | `qorechain-diana` (live) |
-| Chain-Version | v3.2.9 (seit Höhe 10,424,000, 20. November 2026, per Governance-Vorschlag 39 angewendet; nur Testnet, das Mainnet läuft mit v3.2.8). v3.2.8 wurde bei Höhe 9,929,500 am 12. November 2026 angewendet (das Mainnet hat v3.2.8 am 18. November 2026 angewendet). v3.2.7 wurde bei Höhe 9,594,600 am 6. November angewendet; v3.2.6 wurde bei Höhe 8,970,638 am 27. Oktober angewendet; v3.2.5 wurde bei Höhe 8,890,800 am 26. Oktober und v3.2.4 bei Höhe 8,337,253 am 19. Oktober angewendet) |
+| Chain-Version | v3.2.10 (seit Höhe 10,654,800, 24. November 2026, per Governance-Vorschlag 43 angewendet; nur Testnet, das Mainnet läuft mit v3.2.9). v3.2.9 wurde bei Höhe 10,424,000 am 20. November 2026 angewendet (Vorschlag 39; das Mainnet hat v3.2.9 am 26. November 2026 angewendet). v3.2.8 wurde bei Höhe 9,929,500 am 12. November 2026 angewendet (das Mainnet hat v3.2.8 am 18. November 2026 angewendet). v3.2.7 wurde bei Höhe 9,594,600 am 6. November angewendet; v3.2.6 wurde bei Höhe 8,970,638 am 27. Oktober angewendet; v3.2.5 wurde bei Höhe 8,890,800 am 26. Oktober und v3.2.4 bei Höhe 8,337,253 am 19. Oktober angewendet) |
 | EVM-Chain-ID | `9800` |
 | Anzeige-Token | `QOR` |
 | Basis-Denomination | `uqor` |
@@ -43,15 +43,16 @@ sidebar_position: 1
 | Consensus RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC (`eth_*`) | `https://evm.qore.host` (Chain-ID 9801) | `https://evm-testnet.qore.host` (Chain-ID 9800) |
 | EVM WebSocket | — | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC (nur lesend) | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
 
-Die EVM-Endpunkte bedienen `eth_`, `net_`, `web3_` und `txpool_`; der `qor_`-Namespace
-ist nicht aktiviert. Siehe auch [Netzwerke](/appendix/networks#public-endpoints).
+Die EVM-Endpunkte bedienen `eth_`, `net_`, `web3_` und `txpool_`. Am 29. November 2026
+stellte der Testnet-Endpunkt außerdem den Namespace `qor_` bereit, und der Mainnet-Endpunkt
+lieferte für alle 26 `qor_`-Methoden `-32601` (Methode nicht gefunden). SVM-Lesezugriffe funktionieren in
+beiden Netzwerken; die SVM-Lane ist im Mainnet geschlossen und im Testnet offen. Siehe auch [Netzwerke](/appendix/networks#public-endpoints).
 
 Ab SDK 0.12.0 verwenden die Presets `mainnet` und `testnet` standardmäßig diese REST-, Konsens-RPC- und
 EVM-JSON-RPC-URLs (und den EVM-WebSocket des Testnets). Die Presets setzen **keinen**
-gRPC-Endpunkt und **keinen** SVM-Endpunkt, auch wenn die oben genannten schreibgeschützten SVM-URLs existieren
-(SVM-Transaktionen sind nicht offen): Code, der einen davon braucht, schlägt mit einem Fehler fehl, der
+gRPC-Endpunkt und **keinen** SVM-Endpunkt, auch wenn die oben genannten SVM-URLs existieren: Code, der einen davon braucht, schlägt mit einem Fehler fehl, der
 den zu übergebenden Endpunkt nennt. Die Testnet-Endpunkte sind pro IP ratenbegrenzt; betreiben oder
 verwenden Sie für Produktionsverkehr Ihren eigenen Node. Vor 0.12.0 verwendete jedes Preset standardmäßig
 localhost.
@@ -63,9 +64,9 @@ dort lesen können, im Mainnet nicht vorhanden ist (geprüft am 27. Oktober 2026
 [Unterschiede zwischen Testnet und Mainnet](/appendix/chain-parameters#testnet-differences)):
 
 * **REST-Routen.** `GET /qorechain/rlconsensus/v1/{agent,params,observation,reward,policy,applied_params,last_action}`, `GET /qorechain/pqc/v1/params` und `GET /qorechain/crossvm/v1/params` antworten im Testnet. Das Mainnet antwortete darauf bis Chain v3.2.6 mit HTTP 501; seit es v3.2.6 angewendet hat (4. November 2026), antworteten alle diese Routen im Mainnet an diesem Tag mit HTTP 200. Die AMM-Routen unter `/qorechain/amm/v1/` (`pools`, `params`) antworten auf beiden Netzwerken.
-* **Routen von Chain v3.2.7.** Am 7. November 2026 antwortete das Testnet mit HTTP 200 auf `GET /qorechain/pqc/v1/multisig/{address}` (`{"found":false,"multisig":null}` für eine Adresse ohne Multisig), `GET /qorechain/stakingtier/v1/apr`, `GET /qorechain/stakingtier/v1/apr/{delegator}`, `GET /qorechain/stakingtier/v1/pool` und `GET /qorechain/svm/v1/cluster_info`; das Mainnet antwortete auf alle mit HTTP 501, außer auf `/qorechain/stakingtier/v1/pool` (200) an diesem Tag, bevor es v3.2.7 angewendet hat. Seit das Mainnet v3.2.7 angewendet hat (12. November 2026), antworten diese Routen dort: Am 12. November 2026 antworteten `GET /qorechain/pqc/v1/multisig/{address}`, `GET /qorechain/stakingtier/v1/apr`, `GET /qorechain/stakingtier/v1/apr/{delegator}`, `GET /qorechain/stakingtier/v1/pool` und `GET /qorechain/svm/v1/cluster_info` im Mainnet mit HTTP 200 (die Multisig-Route lieferte `{"found":false,"multisig":null}` für eine Adresse ohne Multisig; `cluster_info` meldet `execution_enabled` false, da die SVM-Lane weiterhin aus ist). Die Abfrage des textuellen Sign-Dokuments ist eine POST-Route: `GET /qorechain/pqc/v1/textual_sign_doc` antwortet mit 501, und ein POST mit leerem Body antwortete im Mainnet mit 400 („tx_bytes or tx_json is required“), die Route ist also eingebunden. Die Routen `GET /qorechain/pqc/v1/evm_limits` und `GET /qorechain/svm/v1/params` (v3.2.8) antworteten im Mainnet mit 501, bevor es am 18. November 2026 v3.2.8 angewendet hat; am 19. November 2026 antwortete `GET /qorechain/pqc/v1/evm_limits` im Mainnet (`tx_max_gas` 30000000, `precompile_input_max_bytes` 16384), und die Route `svm/v1/params` wurde nicht erneut gelesen. SDK 0.12.0 hat für keine der v3.2.7-Routen einen Builder oder typisierten Client.
+* **Routen von Chain v3.2.7.** Am 7. November 2026 antwortete das Testnet mit HTTP 200 auf `GET /qorechain/pqc/v1/multisig/{address}` (`{"found":false,"multisig":null}` für eine Adresse ohne Multisig), `GET /qorechain/stakingtier/v1/apr`, `GET /qorechain/stakingtier/v1/apr/{delegator}`, `GET /qorechain/stakingtier/v1/pool` und `GET /qorechain/svm/v1/cluster_info`; das Mainnet antwortete auf alle mit HTTP 501, außer auf `/qorechain/stakingtier/v1/pool` (200) an diesem Tag, bevor es v3.2.7 angewendet hat. Seit das Mainnet v3.2.7 angewendet hat (12. November 2026), antworten diese Routen dort: Am 12. November 2026 antworteten `GET /qorechain/pqc/v1/multisig/{address}`, `GET /qorechain/stakingtier/v1/apr`, `GET /qorechain/stakingtier/v1/apr/{delegator}`, `GET /qorechain/stakingtier/v1/pool` und `GET /qorechain/svm/v1/cluster_info` im Mainnet mit HTTP 200 (die Multisig-Route lieferte `{"found":false,"multisig":null}` für eine Adresse ohne Multisig; `cluster_info` meldet `execution_enabled` false, da die SVM-Lane im Mainnet aus ist). Die Abfrage des textuellen Sign-Dokuments ist eine POST-Route: `GET /qorechain/pqc/v1/textual_sign_doc` antwortet mit 501, und ein POST mit leerem Body antwortete im Mainnet mit 400 („tx_bytes or tx_json is required“), die Route ist also eingebunden. Die Routen `GET /qorechain/pqc/v1/evm_limits` und `GET /qorechain/svm/v1/params` (v3.2.8) antworteten im Mainnet mit 501, bevor es am 18. November 2026 v3.2.8 angewendet hat; am 19. November 2026 antwortete `GET /qorechain/pqc/v1/evm_limits` im Mainnet (`tx_max_gas` 30000000, `precompile_input_max_bytes` 16384), und die Route `svm/v1/params` wurde nicht erneut gelesen. SDK 0.12.0 hat für keine der v3.2.7-Routen einen Builder oder typisierten Client.
 * **Testtoken.** Drei Token ohne Wert existieren nur im Testnet, als Bank-Denominationen mit dem Namen `erc20:<EIP-55 contract address>` (Groß-/Kleinschreibung beachten): fUSD (6 Dezimalstellen), fETH (18) und fBTC (8). `GET https://api-testnet.qore.host/cosmos/bank/v1beta1/denoms_metadata` listet sie auf. Die einzige Bank-Denomination des Mainnets ist `uqor`. Siehe [Testnet-Testtoken (Fest)](/api-reference/rest-grpc-endpoints#fest-tokens).
-* **Eingeschaltete Module.** Das Modul `abstractaccount` ist im Testnet aktiviert und im Mainnet aus, EVM-Precompiles sind im Testnet aktiv (drei am 27. Oktober, vier am 4. November) und keines im Mainnet, und die Instanziierung von QoreChain Native ist im Testnet offen.
+* **Eingeschaltete Module.** Das Modul `abstractaccount` ist im Testnet aktiviert und im Mainnet aus, EVM-Precompiles sind im Testnet aktiv (drei am 27. Oktober, vier am 4. November) und keines im Mainnet, die Instanziierung von QoreChain Native ist im Testnet offen, und die SVM-Lane ist im Testnet offen und im Mainnet geschlossen.
 
 ## Standard-Ports (das Preset `localnet`) {#default-ports}
 

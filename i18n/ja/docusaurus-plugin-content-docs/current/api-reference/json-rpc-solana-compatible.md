@@ -9,8 +9,8 @@ sidebar_position: 4
 
 QoreChain は、SVM(Solana Virtual Machine)ランタイムを通じて Solana 互換の JSON-RPC インターフェースを提供しており、既存の Solana ツールや SDK が QoreChain とネイティブに連携できます。
 
-:::caution SVM トランザクション送信は現在無効です
-チェーンバージョン v3.1.89(8月22日)以降、インシデントを受けて、SVM 実行レーンは**トランザクション送信についてネットワーク全体で無効化**されています — トランザクションを送信すると `code 11, "SVM module is disabled"` が返されます。これはパブリックな読み取り専用エンドポイントに限らず、ネットワーク全体に適用されます。下の表にある読み取り系メソッド(`getBalance`、`getAccountInfo` など)はパブリックエンドポイントで通常どおり応答しますが、このレーンが再開されるまでは SVM トランザクションを送信するライブ連携を試みないでください — これはコンパイル時の無効化であり、ランタイムパラメータではないため、ガバナンス投票によって再度有効にすることはできません。外部監査によって問題がないと確認されるまで無効のままとなる見込みです。
+:::caution SVM トランザクション: メインネットでは閉鎖、テストネットでは開放
+`qorechain-vladi` メインネットでは、SVM レーンは<strong>閉鎖されています</strong>。2026年11月29日に `GET /qorechain/svm/v1/params` は `enabled` が `false` であることを示し、`x/svm` トランザクションは、自分のノード経由であっても `code 11, "SVM module is disabled"` で拒否されます。下の表にある読み取り系メソッド(`getBalance`、`getAccountInfo` など)はパブリックエンドポイントで応答します。`qorechain-diana` テストネットでは、このレーンは<strong>開放されています</strong>（`enabled` が `true`、同日）。リリース v3.2.9 以降で `sendTransaction` を含む Solana トランザクションを送信する方法は、[テストネットの SVM](/developer-guide/svm-testnet-v329) で説明しています。
 :::
 
 ## 接続
@@ -19,9 +19,9 @@ QoreChain は、SVM(Solana Virtual Machine)ランタイムを通じて Solana �
 | --------- | ------------------------- |
 | HTTP(自前ノード) | `http://127.0.0.1:8899`   |
 | HTTPS(パブリック、メインネット、読み取り専用) | `https://svm.qore.host` |
-| HTTPS(パブリック、テストネット、読み取り専用) | `https://svm-testnet.qore.host` |
+| HTTPS(パブリック、テストネット) | `https://svm-testnet.qore.host` |
 
-JSON-RPC サーバーは **`qorechaind start` によって起動され**、**デフォルトで有効**になっており、`127.0.0.1:8899` でリッスンします。設定は `app.toml` の `[svm-rpc]` セクション(`enable` + `address`)で行います。起動したばかりのノードはすでにこのインターフェースを提供しており、追加のプロセスは不要です。パブリックエンドポイントは**読み取り専用**です(トランザクションの送信はエッジで無効化されています)。
+JSON-RPC サーバーは **`qorechaind start` によって起動され**、**デフォルトで有効**になっており、`127.0.0.1:8899` でリッスンします。設定は `app.toml` の `[svm-rpc]` セクション(`enable` + `address`)で行います。起動したばかりのノードはすでにこのインターフェースを提供しており、追加のプロセスは不要です。パブリックメインネットのエンドポイントは**読み取り専用**です。
 
 :::note
 チェーンバージョン **v3.1.82** 以降、SVM インターフェースはアカウントの**ネイティブ QOR 残高**(Cosmos および EVM インターフェースで見えるものと同一の統合資金)を **lamports** 建て(小数点以下 9 桁、**1 uqor = 1,000 lamports**)で提供します。詳細は [SVM インターフェース上のネイティブ QOR](/developer-guide/svm-development#native-qor) を参照してください。
@@ -49,7 +49,7 @@ JSON-RPC サーバーは **`qorechaind start` によって起動され**、**デ
 | `getTokenAccountsByOwner`           | `owner`、フィルター          | 所有者のトークンアカウントを返します                            |
 | `getTokenAccountsByDelegate`        | `delegate`、フィルター       | デリゲートのトークンアカウントを返します                          |
 
-`getEpochInfo` など、この一覧にないメソッドは `-32601 method not found` を返します(`https://svm.qore.host` と `https://svm-testnet.qore.host` に対して確認、2026年10月23日。`getEpochInfo` はテストネットで 2026年11月7日にも再確認)。**テストネット、v3.2.7:** `getGenesisHash` に応答し(2026年11月7日に `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` を返しました)、`getVersion` は `qorechain-chain-id`、`qorechain-cluster`(Wallet Standard のチェーン ID。`solana:` に続けてジェネシスハッシュの先頭32文字)、`qorechain-genesis-hash` も報告します。同じ識別情報は REST の `GET /qorechain/svm/v1/cluster_info` でも提供されます([REST / gRPC エンドポイント](/api-reference/rest-grpc-endpoints#svm-cluster-info)を参照)。メインネット(v3.2.6)では `getGenesisHash` は依然として `-32601` を返し、`getVersion` には `solana-core` と `feature-set` しかありません(2026年11月7日に確認)。SVM は引き続きオフのままです。この識別情報はウォレットがクラスターを認識できるようにするもので、トランザクションを有効にするものではありません。v3.2.2 以降、RPC および gRPC クエリの base58 アドレスは正規の形式で、かつ長さが制限内でなければならず、不正な形式のものは拒否されます。`getTransaction` は受け付けられますが、現在は `result` フィールドのないエンベロープを返すため、これに依存しないでください。`getSlot` が報告するスロットは、チェーンのブロック高に連動します。
+この表と以下の確認はリリース v3.2.9 より前のものです。テストネットのトランザクションメソッドについては[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照してください。これらの確認では、`getEpochInfo` など、この一覧にないメソッドは `-32601 method not found` を返しました(`https://svm.qore.host` と `https://svm-testnet.qore.host` に対して確認、2026年10月23日。`getEpochInfo` はテストネットで 2026年11月7日にも再確認)。**テストネット、v3.2.7:** `getGenesisHash` に応答し(2026年11月7日に `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` を返しました)、`getVersion` は `qorechain-chain-id`、`qorechain-cluster`(Wallet Standard のチェーン ID。`solana:` に続けてジェネシスハッシュの先頭32文字)、`qorechain-genesis-hash` も報告します。同じ識別情報は REST の `GET /qorechain/svm/v1/cluster_info` でも提供されます([REST / gRPC エンドポイント](/api-reference/rest-grpc-endpoints#svm-cluster-info)を参照)。メインネット(v3.2.6)では `getGenesisHash` は依然として `-32601` を返し、`getVersion` には `solana-core` と `feature-set` しかありません(2026年11月7日に確認)。メインネットでは SVM レーンは引き続きオフのままです。そこでは、この識別情報はウォレットがクラスターを認識できるようにするもので、トランザクションを有効にするものではありません。v3.2.2 以降、RPC および gRPC クエリの base58 アドレスは正規の形式で、かつ長さが制限内でなければならず、不正な形式のものは拒否されます。`getTransaction` は受け付けられますが、現在は `result` フィールドのないエンベロープを返すため、これに依存しないでください。`getSlot` が報告するスロットは、チェーンのブロック高に連動します。
 
 ---
 
@@ -211,6 +211,6 @@ if (accountInfo) {
 ## 注意事項
 
 - **アドレス形式**: SVM アカウントは base58 エンコードされた公開鍵(標準的な Solana 形式)を使用し、ネイティブの Cosmos SDK モジュールで使われる `qor1` Bech32 プレフィックスは使用しません。
-- **クロス VM ブリッジ**: EVM ランタイムと SVM ランタイムの間で資産を移動するには、Cross-VM モジュール(`x/crossvm`)を使用します。`crossvm call` の構文については[トランザクションコマンド](/cli-reference/transaction-commands#crossvm)を参照してください。SVM レーンは無効化されており、メインネットでは `MsgCrossVMCall` もオフになっているため、現時点では参照用です。
+- **クロス VM 呼び出し**: ランタイム間の呼び出しは `x/crossvm` モジュールを経由し、一部の方向にのみ存在します。[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。SVM へのネイティブな `MsgCrossVMCall` は資金を運ぶことができません。`crossvm call` の構文については[トランザクションコマンド](/cli-reference/transaction-commands#crossvm)を参照してください。メインネットでは SVM レーンが閉鎖されており、`MsgCrossVMCall` もオフになっているため、そこではクロス VM 呼び出しを行うことはできません。
 - **プログラムのデプロイ**: BPF プログラムは CLI(`qorechaind tx svm deploy-program`)またはプログラムから SVM ランタイムを通じてデプロイできます。
 - **コンピュートバジェット**: SVM ランタイムはデフォルトでトランザクションあたり 1,400,000 コンピュートユニットのコンピュートバジェットを適用します。この値はモジュールパラメータで設定可能です。

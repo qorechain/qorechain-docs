@@ -18,15 +18,17 @@ Anweisungen nativer Programme.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution Das Senden von SVM-Transaktionen ist deaktiviert
-Die SVM-Ausführungs-Lane ist netzwerkweit für das Senden von Transaktionen deaktiviert
-(`code 11, "SVM module is disabled"`), und die öffentlichen SVM-RPC-Endpunkte sind
-schreibgeschützt. Lesezugriffe (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) funktionieren. Bauen Sie noch keinen Überweisungs- oder Programm-Deployment-Ablauf auf
-SVM auf: Die unten gezeigten Build-, Sign- und Send-Helfer sind die Oberfläche der Client-Bibliothek
-und können heute keine Transaktion in den öffentlichen Netzwerken unterbringen. Siehe
-[SVM-Entwicklung](/developer-guide/svm-development).
+:::caution Im Mainnet geschlossen, im Testnet offen
+Im **Mainnet** ist die SVM-Lane geschlossen (`enabled` ist in
+`GET /qorechain/svm/v1/params` `false`, geprüft am 29. November 2026): Eine SVM-Transaktion wird
+mit `code 11, "SVM module is disabled"` abgelehnt. Im **Testnet** ist die Lane offen.
+Wie das Testnet Transaktionen im Solana-Format annimmt, einschließlich des Post-Quanten-SVM-Fensters,
+das ein Solana-Schlüssel braucht, um für Ihr QoreChain-Konto zu handeln, ist unter
+[SVM im Testnet](/developer-guide/svm-testnet-v329) beschrieben. Lesezugriffe (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) funktionieren auf den öffentlichen
+SVM-Endpunkten. Die unten gezeigten Send-Helfer wurden für diese Seite nicht gegen die
+Testnet-Lane ausgeführt. Siehe [SVM-Entwicklung](/developer-guide/svm-development).
 :::
 
 ## Einen Client erstellen
@@ -59,7 +61,7 @@ console.log(svmAddress(keypair)); // base58
 ## SOL überweisen
 
 Erstellen Sie eine unsignierte Überweisung (offline). Das Senden wird der Vollständigkeit halber gezeigt,
-kann aber in den öffentlichen Netzwerken nicht gelingen, solange die SVM-Transaktions-Lane deaktiviert ist:
+kann aber im Mainnet nicht gelingen, wo die SVM-Lane geschlossen ist:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

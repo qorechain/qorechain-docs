@@ -10,7 +10,7 @@ sidebar_position: 7
 Abstractizarea gazului îi permite unui utilizator să plătească o taxă de tranzacție într-un token non-nativ acceptat, în loc de QOR. Codul de conversie a taxelor face parte din lanț, dar **astăzi nu este acceptat niciun token non-nativ în niciuna dintre rețele**, deci fiecare taxă se plătește în QOR. Această pagină explică ce este activ, cum funcționează conversia așa cum a fost construită și ce faceți în schimb.
 
 :::caution Încă indisponibil: plătiți fiecare taxă în uqor
-Pe mainnet (**`qorechain-vladi`**) și pe testnet (**`qorechain-diana`**), mainnet pe versiunea de nod **v3.2.8** (din 18 noiembrie 2026, v3.2.7 din 12 noiembrie), iar testnet-ul pe **v3.2.8** (din 12 noiembrie 2026, v3.2.7 din 6 noiembrie, v3.2.6 înainte; lista de tokenuri acceptate de mai jos a fost citită ultima oară pe mainnet la 4 noiembrie 2026 și pe testnet la 27 octombrie 2026):
+Pe mainnet (**`qorechain-vladi`**) și pe testnet (**`qorechain-diana`**), mainnet pe versiunea de nod **v3.2.9** (din 26 noiembrie 2026, v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie), iar testnet-ul pe **v3.2.10** (din 24 noiembrie 2026, v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 înainte; lista de tokenuri acceptate de mai jos a fost citită ultima oară pe mainnet la 4 noiembrie 2026 și pe testnet la 27 octombrie 2026):
 
 * Lista activă a tokenurilor acceptate conține **doar `uqor`**. Conversia taxelor a fost activată cu v3.2.2, dar nimic altceva nu este listat, plafonul de conversie per bloc este `0` (conversie oprită), iar float-ul de conversie nu deține niciun sold. O taxă plătită în orice altă denominare este refuzată cu o eroare „denom not accepted for fee payment”, atât în simulare, cât și într-o tranzacție reală.
 * Pe mainnet nu există niciun canal IBC, iar singurul canal de test al testnet-ului nu face ca vreun token `ibc/…` să fie token de taxă acceptat (lista conține doar `uqor`), deci nu există nimic în afară de `uqor` cu care să se plătească.
@@ -63,7 +63,7 @@ curl -s "https://api.qore.host/qorechain/gasabstraction/v1/conversion_rate?denom
 curl -s https://api.qore.host/qorechain/gasabstraction/v1/float
 ```
 
-`conversion_rate` raportează `rate`, `effective_rate` (rata minus prima), `price_source` și dacă tokenul este `usable` la această înălțime, cu un `reason` atunci când nu este. `float` raportează adresa și soldurile float-ului și utilizarea blocului curent față de `block_cap`. Metoda JSON-RPC `qor_getGasAbstractionConfig` nu este servită pe niciun punct de acces public (vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace)); folosiți REST sau gRPC.
+`conversion_rate` raportează `rate`, `effective_rate` (rata minus prima), `price_source` și dacă tokenul este `usable` la această înălțime, cu un `reason` atunci când nu este. `float` raportează adresa și soldurile float-ului și utilizarea blocului curent față de `block_cap`. La 29 noiembrie 2026, punctul de acces EVM public de testnet servea metoda JSON-RPC `qor_getGasAbstractionConfig`, iar cel public de mainnet nu (vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace)); pe mainnet folosiți REST sau gRPC.
 
 ---
 

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain, geliştirici araçlarını genel kayıt defterlerinde (npm, PyPI, crates.io, Go modül proxy'si, Maven Central ve Swift Package Manager) küçük paketler olarak yayınlar. Bu sayfa dizindir: her paketin ne işe yaradığı, tam kayıt defteri adı, dili, güncel sürümü, kurulum komutu ve durumu ile nasıl kullanılacağını nerede okuyacağınız. QoreChain üzerinde dApp, cüzdan, arka uç ve rollup geliştiren ve bir kılavuzu okumadan önce doğru paketi seçmek isteyen geliştiriciler içindir.
 
-Tablolardaki sürümler 4 Kasım 2026 tarihinde kayıt defterlerinden okunmuştur. Mainnet `qorechain-vladi` v3.2.8 çalıştırır (18 Kasım 2026'da 4.273.000 yüksekliğinde, yönetişim önerisi 17 ile uygulandı; v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de). Testnet `qorechain-diana` v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım 2026'da uyguladı; yani testnet ana ağdan (v3.2.8) bir sürüm öndedir. Bu tablolardaki hiçbir paketin, sayfasında aksi belirtilmedikçe v3.2.7 mesajları için oluşturucusu yoktur. Yayınlanmış olarak listelenen her paket Apache-2.0 lisanslıdır.
+Tablolardaki sürümler 4 Kasım 2026 tarihinde kayıt defterlerinden okunmuştur. Mainnet `qorechain-vladi` v3.2.9 çalıştırır (26 Kasım 2026'da 4.420.000 yüksekliğinde, yönetişim önerisi 18 ile uygulandı; v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de). Testnet `qorechain-diana` v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da ve v3.2.10'u 24 Kasım 2026'da uyguladı; yani testnet ana ağdan bir sürüm öndedir. Bu tablolardaki hiçbir paketin, sayfasında aksi belirtilmedikçe v3.2.7 mesajları için oluşturucusu yoktur. Yayınlanmış olarak listelenen her paket Apache-2.0 lisanslıdır.
 
 ## Yenilikler {#innovations}
 
@@ -57,7 +57,7 @@ Bir paket kurun ve önce hızlı başlangıcını genel testnet üzerinde çalı
 
 - **Hesap ve anahtarlar:** okumalar için gerekmez. Göndermek için QOR bulunan bir hesaba (testnet QOR'u [Faucet](/dashboard/faucet) üzerinden gelir) ve native rayda bu hesap için kayıtlı bir ML-DSA-87 anahtarına ihtiyacınız vardır.
 - **Maliyet:** paketler ücretsizdir. İşlemler ağ ücretini öder; ücret alt sınırı gaz başına 0,1 uqor'dur.
-- **İmza kuralları:** bir native ray işlemi hibrit (secp256k1 artı ML-DSA-87) imza taşımalıdır. Bir EVM işlemi yalnızca kayıtlı bir ML-DSA-87 anahtarı ve açık bir EVM yetkilendirme penceresi olan bir hesaptan kabul edilir. SVM okumaları çalışır, SVM işlemleri henüz açık değildir. Bkz. [Hesaplar ve PQC imzalama](/sdk/concepts/accounts-pqc).
+- **İmza kuralları:** bir native ray işlemi hibrit (secp256k1 artı ML-DSA-87) imza taşımalıdır. Bir EVM işlemi yalnızca kayıtlı bir ML-DSA-87 anahtarı ve açık bir EVM yetkilendirme penceresi olan bir hesaptan kabul edilir. SVM okumaları çalışır. SVM işlemleri ana ağda kapalı, test ağında açıktır (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)). Bkz. [Hesaplar ve PQC imzalama](/sdk/concepts/accounts-pqc).
 - **Hızlı başlangıç kuralları:** örnekler genel testnet faucet hesabını okur ve genel test ifadesiyle (`abandon` on bir kez, ardından `about`) imzalar. Bu ifadeden türetilen bir hesabı asla fonlamayın. Hiçbir hızlı başlangıç işlem göndermez.
 
 ### Dashboard geliştirici sayfası {#dashboard-developers}
@@ -87,7 +87,7 @@ Kılavuzlar: [SDK genel bakış](/sdk/overview), [Kurulum](/sdk/install), [React
 | [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | Yayınlandı |
 | [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Yayınlandı. Provider, hook'lar, `ConnectButton` ve PQC durum rozeti (`PqcStatusBadge` ve 0.10.0'dan korunan `QuantumSafeBadge`) |
 | [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | Yayınlandı. viem zincir tanımlarını ve EVM pencere yardımcılarını içerir (bkz. [Zincir geliştirici kiti](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Yayınlandı. Canlı ağlarda yalnızca okuma |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Yayınlandı. SVM rayı ana ağda kapalıdır (orada yalnızca okuma), test ağında açıktır |
 | [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | Yayınlandı. Yedi şablon |
 | [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | Yayınlandı |
 | [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Yayınlandı |
@@ -300,8 +300,8 @@ Kapsamlı (scoped) bir npm adı için `@` işaretini koruyun, örneğin `https:/
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
-- **İki canlı ağ, tek zincir sürümü.** Mainnet v3.2.8 çalıştırır (18 Kasım 2026'dan beri) ve testnet de öyle (12 Kasım 2026'dan beri). Yalnızca testnet'te bulunan bir özellik (örneğin EVM PQC precompile'ları) kendi sayfasında işaretlenir.
-- **Henüz canlı değil:** Asset Kit yerel modülleri (planlanmamış bir öneri), QoreSign ve QoreSeal Python paketleri için Windows wheel'leri, SVM işlemleri ve mainnet üzerindeki EVM precompile'ları (yalnızca testnet'te etkindir; ray ray liste için [SDK genel bakış](/sdk/overview) sayfasına bakın).
+- **İki canlı ağ, iki zincir sürümü.** Mainnet v3.2.9 (26 Kasım 2026'dan beri), testnet ise v3.2.10 (24 Kasım 2026'dan beri) çalıştırır. Yalnızca testnet'te bulunan bir özellik (örneğin EVM PQC precompile'ları) kendi sayfasında işaretlenir.
+- **Henüz canlı değil:** Asset Kit yerel modülleri (planlanmamış bir öneri), QoreSign ve QoreSeal Python paketleri için Windows wheel'leri, mainnet üzerinde SVM işlemleri (ray testnet'te açıktır) ve mainnet üzerindeki EVM precompile'ları (yalnızca testnet'te etkindir; ray ray liste için [SDK genel bakış](/sdk/overview) sayfasına bakın).
 - **QoreSeal kayıt defteri ve PQ hafif istemci.** Zincirden okunan bir adrese şifrelemek, testnet'te canlı olan KEM anahtar kayıt defterini gerektirir; okuma rotası v3.2.5'ten beri mainnet'te yanıt verir (4 Kasım 2026'da yeniden kontrol edildi: mainnet'te henüz hiçbir anahtar yayımlanmamıştı). PQ hafif istemci iki ağdan hiçbirine bağlanmaz; kontrol noktaları için planlanmış bir zincir desteği yoktur.
 - **Kotlin 2.3 veya daha yeni.** QoreSign ve QoreSeal Kotlin ile Android yapıtları Kotlin 2.3 veya daha yeni derleyiciyi gerektirir; Kotlin 2.1 bunlara karşı derlenemez.
 - **Windows wheel'i yok.** QoreSign ve QoreSeal Python paketlerinin yalnızca macOS ve Linux için wheel'leri vardır; diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir.

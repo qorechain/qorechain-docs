@@ -44,7 +44,7 @@ seçeneği alır (`"auto"` | `"v1"` | `"v2"`); `"auto"` ağa sorar ve bu nedenle
 `qorechain-vladi` / `qorechain-diana` üzerinde REST uç noktasına (`rest`) ihtiyaç
 duyar: tahmin etmek yerine hata fırlatır. Bkz.
 [Hangi sign-bytes biçimi?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Biçim, zincir v3.2.3 veya v3.2.4 ile değişmedi (v3.2.4 test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri çalışır; v3.2.5 ve v3.2.6 burada hiçbir şeyi değiştirmedi; mainnet 12 Kasım 2026'dan beri v3.2.7, 18 Kasım 2026'dan beri v3.2.8 çalıştırır): `"auto"` her
+Biçim, zincir v3.2.3 veya v3.2.4 ile değişmedi (v3.2.4 test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri çalışır; v3.2.5 ve v3.2.6 burada hiçbir şeyi değiştirmedi; mainnet 12 Kasım 2026'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i çalıştırdı ve 26 Kasım 2026'dan beri v3.2.9 çalıştırır): `"auto"` her
 iki ağda da v2'ye çözümlenir, çünkü ikisi de v2'ye geçiren yükseltmeyi uyguladı.
 :::
 
@@ -140,7 +140,7 @@ Kurtarma kodunu saklayın: farklı bir kod farklı bir anahtar verir.
 
 SDK 0.12.0, mainnet'in 29 Ekim 2026'da 3.906.833 yüksekliğinde uyguladığı (testnet
 bunu 26 Ekim'de uyguladı) zincir **v3.2.5** için istemci sürümüdür. Mainnet
-4 Kasım'dan beri v3.2.6, 12 Kasım'dan beri v3.2.7 ve 18 Kasım'dan beri v3.2.8 çalıştırır; testnet 27 Ekim'den v3.2.6, 6 ile 12 Kasım arasında v3.2.7, 12 Kasım'dan beri v3.2.8 çalıştırır;
+4 Kasım'dan itibaren v3.2.6'yı, 12 Kasım'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i çalıştırdı ve 26 Kasım'dan beri v3.2.9 çalıştırır; testnet 27 Ekim'den itibaren v3.2.6'yı, 6 Kasım'dan itibaren v3.2.7'yi, 12 Kasım'dan itibaren v3.2.8'i, 20 Kasım'dan itibaren v3.2.9'u çalıştırdı ve 24 Kasım'dan beri v3.2.10 çalıştırır;
 hibrit imzalama biçimi, adresler, ondalık basamaklar ve memo'lar değişmedi, dolayısıyla
 0.10.0 ile oluşturulmuş bir işlem geçerli kalır. TypeScript, Python, Go, Rust ve Java
 tümü `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -164,8 +164,7 @@ kaldırılan bir KEM anahtarıyla, ayrıca mainnet üzerinde okumalarla kontrol 
 **Yükseltirken denetlemeniz gereken davranış değişikliği.** Kodunuz localhost
 varsayılanına dayanıyorsa, `localnet` seçin veya `endpoints` geçirin. Herkese açık testnet
 uç noktaları IP başına hız sınırlıdır; bu yüzden üretim trafiği kendi
-düğümünü çalıştırmalı veya kullanmalıdır. Hiçbir hazır ayar herkese açık ağlarda bir gRPC veya SVM uç noktası belirlemez (SVM
-işlemleri açık değildir) ve mainnet'in herkese açık bir EVM WebSocket'i yoktur: bunlardan birine ihtiyaç duyan kod,
+düğümünü çalıştırmalı veya kullanmalıdır. Hiçbir hazır ayar herkese açık ağlarda bir gRPC veya SVM uç noktası belirlemez ve mainnet'in herkese açık bir EVM WebSocket'i yoktur: bunlardan birine ihtiyaç duyan kod,
 localhost'a geri dönmek yerine geçirilecek uç noktayı adlandıran bir hatayla başarısız olur.
 Rust'ta isteğe bağlı uç noktalar artık `Option<String>`'dir; Python, Go
 ve Java'da ayarlanmamış bir uç nokta sırasıyla `None`, boş bir dize ve `null`'dır.
@@ -181,8 +180,8 @@ bunu 19 Ekim'de 8.337.253 yüksekliğinde uyguladı) zincir **v3.2.4** için ist
 sürümüdür. İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
 değişmedi ve 0.9.0 ile oluşturulmuş bir işlem geçerli kalır. Sürüm, her dilde testnet
 üzerinde gerçek işlemlerle kontrol edildi. v3.2.4'ten sonra getirilen hiçbir şey için
-oluşturucuları yoktu; v3.2.5 ekleri [0.12.0](#whats-new-0120) ile geldi. Mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı (yükseklik 4.164.600, yönetişim önerisi 16; v3.2.6, 4 Kasım'dan beri, yükseklik 4.020.000; öncesinde v3.2.5, 29 Ekim'den beri, yükseklik 3.906.833) ve 18 Kasım 2026'dan beri v3.2.8 çalıştırır (yükseklik 4.273.000, öneri 17); 0.10.0 v3.2.4 için oluşturuldu ve imzalama biçimi v3.2.7'ye kadar değişmedi. Testnet v3.2.5 ve
-v3.2.6'yı 26 ve 27 Ekim 2026'da, v3.2.7'yi 6 Kasım'da ve v3.2.8'i 12 Kasım'da uyguladı (hiçbir SDK sürümünde v3.2.7 mesajları için oluşturucu yoktur; bunlar mainnet'te 12 Kasım 2026'dan beri vardır). 0.10.0'ın getirdikleri (hepsi hâlâ 0.14.0'da):
+oluşturucuları yoktu; v3.2.5 ekleri [0.12.0](#whats-new-0120) ile geldi. Mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı (yükseklik 4.164.600, yönetişim önerisi 16; v3.2.6, 4 Kasım'dan beri, yükseklik 4.020.000; öncesinde v3.2.5, 29 Ekim'den beri, yükseklik 3.906.833) 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı (yükseklik 4.273.000, öneri 17) ve 26 Kasım 2026'dan beri v3.2.9 çalıştırır (yükseklik 4.420.000, öneri 18); 0.10.0 v3.2.4 için oluşturuldu ve imzalama biçimi v3.2.7'ye kadar değişmedi. Testnet v3.2.5 ve
+v3.2.6'yı 26 ve 27 Ekim 2026'da, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da ve v3.2.10'u 24 Kasım'da uyguladı (hiçbir SDK sürümünde v3.2.7 mesajları için oluşturucu yoktur; bunlar mainnet'te 12 Kasım 2026'dan beri vardır). 0.10.0'ın getirdikleri (hepsi hâlâ 0.14.0'da):
 
 | Alan | 0.10.0'da |
 | --- | --- |
@@ -201,7 +200,7 @@ artık 0.14.0'dadır.
 ## 0.9.0 neler ekledi {#whats-new-090}
 
 SDK 0.9.0, zincir **v3.2.2** ve **v3.2.3** için istemci sürümüydü (mainnet
-bunları 3.556.788 ve 3.662.051 yüksekliklerinde uyguladı; mainnet v3.2.4'ü 23 Ekim 2026'dan itibaren (yükseklik 3.742.566) çalıştırdı, 29 Ekim'den itibaren v3.2.5'i çalıştırdı, 4 Kasım'dan beri v3.2.6 çalıştırdı, 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı ve 18 Kasım 2026'dan beri v3.2.8 çalıştırır, testnet ise 19 Ekim 2026'dan beri v3.2.4 veya üstünü çalıştırır). İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
+bunları 3.556.788 ve 3.662.051 yüksekliklerinde uyguladı; mainnet v3.2.4'ü 23 Ekim 2026'dan itibaren (yükseklik 3.742.566) çalıştırdı, 29 Ekim'den itibaren v3.2.5'i çalıştırdı, 4 Kasım'dan beri v3.2.6 çalıştırdı, 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı, 18 Kasım'dan itibaren v3.2.8 çalıştırdı ve 26 Kasım 2026'dan beri v3.2.9 çalıştırır, testnet ise 19 Ekim 2026'dan beri v3.2.4 veya üstünü çalıştırır). İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
 değişmedi; dolayısıyla 0.8.1 ve sonrasının imzaladığı v2 hibrit sign-bytes biçimi
 hâlâ doğru olandır. Yenilikler:
 
@@ -234,7 +233,7 @@ sınırlardır ve bazıları bilmediğinizde ücrete mal olur:
 | --- | --- |
 | Sahiplik kanıtı, kapsamlı pencere veya EIP-7702 onayı oluşturucuları yok | `qorechaind tx pqc register-key-v2 … --pqc-key <name>`, `open-evm-window --native-only` / `--allowed-targets` ve `authorize-evm-delegation` / `clear-evm-delegation` komutlarını kullanın (bkz. [EVM yetkilendirme penceresi](/getting-started/first-transaction#evm-window), [EIP-7702 delegasyonları](/architecture/post-quantum-security#eip-7702)) |
 | `status` verilmeden `ensurePqcRegistered` kaydı denetlemeden yayınlıyordu ve farklı bir anahtar kayıtlıyken başarı bildiriyordu | Zaten anahtarı olan bir hesap için ikinci bir kayıt **ücret alındıktan sonra** reddedilir. Önce `GET /qorechain/pqc/v1/account/{address}` adresini okuyun ve `status: { registered: found }` geçin |
-| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Çoğul bir `/accounts/` yolunu veya herkese açık uç noktaların sunmadığı `qor_` ad alanını çağırıyorlardı (HTTP 501, `-32601`). Yukarıdaki tekil REST rotasını okuyun |
+| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Çoğul bir `/accounts/` yolunu veya herkese açık uç noktaların o dönemde sunmadığı `qor_` ad alanını çağırıyorlardı (HTTP 501, `-32601`). Yukarıdaki tekil REST rotasını okuyun |
 | `TxClient` / `bankSend` ile rollup, multilayer ve cross-VM istemcileri yalnızca klasik imzalıyordu | Ağlar bunu anahtarı olan her hesap için reddeder. `signAndBroadcastHybrid` üzerinden gönderin |
 | Blok içinde başarısız olan işlemler codespace'ini yitiriyordu | İşlemi `GET /cosmos/tx/v1beta1/txs/{hash}` adresinden okuyun |
 | 0.8.3'ün dışa aktarılan `VERSION` sabiti `0.8.0` bildiriyordu | Kurulu sürümü `package.json` içinden okuyun |

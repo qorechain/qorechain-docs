@@ -10,7 +10,7 @@ sidebar_position: 7
 Una transacción de Ethereum lleva una firma secp256k1 y nada más, así que no puede llevar la firma post-cuántica (ML-DSA-87) que QoreChain exige a todas las demás transacciones. La **ventana de autorización EVM** cierra esa brecha. La cuenta abre primero una ventana acotada con un mensaje QoreChain Native que **sí** está firmado con su clave post-cuántica, y el carril EVM admite entonces las transacciones normales de la cuenta hechas con MetaMask, ethers.js, Hardhat o Foundry solo mientras la ventana las cubra. Esta página es la referencia completa de cómo se comporta una ventana en la versión **v3.2.8**.
 
 :::note Dónde se ejecuta v3.2.8
-La mainnet **`qorechain-vladi`** ejecuta **v3.2.8** desde el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000); la testnet **`qorechain-diana`** ejecutó v3.2.8 desde el 12 de noviembre de 2026 y ejecuta v3.2.9 desde el 20 de noviembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas; las listas de la consulta marcadas como "v3.2.9" son solo de testnet. Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
+La mainnet **`qorechain-vladi`** ejecuta **v3.2.9** desde el 26 de noviembre de 2026 (propuesta de gobernanza 18, altura 4,420,000); la testnet **`qorechain-diana`** ejecuta **v3.2.10** desde el 24 de noviembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas, al igual que las listas de la consulta marcadas como "v3.2.9". Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
 :::
 
 ## Por qué importa {#why}
@@ -86,7 +86,7 @@ curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_window/<qor1-address>
 
 Una cuenta sin ventana responde HTTP 200 con `found: false`, así que la ruta es segura para consultar de forma periódica. Todos los números son cadenas JSON. Una ventana almacenada puede estar caducada o agotada: `live` indica si todavía admite al menos una transacción más de valor cero a la altura actual.
 
-### Las tres listas de alcance en la consulta (testnet, v3.2.9) {#window-query-lists}
+### Las tres listas de alcance en la consulta (v3.2.9) {#window-query-lists}
 
 Desde v3.2.9 la consulta de la ventana devuelve todo el alcance con el que se abrió la ventana, no solo `allowed_targets`. La respuesta tiene tres campos más, todos listas de cadenas:
 
@@ -96,13 +96,13 @@ Desde v3.2.9 la consulta de la ventana devuelve todo el alcance con el que se ab
 | `staking_validators` | 15 | Los validadores `qorvaloper1...` a los que la ventana permite delegar o redelegar |
 | `ibc_receivers` | 16 | Los destinos `<channel>/<receiver>` a los que puede ir una transferencia IBC de QOR nativo |
 
-Una lista vacía significa que la ventana se abrió sin ninguno, lo que rechaza ese tipo de acción, de modo que puedes leer lo que permite una ventana sin conservar los valores que usaste para abrirla. Esto funciona solo en la testnet: la mainnet ejecuta v3.2.8, cuya consulta de ventana no devuelve estos tres campos. Comprobado el 22 de noviembre de 2026 contra el REST de la testnet: una dirección sin ventana respondió `found: false` con `allowed_targets`, `validators`, `staking_validators` e `ibc_receivers` presentes, todos como listas vacías. No se leyó para esta página una ventana con listas no vacías.
+Una lista vacía significa que la ventana se abrió sin ninguno, lo que rechaza ese tipo de acción, de modo que puedes leer lo que permite una ventana sin conservar los valores que usaste para abrirla. Ambas redes ejecutan una versión que las devuelve: en la mainnet la consulta devolvió `validators`, `staking_validators` e `ibc_receivers` al comprobarlo el 29 de noviembre de 2026. Comprobado el 22 de noviembre de 2026 contra el REST de la testnet: una dirección sin ventana respondió `found: false` con `allowed_targets`, `validators`, `staking_validators` e `ibc_receivers` presentes, todos como listas vacías. No se leyó para esta página una ventana con listas no vacías.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_window/<qor1-address>
 ```
 
-Deberías ver los tres nombres de campo en la respuesta. Si faltan, el nodo al que llegaste es anterior a v3.2.9 (por ejemplo el endpoint de la mainnet).
+Deberías ver los tres nombres de campo en la respuesta. Si faltan, el nodo al que llegaste es anterior a v3.2.9.
 
 ### TypeScript {#typescript}
 
@@ -151,7 +151,7 @@ console.log(w.live, w.remainingBlocks, w.remainingTxs, w.remainingValue);
 await tx.signAndBroadcast([closeEvmWindowMsg(account.address)], "auto");
 ```
 
-`openEvmWindowMsg` comprueba los límites y los formatos de las listas antes de firmar nada, de modo que un error falla en local en vez de costar una transacción rechazada. `MAX_EVM_WINDOW_BLOCKS` y `MAX_EVM_WINDOW_TXS` exportan los límites. La lectura (`fetchEvmWindow`) devuelve los límites, los contadores y el alcance de v3.2.3 (`nativeOnly`, `allowedTargets`); `validators` (direcciones de contrato), `stakingValidators` (`qorvaloper1...`) e `ibcReceivers` (`"<channel>/<receiver>"`) los acepta el constructor desde el SDK 0.14.0, que lleva las listas de v3.2.8; la lectura no las devuelve, ni tampoco la ruta REST de la ventana en v3.2.8 (la testnet las devuelve desde v3.2.9, véase [las tres listas de alcance en la consulta](#window-query-lists)), así que conserva los valores con los que abriste la ventana cuando leas una red con v3.2.8. Fija las tres listas solo en una red que ejecute v3.2.8: un nodo anterior rechaza un mensaje de ventana que las fije. Con un `connectTx` de firma híbrida, la clave post-cuántica ya debe estar registrada.
+`openEvmWindowMsg` comprueba los límites y los formatos de las listas antes de firmar nada, de modo que un error falla en local en vez de costar una transacción rechazada. `MAX_EVM_WINDOW_BLOCKS` y `MAX_EVM_WINDOW_TXS` exportan los límites. La lectura (`fetchEvmWindow`) devuelve los límites, los contadores y el alcance de v3.2.3 (`nativeOnly`, `allowedTargets`); `validators` (direcciones de contrato), `stakingValidators` (`qorvaloper1...`) e `ibcReceivers` (`"<channel>/<receiver>"`) los acepta el constructor desde el SDK 0.14.0, que lleva las listas de v3.2.8; la lectura no las devuelve, ni tampoco la ruta REST de la ventana en v3.2.8 (los nodos las devuelven desde v3.2.9, véase [las tres listas de alcance en la consulta](#window-query-lists)), así que conserva los valores con los que abriste la ventana cuando leas un nodo anterior a v3.2.9. Fija las tres listas solo en una red que ejecute v3.2.8 o posterior: un nodo por debajo de esa versión rechaza un mensaje de ventana que las fije. Con un `connectTx` de firma híbrida, la clave post-cuántica ya debe estar registrada.
 
 ### Probado en la testnet {#tested}
 
@@ -164,7 +164,7 @@ Ejecutado en `qorechain-diana` el 12 de noviembre de 2026 (versión v3.2.8) con 
 | Abrir de nuevo con `nativeOnly: true` | code 0, 187,803 de gas usado. La nueva ventana reemplazó a la anterior: `native_only: true`, un nuevo `opened_height` |
 | Cerrar | code 0, 170,468 de gas usado. Lectura posterior: `found: false` |
 
-Con el SDK 0.14.0 el mismo día, una ventana abierta con `allowedTargets` (una dirección de destino permitida), `stakingValidators` (una dirección de operador de validador) e `ibcReceivers` (un par `channel-0/...`) tuvo éxito con code 0 y 195,233 de gas usado. La lectura REST posterior listó `allowed_targets` y devolvió `found: true`, `live: true`; no devolvió las listas `validators`, `staking_validators` ni `ibc_receivers` en v3.2.8 (desde v3.2.9 en la testnet sí las devuelve, véase [las tres listas de alcance en la consulta](#window-query-lists)), así que en una red con v3.2.8 conserva los valores con los que abriste la ventana.
+Con el SDK 0.14.0 el mismo día, una ventana abierta con `allowedTargets` (una dirección de destino permitida), `stakingValidators` (una dirección de operador de validador) e `ibcReceivers` (un par `channel-0/...`) tuvo éxito con code 0 y 195,233 de gas usado. La lectura REST posterior listó `allowed_targets` y devolvió `found: true`, `live: true`; no devolvió las listas `validators`, `staking_validators` ni `ibc_receivers` en v3.2.8 (desde v3.2.9 sí las devuelve, véase [las tres listas de alcance en la consulta](#window-query-lists)), así que ante un nodo anterior a esa versión conserva los valores con los que abriste la ventana.
 
 `fetchEvmWindow` devolvió los mismos campos en camel case (`openedHeight`, `remainingBlocks`, `nativeOnly`, `allowedTargets`). Abrir y cerrar son transacciones de Cosmos con firma híbrida, de modo que la primera que envía una cuenta necesita que su clave esté registrada antes.
 
@@ -327,7 +327,7 @@ La testnet respondió el 12 de noviembre de 2026 con `tx_max_gas` **30000000** y
 | Ventana `max_txs` | 1,000 | Máximo de transacciones en una ventana |
 | Entradas de lista | 16 por lista | `allowed_targets`, `validators`, `staking_validators`, `ibc_receivers` |
 
-La respuesta también lleva un objeto `limits` con los valores fijados por la gobernanza; lee los `tx_max_gas` y `precompile_input_max_bytes` de nivel superior, que son los valores vigentes. La ruta se sirve desde v3.2.8, que ejecutan ambas redes. La mainnet pública respondió `501 Not Implemented` el 12 de noviembre de 2026, antes de aplicar v3.2.8; el 19 de noviembre de 2026 respondió `200` con `tx_max_gas` `30000000` y `precompile_input_max_bytes` `16384`.
+La respuesta también lleva un objeto `limits` con los valores fijados por la gobernanza; lee los `tx_max_gas` y `precompile_input_max_bytes` de nivel superior, que son los valores vigentes. La ruta se sirve desde v3.2.8, así que ambas redes la sirven. La mainnet pública respondió `501 Not Implemented` el 12 de noviembre de 2026, antes de aplicar v3.2.8; el 19 de noviembre de 2026 respondió `200` con `tx_max_gas` `30000000` y `precompile_input_max_bytes` `16384`.
 
 Una ventana abierta a un precio de gas normal sigue contando la comisión máxima: un límite de gas de 30,000,000 con un tope de comisión de 100 gwei cuenta 3 QOR contra `max_value` por una transacción.
 

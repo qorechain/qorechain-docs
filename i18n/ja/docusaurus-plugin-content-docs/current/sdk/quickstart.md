@@ -98,9 +98,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor`（型付きの `qor_` JSON-RPC 呼び出し）は公開エンドポイントでは使用できません。
-リリース済みのどのノードビルドもその名前空間を提供しておらず、すべての呼び出しが
-`-32601`（メソッドが見つからない）を返します。代わりに REST 経由で読み取ってください。
+`client.qor`（型付きの `qor_` JSON-RPC 呼び出し）は公開メインネットの EVM エンドポイントでは
+動作せず、このエンドポイントは `-32601`（メソッドが見つからない）を返します。2026年11月29日には、
+公開テストネットのエンドポイントはこの名前空間を提供していました。両方のネットワークで動作する必要が
+あるものは REST 経由で読み取ってください。
 [`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace)を参照してください。
 
 ## 4. QOR の送金 {#send-qor}

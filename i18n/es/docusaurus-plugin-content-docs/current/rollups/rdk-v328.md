@@ -11,7 +11,7 @@ La versión v3.2.8 de QoreChain cambia la forma en que se liquidan los rollups. 
 
 :::note Activa en ambas redes
 
-v3.2.8 se ejecuta en la testnet pública `qorechain-diana` desde el 12 de noviembre de 2026 y en la mainnet `qorechain-vladi` desde el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000). Los ejemplos se ejecutaron en la testnet.
+v3.2.8 llegó a la testnet pública `qorechain-diana` el 12 de noviembre de 2026 y a la mainnet `qorechain-vladi` el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000); ambas redes ejecutan ahora versiones posteriores. Los ejemplos se ejecutaron en la testnet.
 
 :::
 

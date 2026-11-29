@@ -14,7 +14,7 @@ Modulul de conturi abstracte este **oprit pe mainnet-ul `qorechain-vladi`** la m
 :::
 
 :::note
-Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`** (activ din 7 iunie 2026), care rulează versiunea de nod **v3.2.8** (aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea de guvernanță 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3,906,833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.9 (din 20 noiembrie 2026; v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
+Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`** (activ din 7 iunie 2026), care rulează versiunea de nod **v3.2.9** (aplicată la înălțimea 4,420,000 pe 26 noiembrie 2026, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3,906,833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.10 (din 24 noiembrie 2026; v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
 :::
 
 :::caution Fiecare tranzacție pe lane-ul Cosmos necesită cosemnătura hibridă post-cuantică
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Legarea unei chei în v3.2.8: exemplu lucrat {#link-example-v328}
 
-Această secțiune parcurge o legare completă pe testnet-ul **`qorechain-diana`**, care rulează v3.2.9 din 20 noiembrie 2026, după v3.2.8 din 12 noiembrie. Mainnet-ul rulează v3.2.8 (din 18 noiembrie 2026), dar modulul său abstract-account era oprit la ultima verificare (27 octombrie 2026), deci nimic din toate acestea nu se aplica acolo la acea verificare. Pe scurt: cheia pe care o legați trebuie să semneze un text scurt prin care arată că este de acord să fie legată, o cheie care poate muta valoare are nevoie de o regulă de cheltuieli pe cont, iar când o cheie legată cheltuiește ulterior, o cheltuială eșuată este raportată în interiorul unei tranzacții reușite.
+Această secțiune parcurge o legare completă pe testnet-ul **`qorechain-diana`**, care rulează v3.2.10 din 24 noiembrie 2026 (parcurgerea datează de la v3.2.8, pe care testnet-ul a rulat-o din 12 noiembrie). Mainnet-ul rulează v3.2.9 (din 26 noiembrie 2026; v3.2.8 din 18 noiembrie), dar modulul său abstract-account era oprit la ultima verificare (27 octombrie 2026), deci nimic din toate acestea nu se aplica acolo la acea verificare. Pe scurt: cheia pe care o legați trebuie să semneze un text scurt prin care arată că este de acord să fie legată, o cheie care poate muta valoare are nevoie de o regulă de cheltuieli pe cont, iar când o cheie legată cheltuiește ulterior, o cheltuială eșuată este raportată în interiorul unei tranzacții reușite.
 
 De ce contează: din v3.2.8, deținătorul cheii participă la legare, deci o cheie poate fi legată doar de cineva care o deține cu adevărat, iar o cheie care poate muta valoare este întotdeauna limitată de o limită pe cont.
 
@@ -489,7 +489,7 @@ Pe mainnet lista de conturi este goală. Testnet-ul listează câteva conturi (p
 
 ### JSON-RPC
 
-> **Încă nu este servit:** niciun build de nod lansat nu servește namespace-ul JSON-RPC `qor_`, deci `qor_getAbstractAccount` returnează `-32601` (metodă negăsită) pe fiecare endpoint public în prezent. Folosiți rutele REST de mai sus sau CLI-ul. Consultați [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nu mainnet:** la 29 noiembrie 2026, endpoint-ul EVM public al testnet-ului servea namespace-ul `qor_`, inclusiv `qor_getAbstractAccount`, iar endpoint-ul EVM public de mainnet a returnat `-32601` (metodă negăsită). Pentru mainnet, folosiți rutele REST de mai sus sau CLI-ul. Consultați [namespace-ul `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ### Exemplu de Răspuns pentru Cont
 

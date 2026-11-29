@@ -17,15 +17,16 @@ SVM RPC エンドポイントを対象とするクライアントファクトリ
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution SVM のトランザクション送信は無効です
-SVM 実行レーンは、トランザクション送信についてネットワーク全体で無効化されており
-（`code 11, "SVM module is disabled"`）、公開 SVM RPC エンドポイントは
-読み取り専用です。読み取り（`getBalance`、`getAccountInfo`、`getSlot`、
-`getSignaturesForAddress`、`getMinimumBalanceForRentExemption`、
-`getLatestBlockhash`）は動作します。SVM 上で送金やプログラムデプロイのフローを
-まだ構築しないでください。以下の構築・署名・送信ヘルパーはクライアントライブラリの
-インターフェースであり、現時点では公開ネットワーク上でトランザクションを成立させることは
-できません。[SVM 開発](/developer-guide/svm-development)を参照してください。
+:::caution メインネットでは閉鎖、テストネットでは開放
+**メインネット**では SVM レーンは閉鎖されています（`GET /qorechain/svm/v1/params` で `enabled` が
+`false`。2026年11月29日に確認）。SVM トランザクションは `code 11, "SVM module is disabled"` で
+拒否されます。**テストネット**ではこのレーンは開放されています。テストネットが Solana 形式の
+トランザクションを受け付ける方法（Solana 鍵があなたの QoreChain アカウントの代わりに動作するために必要な
+ポスト量子の SVM ウィンドウを含みます）は、[テストネットの SVM](/developer-guide/svm-testnet-v329)で
+説明しています。読み取り（`getBalance`、`getAccountInfo`、`getSlot`、`getSignaturesForAddress`、
+`getMinimumBalanceForRentExemption`、`getLatestBlockhash`）は公開 SVM エンドポイントで動作します。
+以下の送信ヘルパーは、このページのためにテストネットのレーンに対して実行していません。
+[SVM 開発](/developer-guide/svm-development)を参照してください。
 :::
 
 ## クライアントの作成
@@ -58,7 +59,7 @@ console.log(svmAddress(keypair)); // base58
 ## SOL の送金
 
 署名なしの送金を（オフラインで）構築します。送信は網羅性のために示していますが、
-SVM トランザクションレーンが無効である間は、公開ネットワークでは成功しません:
+SVM レーンが閉鎖されているメインネットでは成功しません:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

@@ -59,19 +59,20 @@ if (!preflight.safe) {
 lanțului* ca precompilare deterministă (`aiRiskScore` la `0x…0B01`,
 `aiAnomalyCheck` la `0x…0B02`), nu ca serviciu off-chain. Până când aceste
 precompilări sunt activate, helperii de mai sus aruncă eroare pe rețelele
-publice (`returned no data ("0x")`; cele trei precompilări active pe testnet sunt cele PQC și de consens, nu acestea). Vezi [AI pre-flight](/sdk/guides/ai-preflight).
+publice (`returned no data ("0x")`; precompilările active pe testnet nu le includ pe acestea două). Vezi [AI pre-flight](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. Apeluri cross-VM unificate — un cont, trei VM-uri, o singură tranzacție
+## 2. Apeluri cross-VM dintr-o singură interfață SDK
 
-**Apelează un contract pe orice VM și grupează apeluri pe toate cele trei în
-mod atomic.**
+**Construiește apeluri dintr-un VM în altul și grupează mai multe într-o singură tranzacție.**
 
 QoreChain rulează contracte QoreChain Native, EVM și SVM pe același lanț, cu un bridge
-cross-VM nativ. SDK-ul expune o singură interfață pentru a apela oricare dintre
-ele — și pentru a împacheta mai multe apeluri cross-VM într-o singură
-tranzacție atomică, semnată o singură dată.
+cross-VM nativ. SDK-ul expune o singură interfață pentru `MsgCrossVMCall` și poate împacheta
+mai multe astfel de apeluri într-o singură tranzacție, semnată o singură dată. Nu există toate direcțiile:
+pe testnet, cele permise sunt enumerate în
+[Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what), iar pe
+mainnet nu se poate face niciun apel cross-VM.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -86,22 +87,21 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **De ce este diferit:** QoreChain rulează trei VM-uri co-rezidente cu un modul
-de bridge nativ (`crossvm`, plus precompilarea `CrossVMBridge` odată ce este
-activă; nu este activă pe mainnet; testnet-ul o are activă cu o listă de permisiuni, testată cu `eth_call` pe 7 noiembrie 2026), astfel încât o singură interfață SDK poate adresa toate cele trei.
-Lanțurile cu un singur VM nu au nimic echivalent de încapsulat. Astăzi raza de
-acțiune a unui apel este limitată de banda pe care o vizează: `MsgCrossVMCall`
-este oprit pe mainnet, lane-ul SVM este oprit, iar încărcarea și
-instanțierea QoreChain Native sunt cu permisiuni (instanțierea este deschisă pe testnet). Vezi
-[Apeluri cross-VM](/sdk/guides/cross-vm).
+de bridge nativ (`crossvm`, plus precompilarea `CrossVMBridge`, care nu este activă pe mainnet
+și este activă pe testnet cu o listă de permisiuni), astfel încât o singură interfață SDK acoperă
+puntea. Astăzi raza de acțiune a unui apel depinde de rețea, de apelant și de țintă:
+pe mainnet `MsgCrossVMCall` este oprit, lane-ul SVM este închis, iar precompilarea
+nu este activă; pe testnet, urmați [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).
+Încărcarea și instanțierea QoreChain Native sunt cu permisiuni (instanțierea este deschisă pe
+testnet). Vezi [Apeluri cross-VM](/sdk/guides/cross-vm).
 
 ---
 
@@ -151,7 +151,7 @@ explicită: nu există auto-înregistrare la prima tranzacție. Vezi
 
 **O cheie `eth_secp256k1` este o singură identitate de 20 de octeți pe toate
 cele trei benzi.** (SDK 0.6.0, chain v3.1.83.) Banda de tranzacții SVM este
-dezactivată în prezent la nivelul întregii rețele, iar banda EVM necesită o
+închisă pe mainnet și deschisă pe testnet, iar banda EVM necesită o
 [fereastră de autorizare](/sdk/guides/evm#evm-window); soldul comun și maparea
 adreselor se mențin indiferent de aceasta.
 
@@ -163,7 +163,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **De ce este unic:** pe configurațiile multi-VM din altă parte, fiecare runtime

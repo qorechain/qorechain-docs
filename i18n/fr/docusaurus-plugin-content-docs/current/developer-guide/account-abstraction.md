@@ -14,7 +14,7 @@ Le module d'abstraction de compte est **désactivé sur le mainnet `qorechain-vl
 :::
 
 :::note
-Les commandes ci-dessous utilisent le mainnet **`qorechain-vladi`** (en production depuis le 7 juin 2026), qui exécute la version de nœud **v3.2.8** (appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition de gouvernance 17 ; la v3.2.7 a été appliquée à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). Remplacez par `--chain-id qorechain-diana` pour le testnet, qui exécute la v3.2.9 (depuis le 20 novembre 2026 ; v3.2.8 depuis le 12 novembre, v3.2.4 depuis le 19 octobre 2026).
+Les commandes ci-dessous utilisent le mainnet **`qorechain-vladi`** (en production depuis le 7 juin 2026), qui exécute la version de nœud **v3.2.9** (appliquée à la hauteur 4 420 000 le 26 novembre 2026, proposition de gouvernance 18 ; la v3.2.8 a été appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition 17 ; la v3.2.7 a été appliquée à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). Remplacez par `--chain-id qorechain-diana` pour le testnet, qui exécute la v3.2.10 (depuis le 24 novembre 2026 ; v3.2.9 depuis le 20 novembre, v3.2.8 depuis le 12 novembre, v3.2.4 depuis le 19 octobre 2026).
 :::
 
 :::caution Toute transaction sur la voie Cosmos exige la co-signature post-quantique hybride
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Lier une clé en v3.2.8 : exemple détaillé {#link-example-v328}
 
-Cette section décrit pas à pas un lien complet sur le testnet **`qorechain-diana`**, qui exécute la v3.2.9 depuis le 20 novembre 2026, après la v3.2.8 du 12 novembre. Le mainnet exécute aussi la v3.2.8 (depuis le 18 novembre 2026), mais son module de compte abstrait était désactivé lors de la dernière vérification (27 octobre 2026) : rien de tout cela ne s'y appliquait donc à cette vérification. En bref : la clé que vous liez doit signer un court texte pour montrer qu'elle consent à être liée, une clé qui peut déplacer de la valeur a besoin d'une règle de dépense sur le compte, et lorsqu'une clé liée dépense ensuite, une dépense échouée est signalée à l'intérieur d'une transaction réussie.
+Cette section décrit pas à pas un lien complet sur le testnet **`qorechain-diana`**, qui exécute la v3.2.10 depuis le 24 novembre 2026 (le pas à pas date de la v3.2.8, que le testnet a exécutée à partir du 12 novembre). Le mainnet exécute la v3.2.9 (depuis le 26 novembre 2026 ; la v3.2.8 à partir du 18 novembre), mais son module de compte abstrait était désactivé lors de la dernière vérification (27 octobre 2026) : rien de tout cela ne s'y appliquait donc à cette vérification. En bref : la clé que vous liez doit signer un court texte pour montrer qu'elle consent à être liée, une clé qui peut déplacer de la valeur a besoin d'une règle de dépense sur le compte, et lorsqu'une clé liée dépense ensuite, une dépense échouée est signalée à l'intérieur d'une transaction réussie.
 
 Pourquoi c'est important : à partir de la v3.2.8, le détenteur de la clé participe au lien ; une clé ne peut donc être liée que par quelqu'un qui la détient réellement, et une clé qui peut déplacer de la valeur est toujours bornée par une limite sur le compte.
 
@@ -489,7 +489,7 @@ Sur le mainnet, la liste des comptes est vide. Le testnet liste quelques comptes
 
 ### JSON-RPC
 
-> **Pas encore servi :** aucune version publiée du nœud ne sert l'espace de noms JSON-RPC `qor_`, donc `qor_getAbstractAccount` renvoie `-32601` (méthode introuvable) sur tous les points d'accès publics aujourd'hui. Utilisez les routes REST ci-dessus ou la CLI. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, pas le mainnet :** le 29 novembre 2026, le point d'accès EVM public du testnet servait l'espace de noms `qor_`, y compris `qor_getAbstractAccount`, et le point d'accès EVM public du mainnet renvoyait `-32601` (méthode introuvable). Pour le mainnet, utilisez les routes REST ci-dessus ou la CLI. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ### Exemple de réponse de compte
 

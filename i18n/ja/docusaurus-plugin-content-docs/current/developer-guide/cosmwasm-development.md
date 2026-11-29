@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChainは**QoreChain Native**スマートコントラクトをサポートしています。QoreChain Nativeは、QoreChainが自身の**CosmWasm**ランタイムにつけた名称で、開発者は標準のCosmWasmライブラリ（`cosmwasm-std`）を使ってRustで安全かつサンドボックス化されたプログラムを記述し、WebAssemblyへコンパイルします。QoreChain Nativeコントラクトは、QoreChainのトリプルVMアーキテクチャの中でEVMおよびSVMプログラムと並行して実行されます。
 
 :::note
-以下のコマンドは、2026年6月7日から稼働しているメインネット**`qorechain-vladi`**（2026年11月18日からノードリリース**v3.2.8**を実行。ガバナンス提案17、高さ4,273,000。2026年11月12日からv3.2.7、2026年11月4日からv3.2.6、2026年10月29日からv3.2.5、2026年10月23日からv3.2.4）を対象としています。テストネット（v3.2.9を実行、2026年11月20日から。v3.2.8は11月12日から、v3.2.4は2026年10月19日から）の場合は `--chain-id qorechain-diana` に置き換えてください。
+以下のコマンドは、2026年6月7日から稼働しているメインネット<strong>`qorechain-vladi`</strong>（2026年11月26日からノードリリース**v3.2.9**を実行。ガバナンス提案18、高さ4,420,000。2026年11月18日からv3.2.8、2026年11月12日からv3.2.7、2026年11月4日からv3.2.6、2026年10月29日からv3.2.5、2026年10月23日からv3.2.4）を対象としています。テストネット（v3.2.10を実行、2026年11月24日から。v3.2.9は11月20日から、v3.2.8は11月12日から、v3.2.4は2026年10月19日から）の場合は `--chain-id qorechain-diana` に置き換えてください。
 :::
 
 :::caution コードのアップロードとインスタンス化にはメインネットで明示的な権限が必要です。テストネットは異なります
@@ -222,10 +222,10 @@ pub fn query(
 
 ## クロスVM呼び出し
 
-クロスVM呼び出しは、`x/crossvm` モジュールを通じて `MsgCrossVMCall` トランザクションとして送信されます。メッセージのライフサイクルについては、[クロスVM相互運用性](/developer-guide/cross-vm-interoperability)を参照してください。QoreChain NativeコントラクトにはクロスVM呼び出しを開始するためのコントラクト側のバインディングがありません（コントラクトが発行できるカスタムの `QoreChainMsg` メッセージは存在しません）。そのため、コントラクトは自身の `execute` エントリーポイントの内部からEVMまたはSVMのコントラクトを呼び出すことはできません。v3.2.3 以降、呼び出し元自身のレーンへの呼び出しは拒否され、失敗したキュー内の呼び出しは副作用を一切残しません。
+QoreChain Native コントラクトは、自身を送信者とする `MsgCrossVMCall` チェーンメッセージをディスパッチすることで、<strong>EVM</strong> を同期（デフォルト）またはキュー経由で呼び出せます。[QoreChain Native コントラクトから EVM コントラクトへ](/developer-guide/cross-vm-reference#wasm-to-evm)を参照してください。このための専用のコントラクト側バインディングはありません（コントラクトが発行できるカスタムの `QoreChainMsg` メッセージは存在しません）。QoreChain Native コントラクトは <strong>SVM を呼び出せません</strong>。v3.2.3 以降、呼び出し元自身のレーンへの呼び出しは拒否され、失敗したキュー内の呼び出しは副作用を一切残しません。`0x0901` ブリッジを通じて到達されたコントラクト自身は、EVM を呼び戻せません。すべての方向については、[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。
 
-:::caution クロスVM呼び出しは現在メインネットで無効化されています
-`MsgCrossVMCall` はメインネットのサーキットブレーカーのリストに含まれており（`qorechaind query circuit disabled-list`）、SVMレーンも両ネットワークで無効化されています。そのため、現時点ではクロスVMのパスを通常のトランザクションで利用することはできません。
+:::caution クロスVM呼び出しはメインネットで無効化されています
+`MsgCrossVMCall` はメインネットのサーキットブレーカーのリストに含まれており（`qorechaind query circuit disabled-list`）、SVMレーンもそこではオフのため、メインネットではクロスVM呼び出しを行うことはできません（2026年11月29日に確認）。テストネットでは呼び出しメッセージは有効です。
 :::
 
 ---
@@ -274,6 +274,6 @@ qorechaind tx wasm migrate <contract-addr> <new-code-id> \
 
 ## 次のステップ
 
-* [クロスVM相互運用性](/developer-guide/cross-vm-interoperability) — QoreChain NativeからEVMおよびSVMコントラクトを呼び出す
+* [クロスVM相互運用性](/developer-guide/cross-vm-interoperability#who-can-call-what)：QoreChain Native から EVM への呼び出しを含め、どのクロスVM呼び出しが存在するか
 * [SVM開発](/developer-guide/svm-development) — QoreChain上にBPFプログラムをデプロイする
-* [EVMプリコンパイル](/developer-guide/evm-precompiles) — Solidityプリコンパイルのリファレンス（メインネットで有効なものはなく、テストネットでは3つが有効です）
+* [EVMプリコンパイル](/developer-guide/evm-precompiles) — Solidityプリコンパイルのリファレンス（メインネットで有効なものはなく、テストネットの有効リストには4つあります）

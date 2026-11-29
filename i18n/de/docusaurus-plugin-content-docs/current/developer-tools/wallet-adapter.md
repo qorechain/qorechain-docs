@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-Die Reihenfolge ist wichtig: Öffnen Sie das Fenster, lesen Sie dann die EVM-Nonce, und signieren Sie dann die EVM-Transaktion, denn das Öffnen eines Fensters erhöht die Sequenz des Kontos, die zugleich seine EVM-Nonce ist. Ab 0.6.0 nimmt `openEvmWindowMsg` auch den Umfang des Fensters entgegen: `nativeOnly`, `allowedTargets` und, in einem Netzwerk mit Chain v3.2.8, `validators`, `stakingValidators` und `ibcReceivers`. Hintergrund: [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window) und [Ihre erste Transaktion](/getting-started/first-transaction#evm-window).
+Die Reihenfolge ist wichtig: Öffnen Sie das Fenster, lesen Sie dann die EVM-Nonce, und signieren Sie dann die EVM-Transaktion, denn das Öffnen eines Fensters erhöht die Sequenz des Kontos, die zugleich seine EVM-Nonce ist. Ab 0.6.0 nimmt `openEvmWindowMsg` auch den Umfang des Fensters entgegen: `nativeOnly`, `allowedTargets` und, in einem Netzwerk mit Chain v3.2.8 oder neuer, `validators`, `stakingValidators` und `ibcReceivers`. Hintergrund: [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window) und [Ihre erste Transaktion](/getting-started/first-transaction#evm-window).
 
 ### Weitere Einstiegspunkte
 
@@ -167,7 +167,7 @@ Die Reihenfolge ist wichtig: Öffnen Sie das Fenster, lesen Sie dann die EVM-Non
 
 ## Was 0.6.0 ändert {#whats-new-060}
 
-0.6.0 (12. November 2026) bringt Unterstützung für Chain v3.2.8 (das Testnet läuft seit dem 12. November 2026 mit ihr, das Mainnet seit dem 18. November 2026). Die neuen Regeln gelten in einem Netzwerk, sobald es v3.2.8 betreibt, was jetzt beide Netzwerke tun (das Testnet läuft seit dem 20. November 2026 mit v3.2.9, wogegen wallet-adapter 0.6.0 nicht geschrieben wurde).
+0.6.0 (12. November 2026) bringt Unterstützung für Chain v3.2.8 (das Testnet läuft seit dem 12. November 2026 mit ihr, das Mainnet seit dem 18. November 2026). Die neuen Regeln gelten in einem Netzwerk, sobald es v3.2.8 betreibt, was jetzt beide Netzwerke tun (beide führen heute spätere Releases aus, das Mainnet v3.2.9 und das Testnet v3.2.10, gegen die wallet-adapter 0.6.0 nicht geschrieben wurde).
 
 **Inkompatible Änderungen.**
 
@@ -243,7 +243,7 @@ Quellcode: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qo
 - **Es signiert; es sendet nicht, registriert keine Schlüssel und öffnet keine Fenster.** Es gibt keine Funktion, die den ML-DSA-87-Schlüssel registriert, und nichts öffnet für Sie ein EVM-Fenster.
 - **Besitznachweis.** Vor 0.6.0 trug eine mit diesem Paket erstellte Schlüsselregistrierung keinen. Ab 0.6.0 verlangen die Verknüpfungsfunktionen einen (siehe [Was 0.6.0 ändert](#whats-new-060)); die Chain lehnt eine Verknüpfung ohne ihn ab, sobald sie v3.2.8 betreibt, und verifiziert den Nachweis, wenn einer vorhanden ist, in früheren Netzwerken ([Besitznachweis](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` ist zurückgezogen** (0.3.0) und wirft immer einen Fehler. Konten, die damit einen Schlüssel registriert haben, sollten ihn mit `rotateFromLegacyWalletKey` rotieren.
-- **Umfang des Fensters.** Vor 0.6.0 hatte `openEvmWindowMsg` keine Scope-Felder; die Felder `validators`, `stakingValidators` und `ibcReceivers` wirken nur in einem Netzwerk mit Chain v3.2.8.
+- **Umfang des Fensters.** Vor 0.6.0 hatte `openEvmWindowMsg` keine Scope-Felder; die Felder `validators`, `stakingValidators` und `ibcReceivers` wirken nur in einem Netzwerk mit Chain v3.2.8 oder neuer.
 - **`qoreChainInfo` verwendet standardmäßig das Testnet.** Übergeben Sie für das Mainnet immer `chainId`.
 - **Authenticator-Nonces.** Bisher stellt keine Abfrage die Authenticator-Sequenz des verknüpften Schlüssels bereit, Sie müssen sie also selbst nachführen; die Chain antwortet mit `abstractaccount` Code 11, wenn der Wert falsch ist. Das Authenticator-Modul ist im Testnet aktiviert und im Mainnet abgeschaltet (siehe die [SDK-Übersicht](/sdk/overview)).
 - **cosmjs-0.32-Peers.** Das SDK verwendet cosmjs 0.39; beide in einem Projekt zu installieren ergibt einen `ERESOLVE`-Fehler, halten Sie sie also getrennt oder übergeben Sie `--legacy-peer-deps`.

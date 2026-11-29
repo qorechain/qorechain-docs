@@ -77,10 +77,11 @@ EthereumのHDパス`m/44'/60'/0'/0/{index}`上に1つの`eth_secp256k1`鍵を導
 | EVM | `0x` + EIP-55混在ケースチェックサム16進 |
 | SVM | 20バイトを12個のゼロバイトで右パディングした(32バイト)base58 |
 
-3つのレーンの**いずれか**への入金は**1つの**残高に反映され、その1つの鍵がすべての
-レーンでの署名者になります(EVMレーンでは[認可ウィンドウ](/sdk/guides/evm#evm-window)の
-内側で。SVMのトランザクションレーンは現在ネットワーク全体で無効化されているため、
-SVMは現時点では読み取り専用です)。
+3つのレーンの**いずれか**への入金は**1つの**残高に反映され、その1つの鍵が
+Native レーンと EVM レーンでの署名者になります(EVMレーンでは[認可ウィンドウ](/sdk/guides/evm#evm-window)の
+内側で)。SVMレーンはメインネットでは閉鎖されているため、そこではSVMは読み取り専用です。
+テストネットでは開放されており、Solana(ed25519)鍵がアカウントの代わりに動作できるのは
+[SVM ウィンドウ](/developer-guide/svm-testnet-v329#window)の内側のみです:
 
 ```ts
 import {
@@ -288,7 +289,7 @@ const ok = pqcVerify(keypair.publicKey, message, signature);
 ポスト量子部分は、トランザクションの`PQCHybridSignature`拡張として運ばれます。
 
 :::caution Nativeパスではハイブリッド署名が必須です
-チェーンバージョン**v3.2.0**(メインネットもテストネットもv3.2.8で稼働)以降、
+チェーンバージョン**v3.2.0**(メインネットはv3.2.9、テストネットはv3.2.10で稼働)以降、
 ネットワークのデフォルトは`hybrid_signature_mode = required`、
 `allow_classical_fallback = false`です。`buildHybridTx` / `signAndBroadcastHybrid`
 (`rest`を渡す)によるハイブリッド署名 — または統一eth-nativeアカウント向けの

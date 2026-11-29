@@ -91,10 +91,11 @@ die auf drei Arten dargestellt wird:
 | SVM | base58 der 20 Bytes, rechts aufgefüllt mit 12 Null-Bytes (32 Bytes) |
 
 Eine Einzahlung auf **eine beliebige** der drei Lanes landet in **einem**
-Guthaben, und der eine Schlüssel ist auf jeder Lane der Signer (auf der
-EVM-Lane innerhalb eines [Autorisierungsfensters](/sdk/guides/evm#evm-window);
-die SVM-Transaktions-Lane ist derzeit netzwerkweit deaktiviert, SVM ist heute
-also nur lesbar):
+Guthaben, und der eine Schlüssel ist auf der Native- und der EVM-Lane der Signer (auf der
+EVM-Lane innerhalb eines [Autorisierungsfensters](/sdk/guides/evm#evm-window)).
+Die SVM-Lane ist im Mainnet geschlossen, SVM ist dort also nur lesbar; im Testnet ist
+sie offen, und ein Solana-Schlüssel (ed25519) handelt für das Konto nur innerhalb
+eines [SVM-Fensters](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -315,7 +316,7 @@ gültig bleibt und gleichzeitig Post-Quanten-Schutz erhält. Der Post-Quanten-
 Teil wird als `PQCHybridSignature`-Erweiterung an der Transaktion mitgeführt.
 
 :::caution Hybrid-Signierung ist auf dem Native-Pfad erforderlich
-Ab Chain-Version **v3.2.0** (Mainnet und Testnet laufen auf v3.2.8) ist die
+Ab Chain-Version **v3.2.0** (das Mainnet läuft mit v3.2.9 und das Testnet mit v3.2.10) ist die
 Netzwerk-Voreinstellung `hybrid_signature_mode = required` mit
 `allow_classical_fallback = false`. Hybrid-Signierung über `buildHybridTx` /
 `signAndBroadcastHybrid` (übergeben Sie `rest`) oder `signHybridEth` /

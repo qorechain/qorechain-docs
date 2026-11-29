@@ -63,7 +63,7 @@ Alphabetische Referenz der Begriffe, Abkürzungen und Akronyme, die in der gesam
 
 **QCAI** — QoreChain Artificial Intelligence. Der Oberbegriff für QoreChains KI-Subsystem, einschließlich der On-Chain-Heuristik-Engine (`x/ai`-Modul) und des Off-Chain-QCAI-Sidecars, der erweiterte Inferenzfähigkeiten bereitstellt.
 
-**QoreChain Native** — QoreChains Name für seine CosmWasm-Smart-Contract-Laufzeit: Contracts werden in Rust gegen die standardmäßigen CosmWasm-Bibliotheken geschrieben und zu WebAssembly kompiliert. Sie ist eine der drei Laufzeiten (EVM, QoreChain Native, SVM). Das normale Hochladen und Instanziieren von Contracts ist derzeit in beiden Netzwerken geschlossen (siehe [QoreChain Native-Entwicklung](/developer-guide/cosmwasm-development)).
+**QoreChain Native** — QoreChains Name für seine CosmWasm-Smart-Contract-Laufzeit: Contracts werden in Rust gegen die standardmäßigen CosmWasm-Bibliotheken geschrieben und zu WebAssembly kompiliert. Sie ist eine der drei Laufzeiten (EVM, QoreChain Native, SVM). Das Hochladen von Contracts ist für normale Konten in beiden Netzwerken geschlossen (im Testnet läuft es über die Governance); die Instanziierung ist im Mainnet geschlossen und im Testnet offen (siehe [QoreChain Native-Entwicklung](/developer-guide/cosmwasm-development)).
 
 **QCB** — QoreChain Bridge. QoreChains natives Bridge-Protokoll zur Verbindung mit Nicht-IBC-Chains (z. B. Ethereum, Bitcoin, Solana, Avalanche). QCB verwendet einen Validator-Attestierungsschwellenwert (7 von 10 ML-DSA-87-Signaturen) für die Cross-Chain-Attestierung. Siehe [Bridge-Architektur](/architecture/bridge-architecture).
 

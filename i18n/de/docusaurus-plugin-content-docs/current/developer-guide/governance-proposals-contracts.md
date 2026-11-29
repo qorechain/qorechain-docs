@@ -175,7 +175,7 @@ Sie sollten Ihre Vertragsadresse `qor1...`, eine Historie mit **einem** Eintrag 
 }
 ```
 
-Die Zahlen oben sind die am 22. November 2026 gelesenen Werte; verwenden Sie die, die Sie live lesen, nicht diese. Vorschlag 40 ließ `wasm_congestion_factor_micro` weg, ein Feld, das die Live-Antwort ebenfalls zeigt; folgen Sie der Live-Antwort und der Vorlage von Vorschlag 40 und vergleichen Sie das Ergebnis nach der Abstimmung mit der Tabelle in der [Cross-VM-Referenz](/developer-guide/cross-vm-reference#params).
+Die Zahlen oben sind die am 22. November 2026 gelesenen Werte; verwenden Sie die, die Sie live lesen, nicht diese, einschließlich aller Felder, die die Live-Antwort zeigt und diese Vorlage nicht. Vorschlag 40 ließ `wasm_congestion_factor_micro` weg, ein Feld, das die Live-Antwort ebenfalls zeigt; folgen Sie der Live-Antwort und der Vorlage von Vorschlag 40 und vergleichen Sie das Ergebnis nach der Abstimmung mit der Tabelle in der [Cross-VM-Referenz](/developer-guide/cross-vm-reference#params).
 
 ### Pins: was `code_id` und `history_len` bedeuten {#pins}
 
@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Sie sollten in der ersten Antwort `code_id` als Ihre und `admin` leer sehen, und in der zweiten Ihr Ziel `cosmwasm:qor1...` mit seinem Pin (`code_id`, `history_len` von `"1"`). Am 22. November 2026 enthielt die Liste vier Ziele; das vierte war `qday-receipts` unter `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, gepinnt auf Code 865.
+Sie sollten in der ersten Antwort `code_id` als Ihre und `admin` leer sehen, und in der zweiten Ihr Ziel `cosmwasm:qor1...` mit seinem Pin (`code_id`, `history_len` von `"1"`). Am 22. November 2026 enthielt die Liste vier Ziele (seitdem hat sie sich geändert: Am 29. November 2026 enthielt sie fünf `cosmwasm:`-Einträge und einen `svm:`-Eintrag, lesen Sie sie daher live); das vierte am 22. November war `qday-receipts` unter `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, gepinnt auf Code 865.
 
 ## Schritt 8: Aus einem EVM-Vertrag aufrufen {#call}
 

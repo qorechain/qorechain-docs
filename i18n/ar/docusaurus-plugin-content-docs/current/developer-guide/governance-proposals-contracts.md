@@ -175,7 +175,7 @@ curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params
 }
 ```
 
-الأرقام أعلاه هي القيم المقروءة في 22 نوفمبر 2026؛ فاستخدم ما تقرؤه حيًّا لا هذه. وقد ترك المقترح 40 الحقل `wasm_congestion_factor_micro`، وهو حقل يظهره الجواب الحي أيضًا؛ فاتبع الجواب الحي وقالب المقترح 40 وقارن النتيجة بالجدول في [مرجع الأنوية الافتراضية](/developer-guide/cross-vm-reference#params) بعد التصويت.
+الأرقام أعلاه هي القيم المقروءة في 22 نوفمبر 2026؛ فاستخدم ما تقرؤه حيًّا لا هذه، بما في ذلك أي حقل يظهره الجواب الحي ولا يظهره هذا القالب. وقد ترك المقترح 40 الحقل `wasm_congestion_factor_micro`، وهو حقل يظهره الجواب الحي أيضًا؛ فاتبع الجواب الحي وقالب المقترح 40 وقارن النتيجة بالجدول في [مرجع الأنوية الافتراضية](/developer-guide/cross-vm-reference#params) بعد التصويت.
 
 ### التثبيتات: ماذا يعني `code_id` و`history_len` {#pins}
 
@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-يجب أن ترى `code_id` الخاص بك و`admin` فارغًا في الجواب الأول، وهدفك `cosmwasm:qor1...` مع تثبيته (`code_id`، و`history_len` بقيمة `"1"`) في الثاني. وفي 22 نوفمبر 2026 كانت القائمة تحوي أربعة أهداف؛ والرابع هو `qday-receipts` عند `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`، مثبَّتًا على الشيفرة 865.
+يجب أن ترى `code_id` الخاص بك و`admin` فارغًا في الجواب الأول، وهدفك `cosmwasm:qor1...` مع تثبيته (`code_id`، و`history_len` بقيمة `"1"`) في الثاني. وفي 22 نوفمبر 2026 كانت القائمة تحوي أربعة أهداف (وقد تغيرت منذئذ: ففي 29 نوفمبر 2026 كانت تضم خمسة مدخلات `cosmwasm:` ومدخل `svm:` واحدًا، لذا اقرأها حيّة)؛ والرابع في 22 نوفمبر كان `qday-receipts` عند `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`، مثبَّتًا على الشيفرة 865.
 
 ## الخطوة 8: استدعِه من عقد EVM {#call}
 

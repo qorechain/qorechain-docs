@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # Node Operators: v3.2.8 Checklist
 
-Release **v3.2.8** is running on both networks: the testnet `qorechain-diana` since 12 November 2026 (height 9,929,500) and the mainnet `qorechain-vladi` since 18 November 2026 (height 4,273,000, governance proposal 17). Mainnet had run v3.2.7 since 12 November 2026 (height 4,164,600, governance proposal 16). Everything in this page applies to a mainnet node as well; the examples use the testnet endpoints unless they say otherwise.
+:::note The networks run newer releases
+Mainnet `qorechain-vladi` runs **v3.2.9** since 26 November 2026 (height 4,420,000, governance proposal 18) and the testnet `qorechain-diana` runs **v3.2.10** since 24 November 2026 (height 10,654,800). A node joining now installs the release the [manifest](#manifest) names: v3.2.9 on mainnet, v3.2.10 on the testnet. The settings on this page were introduced by v3.2.8.
+:::
+
+Release **v3.2.8** reached the testnet `qorechain-diana` on 12 November 2026 (height 9,929,500) and the mainnet `qorechain-vladi` on 18 November 2026 (height 4,273,000, governance proposal 17). Mainnet had run v3.2.7 since 12 November 2026 (height 4,164,600, governance proposal 16). Everything in this page applies to a mainnet node as well; the examples use the testnet endpoints unless they say otherwise.
 
 This page is the short list of what a node operator checks and changes for v3.2.8: the shared libraries in the bundle, the contract runtime settings, the new `app.toml` defaults, one new REST route and the steps to upgrade a node that is still on v3.2.7. For the full node guide, see [Running a Node](/developer-guide/running-a-node).
 
@@ -15,7 +19,7 @@ This page is the short list of what a node operator checks and changes for v3.2.
 
 ## 1. Copy the whole `lib/` folder {#lib-folder}
 
-The release bundle contains `qorechaind` and a `lib/` folder with four shared libraries:
+From v3.2.8 the release bundle contains `qorechaind` and a `lib/` folder. The v3.2.8 bundle has four shared libraries:
 
 | Library | Role |
 | --- | --- |
@@ -27,7 +31,8 @@ The release bundle contains `qorechaind` and a `lib/` folder with four shared li
 Copy the **whole folder**, not individual files. A `COPY lib/ ...` line in a Dockerfile or a `cp -r lib/* ...` on a bare-metal host keeps working when a later release adds a library; a list of named files does not.
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# mainnet bundle; on the testnet use the bundle its manifest names
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ This setting only changes what your own node answers for contract queries; it do
 
 ## 6. New route: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8 adds a read-only route for the SVM module parameters. It is served by nodes on v3.2.8 (both networks) and answers HTTP `501` on a node that runs an older release. On 19 November 2026 the public mainnet answered `200` with `enabled` `false`: the SVM lane stays off on mainnet.
+v3.2.8 adds a read-only route for the SVM module parameters. It is served by nodes on v3.2.8 and later (so by both networks) and answers HTTP `501` on a node that runs an older release. On 29 November 2026 the mainnet parameters showed `enabled` `false`: the SVM lane is off on mainnet. On the testnet it is open.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ Answer from the testnet on 12 November 2026:
 
 | Field | Meaning |
 | --- | --- |
-| `enabled` | Whether the SVM transaction lane is open. `false` on the testnet since the upgrade, so SVM writes are refused until governance opens it again |
+| `enabled` | Whether the SVM transaction lane is open. The 12 November answer above shows `false`, read before governance proposal 37 reopened the lane on the testnet. It is open on the testnet and closed on mainnet |
 | `max_program_size`, `max_account_data_size` | Size limits in bytes (10,485,760 each) |
 | `compute_budget_max` | Largest compute budget a transaction can request (1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | Storage price inputs |
@@ -109,13 +114,23 @@ The manifest is the source of truth for which binary to install:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-On 12 November 2026 it answered `version` `3.2.8`, `minCompatible` `3.2.8`, `upgradeType` `height`, `upgradeHeight` `9929500` and the binary `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`. Check that `version` equals `minCompatible` before trusting `binary.url`, and verify the archive against the `sha256` in the same file. The mainnet manifest is at `https://download.qore.host/mainnet/latest.json`. Read on 19 November 2026 it named `version` `3.2.8`, `minCompatible` `3.2.7`, `upgradeHeight` `4273000` and the binary `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`); on mainnet `minCompatible` is lower than `version`, so compare both against the release you installed.
+Read on 29 November 2026, the two manifests named:
+
+| Field | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version` and `minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| Bundle | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| Size in bytes | 111,890,694 | 111,751,202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+The live manifest is the source of truth. Check `version` against `minCompatible` before trusting `binary.url`, and verify the archive against the `sha256` in the same file.
 
 ## 8. Upgrade a node that is still on v3.2.7 {#upgrade-from-v327}
 
-The upgrade height has passed on both networks (testnet 9,929,500; mainnet 4,273,000), so a node still on v3.2.7 stops at that height with `UPGRADE "v3.2.8" NEEDED`. Its state is kept and it does not need to resync.
+The v3.2.8 upgrade height has passed on both networks (testnet 9,929,500; mainnet 4,273,000), so a node still on v3.2.7 stops at that height with `UPGRADE "v3.2.8" NEEDED`. Its state is kept. The manifest now names a newer release, so a node this far behind has further upgrade heights to cross after v3.2.8: testnet v3.2.9 at 10,424,000 and v3.2.10 at 10,654,800; mainnet v3.2.9 at 4,420,000 (see [Upgrades](/developer-guide/running-a-node#upgrades)). The steps for the v3.2.8 height are:
 
-1. Download the archive named in the manifest and verify its SHA-256.
+1. Get the v3.2.8 archive and verify its SHA-256 (the mainnet bundle was `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599 bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Stop the node.
 3. Replace `qorechaind` and copy the whole `lib/` folder ([step 1](#lib-folder)).
 4. Check `[wasm] memory_cache_size` ([step 2](#memory-cache)) and decide on `simulation_gas_limit`, the JSON-RPC namespaces and `query_gas_limit` ([steps 4 and 5](#app-toml-defaults)).
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-A new node joining either network starts from the v3.2.8 binary directly; see [Connecting to Testnet](/getting-started/connecting-to-testnet) for state sync and peers, and [Running a Node](/developer-guide/running-a-node#upgrades) for the upgrade history.
+A new node does not need these steps: it starts from the release its network's manifest names (v3.2.9 on mainnet, v3.2.10 on the testnet); see [Connecting to Testnet](/getting-started/connecting-to-testnet) for state sync and peers, and [Running a Node](/developer-guide/running-a-node#upgrades) for the upgrade history.
 
 ## Limits and errors
 
@@ -137,7 +152,7 @@ A new node joining either network starts from the v3.2.8 binary directly; see [C
 | Start-up error about a missing shared library | `lib/` was not copied whole, or the loader does not point at it | Section 1 |
 | Warning that `memory_cache_size` was raised | The configured value is below 256 MiB | Set 256 or more |
 | Warning about the contract directory | Contract code is still in the old location | Move it to `<home>/wasm` when convenient |
-| `501` from `/qorechain/svm/v1/params` | The node is not on v3.2.8 | Upgrade the node ([section 8](#upgrade-from-v327)) |
+| `501` from `/qorechain/svm/v1/params` | The node is older than v3.2.8 | Upgrade the node ([section 8](#upgrade-from-v327)) |
 
 ## Related pages
 

@@ -19,7 +19,7 @@ The current release is **0.2.0** (published 10 and 11 November 2026). It is publ
 |---|---|
 | **Native** (Cosmos SDK) | Hybrid signing and verification. The network requires the ML-DSA-87 signature by default. |
 | **EVM** | Authorization window only: the account registers an ML-DSA-87 key and opens a bounded authorization window from the native lane. Ethereum transactions themselves carry no ML-DSA-87 signature. |
-| **SVM** | Not open on the network yet (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Not supported (`LANE_NOT_AVAILABLE`). On the network the SVM lane is closed on mainnet and open on the testnet. |
 
 Hybrid EVM signing needs per-lane PQC support in the network first. See [EVM wallets: authorization window](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ API reference: in a clone of the repository, run `pnpm -C packages/ts docs` (Typ
 ## Scope and limits {#scope}
 
 - QoreSign signs locally. It does not hold keys for you, does not do threshold or MPC signing, and does not sign on hardware wallets.
-- There is no hybrid EVM signature: `assertHybridLane("evm")` throws `LANE_NOT_AVAILABLE`. EVM accounts use the authorization window instead. SVM transactions are not open.
+- There is no hybrid EVM signature: `assertHybridLane("evm")` throws `LANE_NOT_AVAILABLE`. EVM accounts use the authorization window instead. QoreSign does not sign SVM transactions; the SVM lane is closed on mainnet and open on the testnet.
 - Rust, Swift, Kotlin and Python have no network code. Fetching account numbers, simulating and broadcasting stay in your app, or use the TypeScript or Go helpers.
 - `inspectTransaction` and `fetchEvmWindow` exist in TypeScript only. `inspectTransaction` checks the layer against the key the signer has registered now, so after a key rotation an older transaction reports `verified: false`.
 - The canonical derivation needs the mnemonic. Wallets without it (hardware-held keys) generate a random key (`pqKeyFromSeed`) or use the HD draft, and register that key. The mnemonic must be in canonical form (lowercase, single spaces); other spellings are refused, not normalised.

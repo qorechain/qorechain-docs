@@ -56,18 +56,21 @@ if (!preflight.safe) {
 deterministic precompile (`aiRiskScore` at `0x…0B01`, `aiAnomalyCheck` at
 `0x…0B02`), not as an off-chain service. Until those precompiles are activated, the
 helpers above throw on the public networks (`returned no data ("0x")`; the testnet's
-three active precompiles are the PQC and consensus ones, not these). See
+active precompiles do not include these two). See
 [AI pre-flight](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. Unified cross-VM calls — one account, three VMs, one transaction
+## 2. Cross-VM calls from one SDK interface
 
-**Call a contract on any VM, and batch calls across all three atomically.**
+**Build calls from one VM into another, and batch several into one transaction.**
 
 QoreChain runs QoreChain Native, EVM, and SVM contracts on the same chain with a native
-cross-VM bridge. The SDK exposes one interface to call any of them — and to pack
-several cross-VM calls into a single, atomic transaction signed once.
+cross-VM bridge. The SDK exposes one interface for `MsgCrossVMCall` and can pack
+several such calls into a single transaction signed once. Not every direction exists:
+on the testnet the allowed ones are listed in
+[Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what), and on
+mainnet no cross-VM call can be made.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -82,20 +85,21 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **Why it's different:** QoreChain runs three co-resident VMs with a native bridge
-module (`crossvm`, plus the `CrossVMBridge` precompile once it is active; it is not active on mainnet; the testnet has it active with an allowlist, tested with `eth_call` on 7 November 2026), so one
-SDK interface can address all three. Single-VM chains have nothing equivalent to
-wrap. Today the reach of a call is limited by the lane it targets: `MsgCrossVMCall`
-is switched off on mainnet, the SVM lane is off, and QoreChain Native upload and
-instantiate are permissioned (instantiate is open on the testnet). See [Cross-VM calls](/sdk/guides/cross-vm).
+module (`crossvm`, plus the `CrossVMBridge` precompile, which is not active on mainnet
+and is active on the testnet with an allowlist), so one SDK interface covers the
+bridge. Today the reach of a call depends on the network, the caller and the target:
+on mainnet `MsgCrossVMCall` is switched off, the SVM lane is closed and the precompile
+is not active; on the testnet follow [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
+QoreChain Native upload and instantiate are permissioned (instantiate is open on the
+testnet). See [Cross-VM calls](/sdk/guides/cross-vm).
 
 ---
 
@@ -143,8 +147,8 @@ auto-registration on the first transaction. See
 ## 4. Unified eth-native accounts — one key, three addresses, one balance
 
 **One `eth_secp256k1` key is one 20-byte identity on all three lanes.** (SDK
-0.6.0, chain v3.1.83.) The SVM transaction lane is disabled network-wide today, and
-the EVM lane needs an
+0.6.0, chain v3.1.83.) The SVM transaction lane is closed on mainnet and open on the
+testnet, and the EVM lane needs an
 [authorization window](/sdk/guides/evm#evm-window); the shared balance and
 address mapping hold regardless.
 
@@ -156,7 +160,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **Why it's unique:** on multi-VM setups elsewhere, each runtime has its own

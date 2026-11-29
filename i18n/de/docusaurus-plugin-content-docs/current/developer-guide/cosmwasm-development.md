@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain unterstützt **QoreChain Native**-Smart-Contracts. QoreChain Native ist der Name, den QoreChain für seine **CosmWasm**-Runtime verwendet: Entwickler schreiben sichere, sandboxed Programme in Rust gegen die Standard-CosmWasm-Bibliotheken (`cosmwasm-std`) und kompilieren sie zu WebAssembly. QoreChain Native-Contracts laufen innerhalb der Triple-VM-Architektur von QoreChain parallel zu EVM- und SVM-Programmen.
 
 :::note
-Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), auf dem das Node-Release **v3.2.8** seit dem 18. November 2026 läuft (Governance-Vorschlag 17, Höhe 4.273.000; v3.2.7 seit dem 12. November 2026; v3.2.6 seit dem 4. November 2026; v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Ersetzen Sie `--chain-id qorechain-diana` für das Testnet, auf dem v3.2.9 läuft (seit dem 20. November 2026; v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026).
+Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), auf dem das Node-Release **v3.2.9** seit dem 26. November 2026 läuft (Governance-Vorschlag 18, Höhe 4.420.000; v3.2.8 seit dem 18. November 2026; v3.2.7 seit dem 12. November 2026; v3.2.6 seit dem 4. November 2026; v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Ersetzen Sie `--chain-id qorechain-diana` für das Testnet, auf dem v3.2.10 läuft (seit dem 24. November 2026; v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026).
 :::
 
 :::caution Code-Upload und Instanziierung erfordern im Mainnet eine explizite Berechtigung; das Testnet weicht ab
@@ -220,10 +220,10 @@ pub fn query(
 
 ## Cross-VM-Aufrufe
 
-Cross-VM-Aufrufe werden als `MsgCrossVMCall`-Transaktionen über das Modul `x/crossvm` gesendet; den Nachrichten-Lebenszyklus finden Sie unter [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability). QoreChain Native-Contracts haben keine eigene contractseitige Anbindung, um einen Cross-VM-Aufruf auszulösen (es gibt keine benutzerdefinierte `QoreChainMsg`-Nachricht, die Contracts ausgeben könnten); ein Contract kann daher aus seinem `execute`-Einstiegspunkt heraus keinen EVM- oder SVM-Contract aufrufen. Seit v3.2.3 wird ein Aufruf in die eigene Lane des Aufrufers abgelehnt, und ein eingereihter Aufruf, der fehlschlägt, hinterlässt keine Nebenwirkungen.
+Ein QoreChain-Native-Contract kann die **EVM** aufrufen, indem er eine `MsgCrossVMCall`-Chain-Nachricht mit sich selbst als Absender auslöst, synchron (Standard) oder eingereiht; siehe [QoreChain-Native-Contract zu EVM-Contract](/developer-guide/cross-vm-reference#wasm-to-evm). Dafür gibt es keine eigene contractseitige Anbindung (keine benutzerdefinierte `QoreChainMsg`-Nachricht, die Contracts ausgeben könnten). Ein QoreChain-Native-Contract **kann nicht in die SVM aufrufen**. Seit v3.2.3 wird ein Aufruf in die eigene Lane des Aufrufers abgelehnt, und ein eingereihter Aufruf, der fehlschlägt, hinterlässt keine Nebenwirkungen. Ein Contract, der selbst über die `0x0901`-Bridge erreicht wurde, kann nicht zurück in die EVM aufrufen. Alle Richtungen finden Sie unter [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
-:::caution Cross-VM-Aufrufe sind im Mainnet derzeit abgeschaltet
-`MsgCrossVMCall` steht auf der Circuit-Breaker-Liste des Mainnets (`qorechaind query circuit disabled-list`), und die SVM-Lane ist in beiden Netzwerken deaktiviert; der Cross-VM-Pfad ist daher für gewöhnliche Transaktionen heute nicht nutzbar.
+:::caution Cross-VM-Aufrufe sind im Mainnet abgeschaltet
+`MsgCrossVMCall` steht auf der Circuit-Breaker-Liste des Mainnets (`qorechaind query circuit disabled-list`), und die SVM-Lane ist dort aus; im Mainnet kann daher kein Cross-VM-Aufruf ausgeführt werden (geprüft am 29. November 2026). Im Testnet ist die Aufrufnachricht aktiviert.
 :::
 
 ---
@@ -272,6 +272,6 @@ Dies ruft den `migrate`-Einstiegspunkt des neuen Codes mit dem bestehenden Contr
 
 ## Nächste Schritte
 
-* [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability) — EVM- und SVM-Contracts von QoreChain Native aus aufrufen
+* [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability#who-can-call-what) — Welche Cross-VM-Aufrufe es gibt, einschließlich Aufrufen von QoreChain Native zur EVM
 * [SVM-Entwicklung](/developer-guide/svm-development) — BPF-Programme auf QoreChain bereitstellen
-* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Solidity-Precompiles (im Mainnet ist keines aktiv; im Testnet sind drei aktiv)
+* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Solidity-Precompiles (im Mainnet ist keines aktiv; vier stehen auf der aktiven Liste des Testnets)

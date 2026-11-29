@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Visión general de la arquitectura
 
-QoreChain es un nodo de blockchain modular compuesto por tres procesos principales —el nodo de cadena, el sidecar de IA y el indexador de bloques— respaldados por una base de datos Postgres y monitorizados mediante Prometheus y Grafana. La mainnet (`qorechain-vladi`, EVM chain ID **9801**) está activa desde el 7 de junio de 2026 con la versión **v3.2.7** (aplicada en la altura 4,164,600 el 12 de noviembre de 2026; v3.2.6 se había aplicado en la altura 4,020,000 el 4 de noviembre), junto con una testnet en paralelo (`qorechain-diana`, EVM chain ID **9800**, que ejecuta v3.2.9 desde el 20 de noviembre de 2026, después de v3.2.8 desde el 12 de noviembre, una versión por delante de la mainnet). La cadena está construida sobre Cosmos SDK v0.53. El siguiente diagrama muestra la disposición de los componentes a alto nivel.
+QoreChain es un nodo de blockchain modular compuesto por tres procesos principales —el nodo de cadena, el sidecar de IA y el indexador de bloques— respaldados por una base de datos Postgres y monitorizados mediante Prometheus y Grafana. La mainnet (`qorechain-vladi`, EVM chain ID **9801**) está activa desde el 7 de junio de 2026 con la versión **v3.2.9** (aplicada en la altura 4,420,000 el 26 de noviembre de 2026; v3.2.8 se había aplicado en la altura 4,273,000 el 18 de noviembre), junto con una testnet en paralelo (`qorechain-diana`, EVM chain ID **9800**, que ejecuta v3.2.10 desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre, una versión por delante de la mainnet). La cadena está construida sobre Cosmos SDK v0.53. El siguiente diagrama muestra la disposición de los componentes a alto nivel.
 
 El ciclo de vida de las transacciones que se muestra a continuación resume cómo fluye una transacción enviada a través del nodo: desde la cadena de decoradores del AnteHandler (comprobaciones de seguridad y comisiones) hasta la ejecución en la VM y la liquidación on-chain:
 
@@ -38,10 +38,10 @@ flowchart LR
 │  ┌──────────────────── Virtual Machines ──────────────────────┐           │
 │  │  ┌───────┐    ┌──────────┐    ┌───────┐                   │           │
 │  │  │  EVM  │    │QoreChain │    │  SVM  │                   │           │
-│  │  │(Sol.) │◄──►│ Native   │◄──►│ (BPF) │                   │           │
+│  │  │(Sol.) │    │ Native   │    │ (BPF) │                   │           │
 │  │  └───┬───┘    └────┬─────┘    └───┬───┘                   │           │
 │  │      └─────────┬───┘──────────────┘                       │           │
-│  │           x/crossvm (bridge)                               │           │
+│  │    x/crossvm (llamadas entre VMs, no toda dirección)       │           │
 │  └────────────────────────────────────────────────────────────┘           │
 │                                                                            │
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
@@ -164,7 +164,7 @@ QoreChain registra **48 módulos de génesis, 20 de ellos específicos de QoreCh
 
 * `x/vm` — Enrutamiento de VM y gestión del ciclo de vida
 * `x/svm` — Entorno de ejecución SVM: despliegue/ejecución de BPF, recaudación de rent, RPC compatible con Solana
-* `x/crossvm` — Comunicación entre VMs: precompile EVM-QoreChain Native + eventos asíncronos de SVM
+* `x/crossvm` — Comunicación entre VMs a través del precompile del puente (desde la EVM) y `MsgCrossVMCall`; no existen todas las direcciones, y hoy no se puede hacer ninguna llamada cross-VM en la mainnet (consulta [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **Tokenomics y liquidez**
 

@@ -109,7 +109,7 @@ sidebar_position: 34
 - **다르게 동작하는 것.** `eth_getProof`는 동작하지만 Merkle-Patricia 증명이 아니라 체인의 IAVL 증명을 반환합니다. `eth_getLogs`는 쿼리당 최대 10,000 블록을 다룹니다. `eth_subscribe`는 WebSocket에서만 동작합니다. `eth_accounts`, `eth_sign`, `eth_sendTransaction`은 노드가 계정을 보유하지 않으므로 거부됩니다: 로컬에서 서명하고 `eth_sendRawTransaction`을 사용하세요. `txpool_content`는 공개 엔드포인트에서 거부되며, `txpool_status`는 동작합니다. `web3_clientVersion`은 노드를 감지하는 신뢰할 만한 방법이 아닙니다.
 - **잔액.** `eth_getBalance`는 uqor 단위의 뱅크 잔액에 10^12를 곱하고 uqor 미만의 나머지를 더한 값을 반환합니다.
 - **프리컴파일.** Ethereum의 표준 프리컴파일은 평소처럼 응답합니다. `pqcVerify`(`0x0A01`)와 `pqcKeyStatus`(`0x0A02`)는 **테스트넷에서만 활성화**되어 있으며, 메인넷에서는 어느 것도 활성화되어 있지 않고, 활성화에는 거버넌스 결정이 필요하며 날짜는 정해지지 않았습니다. 테스트넷에는 `0x0C01`(`rlConsensusParams`)도 나열되어 있습니다. 비활성 프리컴파일을 호출하면 되돌려지지 않고 빈 데이터를 반환하므로, 의존하기 전에 `/cosmos/evm/vm/v1/params`의 `active_static_precompiles`를 읽으세요. [EVM 프리컴파일](/developer-guide/evm-precompiles#network-status)을 참조하세요.
-- **도구.** QoreChain은 아직 `viem/chains`에 없습니다: `@qorechain/evm`에서 체인을 가져오세요. Sourcify는 아직 체인 ID 9800 또는 9801을 나열하지 않습니다. SVM 레인은 열려 있지 않습니다.
+- **도구.** QoreChain은 아직 `viem/chains`에 없습니다: `@qorechain/evm`에서 체인을 가져오세요. Sourcify는 아직 체인 ID 9800 또는 9801을 나열하지 않습니다. SVM 레인은 메인넷에서 닫혀 있고 테스트넷에서는 열려 있습니다.
 
 ## 사용 방법 {#how-to-use}
 

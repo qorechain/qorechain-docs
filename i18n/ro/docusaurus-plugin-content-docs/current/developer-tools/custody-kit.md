@@ -20,7 +20,7 @@ Este destinat custozilor, burselor, procesatorilor de plăți și backend-urilor
 - **Verificarea ambelor semnături înainte de transmitere.** `verifyTx` verifică semnătura secp256k1 peste `SignDoc`, stratul ML-DSA-87 față de o cheie pe care o pasezi și dacă cheia publică din tranzacție este cea așteptată. Returnează `{ valid, classical, signerKey, pq }` și aruncă o excepție doar pentru intrări malformate, niciodată pentru o semnătură greșită. Un al doilea proces îl poate rula pe fiecare retragere semnată, înainte să se trimită ceva.
 - **Decizii de depunere cu motiv.** `extractDeposits` returnează fiecare transfer primit al unei tranzacții cu un indicator `creditable` și un `reason` (`evm_failed`, `fee_refund`, `unsupported_message` sau `null`). Prinde cazul care îi surprinde pe integratorii EVM: o execuție EVM eșuată raportează totuși codul de rezultat 0 la nivel native.
 - **Un constructor de interogări care se potrivește cu nodul.** `buildDepositQuery` produce calea REST exactă, codificată procentual, pentru transferurile primite către o adresă (limită 1 până la 100, limite de înălțime, ordine crescătoare) și convertește intrarea `0x` în forma `qor1`.
-- **Îndrumări scrise pe trasee.** Ghidul acoperă traseul native, traseul EVM cu ferestrele sale de autorizare și precizează că traseul SVM nu este deschis pentru tranzacții, deci nu trebuie construit pe el niciun flux de depunere sau retragere.
+- **Îndrumări scrise pe trasee.** Ghidul acoperă traseul native, traseul EVM cu ferestrele sale de autorizare și precizează că traseul SVM nu este deschis pentru tranzacții, deci nu trebuie construit pe el niciun flux de depunere sau retragere. Pe rețele, traseul este închis pe mainnet; este deschis pe testnet.
 
 ## Cazuri de utilizare {#use-cases}
 
@@ -61,7 +61,7 @@ Kitul nu implementează nicio schemă de semnătură. Verificarea ML-DSA-87 și 
 |---|---|---|
 | Native (Cosmos SDK) | `SIGN_MODE_DIRECT` secp256k1 plus un strat ML-DSA-87 (FIPS 204). Un cont cu cheie înregistrată nu are cale clasică; un cont fără cheie poate trimite clasic doar pentru a-și înregistra cheia (sau pentru unjail). | deschis |
 | EVM | Tranzacții Ethereum secp256k1 obișnuite (EIP-155 și EIP-1559), admise pentru un expeditor cu o cheie ML-DSA-87 înregistrată și o fereastră de autorizare activă, deschisă de o tranzacție hibridă pe traseul native: o semnătură ML-DSA-87 per fereastră. | deschis |
-| SVM | Nu se aplică | nu este deschis pentru tranzacții |
+| SVM | Nu se aplică | neacoperit de kit; închis pe mainnet, deschis pe testnet |
 
 ### Tranzacții hibride pe traseul native {#hybrid}
 
@@ -272,12 +272,12 @@ Ramifică logica după codespace și cod împreună și păstrează log-ul brut.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Versiunea nodului | v3.2.8 (aplicată pe 18 noiembrie 2026; v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie) | v3.2.9 (aplicată pe 20 noiembrie; v3.2.8 pe 12 noiembrie, v3.2.7 pe 6 noiembrie, v3.2.6 pe 27 octombrie, v3.2.5 pe 26 octombrie) |
+| Versiunea nodului | v3.2.9 (aplicată pe 26 noiembrie 2026; v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie) | v3.2.10 (aplicată pe 24 noiembrie; v3.2.9 pe 20 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.7 pe 6 noiembrie, v3.2.6 pe 27 octombrie, v3.2.5 pe 26 octombrie) |
 
 - Denominația este `uqor` (1 QOR = 10^6 uqor; pe traseul EVM 1 uqor = 10^12 wei). Prețul minim al gas-ului este 0.1 uqor, perioada de unbonding este de 21 de zile, iar limita memo este de 256 de caractere. Aceste valori au fost citite de pe ambele rețele la 27 octombrie 2026 (mainnet citit din nou la 4 noiembrie 2026: unbonding 1,814,400 secunde, preț minim al gas-ului 0.1 uqor, limită memo 256 de caractere) și pot fi schimbate prin guvernanță, așa că în producție citește-le din lanț.
 - Depunerile nu necesită chei și nici înregistrare. Trimiterea necesită o cheie ML-DSA-87 înregistrată pentru fiecare adresă hot.
 - Rulează propriile noduri complete pentru producție. Endpoint-urile publice au limită de rată și sunt destinate dezvoltării. Dacă un script primește `403 Forbidden`, setează un header `User-Agent` explicit. Vezi [rularea unui nod](/developer-guide/running-a-node) și [conectarea la mainnet](/getting-started/connecting-to-mainnet).
-- Testnet-ul primește fiecare versiune de nod înaintea mainnet-ului. Schimbă regulile de gas verificând upgrade-ul aplicat, nu după dată (ambele rețele au aplicat de la v3.2.5 până la v3.2.8; testnet-ul și v3.2.8 și v3.2.9).
+- Testnet-ul primește fiecare versiune de nod înaintea mainnet-ului. Schimbă regulile de gas verificând upgrade-ul aplicat, nu după dată (ambele rețele au aplicat de la v3.2.5 până la v3.2.9; testnet-ul și v3.2.10).
 - Tokenurile de test de pe testnet (denom-uri bank de forma `erc20:0x...`, un token IBC) nu există pe mainnet. Creditează `uqor` pe ambele rețele.
 - QOR de testnet vine din faucet-ul din dashboard-ul QoreChain și nu are valoare. Vezi [conectarea la testnet](/getting-started/connecting-to-testnet).
 
@@ -313,7 +313,7 @@ Licență Apache-2.0. Mentenanță: QoreChain Association.
 - `validateAddress` acceptă adrese de 20 de octeți. Adresele mai lungi de conturi de modul și de contract sunt refuzate, așa cum trebuie pentru adresele de depunere și de plată.
 - `extractDeposits` creditează automat `MsgSend`, `MsgMultiSend` și `MsgEthereumTx` reușite. Celelalte mesaje (retrageri de recompense, apeluri de contract, transferuri IBC) sunt returnate pentru revizuire, nu creditate.
 - `verifyTx` verifică tranzacții cu un singur semnatar.
-- Traseul SVM nu este deschis pentru tranzacții. Nu construi fluxuri de depunere sau retragere pe el.
+- Kit-ul nu acoperă traseul SVM, care este închis pe mainnet și deschis pe testnet. Nu construi fluxuri de depunere sau retragere pe el.
 - Codul propriu al kitului este cod de exemplu la 0.1.1. Numele și semnăturile funcțiilor se pot schimba între versiuni, iar eticheta modulului Go nu promite un API stabil.
 - La scrierea acestei pagini au fost rulate doar exemplele și suita de teste Go. Verificările live și verificările de vectori din celelalte patru limbaje nu au fost rulate din nou.
 - README-ul Python al repository-ului poate spune încă faptul că `verify_tx` ridică o eroare de import până când `qorechain-qoresign` 0.1.1 ajunge pe PyPI. Acea versiune este publicată, deci nota este depășită.

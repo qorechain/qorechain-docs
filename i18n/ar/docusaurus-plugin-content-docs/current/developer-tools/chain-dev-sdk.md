@@ -109,7 +109,7 @@ sidebar_position: 34
 - **سلوك مختلف.** تعمل `eth_getProof` لكنها تعيد إثباتات IAVL الخاصة بالسلسلة، لا إثباتات Merkle-Patricia. وتغطي `eth_getLogs` 10,000 كتلة على الأكثر في الاستعلام الواحد. وتعمل `eth_subscribe` عبر WebSocket وحده. وتُرفض `eth_accounts` و`eth_sign` و`eth_sendTransaction` لأن العقدة لا تحتفظ بأي حسابات: وقّع محليًا واستخدم `eth_sendRawTransaction`. وتُرفض `txpool_content` على نقاط النهاية العامة؛ أما `txpool_status` فتعمل. و`web3_clientVersion` ليست وسيلة موثوقة لاكتشاف العقدة.
 - **الأرصدة.** تعيد `eth_getBalance` الرصيد المصرفي بوحدة uqor مضروبًا في 10^12 زائد أي باقٍ أقل من uqor.
 - **الـ precompiles.** تستجيب الـ precompiles القياسية في Ethereum كالمعتاد. أما `pqcVerify` (`0x0A01`) و`pqcKeyStatus` (`0x0A02`) فهما **مفعّلان على شبكة الاختبار فقط**؛ ولا يوجد أي منها مفعّل على الشبكة الرئيسية، وتفعيل أحدها يحتاج إلى قرار حوكمة، دون موعد. وتسرد شبكة الاختبار أيضًا `0x0C01` (`rlConsensusParams`). واستدعاء precompile غير مفعّل يعيد بيانات فارغة بدل أن يتراجع، ولذلك اقرأ `active_static_precompiles` في `/cosmos/evm/vm/v1/params` قبل الاعتماد على أي منها. راجع [EVM Precompiles](/developer-guide/evm-precompiles#network-status).
-- **الأدوات.** QoreChain ليست في `viem/chains` بعد: استورد السلاسل من `@qorechain/evm`. ولا تسرد Sourcify معرّفي السلسلة 9800 و9801 بعد. ومسار SVM غير مفتوح.
+- **الأدوات.** QoreChain ليست في `viem/chains` بعد: استورد السلاسل من `@qorechain/evm`. ولا تسرد Sourcify معرّفي السلسلة 9800 و9801 بعد. ومسار SVM مغلق على الشبكة الرئيسية ومفتوح على شبكة الاختبار.
 
 ## طريقة الاستخدام {#how-to-use}
 

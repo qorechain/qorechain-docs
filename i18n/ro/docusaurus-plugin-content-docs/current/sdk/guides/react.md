@@ -33,7 +33,7 @@ SDK-ului (`client.connectTx(signer, { pqcKeypair })`, vezi
 provider-ului, care începând cu SDK 0.9.0 citește prin REST
 (`/qorechain/pqc/v1/account/{address}`), deci funcționează față de `*.qore.host`
 (kit-ul 0.8.x citea `qor_getPQCKeyStatus`, pe care endpoint-urile publice nu îl
-servesc, și nu putea confirma acolo o cheie). Citirile de sold (`useBalance`) și
+serveau atunci, și nu putea confirma acolo o cheie). Citirile de sold (`useBalance`) și
 conectarea portofelului funcționează.
 :::
 

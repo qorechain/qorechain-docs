@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain admite múltiples tipos de billeteras en sus entornos de ejecución nativo, EVM y SVM. Elige la billetera que se ajuste a tu caso de uso.
 
 :::note
-Los valores a continuación cubren tanto la mainnet **`qorechain-vladi`** (chain ID EVM **9801**, activa desde el 7 de junio de 2026, versión v3.2.8 desde el 18 de noviembre de 2026) como la testnet **`qorechain-diana`** (chain ID EVM **9800**, versión v3.2.9 desde el 20 de noviembre de 2026, después de v3.2.8 desde el 12 de noviembre). Los endpoints públicos de ambas redes se listan en [Redes](/appendix/networks#public-endpoints).
+Los valores a continuación cubren tanto la mainnet **`qorechain-vladi`** (chain ID EVM **9801**, activa desde el 7 de junio de 2026, versión v3.2.9 desde el 26 de noviembre de 2026) como la testnet **`qorechain-diana`** (chain ID EVM **9800**, versión v3.2.10 desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre). Los endpoints públicos de ambas redes se listan en [Redes](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recomendada) {#qorex}
@@ -117,8 +117,8 @@ Diseñado para que no tengas que exponer tu clave raíz al gastar desde una cuen
 
 ## Billeteras de Solana (SVM)
 
-:::caution El envío de transacciones SVM está actualmente desactivado
-El carril de ejecución SVM está **actualmente desactivado en toda la red para el envío de transacciones** — no envíes transacciones a través de una billetera compatible con Solana contra QoreChain en este momento. La lectura de saldos/slots puede seguir funcionando; consulta [Desarrollo SVM](/developer-guide/svm-development) para conocer el estado actual.
+:::caution Transacciones SVM: cerradas en la mainnet, abiertas en la testnet
+El carril de ejecución SVM está **cerrado en la mainnet**, así que no envíes transacciones a través de una billetera compatible con Solana contra `qorechain-vladi`. La lectura de saldos y slots funciona. El carril está **abierto en la testnet**; cómo enviar allí transacciones en formato Solana se describe en [SVM en la testnet](/developer-guide/svm-testnet-v329). Consulta [Desarrollo SVM](/developer-guide/svm-development) para conocer el estado actual.
 :::
 
 El entorno de ejecución SVM de QoreChain es compatible con las herramientas estándar de Solana, y el **saldo nativo de QOR de la cuenta es visible directamente en la interfaz SVM** (en lamports, 9 decimales; 1 uqor = 1,000 lamports). Conecta cualquier billetera o biblioteca compatible con Solana.
@@ -128,13 +128,13 @@ El entorno de ejecución SVM de QoreChain es compatible con las herramientas est
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-Los endpoints públicos de SVM son de **solo lectura**; el envío de transacciones requiere tu propio nodo. Consulta [Desarrollo SVM](/developer-guide/svm-development) para más detalles.
+El endpoint público de SVM de la mainnet es de **solo lectura**. Para transacciones SVM en la testnet, consulta [SVM en la testnet](/developer-guide/svm-testnet-v329) y [Desarrollo SVM](/developer-guide/svm-development).
 
 ## Billeteras con PQC habilitado (obligatorio en la ruta Cosmos)
 

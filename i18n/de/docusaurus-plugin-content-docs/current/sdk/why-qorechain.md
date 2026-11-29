@@ -56,20 +56,21 @@ if (!preflight.safe) {
 Chain* als deterministischer Precompile läuft (`aiRiskScore` unter `0x…0B01`,
 `aiAnomalyCheck` unter `0x…0B02`) und nicht als Off-Chain-Dienst. Solange diese
 Precompiles nicht aktiviert sind, werfen die obigen Helfer in den öffentlichen
-Netzwerken einen Fehler (`returned no data ("0x")`; die drei aktiven Precompiles des Testnets sind die für PQC und Konsens, nicht diese). Siehe
+Netzwerken einen Fehler (`returned no data ("0x")`; die aktiven Precompiles des Testnets enthalten diese beiden nicht). Siehe
 [KI-Preflight](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. Vereinheitlichte Cross-VM-Aufrufe — ein Konto, drei VMs, eine Transaktion
+## 2. Cross-VM-Aufrufe aus einer SDK-Schnittstelle
 
-**Rufen Sie einen Contract auf jeder beliebigen VM auf — und bündeln Sie Aufrufe über
-alle drei VMs atomar.**
+**Erstellen Sie Aufrufe von einer VM in eine andere und bündeln Sie mehrere in einer Transaktion.**
 
 QoreChain betreibt QoreChain Native-, EVM- und SVM-Contracts auf derselben Chain mit einer
-nativen Cross-VM-Bridge. Das SDK stellt eine einzige Schnittstelle bereit, um jeden
-davon aufzurufen — und um mehrere Cross-VM-Aufrufe in eine einzige, atomare
-Transaktion zu packen, die nur einmal signiert wird.
+nativen Cross-VM-Bridge. Das SDK stellt eine einzige Schnittstelle für `MsgCrossVMCall` bereit und kann mehrere
+solche Aufrufe in eine einzige, nur einmal signierte Transaktion packen. Nicht jede Richtung existiert:
+Im Testnet sind die zulässigen unter
+[Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what) aufgeführt, und im
+Mainnet kann kein Cross-VM-Aufruf ausgeführt werden.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -84,21 +85,22 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
+  
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **Warum das anders ist:** QoreChain betreibt drei koresidente VMs mit einem nativen
-Bridge-Modul (`crossvm`, plus der Precompile `CrossVMBridge`, sobald er aktiv ist; er ist im Mainnet nicht aktiv; das Testnet hat ihn aktiv mit einer Allowlist, am 7. November 2026 mit `eth_call` getestet),
-sodass eine einzige SDK-Schnittstelle alle drei ansprechen kann. Single-VM-Chains
-haben nichts Vergleichbares, das sich kapseln ließe. Heute wird die Reichweite eines
-Aufrufs durch die Lane begrenzt, die er anspricht: `MsgCrossVMCall` ist auf Mainnet
-abgeschaltet, die SVM-Lane ist aus, und QoreChain Native-Upload und
--Instanziierung sind erlaubnispflichtig (die Instanziierung ist im Testnet offen). Siehe
+Bridge-Modul (`crossvm`, plus der Precompile `CrossVMBridge`, der im Mainnet nicht aktiv ist
+und im Testnet mit einer Allowlist aktiv ist), sodass eine SDK-Schnittstelle die
+Bridge abdeckt. Heute hängt die Reichweite eines Aufrufs vom Netzwerk, vom Aufrufer und vom Ziel ab:
+Im Mainnet ist `MsgCrossVMCall` abgeschaltet, die SVM-Lane geschlossen und das Precompile
+nicht aktiv; im Testnet gilt [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what).
+QoreChain-Native-Upload und -Instanziierung sind erlaubnispflichtig (die Instanziierung ist im
+Testnet offen). Siehe
 [Cross-VM-Aufrufe](/sdk/guides/cross-vm).
 
 ---
@@ -147,8 +149,7 @@ Transaktion. Siehe [Hybrides Signieren](/sdk/guides/quantum-safe).
 ## 4. Vereinheitlichte eth-native Konten — ein Schlüssel, drei Adressen, ein Guthaben
 
 **Ein `eth_secp256k1`-Schlüssel ist eine einzige 20-Byte-Identität auf allen drei
-Lanes.** (SDK 0.6.0, Chain v3.1.83.) Die SVM-Transaktions-Lane ist derzeit
-netzwerkweit deaktiviert, und die EVM-Lane benötigt ein
+Lanes.** (SDK 0.6.0, Chain v3.1.83.) Die SVM-Transaktions-Lane ist im Mainnet geschlossen und im Testnet offen, und die EVM-Lane benötigt ein
 [Autorisierungsfenster](/sdk/guides/evm#evm-window); das gemeinsame Guthaben und die
 Adresszuordnung gelten unabhängig davon.
 
@@ -160,7 +161,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **Warum das einzigartig ist:** Bei Multi-VM-Setups anderswo hat jede Runtime ihren

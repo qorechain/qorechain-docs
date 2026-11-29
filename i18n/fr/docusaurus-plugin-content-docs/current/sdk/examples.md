@@ -39,8 +39,8 @@ source liée pour le programme complet et exécutable.
 
 Créez un client et lisez l'état public de la chaîne — un solde bancaire natif et
 un instantané de la tokenomics. Nécessite un nœud accessible. L'exemple du dépôt
-lit cet instantané via `client.qor`, un appel JSON-RPC `qor_` que les points de
-terminaison publics ne servent pas ; l'extrait ci-dessous utilise l'équivalent
+lit cet instantané via `client.qor`, un appel JSON-RPC `qor_` que le point de
+terminaison EVM public du mainnet ne sert pas ; l'extrait ci-dessous utilise l'équivalent
 REST (les statistiques de burn), qui fonctionne sur le mainnet et le testnet.
 
 ```ts
@@ -99,10 +99,10 @@ console.log(result.transactionHash);
 Construisez un transfert de SOL avec une instruction memo sur l'environnement
 d'exécution compatible Solana (SVM) de QoreChain, en utilisant `@qorechain/svm`.
 Construit et affiche la transaction hors ligne. L'envoi nécessite un JSON-RPC
-SVM accessible et un compte approvisionné, et ne peut pas aboutir sur les réseaux
-publics : la soumission de transactions SVM est désactivée sur l'ensemble du
-réseau et les points de terminaison SVM publics sont en lecture seule (voir
-[Développement SVM](/developer-guide/svm-development)).
+SVM accessible et un compte approvisionné. Il ne peut pas aboutir sur le mainnet,
+où la voie SVM est fermée. La voie est ouverte sur le testnet
+(voir [SVM sur le testnet](/developer-guide/svm-testnet-v329)) ; l'envoi depuis cet
+exemple n'y a pas été exécuté pour cette page.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -133,7 +133,7 @@ Utilisez `@qorechain/evm` (une fine couche au-dessus de viem) pour appeler des
 précompilés QoreChain en lecture seule et lire un solde ERC-20. L'identifiant de
 chaîne EVM est détecté automatiquement via `eth_chainId`. Les précompilés ne
 sont pas actifs sur le mainnet, et sur le testnet seuls ceux de vérification PQC,
-d'état des clés PQC et des paramètres de consensus le sont (voir
+d'état des clés PQC, des paramètres de consensus et du pont cross-VM le sont (voir
 [État du réseau](/developer-guide/evm-precompiles#network-status)) ; là où un
 précompilé est inactif, et sur un nœud qui en est dépourvu, ces appels lèvent une erreur
 « feature not present », signalée appel par appel.

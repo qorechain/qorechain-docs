@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-Order matters: open the window, then read the EVM nonce, then sign the EVM transaction, because opening a window advances the account's sequence, which is also its EVM nonce. From 0.6.0, `openEvmWindowMsg` also takes the window scope: `nativeOnly`, `allowedTargets` and, on a network that runs chain v3.2.8, `validators`, `stakingValidators` and `ibcReceivers`. Background: [EVM authorization window](/sdk/guides/evm#evm-window) and [Your First Transaction](/getting-started/first-transaction#evm-window).
+Order matters: open the window, then read the EVM nonce, then sign the EVM transaction, because opening a window advances the account's sequence, which is also its EVM nonce. From 0.6.0, `openEvmWindowMsg` also takes the window scope: `nativeOnly`, `allowedTargets` and, on a network that runs chain v3.2.8 or later, `validators`, `stakingValidators` and `ibcReceivers`. Background: [EVM authorization window](/sdk/guides/evm#evm-window) and [Your First Transaction](/getting-started/first-transaction#evm-window).
 
 ### Other entry points
 
@@ -167,7 +167,7 @@ Order matters: open the window, then read the EVM nonce, then sign the EVM trans
 
 ## What 0.6.0 changes {#whats-new-060}
 
-0.6.0 (12 November 2026) adds support for chain v3.2.8 (the testnet runs it since 12 November 2026, mainnet since 18 November 2026). The new rules apply on a network once it runs v3.2.8, which both networks now do (the testnet runs v3.2.9 since 20 November 2026, which wallet-adapter 0.6.0 was not written against).
+0.6.0 (12 November 2026) adds support for chain v3.2.8 (the testnet runs it since 12 November 2026, mainnet since 18 November 2026). The new rules apply on a network once it runs v3.2.8, which both networks now do (both run later releases today, mainnet v3.2.9 and the testnet v3.2.10, which wallet-adapter 0.6.0 was not written against).
 
 **Breaking changes.**
 
@@ -243,7 +243,7 @@ Source: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorec
 - **It signs; it does not broadcast, register keys or open windows.** There is no function that registers the ML-DSA-87 key, and nothing opens an EVM window for you.
 - **Proof of possession.** Before 0.6.0 a key registration made with this package carried none. From 0.6.0 the linking functions require one (see [What 0.6.0 changes](#whats-new-060)); the chain refuses a link without it once it runs v3.2.8, and verifies the proof when one is present on earlier networks ([Proof of possession](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` is withdrawn** (0.3.0) and always throws. Accounts that registered a key with it should rotate it with `rotateFromLegacyWalletKey`.
-- **Window scope.** Before 0.6.0 `openEvmWindowMsg` had no scope fields; the `validators`, `stakingValidators` and `ibcReceivers` fields only take effect on a network that runs chain v3.2.8.
+- **Window scope.** Before 0.6.0 `openEvmWindowMsg` had no scope fields; the `validators`, `stakingValidators` and `ibcReceivers` fields only take effect on a network that runs chain v3.2.8 or later.
 - **`qoreChainInfo` defaults to the testnet.** Always pass `chainId` for mainnet.
 - **Authenticator nonces.** No query exposes the linked key's authenticator sequence yet, so you must track it; the chain answers `abstractaccount` code 11 when the value is wrong. The authenticator module is enabled on testnet and switched off on mainnet (see the [SDK overview](/sdk/overview)).
 - **cosmjs 0.32 peers.** The SDK uses cosmjs 0.39; installing both in one project gives an `ERESOLVE` error, so keep them apart or pass `--legacy-peer-deps`.

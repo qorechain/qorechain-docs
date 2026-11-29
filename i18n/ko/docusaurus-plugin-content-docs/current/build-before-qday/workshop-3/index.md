@@ -40,7 +40,7 @@ date: 2026-11-20
 | 봉투 | 봉인된 메시지. 원하는 방법으로 보낼 수 있는 텍스트 파일로 저장됩니다 |
 | Native | QoreChain Native. Rust로 컨트랙트를 작성하는 CosmWasm 레인 |
 | 브리지 precompile | `0x0000000000000000000000000000000000000901`에 있는 내장 컨트랙트로, EVM 컨트랙트가 Native 컨트랙트를 호출할 수 있게 해 줍니다 |
-| 허용 목록 | 브리지가 호출할 수 있도록 거버넌스가 승인한 Native 컨트랙트 목록 |
+| 허용 목록 | 브리지가 호출할 수 있도록 거버넌스가 승인한 대상 목록. 이 워크숍은 그 목록의 Native 컨트랙트를 사용합니다 |
 | EVM 윈도우 | 계정에서 이더리움 방식 트랜잭션을 보낼 수 있게 해 주는 짧고 제한된 권한. 열려면 두 개의 키로 서명한 트랜잭션이 필요합니다 |
 
 :::caution 일회용 테스트넷 계정만 사용하세요
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | 인자 | 의미 |
 | --- | --- |
-| `targetVM` | Native는 `1` |
+| `targetVM` | 이 워크숍에서 사용하는 값인 Native는 `1`(`2`는 SVM 프로그램을 대상으로 합니다. [EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조) |
 | `targetContract` | Native 컨트랙트의 `qor1...` 주소 |
 | `payload` | Native 컨트랙트의 JSON 메시지 |
 
-브리지는 **거버넌스**가 승인한 Native 컨트랙트에만 닿습니다. 목록은 crossvm 파라미터(`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`)에 공개되어 있고, 각 항목은 컨트랙트의 코드에 고정되어 있어서 승인된 컨트랙트를 나중에 다른 코드로 바꿔치기할 수 없습니다.
+Native 쪽에서 브리지는 **거버넌스**가 승인한 Native 컨트랙트에만 닿습니다. 목록은 crossvm 파라미터(`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`)에 공개되어 있고, 각 항목은 컨트랙트의 코드에 고정되어 있어서 승인된 컨트랙트를 나중에 다른 코드로 바꿔치기할 수 없습니다.
 
 호출할 Native 컨트랙트 `qday-receipts`는 테스트넷 허용 목록에 있습니다(거버넌스 제안 40, 코드 ID 865).
 

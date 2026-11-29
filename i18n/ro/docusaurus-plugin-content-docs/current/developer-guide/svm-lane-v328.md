@@ -12,7 +12,7 @@ Lane-ul SVM este partea QoreChain compatibilă cu Solana: implementezi programe 
 Această pagină explică cum citești starea lane-ului, cum funcționează programele, conturile și chiria, cum înregistrează un portofel SVM o cheie post-cuantică, ce înseamnă limitele de custodie și care exemple pot rula astăzi.
 
 :::note Mai întâi testnet-ul, iar lane-ul este deschis acolo din propunerea 37
-v3.2.8 rulează pe testnet-ul **`qorechain-diana`** din 12 noiembrie 2026 și pe mainnet-ul **`qorechain-vladi`** din 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000). **Lane-ul rămâne oprit pe mainnet** (la 19 noiembrie 2026, `GET /qorechain/svm/v1/params` de acolo arăta `enabled` `false`). Upgrade-ul a închis lane-ul pe testnet (scrierile SVM au eșuat, `MsgRegisterSVMPQCKey` a fost refuzat). **Propunerea de guvernanță 37 a trecut și l-a deschis pe `qorechain-diana`**: a setat `enabled: true`, a păstrat ceilalți parametri așa cum erau și a ridicat pauza circuit breaker-ului pe `MsgExecuteProgram` și pe apelurile între VM-uri. La verificarea din 12 noiembrie 2026, după vot, `GET /qorechain/svm/v1/params` arăta `enabled: true`, iar lista circuit breaker-ului conținea doar `/cosmwasm.wasm.v1.MsgStoreCode`. JSON-RPC-ul SVM public rămâne doar pentru citire. Citește întotdeauna starea live mai întâi (secțiunea următoare) și nu o presupune.
+v3.2.8 a ajuns pe testnet-ul **`qorechain-diana`** la 12 noiembrie 2026 și pe mainnet-ul **`qorechain-vladi`** la 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000). Astăzi testnet-ul rulează v3.2.10, iar mainnet-ul v3.2.9. **Lane-ul este oprit pe mainnet** (`GET /qorechain/svm/v1/params` de acolo arăta `enabled` `false`, verificat la 29 noiembrie 2026). Upgrade-ul a închis lane-ul pe testnet (scrierile SVM au eșuat, `MsgRegisterSVMPQCKey` a fost refuzat). **Propunerea de guvernanță 37 a trecut și l-a deschis pe `qorechain-diana`**: a setat `enabled: true`, a păstrat ceilalți parametri așa cum erau și a ridicat pauza circuit breaker-ului pe `MsgExecuteProgram` și pe apelurile între VM-uri. La verificarea din 12 noiembrie 2026, după vot, `GET /qorechain/svm/v1/params` arăta `enabled: true`, iar lista circuit breaker-ului conținea doar `/cosmwasm.wasm.v1.MsgStoreCode`. Citește întotdeauna starea live mai întâi (secțiunea următoare) și nu o presupune.
 :::
 
 ## De ce contează {#why}
@@ -73,7 +73,7 @@ CLI-ul de nod are aceeași interogare: `qorechaind query svm cluster-info`. Meto
 
 ## RPC-ul SVM public și scrierile {#public-rpc}
 
-Endpoint-urile publice `https://svm.qore.host` și `https://svm-testnet.qore.host` răspund la citiri. Ele retransmit `sendTransaction` doar când gateway-ul are o cheie de relayer setată; pe 22 noiembrie 2026 gateway-ul public al testnet-ului nu avea niciuna, deci a refuzat scrierile (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329#relay)). Pentru a trimite tranzacții SVM trimiți tu însuți tranzacția purtătoare sau rulezi propriul nod, care servește JSON-RPC compatibil Solana pe portul 8899 implicit (vezi [Dezvoltare SVM](/developer-guide/svm-development#json-rpc-server)), iar lane-ul însuși trebuie să fie deschis pe rețeaua pe care o urmează acel nod. Citirile funcționează acum:
+Endpoint-urile publice `https://svm.qore.host` și `https://svm-testnet.qore.host` răspund la citiri. Un gateway retransmite `sendTransaction` doar când are o cheie de relayer setată. Poți și să trimiți tu însuți tranzacția purtătoare (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329#relay)) sau să rulezi propriul nod, care servește JSON-RPC compatibil Solana pe portul 8899 implicit (vezi [Dezvoltare SVM](/developer-guide/svm-development#json-rpc-server)), iar lane-ul însuși trebuie să fie deschis pe rețeaua pe care o urmează acel nod. Citirile funcționează acum:
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**Netestat încă pe rețeaua live:** acest exemplu are nevoie de un nod pe care îl rulezi tu (lane-ul este deschis pe testnet). Pe endpoint-ul public trimiterea este refuzată. Apelurile doar pentru citire (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`) funcționează față de `https://svm-testnet.qore.host`, deoarece `createSvmClient({ rpcUrl })` acceptă orice URL.
+**Netestat încă pe rețeaua live:** acest exemplu are nevoie de un nod pe care îl rulezi tu (lane-ul este deschis pe testnet). Apelurile doar pentru citire (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`) funcționează față de `https://svm-testnet.qore.host`, deoarece `createSvmClient({ rpcUrl })` acceptă orice URL.
 
 Python, Go, Rust și Java: adaptoarele SVM pentru aceste limbaje construiesc aceleași mesaje; o versiune SDK ulterioară adaugă helperii v3.2.8. Până atunci folosește CLI-ul de nod de mai sus sau mesajul brut. Orice bibliotecă client Solana poate vorbi și cu portul 8899 al propriului tău nod, deoarece setul de metode este compatibil Solana.
 
@@ -238,10 +238,10 @@ Fiecare frame are o stivă de 32 KiB și un heap de 256 KiB. Valorile de mai sus
 
 ## Limitele actuale ale endpoint-ului SVM de testnet {#endpoint-limits}
 
-Lane-ul este deschis, dar JSON-RPC-ul SVM public nu se comportă încă ca un nod Solana complet. Planifică în jurul acestor limite:
+Lane-ul este deschis pe testnet, dar JSON-RPC-ul SVM nu este un nod Solana complet. Planifică în jurul acestor puncte:
 
-- **`getLatestBlockhash` returnează blockhash-ul ca 64 de caractere hexazecimale,** nu în base58 cum fac nodurile Solana (citit la 12 noiembrie 2026: `blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). Un client care așteaptă base58 trebuie să îl convertească. O schimbare este planificată.
-- **Tranzacțiile în format wire Solana** sunt purtate de `MsgSolanaTransaction` începând cu versiunea v3.2.9 pe testnet (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329)). În v3.2.8 programele sunt implementate și apelate cu mesajele Cosmos `MsgDeployProgram` și `MsgExecuteProgram`, semnate cu semnătura hibridă ca orice tranzacție pe lane-ul Cosmos (vezi helperii TypeScript de mai sus).
+- **Formatul `getLatestBlockhash` depinde de versiune.** La 12 noiembrie 2026 (v3.2.8), testnet-ul public a returnat blockhash-ul ca 64 de caractere hexazecimale (`blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). La 22 noiembrie 2026 (v3.2.9) a returnat un blockhash base58 de 44 de caractere (vezi [Ce a fost verificat](/developer-guide/svm-testnet-v329#tested)).
+- **Tranzacțiile în format wire Solana** sunt purtate de `MsgSolanaTransaction` începând cu versiunea v3.2.9; pot fi folosite doar pe testnet, deoarece lane-ul este oprit pe mainnet (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329)). În v3.2.8 programele sunt implementate și apelate cu mesajele Cosmos `MsgDeployProgram` și `MsgExecuteProgram`, semnate cu semnătura hibridă ca orice tranzacție pe lane-ul Cosmos (vezi helperii TypeScript de mai sus).
 - **O cheie străină poate autoriza o acțiune SVM printr-un relayer.** Autorizarea semnează un digest legat de lanț (domeniul `qorechain-svm-auth-v3`) odată ce rețeaua activează funcția de protocol `svm-relayed-chain-bound`; `@qorechain/wallet-adapter` 0.6.0 îl construiește cu `authSignBytesV3`, iar `resolveSvmAuthVersion` citește ce formă vrea rețeaua.
 
 ## Erori și refuzuri {#errors}
@@ -251,7 +251,7 @@ Lane-ul este deschis, dar JSON-RPC-ul SVM public nu se comportă încă ca un no
 | `SVM module is disabled` (cod 11) | Lane-ul este închis (mainnet, sau testnet înainte de propunerea 37) | Citește `enabled`; nu reîncerca |
 | `MsgRegisterSVMPQCKey` refuzat cu `SVM account ... not found` (codespace `svm`, cod 3) | Contul SVM nu există încă | Creează mai întâi contul, apoi înregistrează-i cheia |
 | `MsgRegisterSVMPQCKey` refuzat cât timp lane-ul este închis | Lane închis | Înregistrează după ce lane-ul se deschide |
-| Metodă de scriere refuzată pe `svm.qore.host` sau `svm-testnet.qore.host` | Gateway-ul public nu are cheie de relayer | Trimite tu însuți tranzacția purtătoare sau folosește propriul nod (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329#relay)) |
+| Metodă de scriere refuzată de un gateway | Lane-ul este închis pe acea rețea sau gateway-ul nu are nicio cheie de relayer setată | Citește `enabled`. Pe testnet, trimite tu însuți tranzacția purtătoare sau folosește propriul nod (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329#relay)) |
 | `svm custody cap exceeded` (cod 23) | Fondul este la plafon | Reîncearcă mai târziu sau cu o sumă mai mică |
 | `airdrop rate limit exceeded` (cod 19) | `requestAirdrop` apelat prea des (doar testnet) | Așteaptă |
 | `blockhash expired` (cod 20) | Blockhash-ul recent este prea vechi | Ia unul proaspăt și semnează din nou |
@@ -272,12 +272,12 @@ Nerulate (netestat încă pe rețeaua live): implementarea unui program, execuț
 
 ## Mainnet {#mainnet}
 
-Mainnet-ul rulează v3.2.8 (din 18 noiembrie 2026) cu lane-ul SVM oprit, iar endpoint-urile SVM publice sunt doar pentru citire. Nu construi pe lane-ul de pe mainnet; planifică doar în funcție de testnet.
+Mainnet-ul rulează v3.2.9 (din 26 noiembrie 2026) cu lane-ul SVM oprit, iar endpoint-ul său SVM public este doar pentru citire. Nu construi pe lane-ul de pe mainnet; planifică doar în funcție de testnet.
 
 ## Vezi și {#see-also}
 
 * [Dezvoltare SVM](/developer-guide/svm-development): prezentarea lane-ului, serverul JSON-RPC și QOR nativ ca lamports.
 * [JSON-RPC compatibil Solana](/api-reference/json-rpc-solana-compatible): lista metodelor.
 * [Semnarea post-cuantică](/developer-guide/post-quantum-signing): semnătura hibridă de care are nevoie fiecare tranzacție de pe lane-ul nativ.
-* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability): apeluri între SVM, EVM și QoreChain Native.
+* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability#who-can-call-what): ce apeluri cross-VM există, inclusiv apelurile către SVM.
 * [Operatori de noduri: lista de verificare v3.2.8](/developer-guide/node-operators-v328): actualizarea unui nod.

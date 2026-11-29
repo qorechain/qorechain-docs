@@ -68,7 +68,7 @@ export LD_LIBRARY_PATH=$(pwd)/lib/linux_amd64:$LD_LIBRARY_PATH
 
 الوسم `v3.2.6` في [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) هو أحدث وسم عام للمصدر المفتوح (open-core)؛ وتشغّل الشبكة الرئيسية v3.2.8 منذ 18 نوفمبر 2026 (وشبكة الاختبار منذ 12 نوفمبر 2026) ولا يوجد وسم عام `v3.2.7` أو `v3.2.8` بعد. يستخدم البناء العام Keepers بديلة (stub) ولا يمكنه إعادة إنتاج حالة الإجماع، لذا يجب على العقدة استخدام حزمة الإصدار المذكورة في البيان (`latest.json` في [download.qore.host](https://download.qore.host/mainnet/latest.json))، وليس ملفًا ثنائيًا مبنيًا من هذا الوسم.
 
-ينتج كلا البناءين نفس اسم الملف الثنائي `qorechaind` ويعرضان نفس أوامر CLI. الفرق يكمن في السلوك وقت التشغيل لمنطق Keeper خلف تلك الواجهات.
+الوسم `v3.2.8` في [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) هو أحدث وسم عام للشيفرة المصدرية المفتوحة النواة. وتعمل الشبكتان بإصدارات أحدث: الشبكة الرئيسية بالإصدار v3.2.9 منذ 26 نوفمبر 2026، وشبكة الاختبار بالإصدار v3.2.10 منذ 24 نوفمبر 2026. ويستخدم البناء العام حوافظ (keepers) صورية (stub) ولا يستطيع إعادة إنتاج حالة الإجماع، لذا يجب أن تستخدم العقدة حزمة الإصدار المسمّاة في ملف البيان (`latest.json` على [download.qore.host](https://download.qore.host/mainnet/latest.json))، لا ملفًا ثنائيًا مبنيًّا من هذا الوسم.
 
 ## بناء المجتمع
 
@@ -112,7 +112,7 @@ CGO_ENABLED=1 go test ./x/svm/... -count=1 -v
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-يجب أن يُنشئ أمر `init` ملف تكوين أولي (genesis) وإعدادات عقدة في `~/.qorechaind/` دون أخطاء. يُهيّئ المثال أعلاه الشبكة التجريبية **`qorechain-diana`** — أما للشبكة الرئيسية، استبدل بـ `--chain-id qorechain-vladi`، الشبكة الحية (إصدار العقدة **v3.2.4** وقت كتابة هذا النص؛ وتشغّل شبكة الاختبار **v3.2.6**).
+يجب أن يُنشئ أمر `init` ملف تكوين أولي (genesis) وإعدادات عقدة في `~/.qorechaind/` دون أخطاء. يُهيّئ المثال أعلاه الشبكة التجريبية **`qorechain-diana`** — أما للشبكة الرئيسية، استبدل بـ `--chain-id qorechain-vladi`، الشبكة الحية (إصدار العقدة **v3.2.9** منذ 26 نوفمبر 2026؛ وتشغّل شبكة الاختبار **v3.2.10**).
 
 ## البناء عبر Docker
 

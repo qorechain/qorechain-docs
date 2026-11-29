@@ -59,18 +59,21 @@ if (!preflight.safe) {
 التجميع حتمية (`aiRiskScore` على العنوان `0x…0B01`، و`aiAnomalyCheck` على العنوان
 `0x…0B02`)، وليس كخدمة خارج السلسلة. إلى أن يتم تفعيل هذه العمليات المسبقة
 التجميع، تُطلق الدوال المساعدة أعلاه خطأً على الشبكات العامة
-(`returned no data ("0x")`؛ والعمليات المسبقة التجميع الثلاث المفعّلة على شبكة الاختبار
-هي الخاصة بـ PQC والإجماع، وليست هذه). راجع [الفحص المسبق بالذكاء الاصطناعي](/sdk/guides/ai-preflight).
+(`returned no data ("0x")`؛ والعمليات المسبقة التجميع المفعّلة على شبكة الاختبار
+لا تتضمن هاتين). راجع [الفحص المسبق بالذكاء الاصطناعي](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. استدعاءات موحّدة عبر الآلات الافتراضية — حساب واحد، ثلاث آلات افتراضية، معاملة واحدة
+## 2. استدعاءات عبر الآلات الافتراضية من واجهة SDK واحدة
 
-**استدعِ عقدًا على أي آلة افتراضية، وادمج استدعاءات عبر الآلات الثلاث كلها بشكل ذرّي.**
+**ابنِ استدعاءات من آلة افتراضية إلى أخرى، واحزم عدة منها في معاملة واحدة.**
 
 تشغّل QoreChain عقود QoreChain Native وEVM وSVM على السلسلة نفسها مع جسر أصلي عابر
-للآلات الافتراضية. تعرض SDK واجهة واحدة لاستدعاء أي منها — ولحزم عدة
-استدعاءات عابرة للآلات الافتراضية في معاملة ذرّية واحدة تُوقَّع مرة واحدة.
+للآلات الافتراضية. تعرض SDK واجهة واحدة لـ `MsgCrossVMCall` ويمكنها حزم
+عدة استدعاءات من هذا النوع في معاملة واحدة تُوقَّع مرة واحدة. ليست كل الاتجاهات موجودة:
+على شبكة الاختبار الاتجاهات المسموحة مدرجة في
+[من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what)، وعلى
+الشبكة الرئيسية لا يمكن إجراء أي استدعاء cross-VM.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -85,20 +88,19 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **لماذا هذا مختلف:** تشغّل QoreChain ثلاث آلات افتراضية متعايشة مع وحدة جسر
 أصلية (`crossvm`، إضافةً إلى العملية مسبقة التجميع `CrossVMBridge` متى تم
-تفعيلها؛ وهي غير مفعّلة على الشبكة الرئيسية؛ وهي نشطة على شبكة الاختبار مع قائمة سماح، وجرى اختبارها بـ `eth_call` في 7 نوفمبر 2026)، ولذلك تستطيع واجهة SDK واحدة مخاطبة الآلات الثلاث كلها. السلاسل ذات
-الآلة الافتراضية الواحدة ليس لديها ما يماثل ذلك لتغليفه. واليوم يقتصر مدى
-الاستدعاء على المسار الذي يستهدفه: فرسالة `MsgCrossVMCall` معطّلة على الشبكة
-الرئيسية، ومسار SVM معطّل، ورفع عقود QoreChain Native وإنشاء نسخ منها يتطلبان إذنًا (والإنشاء مفتوح على شبكة الاختبار).
+تفعيلها، وهي غير مفعّلة على الشبكة الرئيسية ونشطة على شبكة الاختبار مع قائمة سماح)، ولذلك تغطي واجهة SDK واحدة الجسر. واليوم يعتمد مدى
+الاستدعاء على الشبكة والمستدعي والهدف: فعلى الشبكة الرئيسية رسالة `MsgCrossVMCall` معطّلة،
+ومسار SVM مغلق، والـ precompile غير نشط؛ وعلى شبكة الاختبار اتبع [من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what).
+رفع عقود QoreChain Native وإنشاء نسخ منها يتطلبان إذنًا (والإنشاء مفتوح على شبكة الاختبار).
 راجع [الاستدعاءات عبر الآلات الافتراضية](/sdk/guides/cross-vm).
 
 ---
@@ -146,8 +148,8 @@ QoreChain، وليس تجربة، وتختزل SDK اعتماده في استد�
 ## 4. حسابات موحّدة أصلية بمفاتيح eth — مفتاح واحد، ثلاثة عناوين، رصيد واحد
 
 **مفتاح `eth_secp256k1` واحد هو هوية واحدة من 20 بايت على المسارات الثلاثة
-كلها.** (SDK 0.6.0، السلسلة v3.1.83.) مسار معاملات SVM معطّل حاليًا على مستوى
-الشبكة كلها، ومسار EVM يحتاج إلى
+كلها.** (SDK 0.6.0، السلسلة v3.1.83.) مسار معاملات SVM مغلق على الشبكة الرئيسية ومفتوح على
+شبكة الاختبار، ومسار EVM يحتاج إلى
 [نافذة تفويض](/sdk/guides/evm#evm-window)؛ أما الرصيد المشترك وربط العناوين
 فيبقيان قائمين في كل الأحوال.
 
@@ -159,7 +161,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **لماذا هذا فريد:** في المنظومات متعددة الآلات الافتراضية في أماكن أخرى، لكل

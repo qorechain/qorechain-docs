@@ -10,7 +10,7 @@ sidebar_position: 4
 Alăturați-vă rețelei de test active QoreChain Diana configurând nodul cu fișierul genesis, partenerii și setările de rețea corecte.
 
 :::note
-Această pagină acoperă rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 (versiunea **v3.2.8** din 18 noiembrie 2026; testnet-ul este cu o versiune înainte, pe v3.2.9) și are propria pagină dedicată **Conectarea la rețeaua principală**, cu genesis, parteneri și detalii de conectare separate. Rețeaua de test rulează **v3.2.9** din 20 noiembrie 2026, după v3.2.8 din 12 noiembrie (a rulat v3.2.7 din 6 noiembrie și v3.2.6 din 27 octombrie; mainnet-ul a aplicat v3.2.6 pe 4 noiembrie 2026, v3.2.7 pe 12 noiembrie 2026 și v3.2.8 pe 18 noiembrie 2026); manifestul său de lansare se află la [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+Această pagină acoperă rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 (versiunea **v3.2.9** din 26 noiembrie 2026; testnet-ul este cu o versiune înainte, pe v3.2.10) și are propria pagină dedicată **Conectarea la rețeaua principală**, cu genesis, parteneri și detalii de conectare separate. Rețeaua de test rulează **v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (a rulat v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie și v3.2.6 din 27 octombrie; mainnet-ul a aplicat v3.2.6 pe 4 noiembrie 2026, v3.2.7 pe 12 noiembrie 2026, v3.2.8 pe 18 noiembrie 2026 și v3.2.9 pe 26 noiembrie 2026); manifestul său de lansare se află la [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Puncte finale publice
@@ -23,7 +23,7 @@ Dacă aveți nevoie doar să **interogați rețeaua de test sau să difuzați tr
 | Cosmos REST (LCD) | `https://api-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm-testnet.qore.host` (ID chain `9800`) |
 | EVM WebSocket | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC (doar citire) | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC (compatibil Solana) | `https://svm-testnet.qore.host` |
 | Explorator de blocuri | [explore.qore.network](https://explore.qore.network) (comutați pe Testnet) |
 
 QOR pentru rețeaua de test este disponibil din [Faucetul din Dashboard](/dashboard/faucet), care poate trimite și [tokenurile de test Fest](/dashboard/faucet#fest-tokens) (fUSD, fETH, fBTC; fără valoare), valabile doar pe rețeaua de test.
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță, așa că manifestul său conține un `upgradeHeight`, iar `minCompatible` este egal cu versiunea curentă. Un nod care se alătură acum are nevoie de versiunea din manifest. Din 20 noiembrie 2026 versiunea testnet-ului este v3.2.9 (înălțimea 10,424,000, propunerea de guvernanță 39; v3.2.8 a rulat de la înălțimea 9,929,500, pe 12 noiembrie). Manifestul încă indica `version` 3.2.8 la verificarea din 22 noiembrie 2026, așa că pentru v3.2.9 luați pachetul numit în textul propunerii 39 (`GET /cosmos/gov/v1/proposals/39` pe `https://api-testnet.qore.host`, câmpul `info` al planului) și copiați întregul folder `lib/`; citiți `version`, `minCompatible`, `upgradeHeight` și numele pachetului, dimensiunea și sha256 din manifest. Pe 12 noiembrie 2026 (v3.2.8) manifestul arăta `version` 3.2.8, `minCompatible` 3.2.8 și `upgradeHeight` 9929500, iar binarul său era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 octeți, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; verificați sha256 înainte de a rula binarul). Pentru referință, pe 7 noiembrie 2026 (v3.2.7) manifestul arăta `version` 3.2.7, `minCompatible` 3.2.7 și `upgradeHeight` 9594600, iar binarul său era `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octeți, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; citiți din nou valorile din manifest și verificați sha256 înainte de a rula binarul). Nota lui spune că versiunea include multisig post-cuantic, gaz calibrat pentru verificarea post-cuantică, îmbunătățiri cross-VM și citiri mai fiabile ale blocurilor prin JSON-RPC. Păstrați ceasul sistemului sincronizat prin NTP.
+Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță, așa că manifestul său conține un `upgradeHeight`, iar `minCompatible` este egal cu versiunea curentă. Un nod care se alătură acum are nevoie de versiunea din manifest, care este **v3.2.10**. Din 24 noiembrie 2026 versiunea testnet-ului este v3.2.10 (înălțimea 10,654,800, propunerea accelerată de guvernanță 43 a testnet-ului; v3.2.9 a rulat de la înălțimea 10,424,000, pe 20 noiembrie). Citit la 29 noiembrie 2026, manifestul avea `version` 3.2.10, `minCompatible` 3.2.10 și `upgradeHeight` 10654800, iar binarul său era `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octeți, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Copiați întregul folder `lib/` al pachetului și citiți `version`, `minCompatible`, `upgradeHeight` și numele pachetului, dimensiunea și sha256 din manifest. Pe 12 noiembrie 2026 (v3.2.8) manifestul arăta `version` 3.2.8, `minCompatible` 3.2.8 și `upgradeHeight` 9929500, iar binarul său era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 octeți, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; verificați sha256 înainte de a rula binarul). Pentru referință, pe 7 noiembrie 2026 (v3.2.7) manifestul arăta `version` 3.2.7, `minCompatible` 3.2.7 și `upgradeHeight` 9594600, iar binarul său era `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octeți, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; citiți din nou valorile din manifest și verificați sha256 înainte de a rula binarul). Nota lui spune că versiunea include multisig post-cuantic, gaz calibrat pentru verificarea post-cuantică, îmbunătățiri cross-VM și citiri mai fiabile ale blocurilor prin JSON-RPC. Păstrați ceasul sistemului sincronizat prin NTP.
 
 **Nod aflat încă pe v3.2.7.** Se oprește la înălțimea 9,929,500. Înlocuiți `qorechaind` și copiați întregul folder `lib/` din pachetul v3.2.8 (adaugă o bibliotecă lângă cele existente), apoi porniți-l din nou: starea se păstrează și nu este nevoie de resincronizare.
 
@@ -70,8 +70,9 @@ Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță
 | v3.2.7 | 9,594,600 | 6 noiembrie 2026 (în jur de 15:00 UTC) |
 | v3.2.8 | 9,929,500 | 12 noiembrie 2026 (în jur de 03:35 UTC) |
 | v3.2.9 | 10,424,000 | 20 noiembrie 2026 (în jur de 08:58 UTC) |
+| v3.2.10 | 10,654,800 | 24 noiembrie 2026 (în jurul orei 07:32 UTC) |
 
-Rețeaua de test primește fiecare versiune înaintea mainnet-ului. Rețeaua principală a aplicat v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026 (propunerea de guvernanță 14), v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026 (propunerea de guvernanță 15) și v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026 (propunerea de guvernanță 16). Apoi mainnet-ul a aplicat v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026 (propunerea de guvernanță 17), iar mainnet-ul rulează v3.2.8 din 18 noiembrie 2026. Testnet-ul este cu o versiune înainte: rulează v3.2.9 din 20 noiembrie 2026 (v3.2.8 acolo din 12 noiembrie 2026). Manifestele sunt separate, așa că nu copiați niciodată un binar de pe o rețea pe cealaltă (adăugirile sunt listate în [Istoric versiuni](/appendix/version-history#v329)).
+Rețeaua de test primește fiecare versiune înaintea mainnet-ului. Rețeaua principală a aplicat v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026 (propunerea de guvernanță 14), v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026 (propunerea de guvernanță 15), v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026 (propunerea de guvernanță 16), v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026 (propunerea de guvernanță 17), și v3.2.9 la înălțimea 4.420.000, pe 26 noiembrie 2026 (propunerea de guvernanță 18). Mainnet-ul rulează v3.2.9 din 26 noiembrie 2026. Testnet-ul este cu o versiune înainte: rulează v3.2.10 din 24 noiembrie 2026 (v3.2.9 acolo din 20 noiembrie 2026). Manifestele sunt separate, așa că nu copiați niciodată un binar de pe o rețea pe cealaltă (adăugirile sunt listate în [Istoric versiuni](/appendix/version-history#v3210)).
 
 ---
 
@@ -222,7 +223,7 @@ http://localhost:1317
 | `9090`  | gRPC      | API gRPC — acces programatic la chain              |
 | `8545`  | HTTP      | EVM JSON-RPC — RPC compatibil cu Ethereum (ID chain `9800`) |
 | `8546`  | WebSocket | EVM WebSocket — abonamente la evenimente EVM în timp real |
-| `8899`  | HTTP      | SVM RPC — RPC compatibil cu Solana (doar citire; banda de tranzacții SVM este dezactivată) |
+| `8899`  | HTTP      | SVM RPC: RPC compatibil cu Solana (lane-ul de tranzacții SVM este deschis pe testnet; vezi [SVM pe testnet](/developer-guide/svm-testnet-v329)) |
 | `26660` | HTTP      | Punctul final pentru metrici Prometheus            |
 
 ---

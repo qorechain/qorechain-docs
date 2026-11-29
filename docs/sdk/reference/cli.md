@@ -45,8 +45,9 @@ stake from [Preset profiles](/rollups/preset-profiles) and the live module
 parameters before you broadcast.
 
 The `fullstack-web` template reads the tokenomics overview through `client.qor`, a
-`qor_` JSON-RPC call that the public endpoints do not serve, so on mainnet and
-testnet that panel shows an error; the balance read works. Switch it to a REST read
+`qor_` JSON-RPC call that the public mainnet EVM endpoint does not serve, so on
+mainnet that panel shows an error (the testnet endpoint serves the namespace; the
+panel was not re-tested there); the balance read works. Switch it to a REST read
 such as `client.rest.getBurnStats()` for the public networks.
 
 ## Options

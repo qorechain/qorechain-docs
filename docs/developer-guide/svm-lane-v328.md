@@ -12,7 +12,7 @@ The SVM lane is the Solana-compatible part of QoreChain: you deploy compiled pro
 This page explains how to read the lane state, how programs, accounts and rent work, how an SVM wallet registers a post-quantum key, what the custody limits mean, and which examples can run today.
 
 :::note Testnet first, and the lane is open there since proposal 37
-v3.2.8 has run on the **`qorechain-diana`** testnet since 12 November 2026 and on the **`qorechain-vladi`** mainnet since 18 November 2026 (governance proposal 17, height 4,273,000). **The lane stays off on mainnet** (on 19 November 2026 `GET /qorechain/svm/v1/params` there showed `enabled` `false`). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. The public SVM JSON-RPC stays read-only. Always read the live state first (next section) and do not assume it.
+v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and the **`qorechain-vladi`** mainnet on 18 November 2026 (governance proposal 17, height 4,273,000). Today the testnet runs v3.2.10 and mainnet v3.2.9. **The lane is off on mainnet** (`GET /qorechain/svm/v1/params` there showed `enabled` `false`, checked on 29 November 2026). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. Always read the live state first (next section) and do not assume it.
 :::
 
 ## Why it matters {#why}
@@ -73,7 +73,7 @@ The node CLI has the same query: `qorechaind query svm cluster-info`. The JSON-R
 
 ## Public SVM RPC and writes {#public-rpc}
 
-The public endpoints `https://svm.qore.host` and `https://svm-testnet.qore.host` answer reads. They relay `sendTransaction` only when the gateway has a relayer key set; on 22 November 2026 the public testnet gateway had none, so it refused writes (see [SVM on the Testnet](/developer-guide/svm-testnet-v329#relay)). To submit SVM transactions you send the carrying transaction yourself or run your own node, which serves the Solana-compatible JSON-RPC on port 8899 by default (see [SVM Development](/developer-guide/svm-development#json-rpc-server)), and the lane itself must be open on the network that node follows. Reads work now:
+The public endpoints `https://svm.qore.host` and `https://svm-testnet.qore.host` answer reads. A gateway relays `sendTransaction` only when it has a relayer key set. You can also send the carrying transaction yourself (see [SVM on the Testnet](/developer-guide/svm-testnet-v329#relay)) or run your own node, which serves the Solana-compatible JSON-RPC on port 8899 by default (see [SVM Development](/developer-guide/svm-development#json-rpc-server)), and the lane itself must be open on the network that node follows. Reads work now:
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**Not yet tested against the live network:** this example needs a node you run (the lane is open on the testnet). Against the public endpoint the send is refused. The read-only calls (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`) work against `https://svm-testnet.qore.host` because `createSvmClient({ rpcUrl })` accepts any URL.
+**Not yet tested against the live network:** this example needs a node you run (the lane is open on the testnet). The read-only calls (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`) work against `https://svm-testnet.qore.host` because `createSvmClient({ rpcUrl })` accepts any URL.
 
 Python, Go, Rust and Java: the SVM adapters for those languages build the same messages; a later SDK release adds the v3.2.8 helpers. Until then use the node CLI above or the raw message. Any Solana client library can also talk to your own node's port 8899 because the method set is Solana-compatible.
 
@@ -238,10 +238,10 @@ Each frame has a 32 KiB stack and a 256 KiB heap. The values above can change by
 
 ## Current limits of the testnet SVM endpoint {#endpoint-limits}
 
-The lane is open, but the public SVM JSON-RPC does not yet behave like a full Solana node. Plan around these limits:
+The lane is open on the testnet, but the SVM JSON-RPC is not a full Solana node. Plan around these points:
 
-- **`getLatestBlockhash` returns the blockhash as 64 hexadecimal characters,** not as base58 the way Solana nodes do (read on 12 November 2026: `blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). A client that expects base58 has to convert it. A change is planned.
-- **Solana wire transactions** are carried by `MsgSolanaTransaction` from release v3.2.9 on the testnet (see [SVM on the Testnet](/developer-guide/svm-testnet-v329)). In v3.2.8 programs are deployed and called with the Cosmos messages `MsgDeployProgram` and `MsgExecuteProgram`, signed with the hybrid signature like any Cosmos-lane transaction (see the TypeScript helpers above).
+- **`getLatestBlockhash` format depends on the release.** On 12 November 2026 (v3.2.8) the public testnet returned the blockhash as 64 hexadecimal characters (`blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). On 22 November 2026 (v3.2.9) it returned a 44-character base58 blockhash (see [What was checked](/developer-guide/svm-testnet-v329#tested)).
+- **Solana wire transactions** are carried by `MsgSolanaTransaction` from release v3.2.9; they can be used on the testnet only, because the lane is off on mainnet (see [SVM on the Testnet](/developer-guide/svm-testnet-v329)). In v3.2.8 programs are deployed and called with the Cosmos messages `MsgDeployProgram` and `MsgExecuteProgram`, signed with the hybrid signature like any Cosmos-lane transaction (see the TypeScript helpers above).
 - **A foreign key can authorise an SVM action through a relayer.** The authorisation signs a chain-bound digest (domain `qorechain-svm-auth-v3`) once the network enables the protocol feature `svm-relayed-chain-bound`; `@qorechain/wallet-adapter` 0.6.0 builds it with `authSignBytesV3`, and `resolveSvmAuthVersion` reads which form the network wants.
 
 ## Errors and refusals {#errors}
@@ -251,7 +251,7 @@ The lane is open, but the public SVM JSON-RPC does not yet behave like a full So
 | `SVM module is disabled` (code 11) | The lane is closed (mainnet, or the testnet before proposal 37) | Read `enabled`; do not retry |
 | `MsgRegisterSVMPQCKey` refused with `SVM account ... not found` (codespace `svm`, code 3) | The SVM account does not exist yet | Create the account first, then register its key |
 | `MsgRegisterSVMPQCKey` refused while the lane is closed | Lane closed | Register after the lane opens |
-| Write method refused on `svm.qore.host` or `svm-testnet.qore.host` | The public gateway has no relayer key | Send the carrying transaction yourself or use your own node (see [SVM on the Testnet](/developer-guide/svm-testnet-v329#relay)) |
+| Write method refused by a gateway | The lane is closed on that network, or the gateway has no relayer key set | Read `enabled`. On the testnet, send the carrying transaction yourself or use your own node (see [SVM on the Testnet](/developer-guide/svm-testnet-v329#relay)) |
 | `svm custody cap exceeded` (code 23) | The pool is at its cap | Retry later or with a smaller amount |
 | `airdrop rate limit exceeded` (code 19) | `requestAirdrop` called too often (testnet only) | Wait |
 | `blockhash expired` (code 20) | The recent blockhash is too old | Fetch a fresh one and sign again |
@@ -272,12 +272,12 @@ Not run (not yet tested against the live network): program deploy, program execu
 
 ## Mainnet {#mainnet}
 
-Mainnet runs v3.2.8 (since 18 November 2026) with the SVM lane off, and the public SVM endpoints are read-only. Do not build against the lane on mainnet; plan against the testnet only.
+Mainnet runs v3.2.9 (since 26 November 2026) with the SVM lane off, and its public SVM endpoint is read-only. Do not build against the lane on mainnet; plan against the testnet only.
 
 ## See also {#see-also}
 
 * [SVM Development](/developer-guide/svm-development): the lane overview, the JSON-RPC server and native QOR as lamports.
 * [Solana-Compatible JSON-RPC](/api-reference/json-rpc-solana-compatible): the method list.
 * [Post-Quantum Signing](/developer-guide/post-quantum-signing): the hybrid signature every native-lane transaction needs.
-* [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability): calls between SVM, EVM and QoreChain Native.
+* [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability#who-can-call-what): which cross-VM calls exist, including calls into the SVM.
 * [Node Operators: v3.2.8 Checklist](/developer-guide/node-operators-v328): upgrading a node.

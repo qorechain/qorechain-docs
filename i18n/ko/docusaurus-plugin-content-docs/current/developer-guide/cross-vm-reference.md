@@ -9,14 +9,14 @@ sidebar_position: 9
 
 크로스 VM 호출은 한 가상 머신의 코드가 다른 가상 머신의 컨트랙트를 실행하게 하는 기능입니다. 계정이나 QoreChain Native 컨트랙트가 EVM 컨트랙트를 호출하는 경우, 계정이 QoreChain Native(CosmWasm) 컨트랙트를 호출하는 경우, Solidity 컨트랙트가 QoreChain Native 컨트랙트를 호출하는 경우 등이 있습니다. 호출 방식은 두 가지입니다. **동기(synchronous)** 호출은 사용자의 트랜잭션 안에서 실행되어 응답을 바로 돌려줍니다. **비동기(asynchronous)** 호출은 큐에 넣어 두었다가 이후 블록에서 실행됩니다.
 
-이 페이지는 릴리스 v3.2.8의 필드, 비용, 제한을 정리한 레퍼런스이며 방향별 실행 예시를 담고 있습니다. 개념, 수명 주기, 이전 동작은 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)에, SDK 안내는 [크로스 VM 가이드](/sdk/guides/cross-vm)에 있습니다.
+이 페이지는 릴리스 v3.2.8의 필드, 비용, 제한을 정리한 레퍼런스이며 실행 예시를 담고 있습니다. 모든 방향이 존재하는 것은 아닙니다. [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요. 개념, 수명 주기, 이전 동작은 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)에, SDK 안내는 [크로스 VM 가이드](/sdk/guides/cross-vm)에 있습니다.
 
 :::note v3.2.8이 실행되는 곳
-**`qorechain-vladi`** 메인넷은 2026년 11월 18일부터 **v3.2.8**을 실행합니다(거버넌스 제안 17, 높이 4,273,000). **`qorechain-diana`** 테스트넷은 2026년 11월 12일부터 v3.2.8을 실행했고 2026년 11월 20일부터 v3.2.9를 실행하며, v3.2.9는 SVM용 크로스 VM 규칙을 추가합니다([v3.2.9](/appendix/version-history#v329) 참조). 메인넷에서는 `MsgCrossVMCall`이 현재 일시 중지되어 있어 그곳에서 호출을 보낼 수 없습니다. 아래의 예제와 확인은 테스트넷에서 실행한 것입니다.
+**`qorechain-vladi`** 메인넷은 2026년 11월 26일부터 **v3.2.9**를 실행합니다(거버넌스 제안 18, 높이 4,420,000). **`qorechain-diana`** 테스트넷은 2026년 11월 24일부터 **v3.2.10**을 실행합니다(높이 10,654,800). 두 네트워크 모두 여기에 설명된 v3.2.8 규칙을 포함합니다(테스트넷은 11월 12일부터, 메인넷은 11월 18일부터 v3.2.8을 실행했습니다). 테스트넷에서는 v3.2.10부터 EVM에서 SVM으로의 호출이 존재합니다([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조). 메인넷에서는 크로스 VM 호출을 할 수 없습니다. 아래의 예제와 확인은 각 항목 옆에 명시된 릴리스의 테스트넷에서 실행한 것입니다.
 :::
 
 :::caution 호출 메시지를 지금 사용할 수 있나요?
-테스트넷에서 `MsgCrossVMCall`은 업그레이드로 일시 중지되어 있었습니다. 거버넌스 제안 37이 통과되어 중지가 해제되었으므로 테스트넷에서는 호출이 열려 있습니다(2026년 11월 12일 확인: 서킷 브레이커 목록에는 `/cosmwasm.wasm.v1.MsgStoreCode`만 들어 있습니다). 메인넷에서는 현재 일시 중지되어 있습니다(2026년 11월 19일 확인 시점에 그곳의 서킷 브레이커 목록에 여전히 `MsgCrossVMCall`이 들어 있습니다). 특정 시점에 호출을 사용할 수 있는지는 모듈 파라미터(`enabled`)와 서킷 브레이커 목록 두 가지로 확인합니다. 무언가를 구축하기 전에 둘 다 확인하세요.
+테스트넷에서 `MsgCrossVMCall`은 업그레이드로 일시 중지되어 있었습니다. 거버넌스 제안 37이 통과되어 중지가 해제되었으므로 테스트넷에서는 호출이 열려 있습니다(2026년 11월 12일 확인: 서킷 브레이커 목록에는 `/cosmwasm.wasm.v1.MsgStoreCode`만 들어 있습니다). 메인넷에서는 일시 중지되어 있습니다(그곳의 서킷 브레이커 목록에 `MsgCrossVMCall`이 들어 있습니다. 2026년 11월 29일 확인). 특정 시점에 호출을 사용할 수 있는지는 모듈 파라미터(`enabled`)와 서킷 브레이커 목록 두 가지로 확인합니다. 무언가를 구축하기 전에 둘 다 확인하세요.
 
 ```bash
 # Module parameters: look for "enabled": true
@@ -56,14 +56,16 @@ curl -s https://api-testnet.qore.host/cosmos/circuit/v1/disable_list
 | 호출자 | 대상 | 동기 | 비동기 |
 | --- | --- | --- | --- |
 | 계정(트랜잭션에 서명) | EVM, QoreChain Native | 예(기본값) | 예 |
+| 20바이트 주소를 가진 계정(테스트넷) | SVM | 가능, 계정 자신의 메시지로, 자금 없이 | 이 페이지에서 다루지 않음 |
 | QoreChain Native 컨트랙트, `MsgCrossVMCall`을 자기 자신으로 디스패치 | EVM | 예(`async`가 false, 기본값) | 예 |
 | QoreChain Native 컨트랙트, `MsgCrossVMCall`을 자기 자신으로 디스패치 | QoreChain Native | 거부됨(자기 레인) | 거부됨(자기 레인) |
-| `0x0901`의 EVM 브리지가 호출한 컨트랙트(브리지 아래) | SVM | 예 | 사용하지 않음 |
-| `0x0901`의 EVM 브리지가 호출한 컨트랙트(브리지 아래) | EVM | 사용하지 않음 | 예 |
+| QoreChain Native 컨트랙트 | SVM | 불가능 | 불가능 |
+| `0x0901`을 통해 도달한 QoreChain Native 컨트랙트 | EVM | 거부됨 | 거부됨 |
+| SVM 프로그램 | EVM, QoreChain Native | 불가능 | 불가능 |
+
+이 표는 `MsgCrossVMCall`을 다룹니다. EVM 컨트랙트와 계정은 대신 EVM 트랜잭션 안에서 `0x0901` 브리지 프리컴파일을 통해 호출합니다. [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요. 메인넷에서는 크로스 VM 호출을 할 수 없습니다.
 
 `MsgCrossVMCall`을 자기 자신으로 디스패치하는 QoreChain Native 컨트랙트는 어느 모드로든 EVM을 호출할 수 있습니다. 동기(`async`가 false, 기본값)는 트랜잭션 자체의 가스로 실행되고, 응답은 `MsgCrossVMCallResponse.data`로 돌아오며, 실패하면 트랜잭션 전체가 되돌려집니다. 비동기는 호출을 큐에 넣습니다. 두 방식 모두 이전에 테스트넷에서 실행했습니다. 동기 호출은 높이 9,795,779에서, 비동기 호출은 높이 9,795,783에서 실행했습니다.
-
-"SVM에는 동기, EVM에는 비동기"라는 표현은 `0x0901` 브리지 아래에서만 적용됩니다. EVM 브리지가 호출한 컨트랙트가 디스패치하는 것은 SVM에는 동기로, EVM에는 비동기로 갈 수 있다는 뜻입니다. 자기 자신으로 동작하는 컨트랙트에 대한 규칙이 아니며, 그 컨트랙트는 EVM에 대해 어느 모드든 사용할 수 있습니다.
 
 ## MsgCrossVMCall 필드 {#fields}
 
@@ -73,7 +75,7 @@ curl -s https://api-testnet.qore.host/cosmos/circuit/v1/disable_list
 | ----- | ------ | ------- |
 | `sender` | 1 | 사용자의 `qor1...` 주소. 이 주소가 메시지에 서명합니다. |
 | `source_vm` | 2 | 체인이 무시합니다. 체인이 호출의 출처를 직접 판단합니다. 이전 노드가 메시지를 받아들이도록 여전히 보내기는 합니다. |
-| `target_vm` | 3 | `evm`, `cosmwasm`, `svm` 중 하나. 자기 레인으로의 호출은 거부됩니다. SVM 레인은 제안 37 이후 테스트넷에서 열려 있고 메인넷에서는 꺼져 있습니다. [SVM 레인](/developer-guide/svm-lane-v328)을 참조하세요. 이 페이지를 위해 SVM으로 보내는 호출은 실행하지 않았습니다. |
+| `target_vm` | 3 | `evm`, `cosmwasm`, `svm` 중 하나. 자기 레인으로의 호출은 거부됩니다. `svm`으로의 호출은 20바이트 주소를 가진 계정만, 테스트넷에서만 가능합니다(메인넷에서는 SVM 레인이 꺼져 있습니다). [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요. 이 페이지를 위해 SVM으로 보내는 호출은 실행하지 않았습니다. |
 | `target_contract` | 4 | EVM 주소(`0x`와 16진수 40자리, 프리컴파일 주소 제외) 또는 `qor1...` 컨트랙트 주소. |
 | `payload` | 5 | 호출 데이터. EVM에는 ABI 인코딩, QoreChain Native에는 UTF-8 JSON execute 메시지. 최대 `max_message_size` 바이트(65,536). |
 | `funds` | 6 | 첨부할 코인(QoreChain Native 대상만). |
@@ -139,8 +141,8 @@ curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params
 | `max_message_size` | `65536` | 페이로드의 최대 바이트 수. |
 | `max_queue_size` | `1000` | 한 번에 큐에 넣을 수 있는 최대 호출 수. |
 | `queue_timeout_blocks` | `100` | 실행되지 않은 호출이 시간 초과되기까지의 블록 수. |
-| `bridge_allowed_targets` | 테스트넷에서는 `cosmwasm:qor1...` 항목 네 개(2026년 11월 22일), 메인넷에서는 비어 있음 | `0x0901` 브리지가 호출할 수 있는 QoreChain Native 컨트랙트. 비어 있으면 브리지가 닫힌 상태입니다. |
-| `bridge_target_pins` | 대상마다 한 항목: `target`, `code_id`, `history_len` | 브리지가 호출하려면 허용된 각 대상이 계속 실행하고 있어야 하는 코드. |
+| `bridge_allowed_targets` | 테스트넷에서는 `cosmwasm:qor1...` 항목 다섯 개와 `svm:` 항목 하나(System 프로그램)(2026년 11월 29일. 거버넌스에 따라 변경되므로 실시간으로 읽으세요), 메인넷에서는 비어 있음 | `0x0901` 브리지가 호출할 수 있는 QoreChain Native 컨트랙트와 SVM 프로그램. 비어 있으면 브리지가 닫힌 상태입니다. |
+| `bridge_target_pins` | 고정된 QoreChain Native 대상: `target`, `code_id`, `history_len` | 브리지가 호출하려면 고정된 대상이 계속 실행하고 있어야 하는 코드. SVM 프로그램 고정은 [EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm)를 참조하세요. |
 | `max_pending_per_sender` | `100` | 한 발신자가 가질 수 있는 큐 호출 수. |
 | `max_cosmos_tx_gas` | `"50000000"` | Native 트랜잭션 하나가 선언할 수 있는 최대 가스. |
 | `record_retention_blocks` | `"100000"` | 끝난 큐 호출의 기록이 보관되는 기간. |
@@ -317,9 +319,9 @@ contract CrossVMCaller {
 
 브리지 규칙은 다음과 같습니다.
 
-- 값이 없는 일반 `CALL`만 가능하며 셀렉터는 `0x3c11078c`입니다. `STATICCALL`, `DELEGATECALL`, 대상 VM `0` 또는 `2`는 되돌려집니다.
+- 값이 없는 일반 `CALL`만 가능하며 셀렉터는 `0x3c11078c`입니다. `STATICCALL`, `DELEGATECALL`, 대상 VM `0`은 되돌려집니다. 대상 VM `2`는 SVM이며, v3.2.10부터 [EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm)의 규칙 범위 안에서 테스트넷에서 동작합니다. 위의 예제는 대상 VM `1`을 사용합니다.
 - 대상은 `bridge_allowed_targets`에 있어야 합니다(v3.2.8부터는 고정된 코드를 여전히 실행하고 있어야 합니다). 위의 파라미터 경로로 둘 다 읽을 수 있습니다.
-- **호출자에게는 `0x0901`을 나열한 윈도우가 필요합니다.** 브리지로 트랜잭션을 보내는 모든 계정은 `allowed_targets`에 `0x0000000000000000000000000000000000000901`(그리고 컨트랙트를 거쳐 호출한다면 그 컨트랙트)이 포함된 열려 있는 [EVM 인가 윈도우](/developer-guide/evm-window-reference)가 있어야 합니다. 세션에 맞는 한도로 다음과 같이 엽니다.
+- **호출자에게는 `0x0901`을 나열한 윈도우가 필요합니다.** 브리지로 트랜잭션을 보내는 모든 계정은 `allowed_targets`에 `0x0000000000000000000000000000000000000901`(그리고 컨트랙트를 거쳐 호출한다면 그 컨트랙트)이 포함된 열려 있는 [EVM 인가 윈도우](/developer-guide/evm-window-reference)가 있어야 합니다. SVM을 호출하는 코드 없는 계정은 해당 프로그램을 허용하고 브리지 예산이 있는 [SVM 윈도우](/developer-guide/svm-testnet-v329)도 필요합니다. 세션에 맞는 한도로 EVM 윈도우를 다음과 같이 엽니다.
 
 ```bash
 qorechaind tx pqc open-evm-window 600 5 10qor \
@@ -355,7 +357,7 @@ QoreChain Native 컨트랙트는 자기 자신을 발신자로 하여 `MsgCrossV
 - EVM은 컨트랙트를 32바이트 주소의 **마지막 20바이트**로 봅니다. EVM 컨트랙트가 `msg.sender`가 일반 계정이라는 점에 의존하지 않도록 하세요.
 - v3.2.8부터는 호출자가 시작할 때보다 더 많은 네이티브 QOR를 보유하게 되는 호출은 실패하며 비용이 청구됩니다. 이 방향을 염두에 둔 EVM 컨트랙트는 `msg.sender`에게 네이티브 QOR를 지급하지 말고 ERC-20 토큰이나 호출에 명시된 20바이트 계정에 지급해야 합니다.
 - 자기 자신으로 동작하는 컨트랙트는 EVM 윈도우의 제한을 받지 않습니다. 계정의 authz 부여 아래에서 디스패치된 호출은 제한을 받습니다. 아래를 참조하세요.
-- `0x0901` 브리지 아래에서 `MsgCrossVMCall`은 자기 자신으로 동작하는 컨트랙트에서만 받아들여지며, 그곳의 authz `MsgExec`는 다른 계정의 호출을 담을 수 없습니다.
+- `0x0901`을 통해 도달한 QoreChain Native 컨트랙트는 EVM을 다시 호출할 수 없습니다. 브리지 아래에서 authz `MsgExec`는 다른 계정의 `MsgCrossVMCall`을 담을 수 없습니다.
 
 두 모드 모두 이전에 테스트넷에서 실행했습니다(동기는 높이 9,795,779, 비동기는 높이 9,795,783). 이 메시지를 디스패치하는 컨트랙트 쪽 Rust 코드는 이 페이지를 위해 실행하지 않았습니다.
 
@@ -394,7 +396,7 @@ authz 부여 아래의 ERC-20 토큰 변환(`MsgConvertERC20`)도 같은 방식�
 | `0x0901`을 나열한 윈도우 없이 `0x0901` 호출 | 거부됨 |
 | `0x0901` 대상이 `bridge_allowed_targets`에 없거나 고정된 이후 코드가 바뀜 | 되돌려짐. 목록에 없는 대상이면 `cross-VM bridge call refused: target ... is not allowlisted` |
 | `MsgCrossVMCall`이 서킷 브레이커 목록에 있음 | 트랜잭션 거부됨. 큐에 있는 호출은 대기 상태로 남음 |
-| SVM으로의 호출 | 레인은 제안 37 이후 테스트넷에서 열려 있고 메인넷에서는 꺼져 있음. 이 페이지를 위해 SVM으로 보내는 호출은 실행하지 않음(라이브 네트워크에서 아직 테스트하지 않음) |
+| SVM으로의 호출 | 메인넷에서는 레인이 꺼져 있으므로 테스트넷 전용. QoreChain Native 컨트랙트는 이 호출을 할 수 없음. [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what) 참조. 이 페이지를 위해 SVM으로 보내는 호출은 실행하지 않음 |
 
 실패한 큐 호출에 기록되는 오류는 소스 파일 주석이 없는 일반 텍스트입니다.
 

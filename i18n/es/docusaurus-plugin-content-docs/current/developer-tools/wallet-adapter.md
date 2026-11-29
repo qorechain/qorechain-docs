@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-El orden importa: abre la ventana, luego lee el nonce EVM y después firma la transacción EVM, porque abrir una ventana avanza la secuencia de la cuenta, que es también su nonce EVM. Desde la 0.6.0, `openEvmWindowMsg` también admite el alcance de la ventana: `nativeOnly`, `allowedTargets` y, en una red que ejecute la cadena v3.2.8, `validators`, `stakingValidators` e `ibcReceivers`. Contexto: [Ventana de autorización EVM](/sdk/guides/evm#evm-window) y [Tu primera transacción](/getting-started/first-transaction#evm-window).
+El orden importa: abre la ventana, luego lee el nonce EVM y después firma la transacción EVM, porque abrir una ventana avanza la secuencia de la cuenta, que es también su nonce EVM. Desde la 0.6.0, `openEvmWindowMsg` también admite el alcance de la ventana: `nativeOnly`, `allowedTargets` y, en una red que ejecute la cadena v3.2.8 o posterior, `validators`, `stakingValidators` e `ibcReceivers`. Contexto: [Ventana de autorización EVM](/sdk/guides/evm#evm-window) y [Tu primera transacción](/getting-started/first-transaction#evm-window).
 
 ### Otros puntos de entrada
 
@@ -167,7 +167,7 @@ El orden importa: abre la ventana, luego lee el nonce EVM y después firma la tr
 
 ## Qué cambia la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (la testnet ejecuta v3.2.9 desde el 20 de noviembre de 2026, para la que no se escribió el wallet-adapter 0.6.0).
+La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan versiones posteriores, la mainnet v3.2.9 y la testnet v3.2.10, para las que no se escribió el wallet-adapter 0.6.0).
 
 **Cambios incompatibles.**
 
@@ -243,7 +243,7 @@ Código fuente: [github.com/qorechain/qorechain-wallet-adapter](https://github.c
 - **Firma; no difunde, no registra claves ni abre ventanas.** No hay ninguna función que registre la clave ML-DSA-87, y nada abre una ventana EVM por ti.
 - **Prueba de posesión.** Antes de la 0.6.0, un registro de clave hecho con este paquete no llevaba ninguna. Desde la 0.6.0 las funciones de vínculo la exigen (consulta [Qué cambia la 0.6.0](#whats-new-060)); la cadena rechaza un vínculo sin ella cuando ejecuta la v3.2.8, y verifica la prueba cuando está presente en las redes anteriores ([Prueba de posesión](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` está retirada** (0.3.0) y siempre lanza un error. Las cuentas que registraron una clave con ella deben rotarla con `rotateFromLegacyWalletKey`.
-- **Alcance de la ventana.** Antes de la 0.6.0, `openEvmWindowMsg` no tenía campos de alcance; los campos `validators`, `stakingValidators` e `ibcReceivers` solo surten efecto en una red que ejecute la cadena v3.2.8.
+- **Alcance de la ventana.** Antes de la 0.6.0, `openEvmWindowMsg` no tenía campos de alcance; los campos `validators`, `stakingValidators` e `ibcReceivers` solo surten efecto en una red que ejecute la cadena v3.2.8 o posterior.
 - **`qoreChainInfo` usa por defecto la testnet.** Pasa siempre `chainId` para mainnet.
 - **Nonces de authenticator.** Todavía ninguna consulta expone la secuencia de authenticator de la clave vinculada, así que debes llevar tú el control; la cadena responde `abstractaccount` código 11 cuando el valor es incorrecto. El módulo de authenticators está activado en testnet y desactivado en mainnet (consulta la [descripción general del SDK](/sdk/overview)).
 - **Peers de cosmjs 0.32.** El SDK usa cosmjs 0.39; instalar ambos en un mismo proyecto da un error `ERESOLVE`, así que mantenlos separados o pasa `--legacy-peer-deps`.

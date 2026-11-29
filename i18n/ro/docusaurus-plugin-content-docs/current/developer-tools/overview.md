@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain își publică uneltele pentru dezvoltatori sub formă de pachete mici în registrele publice (npm, PyPI, crates.io, proxy-ul de module Go, Maven Central și Swift Package Manager). Această pagină este indexul: la ce folosește fiecare pachet, numele său exact din registru, limbajul, versiunea curentă, comanda de instalare și starea, plus unde poți citi cum se folosește. Este pentru dezvoltatorii care construiesc dApp-uri, portofele, backend-uri și rollup-uri pe QoreChain și vor să aleagă pachetul potrivit înainte de a citi un ghid.
 
-Versiunile din tabele au fost citite din registre la 4 noiembrie 2026. Mainnet-ul `qorechain-vladi` rulează v3.2.8 (aplicată pe 18 noiembrie 2026 la înălțimea 4.273.000, propunerea de guvernanță 17; v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie). Testnet-ul `qorechain-diana` a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie 2026 și v3.2.9 pe 20 noiembrie 2026, deci testnet-ul este cu o versiune înaintea mainnet-ului (v3.2.8). Niciun pachet din aceste tabele nu are constructori pentru mesajele v3.2.7, cu excepția cazului în care pagina sa spune altfel. Fiecare pachet listat ca publicat are licența Apache-2.0.
+Versiunile din tabele au fost citite din registre la 4 noiembrie 2026. Mainnet-ul `qorechain-vladi` rulează v3.2.9 (aplicată pe 26 noiembrie 2026 la înălțimea 4.420.000, propunerea de guvernanță 18; v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie). Testnet-ul `qorechain-diana` a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie și v3.2.10 pe 24 noiembrie 2026, deci testnet-ul este cu o versiune înaintea mainnet-ului. Niciun pachet din aceste tabele nu are constructori pentru mesajele v3.2.7, cu excepția cazului în care pagina sa spune altfel. Fiecare pachet listat ca publicat are licența Apache-2.0.
 
 ## Inovații {#innovations}
 
@@ -57,7 +57,7 @@ Instalează un singur pachet și rulează-i quickstart-ul mai întâi pe testnet
 
 - **Cont și chei:** niciunul pentru citiri. Pentru a trimite ai nevoie de un cont cu QOR (QOR de testnet vine din [Faucet](/dashboard/faucet)) și, pe traseul native, de o cheie ML-DSA-87 înregistrată pentru el.
 - **Cost:** pachetele sunt gratuite. Tranzacțiile plătesc taxa de rețea; taxa minimă este 0.1 uqor per gas.
-- **Reguli de semnare:** o tranzacție de pe traseul native trebuie să poarte o semnătură hibridă (secp256k1 plus ML-DSA-87). O tranzacție EVM este acceptată doar de la un cont cu o cheie ML-DSA-87 înregistrată și o fereastră de autorizare EVM deschisă. Citirile SVM funcționează, iar tranzacțiile SVM nu sunt încă deschise. Vezi [Conturi și semnarea PQC](/sdk/concepts/accounts-pqc).
+- **Reguli de semnare:** o tranzacție de pe traseul native trebuie să poarte o semnătură hibridă (secp256k1 plus ML-DSA-87). O tranzacție EVM este acceptată doar de la un cont cu o cheie ML-DSA-87 înregistrată și o fereastră de autorizare EVM deschisă. Citirile SVM funcționează. Tranzacțiile SVM sunt închise pe mainnet și deschise pe testnet (vezi [SVM pe testnet](/developer-guide/svm-testnet-v329)). Vezi [Conturi și semnarea PQC](/sdk/concepts/accounts-pqc).
 - **Convenții ale quickstart-urilor:** exemplele citesc contul public de faucet al testnet-ului și semnează cu fraza publică de test (`abandon` de unsprezece ori, apoi `about`). Nu alimenta niciodată un cont derivat din acea frază. Niciun quickstart nu trimite o tranzacție.
 
 ### Pagina pentru dezvoltatori din dashboard {#dashboard-developers}
@@ -87,7 +87,7 @@ Ghiduri: [Prezentarea SDK](/sdk/overview), [Instalare](/sdk/install), [Ghid Reac
 | [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | Publicat |
 | [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Publicat. Provider, hook-uri, `ConnectButton` și insigna de stare PQC (`PqcStatusBadge`, iar `QuantumSafeBadge` păstrat din 0.10.0) |
 | [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | Publicat. Include definițiile de lanț viem și helper-ele pentru fereastra EVM (vezi [Chain developer kit](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Publicat. Doar citiri pe rețelele live |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Publicat. Lane-ul SVM este închis pe mainnet (acolo doar citiri) și deschis pe testnet |
 | [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | Publicat. Șapte șabloane |
 | [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | Publicat |
 | [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Publicat |
@@ -300,8 +300,8 @@ Pentru un nume npm cu scope păstrează `@`, de exemplu `https://registry.npmjs.
 
 ## Limite și probleme cunoscute {#limits}
 
-- **Două rețele live, o singură versiune de lanț.** Mainnet-ul rulează v3.2.8 (din 18 noiembrie 2026), la fel și testnet-ul (din 12 noiembrie 2026). O funcție care există doar pe testnet (precompilările EVM PQC, de exemplu) este marcată pe pagina ei.
-- **Încă nu sunt live:** modulele native Asset Kit (o propunere care nu este programată), wheel-urile pentru Windows ale pachetelor Python QoreSign și QoreSeal, tranzacțiile SVM și precompilările EVM pe mainnet (sunt active doar pe testnet; vezi [prezentarea SDK](/sdk/overview) pentru lista pe trasee).
+- **Două rețele live, două versiuni de lanț.** Mainnet-ul rulează v3.2.9 (din 26 noiembrie 2026), iar testnet-ul v3.2.10 (din 24 noiembrie 2026). O funcție care există doar pe testnet (precompilările EVM PQC, de exemplu) este marcată pe pagina ei.
+- **Încă nu sunt live:** modulele native Asset Kit (o propunere care nu este programată), wheel-urile pentru Windows ale pachetelor Python QoreSign și QoreSeal, tranzacțiile SVM pe mainnet (lane-ul este deschis pe testnet) și precompilările EVM pe mainnet (sunt active doar pe testnet; vezi [prezentarea SDK](/sdk/overview) pentru lista pe trasee).
 - **Registrul QoreSeal și PQ light client.** Criptarea către o adresă citită din lanț necesită registrul de chei KEM, live pe testnet, iar ruta sa de citire răspunde pe mainnet începând cu v3.2.5 (verificat din nou la 4 noiembrie 2026: nicio cheie nu fusese publicată pe mainnet). PQ light client nu se conectează la niciuna dintre rețele; nu este programat niciun suport în lanț pentru checkpoint-urile sale.
 - **Kotlin 2.3 sau mai nou.** Artefactele Kotlin și Android QoreSign și QoreSeal au nevoie de compilatorul Kotlin 2.3 sau mai nou; Kotlin 2.1 nu se compilează împotriva lor.
 - **Fără wheel-uri pentru Windows.** Pachetele Python QoreSign și QoreSeal au wheel-uri doar pentru macOS și Linux; pe alte platforme se construiesc din distribuția sursă, care necesită Rust.

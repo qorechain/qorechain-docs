@@ -18,7 +18,7 @@ QoreChain은 프로그래밍 방식 접근을 위해 세 가지 기본 인터페
 모든 REST 엔드포인트는 JSON을 반환합니다. gRPC 엔드포인트는 Protocol Buffers를 사용하며 어떤 gRPC 클라이언트로도 사용할 수 있습니다. RPC 인터페이스는 합의 수준의 조회와 트랜잭션 브로드캐스트를 제공합니다.
 
 :::note
-이 인터페이스들은 **`qorechain-vladi`** 메인넷(2026년 6월 7일부터 가동 중)과 **`qorechain-diana`** 테스트넷 모두에서 사용할 수 있습니다. 테스트넷은 노드 릴리스 **v3.2.9**(2026년 11월 20일 높이 10,424,000에서 테스트넷 거버넌스가 적용. 그에 앞서 v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 2026년 11월 6일 높이 9,594,600에서 적용)을, 메인넷은 2026년 11월 18일부터 **v3.2.8**을 실행합니다(거버넌스 제안 17, 높이 4,273,000). 메인넷은 2026년 11월 12일 높이 4,164,600에서 v3.2.7을 적용했으며(거버넌스 제안 16. 그에 앞서 v3.2.6은 2026년 11월 4일 높이 4,020,000에서 거버넌스 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다), 테스트넷은 2026년 10월 26일 높이 8,890,800에서 v3.2.5를, 2026년 10월 27일 높이 8,970,638에서 v3.2.6을, 높이 9,594,600에서 v3.2.7을, 높이 9,929,500에서 v3.2.8을, 높이 10,424,000에서 v3.2.9를 적용했습니다. 릴리스가 추가한 라우트와 필드는 해당 네트워크가 그 릴리스를 적용한 뒤에야 나타납니다. 아래에서 2026년 11월 4일로 표시된 라우트 확인은 v3.2.6 업그레이드 이후 공개 메인넷 호스트를 대상으로 수행했습니다. **v3.2.7**로 표시된 라우트는 2026년 11월 7일 공개 테스트넷 호스트에서, 그리고 메인넷이 v3.2.7을 적용한 뒤인 2026년 11월 12일 공개 메인넷 호스트에서 확인했습니다(모두 라우팅됨. 각 라우트의 설명 참조). 아래의 기본 URL은 로컬에서 실행 중인 노드를 기준으로 합니다. 공개 호스팅 엔드포인트는 `https://api.qore.host` / `https://api-testnet.qore.host`(REST)와 `https://rpc.qore.host` / `https://rpc-testnet.qore.host`(RPC)이며, [네트워크](/appendix/networks#public-endpoints)에 정리되어 있습니다. **공개 gRPC 엔드포인트는 없습니다**: 호스트 이름 `grpc.qore.host`와 `grpc-testnet.qore.host`는 존재하지 않으므로, gRPC가 필요하면 직접 노드를 실행하십시오.
+이 인터페이스들은 **`qorechain-vladi`** 메인넷(2026년 6월 7일부터 가동 중)과 **`qorechain-diana`** 테스트넷 모두에서 사용할 수 있습니다. 테스트넷은 노드 릴리스 **v3.2.10**(2026년 11월 24일 높이 10,654,800에서 테스트넷 거버넌스가 적용. 그에 앞서 v3.2.9는 2026년 11월 20일 높이 10,424,000에서, v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 2026년 11월 6일 높이 9,594,600에서 적용)을, 메인넷은 2026년 11월 26일부터 **v3.2.9**를 실행합니다(거버넌스 제안 18, 높이 4,420,000). 그 전에는 2026년 11월 18일부터 v3.2.8이었습니다(거버넌스 제안 17, 높이 4,273,000). 메인넷은 2026년 11월 12일 높이 4,164,600에서 v3.2.7을 적용했으며(거버넌스 제안 16. 그에 앞서 v3.2.6은 2026년 11월 4일 높이 4,020,000에서 거버넌스 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다), 테스트넷은 2026년 10월 26일 높이 8,890,800에서 v3.2.5를, 2026년 10월 27일 높이 8,970,638에서 v3.2.6을, 높이 9,594,600에서 v3.2.7을, 높이 9,929,500에서 v3.2.8을, 높이 10,424,000에서 v3.2.9를, 높이 10,654,800에서 v3.2.10을 적용했습니다. 릴리스가 추가한 라우트와 필드는 해당 네트워크가 그 릴리스를 적용한 뒤에야 나타납니다. 아래에서 2026년 11월 4일로 표시된 라우트 확인은 v3.2.6 업그레이드 이후 공개 메인넷 호스트를 대상으로 수행했습니다. **v3.2.7**로 표시된 라우트는 2026년 11월 7일 공개 테스트넷 호스트에서, 그리고 메인넷이 v3.2.7을 적용한 뒤인 2026년 11월 12일 공개 메인넷 호스트에서 확인했습니다(모두 라우팅됨. 각 라우트의 설명 참조). 아래의 기본 URL은 로컬에서 실행 중인 노드를 기준으로 합니다. 공개 호스팅 엔드포인트는 `https://api.qore.host` / `https://api-testnet.qore.host`(REST)와 `https://rpc.qore.host` / `https://rpc-testnet.qore.host`(RPC)이며, [네트워크](/appendix/networks#public-endpoints)에 정리되어 있습니다. **공개 gRPC 엔드포인트는 없습니다**: 호스트 이름 `grpc.qore.host`와 `grpc-testnet.qore.host`는 존재하지 않으므로, gRPC가 필요하면 직접 노드를 실행하십시오.
 :::
 
 ## 기본 URL
@@ -538,7 +538,7 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 | ------ | -------------------------------- | ----------- |
 | GET    | `/qorechain/svm/v1/cluster_info` | **v3.2.7**(테스트넷은 2026년 11월 6일부터, 메인넷은 2026년 11월 12일부터이며 이전 노드에서는 `501`). SVM 클러스터의 식별 정보: `chain_id`, `genesis_hash`, `caip2_chain_id`(Wallet Standard 체인 id), `derivation`, `execution_enabled` |
 
-2026년 11월 7일 테스트넷은 `genesis_hash` `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj`, `caip2_chain_id` `solana:6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zR`, `execution_enabled` `false`로 응답했습니다. 제네시스 해시는 체인 ID에서 도출되므로(고정 레이블과 체인 ID의 SHA-256을 base58로 인코딩) 안정적입니다. 같은 값이 SVM JSON-RPC의 `getGenesisHash`와 `getVersion`에도 있습니다([JSON-RPC Solana 호환](/api-reference/json-rpc-solana-compatible) 참조). SVM은 계속 꺼져 있습니다. `execution_enabled`는 `false`입니다. 2026년 11월 12일 메인넷은 `chain_id` `qorechain-vladi`, `genesis_hash` `4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er`, `caip2_chain_id` `solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi`, `execution_enabled` `false`로 `200` 응답했으며, 메인넷에서도 SVM 레인은 아직 꺼져 있습니다.
+2026년 11월 7일 테스트넷은 `genesis_hash` `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj`, `caip2_chain_id` `solana:6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zR`, `execution_enabled` `false`로 응답했습니다. 제네시스 해시는 체인 ID에서 도출되므로(고정 레이블과 체인 ID의 SHA-256을 base58로 인코딩) 안정적입니다. 같은 값이 SVM JSON-RPC의 `getGenesisHash`와 `getVersion`에도 있습니다([JSON-RPC Solana 호환](/api-reference/json-rpc-solana-compatible) 참조). 해당 테스트넷 응답에서 `execution_enabled`는 `false`였으며, 현재 테스트넷 SVM 레인은 열려 있습니다(2026년 11월 29일 `GET /qorechain/svm/v1/params`는 `enabled` `true`를 표시). 2026년 11월 12일 메인넷은 `chain_id` `qorechain-vladi`, `genesis_hash` `4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er`, `caip2_chain_id` `solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi`, `execution_enabled` `false`로 `200` 응답했으며, 메인넷에서도 SVM 레인은 아직 꺼져 있습니다.
 
 ## 평판 모듈 {#svm-cluster-info}
 
@@ -554,9 +554,9 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 
 ## gRPC 전용 모듈 {#grpc-only-modules}
 
-메인넷(노드 릴리스 v3.2.8은 2026년 11월 18일부터이며, 모듈 목록은 `svm` 행을 제외하고 v3.2.6에서 2026년 11월 4일에 확인)에서 이 모듈들은 gRPC `Query` 서비스는 있지만, 표에 있는 예외를 제외하면 **REST 라우트는 없습니다**. 서비스 이름은 `qorechain.<module>.v1.Query` 형식을 따릅니다.
+메인넷(노드 릴리스 v3.2.9는 2026년 11월 26일부터이며, 모듈 목록은 `svm` 행을 제외하고 v3.2.6에서 2026년 11월 4일에 확인)에서 이 모듈들은 gRPC `Query` 서비스는 있지만, 표에 있는 예외를 제외하면 **REST 라우트는 없습니다**. 서비스 이름은 `qorechain.<module>.v1.Query` 형식을 따릅니다.
 
-| 모듈        | gRPC 쿼리 메서드(메인넷, 체인 버전 v3.2.8)     |
+| 모듈        | gRPC 쿼리 메서드(메인넷)     |
 | ------------- | ------------------------------------------------------ |
 | `ai`          | `Config`, `Stats`                                      |
 | `crossvm`     | `PendingMessages` (v3.2.5부터 REST로 제공: `Params`는 `/qorechain/crossvm/v1/params`, `Message`는 `/qorechain/crossvm/v1/message/{id}`) |

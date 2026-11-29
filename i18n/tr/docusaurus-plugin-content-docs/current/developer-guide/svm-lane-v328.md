@@ -12,7 +12,7 @@ SVM şeridi, QoreChain'in Solana uyumlu kısmıdır: derlenmiş programlar dağ�
 Bu sayfa, şerit durumunun nasıl okunacağını, programların, hesapların ve kiranın nasıl çalıştığını, bir SVM cüzdanının kuantum sonrası anahtarı nasıl kaydettiğini, saklama limitlerinin ne anlama geldiğini ve bugün hangi örneklerin çalışabileceğini açıklar.
 
 :::note Önce test ağı ve şerit orada öneri 37'den beri açık
-v3.2.8, **`qorechain-diana`** test ağında 12 Kasım 2026'dan beri ve **`qorechain-vladi`** ana ağında 18 Kasım 2026'dan beri (yönetişim önerisi 17, yükseklik 4.273.000) çalışmaktadır. **Şerit ana ağda kapalı kalır** (19 Kasım 2026'da oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Herkese açık SVM JSON-RPC salt okunur kalır. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
+v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, **`qorechain-vladi`** ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı. Bugün test ağı v3.2.10, ana ağ ise v3.2.9 çalıştırır. **Şerit ana ağda kapalıdır** (oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi; 29 Kasım 2026'da kontrol edildi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
 :::
 
 ## Neden önemli {#why}
@@ -73,7 +73,7 @@ Düğüm CLI'sında aynı sorgu vardır: `qorechaind query svm cluster-info`. `h
 
 ## Herkese açık SVM RPC'si ve yazmalar {#public-rpc}
 
-`https://svm.qore.host` ve `https://svm-testnet.qore.host` herkese açık uç noktaları okumalara yanıt verir. `sendTransaction` işlemini yalnızca ağ geçidinde bir relayer anahtarı ayarlıysa relay ederler; 22 Kasım 2026'da genel test ağı ağ geçidinde hiçbiri ayarlı değildi, bu yüzden yazmaları reddetti (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay)). SVM işlemleri göndermek için taşıyıcı işlemi kendiniz gönderirsiniz veya varsayılan olarak 8899 numaralı bağlantı noktasında Solana uyumlu JSON-RPC sunan kendi düğümünüzü çalıştırırsınız ([SVM Geliştirme](/developer-guide/svm-development#json-rpc-server) sayfasına bakın) ve şeridin kendisi o düğümün izlediği ağda açık olmalıdır. Okumalar şimdi çalışır:
+`https://svm.qore.host` ve `https://svm-testnet.qore.host` herkese açık uç noktaları okumalara yanıt verir. Bir ağ geçidi `sendTransaction` işlemini yalnızca bir relayer anahtarı ayarlıysa relay eder. Taşıyıcı işlemi kendiniz de gönderebilirsiniz (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay)) veya varsayılan olarak 8899 numaralı bağlantı noktasında Solana uyumlu JSON-RPC sunan kendi düğümünüzü çalıştırabilirsiniz ([SVM Geliştirme](/developer-guide/svm-development#json-rpc-server) sayfasına bakın) ve şeridin kendisi o düğümün izlediği ağda açık olmalıdır. Okumalar şimdi çalışır:
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**Henüz canlı ağa karşı test edilmedi:** bu örnek, sizin çalıştırdığınız bir düğüm gerektirir (şerit test ağında açıktır). Herkese açık uç noktaya karşı gönderim reddedilir. Salt okunur çağrılar (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`), `createSvmClient({ rpcUrl })` herhangi bir URL kabul ettiği için `https://svm-testnet.qore.host` adresine karşı çalışır.
+**Henüz canlı ağa karşı test edilmedi:** bu örnek, sizin çalıştırdığınız bir düğüm gerektirir (şerit test ağında açıktır). Salt okunur çağrılar (`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`), `createSvmClient({ rpcUrl })` herhangi bir URL kabul ettiği için `https://svm-testnet.qore.host` adresine karşı çalışır.
 
 Python, Go, Rust ve Java: bu dillerin SVM bağdaştırıcıları aynı mesajları oluşturur; daha sonraki bir SDK sürümü v3.2.8 yardımcılarını ekleyecek. O zamana kadar yukarıdaki düğüm CLI'sını veya ham mesajı kullanın. Yöntem kümesi Solana uyumlu olduğu için herhangi bir Solana istemci kütüphanesi de kendi düğümünüzün 8899 numaralı bağlantı noktasıyla konuşabilir.
 
@@ -238,10 +238,10 @@ Her çerçevenin 32 KiB yığını (stack) ve 256 KiB öbeği (heap) vardır. Yu
 
 ## Test ağı SVM uç noktasının mevcut limitleri {#endpoint-limits}
 
-Şerit açıktır, ancak herkese açık SVM JSON-RPC henüz tam bir Solana düğümü gibi davranmaz. Planınızı şu limitlere göre yapın:
+Şerit test ağında açıktır, ancak SVM JSON-RPC tam bir Solana düğümü değildir. Planınızı şu noktalara göre yapın:
 
-- **`getLatestBlockhash`, blok özetini Solana düğümlerinin yaptığı gibi base58 olarak değil, 64 onaltılık karakter olarak döndürür** (12 Kasım 2026'da okundu: `blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). Base58 bekleyen bir istemcinin bunu dönüştürmesi gerekir. Bir değişiklik planlanmıştır.
-- **Solana tel işlemleri**, test ağında v3.2.9 sürümünden itibaren `MsgSolanaTransaction` ile taşınır (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)). v3.2.8'de programlar `MsgDeployProgram` ve `MsgExecuteProgram` Cosmos mesajlarıyla dağıtılır ve çağrılır; bunlar her Cosmos şeridi işlemi gibi hibrit imzayla imzalanır (yukarıdaki TypeScript yardımcılarına bakın).
+- **`getLatestBlockhash` biçimi sürüme bağlıdır.** 12 Kasım 2026'da (v3.2.8) genel test ağı blok özetini 64 onaltılık karakter olarak döndürdü (`blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). 22 Kasım 2026'da (v3.2.9) 44 karakterlik bir base58 blok özeti döndürdü (bkz. [Neler kontrol edildi](/developer-guide/svm-testnet-v329#tested)).
+- **Solana tel işlemleri**, v3.2.9 sürümünden itibaren `MsgSolanaTransaction` ile taşınır; ana ağda hat kapalı olduğundan yalnızca test ağında kullanılabilirler (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)). v3.2.8'de programlar `MsgDeployProgram` ve `MsgExecuteProgram` Cosmos mesajlarıyla dağıtılır ve çağrılır; bunlar her Cosmos şeridi işlemi gibi hibrit imzayla imzalanır (yukarıdaki TypeScript yardımcılarına bakın).
 - **Yabancı bir anahtar, bir aktarıcı (relayer) üzerinden bir SVM eylemini yetkilendirebilir.** Ağ `svm-relayed-chain-bound` protokol özelliğini etkinleştirdiğinde yetkilendirme, zincire bağlı bir özeti (alan `qorechain-svm-auth-v3`) imzalar; `@qorechain/wallet-adapter` 0.6.0 bunu `authSignBytesV3` ile oluşturur ve `resolveSvmAuthVersion` ağın hangi biçimi istediğini okur.
 
 ## Hatalar ve reddedilmeler {#errors}
@@ -251,7 +251,7 @@ Her çerçevenin 32 KiB yığını (stack) ve 256 KiB öbeği (heap) vardır. Yu
 | `SVM module is disabled` (kod 11) | Şerit kapalı (ana ağ veya öneri 37'den önceki test ağı) | `enabled` değerini okuyun; yeniden denemeyin |
 | `MsgRegisterSVMPQCKey`, `SVM account ... not found` ile reddedildi (codespace `svm`, kod 3) | SVM hesabı henüz yok | Önce hesabı oluşturun, sonra anahtarını kaydedin |
 | `MsgRegisterSVMPQCKey` şerit kapalıyken reddedildi | Şerit kapalı | Şerit açıldıktan sonra kaydedin |
-| `svm.qore.host` veya `svm-testnet.qore.host` üzerinde yazma yöntemi reddedildi | Herkese açık ağ geçidinde relayer anahtarı yok | Taşıyıcı işlemi kendiniz gönderin veya kendi düğümünüzü kullanın (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay)) |
+| Bir ağ geçidi yazma yöntemini reddetti | Hat o ağda kapalıdır veya ağ geçidinde relayer anahtarı ayarlı değildir | `enabled` değerini okuyun. Test ağında taşıyıcı işlemi kendiniz gönderin veya kendi düğümünüzü kullanın (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay)) |
 | `svm custody cap exceeded` (kod 23) | Havuz üst sınırında | Daha sonra veya daha küçük bir miktarla yeniden deneyin |
 | `airdrop rate limit exceeded` (kod 19) | `requestAirdrop` çok sık çağrıldı (yalnızca test ağı) | Bekleyin |
 | `blockhash expired` (kod 20) | Yakın zamanlı blok özeti çok eski | Yenisini alın ve yeniden imzalayın |
@@ -272,12 +272,12 @@ Her çerçevenin 32 KiB yığını (stack) ve 256 KiB öbeği (heap) vardır. Yu
 
 ## Ana ağ {#mainnet}
 
-Ana ağ v3.2.8 çalıştırır (18 Kasım 2026'dan beri) ve SVM şeridi kapalıdır; herkese açık SVM uç noktaları salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
+Ana ağ, SVM şeridi kapalı olarak v3.2.9 çalıştırır (26 Kasım 2026'dan beri) ve genel SVM uç noktası salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 
 * [SVM Geliştirme](/developer-guide/svm-development): şeride genel bakış, JSON-RPC sunucusu ve lamport olarak yerel QOR.
 * [Solana Uyumlu JSON-RPC](/api-reference/json-rpc-solana-compatible): yöntem listesi.
 * [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing): her yerel şerit işleminin ihtiyaç duyduğu hibrit imza.
-* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability): SVM, EVM ve QoreChain Native arasındaki çağrılar.
+* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what): SVM'ye yapılan çağrılar dahil hangi VM'ler arası çağrıların var olduğu.
 * [Düğüm Operatörleri: v3.2.8 Kontrol Listesi](/developer-guide/node-operators-v328): bir düğümü yükseltmek.

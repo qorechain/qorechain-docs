@@ -14,7 +14,7 @@ construite în jurul Layer 1-ului QoreChain, nu al uneltelor:
 
 - un strat de decontare **post-cuantic**,
 - primitive de consultanță **AI/RL on-chain** (QCAI) și
-- un runtime **triple-VM** cu apeluri cross-VM.
+- un runtime **triple-VM**, cu apeluri cross-VM în [unele direcții](/developer-guide/cross-vm-interoperability#who-can-call-what) (doar testnet; niciunul pe mainnet).
 
 :::caution Etapă timpurie: citește coloana de stare
 Până acum nu a fost creat niciun rollup pe niciuna dintre rețele (verificat la 27
@@ -29,7 +29,7 @@ ce adaugă RDK-ul în plus, în TypeScript, Python, Go, Rust și Java.
 | --- | --- | --- |
 | **Chitanțe de decontare** | 🟡 Etapă timpurie | Ancorele sunt semnate cu ML-DSA-87, schema post-cuantică a Main Chain; încă nu există ancore, deci verificatorul curent (care verifică față de lanț) nu a rulat niciodată pe o ancoră reală |
 | **QCAI Rollup Copilot** | 🟡 Încă indisponibil pe endpoint-urile publice | Servicii de consultanță AI/RL on-chain pe care endpoint-urile publice nu le expun astăzi |
-| **Apeluri cross-VM multi-VM** | 🟡 Încă inutilizabil pe rețelele live | Un precompile cross-VM care nu este activat pe mainnet, activ cu o listă de permisiuni pe testnet (encoderul din 0.6.0 se potrivește cu structura lanțului), iar încărcarea QoreChain Native este închisă |
+| **Apeluri cross-VM multi-VM** | 🟡 Inutilizabil pe mainnet | Un precompile cross-VM care nu este activat pe mainnet, activ cu o listă de permisiuni pe testnet (encoderul din 0.6.0 se potrivește cu structura lanțului), iar încărcarea QoreChain Native este închisă |
 
 ---
 
@@ -103,7 +103,7 @@ Helperul `encodeCrossVmCalldata` (din 0.6.0) construiește calldata pentru
 pe care o decodifică nodul (0.5.0 și versiunile anterioare codificau o formă cu două
 argumente, cu alt selector, care nu ar fi putut ajunge niciodată la precompile).
 Poți codifica singur același apel, arătat aici cu viem (`targetVM` 1 este
-QoreChain Native, singura țintă suportată):
+QoreChain Native, ținta acoperită de aceste unelte):
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -141,12 +141,12 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-`ok` singur nu dovedește nimic astăzi: cât timp precompile-ul nu are cod, apelul
+Pe mainnet, `ok` singur nu dovedește nimic: acolo unde precompile-ul nu este activ, apelul
 returnează succes cu date goale și nu execută nimic, așa că confirmă efectul pe
 contractul țintă.
 
 Generează un proiect de pornire cu `npm create qorechain-rollup my-app -- --template multivm-rollup`.
-(Doar EVM↔QoreChain Native; apelurile cross-VM către SVM sunt separate.)
+(Șablonul acoperă doar EVM către QoreChain Native. Pentru apelurile în SVM și pentru orice altă direcție, vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).)
 
 ---
 

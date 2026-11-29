@@ -59,8 +59,8 @@ L'intestazione mostra la rete su cui ti trovi e ti permette di cambiarla. La sce
 
 | Rete | Chain ID | Quando usarla |
 | --- | --- | --- |
-| **Mainnet** | `qorechain-vladi` | Rete live (attiva dal 7 giugno 2026, con la chain v3.2.7 dal 12 novembre 2026) per valore reale. Non-custodial: colleghi il tuo wallet personale. |
-| **Testnet** | `qorechain-diana` | Ambiente gratuito (con la chain v3.2.9 dal 20 novembre 2026) con un wallet di test gestito dalla Dashboard e il [Faucet](/dashboard/faucet). |
+| **Mainnet** | `qorechain-vladi` | Rete live (attiva dal 7 giugno 2026, con la chain v3.2.9 dal 26 novembre 2026) per valore reale. Non-custodial: colleghi il tuo wallet personale. |
+| **Testnet** | `qorechain-diana` | Ambiente gratuito (con la chain v3.2.10 dal 24 novembre 2026) con un wallet di test gestito dalla Dashboard e il [Faucet](/dashboard/faucet). |
 
 Il token nativo è **QOR** (denominazione base `uqor`, 1 QOR = 10^6 uqor). Se sei alle prime armi, inizia su testnet, richiedi token dal Faucet e prova un primo trasferimento prima di passare a mainnet.
 

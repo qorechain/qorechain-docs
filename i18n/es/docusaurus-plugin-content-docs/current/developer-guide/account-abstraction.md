@@ -14,7 +14,7 @@ El módulo de cuentas abstractas está **desactivado en la mainnet `qorechain-vl
 :::
 
 :::note
-Los comandos siguientes usan la mainnet **`qorechain-vladi`** (en funcionamiento desde el 7 de junio de 2026), que ejecuta la versión de nodo **v3.2.8** (aplicada en la altura 4,273,000 el 18 de noviembre de 2026, propuesta de gobernanza 17; la v3.2.7 se aplicó en la altura 4,164,600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4,020,000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 se aplicó en la altura 3,906,833 el 29 de octubre de 2026, propuesta 14, y la v3.2.4 se aplicó en la altura 3,742,566 el 23 de octubre de 2026). Sustituye por `--chain-id qorechain-diana` para la testnet, que ejecuta v3.2.9 (desde el 20 de noviembre de 2026; v3.2.8 desde el 12 de noviembre, v3.2.4 desde el 19 de octubre de 2026).
+Los comandos siguientes usan la mainnet **`qorechain-vladi`** (en funcionamiento desde el 7 de junio de 2026), que ejecuta la versión de nodo **v3.2.9** (aplicada en la altura 4,420,000 el 26 de noviembre de 2026, propuesta de gobernanza 18; la v3.2.8 se aplicó en la altura 4,273,000 el 18 de noviembre de 2026, propuesta 17; la v3.2.7 se aplicó en la altura 4,164,600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4,020,000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 se aplicó en la altura 3,906,833 el 29 de octubre de 2026, propuesta 14, y la v3.2.4 se aplicó en la altura 3,742,566 el 23 de octubre de 2026). Sustituye por `--chain-id qorechain-diana` para la testnet, que ejecuta v3.2.10 (desde el 24 de noviembre de 2026; v3.2.9 desde el 20 de noviembre, v3.2.8 desde el 12 de noviembre, v3.2.4 desde el 19 de octubre de 2026).
 :::
 
 :::caution Toda transacción de la vía Cosmos necesita la cofirma post-cuántica híbrida
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Vincular una clave en v3.2.8: ejemplo completo {#link-example-v328}
 
-Esta sección recorre un vínculo completo en la testnet **`qorechain-diana`**, que ejecuta v3.2.9 desde el 20 de noviembre de 2026, después de v3.2.8 desde el 12 de noviembre. La mainnet también ejecuta v3.2.8 (desde el 18 de noviembre de 2026), pero su módulo de cuentas abstractas estaba desactivado en la última comprobación (27 de octubre de 2026), así que nada de esto se aplicaba allí en esa comprobación. En resumen: la clave que vinculas tiene que firmar un texto corto para demostrar que acepta ser vinculada, una clave que puede mover valor necesita una regla de gasto en la cuenta, y cuando una clave vinculada gasta más tarde, un gasto fallido se informa dentro de una transacción exitosa.
+Esta sección recorre un vínculo completo en la testnet **`qorechain-diana`**, que ejecuta v3.2.10 desde el 24 de noviembre de 2026 (el recorrido data de v3.2.8, que la testnet ejecutaba desde el 12 de noviembre). La mainnet ejecuta v3.2.9 (desde el 26 de noviembre de 2026; v3.2.8 desde el 18 de noviembre), pero su módulo de cuentas abstractas estaba desactivado en la última comprobación (27 de octubre de 2026), así que nada de esto se aplicaba allí en esa comprobación. En resumen: la clave que vinculas tiene que firmar un texto corto para demostrar que acepta ser vinculada, una clave que puede mover valor necesita una regla de gasto en la cuenta, y cuando una clave vinculada gasta más tarde, un gasto fallido se informa dentro de una transacción exitosa.
 
 Por qué importa: desde v3.2.8 el titular de la clave participa en el vínculo, así que una clave solo puede ser vinculada por quien realmente la posee, y una clave que puede mover valor siempre está acotada por un límite en la cuenta.
 
@@ -489,7 +489,7 @@ En mainnet la lista de cuentas está vacía. La testnet lista algunas cuentas (c
 
 ### JSON-RPC
 
-> **Aún no se sirve:** ninguna compilación de nodo publicada sirve el espacio de nombres JSON-RPC `qor_`, por lo que `qor_getAbstractAccount` devuelve `-32601` (método no encontrado) en todos los endpoints públicos hoy. Usa las rutas REST anteriores o la CLI. Consulta [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, no mainnet:** el 29 de noviembre de 2026 el endpoint EVM público de la testnet servía el espacio de nombres `qor_`, incluido `qor_getAbstractAccount`, y el endpoint EVM público de la mainnet devolvía `-32601` (método no encontrado). Para la mainnet usa las rutas REST anteriores o la CLI. Consulta [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ### Ejemplo de respuesta de cuenta
 

@@ -243,8 +243,8 @@ le azioni dell'account stesso, come un modulo validatore o un entry point ERC-43
 `stakingValidators` (validatori `qorvaloper1...` ai quali la finestra può delegare o ridelegare
 tramite il precompile di staking) e `ibcReceivers` (destinatari ICS-20, ciascuno scritto
 `"<channel>/<receiver>"`). Il builder controlla il formato e rifiuta i duplicati prima che
-venga firmato qualsiasi cosa. Impostale solo su una rete che esegue la v3.2.8: un nodo precedente rifiuta
-il messaggio. `fetchEvmWindow` non restituisce queste tre liste, e nemmeno la route REST della finestra le restituisce nella v3.2.8: conserva i valori con cui hai aperto la finestra. Una chiamata che imposta
+venga firmato qualsiasi cosa. Impostale solo su una rete che esegue la v3.2.8 o successiva (lo fanno entrambe): un nodo precedente rifiuta
+il messaggio. `fetchEvmWindow` non restituisce queste tre liste. La route REST della finestra non le restituiva nella v3.2.8; dalla v3.2.9 la query della finestra della chain le restituisce (verificato sulla mainnet il 29 novembre 2026, vedi [le tre liste di ambito nella query](/developer-guide/evm-window-reference#window-query-lists)). Una chiamata che imposta
 tutte e tre le liste è stata eseguita sulla
 testnet il 12 novembre 2026 con l'SDK 0.14.0 ed è riuscita con code 0 (195,233 di gas usato); la
 lettura REST ha elencato `allowed_targets` e non ha restituito le altre due liste:
@@ -316,12 +316,12 @@ QoreChain espone precompilati richiamabili da contratto a indirizzi fissi. Il
 namespace `precompiles` fornisce binding tipizzati, e gli indirizzi e le ABI sono
 esportati.
 
-> **Non attivi sulla mainnet; tre sulla testnet.** I precompilati di QoreChain sono
+> **Non attivi sulla mainnet; quattro sulla testnet.** I precompilati di QoreChain sono
 > compilati nel node ma nessuno è attivato sulla mainnet (`qorechain-vladi`).
 > Sulla testnet (`qorechain-diana`) l'elenco `active_static_precompiles` contiene
 > `0x…0A01` (verifica PQC), `0x…0A02` (stato chiave PQC) e `0x…0C01` (parametri di
-> consenso), verificato il 27 ottobre 2026; la coppia AI (`0x…0B01`, `0x…0B02`) non è attiva su nessuna delle due reti, e il
-> bridge cross-VM (`0x…0901`) non era attivo su nessuna delle due il 27 ottobre (l'elenco della testnet lo conteneva anche dal 4 novembre e lo conteneva ancora il 7 novembre 2026; sulla testnet è attivo con una allowlist ed è stata testata una `eth_call` in sola lettura il 7 novembre 2026; l'elenco della mainnet è vuoto). Una chiamata a un
+> consenso), verificato il 27 ottobre 2026; la coppia AI (`0x…0B01`, `0x…0B02`) non è attiva su nessuna delle due reti. Il
+> bridge cross-VM (`0x…0901`) è attivo sulla testnet con una allowlist (non era nell'elenco il 27 ottobre; lo era dal 4 novembre) e non è attivo sulla mainnet. Una chiamata a un
 > indirizzo non attivo restituisce dati vuoti, quindi quegli helper generano un errore. Vedi
 > [Precompilati EVM: stato della rete](/developer-guide/evm-precompiles#network-status).
 
@@ -356,8 +356,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 Le ABI dei precompilati sono esportate come `IQORE_PQC_ABI`, `IQORE_AI_ABI` e
 `IQORE_CONSENSUS_ABI`.
 
-> Dove un precompilato non è attivo (mainnet: tutti; testnet: la coppia AI e
-> il bridge cross-VM), oppure su un nodo
+> Dove un precompilato non è attivo (mainnet: tutti; testnet: tra quelli
+> qui sopra, la coppia AI), oppure su un nodo
 > privo dei precompilati di QoreChain, queste chiamate generano un errore "feature not
 > present". Gestiscilo per ogni chiamata.
 

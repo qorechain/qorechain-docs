@@ -10,7 +10,7 @@ sidebar_position: 7
 Die Gas-Abstraktion erlaubt es einem Nutzer, eine Transaktionsgebühr in einem akzeptierten nicht-nativen Token statt in QOR zu bezahlen. Der Code für die Gebührenumrechnung ist Teil der Chain, aber **heute wird auf keinem der beiden Netzwerke ein nicht-nativer Token akzeptiert**, sodass jede Gebühr in QOR bezahlt wird. Diese Seite erklärt, was live ist, wie die Umrechnung wie gebaut funktioniert und was Sie stattdessen tun.
 
 :::caution Noch nicht nutzbar: Bezahlen Sie jede Gebühr in uqor
-Im Mainnet (**`qorechain-vladi`**) und im Testnet (**`qorechain-diana`**), das Mainnet auf Node-Release **v3.2.8** (seit dem 18. November 2026, v3.2.7 ab dem 12. November) und das Testnet auf **v3.2.8** (seit dem 12. November 2026, davor v3.2.7 ab dem 6. November, v3.2.6; die unten stehende Liste akzeptierter Token wurde im Mainnet zuletzt am 4. November 2026 und im Testnet am 27. Oktober 2026 gelesen):
+Im Mainnet (**`qorechain-vladi`**) und im Testnet (**`qorechain-diana`**), das Mainnet auf Node-Release **v3.2.9** (seit dem 26. November 2026, v3.2.8 ab dem 18. November, v3.2.7 ab dem 12. November) und das Testnet auf **v3.2.10** (seit dem 24. November 2026, v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, davor v3.2.7 ab dem 6. November, v3.2.6; die unten stehende Liste akzeptierter Token wurde im Mainnet zuletzt am 4. November 2026 und im Testnet am 27. Oktober 2026 gelesen):
 
 * Die aktuell gültige Liste akzeptierter Token enthält **nur `uqor`**. Die Gebührenumrechnung wurde mit v3.2.2 eingeschaltet, aber nichts anderes ist aufgeführt, die Umrechnungsobergrenze pro Block ist `0` (Umrechnung aus), und der Umrechnungs-Float hält kein Guthaben. Eine in einer anderen Denomination bezahlte Gebühr wird mit dem Fehler „denom not accepted for fee payment" abgelehnt, sowohl in der Simulation als auch in einer echten Transaktion.
 * Im Mainnet existiert kein IBC-Kanal, und der einzige Testkanal des Testnets macht keinen `ibc/…`-Token zu einem akzeptierten Gebührentoken (die Liste enthält nur `uqor`), sodass es nichts außer `uqor` gibt, womit sich bezahlen ließe.
@@ -63,7 +63,7 @@ curl -s "https://api.qore.host/qorechain/gasabstraction/v1/conversion_rate?denom
 curl -s https://api.qore.host/qorechain/gasabstraction/v1/float
 ```
 
-`conversion_rate` meldet `rate`, `effective_rate` (den Kurs abzüglich der Prämie), `price_source` und ob der Token bei dieser Höhe `usable` ist, mit einem `reason`, wenn nicht. `float` meldet die Adresse und die Guthaben des Floats sowie die Nutzung des aktuellen Blocks gegenüber `block_cap`. Die JSON-RPC-Methode `qor_getGasAbstractionConfig` wird auf keinem öffentlichen Endpunkt bereitgestellt (siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace)); verwenden Sie REST oder gRPC.
+`conversion_rate` meldet `rate`, `effective_rate` (den Kurs abzüglich der Prämie), `price_source` und ob der Token bei dieser Höhe `usable` ist, mit einem `reason`, wenn nicht. `float` meldet die Adresse und die Guthaben des Floats sowie die Nutzung des aktuellen Blocks gegenüber `block_cap`. Am 29. November 2026 stellte der öffentliche EVM-Endpunkt des Testnets die JSON-RPC-Methode `qor_getGasAbstractionConfig` bereit, der öffentliche Mainnet-Endpunkt nicht (siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace)); verwenden Sie im Mainnet REST oder gRPC.
 
 ---
 

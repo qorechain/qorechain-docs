@@ -7,28 +7,35 @@ sidebar_position: 4
 
 # Çapraz VM kılavuzu
 
-QoreChain, **EVM, SVM ve QoreChain Native'ı yan yana** çalıştırır ve `x/crossvm` modülü,
-tek bir yerel hesabın bunlardan herhangi birinde bir sözleşmeyi çağırmasına olanak
-tanır. SDK, bu çağrıları oluşturmak, imzalamak ve yayınlamak için — birkaçını
-**üç VM'nin tümünde tek bir atomik işlemde** paketlemek dahil — üst düzey bir
-`createCrossVMClient` yardımcısı sağlar; ayrıca mesaj durumunu izlemek için tipli
-okuma yardımcıları sunar. *EVM'nin içinden* başlatılan EVM→yerel yönlendirme,
-`@qorechain/evm` içindeki **çapraz VM köprüsü precompile'ı** aracılığıyla hâlâ
+QoreChain, **EVM, SVM ve QoreChain Native'ı yan yana** çalıştırır ve `x/crossvm`
+modülü, bunlardan birindeki bir çağıranın diğerindeki kodu çağırmasını sağlar. Her
+yön mevcut değildir: bkz.
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what). SDK,
+bu çağrıları oluşturmak, imzalamak ve yayınlamak için (birkaçını **tek bir işlemde**
+paketlemek dahil) üst düzey bir `createCrossVMClient` yardımcısı sağlar; ayrıca mesaj
+durumunu izlemek için tipli okuma yardımcıları sunar. *EVM'nin içinden* başlatılan
+çağrılar, `@qorechain/evm` içindeki **çapraz VM köprüsü precompile'ı** aracılığıyla
 zincir üzerinde çalışır.
 
 :::caution Bugün neler çalışıyor
-Çapraz VM çağrıları yalnızca hedef şeritlerinin sunduğu ölçüde kullanılabilir:
-
-- `MsgCrossVMCall`, **mainnet** üzerinde zincirin devre kesicisi tarafından
-  kapatılmıştır (`GET /cosmos/circuit/v1/disable_list`,
-  `/qorechain.crossvm.v1.MsgCrossVMCall` kaydını listeler); testnet üzerinde
-  etkindir.
-- SVM işlem şeridi ağ genelinde devre dışıdır, QoreChain Native yükleme ve örnekleme
-  izne tabidir (ve mainnet üzerinde sözleşme yoktur), EVM köprüsü precompile'ı da
+- **Mainnet** üzerinde hiçbir çapraz VM çağrısı yapılamaz: `MsgCrossVMCall`, zincirin
+  devre kesicisi tarafından kapatılmıştır
+  (`GET /cosmos/circuit/v1/disable_list`,
+  `/qorechain.crossvm.v1.MsgCrossVMCall` kaydını listeler), EVM köprüsü precompile'ı
   etkin değildir (bkz.
-  [EVM Precompile'ları](/developer-guide/evm-precompiles#network-status)).
-- Aşağıdaki tipli REST okuma yardımcıları, genel ağ geçidinin sunmadığı rotaları
-  çağırır. Mesajları bunun yerine `connectQueryClients(rpc).crossvm` ile okuyun.
+  [EVM Precompile'ları](/developer-guide/evm-precompiles#network-status)), köprü
+  izin listesi boştur ve SVM şeridi kapalıdır (29 Kasım 2026'da kontrol edildi).
+- **Testnet** üzerinde mesaj etkindir, precompile bir izin listesiyle etkindir ve SVM
+  şeridi açıktır. 20 baytlık native bir hesap QoreChain Native, EVM ve SVM'yi
+  çağırabilir. Bir QoreChain Native sözleşmesi EVM'yi çağırabilir ancak SVM'yi
+  **çağıramaz** ve SVM programları diğer VM'leri çağıramaz. Bu mesajla yapılan bir
+  SVM çağrısı hesabın kendi mesajı olmalıdır (bir authz izni altında gönderilmemiş)
+  ve fon taşıyamaz.
+- QoreChain Native yükleme ve örnekleme izne tabidir (ve mainnet üzerinde sözleşme
+  yoktur; testnet'te örnekleme açıktır).
+- Herkese açık ağ geçitleri, aşağıdaki tipli REST okuma yardımcılarının çağırdığı
+  rotaları sunar. Yardımcılar bu sayfa için onlara karşı çalıştırılmadı; tipli sorgu
+  istemcisi (`connectQueryClients(rpc).crossvm`) konsensüs RPC'si üzerinden okur.
 - Her Native yol işlemi gibi, bir çapraz VM çağrısı da hibrit imzayı taşımalıdır:
   imzalama istemcisini hesabın anahtar çiftiyle bağlayın
   (`client.connectTx(signer, { pqcKeypair })`, SDK 0.9.0 veya üstü); böylece çapraz VM istemcisi
@@ -93,12 +100,14 @@ const msg = xvm.buildCall({
 });
 ```
 
-## Atomik üçlü VM işlemleri
+## Tek bir işlemde birkaç çağrı
 
-`callAtomic`, birden çok `MsgCrossVMCall` mesajını **tek bir işlem gövdesinde**
-paketler, böylece tek bir imza altında atomik olarak yürütülürler — üçlü VM
-başlığı. Tek imza, EVM + SVM + QoreChain Native'da yapılan çağrıların hepsi birlikte iner
-veya hiçbiri inmez:
+`callAtomic`, birden çok `MsgCrossVMCall` mesajını tek bir imza altında **tek bir
+işlem gövdesinde** paketler. Varsayılan senkron çağrılarla hepsi birlikte iner veya
+hiçbiri inmez (kuyruğa alınan `async` çağrılar bloklar arasında atomik değildir). Her
+çağrı, göndericinin yapmasına izin verilen bir yönde olmalıdır; bkz.
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what). Örnek,
+native bir hesaptan EVM'yi ve QoreChain Native'ı çağırır:
 
 ```ts
 const { messageIds, result } = await xvm.callAtomic([
@@ -107,7 +116,6 @@ const { messageIds, result } = await xvm.callAtomic([
     targetContract: "0xToken",
     evm: { abi: erc20Abi, functionName: "transfer", args: ["0xRecipient", 2n] },
   },
-  { targetVm: "svm", targetContract: "Prog...", svm: { data: instructionBytes } },
   { targetVm: "cosmwasm", targetContract: "qor1c...", cosmwasm: { ping: {} } },
 ]);
 ```
@@ -115,8 +123,8 @@ const { messageIds, result } = await xvm.callAtomic([
 ## Bir mesajı geri okuma
 
 `getMessage`, bir çapraz VM mesajını kimliğine göre okur; tipli sorgu istemcisini
-tercih eder ve `qor_getCrossVMMessage` JSON-RPC yöntemine (genel uç noktalar bunu
-sunmaz) geri döner. Ona, konsensüs RPC'si üzerinden okuyan tipli sorgu istemcisini
+tercih eder ve `qor_getCrossVMMessage` JSON-RPC yöntemine (herkese açık ana ağ EVM uç noktası
+bunu sunmaz) geri döner. Ona, konsensüs RPC'si üzerinden okuyan tipli sorgu istemcisini
 verin:
 
 ```ts
@@ -136,11 +144,10 @@ const pending = await queries.crossvm.pendingMessages();
 ## Çapraz VM mesaj durumunu okuma
 
 `@qorechain/sdk`, `x/crossvm` üzerinde tipli REST sarmalayıcıları dışa aktarır.
-Bunlar, genel ağ geçidinin **sunmadığı**
-`/qorechain/crossvm/v1/{message/{id},pending,params}` yollarını çağırır
-(`api.qore.host` ve `api-testnet.qore.host` üzerinde `Not Implemented`); bu nedenle
-genel uç noktalar karşısında `QoreHttpError` fırlatırlar. Bu rotaları sunan düğümler
-içindir; genel ağlarda yukarıdaki `connectQueryClients`'ı kullanın.
+Bunlar, herkese açık `api.qore.host` ve `api-testnet.qore.host` ağ geçitlerinin
+sunduğu `/qorechain/crossvm/v1/{message/{id},pending,params}` yollarını çağırır.
+Sarmalayıcılar bu sayfa için onlara karşı çalıştırılmadı; biri başarısız olursa
+yukarıdaki `connectQueryClients`'ı kullanın.
 
 ```ts
 import {
@@ -169,10 +176,10 @@ const params = await getCrossVmParams(client.rest);
 Bunlar tipli şekiller döndürür: `CrossVmMessage`, `CrossVmMessageResponse`,
 `PendingCrossVmMessagesResponse` ve `CrossVmParamsResponse`.
 
-Düğümler sunmaya başladığında, bir mesajı `qor_` JSON-RPC ad alanı aracılığıyla da
+Bir mesajı, onu sunan bir düğümde `qor_` JSON-RPC ad alanı aracılığıyla da
 okuyabilirsiniz:
 
-> **Henüz sunulmuyor:** yayımlanmış hiçbir düğüm sürümü `qor_` JSON-RPC ad alanını sunmaz; bu nedenle bu çağrı bugün her genel uç noktada `-32601` (yöntem bulunamadı) döndürür. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+> **Genel uç noktalarda yalnızca testnet:** 29 Kasım 2026'da genel testnet EVM uç noktası `qor_` ad alanını sunuyordu, genel mainnet EVM uç noktası ise `-32601` (yöntem bulunamadı) döndürdü. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 ```ts
 const m = await client.qor.getCrossVmMessage(messageId);
@@ -180,7 +187,7 @@ const m = await client.qor.getCrossVmMessage(messageId);
 
 ## EVM köprüsü precompile'ı
 
-EVM→yerel yönlendirme, `@qorechain/evm` içinde sunulan çapraz VM köprüsü
+EVM'den yapılan çağrılar, `@qorechain/evm` içinde sunulan çapraz VM köprüsü
 precompile'ı aracılığıyla zincir üzerinde yürütülür:
 
 ```ts
@@ -196,7 +203,8 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 > onu içerir (7 Kasım 2026'da okundu); 7 Kasım 2026'da ona yapılan salt okunur bir `eth_call`, izin listesindeki bir sözleşmeye ulaştı ve başka her hedef için reddedildi ("is not allowlisted"). Bkz.
 > [EVM Precompile'ları: Ağ durumu](/developer-guide/evm-precompiles#network-status).
 
-Etkinleştikten sonra, bir Solidity sözleşmesi (veya viem) bir mesajı yerel katmana
-yönlendirmek için precompile'ı o adreste çağırır, ardından durumunu yukarıdaki
-okuma yardımcılarıyla izler. Tam precompile listesi için
+Etkin olduğu yerde (bugün testnet), bir Solidity sözleşmesi (veya viem), izin
+listesindeki bir QoreChain Native sözleşmesini veya SVM programını aynı işlem içinde
+çalıştırmak için precompile'ı o adreste çağırır (bkz.
+[EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm)). Tam precompile listesi için
 [EVM kılavuzuna](/sdk/guides/evm) bakın.

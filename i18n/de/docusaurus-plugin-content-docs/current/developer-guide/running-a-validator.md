@@ -10,7 +10,7 @@ sidebar_position: 9
 Dieser Leitfaden erklärt, wie man einen Validator im QoreChain-Netzwerk erstellt, das Design der Pool-Klassifizierung versteht, einen PQC-Schlüssel (hybride ML-DSA-87-Signaturen, FIPS 204) registriert und den eigenen Node überwacht.
 
 :::note
-Dieser Leitfaden bezieht sich auf das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das seit dem 7. Juni 2026 live ist und das das Node-Release **v3.2.8** betreibt (per Governance-Vorschlag 17 bei Höhe 4.273.000 am 18. November 2026 angewendet, nach v3.2.7 bei Höhe 4.164.600 am 12. November 2026, v3.2.6 bei Höhe 4.020.000 am 4. November 2026, v3.2.5 bei Höhe 3.906.833 am 29. Oktober 2026, v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026). Ein Validator muss das v3.2.8-Binary betreiben (die `version` des Mainnet-Manifests ist 3.2.8 und sein `minCompatible` ist 3.2.7, gelesen am 19. November 2026); ein Node, der noch auf v3.2.7 lief, hielt bei Höhe 4.273.000 an und braucht das v3.2.8-Bundle (siehe [Einen Node betreiben: Upgrades](/developer-guide/running-a-node#upgrades)). Das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) läuft seit dem 20. November 2026 mit v3.2.9, nach v3.2.8 ab dem 12. November, vor dem Mainnet, das v3.2.8 ausführt (nach v3.2.7 am 6. November, v3.2.6 am 27. Oktober und v3.2.5 am 26. Oktober; das `minCompatible` seines Manifests ist 3.2.8, siehe den Testnet-Hinweis unter [Einen Node betreiben](/developer-guide/running-a-node#upgrades)) und wird empfohlen, um das eigene Setup zu proben, bevor man live geht. Setzen Sie die passende `--chain-id` für Ihr Zielnetzwerk ein. Die Blockzeiten unterscheiden sich: etwa 3,1 s im Mainnet (die letzten 1.000 Blöcke brauchten am 27. Oktober 2026 52 Minuten 21 Sekunden) und etwa 1,3 s im Testnet; beide schwanken, rechnen Sie Blockanzahlen daher pro Netzwerk in Zeit um.
+Dieser Leitfaden bezieht sich auf das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das seit dem 7. Juni 2026 live ist und das das Node-Release **v3.2.9** betreibt (per Governance-Vorschlag 18 bei Höhe 4.420.000 am 26. November 2026 angewendet, nach v3.2.8 bei Höhe 4.273.000 am 18. November 2026, v3.2.7 bei Höhe 4.164.600 am 12. November 2026, v3.2.6 bei Höhe 4.020.000 am 4. November 2026, v3.2.5 bei Höhe 3.906.833 am 29. Oktober 2026, v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026). Ein Validator muss das v3.2.9-Binary betreiben (`version` und `minCompatible` des Mainnet-Manifests sind beide 3.2.9, gelesen am 29. November 2026); ein Node, der noch auf v3.2.8 lief, hielt bei Höhe 4.420.000 an und braucht das v3.2.9-Bundle (siehe [Einen Node betreiben: Upgrades](/developer-guide/running-a-node#upgrades)). Das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) läuft seit dem 24. November 2026 mit v3.2.10 (v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November; `version` und `minCompatible` seines Manifests sind beide 3.2.10, siehe den Testnet-Hinweis unter [Einen Node betreiben](/developer-guide/running-a-node#upgrades)) und wird empfohlen, um das eigene Setup zu proben, bevor man live geht. Setzen Sie die passende `--chain-id` für Ihr Zielnetzwerk ein. Die Blockzeiten unterscheiden sich: etwa 3,1 s im Mainnet (die letzten 1.000 Blöcke brauchten am 27. Oktober 2026 52 Minuten 21 Sekunden) und etwa 1,3 s im Testnet; beide schwanken, rechnen Sie Blockanzahlen daher pro Netzwerk in Zeit um.
 :::
 
 :::caution Das Release-Binary verwenden, keinen Build aus dem Quellcode
@@ -198,7 +198,7 @@ qorechaind query qca config
 
 Über JSON-RPC:
 
-> **Noch nicht bereitgestellt:** Kein veröffentlichter Node-Build stellt den JSON-RPC-Namespace `qor_` bereit, daher liefert dieser Aufruf heute an jedem öffentlichen Endpunkt `-32601` (Methode nicht gefunden). Siehe [den Namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nicht Mainnet:** Am 29. November 2026 stellte der öffentliche Testnet-EVM-Endpunkt den Namespace `qor_` bereit, und der öffentliche Mainnet-EVM-Endpunkt lieferte `-32601` (Methode nicht gefunden). Siehe [den Namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \
@@ -360,7 +360,7 @@ qorechaind query reputation params
 
 Über JSON-RPC:
 
-> **Noch nicht bereitgestellt:** Kein veröffentlichter Node-Build stellt den JSON-RPC-Namespace `qor_` bereit, daher liefert dieser Aufruf heute an jedem öffentlichen Endpunkt `-32601` (Methode nicht gefunden). Siehe [den Namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nicht Mainnet:** Am 29. November 2026 stellte der öffentliche Testnet-EVM-Endpunkt den Namespace `qor_` bereit, und der öffentliche Mainnet-EVM-Endpunkt lieferte `-32601` (Methode nicht gefunden). Siehe [den Namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \

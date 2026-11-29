@@ -7,18 +7,29 @@ sidebar_position: 5
 
 # VM'ler Arası Birlikte Çalışabilirlik
 
-QoreChain'in **üçlü VM mimarisi** (EVM, QoreChain Native, SVM), herhangi bir sanal makinedeki akıllı sözleşmelerin başka herhangi bir VM'deki sözleşmelerle iletişim kurmasına olanak tanımak üzere tasarlanmıştır. `x/crossvm` modülü, aynı işlem içinde çalışan bir yol ve kuyruğa alınan bir yol sunan bir çağrı mesajı sağlar.
+QoreChain üç sanal makine çalıştırır: EVM, QoreChain Native (CosmWasm çalışma zamanı) ve SVM. `x/crossvm` modülü ve CrossVM köprüsü precompile'ı, bunlardan birindeki bir çağıranın diğerindeki kodu çağırmasını sağlar. Her yön mevcut değildir ve yanıt iki ağ arasında farklıdır; bu nedenle aşağıdaki tabloyla başlayın.
 
-:::caution Bugün neler çalışıyor
-VM'ler arası çağrılar yalnızca hedef şeritlerinin (lane) sunulabildiği ölçüde kullanılabilir:
+## Kim neyi çağırabilir {#who-can-call-what}
 
-* `MsgCrossVMCall`, devre kesici tarafından **ana ağda kapatılmıştır** (`qorechaind query circuit disabled-list`); test ağında etkindir.
-* **SVM şeridi, her iki ağda da işlemler için devre dışıdır**, bu nedenle bir SVM adımı çalışamaz.
-* **QoreChain Native yükleme her iki ağda da izne tabidir**, **örnekleme (instantiate) ise ana ağda izne tabidir** ve ana ağda kayıtlı sözleşme kodu yoktur, dolayısıyla ana ağda henüz çağrılacak bir QoreChain Native sözleşmesi bulunmamaktadır. Test ağında yönetişim, herhangi bir hesabın örnekleyebileceği birkaç gözden geçirilmiş sözleşme depolamıştır ([QoreChain Native Geliştirme](/developer-guide/cosmwasm-development) sayfasına bakın), dolayısıyla orada bir QoreChain Native hedefi bulunabilir.
-* Senkron **EVM önderlenmiş işlevi ana ağda etkin değildir** ve test ağında **etkindir**; yalnızca gözden geçirilmiş QoreChain Native sözleşmelerinden oluşan bir izin listesi vardır (7 Kasım 2026'da okundu; test ağının v3.2.7 yükseltmesinden sonra üzerinden salt okunur bir çağrı çalıştırıldı, aşağıya bakın). Güçlendirilmiş bir sürüm v3.2.3'ten beri ikili dosyada bulunur. (27 Ekim 2026'da test ağı yönetişimi diğer üç önderlenmiş işlevi etkinleştirdi: PQC Verify, PQC Key Status ve PRISM Consensus Params; CrossVM köprüsü 4 Kasım'a kadar test ağı listesine katıldı; ana ağda hiçbiri etkin değildir.)
+**Ana ağ `qorechain-vladi` (sürüm v3.2.9):** hiçbir VM'ler arası çağrı yapılamaz. `MsgCrossVMCall` devre kesici tarafından kapatılmıştır, CrossVM köprüsü precompile'ı etkin değildir, köprü izin listesi boştur ve SVM şeridi kapalıdır (29 Kasım 2026'da kontrol edildi).
 
-Ana ağda modülün REST rotaları (`/qorechain/crossvm/v1/...`) genel ağ geçidi tarafından sunulmaz (`501`); mesajları CLI ile veya bir gRPC/ABCI sorgu istemcisiyle okuyun.
-:::
+**Test ağı `qorechain-diana` (sürüm v3.2.10):**
+
+| Çağıran | QoreChain Native'a | EVM'ye | SVM'ye |
+| ------ | ------------------- | ------ | ------ |
+| EVM sözleşmesi | Evet, `0x0901` precompile'ı üzerinden, izin listesindeki sözleşmeler | Aynı şerit | Evet, `0x0901` üzerinden, izin listesindeki programlar |
+| EVM hesabı | Evet, `0x0901` üzerinden, izin listesindeki sözleşmeler | Aynı şerit | Evet, `0x0901` üzerinden, izin listesindeki programlar; bir EVM penceresi **ve** bir SVM penceresi ile |
+| Native hesap (20 baytlık adres) | Evet, `MsgCrossVMCall` ile | Evet, `MsgCrossVMCall` ile | Evet, `MsgCrossVMCall` ile |
+| QoreChain Native sözleşmesi | Aynı şerit | Evet, `MsgCrossVMCall` ile | **Hayır** |
+| SVM programı | **Hayır** | **Hayır** | Aynı şerit |
+
+* **Yönetişim izin listesi precompile için geçerlidir.** EVM şeridinin `0x0901` üzerinden nelere ulaşabileceğini sınırlar. Kendi `MsgCrossVMCall` mesajını imzalayan bir hesap bu listeyle sınırlı değildir.
+* **Bir QoreChain Native sözleşmesi SVM'yi çağıramaz.** Bunu yalnızca 20 baytlık bir hesap yapabilir; bir sözleşme adresi ise 32 bayttır.
+* **SVM programları diğer iki şeride çağrı yapmaz** ve köprünün SVM'ye giden kuyruklu bir yolu yoktur.
+* **SVM'ye yapılan native bir çağrı** hesabın kendi mesajı olmalıdır: başka bir hesap onu bir authz izni altında gönderdiğinde reddedilir. Fon taşıyamaz ve SVM şeridi veya mesajları devre kesici tarafından kapalıyken reddedilir. Test ağında 23 Kasım 2026'da görüldü: Memo programına yapılan bir çağrı (işlem `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, yükseklik 10.632.139, kod 0).
+* **`0x0901` üzerinden ulaşılan bir QoreChain Native sözleşmesi EVM'yi geri çağıramaz.** Çağıranın kendi şeridine yapılan bir çağrı reddedilir.
+
+---
 
 :::note
 Aşağıdaki uç noktalar varsayılan olarak yerel bir düğüme yöneliktir. Ana ağda **`qorechain-vladi`** RPC uç noktalarını kullanın (Cosmos RPC **26657**, EVM JSON-RPC **8545**); test ağı **`qorechain-diana`** şeklindedir.
@@ -26,23 +37,13 @@ Aşağıdaki uç noktalar varsayılan olarak yerel bir düğüme yöneliktir. An
 
 ---
 
-## Mimariye Genel Bakış
+## Yollar {#paths}
 
-```
- EVM (Solidity)     QoreChain Native (Rust/Wasm)     SVM (BPF)
-      |                        |                        |
-      |--- sync (precompile) ->|                        |
-      |                        |                        |
-      |<-- async (EndBlocker) -|-- async (EndBlocker) ->|
-      |                        |                        |
-      |<------------ async (EndBlocker) ----------------|
-```
-
-| Yol              | Yön             | Zamanlama        | Mekanizma                       |
-| ---------------- | --------------- | ---------------- | ------------------------------- |
-| **Senkron**      | EVM'den QoreChain Native'a | Aynı işlem    | `0x0000...0901` adresindeki önderlenmiş işlev (test ağında etkin, ana ağda değil; aşağıya bakın) |
-| **Mesaj, varsayılan** | Herhangi bir VM'den başka herhangi bir VM'e | Aynı işlem | `MsgCrossVMCall`; çağrı hemen yürütülür ve bir başarısızlık tüm işlemi geri alır |
-| **Mesaj, kuyruğa alınmış**  | Herhangi bir VM'den başka herhangi bir VM'e | Sonraki blok (veya daha sonra) | `async` ayarlı `MsgCrossVMCall`; mesaj kuyrukta bekler |
+| Yol | Nereden nereye | Zamanlama | Mekanizma |
+| ---- | ----------- | ------ | --------- |
+| **Precompile** | EVM'den QoreChain Native'a veya SVM'ye | Aynı işlem | `0x0000...0901` adresindeki precompile (yalnızca test ağı) |
+| **Mesaj, varsayılan** | Yukarıdaki tablodaki gibi native hesaplar ve QoreChain Native sözleşmeleri | Aynı işlem | `MsgCrossVMCall`; bir başarısızlık tüm işlemi geri alır |
+| **Mesaj, kuyruğa alınmış** | `async` ayarlı `MsgCrossVMCall`; EVM köprüsünden SVM'ye kullanılamaz | Sonraki blok (veya daha sonra) | Mesaj kuyrukta bekler |
 
 ---
 
@@ -51,12 +52,12 @@ Aşağıdaki uç noktalar varsayılan olarak yerel bir düğüme yöneliktir. An
 Senkron yol, `0x0000000000000000000000000000000000000901` adresinde bir EVM **önderlenmiş işlevi** kullanır. Solidity sözleşmelerinin QoreChain Native sözleşmelerini çağırmasına ve aynı işlem içinde bir yanıt almasına olanak tanımak üzere tasarlanmıştır.
 
 :::warning Ana ağda etkin değil; test ağında izin listesiyle etkin
-CrossVM köprüsü önderlenmiş işlevi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde `active_static_precompiles` listesi `0x…0901` içerir (7 Kasım 2026'da okundu); üzerinden salt okunur bir `eth_call` 7 Kasım 2026'da, v3.2.7 yükseltmesinden sonra çalıştırıldı (sonuçlar aşağıda). v3.2.3 ikili dosyası güçlendirilmiş bir sürümü taşır (`STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazına göre ölçer ve günlüğe kaydeder; böylece bir EVM geri alması (revert) QoreChain Native tarafını da geri alır, yalnızca izin listesindeki QoreChain Native hedeflerine ulaşır ve VM'ler arası devre kesiciye uyar), ancak yalnızca yönetişim onaylı bir öneri onu etkin listeye eklediği yerde çalışır (şimdiye kadar test ağı, ana ağ değil). Ana ağda önderlenmiş işlev ve VM'ler arası çağrılar, ana ağ v3.2.7 (12 Kasım 2026'dan beri) ve v3.2.8 (18 Kasım 2026'dan beri) çalıştırsa bile, ayrı bir yönetişim kararına kadar kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü düzendir; ana ağda önderlenmiş işlev etkinleşene kadar çalışamaz. Test ağında izin listesi dahilinde çağrılabilir (sonraki bölüm). Bkz. [EVM Önderlenmiş İşlevleri: Ağ durumu](/developer-guide/evm-precompiles#network-status).
+CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde ise `active_static_precompiles` listesinde yer alır. Ön derleme bir `STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazından düşer ve bir EVM revert işlemi karşı tarafı da geri alsın diye bunu journal'a kaydeder, yalnızca izin listesindeki hedeflere ulaşır ve cross-VM circuit breaker kuralına uyar. Yalnızca bir yönetişim teklifinin onu etkin listeye eklediği yerde çalışır; bu da yalnızca testnet için geçerlidir. v3.2.9 çalıştıran mainnet'te ön derleme ve cross-VM çağrıları kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü yapıdır; testnet'te izin listesi sınırları içinde çağrılabilir (sonraki bölüm). Bkz. [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Solidity Örneği
 
-Düğüm, önderlenmiş işlevin girdisini 4 baytlık bir seçici (selector) ve ardından `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` işlevinin ABI ile kodlanmış argümanları olarak çözer (seçici `0x3c11078c`). `targetVM`, bir QoreChain Native sözleşmesi için `1`'dir (QoreChain Native, CosmWasm çalışma zamanıdır; `0` EVM'dir ve güçlendirilmiş köprü onu hedef olarak reddeder). `targetContract`, sözleşmenin bech32 adresidir (dize olarak) ve `payload`, sözleşmenin execute mesajıdır (UTF-8 JSON baytları olarak). Önderlenmiş işlev, hedefin ham yanıt baytlarını döndürür.
+Düğüm, önderlenmiş işlevin girdisini 4 baytlık bir seçici (selector) ve ardından `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` işlevinin ABI ile kodlanmış argümanları olarak çözer (seçici `0x3c11078c`). `targetVM`, bir QoreChain Native sözleşmesi için `1`'dir ve bir SVM programı için `2`'dir (test ağı, bkz. [EVM'den SVM'ye](#evm-to-svm)); `0` EVM'dir ve köprü onu hedef olarak reddeder. Bir QoreChain Native hedefi için `targetContract`, dize olarak sözleşmenin bech32 adresidir ve `payload`, UTF-8 JSON baytları olarak sözleşmenin execute mesajıdır. v3.2.5'ten beri precompile, hedefin yanıtını `abi.encode(bytes)` olarak döndürür; bunu `abi.decode(ret, (bytes))` ile çözün.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -81,23 +82,38 @@ contract CrossVMCaller {
         // While the precompile is not active, the call succeeds with empty data
         // and nothing executes; treat an empty reply as a failure.
         require(ret.length > 0, "cross-VM precompile not active or empty reply");
-        return ret;
+        return abi.decode(ret, (bytes));
     }
 }
 ```
 
 Bu, düğümün çözdüğü düzendir; `@qorechain/rdk` kodlayıcısının oluşturduğu düzenle aynıdır ve yukarıdaki sözleşme [Multi-VM](/rollups/multi-vm) sayfasındaki başlangıç şablonuyla eşleşir. Önderlenmiş işlev üzerinden fon eklenemez (`MsgCrossVMCall` mesaj yolu `--funds` alır). Önderlenmiş işlev ana ağda etkin olmadığı için örnek bugün orada bir şey yapamaz. Test ağında sonraki bölümde açıklanan izin listesi dahilinde çalışır; örnek sözleşmenin kendisi bu sayfa için dağıtılmadı, aşağıdaki çağrı doğrudan `eth_call` ile yapıldı.
 
-Önderlenmiş işlevin etkin olduğu yerde, QoreChain Native sözleşmesini hemen yürütür ve sonucu döndürür. (`@qorechain/rdk`'nin 0.6.0'dan itibaren bulunan ve güncel 0.8.0'da yer alan `encodeCrossVmCalldata` yardımcısı calldata'yı oluşturur; bkz. [Multi-VM](/rollups/multi-vm).) Gaz maliyeti: **50.000 taban + girdi baytı başına 4 + yürütme maliyeti**.
+Önderlenmiş işlevin etkin olduğu yerde, QoreChain Native sözleşmesini hemen yürütür ve sonucu döndürür. (`@qorechain/rdk`'nin 0.6.0'dan itibaren bulunan `encodeCrossVmCalldata` yardımcısı calldata'yı oluşturur; bkz. [Multi-VM](/rollups/multi-vm).) Gaz maliyeti: **50.000 taban + girdi baytı başına 4 + yürütme maliyeti**.
 
-### Test ağı davranışı (izin listesi, 7 Kasım 2026'da kontrol edildi) {#testnet-allowlist}
+### Test ağı izin listesi {#testnet-allowlist}
 
-`qorechain-diana` üzerinde (düğüm sürümü v3.2.9, 20 Kasım 2026'dan beri, 12 Kasım'dan itibaren v3.2.8'in ardından) önderlenmiş işlev yalnızca köprü izin listesindeki QoreChain Native sözleşmelerine ulaşır. `GET /qorechain/crossvm/v1/params` bunları `bridge_allowed_targets` içinde listeler (7 Kasım 2026'da üç kayıt, `cosmwasm:qor1...` biçiminde yazılmış); yanında `enabled` `true`, `max_message_size` 65536, `max_queue_size` 1000 ve `queue_timeout_blocks` 100 bulunur. `executeCrossVMCall(1, target, 0x7b7d)` ile `0x…0901` adresine yapılan iki salt okunur `eth_call` isteği 7 Kasım 2026'da çalıştırıldı:
+`qorechain-diana` üzerinde precompile yalnızca, test ağı yönetişiminin yürüttüğü köprü izin listesindeki hedeflere ulaşır. `GET /qorechain/crossvm/v1/params` bunları `bridge_allowed_targets` içinde listeler: QoreChain Native sözleşmeleri `cosmwasm:qor1...`, SVM programları ise `svm:<program>` biçiminde. Liste yönetişim önerileriyle değişir, bu yüzden canlı olarak okuyun. 29 Kasım 2026'da listede beş QoreChain Native sözleşmesi ve bir SVM programı, yani System programı (`svm:11111111111111111111111111111111`) vardı.
+
+`executeCrossVMCall(1, target, 0x7b7d)` ile `0x…0901` adresine yapılan ve 7 Kasım 2026'da çalıştırılan iki salt okunur `eth_call` isteği iki sonucu gösterir:
 
 * **İzin listesi dışındaki hedef:** `cross-VM bridge call refused: target cosmwasm:qor1... is not allowlisted` ile geri alınır.
-* **İzin listesindeki hedef:** çağrı sözleşmeye ulaşır (düğüm, boş `{}` mesajı için sözleşmenin kendi hatasını bildirir: `Error parsing into type cw20::msg::Cw20ExecuteMsg`). Bu, rotanın çalıştığını gösterir; bu sayfa için önderlenmiş işlev üzerinden durum değiştiren bir VM'ler arası işlem gönderilmedi.
+* **İzin listesindeki hedef:** çağrı sözleşmeye ulaşır (düğüm, boş `{}` mesajı için sözleşmenin kendi hatasını bildirir: `Error parsing into type cw20::msg::Cw20ExecuteMsg`).
 
-Ana ağda önderlenmiş işlev (`0x…0901`) ve VM'ler arası çağrılar, ana ağ v3.2.8 çalıştırsa bile (18 Kasım 2026'dan beri, yönetişim önerisi 17, yükseklik 4.273.000), ayrı bir yönetişim kararına kadar **kapalı** kalır (devre kesici).
+Ana ağda precompile (`0x…0901`) ve VM'ler arası çağrılar **kapalı** kalır ve izin listesi boştur.
+
+### EVM'den SVM'ye (test ağı) {#evm-to-svm}
+
+v3.2.10'dan beri test ağındaki bir EVM sözleşmesi veya hesabı, `targetVM` `2` ile `0x0901` üzerinden izin listesindeki bir SVM programını çağırabilir.
+
+* **Nasıl çağrılır.** Değer göndermeyen düz bir `CALL`; `STATICCALL` ve `DELEGATECALL` reddedilir. Çağrı aynı işlem içinde çalışır ve bir EVM revert'i çağrının SVM tarafındaki etkisini geri alır.
+* **SVM tarafında kim imzalar.** Bir sözleşme kendi kanonik SVM adresi olarak hareket eder ve yalnızca o adresi imzacı olarak işaretleyebilir.
+* **Kodu olmayan bir hesap** (EIP-7702 delegasyonu olan da dahil), `0x0901` adresini listeleyen bir [EVM penceresine](/developer-guide/evm-window-reference) ve programa izin veren, köprü bütçesi olan bir [SVM penceresine](/developer-guide/svm-testnet-v329) birlikte ihtiyaç duyar. Köprü bütçesi, hesap SVM penceresini kendisi açarken belirlenir (`--bridge-max-txs` ve `--bridge-max-value` ile `qorechaind tx pqc open-svm-window`); bütçesiz veya v3.2.10'dan önce açılan bir pencerenin köprü bütçesi yoktur. Vekâleten (on-behalf) bütçe bunun için hiçbir zaman kullanılmaz.
+* **Program sabitlemeleri.** Bir izin listesi girdisi, programı yalnızca yönetişim yükseltebiliyorsa hariç, programın kod hash'ini ve dağıtım slotunu sabitler. Eski (legacy) ABI kullanan programlar reddedilir.
+* **Ücretler.** Başarılı bir çağrı, EVM gas'ine ek olarak SVM sabit ücretini (varsayılan 1.400 uqor) ve yanıt için bayt başına bir ücret öder.
+* **Devre kesici.** `MsgCrossVMCall`, `MsgExecuteProgram` veya `MsgSolanaTransaction` kapalıyken çağrı reddedilir.
+
+Test ağında görüldü: bir sözleşmeden, işlem `0x854b8a8cc27f2ee1a6658b9ca17401b03425c771a5b1b3d212f12a02ae9f5584` (yükseklik 10.657.956); her iki penceresi olan bir hesaptan, işlem `0xe71c85e422c0414423bc72ae877816a789ecea6d32a602a200d5b74e6a6696ba` (yükseklik 10.657.933).
 
 ### v3.2.7'nin VM'ler arası çağrılar için değiştirdikleri {#v327}
 
@@ -111,7 +127,7 @@ Bunlar test ağında 6 Kasım 2026'dan beri ve ana ağda 12 Kasım 2026'dan beri
 
 ## Mesaj Yolu (`MsgCrossVMCall`)
 
-Diğer VM'ler arası çağrılar `MsgCrossVMCall` işlemini kullanır. Zincir, kaynak şeridi göndericiden çıkarır; bu nedenle mesaj yalnızca hedef VM'i, hedef sözleşmeyi, yükü (payload) ve isteğe bağlı fonları taşır. Varsayılan olarak çağrı işlem içinde hemen yürütülür ve hedef başarısız olursa tüm işlem geri alınır. `async` bayrağıyla mesaj bunun yerine kuyruğa alınır ve modülün blok sonu kuyruk geçişi tarafından sonraki bir blokta işlenir (aşağıdaki yaşam döngüsüne bakın). Yukarıda belirtildiği gibi, bu mesaj ana ağda kapalıdır.
+Native hesaplar ve QoreChain Native sözleşmeleri VM'ler arası çağrıları `MsgCrossVMCall` mesajıyla yapar. Zincir, kaynak şeridi göndericiden çıkarır; bu nedenle mesaj yalnızca hedef VM'i, hedef sözleşmeyi, yükü (payload) ve isteğe bağlı fonları taşır. Varsayılan olarak çağrı işlem içinde hemen yürütülür ve hedef başarısız olursa tüm işlem geri alınır. `async` bayrağıyla mesaj bunun yerine kuyruğa alınır ve modülün blok sonu kuyruk geçişi tarafından sonraki bir blokta işlenir (aşağıdaki yaşam döngüsüne bakın). Yukarıda belirtildiği gibi, bu mesaj ana ağda kapalıdır.
 
 ### CLI
 
@@ -122,10 +138,10 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
   --payload 0a0b0c --from mykey --generate-only > tx.json
 ```
 
-Diğer bayraklar: `--funds <coins>` (yalnızca QoreChain Native hedefleri için) ve çağrıyı şimdi yürütmek yerine kuyruğa almak için `--async`. `tx.json` dosyasını `tx pqc cosign` ile imzalayıp yayınlayın (bkz. [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing)); ücret tabanı gaz başına 0.1 uqor'dur. Çağıranın kendi şeridine yapılan bir çağrı reddedilir (v3.2.3'ten beri).
+Diğer bayraklar: `--funds <coins>` (yalnızca QoreChain Native hedefleri için) ve çağrıyı şimdi yürütmek yerine kuyruğa almak için `--async`. `tx.json` dosyasını `tx pqc cosign` ile imzalayıp yayınlayın (bkz. [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing)); ücret tabanı gaz başına 0.1 uqor'dur. Çağıranın kendi şeridine yapılan bir çağrı reddedilir (v3.2.3'ten beri). Mevcut yönler için bkz. [Kim neyi çağırabilir](#who-can-call-what).
 
 :::caution Ana ağda devre dışı
-`MsgCrossVMCall`, devre kesici tarafından ana ağda kapatılmıştır; bu nedenle komut bugün orada başarılı olamaz. (v3.2.3 öncesi sürüm ikili dosyaları ayrıca, kaynak VM boş olduğu için kendi doğrulamasından geçemeyen bir mesaj oluşturuyordu; v3.2.3 ikili dosyası bunu düzeltir.) Test ağında mesaj etkindir, ancak SVM şeridi devre dışıdır, bu nedenle bir SVM hedefine ulaşılamaz; bir EVM hedefine ve orada bir sözleşme örneklendikten sonra bir QoreChain Native hedefine ulaşılabilir.
+`MsgCrossVMCall`, devre kesici tarafından ana ağda kapatılmıştır; bu nedenle komut bugün orada başarılı olamaz. (v3.2.3 öncesi sürüm ikili dosyaları ayrıca, kaynak VM boş olduğu için kendi doğrulamasından geçemeyen bir mesaj oluşturuyordu; sonraki ikili dosyalar bunu düzeltir.) Test ağında mesaj etkindir ve [Kim neyi çağırabilir](#who-can-call-what) bölümündeki kurallar çerçevesinde SVM şeridi açıktır.
 :::
 
 ---
@@ -154,7 +170,7 @@ v3.2.3'ten beri başarısız olan kuyruğa alınmış bir çağrı bütünüyle 
 
 ### CosmWasm'e asenkron çağrılar (v3.2.8) {#async-calls}
 
-v3.2.8 sürümünden itibaren (her iki ağ da çalıştırır; ana ağda `MsgCrossVMCall` şimdilik duraklatılmıştır) CosmWasm'e yapılan asenkron bir çağrı önceden ödenir ve sınırlarla kuyruğa alınır:
+v3.2.8 sürümünden itibaren (her iki ağda; ana ağda `MsgCrossVMCall` şimdilik duraklatılmıştır) CosmWasm'e yapılan asenkron bir çağrı önceden ödenir ve sınırlarla kuyruğa alınır:
 
 | `MsgCrossVMCall` alanı | Anlamı |
 | ---------------------- | ------- |
@@ -217,7 +233,7 @@ qorechaind query crossvm params
 
 ### JSON-RPC
 
-> **Henüz sunulmuyor:** yayımlanmış hiçbir düğüm derlemesi `qor_` JSON-RPC ad alanını sunmaz; bu nedenle bu çağrı bugün her genel uç noktada `-32601` (yöntem bulunamadı) döndürür. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+> **Genel uç noktalarda yalnızca test ağı:** 29 Kasım 2026'da genel test ağı EVM uç noktası `qor_` ad alanını sunuyordu, genel ana ağ EVM uç noktası ise `-32601` (yöntem bulunamadı) döndürdü. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \
@@ -251,7 +267,7 @@ curl -X POST http://localhost:8545 \
 
 ## Tasarım Hususları
 
-**Atomiklik:** Senkron çağrılar (önderlenmiş işlev aracılığıyla EVM'den QoreChain Native'a), taraflardan biri geri alınırsa tüm işlemin geri alınması için atomik olacak şekilde tasarlanmıştır. Güçlendirilmiş önderlenmiş işlev iç içe çağrıyı günlüğe kaydeder, böylece çağıran sözleşmedeki bir geri alma QoreChain Native tarafını da geri alır; yalnızca test ağında etkindir. Asenkron çağrılar bloklar arasında **atomik değildir**; sözleşmelerinizi `Failed` ve `Timed Out` durumlarını sorunsuzca ele alacak şekilde tasarlayın.
+**Atomiklik:** Senkron bir çağrı atomiktir: taraflardan biri başarısız olursa tüm işlem geri alınır. Precompile üzerinden yapılan bir çağrı EVM çerçevesiyle birlikte günlüğe kaydedilir; böylece çağıran sözleşmedeki bir revert QoreChain Native veya SVM tarafını da geri alır; precompile yalnızca test ağında etkindir. Asenkron çağrılar bloklar arasında **atomik değildir**; sözleşmelerinizi `Failed` ve `Timed Out` durumlarını sorunsuzca ele alacak şekilde tasarlayın.
 
 **Sıralama:** Kuyruktaki mesajlar, her EndBlocker geçişi içinde FIFO olarak işlenir. Farklı kaynak VM'ler arasında garantili bir sıralama yoktur.
 
@@ -259,7 +275,7 @@ curl -X POST http://localhost:8545 \
 
 * **EVM hedefleri:** ABI ile kodlanmış işlev çağrıları
 * **QoreChain Native hedefleri:** JSON ile kodlanmış yürütme mesajları
-* **SVM hedefleri:** Hex ile kodlanmış BPF talimat verileri
+* **SVM hedefleri:** hesaplarıyla birlikte şu şekilde paketlenmiş bir talimat: hesap sayısı (8 bayt, big-endian), ardından her hesap için 32 baytlık adresi ve bir bayrak baytı (1 imzacı, 2 yazılabilir), sonra talimat verisinin uzunluğu (8 bayt, big-endian) ve veri. Yalnızca çağıranın kendi SVM adresi imzacı olarak işaretlenebilir ve sondaki fazla baytlar reddedilir.
 
 ---
 

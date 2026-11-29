@@ -32,7 +32,7 @@ ML-DSA-87 확장을 요구합니다). 따라서 `send` / `sendTokens`로는 메�
 참고)를 사용하세요. `usePqcStatus`와 `<PqcStatusBadge/>`는 프로바이더의 구성된
 클라이언트와 함께 `getPqcStatus`를 통해 상태를 읽는데, SDK 0.9.0부터 이는 REST
 (`/qorechain/pqc/v1/account/{address}`)로 읽으므로 `*.qore.host`에 대해서도
-작동합니다(키트 0.8.x는 퍼블릭 엔드포인트가 제공하지 않는 `qor_getPQCKeyStatus`를
+작동합니다(키트 0.8.x는 당시 퍼블릭 엔드포인트가 제공하지 않던 `qor_getPQCKeyStatus`를
 읽었고, 그곳에서는 키를 확인할 수 없었습니다). 잔액 조회(`useBalance`)와 지갑
 연결은 작동합니다.
 :::

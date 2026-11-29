@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain prend en charge plusieurs types de portefeuilles dans ses environnements d'exécution natif, EVM et SVM. Choisissez le portefeuille adapté à votre cas d'usage.
 
 :::note
-Les valeurs ci-dessous couvrent à la fois le mainnet **`qorechain-vladi`** (ID de chaîne EVM **9801**, actif depuis le 7 juin 2026, version v3.2.8 depuis le 18 novembre 2026) et le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version v3.2.9 depuis le 20 novembre 2026, après la v3.2.8 du 12 novembre). Les points de terminaison publics des deux réseaux sont répertoriés dans [Réseaux](/appendix/networks#public-endpoints).
+Les valeurs ci-dessous couvrent à la fois le mainnet **`qorechain-vladi`** (ID de chaîne EVM **9801**, actif depuis le 7 juin 2026, version v3.2.9 depuis le 26 novembre 2026) et le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre). Les points de terminaison publics des deux réseaux sont répertoriés dans [Réseaux](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recommandé) {#qorex}
@@ -117,8 +117,8 @@ Conçu pour que vous n'ayez pas à exposer votre clé racine pour dépenser depu
 
 ## Portefeuilles Solana (SVM)
 
-:::caution La soumission de transactions SVM est actuellement désactivée
-La voie d'exécution SVM est **actuellement désactivée à l'échelle du réseau pour la soumission de transactions** — n'envoyez pas de transactions via un portefeuille compatible Solana vers QoreChain pour le moment. La lecture des soldes/slots peut encore fonctionner ; consultez [Développement SVM](/developer-guide/svm-development) pour le statut actuel.
+:::caution Transactions SVM : fermées sur le mainnet, ouvertes sur le testnet
+La voie d'exécution SVM est **fermée sur le mainnet** : n'envoyez donc pas de transactions via un portefeuille compatible Solana vers `qorechain-vladi`. La lecture des soldes et des slots fonctionne. La voie est **ouverte sur le testnet** ; la manière d'y envoyer des transactions au format Solana est décrite dans [SVM sur le testnet](/developer-guide/svm-testnet-v329). Voir [Développement SVM](/developer-guide/svm-development) pour le statut actuel.
 :::
 
 L'environnement d'exécution SVM de QoreChain est compatible avec les outils Solana standard, et le **solde en QOR natif du compte est visible directement sur l'interface SVM** (en lamports, 9 décimales ; 1 uqor = 1 000 lamports). Connectez n'importe quel portefeuille ou bibliothèque compatible Solana.
@@ -128,13 +128,13 @@ L'environnement d'exécution SVM de QoreChain est compatible avec les outils Sol
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-Les points de terminaison SVM publics sont **en lecture seule** ; la soumission de transactions nécessite votre propre nœud. Consultez [Développement SVM](/developer-guide/svm-development) pour plus de détails.
+Le point de terminaison SVM public du mainnet est **en lecture seule**. Pour les transactions SVM sur le testnet, voir [SVM sur le testnet](/developer-guide/svm-testnet-v329) et [Développement SVM](/developer-guide/svm-development).
 
 ## Portefeuilles compatibles PQC (requis sur la voie Cosmos)
 

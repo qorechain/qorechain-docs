@@ -18,15 +18,17 @@ instrucciones de programas nativos.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution El envío de transacciones SVM está desactivado
-El carril de ejecución SVM está desactivado en toda la red para el envío de transacciones
-(`code 11, "SVM module is disabled"`), y los endpoints RPC públicos de SVM son
-de solo lectura. Las lecturas (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) funcionan. No construyas todavía un flujo de transferencia ni de despliegue de programas sobre
-SVM: los ayudantes de construcción, firma y envío que se muestran abajo son la superficie de la biblioteca cliente
-y hoy no pueden incluir una transacción en las redes públicas. Consulta
-[Desarrollo en SVM](/developer-guide/svm-development).
+:::caution Cerrado en la mainnet, abierto en la testnet
+En la **mainnet** el carril SVM está cerrado (`enabled` es `false` en
+`GET /qorechain/svm/v1/params`, comprobado el 29 de noviembre de 2026): una transacción SVM se
+rechaza con `code 11, "SVM module is disabled"`. En la **testnet** el carril está abierto.
+Cómo acepta la testnet transacciones en formato Solana, incluida la ventana SVM
+post-cuántica que necesita una clave de Solana para actuar por tu cuenta QoreChain, se describe en
+[SVM en la testnet](/developer-guide/svm-testnet-v329). Las lecturas (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) funcionan en los endpoints SVM
+públicos. Los ayudantes de envío que se muestran abajo no se ejecutaron contra el carril de la testnet para esta
+página. Consulta [Desarrollo en SVM](/developer-guide/svm-development).
 :::
 
 ## Crear un cliente
@@ -58,8 +60,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## Transferir SOL
 
-Construye una transferencia sin firmar (sin conexión). El envío se muestra para completar el ejemplo, pero
-no puede tener éxito en las redes públicas mientras el carril de transacciones SVM esté desactivado:
+Construye una transferencia sin firmar (sin conexión). El envío se muestra para completar el ejemplo; no
+puede tener éxito en la mainnet, donde el carril SVM está cerrado:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

@@ -124,7 +124,8 @@ sus firmas pueden falsificarse.
   registrada puede abrir desde el carril nativo una ventana de autorización EVM
   acotada (altura de expiración, máximo de transacciones, valor máximo).
   Consulta [Carteras EVM: ventana de autorización](/qoresign/guides/evm-quantum-ready).
-- Carril SVM: aún no está abierto en la red.
+- Carril SVM: no está cubierto por esta especificación. En la red el carril está cerrado en
+  la mainnet y abierto en la testnet.
 
 ## Vectores de prueba {#test-vectors}
 

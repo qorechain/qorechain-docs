@@ -10,7 +10,7 @@ sidebar_position: 4
 Düğümünüzü doğru genesis dosyası, eşler ve ağ ayarlarıyla yapılandırarak canlı QoreChain Diana test ağına katılın.
 
 :::note
-Bu sayfa **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kapsar. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan bu yana canlıdır (sürüm **v3.2.8**, 18 Kasım 2026'dan beri; test ağı v3.2.9 ile bir sürüm öndedir) ve ayrı genesis, eşler ve bağlantı ayrıntılarını içeren kendine ait **Ana Ağa Bağlanma** sayfasına sahiptir. Test ağı 20 Kasım 2026'dan beri **v3.2.9** sürümünü çalıştırmaktadır, 12 Kasım'dan itibaren v3.2.8'in ardından (6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6 çalıştırıyordu; ana ağ v3.2.6'yı 4 Kasım 2026'da, v3.2.7'yi 12 Kasım 2026'da, v3.2.8'i 18 Kasım 2026'da uyguladı); sürüm manifestosu [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) adresindedir.
+Bu sayfa **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kapsar. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan bu yana canlıdır (sürüm **v3.2.9**, 26 Kasım 2026'dan beri; test ağı v3.2.10 ile bir sürüm öndedir) ve ayrı genesis, eşler ve bağlantı ayrıntılarını içeren kendine ait **Ana Ağa Bağlanma** sayfasına sahiptir. Test ağı, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri **v3.2.10** sürümünü çalıştırmaktadır (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6 çalıştırıyordu; ana ağ v3.2.6'yı 4 Kasım 2026'da, v3.2.7'yi 12 Kasım 2026'da, v3.2.8'i 18 Kasım 2026'da ve v3.2.9'u 26 Kasım 2026'da uyguladı); sürüm manifestosu [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) adresindedir.
 :::
 
 ## Genel Uç Noktalar
@@ -23,7 +23,7 @@ Yalnızca **test ağını sorgulamanız veya işlem yayınlamanız** gerekiyorsa
 | Cosmos REST (LCD) | `https://api-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm-testnet.qore.host` (zincir kimliği `9800`) |
 | EVM WebSocket | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC (salt okunur) | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC (Solana uyumlu) | `https://svm-testnet.qore.host` |
 | Blok gezgini | [explore.qore.network](https://explore.qore.network) (Testnet'e geçiş yapın) |
 
 Test ağı QOR'u [Panel Musluğu](/dashboard/faucet) üzerinden edinilebilir; musluk ayrıca yalnızca test ağına özel [Fest test tokenlerini](/dashboard/faucet#fest-tokens) (fUSD, fETH, fBTC; değersiz) da gönderebilir.
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alır; bu nedenle manifestosunda bir `upgradeHeight` bulunur ve `minCompatible` güncel sürüme eşittir. Şimdi katılan bir düğümün manifestodaki sürüme ihtiyacı vardır. 20 Kasım 2026'dan beri test ağı sürümü v3.2.9'dur (yükseklik 10.424.000, yönetişim önerisi 39; v3.2.8, 12 Kasım'da 9.929.500 yüksekliğinden itibaren çalıştı). Manifesto 22 Kasım 2026'da kontrol edildiğinde hâlâ `version` 3.2.8 gösteriyordu; bu yüzden v3.2.9 için öneri 39'un metninde adı geçen paketi alın (`https://api-testnet.qore.host` üzerinde `GET /cosmos/gov/v1/proposals/39`, plan `info` alanı) ve `lib/` klasörünün tamamını kopyalayın; `version`, `minCompatible`, `upgradeHeight` değerlerini ve paketin adını, boyutunu ve sha256'sını manifestodan okuyun. 12 Kasım 2026'da (v3.2.8) manifesto `version` 3.2.8, `minCompatible` 3.2.8 ve `upgradeHeight` 9929500 gösteriyordu ve ikili dosyası `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi (107.091.599 bayt, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Başvuru için, 7 Kasım 2026'da (v3.2.7) manifesto `version` 3.2.7, `minCompatible` 3.2.7 ve `upgradeHeight` 9594600 gösteriyordu ve ikili dosyası `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` idi (99.472.930 bayt, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; değerleri manifestodan yeniden okuyun ve ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Notu, sürümün kuantum sonrası (post-quantum) çoklu imza, kalibre edilmiş kuantum sonrası doğrulama gas'ı, VM'ler arası iyileştirmeler ve daha güvenilir JSON-RPC blok okumaları içerdiğini söyler. Sistem saatini NTP ile senkronize tutun.
+Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alır; bu nedenle manifestosunda bir `upgradeHeight` bulunur ve `minCompatible` güncel sürüme eşittir. Şimdi katılan bir düğümün manifestodaki sürüme, yani **v3.2.10**'a ihtiyacı vardır. 24 Kasım 2026'dan beri test ağı sürümü v3.2.10'dur (yükseklik 10.654.800, hızlandırılmış test ağı yönetişim önerisi 43; v3.2.9, 20 Kasım'da 10.424.000 yüksekliğinden itibaren çalıştı). 29 Kasım 2026'da okunduğunda manifestoda `version` 3.2.10, `minCompatible` 3.2.10 ve `upgradeHeight` 10654800 vardı ve ikili dosyası `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` idi (111.890.694 bayt, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Paketin `lib/` klasörünün tamamını kopyalayın ve `version`, `minCompatible`, `upgradeHeight` değerlerini ve paketin adını, boyutunu ve sha256'sını manifestodan okuyun. 12 Kasım 2026'da (v3.2.8) manifesto `version` 3.2.8, `minCompatible` 3.2.8 ve `upgradeHeight` 9929500 gösteriyordu ve ikili dosyası `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi (107.091.599 bayt, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Başvuru için, 7 Kasım 2026'da (v3.2.7) manifesto `version` 3.2.7, `minCompatible` 3.2.7 ve `upgradeHeight` 9594600 gösteriyordu ve ikili dosyası `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` idi (99.472.930 bayt, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; değerleri manifestodan yeniden okuyun ve ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Notu, sürümün kuantum sonrası (post-quantum) çoklu imza, kalibre edilmiş kuantum sonrası doğrulama gas'ı, VM'ler arası iyileştirmeler ve daha güvenilir JSON-RPC blok okumaları içerdiğini söyler. Sistem saatini NTP ile senkronize tutun.
 
 **Hâlâ v3.2.7 üzerindeki düğüm.** 9.929.500 yüksekliğinde durur. `qorechaind` dosyasını değiştirin ve v3.2.8 paketinin `lib/` klasörünün tamamını kopyalayın (mevcut kütüphanelerin yanına bir kütüphane ekler), ardından yeniden başlatın: durum korunur ve yeniden senkronizasyon gerekmez.
 
@@ -70,8 +70,9 @@ Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alı
 | v3.2.7 | 9.594.600 | 6 Kasım 2026 (yaklaşık 15:00 UTC) |
 | v3.2.8 | 9.929.500 | 12 Kasım 2026 (yaklaşık 03:35 UTC) |
 | v3.2.9 | 10.424.000 | 20 Kasım 2026 (yaklaşık 08:58 UTC) |
+| v3.2.10 | 10.654.800 | 24 Kasım 2026 (yaklaşık 07:32 UTC) |
 
-Test ağı her sürümü ana ağdan önce alır. Ana ağ v3.2.4'ü 23 Ekim 2026'da 3.742.566 yüksekliğinde, v3.2.5'i 29 Ekim 2026'da 3.906.833 yüksekliğinde (yönetişim önerisi 14), v3.2.6'yı 4 Kasım 2026'da 4.020.000 yüksekliğinde (yönetişim önerisi 15) ve v3.2.7'yi 12 Kasım 2026'da 4.164.600 yüksekliğinde (yönetişim önerisi 16) uyguladı. Ardından ana ağ v3.2.8'i 18 Kasım 2026'da 4.273.000 yüksekliğinde uyguladı (yönetişim önerisi 17); ana ağ 18 Kasım 2026'dan beri v3.2.8'i çalıştırır. Test ağı bir sürüm öndedir: 20 Kasım 2026'dan beri v3.2.9'u çalıştırır (v3.2.8 orada 12 Kasım 2026'dan beri). Manifestolar ayrıdır; bu yüzden ikili dosyayı asla iki ağ arasında kopyalamayın (eklemeler [Sürüm Geçmişi](/appendix/version-history#v329) sayfasında listelenmiştir).
+Test ağı her sürümü ana ağdan önce alır. Ana ağ v3.2.4'ü 23 Ekim 2026'da 3.742.566 yüksekliğinde, v3.2.5'i 29 Ekim 2026'da 3.906.833 yüksekliğinde (yönetişim önerisi 14), v3.2.6'yı 4 Kasım 2026'da 4.020.000 yüksekliğinde (yönetişim önerisi 15), v3.2.7'yi 12 Kasım 2026'da 4.164.600 yüksekliğinde (yönetişim önerisi 16), v3.2.8'i 18 Kasım 2026'da 4.273.000 yüksekliğinde (yönetişim önerisi 17) ve v3.2.9'u 26 Kasım 2026'da 4.420.000 yüksekliğinde (yönetişim önerisi 18) uyguladı. Ana ağ 26 Kasım 2026'dan beri v3.2.9'u çalıştırır. Test ağı bir sürüm öndedir: 24 Kasım 2026'dan beri v3.2.10'u çalıştırır (v3.2.9 orada 20 Kasım 2026'dan itibaren). Manifestolar ayrıdır; bu yüzden ikili dosyayı asla iki ağ arasında kopyalamayın (eklemeler [Sürüm Geçmişi](/appendix/version-history#v3210) sayfasında listelenmiştir).
 
 ---
 
@@ -222,7 +223,7 @@ http://localhost:1317
 | `9090`  | gRPC      | gRPC API — programatik zincir erişimi               |
 | `8545`  | HTTP      | EVM JSON-RPC — Ethereum uyumlu RPC (zincir kimliği `9800`) |
 | `8546`  | WebSocket | EVM WebSocket — gerçek zamanlı EVM olay abonelikleri  |
-| `8899`  | HTTP      | SVM RPC — Solana uyumlu RPC (yalnızca okuma; SVM işlem şeridi devre dışıdır) |
+| `8899`  | HTTP      | SVM RPC: Solana uyumlu RPC (SVM işlem şeridi test ağında açıktır; bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)) |
 | `26660` | HTTP      | Prometheus metrik uç noktası                        |
 
 ---

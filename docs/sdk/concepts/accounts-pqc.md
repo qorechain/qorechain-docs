@@ -89,9 +89,11 @@ three ways:
 | SVM | base58 of the 20 bytes right-padded with 12 zero bytes (32 bytes) |
 
 A deposit to **any** of the three lands in **one** balance, and the one key is
-the signer on every lane (on the EVM lane inside an
-[authorization window](/sdk/guides/evm#evm-window); the SVM transaction lane is
-currently disabled network-wide, so SVM is read-only today):
+the signer on the Native and EVM lanes (on the EVM lane inside an
+[authorization window](/sdk/guides/evm#evm-window)). The SVM lane is closed on
+mainnet, so SVM is read-only there; on the testnet it is open, and a Solana
+(ed25519) key acts for the account only inside an
+[SVM window](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -307,7 +309,7 @@ gaining post-quantum protection. The post-quantum part travels as a
 `PQCHybridSignature` extension on the transaction.
 
 :::caution Hybrid signing is required on the Native path
-Since chain version **v3.2.0** (both mainnet and the testnet run v3.2.8), the network
+Since chain version **v3.2.0** (mainnet runs v3.2.9 and the testnet v3.2.10), the network
 default is `hybrid_signature_mode = required` with
 `allow_classical_fallback = false`. Hybrid signing via `buildHybridTx` /
 `signAndBroadcastHybrid` (pass `rest`), or `signHybridEth` / `EthNativeSigner`

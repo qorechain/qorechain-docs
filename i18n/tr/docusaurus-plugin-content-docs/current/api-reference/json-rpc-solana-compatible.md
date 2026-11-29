@@ -9,8 +9,8 @@ sidebar_position: 4
 
 QoreChain, SVM (Solana Virtual Machine) çalışma zamanı üzerinden Solana ile uyumlu bir JSON-RPC arayüzü sunar ve mevcut Solana araçlarının ve SDK'larının QoreChain ile doğrudan etkileşime girmesini sağlar.
 
-:::caution SVM işlem gönderimi şu anda devre dışı
-Zincir sürümü v3.1.89 (22 Ağustos) itibarıyla, yaşanan bir olayın ardından SVM yürütme hattı **ağ genelinde işlem gönderimi için devre dışı bırakılmıştır** — herhangi bir işlem `code 11, "SVM module is disabled"` hatası döndürür. Bu durum yalnızca genel salt okunur uç noktalarda değil, ağ genelinde geçerlidir. Aşağıdaki tablodaki okuma tipi yöntemler (örn. `getBalance`, `getAccountInfo`) genel uç noktalarda normal şekilde yanıt verir, ancak hat yeniden açılana kadar SVM işlemi gönderen canlı bir entegrasyon denemeyin — bu, çalışma zamanı parametresi değil, derleme zamanında yapılan bir devre dışı bırakmadır, dolayısıyla bir yönetişim oylamasıyla yeniden açılamaz; harici bir denetim onay verene kadar kapalı kalması beklenmektedir.
+:::caution SVM işlemleri: ana ağda kapalı, test ağında açık
+`qorechain-vladi` ana ağında SVM hattı **kapalıdır**: 29 Kasım 2026'da `GET /qorechain/svm/v1/params` `enabled` değerini `false` gösterdi ve bir `x/svm` işlemi, kendi düğümünüz üzerinden gönderilse bile `code 11, "SVM module is disabled"` ile reddedilir. Aşağıdaki tablodaki okuma tipi yöntemler (örn. `getBalance`, `getAccountInfo`) genel uç noktalarda yanıt verir. `qorechain-diana` test ağında hat **açıktır** (`enabled` `true`, aynı tarih). v3.2.9 ve sonraki sürümlerle, `sendTransaction` dahil, Solana işlemlerinin nasıl gönderileceği [Test Ağında SVM](/developer-guide/svm-testnet-v329) sayfasında anlatılır.
 :::
 
 ## Bağlantı
@@ -19,9 +19,9 @@ Zincir sürümü v3.1.89 (22 Ağustos) itibarıyla, yaşanan bir olayın ardınd
 | --------- | ------------------------- |
 | HTTP (kendi düğümünüz) | `http://127.0.0.1:8899`   |
 | HTTPS (genel, mainnet, salt okunur) | `https://svm.qore.host` |
-| HTTPS (genel, testnet, salt okunur) | `https://svm-testnet.qore.host` |
+| HTTPS (genel, testnet) | `https://svm-testnet.qore.host` |
 
-JSON-RPC sunucusu **`qorechaind start` tarafından başlatılır** ve **varsayılan olarak etkindir**, `127.0.0.1:8899` üzerinde dinler. `app.toml` içindeki bir `[svm-rpc]` bölümü (`enable` + `address`) üzerinden yapılandırılır. Yeni başlatılan bir düğüm bu arayüzü zaten sunar — ek bir süreç gerekmez. Genel uç noktalar **salt okunurdur** (işlem gönderimi uçta devre dışı bırakılmıştır).
+JSON-RPC sunucusu **`qorechaind start` tarafından başlatılır** ve **varsayılan olarak etkindir**, `127.0.0.1:8899` üzerinde dinler. `app.toml` içindeki bir `[svm-rpc]` bölümü (`enable` + `address`) üzerinden yapılandırılır. Yeni başlatılan bir düğüm bu arayüzü zaten sunar — ek bir süreç gerekmez. Genel ana ağ uç noktası **salt okunurdur**.
 
 :::note
 Zincir sürümü **v3.1.82** itibarıyla, SVM arayüzü hesabın **yerel QOR bakiyesini** — Cosmos ve EVM arayüzlerinde görülenle aynı birleşik fonları — **lamport** cinsinden (9 ondalık; **1 uqor = 1,000 lamport**) sunar. Bkz. [SVM Arayüzünde Yerel QOR](/developer-guide/svm-development#native-qor).
@@ -49,7 +49,7 @@ Zincir sürümü **v3.1.82** itibarıyla, SVM arayüzü hesabın **yerel QOR bak
 | `getTokenAccountsByOwner`           | `owner`, filtre          | Bir sahibin token hesaplarını döndürür                           |
 | `getTokenAccountsByDelegate`        | `delegate`, filtre       | Bir delegenin token hesaplarını döndürür                          |
 
-`getEpochInfo` gibi bu listenin dışındaki yöntemler `-32601 method not found` döndürür (`https://svm.qore.host` ve `https://svm-testnet.qore.host` üzerinde denetlendi, 23 Ekim 2026; `getEpochInfo` test ağında 7 Kasım 2026'da yeniden denetlendi). **Test ağı, v3.2.7:** `getGenesisHash` yanıtlanır (7 Kasım 2026'da `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` döndürdü) ve `getVersion` ayrıca `qorechain-chain-id`, `qorechain-cluster` (Wallet Standard zincir kimliği, `solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `qorechain-genesis-hash` bildirir. Aynı kimlik REST üzerinden `GET /qorechain/svm/v1/cluster_info` adresinde de sunulur (bkz. [REST / gRPC Uç Noktaları](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Ana ağda (v3.2.6) `getGenesisHash` hâlâ `-32601` yanıtı verir ve `getVersion` yalnızca `solana-core` ve `feature-set` içerir (7 Kasım 2026'da denetlendi). SVM kapalı kalır: bu kimlik bir cüzdanın kümeyi tanımasını sağlar, işlemleri etkinleştirmez. v3.2.2'den itibaren RPC ve gRPC sorgularındaki base58 adresleri kanonik olmalı ve uzunluk bakımından sınırlı olmalıdır; hatalı biçimli bir adres reddedilir. `getTransaction` kabul edilir ancak şu anda `result` alanı olmayan bir zarfla yanıt verir, bu yüzden ona güvenmeyin. `getSlot` tarafından bildirilen slot, zincirin blok yüksekliğini takip eder.
+Bu tablo ve aşağıdaki kontroller v3.2.9 sürümünden öncedir; test ağındaki işlem yöntemleri için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329). Bu kontrollerde `getEpochInfo` gibi bu listenin dışındaki yöntemler `-32601 method not found` döndürdü (`https://svm.qore.host` ve `https://svm-testnet.qore.host` üzerinde denetlendi, 23 Ekim 2026; `getEpochInfo` test ağında 7 Kasım 2026'da yeniden denetlendi). **Test ağı, v3.2.7:** `getGenesisHash` yanıtlanır (7 Kasım 2026'da `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` döndürdü) ve `getVersion` ayrıca `qorechain-chain-id`, `qorechain-cluster` (Wallet Standard zincir kimliği, `solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `qorechain-genesis-hash` bildirir. Aynı kimlik REST üzerinden `GET /qorechain/svm/v1/cluster_info` adresinde de sunulur (bkz. [REST / gRPC Uç Noktaları](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Ana ağda (v3.2.6) `getGenesisHash` hâlâ `-32601` yanıtı verir ve `getVersion` yalnızca `solana-core` ve `feature-set` içerir (7 Kasım 2026'da denetlendi). Ana ağda SVM hattı kapalı kalır: orada bu kimlik bir cüzdanın kümeyi tanımasını sağlar, işlemleri etkinleştirmez. v3.2.2'den itibaren RPC ve gRPC sorgularındaki base58 adresleri kanonik olmalı ve uzunluk bakımından sınırlı olmalıdır; hatalı biçimli bir adres reddedilir. `getTransaction` kabul edilir ancak şu anda `result` alanı olmayan bir zarfla yanıt verir, bu yüzden ona güvenmeyin. `getSlot` tarafından bildirilen slot, zincirin blok yüksekliğini takip eder.
 
 ---
 
@@ -211,6 +211,6 @@ if (accountInfo) {
 ## Notlar
 
 - **Adres biçimi**: SVM hesapları, yerel Cosmos SDK modüllerinin kullandığı `qor1` Bech32 önekinin aksine, base58 kodlu genel anahtarlar (standart Solana biçimi) kullanır.
-- **VM'ler Arası Köprüleme**: Varlıkları EVM ve SVM çalışma zamanları arasında taşımak için VM'ler Arası modülünü (`x/crossvm`) kullanın. `crossvm call` sözdizimi için [İşlem Komutları](/cli-reference/transaction-commands#crossvm) sayfasına bakın. SVM hattı devre dışıdır ve `MsgCrossVMCall` ana ağda kapalıdır; dolayısıyla bu bilgi bugün yalnızca referans niteliğindedir.
+- **VM'ler Arası Çağrılar**: Çalışma zamanları arasındaki çağrılar `x/crossvm` modülünden geçer ve yalnızca bazı yönlerde mevcuttur; bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what). SVM'ye yönelik native bir `MsgCrossVMCall` fon taşıyamaz. `crossvm call` sözdizimi için [İşlem Komutları](/cli-reference/transaction-commands#crossvm) sayfasına bakın. Ana ağda SVM hattı kapalıdır ve `MsgCrossVMCall` kapatılmıştır; dolayısıyla orada hiçbir VM'ler arası çağrı yapılamaz.
 - **Program dağıtımı**: BPF programlarını CLI üzerinden (`qorechaind tx svm deploy-program`) veya programatik olarak SVM çalışma zamanı aracılığıyla dağıtın.
 - **Hesaplama bütçesi**: SVM çalışma zamanı, varsayılan olarak işlem başına 1,400,000 hesaplama birimlik bir hesaplama bütçesi uygular. Bu, modül parametreleri aracılığıyla yapılandırılabilir.

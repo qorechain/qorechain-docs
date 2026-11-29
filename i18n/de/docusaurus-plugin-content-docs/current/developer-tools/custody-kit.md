@@ -20,7 +20,7 @@ Es richtet sich an Verwahrer, Börsen, Zahlungsdienstleister und Wallet-Backends
 - **Prüfung beider Signaturen vor dem Senden.** `verifyTx` prüft die secp256k1-Signatur über das `SignDoc`, die ML-DSA-87-Schicht gegen einen von Ihnen übergebenen Schlüssel und ob der öffentliche Schlüssel in der Transaktion der erwartete ist. Es liefert `{ valid, classical, signerKey, pq }` und wirft nur bei fehlerhafter Eingabe, nie bei einer ungültigen Signatur. Ein zweiter Prozess kann es für jede signierte Auszahlung ausführen, bevor irgendetwas gesendet wird.
 - **Einzahlungsentscheidungen mit Begründung.** `extractDeposits` liefert jede eingehende Überweisung einer Transaktion mit einem Flag `creditable` und einem `reason` (`evm_failed`, `fee_refund`, `unsupported_message` oder `null`). Es erfasst den Fall, der EVM-Integratoren überrascht: Eine fehlgeschlagene EVM-Ausführung meldet auf nativer Ebene trotzdem den Ergebniscode 0.
 - **Ein Query-Builder, der zum Node passt.** `buildDepositQuery` erzeugt den exakten prozentkodierten REST-Pfad für eingehende Überweisungen an eine Adresse (Limit 1 bis 100, Höhengrenzen, aufsteigende Reihenfolge) und wandelt `0x`-Eingaben in die Form `qor1` um.
-- **Anleitung pro Lane.** Der Leitfaden behandelt die native Lane, die EVM-Lane mit ihren Autorisierungsfenstern und stellt klar, dass die SVM-Lane für Transaktionen nicht offen ist, sodass darauf kein Einzahlungs- oder Auszahlungsablauf gebaut werden sollte.
+- **Anleitung pro Lane.** Der Leitfaden behandelt die native Lane, die EVM-Lane mit ihren Autorisierungsfenstern und stellt klar, dass die SVM-Lane für Transaktionen nicht offen ist, sodass darauf kein Einzahlungs- oder Auszahlungsablauf gebaut werden sollte. In den Netzwerken ist die Lane im Mainnet geschlossen; im Testnet ist sie offen.
 
 ## Anwendungsfälle {#use-cases}
 
@@ -61,7 +61,7 @@ Das Kit implementiert kein Signaturverfahren. Die Verifikation von ML-DSA-87 und
 |---|---|---|
 | Native (Cosmos SDK) | secp256k1 `SIGN_MODE_DIRECT` plus eine ML-DSA-87-Schicht (FIPS 204). Ein Konto mit registriertem Schlüssel hat keinen klassischen Pfad; ein Konto ohne Schlüssel kann nur klassisch senden, um seinen Schlüssel zu registrieren (oder um zu unjailen). | offen |
 | EVM | Gewöhnliche Ethereum-Transaktionen mit secp256k1 (EIP-155 und EIP-1559), zugelassen für einen Absender mit registriertem ML-DSA-87-Schlüssel und einem aktiven Autorisierungsfenster, das durch eine hybride Transaktion der nativen Lane geöffnet wird: eine ML-DSA-87-Signatur pro Fenster. | offen |
-| SVM | Nicht anwendbar | für Transaktionen nicht offen |
+| SVM | Nicht anwendbar | vom Kit nicht abgedeckt; im Mainnet geschlossen, im Testnet offen |
 
 ### Hybride Transaktionen der nativen Lane {#hybrid}
 
@@ -95,7 +95,6 @@ Das Kit implementiert kein Signaturverfahren. Die Verifikation von ML-DSA-87 und
 - Ein Fenster wird mit `/qorechain.pqc.v1.MsgOpenEVMWindow` geöffnet (`blocks` 1 bis 17.280, `max_txs` 1 bis 1.000, `max_value` in `uqor` als Wert plus maximale Gebühr, optional `native_only`, optional `allowed_targets` mit bis zu 16 Adressen) und mit `MsgCloseEVMWindow` geschlossen. Den Zustand liefert `GET /qorechain/pqc/v1/evm_window/{address}`.
 - Das Öffnen eines Fensters ersetzt ein bestehendes Fenster und erhöht die Sequenz des Kontos, die zugleich seine EVM-Nonce ist: Öffnen Sie das Fenster, lesen Sie dann die Nonce.
 - `eth_call` und `eth_estimateGas` brauchen kein Fenster.
-- Die Decoder des Kits (ab 0.1.1) akzeptieren die EVM-Fensterfelder 5 bis 9 der Fensternachrichten, sodass eine Transaktion, die ein Fenster mit den Feldern von v3.2.8 öffnet, dekodiert wird.
 - Die Decoder des Kits (ab 0.1.1) akzeptieren die EVM-Fensterfelder 5 bis 9 der Fensternachrichten, sodass eine Transaktion, die ein Fenster mit den Feldern von v3.2.8 öffnet, dekodiert wird.
 
 ## So verwenden Sie es {#how-to-use}
@@ -273,12 +272,12 @@ Verzweigen Sie auf Codespace und Code zusammen und bewahren Sie das Roh-Log auf.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Node-Release | v3.2.8 (angewendet am 18. November 2026; v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober) | v3.2.9 (angewendet am 20. November; v3.2.8 am 12. November, v3.2.7 am 6. November, v3.2.6 am 27. Oktober, v3.2.5 am 26. Oktober) |
+| Node-Release | v3.2.9 (angewendet am 26. November 2026; v3.2.8 am 18. November, v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober) | v3.2.10 (angewendet am 24. November; v3.2.9 am 20. November, v3.2.8 am 12. November, v3.2.7 am 6. November, v3.2.6 am 27. Oktober, v3.2.5 am 26. Oktober) |
 
 - Die Denomination ist `uqor` (1 QOR = 10^6 uqor; auf der EVM-Lane 1 uqor = 10^12 wei). Der Mindest-Gaspreis beträgt 0,1 uqor, die Unbonding-Frist 21 Tage und das Memo-Limit 256 Zeichen. Diese Werte wurden am 27. Oktober 2026 aus beiden Netzwerken gelesen (das Mainnet am 4. November 2026 erneut gelesen: Unbonding 1.814.400 Sekunden, Mindest-Gaspreis 0,1 uqor, Memo-Limit 256 Zeichen) und können sich per Governance ändern, lesen Sie sie in der Produktion daher von der Chain.
 - Einzahlungen brauchen weder Schlüssel noch Registrierung. Zum Senden ist pro Hot-Adresse ein registrierter ML-DSA-87-Schlüssel nötig.
 - Betreiben Sie für die Produktion eigene Full Nodes. Die öffentlichen Endpunkte sind ratenbegrenzt und für die Entwicklung gedacht. Bekommt ein Skript `403 Forbidden`, setzen Sie einen expliziten `User-Agent`-Header. Siehe [Einen Node betreiben](/developer-guide/running-a-node) und [Mit dem Mainnet verbinden](/getting-started/connecting-to-mainnet).
-- Das Testnet erhält jedes Node-Release vor dem Mainnet. Schalten Sie die Gas-Regeln durch Prüfen des angewendeten Upgrades um, nicht nach Datum (beide Netzwerke haben v3.2.5 bis v3.2.8 angewendet; das Testnet auch v3.2.8 und v3.2.9).
+- Das Testnet erhält jedes Node-Release vor dem Mainnet. Schalten Sie die Gas-Regeln durch Prüfen des angewendeten Upgrades um, nicht nach Datum (beide Netzwerke haben v3.2.5 bis v3.2.9 angewendet; das Testnet auch v3.2.10).
 - Test-Token im Testnet (Bank-Denoms der Form `erc20:0x...`, ein IBC-Token) gibt es im Mainnet nicht. Schreiben Sie in beiden Netzwerken `uqor` gut.
 - Test-QOR im Testnet kommt vom Faucet des QoreChain-Dashboards und hat keinen Wert. Siehe [Mit dem Testnet verbinden](/getting-started/connecting-to-testnet).
 
@@ -314,7 +313,7 @@ Lizenz Apache-2.0. Maintainer: QoreChain Association.
 - `validateAddress` akzeptiert 20-Byte-Adressen. Längere Modul- und Contract-Kontoadressen werden abgelehnt, wie es für Einzahlungs- und Auszahlungsadressen sein sollte.
 - `extractDeposits` schreibt `MsgSend`, `MsgMultiSend` und erfolgreiche `MsgEthereumTx` automatisch gut. Andere Nachrichten (Belohnungsauszahlungen, Contract-Aufrufe, IBC-Transfers) werden zur Prüfung zurückgegeben, nicht gutgeschrieben.
 - `verifyTx` verifiziert Transaktionen mit einem einzigen Signierer.
-- Die SVM-Lane ist für Transaktionen nicht offen. Bauen Sie darauf keine Einzahlungs- oder Auszahlungsabläufe.
+- Das Kit deckt die SVM-Lane nicht ab; sie ist im Mainnet geschlossen und im Testnet offen. Bauen Sie darauf keine Einzahlungs- oder Auszahlungsabläufe.
 - Der eigene Code des Kits ist Beispielcode in Version 0.1.1. Funktionsnamen und Signaturen können sich zwischen Versionen ändern, und der Tag des Go-Moduls sagt keine stabile API zu.
 - Beim Schreiben dieser Seite wurden nur die Go-Beispiele und die Go-Testsuite ausgeführt. Die Live-Prüfungen und die Vektorprüfungen in den anderen vier Sprachen wurden nicht erneut ausgeführt.
 - Das Python-README des Repositorys kann noch sagen, dass `verify_tx` einen Importfehler auslöst, bis `qorechain-qoresign` 0.1.1 auf PyPI liegt. Diese Version ist veröffentlicht, der Hinweis ist also veraltet.

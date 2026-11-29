@@ -20,7 +20,7 @@ Il custody kit di QoreChain è una guida scritta all'integrazione, un insieme di
 - **Controllo di entrambe le firme prima della trasmissione.** `verifyTx` controlla la firma secp256k1 sul `SignDoc`, il livello ML-DSA-87 rispetto a una chiave che gli passi, e se la chiave pubblica contenuta nella transazione è quella che ti aspetti. Restituisce `{ valid, classical, signerKey, pq }` e genera un errore solo su input malformato, mai su una firma errata. Un secondo processo può eseguirlo su ogni prelievo firmato prima che venga inviato qualsiasi cosa.
 - **Decisioni sui depositi con un motivo.** `extractDeposits` restituisce ogni trasferimento in ingresso di una transazione con un flag `creditable` e un `reason` (`evm_failed`, `fee_refund`, `unsupported_message` oppure `null`). Intercetta il caso che sorprende chi integra l'EVM: un'esecuzione EVM fallita riporta comunque il codice di risultato 0 a livello nativo.
 - **Un costruttore di query che corrisponde al nodo.** `buildDepositQuery` produce l'esatto percorso REST con codifica percentuale per i trasferimenti in ingresso verso un indirizzo (limite da 1 a 100, limiti di altezza, ordine crescente), e converte l'input `0x` nella forma `qor1`.
-- **Indicazioni scritte per ogni rail.** La guida copre il rail Native, il rail EVM con le sue finestre di autorizzazione, e afferma che il rail SVM non è aperto alle transazioni, quindi nessun flusso di deposito o prelievo va costruito su di esso.
+- **Indicazioni scritte per ogni rail.** La guida copre il rail Native, il rail EVM con le sue finestre di autorizzazione, e afferma che il rail SVM non è aperto alle transazioni, quindi nessun flusso di deposito o prelievo va costruito su di esso. Sulle reti il rail è chiuso sulla mainnet; è aperto sulla testnet.
 
 ## Casi d'uso {#use-cases}
 
@@ -61,7 +61,7 @@ Il kit non implementa alcuno schema di firma. La verifica ML-DSA-87 e secp256k1 
 |---|---|---|
 | Native (Cosmos SDK) | secp256k1 `SIGN_MODE_DIRECT` più un livello ML-DSA-87 (FIPS 204). Un account con una chiave registrata non ha un percorso classico; un account senza chiave può inviare in modo classico solo per registrare la propria chiave (o per fare unjail). | aperto |
 | EVM | Normali transazioni Ethereum secp256k1 (EIP-155 ed EIP-1559), ammesse per un mittente con una chiave ML-DSA-87 registrata e una finestra di autorizzazione attiva, aperta da una transazione ibrida sul rail Native: una firma ML-DSA-87 per finestra. | aperto |
-| SVM | Non applicabile | non aperto alle transazioni |
+| SVM | Non applicabile | non coperto dal kit; chiuso sulla mainnet, aperto sulla testnet |
 
 ### Transazioni ibride sul rail Native {#hybrid}
 
@@ -272,12 +272,12 @@ Distingui in base a codespace e codice insieme, e conserva il log grezzo.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Release del nodo | v3.2.8 (applicata il 18 novembre 2026; la v3.2.7 il 12 novembre, la v3.2.6 il 4 novembre, la v3.2.5 il 29 ottobre) | v3.2.9 (applicata il 20 novembre; la v3.2.8 il 12 novembre, la v3.2.7 il 6 novembre, la v3.2.6 il 27 ottobre, la v3.2.5 il 26 ottobre) |
+| Release del nodo | v3.2.9 (applicata il 26 novembre 2026; la v3.2.8 il 18 novembre, la v3.2.7 il 12 novembre, la v3.2.6 il 4 novembre, la v3.2.5 il 29 ottobre) | v3.2.10 (applicata il 24 novembre; la v3.2.9 il 20 novembre, la v3.2.8 il 12 novembre, la v3.2.7 il 6 novembre, la v3.2.6 il 27 ottobre, la v3.2.5 il 26 ottobre) |
 
 - La denominazione è `uqor` (1 QOR = 10^6 uqor; sul rail EVM 1 uqor = 10^12 wei). Il gas price minimo è 0.1 uqor, il periodo di unbonding è di 21 giorni e il limite del memo è di 256 caratteri. Questi valori sono stati letti da entrambe le reti il 27 ottobre 2026 (mainnet riletta il 4 novembre 2026: unbonding 1.814.400 secondi, gas price minimo 0.1 uqor, limite del memo 256 caratteri) e possono cambiare per governance, quindi in produzione leggili dalla chain.
 - I depositi non richiedono né chiavi né registrazione. Inviare richiede una chiave ML-DSA-87 registrata per ogni indirizzo hot.
 - Esegui i tuoi full node per la produzione. Gli endpoint pubblici hanno limiti di frequenza e sono pensati per lo sviluppo. Se uno script riceve `403 Forbidden`, imposta un header `User-Agent` esplicito. Vedi [eseguire un nodo](/developer-guide/running-a-node) e [connettersi alla mainnet](/getting-started/connecting-to-mainnet).
-- La testnet riceve ogni release del nodo prima della mainnet. Cambia le regole del gas controllando l'upgrade applicato, non la data (entrambe le reti hanno applicato dalla v3.2.5 alla v3.2.8; la testnet anche la v3.2.8 e la v3.2.9).
+- La testnet riceve ogni release del nodo prima della mainnet. Cambia le regole del gas controllando l'upgrade applicato, non la data (entrambe le reti hanno applicato dalla v3.2.5 alla v3.2.9; la testnet anche la v3.2.10).
 - I token di test sulla testnet (denom bank della forma `erc20:0x...`, un token IBC) non esistono sulla mainnet. Accredita `uqor` su entrambe le reti.
 - I QOR di testnet provengono dal faucet della dashboard di QoreChain e non hanno alcun valore. Vedi [connettersi alla testnet](/getting-started/connecting-to-testnet).
 
@@ -313,7 +313,7 @@ Licenza Apache-2.0. Manutentore: QoreChain Association.
 - `validateAddress` accetta indirizzi di 20 byte. Gli indirizzi più lunghi di account di moduli e di contratti vengono rifiutati, come è giusto per gli indirizzi di deposito e di pagamento.
 - `extractDeposits` accredita automaticamente `MsgSend`, `MsgMultiSend` e `MsgEthereumTx` riusciti. Gli altri messaggi (prelievi di ricompense, chiamate a contratti, trasferimenti IBC) vengono restituiti per revisione, non accreditati.
 - `verifyTx` verifica transazioni con un solo firmatario.
-- Il rail SVM non è aperto alle transazioni. Non costruire flussi di deposito o prelievo su di esso.
+- Il kit non copre il rail SVM, che è chiuso sulla mainnet e aperto sulla testnet. Non costruire flussi di deposito o prelievo su di esso.
 - Il codice del kit è codice di esempio alla 0.1.1. I nomi e le firme delle funzioni possono cambiare tra le versioni, e il tag del modulo Go non promette un'API stabile.
 - Quando questa pagina è stata scritta sono stati eseguiti solo gli esempi Go e la suite di test. I controlli live e i controlli sui vettori negli altri quattro linguaggi non sono stati rieseguiti.
 - Il README Python del repository potrebbe ancora dire che `verify_tx` genera un errore di import finché `qorechain-qoresign` 0.1.1 non è su PyPI. Quella versione è pubblicata, quindi la nota è obsoleta.

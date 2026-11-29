@@ -124,7 +124,8 @@ rifiutata, perché le sue firme possono essere falsificate.
   registrata può aprire dalla corsia Native una finestra di autorizzazione EVM
   limitata (altezza di scadenza, numero massimo di transazioni, valore massimo).
   Vedi [Wallet EVM: finestra di autorizzazione](/qoresign/guides/evm-quantum-ready).
-- Corsia SVM: non ancora aperta sulla rete.
+- Corsia SVM: non coperta da questa specifica. Sulla rete la corsia è chiusa sulla
+  mainnet e aperta sulla testnet.
 
 ## Vettori di test {#test-vectors}
 

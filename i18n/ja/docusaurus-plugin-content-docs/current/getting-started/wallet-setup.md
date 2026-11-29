@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChainは、ネイティブ、EVM、SVMの各実行環境にわたって複数のウォレットタイプをサポートしています。ご自身のユースケースに合ったウォレットを選択してください。
 
 :::note
-以下の値は、**`qorechain-vladi`**メインネット（EVMチェーンID **9801**、2026年6月7日から稼働、2026年11月12日からリリースv3.2.8）と**`qorechain-diana`**テストネット（EVMチェーンID **9800**、2026年11月20日からリリースv3.2.9、その前は11月12日からv3.2.8）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
+以下の値は、<strong>`qorechain-vladi`</strong>メインネット（EVMチェーンID **9801**、2026年6月7日から稼働、2026年11月26日からリリースv3.2.9）と<strong>`qorechain-diana`</strong>テストネット（EVMチェーンID **9800**、2026年11月24日からリリースv3.2.10、その前は11月20日からv3.2.9）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
 :::
 
 ## QoreX（推奨） {#qorex}
@@ -117,8 +117,8 @@ dApp内でQoreChainアカウントから支払いを行う際にルート鍵を�
 
 ## Solanaウォレット（SVM）
 
-:::caution SVMトランザクション送信は現在無効です
-SVM実行レーンは、**現在ネットワーク全体でトランザクション送信が無効化されています** — 現時点ではQoreChainに対してSolana互換ウォレット経由でトランザクションを送信しないでください。残高やスロットの読み取りは引き続き機能する場合があります。現在の状況については[SVM開発](/developer-guide/svm-development)を参照してください。
+:::caution SVM トランザクション: メインネットでは閉鎖、テストネットでは開放
+SVM実行レーンは**メインネットでは閉鎖されています**。そのため、`qorechain-vladi`に対してSolana互換ウォレット経由でトランザクションを送信しないでください。残高やスロットの読み取りは機能します。このレーンは**テストネットでは開放されています**。そこでSolana形式のトランザクションを送信する方法は、[テストネットの SVM](/developer-guide/svm-testnet-v329)で説明しています。現在の状況については[SVM開発](/developer-guide/svm-development)を参照してください。
 :::
 
 QoreChainのSVM実行環境は標準的なSolanaツールと互換性があり、アカウントの**ネイティブQOR残高はSVMインターフェース上で直接確認できます**（lamports単位、9桁の小数；1 uqor = 1,000 lamports）。任意のSolana互換ウォレットまたはライブラリを接続できます。
@@ -128,13 +128,13 @@ QoreChainのSVM実行環境は標準的なSolanaツールと互換性があり�
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-公開されているSVMエンドポイントは**読み取り専用**です。トランザクションの送信には自分自身のノードが必要です。詳細は[SVM開発](/developer-guide/svm-development)を参照してください。
+公開されているメインネットのSVMエンドポイントは**読み取り専用**です。テストネットでのSVMトランザクションについては、[テストネットの SVM](/developer-guide/svm-testnet-v329)と[SVM開発](/developer-guide/svm-development)を参照してください。
 
 ## PQC対応ウォレット（Cosmosパスで必須）
 

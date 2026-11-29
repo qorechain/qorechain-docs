@@ -109,7 +109,7 @@ Citit de pe endpoint-urile publice pe 27 octombrie 2026 (ghidul SDK `evm-differe
 - **Comportament diferit.** `eth_getProof` funcționează, dar returnează dovezile IAVL ale lanțului, nu dovezi Merkle-Patricia. `eth_getLogs` acoperă cel mult 10.000 de blocuri per interogare. `eth_subscribe` funcționează doar prin WebSocket. `eth_accounts`, `eth_sign` și `eth_sendTransaction` sunt refuzate deoarece nodul nu deține conturi: semnați local și folosiți `eth_sendRawTransaction`. `txpool_content` este refuzat pe endpoint-urile publice; `txpool_status` funcționează. `web3_clientVersion` nu este o metodă de încredere pentru a detecta nodul.
 - **Solduri.** `eth_getBalance` returnează soldul bancar în uqor înmulțit cu 10^12 plus eventualul rest sub-uqor.
 - **Precompile-uri.** Precompile-urile standard Ethereum răspund ca de obicei. `pqcVerify` (`0x0A01`) și `pqcKeyStatus` (`0x0A02`) sunt **active doar pe testnet**; niciunul nu este activ pe mainnet, iar activarea lor ar necesita o decizie de guvernanță, fără dată. Testnet-ul listează și `0x0C01` (`rlConsensusParams`). Un apel către un precompile inactiv returnează date goale în loc să anuleze tranzacția, deci citiți `active_static_precompiles` la `/cosmos/evm/vm/v1/params` înainte de a vă baza pe unul. Vezi [Precompile-uri EVM](/developer-guide/evm-precompiles#network-status).
-- **Unelte.** QoreChain nu este încă în `viem/chains`: importați lanțurile din `@qorechain/evm`. Sourcify nu listează încă ID-urile de lanț 9800 sau 9801. Lane-ul SVM nu este deschis.
+- **Unelte.** QoreChain nu este încă în `viem/chains`: importați lanțurile din `@qorechain/evm`. Sourcify nu listează încă ID-urile de lanț 9800 sau 9801. Lane-ul SVM este închis pe mainnet și deschis pe testnet.
 
 ## Cum se folosește {#how-to-use}
 

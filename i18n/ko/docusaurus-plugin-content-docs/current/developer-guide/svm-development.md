@@ -10,13 +10,13 @@ sidebar_position: 4
 QoreChain에는 **Solana Virtual Machine(SVM)** 실행 환경이 포함되어 있어, 개발자가 익숙한 Solana 툴링을 사용해 SBF/BPF 프로그램을 배포하고 실행할 수 있습니다. SVM 모듈은 **8899번 포트**에서 Solana 호환 JSON-RPC 인터페이스를 노출하며, 이는 `qorechaind start`가 자동으로 실행합니다(아래 [JSON-RPC 서버](#json-rpc-server) 참고).
 
 :::note
-아래 명령은 2026년 6월 7일부터 가동 중이며 노드 릴리스 **v3.2.8**을 2026년 11월 18일부터 실행하는(거버넌스 제안 17, 높이 4,273,000. v3.2.7은 2026년 11월 12일부터, v3.2.6은 2026년 11월 4일부터, v3.2.5는 2026년 10월 29일부터, v3.2.4는 2026년 10월 23일부터) **`qorechain-vladi`** 메인넷을 기준으로 합니다. v3.2.9를 실행하는(2026년 11월 20일부터. 11월 12일부터 v3.2.8, 2026년 10월 19일부터 v3.2.4) 테스트넷의 경우 `--chain-id qorechain-diana`로 대체하세요. **SVM 트랜잭션은 테스트넷에서 열려 있고**(거버넌스 제안 37) **메인넷에서는 꺼져 있으므로**, 이 페이지의 `tx svm` 명령은 테스트넷에서만 성공할 수 있습니다. 테스트넷 전체 안내는 [테스트넷의 SVM (v3.2.9)](/developer-guide/svm-testnet-v329)을 참조하세요.
+아래 명령은 2026년 6월 7일부터 가동 중이며 노드 릴리스 **v3.2.9**를 2026년 11월 26일부터 실행하는(거버넌스 제안 18, 높이 4,420,000. v3.2.8은 2026년 11월 18일부터, v3.2.7은 2026년 11월 12일부터, v3.2.6은 2026년 11월 4일부터, v3.2.5는 2026년 10월 29일부터, v3.2.4는 2026년 10월 23일부터) **`qorechain-vladi`** 메인넷을 기준으로 합니다. v3.2.10을 실행하는(2026년 11월 24일부터. 11월 20일부터 v3.2.9, 11월 12일부터 v3.2.8, 2026년 10월 19일부터 v3.2.4) 테스트넷의 경우 `--chain-id qorechain-diana`로 대체하세요. **SVM 트랜잭션은 테스트넷에서 열려 있고**(거버넌스 제안 37) **메인넷에서는 꺼져 있으므로**, 이 페이지의 `tx svm` 명령은 테스트넷에서만 성공할 수 있습니다. 테스트넷 전체 안내는 [테스트넷의 SVM (v3.2.9)](/developer-guide/svm-testnet-v329)을 참조하세요.
 :::
 
 ---
 
-:::note SVM 레인 상태 (2026년 11월 22일 확인)
-**`qorechain-diana`** 테스트넷에서는 거버넌스 제안 37(2026년 11월 12일) 이후 SVM 레인이 **열려** 있으며, 릴리스 v3.2.9는 Solana 와이어 트랜잭션과 SVM 윈도우를 추가합니다. [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참조하세요. **`qorechain-vladi`** 메인넷에서는 레인이 **꺼져** 있으며, 그곳으로 보내는 모든 `x/svm` 트랜잭션은 `code 11, "SVM module is disabled"`를 반환합니다. 구축하기 전에 `GET /qorechain/svm/v1/params`를 읽고 `enabled`를 확인하세요.
+:::note SVM 레인 상태
+**`qorechain-diana`** 테스트넷에서는 거버넌스 제안 37(2026년 11월 12일) 이후 SVM 레인이 **열려** 있으며, 릴리스 v3.2.9에서 Solana 와이어 트랜잭션과 SVM 윈도우가 추가되었습니다. [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참조하세요. **`qorechain-vladi`** 메인넷에서는 레인이 **꺼져** 있으며, 그곳으로 보내는 모든 `x/svm` 트랜잭션은 `code 11, "SVM module is disabled"`를 반환합니다. 구축하기 전에 `GET /qorechain/svm/v1/params`를 읽고 `enabled`를 확인하세요.
 :::
 
 ## 개요
@@ -45,9 +45,9 @@ QoreChain에는 **Solana Virtual Machine(SVM)** 실행 환경이 포함되어 �
 * **System Program 전송은 네이티브 QOR을 이동시킵니다** — Solana 방식의 전송 명령어는 Cosmos `MsgSend`나 EVM 전송과 동일한 자금을 이동시킵니다.
 * **SVM 주소 형식** — 계정의 SVM 주소는 20바이트 계정 바이트를 32바이트로 오른쪽 패딩한 뒤 base58로 인코딩한 것입니다. 세 가지 주소 형식(`qor1...`, `0x...`, base58) 모두 동일한 계정을 가리킵니다.
 
-**릴리스 v3.2.8(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터).** 이 업그레이드는 `qorechain-diana`에서 SVM 레인을 닫습니다. 거버넌스 투표로 다시 열기 전까지 SVM 쓰기는 실패하고, `MsgRegisterSVMPQCKey`는 거부되며, SVM JSON-RPC는 공개 체인 ID에서 쓰기 메서드를 거부합니다(테스트넷에는 거버넌스로 제어하는 스위치가 있습니다). 메인넷에서는 레인이 꺼진 상태로 유지됩니다(2026년 11월 19일 확인: `enabled` `false`). 클라이언트는 SVM 동작을 제공하기 전에 SVM 모듈 파라미터(`enabled`)에서 레인 상태를 읽어야 합니다.
+**릴리스 v3.2.8(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터).** 이 업그레이드는 거버넌스 제안 37이 레인을 다시 열 때까지 `qorechain-diana`의 SVM 레인을 닫았습니다(SVM 쓰기가 실패했고, `MsgRegisterSVMPQCKey`가 거부되었으며, SVM JSON-RPC는 공개 체인 ID에서 쓰기 메서드를 거부했습니다). 메인넷에서는 레인이 꺼져 있습니다(`enabled` `false`, 2026년 11월 29일 확인). 클라이언트는 SVM 동작을 제공하기 전에 SVM 모듈 파라미터(`enabled`)에서 레인 상태를 읽어야 합니다.
 
-공개 엔드포인트(`https://svm.qore.host`, `https://svm-testnet.qore.host`)는 읽기를 제공합니다. 2026년 11월 22일 공개 테스트넷 게이트웨이는 `sendTransaction`을 릴레이하지 않았으며(릴레이어 키가 설정되어 있지 않다고 응답했습니다), 따라서 테스트넷에서 SVM 트랜잭션을 제출하려면 이를 담는 트랜잭션을 직접 보내거나 자체 노드(8899번 포트)를 운영하세요. [테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay)을 참조하세요. 메인넷에서는 레인이 꺼져 있습니다.
+공개 엔드포인트(`https://svm.qore.host`, `https://svm-testnet.qore.host`)는 읽기를 제공합니다. 게이트웨이는 릴레이어 키가 설정되어 있을 때만 `sendTransaction`을 릴레이합니다. 공개 게이트웨이 없이 테스트넷에 제출하는 방법(이를 담는 트랜잭션을 직접 보내거나 8899번 포트의 자체 노드를 운영)은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay)을 참조하세요. 메인넷에서는 레인이 꺼져 있습니다.
 
 ---
 
@@ -86,7 +86,7 @@ address = "127.0.0.1:8899"
 | `getHealth`                         | SVM 엔드포인트 상태 확인                    |
 | `getGenesisHash`                    | 클러스터의 제네시스 해시(v3.2.7부터: 테스트넷은 2026년 11월 6일부터, 메인넷은 2026년 11월 12일부터, base58) |
 
-**클러스터 식별 정보(v3.2.7).** Wallet Standard를 따르는 지갑에는 안정적인 클러스터 식별 정보가 필요합니다. 릴리스 v3.2.7부터(테스트넷은 2026년 11월 6일부터, 메인넷은 2026년 11월 12일부터) 노드는 클러스터의 제네시스 해시와 Wallet Standard 체인 id를 제공합니다. 2026년 11월 7일 테스트넷에서 `GET /qorechain/svm/v1/cluster_info`는 `chain_id` `qorechain-diana`, `genesis_hash`, `caip2_chain_id`(`solana:` 뒤에 제네시스 해시의 첫 32자), `execution_enabled` `false`로 응답했고, `https://svm-testnet.qore.host`의 `getGenesisHash`는 같은 제네시스 해시를 반환했습니다. 이 해시는 실제 Solana 클러스터가 아니라 체인 id에서 도출됩니다. **두 네트워크 모두에서 SVM 실행은 꺼진 상태로 유지됩니다.** 이는 클러스터를 식별할 뿐입니다. 2026년 11월 12일에 메인넷의 같은 경로는 `chain_id` `qorechain-vladi`, 고유한 제네시스 해시, `execution_enabled` `false`와 함께 `200`으로 응답했습니다.
+**클러스터 식별 정보(v3.2.7).** Wallet Standard를 따르는 지갑에는 안정적인 클러스터 식별 정보가 필요합니다. 릴리스 v3.2.7부터(테스트넷은 2026년 11월 6일부터, 메인넷은 2026년 11월 12일부터) 노드는 클러스터의 제네시스 해시와 Wallet Standard 체인 id를 제공합니다. 2026년 11월 7일 테스트넷에서 `GET /qorechain/svm/v1/cluster_info`는 `chain_id` `qorechain-diana`, `genesis_hash`, `caip2_chain_id`(`solana:` 뒤에 제네시스 해시의 첫 32자), `execution_enabled` `false`로 응답했고, `https://svm-testnet.qore.host`의 `getGenesisHash`는 같은 제네시스 해시를 반환했습니다. 이 해시는 실제 Solana 클러스터가 아니라 체인 id에서 도출됩니다. 당시에는 두 네트워크 모두에서 SVM 실행이 꺼져 있었으며, 현재는 테스트넷에서 열려 있고 메인넷에서는 꺼져 있습니다. 이 경로 자체는 클러스터를 식별할 뿐입니다. 2026년 11월 12일에 메인넷의 같은 경로는 `chain_id` `qorechain-vladi`, 고유한 제네시스 해시, `execution_enabled` `false`와 함께 `200`으로 응답했습니다.
 
 ---
 
@@ -246,12 +246,17 @@ SVM 모듈은 상태 비대화를 방지하기 위해 **렌트 기반 스토리�
 
 ## 크로스-VM 상호운용성
 
-SVM 프로그램은 `x/crossvm` 모듈의 `MsgCrossVMCall` 메시지를 통해 EVM 및 QoreChain Native 컨트랙트와 통신하도록 설계되었습니다(출발 레인은 체인이 스스로 판단합니다). 크로스-VM 호출은 메인넷에서 일시 중지되어 있고 SVM 레인도 그곳에서는 꺼져 있으므로, 메인넷에는 SVM 크로스-VM 경로가 없습니다. 테스트넷에서는 SVM 레인이 열려 있으며 v3.2.9 규칙은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)에 있습니다. 현재 상태, 메시지 생명 주기, 타임아웃 동작에 대한 자세한 내용은 [크로스-VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참고하세요.
+SVM 프로그램은 EVM이나 QoreChain Native 컨트랙트를 호출하지 않습니다. 반대 방향, 즉 SVM 프로그램**으로** 들어가는 호출은 테스트넷에만 존재합니다.
+
+* EVM 컨트랙트 또는 계정이 `0x0901` 브리지 프리컴파일을 통해 거버넌스 허용 목록의 프로그램을 호출([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조).
+* 20바이트 주소를 가진 QoreChain Native 계정이 `MsgCrossVMCall`로 호출.
+
+QoreChain Native 컨트랙트는 SVM을 호출할 수 없습니다. 메인넷에서는 크로스 VM 호출을 할 수 없고 SVM 레인은 꺼져 있습니다. 전체 표와 규칙은 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요.
 
 ---
 
 ## 다음 단계
 
-* [크로스-VM 상호운용성](/developer-guide/cross-vm-interoperability) — SVM, EVM, QoreChain Native 간의 통신
+* [크로스-VM 상호운용성](/developer-guide/cross-vm-interoperability#who-can-call-what) — SVM으로의 호출을 포함해 어떤 크로스-VM 호출이 존재하는지
 * [EVM 개발](/developer-guide/evm-development) — QoreChain에서의 Solidity 스마트 컨트랙트
 * [QoreChain Native 개발](/developer-guide/cosmwasm-development) — Rust 기반 WebAssembly 컨트랙트

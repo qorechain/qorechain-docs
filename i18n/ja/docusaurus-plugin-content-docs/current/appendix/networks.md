@@ -17,7 +17,7 @@ QoreChainネットワークの統合リファレンスです。チェーンID、
 | **Cosmosチェーン ID** | `qorechain-vladi` | `qorechain-diana` |
 | **EVMチェーン ID (EIP-155)** | **9801**（16進数 `0x2649`） | **9800**（16進数 `0x2648`） |
 | **稼働開始** | 2026年6月7日 | 2026年7月1日（以降連続稼働、リセットなし） |
-| **チェーンバージョン** | v3.2.8（2026年11月18日に高さ4,273,000で適用、ガバナンス提案17）。v3.2.7は2026年11月12日に高さ4,164,600で（提案16）、v3.2.6は2026年11月4日に高さ4,020,000で（提案15）、v3.2.5は2026年10月29日に高さ3,906,833で、v3.2.4は2026年10月23日に高さ3,742,566で、v3.2.3は2026年10月20日に高さ3,662,051で適用されました | v3.2.9（2026年11月20日に高さ10,424,000でガバナンス提案39により適用。テストネット専用で、メインネットより1リリース先行）。v3.2.8は2026年11月12日に高さ9,929,500で、v3.2.7は2026年11月6日に高さ9,594,600で、v3.2.6は2026年10月27日に高さ8,970,638で、v3.2.5は2026年10月26日に8,890,800で、v3.2.4は2026年10月19日に8,337,253で適用されました |
+| **チェーンバージョン** | v3.2.9（2026年11月26日に高さ4,420,000で適用、ガバナンス提案18）。v3.2.8は2026年11月18日に高さ4,273,000で（提案17）、v3.2.7は2026年11月12日に高さ4,164,600で（提案16）、v3.2.6は2026年11月4日に高さ4,020,000で（提案15）、v3.2.5は2026年10月29日に高さ3,906,833で、v3.2.4は2026年10月23日に高さ3,742,566で、v3.2.3は2026年10月20日に高さ3,662,051で適用されました | v3.2.10（2026年11月24日に高さ10,654,800で緊急（expedited）ガバナンス提案43により適用。テストネット専用で、メインネットより1リリース先行）。v3.2.9は2026年11月20日に高さ10,424,000で（提案39）、v3.2.8は2026年11月12日に高さ9,929,500で、v3.2.7は2026年11月6日に高さ9,594,600で、v3.2.6は2026年10月27日に高さ8,970,638で、v3.2.5は2026年10月26日に8,890,800で、v3.2.4は2026年10月19日に8,337,253で適用されました |
 | **ブロック時間（実測平均）** | 約3.1秒 | 約1.3秒 |
 | **リリースマニフェスト** | [download.qore.host/mainnet/latest.json](https://download.qore.host/mainnet/latest.json) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
 | **フレームワーク** | Cosmos SDK v0.53 | Cosmos SDK v0.53 |
@@ -25,7 +25,7 @@ QoreChainネットワークの統合リファレンスです。チェーンID、
 | **テストトークン** | なし | Fest トークン fUSD、fETH、fBTC（価値なし。[Faucet](/dashboard/faucet#fest-tokens)を参照） |
 | **接続ガイド** | [メインネットへの接続](/getting-started/connecting-to-mainnet) | [テストネットへの接続](/getting-started/connecting-to-testnet) |
 
-2つのマニフェストは、新しいノードが実行すべきリリースの正式な情報源です。どちらのネットワークもガバナンスを通じて調整されたアップグレードを受けるため、各マニフェストには現行リリースの`upgradeHeight`と、そのリリースと同じ値の`minCompatible`（メインネットは3.2.7で2026年11月19日に最小互換リリースとして読み取り、テストネットは2026年11月7日の確認時点で3.2.7で、その後3.2.8。テストネットのマニフェストは、テストネットが11月20日にv3.2.9を適用したにもかかわらず、2026年11月22日にも3.2.8のままでした）が含まれています。テストネットが各リリースを先に取り込みます。テストネットは2026年11月20日からv3.2.9を実行しており（その前は11月12日からv3.2.8）、メインネットは2026年11月18日からv3.2.8を実行しています（高さ4,273,000、ガバナンス提案17）。そのため、どちらのネットワークに参加するノードも、自身のマニフェストに従い続ける必要があります。2026年11月19日、メインネットのマニフェストはバンドルとして `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`（107,091,599 バイト、sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`、`upgradeHeight` 4273000）を指定していました。2026年11月12日には `qorechaind-v3.2.7-b3-linux-amd64.tar.gz`（99,472,930 バイト、`upgradeHeight` 4164600）を指定しており、これはテストネットが v3.2.7 を実行していた 2026年11月7日にテストネットのマニフェストが指定していたものと同じバンドルです。現在のバンドル名とチェックサムはマニフェストで確認してください。[テストネットへの接続](/getting-started/connecting-to-testnet)を参照してください。ネットワーク間でバイナリをコピーしないでください。
+2つのマニフェストは、新しいノードが実行すべきリリースの正式な情報源です。どちらのネットワークもガバナンスを通じて調整されたアップグレードを受けるため、各マニフェストには現行リリースの`upgradeHeight`と`minCompatible`のバージョンが含まれています。新しいノードには、メインネットでは v3.2.9、テストネットでは v3.2.10 が必要です。2026年11月29日の読み取りでは、メインネットのマニフェストは `version` と `minCompatible` が 3.2.9、`upgradeHeight` が 4420000 で、バンドルは `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz`（111,751,202 バイト、sha256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`）でした。テストネットのマニフェストは `version` と `minCompatible` が 3.2.10、`upgradeHeight` が 10654800 で、バンドルは `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz`（111,890,694 バイト、sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`）でした。テストネットが各リリースを先に取り込むため、どちらのネットワークに参加するノードも、自身のマニフェストに従い続ける必要があります。以前の読み取り: 2026年11月19日、メインネットのマニフェストはバンドルとして `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`（107,091,599 バイト、sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`、`upgradeHeight` 4273000）を指定していました。2026年11月12日には `qorechaind-v3.2.7-b3-linux-amd64.tar.gz`（99,472,930 バイト、`upgradeHeight` 4164600）を指定しており、これはテストネットが v3.2.7 を実行していた 2026年11月7日にテストネットのマニフェストが指定していたものと同じバンドルです。現在のバンドル名とチェックサムはマニフェストで確認してください。[テストネットへの接続](/getting-started/connecting-to-testnet)を参照してください。ネットワーク間でバイナリをコピーしないでください。
 
 ## パブリックエンドポイント {#public-endpoints}
 
@@ -38,20 +38,20 @@ QoreChainネットワークの統合リファレンスです。チェーンID、
 | Cosmos REST（LCD） | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | EVM WebSocket | — | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC（Solana互換、読み取り専用） | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC（Solana互換） | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
 | ブロックエクスプローラー | [explore.qore.network](https://explore.qore.network) | [explore.qore.network](https://explore.qore.network)（テストネットに切り替え） |
 | ダウンロード（バイナリ／genesis／スナップショット） | [download.qore.host](https://download.qore.host) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
 
 :::note
-パブリックSVMエンドポイントは**読み取り専用**です（トランザクション送信はエッジで無効化されています）。SVMへの書き込みが必要な場合は自分自身のノードを運用してください。負荷の高い用途や本番ワークロードについても、自分自身のノードの運用を推奨します。詳細は[ノードの運用](/developer-guide/running-a-node)を参照してください。パブリックなgRPCエンドポイントはなく、メインネットにパブリックなEVM WebSocketもありません。パブリックEVMエンドポイントでは、`eth_getLogs`は1回のクエリで最大10,000ブロックまで、`txpool_content`は無効です（セルフホストのノードでは名前空間全体を利用できます）。詳細は[eth_ 名前空間](/api-reference/json-rpc-eth_-namespace)を参照してください。
+パブリックメインネットのSVMエンドポイントは**読み取り専用**です。テストネットでのSVMトランザクションについては、[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照してください。負荷の高い用途や本番ワークロードについては、自分自身のノードの運用を推奨します。詳細は[ノードの運用](/developer-guide/running-a-node)を参照してください。パブリックなgRPCエンドポイントはなく、メインネットにパブリックなEVM WebSocketもありません。パブリックEVMエンドポイントでは、`eth_getLogs`は1回のクエリで最大10,000ブロックまで、`txpool_content`は無効です（セルフホストのノードでは名前空間全体を利用できます）。詳細は[eth_ 名前空間](/api-reference/json-rpc-eth_-namespace)を参照してください。
 :::
 
 :::tip
 スクリプトがパブリックエンドポイントから`403 Forbidden`を受け取る場合は、`User-Agent`ヘッダーを明示的に設定してください（Pythonのデフォルトの`urllib`エージェントはブロックされます。`requests`、`curl`、Node、Goのクライアントはそのまま動作します）。
 :::
 
-:::caution SVM取引レーンは現在無効です
-パブリックエンドポイントが読み取り専用であることに加えて、SVM実行レーンは**現在、トランザクション送信についてネットワーク全体で無効化されています**（チェーンバージョンv3.1.89、8月22日以降）。これは自分自身のノード経由での送信も含み、パブリックの`svm.qore.host` / `svm-testnet.qore.host`エンドポイントに限った話ではありません。詳細は[SVM開発](/developer-guide/svm-development)を参照してください。レーンが再開されるまではCosmosまたはEVMインターフェースを使用してください。
+:::caution SVM取引レーン: メインネットでは閉鎖、テストネットでは開放
+`qorechain-vladi`では、SVM実行レーンは**閉鎖されています**（2026年11月29日に`GET /qorechain/svm/v1/params`は`enabled`が`false`であることを示しました）。これは自分自身のノード経由での送信も含むため、そこではCosmosまたはEVMインターフェースを使用してください。`qorechain-diana`では、このレーンは**開放されています**（`enabled`が`true`）。詳細は[SVM開発](/developer-guide/svm-development)と[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照してください。
 :::
 
 ## パブリックエンドポイントの制限 {#public-limits}

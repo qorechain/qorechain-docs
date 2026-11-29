@@ -18,15 +18,17 @@ SVM RPC 엔드포인트를 대상으로 하는 클라이언트 팩토리, 키 �
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution SVM 트랜잭션 제출은 비활성화되어 있습니다
-SVM 실행 레인은 네트워크 전체에서 트랜잭션 제출이 비활성화되어 있으며
-(`code 11, "SVM module is disabled"`), 공개 SVM RPC 엔드포인트는 읽기 전용입니다.
-읽기(`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`)는 동작합니다. 아직은 SVM 위에 전송이나 프로그램 배포 흐름을
-구축하지 마세요. 아래의 빌드, 서명, 전송 헬퍼는 클라이언트 라이브러리 표면일 뿐이며
-현재 공개 네트워크에서는 트랜잭션을 반영할 수 없습니다.
-[SVM 개발](/developer-guide/svm-development)을 참고하세요.
+:::caution 메인넷에서는 닫혀 있고 테스트넷에서는 열려 있음
+**메인넷**에서 SVM 레인은 닫혀 있습니다(`GET /qorechain/svm/v1/params`의
+`enabled`가 `false`, 2026년 11월 29일 확인). SVM 트랜잭션은
+`code 11, "SVM module is disabled"`로 거부됩니다. **테스트넷**에서는 레인이 열려 있습니다.
+테스트넷이 Solana 형식 트랜잭션을 받는 방법(Solana 키가 QoreChain 계정을 대신해 동작하는 데
+필요한 포스트 퀀텀 SVM 윈도우 포함)은
+[테스트넷의 SVM](/developer-guide/svm-testnet-v329)에 설명되어 있습니다. 읽기(`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`)는 공개 SVM
+엔드포인트에서 동작합니다. 아래의 전송 헬퍼는 이 페이지를 위해 테스트넷 레인에서
+실행하지 않았습니다. [SVM 개발](/developer-guide/svm-development)을 참고하세요.
 :::
 
 ## 클라이언트 생성
@@ -59,7 +61,7 @@ console.log(svmAddress(keypair)); // base58
 ## SOL 전송
 
 서명되지 않은 전송을 빌드합니다(오프라인). 전송은 완전성을 위해 보여 주지만,
-SVM 트랜잭션 레인이 비활성화되어 있는 동안에는 공개 네트워크에서 성공할 수 없습니다:
+SVM 레인이 닫혀 있는 메인넷에서는 성공할 수 없습니다:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

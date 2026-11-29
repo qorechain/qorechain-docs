@@ -111,7 +111,8 @@ ML-DSA-87 서명은 `ML-DSA.Sign(sk, signBytes, ctx = "")`입니다. 네트워�
   ML-DSA-87 키가 등록된 계정은 Native 레인에서 제한된 EVM 승인 윈도우(만료 높이, 최대 트랜잭션 수,
   최대 금액)를 열 수 있습니다.
   [EVM 지갑: 승인 윈도우](/qoresign/guides/evm-quantum-ready)를 참고하세요.
-- SVM 레인: 아직 네트워크에서 열리지 않았습니다.
+- SVM 레인: 이 사양에서 다루지 않습니다. 네트워크에서 이 레인은 메인넷에서 닫혀 있고
+  테스트넷에서는 열려 있습니다.
 
 ## 테스트 벡터 {#test-vectors}
 

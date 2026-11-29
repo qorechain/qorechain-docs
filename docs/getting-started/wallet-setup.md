@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain supports multiple wallet types across its native, EVM, and SVM execution environments. Choose the wallet that matches your use case.
 
 :::note
-The values below cover both the **`qorechain-vladi`** mainnet (EVM chain ID **9801**, live since 7 June 2026, release v3.2.8 since 18 November 2026) and the **`qorechain-diana`** testnet (EVM chain ID **9800**, release v3.2.9 since 20 November 2026, after v3.2.8 from 12 November). Public endpoints for both networks are listed in [Networks](/appendix/networks#public-endpoints).
+The values below cover both the **`qorechain-vladi`** mainnet (EVM chain ID **9801**, live since 7 June 2026, release v3.2.9 since 26 November 2026) and the **`qorechain-diana`** testnet (EVM chain ID **9800**, release v3.2.10 since 24 November 2026, after v3.2.9 from 20 November). Public endpoints for both networks are listed in [Networks](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recommended) {#qorex}
@@ -117,8 +117,8 @@ Designed so that you don't have to expose your root key to spend from a QoreChai
 
 ## Solana Wallets (SVM)
 
-:::caution SVM transaction submission is currently disabled
-The SVM execution lane is **currently disabled network-wide for transaction submission** — do not send transactions through a Solana-compatible wallet against QoreChain right now. Reading balances/slots may still work; see [SVM Development](/developer-guide/svm-development) for the current status.
+:::caution SVM transactions: closed on mainnet, open on the testnet
+The SVM execution lane is **closed on mainnet**, so do not send transactions through a Solana-compatible wallet against `qorechain-vladi`. Reading balances and slots works. The lane is **open on the testnet**; how to send Solana-format transactions there is described in [SVM on the Testnet](/developer-guide/svm-testnet-v329). See [SVM Development](/developer-guide/svm-development) for the current status.
 :::
 
 QoreChain's SVM execution environment is compatible with standard Solana tooling, and the account's **native QOR balance is visible directly on the SVM interface** (in lamports, 9 decimals; 1 uqor = 1,000 lamports). Connect any Solana-compatible wallet or library.
@@ -128,13 +128,13 @@ QoreChain's SVM execution environment is compatible with standard Solana tooling
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-The public SVM endpoints are **read-only**; transaction submission requires your own node. See [SVM Development](/developer-guide/svm-development) for details.
+The public mainnet SVM endpoint is **read-only**. For SVM transactions on the testnet, see [SVM on the Testnet](/developer-guide/svm-testnet-v329) and [SVM Development](/developer-guide/svm-development).
 
 ## PQC-Enabled Wallets (Required on the Cosmos Path)
 

@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM işlemini imzalayın; çünkü bir pencere açmak hesabın sırasını, yani aynı zamanda EVM nonce'unu ilerletir. 0.6.0'dan itibaren `openEvmWindowMsg` pencere kapsamını da alır: `nativeOnly`, `allowedTargets` ve zincir v3.2.8 çalıştıran bir ağda `validators`, `stakingValidators` ve `ibcReceivers`. Arka plan: [EVM yetkilendirme penceresi](/sdk/guides/evm#evm-window) ve [İlk İşleminiz](/getting-started/first-transaction#evm-window).
+Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM işlemini imzalayın; çünkü bir pencere açmak hesabın sırasını, yani aynı zamanda EVM nonce'unu ilerletir. 0.6.0'dan itibaren `openEvmWindowMsg` pencere kapsamını da alır: `nativeOnly`, `allowedTargets` ve zincir v3.2.8 veya sonrasını çalıştıran bir ağda `validators`, `stakingValidators` ve `ibcReceivers`. Arka plan: [EVM yetkilendirme penceresi](/sdk/guides/evm#evm-window) ve [İlk İşleminiz](/getting-started/first-transaction#evm-window).
 
 ### Diğer giriş noktaları
 
@@ -167,7 +167,7 @@ Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM 
 
 ## 0.6.0 neyi değiştiriyor {#whats-new-060}
 
-0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (test ağı 20 Kasım 2026'dan beri, wallet-adapter 0.6.0'ın yazılmadığı v3.2.9'u çalıştırır).
+0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (bugün ikisi de daha sonraki sürümleri çalıştırır: wallet-adapter 0.6.0'ın bunlar için yazılmadığı ana ağda v3.2.9, test ağında v3.2.10).
 
 **Uyumsuz değişiklikler.**
 
@@ -243,7 +243,7 @@ Kaynak: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorec
 - **İmzalar; yayınlamaz, anahtar kaydetmez ve pencere açmaz.** ML-DSA-87 anahtarını kaydeden bir işlev yoktur ve sizin için bir EVM penceresi açan hiçbir şey yoktur.
 - **Sahiplik kanıtı.** 0.6.0 öncesinde bu paketle yapılan bir anahtar kaydı kanıt taşımıyordu. 0.6.0'dan itibaren bağlama işlevleri bir kanıt gerektirir (bkz. [0.6.0 neyi değiştiriyor](#whats-new-060)); zincir v3.2.8 çalıştırdığında kanıtsız bir bağlantıyı reddeder, önceki ağlarda ise bir kanıt mevcut olduğunda onu doğrular ([Sahiplik kanıtı](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` kaldırılmıştır** (0.3.0) ve her zaman hata fırlatır. Onunla anahtar kaydeden hesaplar, anahtarlarını `rotateFromLegacyWalletKey` ile rotasyona sokmalıdır.
-- **Pencere kapsamı.** 0.6.0 öncesinde `openEvmWindowMsg` kapsam alanlarına sahip değildi; `validators`, `stakingValidators` ve `ibcReceivers` alanları yalnızca zincir v3.2.8 çalıştıran bir ağda etki eder.
+- **Pencere kapsamı.** 0.6.0 öncesinde `openEvmWindowMsg` kapsam alanlarına sahip değildi; `validators`, `stakingValidators` ve `ibcReceivers` alanları yalnızca zincir v3.2.8 veya sonrasını çalıştıran bir ağda etki eder.
 - **`qoreChainInfo` varsayılan olarak test ağını kullanır.** Ana ağ için her zaman `chainId` verin.
 - **Authenticator nonce'ları.** Henüz hiçbir sorgu bağlı anahtarın authenticator sırasını sunmaz; bu yüzden onu sizin izlemeniz gerekir. Değer yanlış olduğunda zincir `abstractaccount` kod 11 ile yanıt verir. Authenticator modülü test ağında etkindir ve ana ağda kapalıdır ([SDK genel bakış](/sdk/overview) sayfasına bakın).
 - **cosmjs 0.32 eş bağımlılıkları.** SDK cosmjs 0.39 kullanır; ikisini tek projede kurmak `ERESOLVE` hatası verir, bu yüzden onları ayrı tutun veya `--legacy-peer-deps` verin.

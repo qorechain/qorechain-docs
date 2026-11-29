@@ -99,10 +99,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor`(타입이 지정된 `qor_` JSON-RPC 호출)는 퍼블릭 엔드포인트에서
-사용할 수 없습니다. 배포된 어떤 노드 빌드도 해당 네임스페이스를 제공하지
-않으므로 모든 호출이 `-32601`(method not found)을 반환합니다. 대신 REST로
-조회하세요. [`qor_` 네임스페이스](/api-reference/json-rpc-qor_-namespace)를
+`client.qor`(타입이 지정된 `qor_` JSON-RPC 호출)는 퍼블릭 메인넷 EVM
+엔드포인트에서 동작하지 않으며, 이 엔드포인트는 `-32601`(method not found)을
+반환합니다. 2026년 11월 29일에 퍼블릭 테스트넷 엔드포인트는 이 네임스페이스를 제공했습니다.
+두 네트워크에서 모두 동작해야 하는 것은 REST로 조회하세요. [`qor_` 네임스페이스](/api-reference/json-rpc-qor_-namespace)를
 참조하세요.
 
 ## 4. QOR 전송하기 {#send-qor}

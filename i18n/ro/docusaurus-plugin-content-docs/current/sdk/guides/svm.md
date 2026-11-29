@@ -18,15 +18,17 @@ minimali de instrucțiuni pentru programe native.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution Trimiterea de tranzacții SVM este dezactivată
-Banda de execuție SVM este dezactivată în întreaga rețea pentru trimiterea de tranzacții
-(`code 11, "SVM module is disabled"`), iar endpoint-urile RPC SVM publice sunt doar
-pentru citire. Citirile (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) funcționează. Nu construi încă un flux de transfer sau de
-implementare de programe pe SVM: helperele build, sign și send de mai jos reprezintă
-suprafața bibliotecii client și nu pot include astăzi o tranzacție pe rețelele publice.
-Vezi [Dezvoltare SVM](/developer-guide/svm-development).
+:::caution Închis pe mainnet, deschis pe testnet
+Pe **mainnet**, lane-ul SVM este închis (`enabled` este `false` în
+`GET /qorechain/svm/v1/params`, verificat la 29 noiembrie 2026): o tranzacție SVM este
+refuzată cu `code 11, "SVM module is disabled"`. Pe **testnet**, lane-ul este deschis.
+Modul în care testnet-ul acceptă tranzacții în format Solana, inclusiv fereastra SVM
+post-cuantică de care are nevoie o cheie Solana pentru a acționa în numele contului tău QoreChain, este descris în
+[SVM pe testnet](/developer-guide/svm-testnet-v329). Citirile (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) funcționează pe endpoint-urile
+SVM publice. Helperele de trimitere de mai jos nu au fost rulate pe lane-ul testnet-ului pentru această
+pagină. Vezi [Dezvoltare SVM](/developer-guide/svm-development).
 :::
 
 ## Crearea unui client
@@ -59,8 +61,7 @@ console.log(svmAddress(keypair)); // base58
 ## Transfer SOL
 
 Construiește un transfer nesemnat (offline). Trimiterea este prezentată pentru
-completitudine, dar nu poate reuși pe rețelele publice cât timp banda de tranzacții SVM
-este dezactivată:
+completitudine; nu poate reuși pe mainnet, unde lane-ul SVM este închis:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

@@ -34,9 +34,9 @@ SDK-ul comunică cu un nod prin mai multe endpoint-uri:
   sunt active doar pe testnet; niciunul nu este activ pe mainnet (activarea necesită o
   decizie de guvernanță, fără dată). Vezi
   [Precompile-uri EVM](/developer-guide/evm-precompiles#network-status).
-- **SVM JSON-RPC** — RPC compatibil cu Solana pentru runtime-ul SVM (doar în citire
-  pe endpoint-urile publice; trimiterea de tranzacții SVM este dezactivată la nivelul
-  întregii rețele).
+- **SVM JSON-RPC**: RPC compatibil cu Solana pentru runtime-ul SVM. Citirile funcționează pe
+  endpoint-urile publice. Lane-ul SVM este închis pe mainnet și deschis pe testnet (vezi
+  [SVM pe testnet](/developer-guide/svm-testnet-v329)).
 
 Pe nodurile care îl activează, spațiul de nume JSON-RPC `qor_*` expune citiri
 specifice QoreChain, cum ar fi tokenomics, starea cheilor PQC, modul de semnătură
@@ -46,7 +46,7 @@ Python, Go și Rust. Pe endpoint-urile publice folosește în schimb rutele REST
 exemplu `GET /qorechain/pqc/v1/account/{address}` pentru starea cheii PQC și
 `GET /qorechain/burn/v1/stats` pentru statisticile de ardere).
 
-> **Încă nedisponibil:** nicio versiune de nod lansată nu servește spațiul de nume JSON-RPC `qor_`, deci fiecare apel `qor_*` returnează `-32601` (metodă negăsită) pe fiecare endpoint public astăzi. Vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Doar testnet pe endpoint-urile publice:** la 29 noiembrie 2026, endpoint-ul EVM public al testnet-ului servea spațiul de nume `qor_`, iar endpoint-ul EVM public de mainnet a returnat `-32601` (metodă negăsită). Vezi [spațiul de nume `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ## Tokenuri și denominații
 
@@ -80,11 +80,13 @@ Vezi [Conturi și semnare PQC](/sdk/concepts/accounts-pqc) pentru căile de deri
 
 ## Inter-VM
 
-Modulul `x/crossvm` al QoreChain permite contractelor de pe un VM să declanșeze
-acțiuni pe altul. Calea EVM→nativ rulează on-chain prin **precompile-ul de punte
-inter-VM** (`@qorechain/evm`; încă inactiv pe rețelele publice), iar SDK-ul oferă funcții ajutătoare tipizate de
-citire REST (`getCrossVmMessage`, `getPendingCrossVmMessages`, `getCrossVmParams`)
-plus `client.qor.getCrossVmMessage(...)` pentru a urmări starea mesajelor. Pe
-endpoint-urile publice, funcțiile ajutătoare REST și `client.qor` nu sunt servite;
-citește mesajele cu `connectQueryClients(rpc).crossvm`. Vezi
+Modulul `x/crossvm` al QoreChain permite unui apelant de pe un VM să ruleze cod pe altul, doar în
+unele direcții și doar pe testnet; vezi
+[Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). Apelurile din
+EVM rulează on-chain prin **precompile-ul de punte inter-VM** (`@qorechain/evm`; activ
+pe testnet cu o listă de permisiuni, neactiv pe mainnet), iar SDK-ul oferă funcții ajutătoare tipizate de
+citire REST (`getCrossVmMessage`, `getPendingCrossVmMessages`,
+`getCrossVmParams`) plus `client.qor.getCrossVmMessage(...)` pentru a urmări starea mesajelor.
+Endpoint-ul EVM public de mainnet nu servește apelurile `qor_` din spatele `client.qor`;
+`connectQueryClients(rpc).crossvm` citește mesajele prin RPC-ul de consens. Vezi
 [ghidul inter-VM](/sdk/guides/cross-vm).

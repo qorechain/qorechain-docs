@@ -8,26 +8,32 @@ sidebar_position: 4
 # Guía Cross-VM
 
 QoreChain ejecuta **EVM, SVM y QoreChain Native en paralelo**, y el módulo `x/crossvm`
-permite que una sola cuenta nativa invoque un contrato en cualquiera de ellos. El
+permite que un llamador de una de ellas llame a código de otra. No existen todas las direcciones:
+consulta [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what). El
 SDK proporciona un ayudante de alto nivel `createCrossVMClient` para construir,
 firmar y difundir estas llamadas, incluso empaquetando varias en **una
-transacción atómica a través de las tres VM**, además de ayudantes de lectura
-tipados para seguir el estado de los mensajes. El enrutamiento EVM→nativo iniciado
-*desde dentro de la EVM* aún se ejecuta en la cadena a través del **precompilado
+transacción**, además de ayudantes de lectura
+tipados para seguir el estado de los mensajes. Las llamadas iniciadas
+*desde dentro de la EVM* se ejecutan en la cadena a través del **precompilado
 del puente cross-VM** en `@qorechain/evm`.
 
 :::caution Qué funciona hoy
-Las llamadas cross-VM solo están disponibles en la medida en que lo esté su carril de destino:
-
-- `MsgCrossVMCall` está desactivado por el circuit breaker de la cadena en **mainnet**
-  (`GET /cosmos/circuit/v1/disable_list` lista `/qorechain.crossvm.v1.MsgCrossVMCall`);
-  está habilitado en la testnet.
-- El carril de transacciones SVM está deshabilitado en toda la red, la subida e
-  instanciación de QoreChain Native requieren permisos (y no hay contratos en mainnet), y el
-  precompilado del puente EVM no está activo (consulta
-  [Precompilados EVM](/developer-guide/evm-precompiles#network-status)).
-- Los ayudantes de lectura REST tipados de abajo llaman a rutas que la pasarela pública no sirve.
-  Lee los mensajes con `connectQueryClients(rpc).crossvm` en su lugar.
+- En la **mainnet** no se puede hacer ninguna llamada cross-VM: `MsgCrossVMCall` está desactivado por el
+  circuit breaker de la cadena
+  (`GET /cosmos/circuit/v1/disable_list` lista `/qorechain.crossvm.v1.MsgCrossVMCall`),
+  el precompilado del puente EVM no está activo (consulta
+  [Precompilados EVM](/developer-guide/evm-precompiles#network-status)), la lista de
+  permitidos del puente está vacía y el carril SVM está cerrado (comprobado el 29 de noviembre de 2026).
+- En la **testnet** el mensaje está habilitado, el precompilado está activo con una lista de permitidos
+  y el carril SVM está abierto. Una cuenta nativa de 20 bytes puede llamar a QoreChain Native, EVM y
+  SVM. Un contrato QoreChain Native puede llamar a la EVM pero **no** a la SVM, y los programas SVM
+  no pueden llamar a las otras VMs. Una llamada SVM con este mensaje debe ser el mensaje propio
+  de la cuenta (no enviado bajo una autorización authz) y no puede transportar fondos.
+- La subida e instanciación de QoreChain Native requieren permisos (y no hay contratos
+  en la mainnet; la instanciación está abierta en la testnet).
+- Las pasarelas públicas sirven las rutas REST a las que llaman los ayudantes de lectura tipados de abajo. Los
+  ayudantes no se ejecutaron contra ellas para esta página; el cliente de consulta tipado
+  (`connectQueryClients(rpc).crossvm`) lee a través del RPC de consenso.
 - Como toda transacción de la ruta Native, una llamada cross-VM debe llevar la firma
   híbrida: conecta el cliente de firma con el par de claves de la cuenta
   (`client.connectTx(signer, { pqcKeypair })`, SDK 0.9.0 o posterior) para que el cliente
@@ -94,12 +100,14 @@ const msg = xvm.buildCall({
 });
 ```
 
-## Transacciones atómicas a través de tres VM
+## Varias llamadas en una transacción
 
 `callAtomic` empaqueta varios mensajes `MsgCrossVMCall` en **un único cuerpo de
-transacción** para que se ejecuten de forma atómica bajo una sola firma: el
-titular de las tres VM. Una firma, llamadas a través de EVM + SVM + QoreChain Native que
-aterrizan todas juntas o ninguna:
+transacción** bajo una sola firma. Con las llamadas síncronas por defecto, todas
+aterrizan juntas o ninguna (las llamadas `async` en cola no son atómicas entre bloques). Cada llamada
+debe ser una dirección que el remitente tenga permitido usar, consulta
+[Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what). El ejemplo
+llama a la EVM y a QoreChain Native desde una cuenta nativa:
 
 ```ts
 const { messageIds, result } = await xvm.callAtomic([
@@ -108,7 +116,6 @@ const { messageIds, result } = await xvm.callAtomic([
     targetContract: "0xToken",
     evm: { abi: erc20Abi, functionName: "transfer", args: ["0xRecipient", 2n] },
   },
-  { targetVm: "svm", targetContract: "Prog...", svm: { data: instructionBytes } },
   { targetVm: "cosmwasm", targetContract: "qor1c...", cosmwasm: { ping: {} } },
 ]);
 ```
@@ -116,8 +123,8 @@ const { messageIds, result } = await xvm.callAtomic([
 ## Volver a leer un mensaje
 
 `getMessage` lee un mensaje cross-VM por id, prefiriendo el cliente de consulta
-tipado y recurriendo al método JSON-RPC `qor_getCrossVMMessage` (que los endpoints
-públicos no sirven). Pásale el cliente de consulta tipado, que lee a través del
+tipado y recurriendo al método JSON-RPC `qor_getCrossVMMessage` (que el endpoint EVM público
+de la mainnet no sirve). Pásale el cliente de consulta tipado, que lee a través del
 RPC de consenso:
 
 ```ts
@@ -137,10 +144,9 @@ const pending = await queries.crossvm.pendingMessages();
 ## Lectura del estado de los mensajes cross-VM
 
 `@qorechain/sdk` exporta envoltorios REST tipados sobre `x/crossvm`. Llaman a
-`/qorechain/crossvm/v1/{message/{id},pending,params}`, que la pasarela pública
-**no** sirve (`Not Implemented` en `api.qore.host` y `api-testnet.qore.host`),
-por lo que lanzan `QoreHttpError` contra los endpoints públicos. Son para nodos
-que exponen esas rutas; en las redes públicas usa `connectQueryClients`, descrito arriba.
+`/qorechain/crossvm/v1/{message/{id},pending,params}`, que las pasarelas públicas
+`api.qore.host` y `api-testnet.qore.host` sirven. Los envoltorios no se ejecutaron contra
+ellas para esta página; si alguno falla, usa `connectQueryClients`, descrito arriba.
 
 ```ts
 import {
@@ -169,10 +175,10 @@ const params = await getCrossVmParams(client.rest);
 Estos devuelven formas tipadas: `CrossVmMessage`, `CrossVmMessageResponse`,
 `PendingCrossVmMessagesResponse` y `CrossVmParamsResponse`.
 
-También puedes leer un mensaje a través del espacio de nombres JSON-RPC `qor_`, una vez que los nodos
-lo sirvan:
+También puedes leer un mensaje a través del espacio de nombres JSON-RPC `qor_`, en un nodo que
+lo sirva:
 
-> **Aún no se sirve:** ninguna compilación publicada de nodo sirve el espacio de nombres JSON-RPC `qor_`, por lo que esta llamada devuelve `-32601` (método no encontrado) en todos los endpoints públicos hoy. Consulta [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Solo en la testnet en los endpoints públicos:** el 29 de noviembre de 2026 el endpoint EVM público de la testnet servía el espacio de nombres `qor_` y el endpoint EVM público de la mainnet devolvía `-32601` (método no encontrado). Consulta [el espacio de nombres `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ```ts
 const m = await client.qor.getCrossVmMessage(messageId);
@@ -180,7 +186,7 @@ const m = await client.qor.getCrossVmMessage(messageId);
 
 ## El precompilado del puente EVM
 
-El enrutamiento EVM→nativo se ejecuta en la cadena a través del precompilado del
+Las llamadas desde la EVM se ejecutan en la cadena a través del precompilado del
 puente cross-VM, expuesto en `@qorechain/evm`:
 
 ```ts
@@ -196,7 +202,7 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 > el 7 de noviembre de 2026 un `eth_call` de solo lectura a él llegó a un contrato de la lista de permitidos y fue rechazado ("is not allowlisted") para cualquier otro destino. Consulta
 > [Precompilados EVM: Estado de la red](/developer-guide/evm-precompiles#network-status).
 
-Una vez activo, un contrato de Solidity (o viem) llama al precompilado en esa
-dirección para enrutar un mensaje a la capa nativa, y luego sigue su estado con
-los ayudantes de lectura de arriba. Consulta la [guía de EVM](/sdk/guides/evm)
-para ver la lista completa de precompilados.
+Donde está activo (hoy la testnet), un contrato de Solidity (o viem) llama al
+precompilado en esa dirección para ejecutar en la misma transacción un contrato QoreChain Native
+o un programa SVM de la lista de permitidos (consulta
+[De EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Consulta la [guía de EVM](/sdk/guides/evm) para ver la lista completa de precompilados.

@@ -63,7 +63,7 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **QCAI** — QoreChain Artificial Intelligence. 온체인 휴리스틱 엔진(`x/ai` 모듈)과 고급 추론 기능을 제공하는 오프체인 QCAI 사이드카를 포함한 QoreChain AI 서브시스템을 총칭하는 용어.
 
-**QoreChain Native** — CosmWasm 스마트 컨트랙트 런타임을 가리키는 QoreChain의 명칭: 컨트랙트는 표준 CosmWasm 라이브러리를 기준으로 Rust로 작성되어 WebAssembly로 컴파일됩니다. 세 가지 런타임(EVM, QoreChain Native, SVM) 중 하나입니다. 일반 컨트랙트 업로드와 인스턴스화는 현재 두 네트워크 모두에서 닫혀 있습니다([QoreChain Native 개발](/developer-guide/cosmwasm-development) 참조).
+**QoreChain Native** — CosmWasm 스마트 컨트랙트 런타임을 가리키는 QoreChain의 명칭: 컨트랙트는 표준 CosmWasm 라이브러리를 기준으로 Rust로 작성되어 WebAssembly로 컴파일됩니다. 세 가지 런타임(EVM, QoreChain Native, SVM) 중 하나입니다. 컨트랙트 업로드는 두 네트워크 모두에서 일반 계정에는 닫혀 있습니다(테스트넷에서는 거버넌스를 거칩니다). 인스턴스화는 메인넷에서는 닫혀 있고 테스트넷에서는 열려 있습니다([QoreChain Native 개발](/developer-guide/cosmwasm-development) 참조).
 
 **QCB** — QoreChain Bridge. 비IBC 체인(예: Ethereum, Bitcoin, Solana, Avalanche)에 연결하기 위한 QoreChain의 네이티브 브리지 프로토콜. QCB는 크로스체인 증명을 위해 검증자 증명 임계값(ML-DSA-87 서명 10개 중 7개)을 사용합니다. [브리지 아키텍처](/architecture/bridge-architecture)를 참조하세요.
 

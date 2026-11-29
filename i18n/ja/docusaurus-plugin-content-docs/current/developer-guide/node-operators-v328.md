@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # ノード運用者向け: v3.2.8チェックリスト
 
-リリース**v3.2.8**は両ネットワークで稼働しています。テストネット`qorechain-diana`は2026年11月12日(高さ9,929,500)から、メインネット`qorechain-vladi`は2026年11月18日(高さ4,273,000、ガバナンス提案17)からです。メインネットは2026年11月12日(高さ4,164,600、ガバナンス提案16)からv3.2.7を実行していました。このページの内容はメインネットのノードにも適用されます。例は、特に記載がない限りテストネットのエンドポイントを使用します。
+:::note ネットワークはより新しいリリースを実行しています
+メインネット`qorechain-vladi`は2026年11月26日から**v3.2.9**を実行し(高さ4,420,000、ガバナンス提案18)、テストネット`qorechain-diana`は2026年11月24日から**v3.2.10**を実行しています(高さ10,654,800)。今から参加するノードは、[マニフェスト](#manifest)が指定するリリース(メインネットは v3.2.9、テストネットは v3.2.10)をインストールします。このページの設定は v3.2.8 で導入されたものです。
+:::
+
+リリース**v3.2.8**は、テストネット`qorechain-diana`に2026年11月12日(高さ9,929,500)、メインネット`qorechain-vladi`に2026年11月18日(高さ4,273,000、ガバナンス提案17)に適用されました。メインネットは2026年11月12日(高さ4,164,600、ガバナンス提案16)からv3.2.7を実行していました。このページの内容はメインネットのノードにも適用されます。例は、特に記載がない限りテストネットのエンドポイントを使用します。
 
 このページは、v3.2.8でノード運用者が確認・変更すべき事項の短いリストです。バンドルに含まれる共有ライブラリ、コントラクトランタイムの設定、`app.toml`の新しいデフォルト値、新しいREST経路1つ、そしてまだv3.2.7のノードをアップグレードする手順を扱います。ノードガイドの全体については、[ノードの運用](/developer-guide/running-a-node)を参照してください。
 
@@ -15,7 +19,7 @@ sidebar_position: 11
 
 ## 1. `lib/`フォルダ全体をコピーする {#lib-folder}
 
-リリースバンドルには、`qorechaind`と、4つの共有ライブラリを含む`lib/`フォルダが入っています。
+v3.2.8以降、リリースバンドルには`qorechaind`と`lib/`フォルダが入っています。v3.2.8のバンドルには4つの共有ライブラリがあります。
 
 | ライブラリ | 役割 |
 | --- | --- |
@@ -27,7 +31,8 @@ sidebar_position: 11
 個別のファイルではなく、**フォルダ全体**をコピーしてください。Dockerfileの`COPY lib/ ...`行や、ベアメタルホストでの`cp -r lib/* ...`は、後のリリースでライブラリが追加されても動き続けますが、ファイル名を列挙する方法では動きません。
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# mainnet bundle; on the testnet use the bundle its manifest names
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ query_gas_limit = 0
 
 ## 6. 新しい経路: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8は、SVMモジュールのパラメーターを読み取る専用の経路を追加します。v3.2.8のノード(両ネットワーク)で提供され、より古いリリースのノードではHTTP `501`を返します。2026年11月19日には、公開メインネットは`enabled`が`false`で`200`を返しました。メインネットではSVMレーンはオフのままです。
+v3.2.8は、SVMモジュールのパラメーターを読み取る専用の経路を追加します。v3.2.8以降のノード(したがって両ネットワーク)で提供され、より古いリリースを実行するノードではHTTP `501`を返します。2026年11月29日には、メインネットのパラメーターは`enabled`が`false`でした。メインネットではSVMレーンはオフです。テストネットでは開放されています。
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 | フィールド | 意味 |
 | --- | --- |
-| `enabled` | SVMトランザクションレーンが開いているかどうか。アップグレード以降、テストネットでは`false`であり、ガバナンスが再度開くまでSVMへの書き込みは拒否されます |
+| `enabled` | SVMトランザクションレーンが開いているかどうか。上の11月12日の応答は`false`を示していますが、これはガバナンス提案37がテストネットのレーンを再開する前に読み取ったものです。テストネットでは開放、メインネットでは閉鎖されています |
 | `max_program_size`, `max_account_data_size` | バイト単位のサイズ上限(それぞれ10,485,760) |
 | `compute_budget_max` | トランザクションが要求できる最大のコンピュートバジェット(1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | ストレージ価格の入力値 |
@@ -109,13 +114,23 @@ SVMの送信ボタンを表示する前に`enabled`を読み取ってくださ�
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-2026年11月12日には、`version`が`3.2.8`、`minCompatible`が`3.2.8`、`upgradeType`が`height`、`upgradeHeight`が`9929500`、バイナリが`qorechaind-v3.2.8-b3-linux-amd64.tar.gz`と応答しました。`binary.url`を信頼する前に、`version`が`minCompatible`と等しいことを確認し、同じファイル内の`sha256`でアーカイブを検証してください。メインネットのマニフェストは`https://download.qore.host/mainnet/latest.json`にあります。2026年11月19日の時点で、`version`は`3.2.8`、`minCompatible`は`3.2.7`、`upgradeHeight`は`4273000`、バイナリは`qorechaind-v3.2.8-b3-linux-amd64.tar.gz`(107,091,599バイト、SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`)でした。メインネットでは`minCompatible`が`version`より低いため、両方をインストールしたリリースと照らし合わせてください。
+2026年11月29日の読み取りでは、2つのマニフェストは次の内容を指定していました。
+
+| 項目 | テストネット(`/testnet/latest.json`) | メインネット(`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version`と`minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| バンドル | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| サイズ(バイト) | 111,890,694 | 111,751,202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+正式な情報源はライブのマニフェストです。`binary.url`を信頼する前に`version`を`minCompatible`と照らし合わせ、同じファイル内の`sha256`でアーカイブを検証してください。
 
 ## 8. まだv3.2.7のノードをアップグレードする {#upgrade-from-v327}
 
-アップグレード高さは両ネットワークですでに過ぎている(テストネットは9,929,500、メインネットは4,273,000)ため、まだv3.2.7のノードは、その高さで`UPGRADE "v3.2.8" NEEDED`と表示して停止します。状態は保持されており、再同期は不要です。
+v3.2.8のアップグレード高さは両ネットワークですでに過ぎている(テストネットは9,929,500、メインネットは4,273,000)ため、まだv3.2.7のノードは、その高さで`UPGRADE "v3.2.8" NEEDED`と表示して停止します。状態は保持されます。マニフェストは現在より新しいリリースを指定しているため、ここまで遅れたノードには、v3.2.8の後にも越えるべきアップグレード高さがあります。テストネットは v3.2.9 が10,424,000、v3.2.10 が10,654,800、メインネットは v3.2.9 が4,420,000です([アップグレード](/developer-guide/running-a-node#upgrades)を参照)。v3.2.8の高さでの手順は次のとおりです。
 
-1. マニフェストに記載されたアーカイブをダウンロードし、SHA-256を検証します。
+1. v3.2.8のアーカイブを入手し、SHA-256を検証します(メインネットのバンドルは`qorechaind-v3.2.8-b3-linux-amd64.tar.gz`、107,091,599バイト、SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`でした)。
 2. ノードを停止します。
 3. `qorechaind`を置き換え、`lib/`フォルダ全体をコピーします([ステップ1](#lib-folder))。
 4. `[wasm] memory_cache_size`([ステップ2](#memory-cache))を確認し、`simulation_gas_limit`、JSON-RPCの名前空間、`query_gas_limit`について決定します([ステップ4と5](#app-toml-defaults))。
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-どちらのネットワークでも、新しく参加するノードは、v3.2.8のバイナリから直接開始します。ステートシンクとピアについては[テストネットへの接続](/getting-started/connecting-to-testnet)を、アップグレードの履歴については[ノードの運用](/developer-guide/running-a-node#upgrades)を参照してください。
+新しいノードにはこれらの手順は必要ありません。そのネットワークのマニフェストが指定するリリース(メインネットは v3.2.9、テストネットは v3.2.10)から開始します。ステートシンクとピアについては[テストネットへの接続](/getting-started/connecting-to-testnet)を、アップグレードの履歴については[ノードの運用](/developer-guide/running-a-node#upgrades)を参照してください。
 
 ## 制限とエラー
 
@@ -137,7 +152,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enab
 | 共有ライブラリが見つからないという起動エラー | `lib/`が全体としてコピーされていないか、ローダーがそこを指していない | セクション1 |
 | `memory_cache_size`が引き上げられたという警告 | 設定値が256 MiB未満である | 256以上に設定する |
 | コントラクトのディレクトリについての警告 | コントラクトコードがまだ古い場所にある | 都合のよいときに`<home>/wasm`へ移動する |
-| `/qorechain/svm/v1/params`からの`501` | ノードがv3.2.8ではない | ノードをアップグレードする([セクション8](#upgrade-from-v327)) |
+| `/qorechain/svm/v1/params`からの`501` | ノードがv3.2.8より古い | ノードをアップグレードする([セクション8](#upgrade-from-v327)) |
 
 ## 関連ページ
 

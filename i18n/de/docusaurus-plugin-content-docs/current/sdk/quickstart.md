@@ -99,10 +99,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor` (die typisierten `qor_`-JSON-RPC-Aufrufe) ist auf den öffentlichen
-Endpunkten nicht nutzbar: Kein veröffentlichter Node-Build stellt diesen Namespace
-bereit, daher liefert jeder Aufruf `-32601` (Methode nicht gefunden). Lesen Sie
-stattdessen über REST. Siehe
+`client.qor` (die typisierten `qor_`-JSON-RPC-Aufrufe) funktioniert nicht auf dem öffentlichen
+Mainnet-EVM-Endpunkt, der `-32601` (Methode nicht gefunden) liefert; am 29. November 2026 stellte der
+öffentliche Testnet-Endpunkt den Namespace bereit. Lesen Sie für alles, was in beiden
+Netzwerken funktionieren muss, über REST. Siehe
 [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace).
 
 ## 4. Eine QOR-Überweisung senden {#send-qor}

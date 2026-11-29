@@ -45,7 +45,7 @@ híbridos aceptan una opción `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`); `
 consulta a la red y por tanto necesita el endpoint REST (`rest`) en
 `qorechain-vladi` / `qorechain-diana`: lanza un error en lugar de adivinar. Consulta
 [¿Qué forma de sign-bytes?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-La forma no cambió en la v3.2.3 ni en la v3.2.4 de la cadena (v3.2.4 se ejecuta en la testnet desde el 19 de octubre de 2026 y en la mainnet desde el 23 de octubre de 2026; la v3.2.5 y la v3.2.6 no cambiaron nada aquí; la mainnet ejecuta la v3.2.7 desde el 12 de noviembre de 2026 y la v3.2.8 desde el 18 de noviembre de 2026): `"auto"`
+La forma no cambió en la v3.2.3 ni en la v3.2.4 de la cadena (v3.2.4 se ejecuta en la testnet desde el 19 de octubre de 2026 y en la mainnet desde el 23 de octubre de 2026; la v3.2.5 y la v3.2.6 no cambiaron nada aquí; la mainnet ejecutó la v3.2.7 desde el 12 de noviembre de 2026, la v3.2.8 desde el 18 de noviembre y ejecuta la v3.2.9 desde el 26 de noviembre de 2026): `"auto"`
 se resuelve en v2 en ambas redes, porque ambas aplicaron la actualización que cambió a esa forma.
 :::
 
@@ -143,7 +143,7 @@ Conserva el código de recuperación: un código distinto da una clave distinta.
 
 El SDK 0.12.0 es la versión de cliente para la cadena **v3.2.5**, que la mainnet aplicó
 en la altura 3,906,833 el 29 de octubre de 2026 (la testnet la aplicó el 26 de octubre).
-La mainnet ejecuta la v3.2.6 desde el 4 de noviembre, la v3.2.7 desde el 12 de noviembre y la v3.2.8 desde el 18 de noviembre; la testnet ejecutó la v3.2.6 desde el 27 de octubre, la v3.2.7 del 6 al 12 de noviembre y la v3.2.8 desde el 12 de noviembre; el formato de firma híbrida, las direcciones, los decimales y los memos no
+La mainnet ejecutó la v3.2.6 desde el 4 de noviembre, la v3.2.7 desde el 12 de noviembre, la v3.2.8 desde el 18 de noviembre y ejecuta la v3.2.9 desde el 26 de noviembre; la testnet ejecutó la v3.2.6 desde el 27 de octubre, la v3.2.7 desde el 6 de noviembre, la v3.2.8 desde el 12 de noviembre, la v3.2.9 desde el 20 de noviembre y ejecuta la v3.2.10 desde el 24 de noviembre; el formato de firma híbrida, las direcciones, los decimales y los memos no
 cambiaron, así que una transacción construida con la 0.10.0 sigue siendo válida.
 TypeScript, Python, Go, Rust y Java pasan todos a la 0.12.0, junto con `@qorechain/react`,
 `@qorechain/evm`, `@qorechain/svm` y `create-qorechain-dapp`. La versión se comprobó
@@ -167,7 +167,7 @@ registrada, leída de vuelta y retirada allí, además de lecturas en la mainnet
 valor predeterminado de localhost, selecciona `localnet` o pasa `endpoints`. Los endpoints
 públicos de la testnet tienen un límite de peticiones por IP, así que el tráfico de producción
 debería ejecutar o usar su propio nodo. Ningún preajuste define un endpoint de gRPC ni de SVM
-en las redes públicas (las transacciones SVM no están abiertas), y la mainnet no tiene un
+en las redes públicas, y la mainnet no tiene un
 WebSocket de EVM público: el código que necesite alguno de ellos falla con un error que nombra el
 endpoint que hay que pasar, en lugar de recurrir a localhost. En Rust los endpoints opcionales
 ahora son `Option<String>`; en Python, Go y Java un endpoint sin establecer es `None`, una
@@ -188,8 +188,8 @@ transacciones reales en la testnet. No tenía constructores para nada introducid
 después de la v3.2.4; las novedades de la v3.2.5 llegaron con la
 [0.12.0](#whats-new-0120). La mainnet ejecutó la v3.2.7 desde el 12 de noviembre de 2026 (altura
 4,164,600, propuesta de gobernanza 16; la v3.2.6 desde el 4 de noviembre en la altura 4,020,000; antes la v3.2.5, desde el 29 de octubre en la altura
-3,906,833) y ejecuta la v3.2.8 desde el 18 de noviembre de 2026 (altura 4,273,000, propuesta 17); la 0.10.0 se construyó para la v3.2.4 y el formato de firma no
-cambió hasta la v3.2.7. La testnet aplicó la v3.2.5 y la v3.2.6 el 26 y el 27 de octubre de 2026, la v3.2.7 el 6 de noviembre y la v3.2.8 el 12 de noviembre (ninguna versión del SDK tiene constructores para los mensajes de la v3.2.7, que están en la mainnet desde el 12 de noviembre de 2026). Lo que trajo la 0.10.0
+3,906,833), ejecutó la v3.2.8 desde el 18 de noviembre de 2026 (altura 4,273,000, propuesta 17) y ejecuta la v3.2.9 desde el 26 de noviembre de 2026 (altura 4,420,000, propuesta 18); la 0.10.0 se construyó para la v3.2.4 y el formato de firma no
+cambió hasta la v3.2.7. La testnet aplicó la v3.2.5 y la v3.2.6 el 26 y el 27 de octubre de 2026, la v3.2.7 el 6 de noviembre, la v3.2.8 el 12 de noviembre, la v3.2.9 el 20 de noviembre y la v3.2.10 el 24 de noviembre (ninguna versión del SDK tiene constructores para los mensajes de la v3.2.7, que están en la mainnet desde el 12 de noviembre de 2026). Lo que trajo la 0.10.0
 (todo sigue en la 0.14.0):
 
 | Área | En la 0.10.0 |
@@ -209,7 +209,7 @@ están ahora en la 0.14.0.
 ## Qué añadió la 0.9.0 {#whats-new-090}
 
 El SDK 0.9.0 fue la versión de cliente para la cadena **v3.2.2** y **v3.2.3** (mainnet
-las aplicó en las alturas 3,556,788 y 3,662,051; la mainnet ejecutó la v3.2.4 desde el 23 de octubre de 2026 (altura 3,742,566), ejecutó la v3.2.5 desde el 29 de octubre, ejecutó la v3.2.6 desde el 4 de noviembre y la v3.2.7 desde el 12 de noviembre de 2026 y ejecuta la v3.2.8 desde el 18 de noviembre de 2026, y la testnet ejecuta la v3.2.4 o posterior desde el 19 de octubre de 2026). El
+las aplicó en las alturas 3,556,788 y 3,662,051; la mainnet ejecutó la v3.2.4 desde el 23 de octubre de 2026 (altura 3,742,566), ejecutó la v3.2.5 desde el 29 de octubre, ejecutó la v3.2.6 desde el 4 de noviembre y la v3.2.7 desde el 12 de noviembre de 2026, ejecutó la v3.2.8 desde el 18 de noviembre y ejecuta la v3.2.9 desde el 26 de noviembre de 2026, y la testnet ejecuta la v3.2.4 o posterior desde el 19 de octubre de 2026). El
 formato de firma, las direcciones, los decimales, los memos y las comisiones no
 cambiaron, así que la forma de sign-bytes híbridos v2 que firman la 0.8.1 y las
 posteriores sigue siendo la correcta. Lo nuevo:
@@ -243,7 +243,7 @@ mainnet y en la testnet. Estos son los límites que eliminó la
 | --- | --- |
 | Sin constructores de prueba de posesión, de ventana con alcance ni de consentimiento EIP-7702 | Usa `qorechaind tx pqc register-key-v2 … --pqc-key <name>`, `open-evm-window --native-only` / `--allowed-targets` y `authorize-evm-delegation` / `clear-evm-delegation` (consulta [Ventana de autorización EVM](/getting-started/first-transaction#evm-window), [Delegaciones EIP-7702](/architecture/post-quantum-security#eip-7702)) |
 | `ensurePqcRegistered` sin un `status` difundía el registro sin comprobar, e informaba éxito cuando había registrada una clave distinta | Un segundo registro para una cuenta que ya tiene una clave es rechazado **después de cobrar la comisión**. Lee primero `GET /qorechain/pqc/v1/account/{address}` y pasa `status: { registered: found }` |
-| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Llamaban a una ruta `/accounts/` en plural o al espacio de nombres `qor_`, que los endpoints públicos no sirven (HTTP 501, `-32601`). Lee la ruta REST en singular indicada arriba |
+| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Llamaban a una ruta `/accounts/` en plural o al espacio de nombres `qor_`, que los endpoints públicos no servían entonces (HTTP 501, `-32601`). Lee la ruta REST en singular indicada arriba |
 | `TxClient` / `bankSend` y los clientes de rollup, multilayer y cross-VM firmaban solo de forma clásica | Las redes lo rechazan para cualquier cuenta que tenga una clave. Envía mediante `signAndBroadcastHybrid` |
 | Las transacciones fallidas dentro de un bloque perdían su codespace | Lee la transacción desde `GET /cosmos/tx/v1beta1/txs/{hash}` |
 | La constante exportada `VERSION` de la 0.8.3 informaba `0.8.0` | Lee la versión instalada desde `package.json` |

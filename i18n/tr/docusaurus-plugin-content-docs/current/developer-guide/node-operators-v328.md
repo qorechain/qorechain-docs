@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # Düğüm Operatörleri: v3.2.8 Kontrol Listesi
 
-**v3.2.8** sürümü her iki ağda da çalışmaktadır: `qorechain-diana` test ağında 12 Kasım 2026'dan beri (yükseklik 9,929,500) ve `qorechain-vladi` ana ağında 18 Kasım 2026'dan beri (yükseklik 4,273,000, yönetişim önerisi 17). Ana ağ 12 Kasım 2026'dan beri v3.2.7 çalıştırıyordu (yükseklik 4,164,600, yönetişim önerisi 16). Bu sayfadaki her şey bir ana ağ düğümü için de geçerlidir; örnekler, aksi belirtilmedikçe test ağı uç noktalarını kullanır.
+:::note Ağlar daha yeni sürümler çalıştırıyor
+Ana ağ `qorechain-vladi` 26 Kasım 2026'dan beri **v3.2.9** çalıştırır (yükseklik 4,420,000, yönetişim önerisi 18); test ağı `qorechain-diana` ise 24 Kasım 2026'dan beri **v3.2.10** çalıştırır (yükseklik 10,654,800). Şimdi katılan bir düğüm [manifestin](#manifest) adlandırdığı sürümü kurar: ana ağda v3.2.9, test ağında v3.2.10. Bu sayfadaki ayarlar v3.2.8 ile getirilmiştir.
+:::
+
+**v3.2.8** sürümü `qorechain-diana` test ağına 12 Kasım 2026'da (yükseklik 9,929,500), `qorechain-vladi` ana ağına ise 18 Kasım 2026'da (yükseklik 4,273,000, yönetişim önerisi 17) ulaştı. Ana ağ 12 Kasım 2026'dan beri v3.2.7 çalıştırıyordu (yükseklik 4,164,600, yönetişim önerisi 16). Bu sayfadaki her şey bir ana ağ düğümü için de geçerlidir; örnekler, aksi belirtilmedikçe test ağı uç noktalarını kullanır.
 
 Bu sayfa, bir düğüm operatörünün v3.2.8 için neyi kontrol edip değiştireceğinin kısa listesidir: paketteki paylaşımlı kütüphaneler, sözleşme çalışma zamanı ayarları, yeni `app.toml` varsayılanları, yeni bir REST rotası ve hâlâ v3.2.7 üzerinde olan bir düğümü yükseltme adımları. Tam düğüm kılavuzu için bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node).
 
@@ -15,7 +19,7 @@ Bu sayfa, bir düğüm operatörünün v3.2.8 için neyi kontrol edip değiştir
 
 ## 1. `lib/` klasörünün tamamını kopyalayın {#lib-folder}
 
-Sürüm paketi, `qorechaind` dosyasını ve dört paylaşımlı kütüphane içeren bir `lib/` klasörünü barındırır:
+v3.2.8'den itibaren sürüm paketi `qorechaind` dosyasını ve bir `lib/` klasörünü içerir. v3.2.8 paketinde dört paylaşımlı kütüphane vardır:
 
 | Kütüphane | Rol |
 | --- | --- |
@@ -27,7 +31,8 @@ Sürüm paketi, `qorechaind` dosyasını ve dört paylaşımlı kütüphane içe
 Tek tek dosyaları değil, **klasörün tamamını** kopyalayın. Bir Dockerfile'daki `COPY lib/ ...` satırı veya çıplak sunucudaki `cp -r lib/* ...` komutu, sonraki bir sürüm kütüphane eklediğinde de çalışmaya devam eder; adlandırılmış dosyalardan oluşan bir liste çalışmaz.
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# mainnet bundle; on the testnet use the bundle its manifest names
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ Bu ayar yalnızca kendi düğümünüzün sözleşme sorgularına verdiği yanı
 
 ## 6. Yeni rota: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8, SVM modülü parametreleri için salt okunur bir rota ekler. v3.2.8 üzerindeki düğümler (her iki ağ) bunu sunar; daha eski bir sürüm çalıştıran düğüm HTTP `501` yanıtı verir. 19 Kasım 2026'da herkese açık ana ağ `enabled` `false` ile `200` yanıtı verdi: SVM şeridi ana ağda kapalı kalır.
+v3.2.8, SVM modülü parametreleri için salt okunur bir rota ekler. v3.2.8 ve sonrası üzerindeki düğümler (dolayısıyla her iki ağ) bunu sunar; daha eski bir sürüm çalıştıran düğüm HTTP `501` yanıtı verir. 29 Kasım 2026'da ana ağ parametreleri `enabled` `false` gösterdi: SVM şeridi ana ağda kapalıdır. Test ağında açıktır.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 | Alan | Anlamı |
 | --- | --- |
-| `enabled` | SVM işlem hattının açık olup olmadığı. Yükseltmeden beri test ağında `false`; bu yüzden yönetişim yeniden açana kadar SVM yazmaları reddedilir |
+| `enabled` | SVM işlem hattının açık olup olmadığı. Yukarıdaki 12 Kasım yanıtı `false` gösterir; yönetişim önerisi 37 test ağında hattı yeniden açmadan önce okunmuştur. Test ağında açık, ana ağda kapalıdır |
 | `max_program_size`, `max_account_data_size` | Bayt cinsinden boyut limitleri (her biri 10,485,760) |
 | `compute_budget_max` | Bir işlemin isteyebileceği en büyük hesaplama bütçesi (1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | Depolama fiyatı girdileri |
@@ -109,13 +114,23 @@ Manifest, hangi ikili dosyanın kurulacağı konusunda gerçeğin kaynağıdır:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-12 Kasım 2026'da `version` `3.2.8`, `minCompatible` `3.2.8`, `upgradeType` `height`, `upgradeHeight` `9929500` ve ikili dosya olarak `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` yanıtını verdi. `binary.url` değerine güvenmeden önce `version` değerinin `minCompatible` değerine eşit olduğunu kontrol edin ve arşivi aynı dosyadaki `sha256` ile doğrulayın. Ana ağ manifesti `https://download.qore.host/mainnet/latest.json` adresindedir. 19 Kasım 2026'da okunduğunda `version` `3.2.8`, `minCompatible` `3.2.7`, `upgradeHeight` `4273000` ve ikili dosya olarak `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 bayt, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`) belirtiyordu; ana ağda `minCompatible`, `version` değerinden düşüktür; bu yüzden ikisini de kurduğunuz sürümle karşılaştırın.
+29 Kasım 2026'da okunduğunda iki manifest şunları adlandırıyordu:
+
+| Alan | Test ağı (`/testnet/latest.json`) | Ana ağ (`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version` ve `minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| Paket | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| Bayt cinsinden boyut | 111,890,694 | 111,751,202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+Asıl kaynak canlı manifesttir. `binary.url` değerine güvenmeden önce `version` değerini `minCompatible` ile karşılaştırın ve arşivi aynı dosyadaki `sha256` ile doğrulayın.
 
 ## 8. Hâlâ v3.2.7 üzerinde olan bir düğümü yükseltin {#upgrade-from-v327}
 
-Yükseltme yüksekliği her iki ağda da geçti (test ağı 9,929,500; ana ağ 4,273,000); bu yüzden hâlâ v3.2.7 üzerinde olan bir düğüm o yükseklikte `UPGRADE "v3.2.8" NEEDED` ile durur. Durumu korunur ve yeniden eşitlenmesi gerekmez.
+v3.2.8 yükseltme yüksekliği her iki ağda da geçti (test ağı 9,929,500; ana ağ 4,273,000); bu yüzden hâlâ v3.2.7 üzerinde olan bir düğüm o yükseklikte `UPGRADE "v3.2.8" NEEDED` ile durur. Durumu korunur. Manifest artık daha yeni bir sürüm adlandırır; bu yüzden bu kadar geride olan bir düğümün v3.2.8'den sonra geçmesi gereken başka yükseltme yükseklikleri vardır: test ağında 10,424,000'de v3.2.9 ve 10,654,800'de v3.2.10; ana ağda 4,420,000'de v3.2.9 (bkz. [Yükseltmeler](/developer-guide/running-a-node#upgrades)). v3.2.8 yüksekliği için adımlar şunlardır:
 
-1. Manifestte adı geçen arşivi indirin ve SHA-256 değerini doğrulayın.
+1. v3.2.8 arşivini edinin ve SHA-256 değerini doğrulayın (ana ağ paketi `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi: 107,091,599 bayt, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Düğümü durdurun.
 3. `qorechaind` dosyasını değiştirin ve `lib/` klasörünün tamamını kopyalayın ([adım 1](#lib-folder)).
 4. `[wasm] memory_cache_size` değerini kontrol edin ([adım 2](#memory-cache)); `simulation_gas_limit`, JSON-RPC ad alanları ve `query_gas_limit` hakkında karar verin ([adım 4 ve 5](#app-toml-defaults)).
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Her iki ağa yeni katılan bir düğüm doğrudan v3.2.8 ikili dosyasıyla başlar; durum eşitleme ve eşler için bkz. [Test Ağına Bağlanma](/getting-started/connecting-to-testnet), yükseltme geçmişi için [Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades).
+Yeni bir düğümün bu adımlara ihtiyacı yoktur: kendi ağının manifestinin adlandırdığı sürümle başlar (ana ağda v3.2.9, test ağında v3.2.10); durum eşitleme ve eşler için bkz. [Test Ağına Bağlanma](/getting-started/connecting-to-testnet), yükseltme geçmişi için [Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades).
 
 ## Sınırlar ve hatalar
 
@@ -137,7 +152,7 @@ Her iki ağa yeni katılan bir düğüm doğrudan v3.2.8 ikili dosyasıyla başl
 | Eksik bir paylaşımlı kütüphane hakkında başlatma hatası | `lib/` bütün olarak kopyalanmadı veya yükleyici ona işaret etmiyor | Bölüm 1 |
 | `memory_cache_size` değerinin yükseltildiğine dair uyarı | Yapılandırılan değer 256 MiB'ın altında | 256 veya daha fazlasını ayarlayın |
 | Sözleşme dizini hakkında uyarı | Sözleşme kodu hâlâ eski konumda | Uygun bir zamanda `<home>/wasm` içine taşıyın |
-| `/qorechain/svm/v1/params` rotasından `501` | Düğüm v3.2.8 üzerinde değil | Düğümü yükseltin ([bölüm 8](#upgrade-from-v327)) |
+| `/qorechain/svm/v1/params` rotasından `501` | Düğüm v3.2.8'den eski | Düğümü yükseltin ([bölüm 8](#upgrade-from-v327)) |
 
 ## İlgili sayfalar
 

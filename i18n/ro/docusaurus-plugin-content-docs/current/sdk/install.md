@@ -44,7 +44,7 @@ primesc o opțiune `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`); `"auto"`
 interoghează rețeaua și are deci nevoie de endpoint-ul REST (`rest`) pe
 `qorechain-vladi` / `qorechain-diana`: aruncă o eroare în loc să ghicească. Vezi
 [Ce formă de sign-bytes?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Forma nu s-a schimbat în chain v3.2.3 sau v3.2.4 (v3.2.4 rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; v3.2.5 și v3.2.6 nu au schimbat nimic aici; mainnet a rulat v3.2.7 din 12 noiembrie 2026 și rulează v3.2.8 din 18 noiembrie 2026): `"auto"`
+Forma nu s-a schimbat în chain v3.2.3 sau v3.2.4 (v3.2.4 rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; v3.2.5 și v3.2.6 nu au schimbat nimic aici; mainnet a rulat v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie și rulează v3.2.9 din 26 noiembrie 2026): `"auto"`
 se rezolvă la v2 pe ambele rețele, deoarece ambele au aplicat upgrade-ul care a comutat la ea.
 :::
 
@@ -145,7 +145,7 @@ Păstrați codul de recuperare: un alt cod dă o altă cheie.
 
 SDK 0.12.0 este versiunea de client pentru chain **v3.2.5**, pe care mainnet a aplicat-o
 la înălțimea 3.906.833, pe 29 octombrie 2026 (testnet-ul a aplicat-o pe 26 octombrie). Mainnet-ul
-rulează v3.2.6 din 4 noiembrie, v3.2.7 din 12 noiembrie și v3.2.8 din 18 noiembrie; testnet-ul a rulat v3.2.6 din 27 octombrie, v3.2.7 din 6 până pe 12 noiembrie și v3.2.8 din 12 noiembrie; formatul de
+a rulat v3.2.6 din 4 noiembrie, v3.2.7 din 12 noiembrie, v3.2.8 din 18 noiembrie și rulează v3.2.9 din 26 noiembrie; testnet-ul a rulat v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie, v3.2.9 din 20 noiembrie și rulează v3.2.10 din 24 noiembrie; formatul de
 semnare hibridă, adresele, zecimalele și memo-urile nu s-au schimbat, deci o
 tranzacție construită cu 0.10.0 rămâne validă. TypeScript, Python, Go, Rust și Java
 trec toate la 0.12.0, împreună cu `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -169,8 +169,8 @@ transfer bancar hibrid pe testnet și cu o cheie KEM înregistrată, citită în
 **Schimbare de comportament de verificat la actualizare.** Dacă codul dvs. se baza pe
 valoarea implicită localhost, selectați `localnet` sau transmiteți `endpoints`. Endpoint-urile
 publice de testnet sunt limitate ca rată per IP, deci traficul de producție ar trebui să ruleze sau să folosească propriul
-nod. Nicio presetare nu setează un endpoint gRPC sau SVM pe rețelele publice (tranzacțiile
-SVM nu sunt deschise), iar mainnet nu are WebSocket EVM public: codul care are nevoie de
+nod. Nicio presetare nu setează un endpoint gRPC sau SVM pe rețelele publice,
+iar mainnet nu are WebSocket EVM public: codul care are nevoie de
 unul dintre ele eșuează cu o eroare ce numește endpoint-ul de transmis, în loc să revină
 la localhost. În Rust, endpoint-urile opționale sunt acum `Option<String>`; în Python, Go
 și Java un endpoint nesetat este `None`, un șir gol și `null`.
@@ -189,8 +189,8 @@ Versiunea a fost verificată în fiecare limbaj cu tranzacții reale pe testnet.
 constructori pentru nimic introdus după v3.2.4; adăugirile v3.2.5 au venit cu
 [0.12.0](#whats-new-0120). Mainnet a rulat v3.2.7 din 12 noiembrie 2026 (înălțimea
 4.164.600, propunerea de guvernanță 16; v3.2.6 din 4 noiembrie la înălțimea 4.020.000; v3.2.5 înainte de ea, din 29 octombrie la înălțimea
-3.906.833) și rulează v3.2.8 din 18 noiembrie 2026 (înălțimea 4.273.000, propunerea 17); 0.10.0 a fost construit pentru v3.2.4, iar formatul de semnare nu s-a
-schimbat până la v3.2.7. Testnet-ul a aplicat v3.2.5 și v3.2.6 pe 26 și 27 octombrie 2026, v3.2.7 pe 6 noiembrie și v3.2.8 pe 12 noiembrie (nicio versiune SDK nu are constructori pentru mesajele v3.2.7, care sunt pe mainnet din 12 noiembrie 2026). Ce a adus 0.10.0
+3.906.833), a rulat v3.2.8 din 18 noiembrie 2026 (înălțimea 4.273.000, propunerea 17) și rulează v3.2.9 din 26 noiembrie 2026 (înălțimea 4.420.000, propunerea 18); 0.10.0 a fost construit pentru v3.2.4, iar formatul de semnare nu s-a
+schimbat până la v3.2.7. Testnet-ul a aplicat v3.2.5 și v3.2.6 pe 26 și 27 octombrie 2026, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie și v3.2.10 pe 24 noiembrie (nicio versiune SDK nu are constructori pentru mesajele v3.2.7, care sunt pe mainnet din 12 noiembrie 2026). Ce a adus 0.10.0
 (totul este încă în 0.14.0):
 
 | Zonă | În 0.10.0 |
@@ -210,7 +210,7 @@ sunt acum la 0.14.0.
 ## Ce a adăugat 0.9.0 {#whats-new-090}
 
 SDK 0.9.0 a fost versiunea de client pentru chain **v3.2.2** și **v3.2.3** (mainnet
-le-a aplicat la înălțimile 3.556.788 și 3.662.051; mainnet a rulat v3.2.4 din 23 octombrie 2026 (înălțimea 3.742.566) a rulat v3.2.5 din 29 octombrie, a rulat v3.2.6 din 4 noiembrie a rulat v3.2.7 din 12 noiembrie 2026 și rulează v3.2.8 din 18 noiembrie 2026, iar testnet-ul rulează v3.2.4 sau mai nou din 19 octombrie 2026).
+le-a aplicat la înălțimile 3.556.788 și 3.662.051; mainnet a rulat v3.2.4 din 23 octombrie 2026 (înălțimea 3.742.566) a rulat v3.2.5 din 29 octombrie, a rulat v3.2.6 din 4 noiembrie, a rulat v3.2.7 din 12 noiembrie 2026, a rulat v3.2.8 din 18 noiembrie și rulează v3.2.9 din 26 noiembrie 2026, iar testnet-ul rulează v3.2.4 sau mai nou din 19 octombrie 2026).
 Formatul de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au
 schimbat, deci forma v2 a sign-bytes hibride pe care o semnează 0.8.1 și versiunile
 ulterioare este în continuare cea corectă. Ce este nou:
@@ -244,7 +244,7 @@ care 0.9.0 le-a eliminat, iar unele dintre ele costă un comision dacă nu le cu
 | --- | --- |
 | Fără constructori pentru dovada de posesie, ferestre cu domeniu restrâns sau consimțământ EIP-7702 | Folosește `qorechaind tx pqc register-key-v2 … --pqc-key <name>`, `open-evm-window --native-only` / `--allowed-targets` și `authorize-evm-delegation` / `clear-evm-delegation` (vezi [fereastra de autorizare EVM](/getting-started/first-transaction#evm-window), [delegările EIP-7702](/architecture/post-quantum-security#eip-7702)) |
 | `ensurePqcRegistered` fără un `status` difuza înregistrarea neverificată și raporta succes când era înregistrată o altă cheie | O a doua înregistrare pentru un cont care deține deja o cheie este refuzată **după ce comisionul este perceput**. Citește mai întâi `GET /qorechain/pqc/v1/account/{address}` și transmite `status: { registered: found }` |
-| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Apelau o cale `/accounts/` la plural sau namespace-ul `qor_`, pe care endpoint-urile publice nu îl servesc (HTTP 501, `-32601`). Citește ruta REST la singular de mai sus |
+| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | Apelau o cale `/accounts/` la plural sau namespace-ul `qor_`, pe care endpoint-urile publice nu îl serveau atunci (HTTP 501, `-32601`). Citește ruta REST la singular de mai sus |
 | `TxClient` / `bankSend` și clienții pentru rollup, multilayer și cross-VM semnau doar clasic | Rețelele refuză asta pentru orice cont care are o cheie. Trimite prin `signAndBroadcastHybrid` |
 | Tranzacțiile eșuate în interiorul blocului pierdeau codespace-ul | Citește tranzacția de la `GET /cosmos/tx/v1beta1/txs/{hash}` |
 | Constanta exportată `VERSION` din 0.8.3 raporta `0.8.0` | Citește versiunea instalată din `package.json` |

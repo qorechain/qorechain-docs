@@ -10,7 +10,7 @@ sidebar_position: 2
 تدعم QoreChain أنواعًا متعددة من المحافظ عبر بيئات التنفيذ الأصلية وEVM وSVM. اختر المحفظة التي تناسب حالة الاستخدام الخاصة بك.
 
 :::note
-القيم أدناه تغطي كلًّا من الشبكة الرئيسية **`qorechain-vladi`** (معرّف سلسلة EVM ‏**9801**، تعمل منذ 7 يونيو 2026، الإصدار v3.2.8 منذ 18 نوفمبر 2026) وشبكة الاختبار **`qorechain-diana`** (معرّف سلسلة EVM ‏**9800**، الإصدار v3.2.9 منذ 20 نوفمبر 2026، بعد v3.2.8 منذ 12 نوفمبر). نقاط النهاية العامة لكلتا الشبكتين مدرجة في [الشبكات](/appendix/networks#public-endpoints).
+القيم أدناه تغطي كلًّا من الشبكة الرئيسية **`qorechain-vladi`** (معرّف سلسلة EVM ‏**9801**، تعمل منذ 7 يونيو 2026، الإصدار v3.2.9 منذ 26 نوفمبر 2026) وشبكة الاختبار **`qorechain-diana`** (معرّف سلسلة EVM ‏**9800**، الإصدار v3.2.10 منذ 24 نوفمبر 2026، بعد v3.2.9 منذ 20 نوفمبر). نقاط النهاية العامة لكلتا الشبكتين مدرجة في [الشبكات](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (موصى بها) {#qorex}
@@ -117,8 +117,8 @@ console.log(w.svm);                            // base58 (same identity)
 
 ## محافظ Solana ‏(SVM)
 
-:::caution إرسال معاملات SVM معطّل حاليًا
-مسار تنفيذ SVM **معطّل حاليًا على مستوى الشبكة بأكملها بالنسبة لإرسال المعاملات** — لا تُرسل معاملات عبر محفظة متوافقة مع Solana إلى QoreChain في الوقت الحالي. قد تظل قراءة الأرصدة/الشرائح (slots) تعمل؛ راجع [تطوير SVM](/developer-guide/svm-development) لمعرفة الوضع الحالي.
+:::caution معاملات SVM: مغلقة على الشبكة الرئيسية ومفتوحة على شبكة الاختبار
+مسار تنفيذ SVM **مغلق على الشبكة الرئيسية**، لذا لا تُرسل معاملات عبر محفظة متوافقة مع Solana إلى `qorechain-vladi`. وتعمل قراءة الأرصدة والشرائح (slots). والمسار **مفتوح على شبكة الاختبار**؛ وطريقة إرسال معاملات بصيغة Solana هناك موصوفة في [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329). راجع [تطوير SVM](/developer-guide/svm-development) لمعرفة الوضع الحالي.
 :::
 
 بيئة تنفيذ SVM في QoreChain متوافقة مع أدوات Solana القياسية، ويظهر **رصيد QOR الأصلي للحساب مباشرة على واجهة SVM** (بوحدة lamports، بـ 9 خانات عشرية؛ 1 uqor = 1,000 lamports). يمكنك توصيل أي محفظة أو مكتبة متوافقة مع Solana.
@@ -128,13 +128,13 @@ console.log(w.svm);                            // base58 (same identity)
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-نقاط نهاية SVM العامة هي **للقراءة فقط**؛ ويتطلب إرسال المعاملات تشغيل عقدتك الخاصة. راجع [تطوير SVM](/developer-guide/svm-development) للتفاصيل.
+نقطة نهاية SVM العامة على الشبكة الرئيسية **للقراءة فقط**. لمعاملات SVM على شبكة الاختبار، انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329) و[تطوير SVM](/developer-guide/svm-development).
 
 ## المحافظ الداعمة لـ PQC (إلزامية على مسار Cosmos)
 

@@ -40,7 +40,7 @@ Die Neuerungen dahinter:
 | Umschlag | Die versiegelte Nachricht, gespeichert als Textdatei, die Sie auf beliebigem Weg verschicken können |
 | Native | QoreChain Native, die CosmWasm-Lane, in der Contracts in Rust geschrieben werden |
 | Bridge-Precompile | Ein eingebauter Contract bei `0x0000000000000000000000000000000000000901`, der es einem EVM-Contract erlaubt, einen Native-Contract aufzurufen |
-| Allowlist | Die Native-Contracts, die die Governance für die Bridge freigegeben hat |
+| Allowlist | Die Ziele, die die Governance für die Bridge freigegeben hat. Dieser Workshop verwendet die darauf stehenden Native-Contracts |
 | EVM-Fenster | Eine kurze, begrenzte Erlaubnis, von einem Konto aus Transaktionen im Ethereum-Stil zu senden. Zum Öffnen braucht es eine mit beiden Schlüsseln signierte Transaktion |
 
 :::caution Nur Wegwerf-Konten im Testnet
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argument | Bedeutung |
 | --- | --- |
-| `targetVM` | `1` für Native |
+| `targetVM` | `1` für Native, der Wert, den dieser Workshop verwendet (`2` zielt auf ein SVM-Programm, siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | Die Adresse `qor1...` des Native-Contracts |
 | `payload` | Die JSON-Nachricht des Native-Contracts |
 
-Die Bridge erreicht nur Native-Contracts, die die **Governance** genehmigt hat. Die Liste ist öffentlich, in den crossvm-Parametern (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), und jeder Eintrag ist an den Code des Contracts gebunden, sodass ein genehmigter Contract später nicht gegen anderen Code ausgetauscht werden kann.
+Auf der Native-Seite erreicht die Bridge nur Contracts, die die **Governance** genehmigt hat. Die Liste ist öffentlich, in den crossvm-Parametern (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), und jeder Eintrag ist an den Code des Contracts gebunden, sodass ein genehmigter Contract später nicht gegen anderen Code ausgetauscht werden kann.
 
 Der Native-Contract, den Sie aufrufen werden, `qday-receipts`, steht auf der Testnet-Allowlist (Governance-Vorschlag 40, Code-ID 865):
 

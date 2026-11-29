@@ -38,7 +38,7 @@ A few constraints follow from the [settlement → proof matrix](/rollups/overvie
 As of RDK v0.4.2, the Wasm VM option (the runtime that executes QoreChain Native contracts) is named **`native`** — QoreChain Native. `cosmwasm` remains an accepted legacy alias, and both map to `cosmwasm` on the wire, so the chain, explorer, and Dashboard are unchanged.
 
 :::note
-Per-preset configuration was checked against the chain's profile table in the v3.2.3 source; the table is unchanged in the v3.2.4 source and the v3.2.6 source (testnet), checked 27 October 2026; mainnet has run v3.2.6 since 4 November 2026 and v3.2.7 since 12 November, and the testnet has since moved to v3.2.7 and then v3.2.8, so the profile table was not re-read against those sources). In it, `create-rollup` applies the profile's preset automatically: **`defi` = zk + EVM, `gaming` = based + custom VM, `nft` = optimistic + QoreChain Native (Wasm), `enterprise` = based + EVM, `custom` = optimistic + EVM (defaults)**. The `custom` preset leaves every field open — the values shown are its starting defaults.
+Per-preset configuration was checked against the chain's profile table in the v3.2.3 source; the table is unchanged in the v3.2.4 source and the v3.2.6 source (testnet), checked 27 October 2026; mainnet has run v3.2.6 since 4 November 2026 and v3.2.7 since 12 November, and both networks have since moved to later releases, so the profile table was not re-read against those sources. In it, `create-rollup` applies the profile's preset automatically: **`defi` = zk + EVM, `gaming` = based + custom VM, `nft` = optimistic + QoreChain Native (Wasm), `enterprise` = based + EVM, `custom` = optimistic + EVM (defaults)**. The `custom` preset leaves every field open — the values shown are its starting defaults.
 :::
 
 Treat the four domain presets as sensible starting points and the **`custom`** profile as the fully open option. The precise bundled parameters can change between releases — query `rdk config` (below) for the authoritative values, then start from the closest preset and refine.
@@ -60,7 +60,7 @@ Some details are easy to assume and are worth knowing before you pick a profile:
 
 ## Choosing a profile {#getting-a-recommendation}
 
-The `suggest-profile` query and the RDK's `suggestProfile()` helper are meant to recommend a preset from a plain-language description. They rely on the `qor_suggestRollupProfile` JSON-RPC method, which the public endpoints do not serve, so `suggestProfile()` currently always returns `defi` as a **fallback**, and `qorechaind query rdk suggest-profile` only prints a pointer to that RPC. Pick a profile from the table above instead, and review it against your requirements (settlement guarantees, sequencer trust model, data availability needs, and VM).
+The `suggest-profile` query and the RDK's `suggestProfile()` helper are meant to recommend a preset from a plain-language description. They rely on the `qor_suggestRollupProfile` JSON-RPC method. The public mainnet EVM endpoint does not serve the `qor_` namespace (the testnet served it on 29 November 2026; the helper was not tested against it for this page). When `suggestProfile()` cannot get an answer it returns `defi` as a **fallback**, and `qorechaind query rdk suggest-profile` only prints a pointer to that RPC. Pick a profile from the table above instead, and review it against your requirements (settlement guarantees, sequencer trust model, data availability needs, and VM).
 
 ---
 

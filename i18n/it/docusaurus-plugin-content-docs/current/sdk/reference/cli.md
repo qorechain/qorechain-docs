@@ -45,8 +45,9 @@ stake da [Profili preset](/rollups/preset-profiles) e dai parametri live del mod
 prima di trasmettere.
 
 Il template `fullstack-web` legge la panoramica della tokenomics tramite `client.qor`,
-una chiamata JSON-RPC `qor_` che gli endpoint pubblici non servono, quindi su mainnet e
-testnet quel pannello mostra un errore; la lettura del saldo funziona. Sostituiscila con
+una chiamata JSON-RPC `qor_` che l'endpoint EVM pubblico della mainnet non serve, quindi sulla
+mainnet quel pannello mostra un errore (l'endpoint della testnet serve il namespace; il pannello
+non è stato ritestato lì); la lettura del saldo funziona. Sostituiscila con
 una lettura REST come `client.rest.getBurnStats()` per le reti pubbliche.
 
 ## Opzioni

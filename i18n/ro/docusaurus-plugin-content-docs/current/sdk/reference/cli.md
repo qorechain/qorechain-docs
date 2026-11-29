@@ -45,8 +45,9 @@ stake-ul din [Profiluri presetate](/rollups/preset-profiles) și din parametrii 
 modulului înainte de a difuza.
 
 Șablonul `fullstack-web` citește prezentarea generală a tokenomics prin `client.qor`,
-un apel JSON-RPC `qor_` pe care endpoint-urile publice nu îl servesc, așa că pe mainnet
-și testnet acel panou afișează o eroare; citirea soldului funcționează. Treci-l la o
+un apel JSON-RPC `qor_` pe care endpoint-ul EVM public de mainnet nu îl servește, așa că pe
+mainnet acel panou afișează o eroare (endpoint-ul testnet-ului servește namespace-ul;
+panoul nu a fost retestat acolo); citirea soldului funcționează. Treci-l la o
 citire REST, precum `client.rest.getBurnStats()`, pentru rețelele publice.
 
 ## Opțiuni

@@ -26,7 +26,7 @@ Native-path transaction must then carry the hybrid signature.
 key. Given the composed client from `createClient` they read over REST
 (`GET /qorechain/pqc/v1/account/{address}`, served by every public endpoint); given
 a bare `QorClient` they use the `qor_getPQCKeyStatus` JSON-RPC method, which **the
-public endpoints do not serve** (see
+public mainnet EVM endpoint does not serve** (see
 [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace)), so against
 `*.qore.host` pass the composed client. Releases before 0.9.0 always used the
 `qor_` method and failed with JSON-RPC error `-32601`; read the REST route

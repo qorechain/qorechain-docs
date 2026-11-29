@@ -38,7 +38,7 @@ qorechaind tx rdk create-rollup [rollup-id] [profile] [stake-amount]
 RDK v0.4.2 以降、Wasm VM オプション（QoreChain Native コントラクトを実行するランタイム）は **`native`** — QoreChain Native — という名前になりました。`cosmwasm` は引き続きレガシーエイリアスとして受け付けられ、どちらもワイヤ上では `cosmwasm` にマップされるため、チェーン、エクスプローラー、Dashboard に変更はありません。
 
 :::note
-プリセットごとの構成は、v3.2.3 のソースにあるチェーンのプロファイル表と照合して確認されました。この表は、v3.2.4 のソースと v3.2.6 のソース（テストネット）でも変わっていません（2026年10月27日に確認）。メインネットは 2026年11月4日から v3.2.6、11月12日から v3.2.7 で稼働しており、テストネットはその後 v3.2.7、続いて v3.2.8 に移行しているため、プロファイル表はそれらのソースに対して再確認していません）。その中で `create-rollup` がプロファイルのプリセットを自動的に適用します: **`defi` = zk + EVM、`gaming` = based + カスタム VM、`nft` = optimistic + QoreChain Native (Wasm)、`enterprise` = based + EVM、`custom` = optimistic + EVM（デフォルト）**。`custom` プリセットはすべてのフィールドが自由に設定可能で、記載の値はその初期デフォルトです。
+プリセットごとの構成は、v3.2.3 のソースにあるチェーンのプロファイル表と照合して確認されました。この表は、v3.2.4 のソースと v3.2.6 のソース（テストネット）でも変わっていません（2026年10月27日に確認）。メインネットは 2026年11月4日から v3.2.6、11月12日から v3.2.7 で稼働しており、その後、両ネットワークはより新しいリリースに移行しているため、プロファイル表はそれらのソースに対して再確認していません。その中で `create-rollup` がプロファイルのプリセットを自動的に適用します: **`defi` = zk + EVM、`gaming` = based + カスタム VM、`nft` = optimistic + QoreChain Native (Wasm)、`enterprise` = based + EVM、`custom` = optimistic + EVM（デフォルト）**。`custom` プリセットはすべてのフィールドが自由に設定可能で、記載の値はその初期デフォルトです。
 :::
 
 4 つのドメイン向けプリセットは妥当な出発点として、**`custom`** プロファイルは完全に自由なオプションとして扱ってください。バンドルされる正確なパラメータはリリース間で変わる可能性があります。正式な値については（下記の）`rdk config` を照会し、最も近いプリセットから始めて調整してください。
@@ -60,7 +60,7 @@ RDK v0.4.2 以降、Wasm VM オプション（QoreChain Native コントラク�
 
 ## プロファイルの選び方 {#getting-a-recommendation}
 
-`suggest-profile` クエリと RDK の `suggestProfile()` ヘルパーは、自然言語による説明からプリセットを推奨することを目的としています。これらは `qor_suggestRollupProfile` JSON-RPC メソッドに依存していますが、公開エンドポイントはこれを提供していないため、`suggestProfile()` は現在、**フォールバック**として常に `defi` を返し、`qorechaind query rdk suggest-profile` はその RPC への案内を表示するだけです。代わりに上の表からプロファイルを選び、要件（決済の保証、シーケンサーの信頼モデル、データ可用性の要件、VM）と照らし合わせて確認してください。
+`suggest-profile` クエリと RDK の `suggestProfile()` ヘルパーは、自然言語による説明からプリセットを推奨することを目的としています。これらは `qor_suggestRollupProfile` JSON-RPC メソッドに依存しています。公開メインネットの EVM エンドポイントは `qor_` 名前空間を提供していません（テストネットは 2026年11月29日に提供していました。このページのために、ヘルパーをテストネットに対してテストしてはいません）。`suggestProfile()` は回答を得られない場合、**フォールバック**として `defi` を返し、`qorechaind query rdk suggest-profile` はその RPC への案内を表示するだけです。代わりに上の表からプロファイルを選び、要件（決済の保証、シーケンサーの信頼モデル、データ可用性の要件、VM）と照らし合わせて確認してください。
 
 ---
 

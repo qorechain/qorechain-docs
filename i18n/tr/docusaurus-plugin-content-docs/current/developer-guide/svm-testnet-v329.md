@@ -12,13 +12,9 @@ sidebar_position: 11
 Bu sayfa bir geliştiriciyi boş bir makineden test ağında dağıtılmış ve çağrılmış bir programa götürür: yeni olanlar, araçlar, anahtar kanıtını elle oluşturma, pencereyi açma ve kapatma, bir dağıtıcı anahtarı fonlama, `solana` veya `anchor` ile dağıtma, programı çağırma, sonucu okuma ve gerçek hata metinlerinin bir tablosu.
 
 :::note Yalnızca test ağı, 22 Kasım 2026'da kontrol edildi
-Buradaki her şey, 20 Kasım 2026'dan beri v3.2.9 çalıştıran **`qorechain-diana`** test ağında çalışır (yönetişim önerisi 39, yükseklik 10.424.000). Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
+Buradaki her şey **`qorechain-diana`** test ağında çalışır. Test ağı v3.2.9'u 20 Kasım 2026'da aldı (yönetişim önerisi 39, yükseklik 10.424.000) ve 24 Kasım 2026'dan beri v3.2.10 çalıştırır. Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** ana ağ 26 Kasım 2026'dan beri v3.2.9 çalıştırır, ancak SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
 
 Bu sayfadaki okuma çağrıları, ücret teklifi, nonce rotası ve anahtar kanıtı örneği 22 Kasım 2026'da canlı test ağına karşı çalıştırıldı. Tam akış (pencere, fonlama, dağıtım, çağrı, yükseltme, kapatma) yayından önce, değiştirilmemiş `solana-cli` 4.0.2 ve `anchor-cli` 1.2.2 ile yerel bir test ağında çalıştırıldı. Kesin ayrım için bkz. [Neler kontrol edildi](#tested).
-:::
-
-:::caution Herkese açık ağ geçidi henüz işlem aktarmıyor
-22 Kasım 2026'da `https://svm-testnet.qore.host`, iyi biçimlendirilmiş her `sendTransaction` çağrısına `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` yanıtını verdi. Okumalar çalışır, ücret teklifleri çalışır; bu ağ geçidinin operatörleri bir aktarıcı hesap ayarlayana kadar yazmalar reddedilir. Pencereye kadar (pencere dahil) olan adımlar için ağ geçidi gerekmez. Gönderen adımlar için bkz. [Herkese açık ağ geçidi olmadan göndermek](#relay); başlamadan önce uç noktayı yeniden kontrol edin: [Adım 1](#step-config) içindeki komutu, ardından [Adım 6](#step-fund) içindeki gibi bir `solana transfer` çalıştırın.
 :::
 
 ## v3.2.9'da SVM için yeni olanlar {#whats-new}
@@ -63,6 +59,7 @@ Tasarımdan çıkan kurallar:
 * Pencere açabilmek için **kayıtlı bir kuantum sonrası anahtarına** ihtiyacınız vardır.
 * **Bir Solana anahtarı aynı anda tek bir hesabı yetkilendirir.** Pencereyi yeniden açmak eskisinin yerine geçer ve anahtarını serbest bırakır.
 * **Kuantum sonrası anahtarınızı değiştirmek veya taşımak pencereyi sonlandırır.**
+* **EVM'den yapılan çağrılar bir köprü bütçesi gerektirir.** Test ağında v3.2.10'dan itibaren, `0x0901` üzerinden bir SVM programını çağıran bir EVM hesabının, bir EVM penceresine ek olarak, programa izin veren ve köprü bütçesi olan bir SVM penceresine ihtiyacı vardır. Köprü bütçesi olmadan açılan bir pencerenin köprü bütçesi yoktur. Bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm).
 * Yerel bakiyenin yanında değer limiti, imzanızın başka yerlerde denetlediği QOR'u da sayar: sizinkinden bir tohumla türetilen hesaplar, kapatabileceğiniz token hesapları, yetkilisi olduğunuz arama tabloları ve yükleyici hesapları. Harcanan veya başkasına verilen miktar sayılır. Bir pencere anahtarı, hesabınızın kendi adresini cüzdan durumundan asla çıkaramaz.
 * Pencere açıkken `getBalance` veya `getAccountInfo` okumak, pencere anahtarı için yerel bakiyenizi gösterir.
 
@@ -149,7 +146,7 @@ macOS veya Linux üzerinde bir terminale, yaklaşık 10 QOR test QOR'a ve şu ar
 | Anchor (isteğe bağlı) | `anchor build`, `anchor deploy` | `anchor-cli` 1.2.2 |
 | Node.js 18 veya üzeri | Anahtar kanıtı betiği ve çağrı betiği | herhangi bir güncel LTS |
 | `@solana/web3.js` 1.x | Programı çağırmak | 1.99 |
-| `qorechaind` v3.2.9 | Kuantum sonrası anahtarınızı kaydetmek, pencereyi açmak ve kapatmak | sürüm ikili dosyası, aşağıya bakın |
+| `qorechaind` v3.2.9 veya sonrası | Kuantum sonrası anahtarınızı kaydetmek, pencereyi açmak ve kapatmak | sürüm ikili dosyası, aşağıya bakın |
 
 Elinizde ne olduğunu kontrol edin:
 
@@ -160,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**`qorechaind` hakkında.** Pencere açmak, ML-DSA-87 imzanızı gerektiren bir Native mesajdır ve `tx pqc open-svm-window` komutu v3.2.9'un parçasıdır. 22 Kasım 2026'da test ağı sürüm bildirimi (`https://download.qore.host/testnet/latest.json`) hâlâ 3.2.8 sürümünü listeliyordu; bu yüzden v3.2.9 paketi, yönetişim önerisi 39'un metninde adı geçen pakettir (`GET https://api-testnet.qore.host/cosmos/gov/v1/proposals/39`). Sürüm ikili dosyası Linux için derlenmiştir; paketlenmiş bir macOS ikili dosyası yoktur. Pencere için bir SDK yardımcısı henüz yayımlanmadı. Bu kılavuzdaki geri kalan her şey bir düğüm gerektirmez.
+**`qorechaind` hakkında.** Pencere açmak, ML-DSA-87 imzanızı gerektiren bir Native mesajdır ve `tx pqc open-svm-window` komutu v3.2.9 ve sonrasının parçasıdır. Test ağı sürüm manifestosunda (`https://download.qore.host/testnet/latest.json`) adı geçen paketi alın; manifesto 3.2.10 sürümünü listeler (29 Kasım 2026'da okundu). Sürüm ikili dosyası Linux için derlenmiştir; paketlenmiş bir macOS ikili dosyası yoktur. Pencere için bir SDK yardımcısı henüz yayımlanmadı. Bu kılavuzdaki geri kalan her şey bir düğüm gerektirmez.
 
 Ayrıca test QOR'u olan bir QoreChain hesabına ([musluktan](/dashboard/faucet) alın) ve kayıtlı bir kuantum sonrası anahtarına ihtiyacınız var. Bunu yapmadıysanız önce [Anahtarınızı kaydetme](/developer-guide/post-quantum-signing#pqc-key-registration) bölümünü izleyin. Aşağıdaki komutlar hesap anahtarına `mykey`, kuantum sonrası anahtarına `mykey-mldsa` der.
 
@@ -367,7 +364,7 @@ qsol balance <DEPLOYER_PUBKEY>
 
 İlk satır, pencere anahtarının gördüğü şekliyle yerel bakiyenizi gösterir ("SOL" olarak, QOR diye okuyun). İkincisi 5 QOR gönderir; `--keypair` bayrağı bu tek komut için pencere anahtarını imzalayan yapar ve `--allow-unfunded-recipient` gereklidir, çünkü dağıtıcı henüz hiçbir şey tutmuyor. Üçüncüsü `5 SOL`, yani 5 QOR göstermelidir. Transfer hesabınıza toplamda 5,045 QOR'a mal olur: 5 QOR artı 0,045 QOR temel ücret; pencere sayaçları (`used_txs` 1, `used_value` 5.045.000) bunu gösterir.
 
-Bu `this node relays no Solana transactions` ile reddedilirse bkz. [Herkese açık ağ geçidi olmadan göndermek](#relay).
+Genel ağ geçidi olmadan göndermek için bkz. [Herkese açık ağ geçidi olmadan göndermek](#relay).
 
 ### Adım 7: Küçük bir program derleyin {#step-build}
 
@@ -542,7 +539,7 @@ Aynı anahtar için yeni bir pencere açmak üzere Adım 4'ü yeniden çalışt�
 
 ## Herkese açık ağ geçidi olmadan göndermek {#relay}
 
-`svm-testnet.qore.host` adresindeki herkese açık ağ geçidi 22 Kasım 2026'da aktarmayı reddetti (üstteki kutuya bakın). Aktarana kadar göndermenin iki yolu vardır.
+Genel ağ geçidi olmadan bir Solana işlemi göndermenin iki yolu vardır.
 
 **Komut satırı üzerinden tek bir işlem.** QOR tutan ve kayıtlı bir kuantum sonrası anahtarı olan herhangi bir yerel hesap, imzaladığınız bir Solana işlemini taşıyabilir. Önce Solana işlemini, örneğin web3.js ile oluşturun ve imzalayın, sonra base64 olarak yazdırın (`tx.serialize().toString("base64")`). Bir işlem, kullandığı blok özetinden sonra yaklaşık 3,5 dakika geçerlidir. Sonra:
 
@@ -559,7 +556,7 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 
 `--from` içindeki hesap aktarıcıdır. Taşıyıcıyı imzalar ve gazını öder; Solana ücret ödeyeni ona geri öder. Aktarıcı Solana işlemi üzerinde hiçbir yetki kazanmaz. Taşıyıcının ücreti, Solana işleminin ödediği tutarla karşılanmalıdır: bir imza için 45.000 uqor. Bu, bir transfer veya çağrı için pratiktir; çok sayıda yazma işleminden oluşan bir dağıtım için değil. Bu yol bu sayfa için canlı test ağında çalıştırılmadı.
 
-**Kendi ağ geçidiniz.** Test ağını izleyen ve v3.2.9 ikili dosyasını çalıştıran bir düğüm, Solana JSON-RPC'yi 8899 portunda sunar ve `app.toml` dosyasındaki `[svm-rpc]` bölümü bir aktarıcı adlandırdığında aktarır: `relayer-key` (düğümün anahtar halkasındaki fonlu bir hesap, veya virgülle ayrılmış birkaçı), `relayer-pqc-key` (bunların düğümün `pqc` klasörü altındaki ML-DSA-87 anahtarları) ve `relayer-keyring-backend`. `relayer-key` boşken `sendTransaction`, bugün herkese açık uç noktada olduğu gibi reddedilir. `relayer-fee` alanını boş bırakın: aktarıcı o zaman her taşıyıcıyı Solana işleminin ödediği tutardan fiyatlar ve hiçbir zaman zarar etmez. Sürüm paketinin `lib/` klasörünün tamamını kopyalayın. Bu kurulum bu sayfa için çalıştırılmadı; düğümün kendisi için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node).
+**Kendi ağ geçidiniz.** Test ağını izleyen ve güncel sürümünü (v3.2.10) çalıştıran bir düğüm, Solana JSON-RPC'yi 8899 portunda sunar ve `app.toml` dosyasındaki `[svm-rpc]` bölümü bir aktarıcı adlandırdığında aktarır: `relayer-key` (düğümün anahtar halkasındaki fonlu bir hesap, veya virgülle ayrılmış birkaçı), `relayer-pqc-key` (bunların düğümün `pqc` klasörü altındaki ML-DSA-87 anahtarları) ve `relayer-keyring-backend`. `relayer-key` boşken `sendTransaction` reddedilir. `relayer-fee` alanını boş bırakın: aktarıcı o zaman her taşıyıcıyı Solana işleminin ödediği tutardan fiyatlar ve hiçbir zaman zarar etmez. Sürüm paketinin `lib/` klasörünün tamamını kopyalayın. Bu kurulum bu sayfa için çalıştırılmadı; düğümün kendisi için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node).
 
 ## Planlanacak limitler {#limits}
 
@@ -578,7 +575,7 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 
 | Gördüğünüz | Ne anlama gelir | Ne yapmalı |
 | ---------- | --------------- | ---------- |
-| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (JSON-RPC kodu `-32603`, canlı) | Ağ geçidinin aktarıcı hesabı yok | [Kendi ağ geçidinizi veya komut satırı aktarımını](#relay) kullanın ya da operatörleri bekleyin |
+| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (JSON-RPC kodu `-32603`) | Ağ geçidinin ayarlı bir aktarıcı hesabı yok | [Kendi ağ geçidinizi veya komut satırı aktarımını](#relay) kullanın |
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (canlı, `solana` çıktısı) | Anahtar hiçbir şey tutmuyor. SOL'u QOR diye okuyun | Pencereyi açıp anahtarı fonlayın veya pencereyi açıp pencere anahtarını imzalayan olarak kullanın |
 | Simülasyon `InsufficientFundsForFee`, günlük `fee payer ... has no account: insufficient fee` (canlı) | Aynı neden, bir simülasyondan görülmüş hali | Aynı çözüm |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (kod `-32602`, canlı) | Baytlar imzalı bir Solana işlemi değil | Tam imzalı kablo işlemini, base64 veya base58 olarak gönderin |
@@ -616,14 +613,13 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 | Adım 4 anahtar kanıtı betiği, yayımlanmış örneğe karşı | canlı test ağı rotası, 22 Kasım 2026 | imza tablodakiyle aynı |
 | `cargo build-sbf` ile program derlemesi (4.0.0, platform tools v1.53) | yerel makine, 22 Kasım 2026 | 18.896 baytlık `hello.so` |
 | Fonsuz bir anahtardan `solana program deploy` maliyet tahmini | canlı test ağı, 22 Kasım 2026 | istemci tarafında 0,133 QOR harcama ve 1,035 QOR ücretle reddedildi |
-| İyi biçimlendirilmiş bir transferin `sendTransaction` çağrısı | canlı test ağı, 22 Kasım 2026 | reddedildi: `this node relays no Solana transactions` |
 | Herkese açık uç noktada websocket yükseltmesi | canlı test ağı, 22 Kasım 2026 | HTTP 405 |
 | Pencere açma, pencere anahtarından `solana transfer`, dağıtım, çağrı, yükseltme, yetki ayarlama, genişletme, kapatma, `anchor deploy` ve yükseltme | yayından önce yerel test ağı, `solana-cli` 4.0.2, `anchor-cli` 1.2.2, `@solana/web3.js` 1.99 | geçti |
-| Aynı adımlar canlı test ağında | çalıştırılmadı: herkese açık ağ geçidi 22 Kasım 2026'da hiçbir şey aktarmadı ve bu sayfa için test QOR harcanmadı | çalıştırılmadı |
+| Aynı adımlar canlı test ağında | çalıştırılmadı: bu sayfa için test QOR harcanmadı | çalıştırılmadı |
 
 ## Ana ağ {#mainnet}
 
-Ana ağ bunların hiçbirini içermeyen bir sürüm çalıştırır: SVM şeridi orada kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
+Ana ağ 26 Kasım 2026'dan beri v3.2.9 çalıştırır, ancak bunların hiçbiri orada kullanılamaz: SVM şeridi kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 
@@ -632,5 +628,5 @@ Ana ağ bunların hiçbirini içermeyen bir sürüm çalıştırır: SVM şeridi
 * [Solana Uyumlu JSON-RPC](/api-reference/json-rpc-solana-compatible): yöntem listesi.
 * [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing): ML-DSA-87 anahtarınızı kaydetme ve kullanma.
 * [EVM Yetkilendirme Penceresi Başvurusu](/developer-guide/evm-window-reference): Ethereum tarzı anahtarlar için aynı fikir.
-* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability): SVM, EVM ve QoreChain Native arasındaki çağrılar.
+* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what): SVM'ye yapılan çağrılar dahil hangi VM'ler arası çağrıların var olduğu.
 * [Sürüm Geçmişi](/appendix/version-history#v329): v3.2.9'un neleri değiştirdiği.

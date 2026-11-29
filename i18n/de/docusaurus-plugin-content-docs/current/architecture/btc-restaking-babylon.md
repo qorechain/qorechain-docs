@@ -139,7 +139,7 @@ Keiner der Endpunkte oder Befehle in diesem Abschnitt wird heute auf den Live-Ne
 
 ### JSON-RPC
 
-> **Noch nicht bereitgestellt:** Kein veröffentlichter Node-Build stellt den JSON-RPC-Namespace `qor_` bereit, daher liefert dieser Aufruf heute auf jedem öffentlichen Endpunkt `-32601` (Methode nicht gefunden) zurück. Siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nicht Mainnet:** Am 29. November 2026 stellte der öffentliche Testnet-EVM-Endpunkt den Namespace `qor_` bereit, und der öffentliche Mainnet-EVM-Endpunkt lieferte `-32601` (Methode nicht gefunden). Siehe [den Namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 | Methode                     | Parameter          | Beschreibung                                                    |
 | --------------------------- | ------------------ | -------------------------------------------------------------- |

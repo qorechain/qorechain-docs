@@ -59,20 +59,21 @@ if (!preflight.safe) {
 cadena* como un precompilado determinista (`aiRiskScore` en `0x…0B01`,
 `aiAnomalyCheck` en `0x…0B02`), no como un servicio externo a la cadena. Hasta que
 esos precompilados se activen, los helpers anteriores lanzan un error en las redes
-públicas (`returned no data ("0x")`; los tres precompilados activos de la testnet son los de PQC y consenso, no estos). Consulta
+públicas (`returned no data ("0x")`; los precompilados activos de la testnet no incluyen estos dos). Consulta
 [AI pre-flight](/sdk/guides/ai-preflight).
 
 ---
 
-## 2. Llamadas cross-VM unificadas — una cuenta, tres VMs, una transacción
+## 2. Llamadas cross-VM desde una sola interfaz del SDK
 
-**Llama a un contrato en cualquier VM, y agrupa llamadas a las tres de forma
-atómica.**
+**Construye llamadas de una VM a otra, y agrupa varias en una sola transacción.**
 
 QoreChain ejecuta contratos QoreChain Native, EVM y SVM en la misma cadena con un puente
-cross-VM nativo. El SDK expone una única interfaz para llamar a cualquiera de
-ellos — y para empaquetar varias llamadas cross-VM en una sola transacción
-atómica firmada una única vez.
+cross-VM nativo. El SDK expone una única interfaz para `MsgCrossVMCall` y puede empaquetar
+varias de estas llamadas en una sola transacción firmada una única vez. No existen todas las direcciones:
+en la testnet las permitidas se enumeran en
+[Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what), y en
+la mainnet no se puede hacer ninguna llamada cross-VM.
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -87,22 +88,21 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
 **Por qué es diferente:** QoreChain ejecuta tres VMs co-residentes con un módulo
-de puente nativo (`crossvm`, más el precompilado `CrossVMBridge` una vez que esté
-activo; no está activo en la mainnet; la testnet lo tiene activo con una lista de permitidos, probado con `eth_call` el 7 de noviembre de 2026), de modo que una única interfaz
-cadenas de una sola VM no tienen nada equivalente que envolver. Hoy el alcance de
-una llamada está limitado por el carril al que se dirige: `MsgCrossVMCall` está
-desactivado en mainnet, el carril SVM está desactivado, y la subida e
-instanciación de QoreChain Native requieren permisos (la instanciación está abierta en la testnet). Consulta
-[Llamadas cross-VM](/sdk/guides/cross-vm).
+de puente nativo (`crossvm`, más el precompilado `CrossVMBridge`, que no está activo en la mainnet
+y está activo en la testnet con una lista de permitidos), de modo que una única interfaz del SDK cubre el
+puente. Hoy el alcance de una llamada depende de la red, del llamante y del destino:
+en la mainnet `MsgCrossVMCall` está desactivado, el carril SVM está cerrado y el precompilado
+no está activo; en la testnet sigue [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what).
+La subida e instanciación de QoreChain Native requieren permisos (la instanciación está abierta en la
+testnet). Consulta [Llamadas cross-VM](/sdk/guides/cross-vm).
 
 ---
 
@@ -151,8 +151,8 @@ hay registro automático en la primera transacción. Consulta
 ## 4. Cuentas eth-nativas unificadas — una clave, tres direcciones, un saldo
 
 **Una clave `eth_secp256k1` es una identidad de 20 bytes en los tres carriles.**
-(SDK 0.6.0, cadena v3.1.83.) El carril de transacciones SVM está deshabilitado hoy
-en toda la red, y el carril EVM necesita una
+(SDK 0.6.0, cadena v3.1.83.) El carril de transacciones SVM está cerrado en la mainnet y abierto en la
+testnet, y el carril EVM necesita una
 [ventana de autorización](/sdk/guides/evm#evm-window); el saldo compartido y la
 asignación de direcciones se mantienen en cualquier caso.
 
@@ -164,7 +164,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **Por qué es único:** en configuraciones multi-VM de otras redes, cada runtime

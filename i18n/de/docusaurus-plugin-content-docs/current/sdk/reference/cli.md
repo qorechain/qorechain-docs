@@ -44,8 +44,9 @@ hybrid, was die frühere Vorlage nicht konnte. Ihre Beispielwerte für den Rollu
 Stake aus den [Preset-Profilen](/rollups/preset-profiles) und den aktuellen Modulparametern, bevor Sie senden.
 
 Die Vorlage `fullstack-web` liest die Tokenomics-Übersicht über `client.qor`, einen
-JSON-RPC-Aufruf `qor_`, den die öffentlichen Endpunkte nicht bereitstellen; daher zeigt dieses Panel im Mainnet und
-Testnet einen Fehler an, während das Lesen des Guthabens funktioniert. Stellen Sie es für die öffentlichen Netzwerke auf einen REST-Lesezugriff
+JSON-RPC-Aufruf `qor_`, den der öffentliche Mainnet-EVM-Endpunkt nicht bereitstellt; daher zeigt dieses Panel im Mainnet
+einen Fehler an (der Testnet-Endpunkt stellt den Namespace bereit; das Panel wurde dort nicht erneut getestet),
+während das Lesen des Guthabens funktioniert. Stellen Sie es für die öffentlichen Netzwerke auf einen REST-Lesezugriff
 wie `client.rest.getBurnStats()` um.
 
 ## Optionen

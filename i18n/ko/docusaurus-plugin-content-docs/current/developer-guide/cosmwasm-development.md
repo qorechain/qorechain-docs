@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain은 **QoreChain Native** 스마트 컨트랙트를 지원합니다. QoreChain Native는 QoreChain이 자사의 **CosmWasm** 런타임에 붙인 이름으로, 개발자는 표준 CosmWasm 라이브러리(`cosmwasm-std`)를 기반으로 안전하고 샌드박스화된 프로그램을 Rust로 작성하고 이를 WebAssembly로 컴파일합니다. QoreChain Native 컨트랙트는 QoreChain의 트리플 VM 아키텍처 내에서 EVM 및 SVM 프로그램과 함께 실행됩니다.
 
 :::note
-아래 명령은 2026년 6월 7일부터 운영 중이며 2026년 11월 18일부터 노드 릴리스 **v3.2.8**(거버넌스 제안 17, 높이 4,273,000. v3.2.7은 2026년 11월 12일부터, v3.2.6은 2026년 11월 4일부터, v3.2.5는 2026년 10월 29일부터, v3.2.4는 2026년 10월 23일부터)을 실행하는 **`qorechain-vladi`** 메인넷을 사용합니다. v3.2.9를 실행하는 테스트넷(2026년 11월 20일부터. 11월 12일부터 v3.2.8, 2026년 10월 19일부터 v3.2.4)의 경우 `--chain-id qorechain-diana`로 대체하세요.
+아래 명령은 2026년 6월 7일부터 운영 중이며 2026년 11월 26일부터 노드 릴리스 **v3.2.9**(거버넌스 제안 18, 높이 4,420,000. v3.2.8은 2026년 11월 18일부터, v3.2.7은 2026년 11월 12일부터, v3.2.6은 2026년 11월 4일부터, v3.2.5는 2026년 10월 29일부터, v3.2.4는 2026년 10월 23일부터)을 실행하는 **`qorechain-vladi`** 메인넷을 사용합니다. v3.2.10을 실행하는 테스트넷(2026년 11월 24일부터. 11월 20일부터 v3.2.9, 11월 12일부터 v3.2.8, 2026년 10월 19일부터 v3.2.4)의 경우 `--chain-id qorechain-diana`로 대체하세요.
 :::
 
 :::caution 코드 업로드 및 인스턴스화에는 메인넷에서 명시적 권한이 필요하며, 테스트넷은 다릅니다
@@ -220,10 +220,10 @@ pub fn query(
 
 ## 크로스 VM 호출
 
-크로스 VM 호출은 `x/crossvm` 모듈을 통해 `MsgCrossVMCall` 트랜잭션으로 전송됩니다. 메시지 라이프사이클은 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참조하세요. QoreChain Native 컨트랙트에는 크로스 VM 호출을 시작하기 위한 전용 컨트랙트 측 바인딩이 없으므로(컨트랙트가 내보낼 수 있는 커스텀 `QoreChainMsg` 메시지가 없음), 컨트랙트는 자신의 `execute` 진입점 내부에서 EVM 또는 SVM 컨트랙트를 호출할 수 없습니다. v3.2.3부터는 호출자 자신의 레인으로 향하는 호출이 거부되며, 실패한 대기열 호출은 부작용을 남기지 않습니다.
+QoreChain Native 컨트랙트는 자신을 발신자로 하는 `MsgCrossVMCall` 체인 메시지를 동기(기본값) 또는 큐 방식으로 디스패치하여 **EVM**을 호출할 수 있습니다. [QoreChain Native 컨트랙트에서 EVM 컨트랙트로](/developer-guide/cross-vm-reference#wasm-to-evm)를 참조하세요. 이를 위한 전용 컨트랙트 측 바인딩은 없습니다(컨트랙트가 내보낼 수 있는 커스텀 `QoreChainMsg` 메시지가 없음). QoreChain Native 컨트랙트는 **SVM을 호출할 수 없습니다**. v3.2.3부터는 호출자 자신의 레인으로 향하는 호출이 거부되며, 실패한 대기열 호출은 부작용을 남기지 않습니다. `0x0901` 브리지를 통해 도달한 컨트랙트는 EVM을 다시 호출할 수 없습니다. 모든 방향은 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요.
 
-:::caution 크로스 VM 호출은 현재 메인넷에서 꺼져 있습니다
-`MsgCrossVMCall`은 메인넷의 서킷 브레이커 목록(`qorechaind query circuit disabled-list`)에 올라 있고 SVM 레인은 두 네트워크 모두에서 비활성화되어 있으므로, 현재 크로스 VM 경로는 일반 트랜잭션에 사용할 수 없습니다.
+:::caution 크로스 VM 호출은 메인넷에서 꺼져 있습니다
+`MsgCrossVMCall`은 메인넷의 서킷 브레이커 목록(`qorechaind query circuit disabled-list`)에 올라 있고 그곳의 SVM 레인은 꺼져 있으므로, 메인넷에서는 크로스 VM 호출을 할 수 없습니다(2026년 11월 29일 확인). 테스트넷에서는 호출 메시지가 활성화되어 있습니다.
 :::
 
 ---
@@ -272,6 +272,6 @@ qorechaind tx wasm migrate <contract-addr> <new-code-id> \
 
 ## 다음 단계
 
-* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability) — QoreChain Native에서 EVM 및 SVM 컨트랙트 호출
+* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability#who-can-call-what) — QoreChain Native에서 EVM으로의 호출을 포함해 어떤 크로스 VM 호출이 존재하는지
 * [SVM 개발](/developer-guide/svm-development) — QoreChain에 BPF 프로그램 배포
-* [EVM 프리컴파일](/developer-guide/evm-precompiles) — Solidity 프리컴파일 참조(메인넷에서 활성화된 것은 없고, 테스트넷에서는 세 개가 활성화되어 있음)
+* [EVM 프리컴파일](/developer-guide/evm-precompiles) — Solidity 프리컴파일 참조(메인넷에서 활성화된 것은 없고, 테스트넷의 활성 목록에는 네 개가 있음)

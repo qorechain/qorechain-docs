@@ -121,7 +121,7 @@ ML-DSA-87 署名は `ML-DSA.Sign(sk, signBytes, ctx = "")` です。ネットワ
   開けます。
   [EVM ウォレット: 認可ウィンドウ](/qoresign/guides/evm-quantum-ready)を参照して
   ください。
-- SVM レーン: ネットワークではまだ利用できません。
+- SVM レーン: この仕様の対象外です。ネットワーク上では、このレーンはメインネットでは閉鎖され、テストネットでは開放されています。
 
 ## テストベクター {#test-vectors}
 

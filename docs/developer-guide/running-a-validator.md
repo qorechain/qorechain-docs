@@ -10,7 +10,7 @@ sidebar_position: 9
 This guide covers how to create a validator on the QoreChain network, understand the pool classification design, register a PQC key (hybrid ML-DSA-87 signatures, FIPS 204), and monitor your node.
 
 :::note
-This guide targets the **`qorechain-vladi`** mainnet (EVM chain ID **9801**), live since 7 June 2026, which runs node release **v3.2.8** (applied by governance proposal 17 at height 4,273,000 on 18 November 2026, after v3.2.7 at height 4,164,600 on 12 November 2026, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). A validator must run the v3.2.8 binary (the mainnet manifest's `version` is 3.2.8 and its `minCompatible` is 3.2.7, read on 19 November 2026); a node still on v3.2.7 halted at height 4,273,000 and needs the v3.2.8 bundle (see [Running a Node: Upgrades](/developer-guide/running-a-node#upgrades)). The **`qorechain-diana`** testnet (EVM chain ID **9800**) has run v3.2.9 since 20 November 2026, after v3.2.8 from 12 November, before mainnet, which runs v3.2.8 (after v3.2.7 on 6 November, v3.2.6 on 27 October and v3.2.5 on 26 October; its manifest `minCompatible` is 3.2.8, see the testnet note in [Running a Node](/developer-guide/running-a-node#upgrades)) and is recommended for rehearsing your setup before going live. Substitute the appropriate `--chain-id` for your target network. Block times differ: about 3.1 s on mainnet (the last 1,000 blocks took 52 minutes 21 seconds on 27 October 2026) and about 1.3 s on the testnet; both vary, so convert block counts to time per network.
+This guide targets the **`qorechain-vladi`** mainnet (EVM chain ID **9801**), live since 7 June 2026, which runs node release **v3.2.9** (applied by governance proposal 18 at height 4,420,000 on 26 November 2026, after v3.2.8 at height 4,273,000 on 18 November 2026, v3.2.7 at height 4,164,600 on 12 November 2026, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). A validator must run the v3.2.9 binary (the mainnet manifest's `version` and `minCompatible` are both 3.2.9, read on 29 November 2026); a node still on v3.2.8 halted at height 4,420,000 and needs the v3.2.9 bundle (see [Running a Node: Upgrades](/developer-guide/running-a-node#upgrades)). The **`qorechain-diana`** testnet (EVM chain ID **9800**) runs v3.2.10 since 24 November 2026 (v3.2.9 from 20 November, v3.2.8 from 12 November; its manifest `version` and `minCompatible` are both 3.2.10, see the testnet note in [Running a Node](/developer-guide/running-a-node#upgrades)) and is recommended for rehearsing your setup before going live. Substitute the appropriate `--chain-id` for your target network. Block times differ: about 3.1 s on mainnet (the last 1,000 blocks took 52 minutes 21 seconds on 27 October 2026) and about 1.3 s on the testnet; both vary, so convert block counts to time per network.
 :::
 
 :::caution Use the release binary, not a source build
@@ -198,7 +198,7 @@ qorechaind query qca config
 
 Via JSON-RPC:
 
-> **Not served yet:** no released node build serves the `qor_` JSON-RPC namespace, so this call returns `-32601` (method not found) on every public endpoint today. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, not mainnet:** on 29 November 2026 the public testnet EVM endpoint served the `qor_` namespace, and the public mainnet EVM endpoint returned `-32601` (method not found). See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \
@@ -360,7 +360,7 @@ qorechaind query reputation params
 
 Via JSON-RPC:
 
-> **Not served yet:** no released node build serves the `qor_` JSON-RPC namespace, so this call returns `-32601` (method not found) on every public endpoint today. See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, not mainnet:** on 29 November 2026 the public testnet EVM endpoint served the `qor_` namespace, and the public mainnet EVM endpoint returned `-32601` (method not found). See [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
 
 ```bash
 curl -X POST http://localhost:8545 \

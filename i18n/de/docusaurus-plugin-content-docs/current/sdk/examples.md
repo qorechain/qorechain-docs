@@ -35,7 +35,7 @@ Das vollständige, lauffähige Programm finden Sie in der verlinkten Quelle.
 Einen Client erstellen und öffentlichen Chain-State lesen — ein natives
 Bank-Guthaben und einen Tokenomics-Snapshot. Benötigt einen erreichbaren Node.
 Das Beispiel im Repository liest den Snapshot über `client.qor`, einen
-`qor_`-JSON-RPC-Aufruf, den die öffentlichen Endpunkte nicht bereitstellen; das
+`qor_`-JSON-RPC-Aufruf, den der öffentliche Mainnet-EVM-Endpunkt nicht bereitstellt; das
 Snippet unten verwendet das REST-Äquivalent (die Burn-Statistiken), das auf
 Mainnet und Testnet funktioniert.
 
@@ -95,10 +95,10 @@ console.log(result.transactionHash);
 Einen SOL-Transfer mit einer Memo-Instruktion auf der Solana-kompatiblen
 (SVM-)Laufzeitumgebung von QoreChain erstellen, mit `@qorechain/svm`. Baut die
 Transaktion offline und gibt sie aus. Zum Senden werden ein erreichbarer
-SVM-JSON-RPC und ein Konto mit Guthaben benötigt, und es kann auf den
-öffentlichen Netzwerken nicht gelingen: Das Einreichen von SVM-Transaktionen ist
-netzwerkweit deaktiviert, und die öffentlichen SVM-Endpunkte sind schreibgeschützt
-(siehe [SVM-Entwicklung](/developer-guide/svm-development)).
+SVM-JSON-RPC und ein Konto mit Guthaben benötigt, und im Mainnet kann es nicht gelingen,
+weil die SVM-Lane dort geschlossen ist. Im Testnet ist die Lane offen
+(siehe [SVM im Testnet](/developer-guide/svm-testnet-v329)); das Senden aus diesem
+Beispiel wurde für diese Seite dort nicht ausgeführt.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -129,7 +129,7 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 QoreChain-Precompiles aufzurufen und ein ERC-20-Guthaben zu lesen. Die
 EVM-Chain-ID wird automatisch über `eth_chainId` erkannt. Die Precompiles sind
 im Mainnet nicht aktiv, und im Testnet sind es nur die für PQC-Verifizierung,
-PQC-Schlüsselstatus und Konsensparameter (siehe
+PQC-Schlüsselstatus, Konsensparameter und die Cross-VM-Bridge (siehe
 [Netzwerkstatus](/developer-guide/evm-precompiles#network-status)); wo ein
 Precompile inaktiv ist, und auf einem Node ohne sie, werfen diese Aufrufe "feature not present",
 was pro Aufruf gemeldet wird.

@@ -30,7 +30,7 @@ transaction on mainnet or testnet. Send with the SDK's hybrid `TxClient`
 [Hybrid signing](/sdk/guides/quantum-safe#register-in-one-call)) for sends. `usePqcStatus` and `<PqcStatusBadge/>` read the status through
 `getPqcStatus` with the provider's composed client, which since SDK 0.9.0 reads over
 REST (`/qorechain/pqc/v1/account/{address}`), so they work against `*.qore.host`
-(kit 0.8.x read `qor_getPQCKeyStatus`, which the public endpoints do not serve, and
+(kit 0.8.x read `qor_getPQCKeyStatus`, which the public endpoints did not serve then, and
 could not confirm a key there). Balance reads (`useBalance`) and wallet connection
 work.
 :::

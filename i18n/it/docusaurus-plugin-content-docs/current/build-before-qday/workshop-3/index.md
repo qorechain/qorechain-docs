@@ -40,7 +40,7 @@ Le innovazioni dietro queste app:
 | Busta | Il messaggio sigillato, salvato come file di testo che puoi inviare come preferisci |
 | Native | QoreChain Native, la corsia CosmWasm in cui i contratti si scrivono in Rust |
 | Precompile del bridge | Un contratto integrato a `0x0000000000000000000000000000000000000901` che permette a un contratto EVM di chiamare un contratto Native |
-| Allowlist | I contratti Native che la governance ha approvato perché il bridge possa raggiungerli |
+| Allowlist | Le destinazioni che la governance ha approvato perché il bridge possa raggiungerle. Questo workshop usa i contratti Native presenti nell'elenco |
 | Finestra EVM | Un permesso breve e limitato per inviare transazioni in stile Ethereum da un account. Aprirla richiede una transazione firmata con entrambe le chiavi |
 
 :::caution Solo account testnet usa e getta
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argomento | Significato |
 | --- | --- |
-| `targetVM` | `1` per Native |
+| `targetVM` | `1` per Native, il valore usato in questo workshop (`2` ha come destinazione un programma SVM, vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | L'indirizzo `qor1...` del contratto Native |
 | `payload` | Il messaggio JSON del contratto Native |
 
-Il bridge raggiunge solo contratti Native che la **governance** ha approvato. L'elenco è pubblico, nei parametri crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), e ogni voce è legata al codice del contratto, quindi un contratto approvato non può essere sostituito in seguito con un codice diverso.
+Sul lato Native, il bridge raggiunge solo contratti Native che la **governance** ha approvato. L'elenco è pubblico, nei parametri crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), e ogni voce è legata al codice del contratto, quindi un contratto approvato non può essere sostituito in seguito con un codice diverso.
 
 Il contratto Native che chiamerai, `qday-receipts`, è nell'allowlist della testnet (proposta di governance 40, code id 865):
 

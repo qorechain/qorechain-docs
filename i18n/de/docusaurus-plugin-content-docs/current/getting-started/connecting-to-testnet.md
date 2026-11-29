@@ -10,7 +10,7 @@ sidebar_position: 4
 Treten Sie dem laufenden QoreChain-Diana-Testnet bei, indem Sie Ihren Node mit der korrekten Genesis-Datei, den richtigen Peers und Netzwerkeinstellungen konfigurieren.
 
 :::note
-Diese Seite behandelt das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 live (Release **v3.2.8** seit dem 18. November 2026; das Testnet ist mit v3.2.9 ein Release voraus) und hat eine eigene Seite **Verbindung zum Mainnet** mit separater Genesis, eigenen Peers und Verbindungsdetails. Das Testnet läuft seit dem 20. November 2026 mit **v3.2.9**, nach v3.2.8 ab dem 12. November (zuvor v3.2.7 ab dem 6. November und v3.2.6 ab dem 27. Oktober; das Mainnet hat v3.2.6 am 4. November 2026, v3.2.7 am 12. November 2026 und v3.2.8 am 18. November 2026 angewendet); sein Release-Manifest finden Sie unter [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+Diese Seite behandelt das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 live (Release **v3.2.9** seit dem 26. November 2026; das Testnet ist mit v3.2.10 ein Release voraus) und hat eine eigene Seite **Verbindung zum Mainnet** mit separater Genesis, eigenen Peers und Verbindungsdetails. Das Testnet läuft seit dem 24. November 2026 mit **v3.2.10**, nach v3.2.9 ab dem 20. November (zuvor v3.2.8 ab dem 12. November, v3.2.7 ab dem 6. November und v3.2.6 ab dem 27. Oktober; das Mainnet hat v3.2.6 am 4. November 2026, v3.2.7 am 12. November 2026, v3.2.8 am 18. November 2026 und v3.2.9 am 26. November 2026 angewendet); sein Release-Manifest finden Sie unter [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Öffentliche Endpunkte
@@ -23,7 +23,7 @@ Wenn Sie lediglich **das Testnet abfragen oder Transaktionen broadcasten** möch
 | Cosmos REST (LCD) | `https://api-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm-testnet.qore.host` (Chain-ID `9800`) |
 | EVM WebSocket | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC (nur lesend) | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC (Solana-kompatibel) | `https://svm-testnet.qore.host` |
 | Block-Explorer | [explore.qore.network](https://explore.qore.network) (auf Testnet umschalten) |
 
 Testnet-QOR erhalten Sie über den [Dashboard-Faucet](/dashboard/faucet), der auch die reinen Testnet-[Fest-Testtoken](/dashboard/faucet#fest-tokens) (fUSD, fETH, fBTC; ohne Wert) senden kann.
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher enthält sein Manifest eine `upgradeHeight`, und `minCompatible` entspricht der aktuellen Version. Ein Node, der jetzt beitritt, benötigt das im Manifest genannte Release. Seit dem 20. November 2026 ist das Testnet-Release v3.2.9 (Höhe 10.424.000, Governance-Vorschlag 39; v3.2.8 lief ab Höhe 9.929.500 am 12. November). Das Manifest nannte bei der Prüfung am 22. November 2026 weiterhin `version` 3.2.8; nehmen Sie daher für v3.2.9 das im Text von Vorschlag 39 genannte Bundle (`GET /cosmos/gov/v1/proposals/39` auf `https://api-testnet.qore.host`, Plan-Feld `info`) und kopieren Sie den gesamten Ordner `lib/`; lesen Sie `version`, `minCompatible`, `upgradeHeight` sowie Bundle-Name, Größe und sha256 aus dem Manifest. Am 12. November 2026 (v3.2.8) lautete das Manifest `version` 3.2.8, `minCompatible` 3.2.8 und `upgradeHeight` 9929500, und sein Binary war `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 Bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Zur Orientierung: Am 7. November 2026 (v3.2.7) lautete das Manifest `version` 3.2.7, `minCompatible` 3.2.7 und `upgradeHeight` 9594600, und sein Binary war `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99.472.930 Bytes, SHA-256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; lesen Sie die Werte erneut aus dem Manifest und prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Sein Hinweis nennt als Inhalt des Releases Post-Quanten-Multisig, kalibriertes Gas für die Post-Quanten-Verifikation, Cross-VM-Verbesserungen und zuverlässigere JSON-RPC-Blocklesezugriffe. Halten Sie die Systemuhr per NTP synchronisiert.
+Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher enthält sein Manifest eine `upgradeHeight`, und `minCompatible` entspricht der aktuellen Version. Ein Node, der jetzt beitritt, benötigt das im Manifest genannte Release, nämlich **v3.2.10**. Seit dem 24. November 2026 ist das Testnet-Release v3.2.10 (Höhe 10.654.800, beschleunigter Testnet-Governance-Vorschlag 43; v3.2.9 lief ab Höhe 10.424.000 am 20. November). Am 29. November 2026 gelesen, hatte das Manifest `version` 3.2.10, `minCompatible` 3.2.10 und `upgradeHeight` 10654800, und sein Binary war `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 Bytes, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Kopieren Sie den gesamten Ordner `lib/` des Bundles und lesen Sie `version`, `minCompatible`, `upgradeHeight` sowie Bundle-Name, Größe und sha256 aus dem Manifest. Am 12. November 2026 (v3.2.8) lautete das Manifest `version` 3.2.8, `minCompatible` 3.2.8 und `upgradeHeight` 9929500, und sein Binary war `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 Bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Zur Orientierung: Am 7. November 2026 (v3.2.7) lautete das Manifest `version` 3.2.7, `minCompatible` 3.2.7 und `upgradeHeight` 9594600, und sein Binary war `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99.472.930 Bytes, SHA-256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; lesen Sie die Werte erneut aus dem Manifest und prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Sein Hinweis nennt als Inhalt des Releases Post-Quanten-Multisig, kalibriertes Gas für die Post-Quanten-Verifikation, Cross-VM-Verbesserungen und zuverlässigere JSON-RPC-Blocklesezugriffe. Halten Sie die Systemuhr per NTP synchronisiert.
 
 **Node noch auf v3.2.7.** Er hält bei Höhe 9.929.500 an. Ersetzen Sie `qorechaind` und kopieren Sie den gesamten Ordner `lib/` aus dem v3.2.8-Bundle (er fügt eine Bibliothek neben den vorhandenen hinzu), starten Sie ihn dann neu: Der Zustand bleibt erhalten, ein erneuter Sync ist nicht nötig.
 
@@ -70,8 +70,9 @@ Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher en
 | v3.2.7 | 9.594.600 | 6. November 2026 (gegen 15:00 UTC) |
 | v3.2.8 | 9.929.500 | 12. November 2026 (gegen 03:35 UTC) |
 | v3.2.9 | 10.424.000 | 20. November 2026 (gegen 08:58 UTC) |
+| v3.2.10 | 10.654.800 | 24. November 2026 (gegen 07:32 UTC) |
 
-Das Testnet übernimmt jedes Release vor dem Mainnet. Das Mainnet hat v3.2.4 am 23. Oktober 2026 bei Höhe 3.742.566 v3.2.5 am 29. Oktober 2026 bei Höhe 3.906.833 (Governance-Vorschlag 14), v3.2.6 am 4. November 2026 bei Höhe 4.020.000 (Governance-Vorschlag 15) und v3.2.7 am 12. November 2026 bei Höhe 4.164.600 (Governance-Vorschlag 16) angewendet. Danach hat das Mainnet v3.2.8 bei Höhe 4.273.000 am 18. November 2026 angewendet (Governance-Vorschlag 17); das Mainnet läuft seit dem 18. November 2026 mit v3.2.8. Das Testnet ist ein Release voraus: Es läuft seit dem 20. November 2026 mit v3.2.9 (v3.2.8 dort seit dem 12. November 2026). Die Manifeste sind getrennt; kopieren Sie daher niemals ein Binary von einem Netzwerk ins andere (die Ergänzungen sind in der [Versionshistorie](/appendix/version-history#v329) aufgeführt).
+Das Testnet übernimmt jedes Release vor dem Mainnet. Das Mainnet hat v3.2.4 am 23. Oktober 2026 bei Höhe 3.742.566, v3.2.5 am 29. Oktober 2026 bei Höhe 3.906.833 (Governance-Vorschlag 14), v3.2.6 am 4. November 2026 bei Höhe 4.020.000 (Governance-Vorschlag 15), v3.2.7 am 12. November 2026 bei Höhe 4.164.600 (Governance-Vorschlag 16), v3.2.8 bei Höhe 4.273.000 am 18. November 2026 (Governance-Vorschlag 17) und v3.2.9 bei Höhe 4.420.000 am 26. November 2026 (Governance-Vorschlag 18) angewendet. Das Mainnet läuft seit dem 26. November 2026 mit v3.2.9. Das Testnet ist ein Release voraus: Es läuft seit dem 24. November 2026 mit v3.2.10 (v3.2.9 dort seit dem 20. November 2026). Die Manifeste sind getrennt; kopieren Sie daher niemals ein Binary von einem Netzwerk ins andere (die Ergänzungen sind in der [Versionshistorie](/appendix/version-history#v3210) aufgeführt).
 
 ---
 
@@ -222,7 +223,7 @@ http://localhost:1317
 | `9090`  | gRPC      | gRPC-API — programmatischer Chain-Zugriff          |
 | `8545`  | HTTP      | EVM JSON-RPC — Ethereum-kompatibles RPC (Chain-ID `9800`) |
 | `8546`  | WebSocket | EVM WebSocket — EVM-Event-Abonnements in Echtzeit  |
-| `8899`  | HTTP      | SVM RPC — Solana-kompatibles RPC (nur lesend; die SVM-Transaktions-Lane ist deaktiviert) |
+| `8899`  | HTTP      | SVM RPC: Solana-kompatibles RPC (die SVM-Transaktions-Lane ist im Testnet offen; siehe [SVM im Testnet](/developer-guide/svm-testnet-v329)) |
 | `26660` | HTTP      | Prometheus-Metriken-Endpunkt                       |
 
 ---

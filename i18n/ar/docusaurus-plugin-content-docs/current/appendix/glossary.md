@@ -63,7 +63,7 @@ sidebar_position: 1
 
 **QCAI** — الذكاء الاصطناعي لـ QoreChain (QoreChain Artificial Intelligence). المصطلح الشامل للنظام الفرعي للذكاء الاصطناعي في QoreChain، بما في ذلك المحرك الاستدلالي على السلسلة (وحدة `x/ai`) ومرافق QCAI خارج السلسلة الذي يوفر قدرات استدلال متقدمة.
 
-**QoreChain Native** — اسم QoreChain لبيئة تشغيل عقودها الذكية CosmWasm: تُكتب العقود بلغة Rust اعتمادًا على مكتبات CosmWasm القياسية وتُترجَم إلى WebAssembly. وهي إحدى بيئات التشغيل الثلاث (EVM وQoreChain Native وSVM). رفع العقود العادية وإنشاء نسخ منها مغلقان حاليًا على الشبكتين (انظر [تطوير QoreChain Native](/developer-guide/cosmwasm-development)).
+**QoreChain Native** — اسم QoreChain لبيئة تشغيل عقودها الذكية CosmWasm: تُكتب العقود بلغة Rust اعتمادًا على مكتبات CosmWasm القياسية وتُترجَم إلى WebAssembly. وهي إحدى بيئات التشغيل الثلاث (EVM وQoreChain Native وSVM). رفع العقود مغلق أمام الحسابات العادية على الشبكتين (وعلى الشبكة التجريبية يمر عبر الحوكمة)؛ وإنشاء النسخ (instantiation) مغلق على الشبكة الرئيسية ومفتوح على الشبكة التجريبية (انظر [تطوير QoreChain Native](/developer-guide/cosmwasm-development)).
 
 **QCB** — جسر QoreChain (QoreChain Bridge). بروتوكول الجسر الأصلي في QoreChain للاتصال بالسلاسل غير المدعومة بـ IBC (مثل Ethereum وBitcoin وSolana وAvalanche). يستخدم QCB عتبة تصديق من المُصدِّقين (7 من 10 توقيعات ML-DSA-87) للتصديق عبر السلاسل. انظر [بنية الجسر](/architecture/bridge-architecture).
 

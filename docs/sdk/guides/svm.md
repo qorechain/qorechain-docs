@@ -18,15 +18,17 @@ builders.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution SVM transaction submission is disabled
-The SVM execution lane is disabled network-wide for transaction submission
-(`code 11, "SVM module is disabled"`), and the public SVM RPC endpoints are
-read-only. Reads (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) work. Do not build a transfer or program-deployment flow on
-SVM yet: the build, sign and send helpers below are the client library surface
-and cannot land a transaction on the public networks today. See
-[SVM Development](/developer-guide/svm-development).
+:::caution Closed on mainnet, open on the testnet
+On **mainnet** the SVM lane is closed (`enabled` is `false` in
+`GET /qorechain/svm/v1/params`, checked 29 November 2026): an SVM transaction is
+refused with `code 11, "SVM module is disabled"`. On the **testnet** the lane is open.
+How the testnet accepts Solana-format transactions, including the post-quantum SVM
+window a Solana key needs to act for your QoreChain account, is described in
+[SVM on the Testnet](/developer-guide/svm-testnet-v329). Reads (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) work on the public SVM
+endpoints. The send helpers below were not run against the testnet lane for this
+page. See [SVM Development](/developer-guide/svm-development).
 :::
 
 ## Create a client
@@ -58,8 +60,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## Transfer SOL
 
-Build an unsigned transfer (offline). Sending is shown for completeness, but it
-cannot succeed on the public networks while the SVM transaction lane is disabled:
+Build an unsigned transfer (offline). Sending is shown for completeness; it cannot
+succeed on mainnet, where the SVM lane is closed:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

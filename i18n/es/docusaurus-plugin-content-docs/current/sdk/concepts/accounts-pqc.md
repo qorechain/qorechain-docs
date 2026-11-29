@@ -92,10 +92,11 @@ formas:
 | SVM | base58 de los 20 bytes rellenados a la derecha con 12 bytes cero (32 bytes) |
 
 Un depósito en **cualquiera** de los tres carriles termina en **un solo**
-saldo, y la única clave es la firmante en todos los carriles (en el carril EVM
-dentro de una [ventana de autorización](/sdk/guides/evm#evm-window); el carril
-de transacciones SVM está actualmente desactivado en toda la red, por lo que
-SVM es hoy de solo lectura):
+saldo, y la única clave es la firmante en los carriles Native y EVM (en el carril
+EVM dentro de una [ventana de autorización](/sdk/guides/evm#evm-window)). El carril
+SVM está cerrado en la mainnet, así que allí SVM es de solo lectura; en la testnet
+está abierto, y una clave de Solana (ed25519) actúa por la cuenta solo dentro de una
+[ventana SVM](/developer-guide/svm-testnet-v329#window):
 
 ```ts
 import {
@@ -322,7 +323,7 @@ mientras gana protección poscuántica. La parte poscuántica viaja como una
 extensión `PQCHybridSignature` en la transacción.
 
 :::caution La firma híbrida es obligatoria en la ruta Native
-Desde la versión de cadena **v3.2.0** (la mainnet y la testnet ejecutan la v3.2.8), el valor predeterminado de la red es `hybrid_signature_mode = required` con
+Desde la versión de cadena **v3.2.0** (la mainnet ejecuta la v3.2.9 y la testnet la v3.2.10), el valor predeterminado de la red es `hybrid_signature_mode = required` con
 `allow_classical_fallback = false`. La firma híbrida mediante
 `buildHybridTx` / `signAndBroadcastHybrid` (pasa `rest`), o `signHybridEth` /
 `EthNativeSigner` para cuentas unificadas eth-native, es **obligatoria** para

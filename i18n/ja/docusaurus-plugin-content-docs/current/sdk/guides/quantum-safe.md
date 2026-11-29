@@ -25,7 +25,7 @@ Native パスのトランザクションがハイブリッド署名を持たな�
 `isPqcRegistered` / `getPqcStatus` は、アドレスに登録済みの PQC 鍵があるかどうかを読み取ります。
 `createClient` で合成したクライアントを渡すと REST 経由で読み取ります
 （`GET /qorechain/pqc/v1/account/{address}`、すべての公開エンドポイントが提供）。素の
-`QorClient` を渡すと `qor_getPQCKeyStatus` JSON-RPC メソッドを使用しますが、**公開エンドポイントは
+`QorClient` を渡すと `qor_getPQCKeyStatus` JSON-RPC メソッドを使用しますが、**公開メインネットの EVM エンドポイントは
 これを提供していません**（
 [`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace)を参照）。そのため
 `*.qore.host` に対しては、合成したクライアントを渡してください。0.9.0 より前のリリースは常に

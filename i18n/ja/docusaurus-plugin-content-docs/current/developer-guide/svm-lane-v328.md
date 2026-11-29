@@ -12,7 +12,7 @@ SVM レーンは、QoreChain の Solana 互換部分です。Solana スタイル
 このページでは、レーンの状態の読み取り方、プログラム、アカウント、レントの仕組み、SVM ウォレットがポスト量子鍵を登録する方法、カストディ制限の意味、そして現時点で実行できる例を説明します。
 
 :::note まずテストネット。提案 37 以降、レーンはそこで開放されています
-v3.2.8 は、**`qorechain-diana`** テストネットで 2026 年 11 月 12 日から、**`qorechain-vladi`** メインネットで 2026 年 11 月 18 日から（ガバナンス提案 17、ブロック高 4,273,000）稼働しています。**メインネットではレーンはオフのままです**（2026 年 11 月 19 日に、そこでの `GET /qorechain/svm/v1/params` は `enabled` が `false` を示しました）。アップグレードはテストネットでレーンを閉じました（SVM の書き込みは失敗し、`MsgRegisterSVMPQCKey` は拒否されました）。**ガバナンス提案 37 が可決され、`qorechain-diana` でレーンが開放されました**。これは `enabled: true` を設定し、他のパラメータはそのままにして、`MsgExecuteProgram` とクロス VM 呼び出しに対するサーキットブレーカーの一時停止を解除しました。投票後の 2026 年 11 月 12 日に確認したところ、`GET /qorechain/svm/v1/params` は `enabled: true` を示し、サーキットブレーカーのリストには `/cosmwasm.wasm.v1.MsgStoreCode` のみが含まれていました。公開 SVM JSON-RPC は引き続き読み取り専用です。必ず最初に実際の状態を読み取り（次のセクション）、決めつけないでください。
+v3.2.8 は、**`qorechain-diana`** テストネットで 2026 年 11 月 12 日に、**`qorechain-vladi`** メインネットに 2026 年 11 月 18 日に（ガバナンス提案 17、ブロック高 4,273,000）適用されました。現在、テストネットは v3.2.10、メインネットは v3.2.9 を実行しています。**メインネットではレーンはオフです**（そこでの `GET /qorechain/svm/v1/params` は `enabled` が `false` を示しました。2026 年 11 月 29 日に確認）。アップグレードはテストネットでレーンを閉じました（SVM の書き込みは失敗し、`MsgRegisterSVMPQCKey` は拒否されました）。**ガバナンス提案 37 が可決され、`qorechain-diana` でレーンが開放されました**。これは `enabled: true` を設定し、他のパラメータはそのままにして、`MsgExecuteProgram` とクロス VM 呼び出しに対するサーキットブレーカーの一時停止を解除しました。投票後の 2026 年 11 月 12 日に確認したところ、`GET /qorechain/svm/v1/params` は `enabled: true` を示し、サーキットブレーカーのリストには `/cosmwasm.wasm.v1.MsgStoreCode` のみが含まれていました。必ず最初に実際の状態を読み取り（次のセクション）、決めつけないでください。
 :::
 
 ## なぜ重要か {#why}
@@ -73,7 +73,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/cluster_info
 
 ## 公開 SVM RPC と書き込み {#public-rpc}
 
-公開エンドポイント `https://svm.qore.host` と `https://svm-testnet.qore.host` は、読み取りに応答します。`sendTransaction` は、ゲートウェイにリレイヤー鍵が設定されている場合にのみリレーします。2026年11月22日時点で、公開テストネットゲートウェイには設定されておらず、書き込みを拒否しました（[テストネット上の SVM](/developer-guide/svm-testnet-v329#relay)を参照）。SVM トランザクションを送信するには、運搬用トランザクションを自分で送信するか、自分のノードを実行します。ノードは、デフォルトでポート 8899 で Solana 互換の JSON-RPC を提供します（[SVM 開発](/developer-guide/svm-development#json-rpc-server)を参照）。また、そのノードが追従するネットワークでレーン自体が開放されている必要があります。読み取りは今すぐ利用できます。
+公開エンドポイント `https://svm.qore.host` と `https://svm-testnet.qore.host` は、読み取りに応答します。ゲートウェイは、リレイヤー鍵が設定されている場合にのみ `sendTransaction` をリレーします。運搬用トランザクションを自分で送信する（[テストネット上の SVM](/developer-guide/svm-testnet-v329#relay)を参照）こともできますし、自分のノードを実行することもできます。ノードは、デフォルトでポート 8899 で Solana 互換の JSON-RPC を提供します（[SVM 開発](/developer-guide/svm-development#json-rpc-server)を参照）。また、そのノードが追従するネットワークでレーン自体が開放されている必要があります。読み取りは今すぐ利用できます。
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**ライブネットワークでは未テスト:** この例には、自分で実行するノードが必要です（レーンはテストネットで開放されています）。公開エンドポイントに対しては、送信は拒否されます。読み取り専用の呼び出し（`client.getBalance`、`client.getAccountInfo`、`client.getSignaturesForAddress`）は、`createSvmClient({ rpcUrl })` が任意の URL を受け付けるため、`https://svm-testnet.qore.host` に対して動作します。
+**ライブネットワークでは未テスト:** この例には、自分で実行するノードが必要です（レーンはテストネットで開放されています）。読み取り専用の呼び出し（`client.getBalance`、`client.getAccountInfo`、`client.getSignaturesForAddress`）は、`createSvmClient({ rpcUrl })` が任意の URL を受け付けるため、`https://svm-testnet.qore.host` に対して動作します。
 
 Python、Go、Rust、Java については、それらの言語の SVM アダプターが同じメッセージを構築します。v3.2.8 のヘルパーは後の SDK リリースで追加されます。それまでは、上記のノード CLI または生のメッセージを使ってください。メソッドセットが Solana 互換であるため、どの Solana クライアントライブラリでも、自分のノードのポート 8899 と通信できます。
 
@@ -238,10 +238,10 @@ Python のコンポーザーは `msg.svm.register_svm_pqc_key(sender=, ...)`、G
 
 ## テストネット SVM エンドポイントの現在の制限 {#endpoint-limits}
 
-レーンは開放されていますが、公開 SVM JSON-RPC はまだ完全な Solana ノードのようには動作しません。次の制限を前提に計画してください。
+レーンはテストネットで開放されていますが、SVM JSON-RPC は完全な Solana ノードではありません。次の点を前提に計画してください。
 
-- **`getLatestBlockhash` は、ブロックハッシュを 64 桁の 16 進文字として返します。** Solana ノードのような base58 ではありません（2026 年 11 月 12 日に読み取り: `blockhash` は `e8d4...d449`、`lastValidBlockHeight` は 9944659）。base58 を想定するクライアントは変換する必要があります。変更が予定されています。
-- **Solana ワイヤトランザクション** は、テストネットではリリース v3.2.9 から `MsgSolanaTransaction` で運ばれます（[テストネット上の SVM](/developer-guide/svm-testnet-v329)を参照）。v3.2.8 では、プログラムは、Cosmos メッセージ `MsgDeployProgram` と `MsgExecuteProgram` でデプロイおよび呼び出され、他の Cosmos レーンのトランザクションと同様にハイブリッド署名で署名されます（上記の TypeScript ヘルパーを参照）。
+- **`getLatestBlockhash` の形式はリリースによって異なります。** 2026 年 11 月 12 日（v3.2.8）には、公開テストネットはブロックハッシュを 64 桁の 16 進文字で返しました（`blockhash` は `e8d4...d449`、`lastValidBlockHeight` は 9944659）。2026 年 11 月 22 日（v3.2.9）には、44 文字の base58 ブロックハッシュを返しました（[確認した内容](/developer-guide/svm-testnet-v329#tested)を参照）。
+- **Solana ワイヤトランザクション** は、リリース v3.2.9 から `MsgSolanaTransaction` で運ばれます。レーンはメインネットではオフのため、使用できるのはテストネットのみです（[テストネット上の SVM](/developer-guide/svm-testnet-v329)を参照）。v3.2.8 では、プログラムは、Cosmos メッセージ `MsgDeployProgram` と `MsgExecuteProgram` でデプロイおよび呼び出され、他の Cosmos レーンのトランザクションと同様にハイブリッド署名で署名されます（上記の TypeScript ヘルパーを参照）。
 - **外部の鍵は、リレーヤー経由で SVM の操作を認可できます。** ネットワークがプロトコル機能 `svm-relayed-chain-bound` を有効にすると、認可はチェーンに束縛されたダイジェスト（ドメイン `qorechain-svm-auth-v3`）に署名します。`@qorechain/wallet-adapter` 0.6.0 は `authSignBytesV3` でそれを構築し、`resolveSvmAuthVersion` はネットワークが求める形式を読み取ります。
 
 ## エラーと拒否 {#errors}
@@ -251,7 +251,7 @@ Python のコンポーザーは `msg.svm.register_svm_pqc_key(sender=, ...)`、G
 | `SVM module is disabled`（コード 11） | レーンが閉じている（メインネット、または提案 37 より前のテストネット） | `enabled` を読み取る。再試行しない |
 | `MsgRegisterSVMPQCKey` が `SVM account ... not found`（codespace `svm`、コード 3）で拒否される | SVM アカウントがまだ存在しない | 先にアカウントを作成し、それから鍵を登録する |
 | レーンが閉じている間に `MsgRegisterSVMPQCKey` が拒否される | レーンが閉じている | レーンが開放された後に登録する |
-| `svm.qore.host` または `svm-testnet.qore.host` で書き込みメソッドが拒否される | 公開ゲートウェイにリレイヤー鍵がない | 運搬用トランザクションを自分で送信するか、自分のノードを使う（[テストネット上の SVM](/developer-guide/svm-testnet-v329#relay)を参照） |
+| ゲートウェイで書き込みメソッドが拒否される | そのネットワークでレーンが閉鎖されているか、ゲートウェイにリレイヤー鍵が設定されていない | `enabled` を読み取る。テストネットでは、運搬用トランザクションを自分で送信するか、自分のノードを使う（[テストネット上の SVM](/developer-guide/svm-testnet-v329#relay)を参照） |
 | `svm custody cap exceeded`（コード 23） | プールが上限に達している | 後で、またはもっと少ない額で再試行する |
 | `airdrop rate limit exceeded`（コード 19） | `requestAirdrop` の呼び出しが多すぎる（テストネットのみ） | 待つ |
 | `blockhash expired`（コード 20） | 直近のブロックハッシュが古すぎる | 新しいものを取得して再署名する |
@@ -272,12 +272,12 @@ Python のコンポーザーは `msg.svm.register_svm_pqc_key(sender=, ...)`、G
 
 ## メインネット {#mainnet}
 
-メインネットは v3.2.8（2026 年 11 月 18 日から）を実行しており、SVM レーンはオフで、公開 SVM エンドポイントは読み取り専用です。メインネットのレーンを前提に構築しないでください。計画はテストネットのみを基準にしてください。
+メインネットは v3.2.9（2026 年 11 月 26 日から）を実行しており、SVM レーンはオフで、公開 SVM エンドポイントは読み取り専用です。メインネットのレーンを前提に構築しないでください。計画はテストネットのみを基準にしてください。
 
 ## 関連項目 {#see-also}
 
 * [SVM 開発](/developer-guide/svm-development): レーンの概要、JSON-RPC サーバー、lamports としてのネイティブ QOR。
 * [Solana 互換 JSON-RPC](/api-reference/json-rpc-solana-compatible): メソッド一覧。
 * [ポスト量子署名](/developer-guide/post-quantum-signing): すべてのネイティブレーンのトランザクションに必要なハイブリッド署名。
-* [クロス VM 相互運用性](/developer-guide/cross-vm-interoperability): SVM、EVM、QoreChain Native 間の呼び出し。
+* [クロス VM 相互運用性](/developer-guide/cross-vm-interoperability#who-can-call-what): SVM への呼び出しを含め、どのクロス VM 呼び出しが存在するか。
 * [ノードオペレーター: v3.2.8 チェックリスト](/developer-guide/node-operators-v328): ノードのアップグレード。

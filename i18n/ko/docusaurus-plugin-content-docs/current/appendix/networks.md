@@ -17,7 +17,7 @@ QoreChain 네트워크에 대한 통합 레퍼런스 — 체인 식별자, EVM �
 | **Cosmos 체인 ID** | `qorechain-vladi` | `qorechain-diana` |
 | **EVM 체인 ID (EIP-155)** | **9801** (16진수 `0x2649`) | **9800** (16진수 `0x2648`) |
 | **라이브 시작** | 2026년 6월 7일 | 2026년 7월 1일 (이후 계속 가동 중, 리셋 없음) |
-| **체인 버전** | v3.2.8(2026년 11월 18일 높이 4,273,000에서 적용, 거버넌스 제안 17). v3.2.7은 2026년 11월 12일 높이 4,164,600에서(제안 16), v3.2.6은 2026년 11월 4일 높이 4,020,000에서(제안 15), v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용되었습니다 | v3.2.9(2026년 11월 20일 높이 10,424,000에서 거버넌스 제안 39로 적용. 테스트넷 전용이며 메인넷보다 한 릴리스 앞서 있습니다). v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 11월 6일 높이 9,594,600에서, v3.2.6은 10월 27일 높이 8,970,638에서, v3.2.5는 10월 26일 8,890,800에서, v3.2.4는 10월 19일 8,337,253에서 적용되었습니다 |
+| **체인 버전** | v3.2.9(2026년 11월 26일 높이 4,420,000에서 적용, 거버넌스 제안 18). v3.2.8은 2026년 11월 18일 높이 4,273,000에서(제안 17), v3.2.7은 2026년 11월 12일 높이 4,164,600에서(제안 16), v3.2.6은 2026년 11월 4일 높이 4,020,000에서(제안 15), v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용되었습니다 | v3.2.10(2026년 11월 24일 높이 10,654,800에서 긴급 거버넌스 제안 43으로 적용. 테스트넷 전용이며 메인넷보다 한 릴리스 앞서 있습니다). v3.2.9는 2026년 11월 20일 높이 10,424,000에서(제안 39), v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 11월 6일 높이 9,594,600에서, v3.2.6은 10월 27일 높이 8,970,638에서, v3.2.5는 10월 26일 8,890,800에서, v3.2.4는 10월 19일 8,337,253에서 적용되었습니다 |
 | **블록 시간 (측정 평균)** | 약 3.1초 | 약 1.3초 |
 | **릴리스 매니페스트** | [download.qore.host/mainnet/latest.json](https://download.qore.host/mainnet/latest.json) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
 | **프레임워크** | Cosmos SDK v0.53 | Cosmos SDK v0.53 |
@@ -25,7 +25,7 @@ QoreChain 네트워크에 대한 통합 레퍼런스 — 체인 식별자, EVM �
 | **테스트 토큰** | 없음 | Fest 토큰 fUSD, fETH, fBTC(가치 없음, [파우셋](/dashboard/faucet#fest-tokens) 참고) |
 | **연결 가이드** | [메인넷에 연결하기](/getting-started/connecting-to-mainnet) | [테스트넷에 연결하기](/getting-started/connecting-to-testnet) |
 
-두 매니페스트는 새 노드가 실행해야 할 릴리스에 대한 기준 정보입니다. 두 네트워크 모두 거버넌스를 통한 조율된 업그레이드를 적용하므로, 각 매니페스트에는 현재 릴리스의 `upgradeHeight`와 해당 릴리스와 동일한 `minCompatible`이 들어 있습니다(메인넷은 3.2.7로 2026년 11월 19일에 최소 호환 릴리스로 읽었고, 테스트넷은 2026년 11월 7일 확인 시 3.2.7이었고, 이후 3.2.8이었으며, 테스트넷이 2026년 11월 20일에 v3.2.9를 적용했음에도 테스트넷 매니페스트는 2026년 11월 22일에도 여전히 3.2.8로 표시되었습니다). 테스트넷이 각 릴리스를 먼저 적용합니다. 테스트넷은 2026년 11월 20일부터 v3.2.9를 실행하고 있고(그 전에는 2026년 11월 12일부터 v3.2.8), 메인넷은 2026년 11월 18일부터 v3.2.8을 실행하고 있으며(높이 4,273,000, 거버넌스 제안 17), 따라서 어느 네트워크에 합류하는 노드든 반드시 해당 네트워크의 매니페스트를 따라야 합니다. 2026년 11월 19일 메인넷 매니페스트는 번들 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`(107,091,599 바이트, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`, `upgradeHeight` 4273000)를 명시했고, 2026년 11월 12일에는 `qorechaind-v3.2.7-b3-linux-amd64.tar.gz`(99,472,930 바이트, `upgradeHeight` 4164600)를 명시했습니다. 이는 테스트넷이 v3.2.7을 실행하던 2026년 11월 7일에 테스트넷 매니페스트가 명시한 것과 같은 번들입니다. 현재 번들 이름과 체크섬은 매니페스트에서 읽으십시오. [테스트넷 연결하기](/getting-started/connecting-to-testnet)를 참조하십시오. 두 네트워크 사이에서 바이너리를 복사하지 마십시오.
+두 매니페스트는 새 노드가 실행해야 할 릴리스에 대한 기준 정보입니다. 두 네트워크 모두 거버넌스를 통한 조율된 업그레이드를 적용하므로, 각 매니페스트에는 현재 릴리스의 `upgradeHeight`와 `minCompatible` 버전이 들어 있습니다. 새 노드에는 메인넷에서는 v3.2.9, 테스트넷에서는 v3.2.10이 필요합니다. 2026년 11월 29일에 읽었을 때 메인넷 매니페스트에는 `version`과 `minCompatible`이 3.2.9, `upgradeHeight`가 4420000이고 번들은 `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz`(111,751,202 바이트, sha256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`)였습니다. 테스트넷 매니페스트에는 `version`과 `minCompatible`이 3.2.10, `upgradeHeight`가 10654800이고 번들은 `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz`(111,890,694 바이트, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`)였습니다. 테스트넷이 각 릴리스를 먼저 적용하므로, 어느 네트워크에 합류하는 노드든 계속 해당 네트워크의 매니페스트를 따라야 합니다. 이전 확인 기록: 2026년 11월 19일 메인넷 매니페스트는 번들 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`(107,091,599 바이트, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`, `upgradeHeight` 4273000)를 명시했고, 2026년 11월 12일에는 `qorechaind-v3.2.7-b3-linux-amd64.tar.gz`(99,472,930 바이트, `upgradeHeight` 4164600)를 명시했습니다. 이는 테스트넷이 v3.2.7을 실행하던 2026년 11월 7일에 테스트넷 매니페스트가 명시한 것과 같은 번들입니다. 현재 번들 이름과 체크섬은 매니페스트에서 읽고, [테스트넷 연결하기](/getting-started/connecting-to-testnet)를 참조하십시오. 두 네트워크 사이에서 바이너리를 복사하지 마십시오.
 
 ## 퍼블릭 엔드포인트 {#public-endpoints}
 
@@ -38,20 +38,20 @@ QoreChain 네트워크에 대한 통합 레퍼런스 — 체인 식별자, EVM �
 | Cosmos REST (LCD) | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | EVM WebSocket | — | `wss://evm-ws-testnet.qore.host` |
-| SVM JSON-RPC (Solana 호환, 읽기 전용) | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
+| SVM JSON-RPC (Solana 호환) | `https://svm.qore.host` | `https://svm-testnet.qore.host` |
 | 블록 익스플로러 | [explore.qore.network](https://explore.qore.network) | [explore.qore.network](https://explore.qore.network) (Testnet으로 전환) |
 | 다운로드 (바이너리 / 제네시스 / 스냅샷) | [download.qore.host](https://download.qore.host) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
 
 :::note
-퍼블릭 SVM 엔드포인트는 **읽기 전용**입니다(트랜잭션 제출은 엣지에서 비활성화되어 있습니다). SVM 쓰기가 필요하면 자체 노드를 운영하세요. 대규모 또는 프로덕션 워크로드의 경우에도 자체 노드 운영을 권장합니다 — [노드 실행하기](/developer-guide/running-a-node)를 참고하세요. 퍼블릭 gRPC 엔드포인트는 없으며 퍼블릭 메인넷 EVM WebSocket도 없습니다. 퍼블릭 EVM 엔드포인트에서 `eth_getLogs`는 쿼리당 최대 10,000개 블록까지 허용하며 `txpool_content`는 비활성화되어 있습니다(자체 호스팅 노드는 전체 네임스페이스를 제공합니다). [eth_ 네임스페이스](/api-reference/json-rpc-eth_-namespace)를 참고하세요.
+퍼블릭 메인넷 SVM 엔드포인트는 **읽기 전용**입니다. 테스트넷의 SVM 트랜잭션은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참고하세요. 대규모 또는 프로덕션 워크로드의 경우에도 자체 노드 운영을 권장합니다 — [노드 실행하기](/developer-guide/running-a-node)를 참고하세요. 퍼블릭 gRPC 엔드포인트는 없으며 퍼블릭 메인넷 EVM WebSocket도 없습니다. 퍼블릭 EVM 엔드포인트에서 `eth_getLogs`는 쿼리당 최대 10,000개 블록까지 허용하며 `txpool_content`는 비활성화되어 있습니다(자체 호스팅 노드는 전체 네임스페이스를 제공합니다). [eth_ 네임스페이스](/api-reference/json-rpc-eth_-namespace)를 참고하세요.
 :::
 
 :::tip
 스크립트가 퍼블릭 엔드포인트에서 `403 Forbidden`을 받는다면 `User-Agent` 헤더를 명시적으로 설정하세요(Python의 기본 `urllib` 에이전트는 차단되며, `requests`, `curl`, Node 및 Go 클라이언트는 그대로 동작합니다).
 :::
 
-:::caution SVM 트랜잭션 레인 현재 비활성화됨
-퍼블릭 엔드포인트가 읽기 전용인 것과 별개로, SVM 실행 레인은 트랜잭션 제출에 대해 **현재 네트워크 전체에서 비활성화**되어 있습니다(체인 버전 v3.1.89부터, 8월 22일). 여기에는 퍼블릭 `svm.qore.host` / `svm-testnet.qore.host` 엔드포인트뿐 아니라 자체 노드를 통한 제출도 포함됩니다. 자세한 내용은 [SVM 개발](/developer-guide/svm-development)을 참고하세요. 레인이 다시 열릴 때까지는 Cosmos 또는 EVM 인터페이스를 사용하세요.
+:::caution SVM 트랜잭션 레인: 메인넷에서는 닫혀 있고 테스트넷에서는 열려 있음
+`qorechain-vladi`에서 SVM 실행 레인은 **닫혀 있습니다**(2026년 11월 29일 `GET /qorechain/svm/v1/params`는 `enabled` `false`를 표시). 여기에는 자체 노드를 통한 제출도 포함되므로 그곳에서는 Cosmos 또는 EVM 인터페이스를 사용하세요. `qorechain-diana`에서는 레인이 **열려 있습니다**(`enabled` `true`). [SVM 개발](/developer-guide/svm-development)과 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참고하세요.
 :::
 
 ## 퍼블릭 엔드포인트 제한 {#public-limits}

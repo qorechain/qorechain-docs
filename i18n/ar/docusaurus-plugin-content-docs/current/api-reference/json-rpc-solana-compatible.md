@@ -9,8 +9,8 @@ sidebar_position: 4
 
 توفّر QoreChain واجهة JSON-RPC متوافقة مع Solana من خلال بيئة تشغيل SVM (آلة Solana الافتراضية) الخاصة بها، ممّا يتيح لأدوات Solana وحِزم SDK الحالية التفاعل مع QoreChain بشكل أصيل.
 
-:::caution إرسال معاملات SVM معطّل حاليًا
-اعتبارًا من إصدار السلسلة v3.1.89 (22 أغسطس)، وعقب حادثة، أصبح مسار تنفيذ SVM **معطّلاً على مستوى الشبكة بالكامل بالنسبة إلى إرسال المعاملات** — أي معاملة تُعيد `code 11, "SVM module is disabled"`. ينطبق هذا على مستوى الشبكة بأكملها، وليس فقط عند نقاط النهاية العامة للقراءة فقط. تستجيب الطرق ذات طابع القراءة في الجدول أدناه (مثل `getBalance` و`getAccountInfo`) بشكل طبيعي على نقاط النهاية العامة، لكن تجنّب أي تكامل فعلي يُرسل معاملات SVM إلى أن يُعاد فتح هذا المسار — هذا التعطيل يتم وقت الترجمة (compile-time) وليس عبر معامل وقت التشغيل، لذا لا يمكن إعادة تفعيله بتصويت حوكمة؛ ومن المتوقع أن يظل معطّلاً إلى أن يُقرّه تدقيق خارجي.
+:::caution معاملات SVM: مغلقة على الشبكة الرئيسية ومفتوحة على شبكة الاختبار
+على الشبكة الرئيسية `qorechain-vladi` مسار SVM **مغلق**: أظهر `GET /qorechain/svm/v1/params` القيمة `enabled` مساوية لـ `false` في 29 نوفمبر 2026، وتُرفض معاملة `x/svm` بالرد `code 11, "SVM module is disabled"`، بما في ذلك عبر عقدتك الخاصة. تستجيب الطرق ذات طابع القراءة في الجدول أدناه (مثل `getBalance` و`getAccountInfo`) على نقاط النهاية العامة. وعلى شبكة الاختبار `qorechain-diana` المسار **مفتوح** (`enabled` تساوي `true`، في التاريخ نفسه). طريقة إرسال معاملات Solana بالإصدار v3.2.9 وما بعده، بما في ذلك `sendTransaction`، موصوفة في [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329).
 :::
 
 ## الاتصال
@@ -19,9 +19,9 @@ sidebar_position: 4
 | --------- | ------------------------- |
 | HTTP (عقدة خاصة بك) | `http://127.0.0.1:8899`   |
 | HTTPS (عام، الشبكة الرئيسية، للقراءة فقط) | `https://svm.qore.host` |
-| HTTPS (عام، شبكة الاختبار، للقراءة فقط) | `https://svm-testnet.qore.host` |
+| HTTPS (عام، شبكة الاختبار) | `https://svm-testnet.qore.host` |
 
-يتم **تشغيل خادم JSON-RPC بواسطة `qorechaind start`** وهو **مفعّل افتراضيًا**، ويستمع على `127.0.0.1:8899`. تتم تهيئته عبر قسم `[svm-rpc]` في ملف `app.toml` (`enable` + `address`). العقدة المشغَّلة حديثًا تخدم هذه الواجهة بالفعل — لا حاجة إلى أي عملية إضافية. نقاط النهاية العامة **للقراءة فقط** (إرسال المعاملات معطَّل عند الحافة).
+يتم **تشغيل خادم JSON-RPC بواسطة `qorechaind start`** وهو **مفعّل افتراضيًا**، ويستمع على `127.0.0.1:8899`. تتم تهيئته عبر قسم `[svm-rpc]` في ملف `app.toml` (`enable` + `address`). العقدة المشغَّلة حديثًا تخدم هذه الواجهة بالفعل — لا حاجة إلى أي عملية إضافية. نقطة نهاية الشبكة الرئيسية العامة **للقراءة فقط**.
 
 :::note
 اعتبارًا من إصدار السلسلة **v3.1.82**، تخدم واجهة SVM **رصيد QOR الأصلي** للحساب — وهو نفس الأموال الموحّدة الظاهرة على واجهتَي Cosmos وEVM — مقوَّمًا بوحدة **lamports** (9 منازل عشرية؛ **1 uqor = 1,000 lamports**). راجع [QOR الأصلي على واجهة SVM](/developer-guide/svm-development#native-qor).
@@ -49,7 +49,7 @@ sidebar_position: 4
 | `getTokenAccountsByOwner`           | `owner`، مرشّح          | تُعيد حسابات الرموز الخاصة بمالك                               |
 | `getTokenAccountsByDelegate`        | `delegate`، مرشّح       | تُعيد حسابات الرموز الخاصة بمفوَّض                             |
 
-الطرق الواقعة خارج هذه القائمة، مثل `getEpochInfo`، تُعيد `-32601 method not found` (جرى التحقق منها مقابل `https://svm.qore.host` و`https://svm-testnet.qore.host`، في 23 أكتوبر 2026، ومن `getEpochInfo` مجددًا على شبكة الاختبار في 7 نوفمبر 2026). **شبكة الاختبار، v3.2.7:** يُردّ على `getGenesisHash` (أعادت `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` في 7 نوفمبر 2026) وتُبلغ `getVersion` أيضًا عن `qorechain-chain-id` و`qorechain-cluster` (معرّف سلسلة Wallet Standard، أي `solana:` متبوعًا بأول 32 حرفًا من genesis hash) و`qorechain-genesis-hash`. وتُخدَّم الهوية نفسها عبر REST في `GET /qorechain/svm/v1/cluster_info` (انظر [نقاط نهاية REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). وعلى الشبكة الرئيسية (v3.2.6) ما زالت `getGenesisHash` تردّ `-32601` وليس في `getVersion` سوى `solana-core` و`feature-set` (جرى التحقق في 7 نوفمبر 2026). يبقى SVM متوقفًا: تتيح هذه الهوية للمحفظة التعرّف على الكتلة (cluster)، ولا تفعّل المعاملات. ومنذ v3.2.2 يجب أن تكون عناوين base58 في استعلامات RPC وgRPC قانونية (canonical) ومحدودة الطول؛ ويُرفض العنوان المشوَّه. تُقبل الطريقة `getTransaction` لكنها تردّ حاليًا بغلاف لا يحتوي على الحقل `result`، فلا تعتمد عليها. وتتبع الفتحة (slot) التي تُبلغ عنها `getSlot` ارتفاع كتل السلسلة.
+يسبق هذا الجدول والفحوص أدناه الإصدار v3.2.9؛ ولطرق المعاملات على شبكة الاختبار انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329). في تلك الفحوص، أعادت الطرق الواقعة خارج هذه القائمة، مثل `getEpochInfo`، القيمة `-32601 method not found` (جرى التحقق منها مقابل `https://svm.qore.host` و`https://svm-testnet.qore.host`، في 23 أكتوبر 2026، ومن `getEpochInfo` مجددًا على شبكة الاختبار في 7 نوفمبر 2026). **شبكة الاختبار، v3.2.7:** يُردّ على `getGenesisHash` (أعادت `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` في 7 نوفمبر 2026) وتُبلغ `getVersion` أيضًا عن `qorechain-chain-id` و`qorechain-cluster` (معرّف سلسلة Wallet Standard، أي `solana:` متبوعًا بأول 32 حرفًا من genesis hash) و`qorechain-genesis-hash`. وتُخدَّم الهوية نفسها عبر REST في `GET /qorechain/svm/v1/cluster_info` (انظر [نقاط نهاية REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). وعلى الشبكة الرئيسية (v3.2.6) ما زالت `getGenesisHash` تردّ `-32601` وليس في `getVersion` سوى `solana-core` و`feature-set` (جرى التحقق في 7 نوفمبر 2026). وعلى الشبكة الرئيسية يبقى مسار SVM متوقفًا: فهناك تتيح هذه الهوية للمحفظة التعرّف على الكتلة (cluster)، ولا تفعّل المعاملات. ومنذ v3.2.2 يجب أن تكون عناوين base58 في استعلامات RPC وgRPC قانونية (canonical) ومحدودة الطول؛ ويُرفض العنوان المشوَّه. تُقبل الطريقة `getTransaction` لكنها تردّ حاليًا بغلاف لا يحتوي على الحقل `result`، فلا تعتمد عليها. وتتبع الفتحة (slot) التي تُبلغ عنها `getSlot` ارتفاع كتل السلسلة.
 
 ---
 
@@ -211,6 +211,6 @@ if (accountInfo) {
 ## ملاحظات
 
 - **تنسيق العناوين**: تستخدم حسابات SVM مفاتيح عامة مرمّزة بترميز base58 (تنسيق Solana القياسي)، وليس بادئة Bech32 `qor1` المستخدمة في وحدات Cosmos SDK الأصلية.
-- **الجسور بين الآلات الافتراضية (Cross-VM)**: لنقل الأصول بين بيئتَي تشغيل EVM وSVM، استخدم وحدة Cross-VM (`x/crossvm`). راجع [أوامر المعاملات](/cli-reference/transaction-commands#crossvm) لصيغة الأمر `crossvm call`. مسار SVM معطّل و`MsgCrossVMCall` مُوقَف على الشبكة الرئيسية، لذا فهذا للرجوع فقط اليوم.
+- **الاستدعاءات بين الآلات الافتراضية (Cross-VM)**: تمر الاستدعاءات بين بيئات التشغيل عبر وحدة `x/crossvm` وهي موجودة في بعض الاتجاهات فقط؛ انظر [من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what). ولا يمكن لرسالة `MsgCrossVMCall` الأصلية الموجّهة إلى SVM أن تحمل أموالًا. راجع [أوامر المعاملات](/cli-reference/transaction-commands#crossvm) لصيغة الأمر `crossvm call`. على الشبكة الرئيسية مسار SVM مغلق و`MsgCrossVMCall` مُوقَف، لذا لا يمكن إجراء أي استدعاء بين الآلات الافتراضية هناك.
 - **نشر البرامج**: انشر برامج BPF عبر سطر الأوامر (`qorechaind tx svm deploy-program`) أو برمجيًا من خلال بيئة تشغيل SVM.
 - **ميزانية الحوسبة**: تفرض بيئة تشغيل SVM افتراضيًا ميزانية حوسبة قدرها 1,400,000 وحدة حوسبة لكل معاملة. وهذا قابل للتهيئة عبر معاملات الوحدة (module parameters).

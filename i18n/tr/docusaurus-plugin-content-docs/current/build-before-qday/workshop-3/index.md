@@ -40,7 +40,7 @@ Bunların ardındaki yenilikler:
 | Zarf | Mühürlenmiş mesaj; istediğiniz yolla gönderebileceğiniz bir metin dosyası olarak kaydedilir |
 | Native | QoreChain Native, kontratların Rust ile yazıldığı CosmWasm lane'i |
 | Köprü precompile'ı | `0x0000000000000000000000000000000000000901` adresindeki, bir EVM kontratının bir Native kontratı çağırmasını sağlayan yerleşik kontrat |
-| İzin listesi | Yönetişimin köprünün erişmesi için onayladığı Native kontratlar |
+| İzin listesi | Yönetişimin köprünün erişmesi için onayladığı hedefler. Bu atölye, listedeki Native kontratları kullanır |
 | EVM penceresi | Bir hesaptan Ethereum tarzı işlemler göndermek için kısa ve sınırlı bir izin. Açmak için iki anahtarla imzalanmış bir işlem gerekir |
 
 :::caution Yalnızca tek kullanımlık testnet hesapları
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argüman | Anlamı |
 | --- | --- |
-| `targetVM` | Native için `1` |
+| `targetVM` | Native için `1`, bu atölyenin kullandığı değer (`2` bir SVM programını hedefler, bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | Native kontratın `qor1...` adresi |
 | `payload` | Native kontratın JSON mesajı |
 
-Köprü yalnızca **yönetişimin** onayladığı Native kontratlara ulaşır. Liste herkese açıktır, crossvm parametrelerindedir (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`) ve her girdi kontratın koduna sabitlenir; bu yüzden onaylı bir kontrat sonradan farklı bir kodla değiştirilemez.
+Native tarafında köprü yalnızca **yönetişimin** onayladığı Native kontratlara ulaşır. Liste herkese açıktır, crossvm parametrelerindedir (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`) ve her girdi kontratın koduna sabitlenir; bu yüzden onaylı bir kontrat sonradan farklı bir kodla değiştirilemez.
 
 Çağıracağınız Native kontrat `qday-receipts`, testnet izin listesindedir (yönetişim önerisi 40, kod kimliği 865):
 

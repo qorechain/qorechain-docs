@@ -98,10 +98,10 @@ const balances = await client.rest.getAllBalances(native.address);
 const burn = await client.rest.getBurnStats();
 ```
 
-`client.qor` (tipli `qor_` JSON-RPC çağrıları) genel uç noktalarda
-kullanılamaz: yayımlanmış hiçbir düğüm sürümü bu ad alanını sunmaz, bu yüzden
-her çağrı `-32601` (method not found) döndürür. Bunun yerine REST üzerinden
-okuyun. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+`client.qor` (tipli `qor_` JSON-RPC çağrıları), `-32601` (method not found) döndüren
+herkese açık mainnet EVM uç noktasında çalışmaz; 29 Kasım 2026'da herkese açık testnet
+uç noktası ad alanını sunuyordu. Her iki ağda da çalışması gereken her şey için REST
+üzerinden okuyun. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 ## 4. Bir QOR transferi gönderin {#send-qor}
 

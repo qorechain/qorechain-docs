@@ -14,7 +14,7 @@ Soyut hesap modülü, yazım sırasında **`qorechain-vladi` ana ağında kapal�
 :::
 
 :::note
-Aşağıdaki komutlar, 7 Haziran 2026'dan beri canlı olan ve düğüm sürümü **v3.2.8**'i çalıştıran (18 Kasım 2026'da 4.273.000 yüksekliğinde uygulandı, yönetişim önerisi 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, öneri 14, ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını kullanır. ayrıca v3.2.9 çalıştıran (20 Kasım 2026'dan beri; v3.2.8 12 Kasım'dan beri, v3.2.4 19 Ekim 2026'dan beri) test ağı için `--chain-id qorechain-diana` ile değiştirin.
+Aşağıdaki komutlar, 7 Haziran 2026'dan beri canlı olan ve düğüm sürümü **v3.2.9**'u çalıştıran (26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, öneri 14, ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını kullanır. v3.2.10 çalıştıran (24 Kasım 2026'dan beri; v3.2.9 20 Kasım'dan, v3.2.8 12 Kasım'dan, v3.2.4 19 Ekim 2026'dan itibaren) test ağı için `--chain-id qorechain-diana` ile değiştirin.
 :::
 
 :::caution Her Cosmos hattı işlemi hibrit kuantum sonrası eş imza gerektirir
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## v3.2.8'de Bir Anahtarı Bağlama: Çalışan Örnek {#link-example-v328}
 
-Bu bölüm, 20 Kasım 2026'dan beri, 12 Kasım'dan itibaren v3.2.8'in ardından v3.2.9 çalıştıran **`qorechain-diana` test ağında** tek bir eksiksiz bağlantıyı adım adım gösterir. Ana ağ da v3.2.8 çalıştırıyor (18 Kasım 2026'dan beri), ancak soyut hesap modülü son kontrolde (27 Ekim 2026) orada kapalıydı; bu yüzden bunların hiçbiri o kontrolde orada geçerli değildi. Kısacası: bağladığınız anahtarın bağlanmayı kabul ettiğini göstermek için kısa bir metni imzalaması gerekir, değer taşıyabilen bir anahtarın hesapta bir harcama kuralına ihtiyacı vardır ve bağlı bir anahtar daha sonra harcama yaptığında başarısız bir harcama başarılı bir işlemin içinde bildirilir.
+Bu bölüm, 24 Kasım 2026'dan beri v3.2.10 çalıştıran **`qorechain-diana` test ağında** tek bir eksiksiz bağlantıyı adım adım gösterir (adım adım anlatım, test ağının 12 Kasım'dan itibaren çalıştırdığı v3.2.8 dönemine aittir). Ana ağ v3.2.9 çalıştırıyor (26 Kasım 2026'dan beri; 18 Kasım'dan itibaren v3.2.8), ancak soyut hesap modülü son kontrolde (27 Ekim 2026) orada kapalıydı; bu yüzden bunların hiçbiri o kontrolde orada geçerli değildi. Kısacası: bağladığınız anahtarın bağlanmayı kabul ettiğini göstermek için kısa bir metni imzalaması gerekir, değer taşıyabilen bir anahtarın hesapta bir harcama kuralına ihtiyacı vardır ve bağlı bir anahtar daha sonra harcama yaptığında başarısız bir harcama başarılı bir işlemin içinde bildirilir.
 
 Neden önemli: v3.2.8'den itibaren anahtarın sahibi bağlantıya katılır; böylece bir anahtar yalnızca onu gerçekten elinde tutan biri tarafından bağlanabilir ve değer taşıyabilen bir anahtar her zaman hesap üzerindeki bir limitle sınırlanır.
 
@@ -489,7 +489,7 @@ Ana ağda hesap listesi boştur. Test ağı birkaç hesap listeler (27 Ekim 2026
 
 ### JSON-RPC
 
-> **Henüz sunulmuyor:** yayımlanmış hiçbir düğüm sürümü `qor_` JSON-RPC ad alanını sunmaz; bu nedenle `qor_getAbstractAccount` bugün her genel uç noktada `-32601` (yöntem bulunamadı) döndürür. Yukarıdaki REST yollarını veya CLI'yı kullanın. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+> **Test ağı, ana ağ değil:** 29 Kasım 2026'da genel test ağı EVM uç noktası, `qor_getAbstractAccount` dahil `qor_` ad alanını sunuyordu; genel ana ağ EVM uç noktası ise `-32601` (yöntem bulunamadı) döndürdü. Ana ağ için yukarıdaki REST yollarını veya CLI'yı kullanın. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 ### Örnek Hesap Yanıtı
 

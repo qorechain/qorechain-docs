@@ -40,7 +40,7 @@ date: 2026-11-20
 | الظرف (Envelope) | الرسالة المختومة، تُحفظ في ملف نصي يمكنك إرساله بأي طريقة تشاء |
 | Native | QoreChain Native، مسار CosmWasm حيث تُكتب العقود بلغة Rust |
 | Bridge precompile | عقد مدمج على العنوان `0x0000000000000000000000000000000000000901` يتيح لعقد EVM أن يستدعي عقد Native |
-| قائمة السماح (Allowlist) | عقود Native التي أقرّتها الحوكمة ليصل إليها الجسر |
+| قائمة السماح (Allowlist) | الأهداف التي أقرّتها الحوكمة ليصل إليها الجسر. تستخدم هذه الورشة عقود Native المدرجة فيها |
 | نافذة EVM (EVM window) | تفويض قصير ومحدود لإرسال معاملات من نمط إيثريوم من حساب ما. فتحها يحتاج إلى معاملة موقّعة بالمفتاحين معًا |
 
 :::caution حسابات اختبارية مؤقتة فقط
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | المعامل | المعنى |
 | --- | --- |
-| `targetVM` | `1` لـ Native |
+| `targetVM` | `1` لـ Native، وهي القيمة التي تستخدمها هذه الورشة (`2` تستهدف برنامج SVM، انظر [EVM إلى SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | عنوان `qor1...` لعقد Native |
 | `payload` | رسالة JSON الخاصة بعقد Native |
 
-لا يصل الجسر إلا إلى عقود Native التي أقرّتها **الحوكمة**. القائمة عامة، في معاملات crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`)، وكل إدخال مثبّت على شيفرة العقد، فلا يمكن استبدال عقد مُقَرّ بشيفرة مختلفة لاحقًا.
+على جانب Native، لا يصل الجسر إلا إلى العقود التي أقرّتها **الحوكمة**. القائمة عامة، في معاملات crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`)، وكل إدخال مثبّت على شيفرة العقد، فلا يمكن استبدال عقد مُقَرّ بشيفرة مختلفة لاحقًا.
 
 عقد Native الذي ستستدعيه، `qday-receipts`، موجود في قائمة السماح على الشبكة التجريبية (مقترح الحوكمة 40، معرّف الشيفرة 865):
 

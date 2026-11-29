@@ -19,7 +19,7 @@ La versión actual es la **0.2.0** (publicada el 10 y 11 de noviembre de 2026). 
 |---|---|
 | **Nativo** (Cosmos SDK) | Firma y verificación híbridas. La red exige por defecto la firma ML-DSA-87. |
 | **EVM** | Solo ventana de autorización: la cuenta registra una clave ML-DSA-87 y abre desde el carril nativo una ventana de autorización acotada. Las transacciones de Ethereum en sí no llevan ninguna firma ML-DSA-87. |
-| **SVM** | Aún no está abierto en la red (`LANE_NOT_AVAILABLE`). |
+| **SVM** | No compatible (`LANE_NOT_AVAILABLE`). En la red el carril SVM está cerrado en la mainnet y abierto en la testnet. |
 
 La firma híbrida en EVM requiere antes soporte PQC por carril en la red. Consulta [Carteras EVM: ventana de autorización](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ Referencia de la API: en un clon del repositorio, ejecuta `pnpm -C packages/ts d
 ## Alcance y límites {#scope}
 
 - QoreSign firma de forma local. No custodia claves por ti, no hace firma por umbral ni MPC, y no firma en carteras de hardware.
-- No existe firma EVM híbrida: `assertHybridLane("evm")` lanza `LANE_NOT_AVAILABLE`. Las cuentas EVM usan en su lugar la ventana de autorización. Las transacciones SVM no están abiertas.
+- No existe firma EVM híbrida: `assertHybridLane("evm")` lanza `LANE_NOT_AVAILABLE`. Las cuentas EVM usan en su lugar la ventana de autorización. QoreSign no firma transacciones SVM; el carril SVM está cerrado en la mainnet y abierto en la testnet.
 - Rust, Swift, Kotlin y Python no tienen código de red. Obtener números de cuenta, simular y difundir queda en tu app, o usa los helpers de TypeScript o Go.
 - `inspectTransaction` y `fetchEvmWindow` existen solo en TypeScript. `inspectTransaction` comprueba la capa contra la clave que el firmante tiene registrada ahora, así que tras una rotación de clave una transacción anterior informa `verified: false`.
 - La derivación canónica necesita el mnemónico. Las carteras que no lo tienen (claves en hardware) generan una clave aleatoria (`pqKeyFromSeed`) o usan el borrador HD, y registran esa clave. El mnemónico debe estar en forma canónica (minúsculas, espacios simples); otras grafías se rechazan, no se normalizan.

@@ -48,9 +48,9 @@ illustratives : prenez les vrais noms de profils et le stake dans les
 direct avant de diffuser.
 
 Le template `fullstack-web` lit la vue d'ensemble de la tokenomique via `client.qor`,
-un appel JSON-RPC `qor_` que les points de terminaison publics ne servent pas ; sur le
-mainnet et le testnet, ce panneau affiche donc une erreur, tandis que la lecture du
-solde fonctionne. Remplacez-le par une lecture REST telle que
+un appel JSON-RPC `qor_` que le point de terminaison EVM public du mainnet ne sert pas ; sur le
+mainnet, ce panneau affiche donc une erreur (le point de terminaison du testnet sert l'espace de noms ;
+le panneau n'y a pas été retesté) ; la lecture du solde fonctionne. Remplacez-le par une lecture REST telle que
 `client.rest.getBurnStats()` pour les réseaux publics.
 
 ## Options

@@ -19,7 +19,7 @@ La version actuelle est la **0.2.0** (publiée les 10 et 11 novembre 2026). Elle
 |---|---|
 | **Native** (Cosmos SDK) | Signature et vérification hybrides. Le réseau exige par défaut la signature ML-DSA-87. |
 | **EVM** | Fenêtre d'autorisation uniquement : le compte enregistre une clé ML-DSA-87 et ouvre, depuis la voie native, une fenêtre d'autorisation bornée. Les transactions Ethereum elles-mêmes ne portent aucune signature ML-DSA-87. |
-| **SVM** | Pas encore ouverte sur le réseau (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Non prise en charge (`LANE_NOT_AVAILABLE`). Sur le réseau, la voie SVM est fermée sur le mainnet et ouverte sur le testnet. |
 
 La signature EVM hybride nécessite d'abord une prise en charge PQC par voie côté réseau. Voir [Portefeuilles EVM : fenêtre d'autorisation](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ Référence de l'API : dans un clone du dépôt, exécutez `pnpm -C packages/ts 
 ## Périmètre et limites {#scope}
 
 - QoreSign signe localement. Il ne détient pas de clés pour vous, ne fait pas de signature à seuil ni de MPC, et ne signe pas sur des portefeuilles matériels.
-- Il n'existe pas de signature EVM hybride : `assertHybridLane("evm")` lève `LANE_NOT_AVAILABLE`. Les comptes EVM utilisent à la place la fenêtre d'autorisation. Les transactions SVM ne sont pas ouvertes.
+- Il n'existe pas de signature EVM hybride : `assertHybridLane("evm")` lève `LANE_NOT_AVAILABLE`. Les comptes EVM utilisent à la place la fenêtre d'autorisation. QoreSign ne signe pas les transactions SVM ; la voie SVM est fermée sur le mainnet et ouverte sur le testnet.
 - Rust, Swift, Kotlin et Python n'ont pas de code réseau. La récupération des numéros de compte, la simulation et la diffusion restent dans votre application, ou utilisez les utilitaires TypeScript ou Go.
 - `inspectTransaction` et `fetchEvmWindow` n'existent qu'en TypeScript. `inspectTransaction` vérifie la couche par rapport à la clé que le signataire a enregistrée à présent ; après une rotation de clé, une transaction plus ancienne renvoie donc `verified: false`.
 - La dérivation canonique nécessite la phrase mnémonique. Les portefeuilles qui n'en disposent pas (clés détenues par du matériel) génèrent une clé aléatoire (`pqKeyFromSeed`) ou utilisent le brouillon HD, et enregistrent cette clé. La phrase mnémonique doit être sous forme canonique (minuscules, espaces simples) ; les autres graphies sont refusées, pas normalisées.

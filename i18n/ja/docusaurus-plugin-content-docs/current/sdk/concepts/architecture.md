@@ -26,11 +26,11 @@ SDK は、いくつかのエンドポイントを通じてノードと通信し�
 - **Cosmos REST (LCD)** — 銀行残高、アカウント情報、モジュールクエリ。
 - **コンセンサス RPC** — ネイティブトランザクションの署名/ブロードキャスト、および QoreChain Native 読み取りクライアントに使用されます。
 - **EVM JSON-RPC** — 公開エンドポイント上の標準的な `eth_*`、`net_*`、`web3_*`、`txpool_*` 呼び出し。QoreChain の `qor_*` 名前空間は、公開メインネットエンドポイントでは提供されておらず、テストネットは v3.2.9 から名前空間全体を提供します（それ以前は `qor_getKEMKey` のみを提供していました。下記参照）。EVM プリコンパイル `pqcVerify`（`0x0A01`）と `pqcKeyStatus`（`0x0A02`）はテストネットでのみ有効で、メインネットで有効なものはありません（有効化にはガバナンスの決定が必要で、日付は未定です）。[EVM プリコンパイル](/developer-guide/evm-precompiles#network-status)を参照してください。
-- **SVM JSON-RPC** — SVM ランタイム向けの Solana 互換 RPC（公開エンドポイントでは読み取り専用。SVM トランザクションの送信はネットワーク全体で無効化されています）。
+- **SVM JSON-RPC** — SVM ランタイム向けの Solana 互換 RPC。読み取りは公開エンドポイントで動作します。SVM レーンはメインネットでは閉鎖され、テストネットでは開放されています（[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照）。
 
 これを有効にしているノードでは、`qor_*` JSON-RPC 名前空間が、トークノミクス、PQC 鍵ステータス、ハイブリッド署名モード、クロス VM メッセージ、ネットワーク統計など、QoreChain 固有の読み取りを公開します。TypeScript では、これらは `client.qor`（`QorClient`）上の型付きメソッドです。同じ面が Python、Go、Rust の SDK にも存在します。公開エンドポイントに対しては、代わりに REST ルートを使用してください（例: PQC 鍵ステータスには `GET /qorechain/pqc/v1/account/{address}`、バーン統計には `GET /qorechain/burn/v1/stats`）。
 
-> **まだ提供されていません:** リリース済みのノードビルドはいずれも `qor_` JSON-RPC 名前空間を提供していないため、現時点ではすべての公開エンドポイントで、あらゆる `qor_*` 呼び出しが `-32601`（メソッドが見つかりません）を返します。[`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace) を参照してください。
+> **公開エンドポイントではテストネットのみ:** 2026 年 11 月 29 日、公開テストネットの EVM エンドポイントは `qor_` 名前空間を提供し、公開メインネットの EVM エンドポイントは `-32601`（メソッドが見つかりません）を返しました。[`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace) を参照してください。
 
 ## トークンと通貨単位
 
@@ -60,5 +60,5 @@ fromBase("1500000");  // "1.5"      (uqor -> QOR)
 
 ## クロス VM
 
-QoreChain の `x/crossvm` モジュールは、ある VM 上のコントラクトが別の VM 上のアクションをトリガーできるようにします。EVM→native のパスは、**クロス VM ブリッジプリコンパイル**（`@qorechain/evm`。公開ネットワークではまだ有効化されていません）を通じてオンチェーンで実行され、SDK は型付きの REST 読み取りヘルパー
-（`getCrossVmMessage`、`getPendingCrossVmMessages`、`getCrossVmParams`）に加え、メッセージの状態を追跡する `client.qor.getCrossVmMessage(...)` を提供します。公開エンドポイントでは、REST ヘルパーと `client.qor` は提供されていません。メッセージは `connectQueryClients(rpc).crossvm` で読み取ってください。[クロス VM ガイド](/sdk/guides/cross-vm) を参照してください。
+QoreChain の `x/crossvm` モジュールは、ある VM 上の呼び出し元が別の VM 上のコードを実行できるようにします。対応するのは一部の方向のみで、テストネットのみです。[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。EVM からの呼び出しは、**クロス VM ブリッジプリコンパイル**（`@qorechain/evm`。テストネットでは許可リスト付きで有効、メインネットでは有効ではありません）を通じてオンチェーンで実行され、SDK は型付きの REST 読み取りヘルパー
+（`getCrossVmMessage`、`getPendingCrossVmMessages`、`getCrossVmParams`）に加え、メッセージの状態を追跡する `client.qor.getCrossVmMessage(...)` を提供します。公開メインネットの EVM エンドポイントは、`client.qor` の背後にある `qor_` 呼び出しを提供していません。`connectQueryClients(rpc).crossvm` はコンセンサス RPC 経由でメッセージを読み取ります。[クロス VM ガイド](/sdk/guides/cross-vm) を参照してください。

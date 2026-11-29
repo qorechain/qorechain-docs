@@ -144,7 +144,7 @@ Nu restrângeți o fereastră de implementare cu `--native-only` sau `--allowed-
 ## Ce este diferit pe testnet {#diana-notes}
 
 - **CosmWasm** acceptă pe testnet doar coduri aprobate prin guvernanță, deci nu vă puteți încărca acolo propriul contract. Solidity este calea deschisă.
-- **SVM** nu este disponibil.
+- Tranzacțiile **SVM** sunt deschise pe testnet, dar nu sunt acoperite de acest ghid. Vezi [SVM pe testnet](/developer-guide/svm-testnet-v329).
 - Mainnet funcționează la fel, cu ID-ul chain-ului 9801 și `https://evm.qore.host`, dar începeți pe testnet.
 
 ## Erori frecvente {#errors}

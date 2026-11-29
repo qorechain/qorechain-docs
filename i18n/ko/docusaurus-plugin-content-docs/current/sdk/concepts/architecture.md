@@ -34,8 +34,9 @@ SDK는 여러 엔드포인트를 통해 노드와 통신합니다:
   활성화되어 있으며, 메인넷에서는 어느 것도 활성화되어 있지 않습니다(활성화에는
   거버넌스 결정이 필요하며 날짜는 정해지지 않았습니다).
   [EVM 프리컴파일](/developer-guide/evm-precompiles#network-status)을 참조하세요.
-- **SVM JSON-RPC** — SVM 런타임을 위한 Solana 호환 RPC(공개 엔드포인트에서는
-  읽기 전용이며, SVM 트랜잭션 제출은 네트워크 전체에서 비활성화되어 있습니다).
+- **SVM JSON-RPC**: SVM 런타임을 위한 Solana 호환 RPC. 공개 엔드포인트에서 읽기가
+  동작합니다. SVM 레인은 메인넷에서 닫혀 있고 테스트넷에서는 열려 있습니다(
+  [테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조).
 
 이를 활성화한 노드에서는 `qor_*` JSON-RPC 네임스페이스가 토크노믹스, PQC 키 상태,
 하이브리드 서명 모드, 크로스 VM 메시지, 네트워크 통계 같은 QoreChain 고유 읽기를
@@ -44,7 +45,7 @@ SDK는 여러 엔드포인트를 통해 노드와 통신합니다:
 대신 REST 경로를 사용하세요(예: PQC 키 상태는 `GET /qorechain/pqc/v1/account/{address}`,
 소각 통계는 `GET /qorechain/burn/v1/stats`).
 
-> **아직 제공되지 않음:** 릴리스된 어떤 노드 빌드도 `qor_` JSON-RPC 네임스페이스를 제공하지 않으므로, 현재 모든 공개 엔드포인트에서 모든 `qor_*` 호출은 `-32601`(메서드를 찾을 수 없음)을 반환합니다. [`qor_` 네임스페이스](/api-reference/json-rpc-qor_-namespace)를 참조하세요.
+> **공개 엔드포인트에서는 테스트넷 전용:** 2026년 11월 29일에 공개 테스트넷 EVM 엔드포인트는 `qor_` 네임스페이스를 제공했고, 공개 메인넷 EVM 엔드포인트는 `-32601`(메서드를 찾을 수 없음)을 반환했습니다. [`qor_` 네임스페이스](/api-reference/json-rpc-qor_-namespace)를 참조하세요.
 
 ## 토큰 및 디노미네이션
 
@@ -78,10 +79,12 @@ fromBase("1500000");  // "1.5"      (uqor -> QOR)
 
 ## 크로스 VM
 
-QoreChain의 `x/crossvm` 모듈은 한 VM의 컨트랙트가 다른 VM의 액션을 트리거할 수
-있게 합니다. EVM→네이티브 경로는 **크로스 VM 브리지 프리컴파일**(`@qorechain/evm`;
-공개 네트워크에서는 아직 활성화되지 않음)을 통해 온체인에서 실행되며, SDK는 타입이 지정된 REST 읽기 헬퍼(`getCrossVmMessage`,
-`getPendingCrossVmMessages`, `getCrossVmParams`)와 메시지 상태를 추적하는
-`client.qor.getCrossVmMessage(...)`를 제공합니다. 공개 엔드포인트에서는 REST 헬퍼와
-`client.qor`가 제공되지 않으므로, `connectQueryClients(rpc).crossvm`으로 메시지를
-읽으세요. [크로스 VM 가이드](/sdk/guides/cross-vm)를 참조하세요.
+QoreChain의 `x/crossvm` 모듈은 한 VM의 호출자가 다른 VM의 코드를 실행할 수 있게
+하며, 일부 방향만, 그리고 테스트넷에서만 가능합니다.
+[누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요.
+EVM에서 시작하는 호출은 **크로스 VM 브리지 프리컴파일**(`@qorechain/evm`; 테스트넷에서는
+허용 목록과 함께 활성화, 메인넷에서는 비활성화)을 통해 온체인에서 실행되며, SDK는 메시지 상태를
+추적하기 위한 타입이 지정된 REST 읽기 헬퍼(`getCrossVmMessage`, `getPendingCrossVmMessages`,
+`getCrossVmParams`)와 `client.qor.getCrossVmMessage(...)`를 제공합니다.
+공개 메인넷 EVM 엔드포인트는 `client.qor` 뒤의 `qor_` 호출을 제공하지 않습니다.
+`connectQueryClients(rpc).crossvm`은 합의 RPC를 통해 메시지를 읽습니다. [크로스 VM 가이드](/sdk/guides/cross-vm)를 참조하세요.

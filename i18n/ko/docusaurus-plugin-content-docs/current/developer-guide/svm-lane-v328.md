@@ -12,7 +12,7 @@ SVM 레인은 QoreChain에서 Solana와 호환되는 부분입니다. Solana 방
 이 페이지는 레인 상태를 읽는 방법, 프로그램, 계정, 렌트가 동작하는 방식, SVM 지갑이 포스트 퀀텀 키를 등록하는 방법, 커스터디 한도의 의미, 지금 실행할 수 있는 예시가 무엇인지를 설명합니다.
 
 :::note 테스트넷이 먼저이며, 제안 37 이후 그곳에서 레인이 열려 있습니다
-v3.2.8은 2026년 11월 12일부터 **`qorechain-diana`** 테스트넷에서, 2026년 11월 18일부터 **`qorechain-vladi`** 메인넷에서 실행되고 있습니다(거버넌스 제안 17, 높이 4,273,000). **메인넷에서는 레인이 꺼진 상태로 유지됩니다**(2026년 11월 19일 그곳의 `GET /qorechain/svm/v1/params`는 `enabled` `false`를 보였습니다). 업그레이드는 테스트넷의 레인을 닫았습니다(SVM 쓰기가 실패했고 `MsgRegisterSVMPQCKey`가 거부되었습니다). **거버넌스 제안 37이 통과되어 `qorechain-diana`에서 레인을 열었습니다**. 이 제안은 `enabled: true`로 설정하고, 다른 파라미터는 그대로 두었으며, `MsgExecuteProgram`과 크로스 VM 호출에 걸려 있던 서킷 브레이커 중지를 해제했습니다. 투표 후인 2026년 11월 12일에 확인했을 때 `GET /qorechain/svm/v1/params`는 `enabled: true`를 보여 주었고 서킷 브레이커 목록에는 `/cosmwasm.wasm.v1.MsgStoreCode`만 들어 있었습니다. 공개 SVM JSON-RPC는 계속 읽기 전용입니다. 항상 실시간 상태를 먼저 읽고(다음 절) 추정하지 마세요.
+v3.2.8은 2026년 11월 12일에 **`qorechain-diana`** 테스트넷에, 2026년 11월 18일에 **`qorechain-vladi`** 메인넷에 적용되었습니다(거버넌스 제안 17, 높이 4,273,000). 현재 테스트넷은 v3.2.10을, 메인넷은 v3.2.9를 실행합니다. **레인은 메인넷에서 꺼져 있습니다**(그곳의 `GET /qorechain/svm/v1/params`는 `enabled` `false`를 보였습니다. 2026년 11월 29일 확인). 업그레이드는 테스트넷의 레인을 닫았습니다(SVM 쓰기가 실패했고 `MsgRegisterSVMPQCKey`가 거부되었습니다). **거버넌스 제안 37이 통과되어 `qorechain-diana`에서 레인을 열었습니다**. 이 제안은 `enabled: true`로 설정하고, 다른 파라미터는 그대로 두었으며, `MsgExecuteProgram`과 크로스 VM 호출에 걸려 있던 서킷 브레이커 중지를 해제했습니다. 투표 후인 2026년 11월 12일에 확인했을 때 `GET /qorechain/svm/v1/params`는 `enabled: true`를 보여 주었고 서킷 브레이커 목록에는 `/cosmwasm.wasm.v1.MsgStoreCode`만 들어 있었습니다. 항상 실시간 상태를 먼저 읽고(다음 절) 추정하지 마세요.
 :::
 
 ## 왜 중요한가 {#why}
@@ -73,7 +73,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/cluster_info
 
 ## 공개 SVM RPC와 쓰기 {#public-rpc}
 
-공개 엔드포인트 `https://svm.qore.host`와 `https://svm-testnet.qore.host`는 읽기에 응답합니다. 게이트웨이에 릴레이어 키가 설정되어 있을 때만 `sendTransaction`을 릴레이하며, 2026년 11월 22일 공개 테스트넷 게이트웨이에는 설정된 키가 없어 쓰기를 거부했습니다([테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay) 참조). SVM 트랜잭션을 제출하려면 이를 담는 트랜잭션을 직접 보내거나 자체 노드를 실행해야 하며, 이 노드는 기본적으로 포트 8899에서 Solana 호환 JSON-RPC를 제공합니다([SVM 개발](/developer-guide/svm-development#json-rpc-server) 참조). 또한 그 노드가 따르는 네트워크에서 레인 자체가 열려 있어야 합니다. 읽기는 지금 동작합니다.
+공개 엔드포인트 `https://svm.qore.host`와 `https://svm-testnet.qore.host`는 읽기에 응답합니다. 게이트웨이는 릴레이어 키가 설정되어 있을 때만 `sendTransaction`을 릴레이합니다. 이를 담는 트랜잭션을 직접 보내거나([테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay) 참조) 자체 노드를 실행할 수도 있으며, 이 노드는 기본적으로 포트 8899에서 Solana 호환 JSON-RPC를 제공합니다([SVM 개발](/developer-guide/svm-development#json-rpc-server) 참조). 또한 그 노드가 따르는 네트워크에서 레인 자체가 열려 있어야 합니다. 읽기는 지금 동작합니다.
 
 ```bash
 # Health, version, cluster hash, slot and a rent quote (all HTTP 200 on 12 November 2026)
@@ -154,7 +154,7 @@ const sim = await client.simulateTransaction(tx);          // dry run first
 const signature = await client.sendTransaction(tx, [payer]);
 ```
 
-**라이브 네트워크에서 아직 테스트하지 않음:** 이 예시에는 직접 실행하는 노드가 필요합니다(테스트넷에서 레인은 열려 있습니다). 공개 엔드포인트에 대해서는 전송이 거부됩니다. `createSvmClient({ rpcUrl })`이 어떤 URL이든 받으므로, 읽기 전용 호출(`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`)은 `https://svm-testnet.qore.host`에 대해 동작합니다.
+**라이브 네트워크에서 아직 테스트하지 않음:** 이 예시에는 직접 실행하는 노드가 필요합니다(테스트넷에서 레인은 열려 있습니다). `createSvmClient({ rpcUrl })`이 어떤 URL이든 받으므로, 읽기 전용 호출(`client.getBalance`, `client.getAccountInfo`, `client.getSignaturesForAddress`)은 `https://svm-testnet.qore.host`에 대해 동작합니다.
 
 Python, Go, Rust, Java의 경우 해당 언어의 SVM 어댑터가 같은 메시지를 만들며, v3.2.8 헬퍼는 이후 SDK 릴리스에서 추가됩니다. 그때까지는 위의 노드 CLI나 원시 메시지를 사용하세요. 메서드 집합이 Solana와 호환되므로 어떤 Solana 클라이언트 라이브러리든 자체 노드의 포트 8899와 통신할 수 있습니다.
 
@@ -238,10 +238,10 @@ Python 컴포저는 `msg.svm.register_svm_pqc_key(sender=, ...)`이고 Go는 `Sv
 
 ## 테스트넷 SVM 엔드포인트의 현재 제한 {#endpoint-limits}
 
-레인은 열려 있지만 공개 SVM JSON-RPC는 아직 완전한 Solana 노드처럼 동작하지 않습니다. 다음 제한을 감안해 계획하세요.
+레인은 테스트넷에서 열려 있지만, SVM JSON-RPC는 완전한 Solana 노드가 아닙니다. 다음 사항을 감안해 계획하세요.
 
-- **`getLatestBlockhash`는 블록해시를 64자리 16진수 문자로 반환합니다.** Solana 노드처럼 base58이 아닙니다(2026년 11월 12일에 읽은 값: `blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). base58을 기대하는 클라이언트는 변환해야 합니다. 변경이 계획되어 있습니다.
-- **Solana 와이어 트랜잭션**은 테스트넷에서 릴리스 v3.2.9부터 `MsgSolanaTransaction`에 담겨 전달됩니다([테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조). v3.2.8에서는 프로그램을 Cosmos 메시지 `MsgDeployProgram`과 `MsgExecuteProgram`으로 배포하고 호출하며, 다른 Cosmos 레인 트랜잭션처럼 하이브리드 서명으로 서명합니다(위의 TypeScript 헬퍼 참조).
+- **`getLatestBlockhash` 형식은 릴리스에 따라 다릅니다.** 2026년 11월 12일(v3.2.8)에 공개 테스트넷은 블록해시를 64자리 16진수 문자로 반환했습니다(`blockhash` `e8d4...d449`, `lastValidBlockHeight` 9944659). 2026년 11월 22일(v3.2.9)에는 44자 base58 블록해시를 반환했습니다([확인한 내용](/developer-guide/svm-testnet-v329#tested) 참조).
+- **Solana 와이어 트랜잭션**은 릴리스 v3.2.9부터 `MsgSolanaTransaction`에 담겨 전달됩니다. 메인넷에서는 레인이 꺼져 있으므로 테스트넷에서만 사용할 수 있습니다([테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조). v3.2.8에서는 프로그램을 Cosmos 메시지 `MsgDeployProgram`과 `MsgExecuteProgram`으로 배포하고 호출하며, 다른 Cosmos 레인 트랜잭션처럼 하이브리드 서명으로 서명합니다(위의 TypeScript 헬퍼 참조).
 - **외부 키가 릴레이어를 통해 SVM 동작을 승인할 수 있습니다.** 네트워크가 프로토콜 기능 `svm-relayed-chain-bound`를 활성화하면 승인은 체인에 묶인 다이제스트(도메인 `qorechain-svm-auth-v3`)에 서명합니다. `@qorechain/wallet-adapter` 0.6.0은 `authSignBytesV3`로 이를 만들고, `resolveSvmAuthVersion`은 네트워크가 어느 형식을 원하는지 읽습니다.
 
 ## 오류와 거부 {#errors}
@@ -251,7 +251,7 @@ Python 컴포저는 `msg.svm.register_svm_pqc_key(sender=, ...)`이고 Go는 `Sv
 | `SVM module is disabled`(코드 11) | 레인이 닫혀 있음(메인넷, 또는 제안 37 이전의 테스트넷) | `enabled`를 읽으세요. 재시도하지 마세요 |
 | `SVM account ... not found`와 함께 거부된 `MsgRegisterSVMPQCKey`(코드스페이스 `svm`, 코드 3) | SVM 계정이 아직 존재하지 않음 | 먼저 계정을 만든 다음 키를 등록하세요 |
 | 레인이 닫혀 있는 동안 거부된 `MsgRegisterSVMPQCKey` | 레인이 닫혀 있음 | 레인이 열린 후에 등록하세요 |
-| `svm.qore.host` 또는 `svm-testnet.qore.host`에서 쓰기 메서드 거부 | 공개 게이트웨이에 릴레이어 키가 없음 | 이를 담는 트랜잭션을 직접 보내거나 자체 노드를 사용하세요([테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay) 참조) |
+| 게이트웨이에서 쓰기 메서드 거부 | 해당 네트워크에서 레인이 닫혀 있거나 게이트웨이에 릴레이어 키가 설정되어 있지 않음 | `enabled`를 읽으세요. 테스트넷에서는 이를 담는 트랜잭션을 직접 보내거나 자체 노드를 사용하세요([테스트넷의 SVM](/developer-guide/svm-testnet-v329#relay) 참조) |
 | `svm custody cap exceeded`(코드 23) | 풀이 상한에 도달함 | 나중에 또는 더 적은 금액으로 다시 시도하세요 |
 | `airdrop rate limit exceeded`(코드 19) | `requestAirdrop`을 너무 자주 호출함(테스트넷 전용) | 기다리세요 |
 | `blockhash expired`(코드 20) | 최근 블록해시가 너무 오래됨 | 새 것을 가져와 다시 서명하세요 |
@@ -272,12 +272,12 @@ Python 컴포저는 `msg.svm.register_svm_pqc_key(sender=, ...)`이고 Go는 `Sv
 
 ## 메인넷 {#mainnet}
 
-메인넷은 v3.2.8을 실행하며(2026년 11월 18일부터) SVM 레인은 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용입니다. 메인넷의 레인을 기준으로 개발하지 말고 테스트넷만을 기준으로 계획하세요.
+메인넷은 v3.2.9를 실행하며(2026년 11월 26일부터) SVM 레인은 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용입니다. 메인넷의 레인을 기준으로 개발하지 말고 테스트넷만을 기준으로 계획하세요.
 
 ## 함께 보기 {#see-also}
 
 * [SVM 개발](/developer-guide/svm-development): 레인 개요, JSON-RPC 서버, lamport로 표현되는 네이티브 QOR.
 * [Solana 호환 JSON-RPC](/api-reference/json-rpc-solana-compatible): 메서드 목록.
 * [양자내성 서명](/developer-guide/post-quantum-signing): 모든 네이티브 레인 트랜잭션에 필요한 하이브리드 서명.
-* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability): SVM, EVM, QoreChain Native 간의 호출.
+* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability#who-can-call-what): SVM으로의 호출을 포함해 어떤 크로스 VM 호출이 존재하는지.
 * [노드 운영자: v3.2.8 체크리스트](/developer-guide/node-operators-v328): 노드 업그레이드.

@@ -7,7 +7,11 @@ sidebar_position: 11
 
 # Operadores de nodo: lista de comprobación v3.2.8
 
-La versión **v3.2.8** se ejecuta en ambas redes: la testnet `qorechain-diana` desde el 12 de noviembre de 2026 (altura 9,929,500) y la mainnet `qorechain-vladi` desde el 18 de noviembre de 2026 (altura 4,273,000, propuesta de gobernanza 17). La mainnet ejecutó v3.2.7 desde el 12 de noviembre de 2026 (altura 4,164,600, propuesta de gobernanza 16). Todo lo de esta página se aplica también a un nodo de mainnet; los ejemplos usan los endpoints de la testnet salvo que se indique otra cosa.
+:::note Las redes ejecutan versiones más recientes
+La mainnet `qorechain-vladi` ejecuta **v3.2.9** desde el 26 de noviembre de 2026 (altura 4,420,000, propuesta de gobernanza 18) y la testnet `qorechain-diana` ejecuta **v3.2.10** desde el 24 de noviembre de 2026 (altura 10,654,800). Un nodo que se una ahora instala la versión que nombra el [manifiesto](#manifest): v3.2.9 en la mainnet, v3.2.10 en la testnet. Los ajustes de esta página se introdujeron en v3.2.8.
+:::
+
+La versión **v3.2.8** llegó a la testnet `qorechain-diana` el 12 de noviembre de 2026 (altura 9,929,500) y a la mainnet `qorechain-vladi` el 18 de noviembre de 2026 (altura 4,273,000, propuesta de gobernanza 17). La mainnet había ejecutado v3.2.7 desde el 12 de noviembre de 2026 (altura 4,164,600, propuesta de gobernanza 16). Todo lo de esta página se aplica también a un nodo de mainnet; los ejemplos usan los endpoints de la testnet salvo que se indique otra cosa.
 
 Esta página es la lista corta de lo que un operador de nodo comprueba y cambia para v3.2.8: las bibliotecas compartidas del paquete, los ajustes del runtime de contratos, los nuevos valores por defecto de `app.toml`, una ruta REST nueva y los pasos para actualizar un nodo que todavía está en v3.2.7. Para la guía completa de nodos, consulta [Operar un Nodo](/developer-guide/running-a-node).
 
@@ -15,7 +19,7 @@ Esta página es la lista corta de lo que un operador de nodo comprueba y cambia 
 
 ## 1. Copia la carpeta `lib/` completa {#lib-folder}
 
-El paquete de la versión contiene `qorechaind` y una carpeta `lib/` con cuatro bibliotecas compartidas:
+Desde v3.2.8 el paquete de la versión contiene `qorechaind` y una carpeta `lib/`. El paquete de v3.2.8 tiene cuatro bibliotecas compartidas:
 
 | Biblioteca | Función |
 | --- | --- |
@@ -27,7 +31,8 @@ El paquete de la versión contiene `qorechaind` y una carpeta `lib/` con cuatro 
 Copia la **carpeta completa**, no archivos sueltos. Una línea `COPY lib/ ...` en un Dockerfile o un `cp -r lib/* ...` en un host bare-metal sigue funcionando cuando una versión posterior añade una biblioteca; una lista de archivos con nombre no.
 
 ```bash
-tar -xzf qorechaind-v3.2.8-b3-linux-amd64.tar.gz
+# paquete de la mainnet; en la testnet usa el paquete que nombra su manifiesto
+tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -78,7 +83,7 @@ Este ajuste solo cambia lo que tu propio nodo responde a las consultas de contra
 
 ## 6. Ruta nueva: `GET /qorechain/svm/v1/params` {#svm-params}
 
-v3.2.8 añade una ruta de solo lectura para los parámetros del módulo SVM. La sirven los nodos en v3.2.8 (ambas redes) y responde HTTP `501` en un nodo con una versión anterior. El 19 de noviembre de 2026 la mainnet pública respondió `200` con `enabled` `false`: el carril SVM sigue desactivado en la mainnet.
+v3.2.8 añade una ruta de solo lectura para los parámetros del módulo SVM. La sirven los nodos en v3.2.8 y posteriores (por tanto, ambas redes) y responde HTTP `501` en un nodo con una versión anterior. El 29 de noviembre de 2026 los parámetros de la mainnet mostraban `enabled` `false`: el carril SVM está desactivado en la mainnet. En la testnet está abierto.
 
 ```bash
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
@@ -92,7 +97,7 @@ Respuesta de la testnet el 12 de noviembre de 2026:
 
 | Campo | Significado |
 | --- | --- |
-| `enabled` | Si el carril de transacciones SVM está abierto. `false` en la testnet desde la actualización, así que las escrituras SVM se rechazan hasta que la gobernanza lo vuelva a abrir |
+| `enabled` | Si el carril de transacciones SVM está abierto. La respuesta del 12 de noviembre anterior muestra `false`, leída antes de que la propuesta de gobernanza 37 reabriera el carril en la testnet. Está abierto en la testnet y cerrado en la mainnet |
 | `max_program_size`, `max_account_data_size` | Límites de tamaño en bytes (10,485,760 cada uno) |
 | `compute_budget_max` | El mayor presupuesto de cómputo que puede pedir una transacción (1,400,000) |
 | `lamports_per_byte`, `rent_exemption_multi` | Entradas del precio del almacenamiento |
@@ -109,13 +114,23 @@ El manifiesto es la fuente de verdad sobre qué binario instalar:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-El 12 de noviembre de 2026 respondió `version` `3.2.8`, `minCompatible` `3.2.8`, `upgradeType` `height`, `upgradeHeight` `9929500` y el binario `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`. Comprueba que `version` sea igual a `minCompatible` antes de fiarte de `binary.url`, y verifica el archivo contra el `sha256` del mismo fichero. El manifiesto de mainnet está en `https://download.qore.host/mainnet/latest.json`. Leído el 19 de noviembre de 2026 nombraba `version` `3.2.8`, `minCompatible` `3.2.7`, `upgradeHeight` `4273000` y el binario `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`); en mainnet `minCompatible` es menor que `version`, así que compara ambos con la versión que instalaste.
+Leídos el 29 de noviembre de 2026, los dos manifiestos nombraban:
+
+| Campo | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
+| --- | --- | --- |
+| `version` y `minCompatible` | `3.2.10` | `3.2.9` |
+| `upgradeHeight` | `10654800` | `4420000` |
+| Paquete | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
+| Tamaño en bytes | 111,890,694 | 111,751,202 |
+| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+
+El manifiesto en vivo es la fuente de verdad. Comprueba `version` frente a `minCompatible` antes de fiarte de `binary.url`, y verifica el archivo contra el `sha256` del mismo fichero.
 
 ## 8. Actualiza un nodo que sigue en v3.2.7 {#upgrade-from-v327}
 
-La altura de actualización ya ha pasado en ambas redes (testnet 9,929,500; mainnet 4,273,000), así que un nodo que sigue en v3.2.7 se detiene en esa altura con `UPGRADE "v3.2.8" NEEDED`. Su estado se conserva y no necesita resincronizar.
+La altura de actualización de v3.2.8 ya ha pasado en ambas redes (testnet 9,929,500; mainnet 4,273,000), así que un nodo que sigue en v3.2.7 se detiene en esa altura con `UPGRADE "v3.2.8" NEEDED`. Su estado se conserva. El manifiesto nombra ahora una versión más reciente, así que un nodo con tanto retraso tiene más alturas de actualización que cruzar después de v3.2.8: en la testnet v3.2.9 en 10,424,000 y v3.2.10 en 10,654,800; en la mainnet v3.2.9 en 4,420,000 (consulta [Actualizaciones](/developer-guide/running-a-node#upgrades)). Los pasos para la altura de v3.2.8 son:
 
-1. Descarga el archivo indicado en el manifiesto y verifica su SHA-256.
+1. Obtén el archivo de v3.2.8 y verifica su SHA-256 (el paquete de la mainnet era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599 bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Detén el nodo.
 3. Sustituye `qorechaind` y copia la carpeta `lib/` completa ([paso 1](#lib-folder)).
 4. Comprueba `[wasm] memory_cache_size` ([paso 2](#memory-cache)) y decide sobre `simulation_gas_limit`, los espacios de nombres de JSON-RPC y `query_gas_limit` ([pasos 4 y 5](#app-toml-defaults)).
@@ -127,7 +142,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Un nodo nuevo que se une a cualquiera de las dos redes arranca directamente desde el binario v3.2.8; consulta [Conexión a la Testnet](/getting-started/connecting-to-testnet) para el state sync y los peers, y [Operar un Nodo](/developer-guide/running-a-node#upgrades) para el historial de actualizaciones.
+Un nodo nuevo no necesita estos pasos: arranca desde la versión que nombra el manifiesto de su red (v3.2.9 en la mainnet, v3.2.10 en la testnet); consulta [Conexión a la Testnet](/getting-started/connecting-to-testnet) para el state sync y los peers, y [Operar un Nodo](/developer-guide/running-a-node#upgrades) para el historial de actualizaciones.
 
 ## Límites y errores
 
@@ -137,7 +152,7 @@ Un nodo nuevo que se une a cualquiera de las dos redes arranca directamente desd
 | Error de arranque por una biblioteca compartida que falta | `lib/` no se copió completa, o el cargador no apunta a ella | Sección 1 |
 | Advertencia de que `memory_cache_size` se elevó | El valor configurado es inferior a 256 MiB | Fija 256 o más |
 | Advertencia sobre el directorio de contratos | El código de contratos sigue en la ubicación antigua | Muévelo a `<home>/wasm` cuando te convenga |
-| `501` desde `/qorechain/svm/v1/params` | El nodo no está en v3.2.8 | Actualiza el nodo ([sección 8](#upgrade-from-v327)) |
+| `501` desde `/qorechain/svm/v1/params` | El nodo es anterior a v3.2.8 | Actualiza el nodo ([sección 8](#upgrade-from-v327)) |
 
 ## Páginas relacionadas
 

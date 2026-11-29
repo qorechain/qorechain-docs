@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain acceptă contracte inteligente **QoreChain Native**. QoreChain Native este numele dat de QoreChain runtime-ului său **CosmWasm**: dezvoltatorii scriu programe sigure, izolate în sandbox, în Rust, folosind bibliotecile standard CosmWasm (`cosmwasm-std`), și le compilează în WebAssembly. Contractele QoreChain Native rulează alături de programele EVM și SVM în cadrul arhitecturii triple-VM a QoreChain.
 
 :::note
-Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`**, activ din 7 iunie 2026, care rulează versiunea de nod **v3.2.8** din 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000; v3.2.7 din 12 noiembrie 2026; v3.2.6 din 4 noiembrie 2026; v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Înlocuiește cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.9 (din 20 noiembrie 2026; v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
+Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`**, activ din 7 iunie 2026, care rulează versiunea de nod **v3.2.9** din 26 noiembrie 2026 (propunerea de guvernanță 18, înălțimea 4.420.000; v3.2.8 din 18 noiembrie 2026; v3.2.7 din 12 noiembrie 2026; v3.2.6 din 4 noiembrie 2026; v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Înlocuiește cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.10 (din 24 noiembrie 2026; v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
 :::
 
 :::caution Încărcarea codului și instanțierea necesită permisiune explicită pe mainnet; testnet-ul diferă
@@ -220,10 +220,10 @@ pub fn query(
 
 ## Apeluri între VM-uri
 
-Apelurile între VM-uri se trimit ca tranzacții `MsgCrossVMCall` prin modulul `x/crossvm`; vezi [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability) pentru ciclul de viață al mesajelor. Contractele QoreChain Native nu au o legătură (binding) dedicată pe partea contractului pentru a iniția un apel între VM-uri (nu există un mesaj personalizat `QoreChainMsg` pe care contractele să îl emită), așa că un contract nu poate apela un contract EVM sau SVM din interiorul punctului său de intrare `execute`. Începând cu v3.2.3, un apel către propriul lane al apelantului este refuzat, iar un apel aflat în coadă care eșuează nu lasă în urmă niciun efect secundar.
+Un contract QoreChain Native poate apela **EVM** trimițând un mesaj de chain `MsgCrossVMCall` cu el însuși ca expeditor, sincron (implicit) sau pus în coadă; vezi [Contract QoreChain Native către contract EVM](/developer-guide/cross-vm-reference#wasm-to-evm). Nu există o legătură (binding) dedicată pe partea contractului pentru aceasta (nu există un mesaj personalizat `QoreChainMsg` pe care contractele să îl emită). Un contract QoreChain Native **nu poate apela în SVM**. Începând cu v3.2.3, un apel către propriul lane al apelantului este refuzat, iar un apel aflat în coadă care eșuează nu lasă în urmă niciun efect secundar. Un contract la care s-a ajuns el însuși prin puntea `0x0901` nu poate apela înapoi în EVM. Pentru fiecare direcție, vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
-:::caution Apelurile între VM-uri sunt în prezent oprite pe mainnet
-`MsgCrossVMCall` se află pe lista circuit breaker-ului mainnet-ului (`qorechaind query circuit disabled-list`), iar lane-ul SVM este dezactivat pe ambele rețele, așa că ruta între VM-uri nu poate fi folosită astăzi pentru tranzacții obișnuite.
+:::caution Apelurile între VM-uri sunt oprite pe mainnet
+`MsgCrossVMCall` se află pe lista circuit breaker-ului mainnet-ului (`qorechaind query circuit disabled-list`), iar lane-ul SVM este oprit acolo, așa că pe mainnet nu se poate face niciun apel între VM-uri (verificat la 29 noiembrie 2026). Pe testnet, mesajul de apel este activat.
 :::
 
 ---
@@ -272,6 +272,6 @@ Acest lucru apelează punctul de intrare `migrate` din noul cod cu starea existe
 
 ## Pașii următori
 
-* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability) — Apelează contracte EVM și SVM din QoreChain Native
+* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability#who-can-call-what) — Ce apeluri între VM-uri există, inclusiv apelurile din QoreChain Native către EVM
 * [Dezvoltare SVM](/developer-guide/svm-development) — Implementează programe BPF pe QoreChain
-* [Precompile EVM](/developer-guide/evm-precompiles) — Referință pentru precompilatele Solidity (niciunul nu este activ pe mainnet; trei sunt active pe testnet)
+* [Precompile EVM](/developer-guide/evm-precompiles) — Referință pentru precompilatele Solidity (niciunul nu este activ pe mainnet; patru sunt pe lista activă a testnet-ului)

@@ -10,13 +10,13 @@ sidebar_position: 4
 QoreChain, geliştiricilerin tanıdık Solana araçlarını kullanarak SBF/BPF programları dağıtmasına ve çalıştırmasına olanak tanıyan bir **Solana Virtual Machine (SVM)** yürütme ortamı içerir. SVM modülü, `qorechaind start` komutunun otomatik olarak başlattığı, **8899 portu** üzerinde Solana uyumlu bir JSON-RPC arayüzü sunar (aşağıdaki [JSON-RPC Sunucusu](#json-rpc-server) bölümüne bakın).
 
 :::note
-Aşağıdaki komutlar, 7 Haziran 2026'dan bu yana canlı olan ve 18 Kasım 2026'dan beri **v3.2.8** düğüm sürümünü çalıştıran (yönetişim önerisi 17, yükseklik 4.273.000; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını (mainnet) kullanır. v3.2.9 çalıştıran (20 Kasım 2026'dan beri; v3.2.8 12 Kasım'dan beri, 19 Ekim 2026'dan beri v3.2.4) test ağı (testnet) için `--chain-id qorechain-diana` kullanın. **SVM işlemleri test ağında açıktır** (yönetişim önerisi 37) ve **ana ağda kapalıdır**; bu nedenle bu sayfadaki `tx svm` komutları yalnızca test ağında başarılı olabilir; test ağı için tam adım adım anlatım için bkz. [Test Ağında SVM (v3.2.9)](/developer-guide/svm-testnet-v329).
+Aşağıdaki komutlar, 7 Haziran 2026'dan bu yana canlı olan ve 26 Kasım 2026'dan beri **v3.2.9** düğüm sürümünü çalıştıran (yönetişim önerisi 18, yükseklik 4.420.000; v3.2.8 18 Kasım 2026'dan beri; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını (mainnet) kullanır. v3.2.10 çalıştıran (24 Kasım 2026'dan beri; v3.2.9 20 Kasım'dan beri, v3.2.8 12 Kasım'dan beri, 19 Ekim 2026'dan beri v3.2.4) test ağı (testnet) için `--chain-id qorechain-diana` kullanın. **SVM işlemleri test ağında açıktır** (yönetişim önerisi 37) ve **ana ağda kapalıdır**; bu nedenle bu sayfadaki `tx svm` komutları yalnızca test ağında başarılı olabilir; test ağı için tam adım adım anlatım için bkz. [Test Ağında SVM (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
 
-:::note SVM hattı durumu (22 Kasım 2026'da kontrol edildi)
-**`qorechain-diana`** test ağında SVM hattı, yönetişim önerisi 37'den (12 Kasım 2026) beri **açıktır** ve v3.2.9 sürümü Solana tel işlemleri ile SVM pencereleri ekler: bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329). **`qorechain-vladi`** ana ağında hat **kapalıdır**: orada `x/svm`'e gönderilen herhangi bir işlem `code 11, "SVM module is disabled"` döndürür. Geliştirmeye başlamadan önce `GET /qorechain/svm/v1/params` yanıtını okuyun ve `enabled` alanını kontrol edin.
+:::note SVM hattı durumu
+**`qorechain-diana`** test ağında SVM hattı, yönetişim önerisi 37'den (12 Kasım 2026) beri **açıktır** ve v3.2.9 sürümü Solana tel işlemleri ile SVM pencerelerini ekledi: bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329). **`qorechain-vladi`** ana ağında hat **kapalıdır**: orada `x/svm`'e gönderilen herhangi bir işlem `code 11, "SVM module is disabled"` döndürür. Geliştirmeye başlamadan önce `GET /qorechain/svm/v1/params` yanıtını okuyun ve `enabled` alanını kontrol edin.
 :::
 
 ## Genel Bakış
@@ -45,9 +45,9 @@ Aşağıdaki komutlar, 7 Haziran 2026'dan bu yana canlı olan ve 18 Kasım 2026'
 * **System Program transferleri yerel QOR taşır** — Solana tarzı bir transfer talimatı, bir Cosmos `MsgSend` veya bir EVM transferinin taşıyacağı aynı fonları taşır.
 * **SVM adres biçimi** — bir hesabın SVM adresi, hesabın 20 baytının sağdan 32 bayta doldurulup base58 ile kodlanmış halidir. Üç adres biçiminin tümü (`qor1...`, `0x...`, base58) aynı hesaba işaret eder.
 
-**v3.2.8 sürümü (test ağında 12 Kasım 2026'dan beri, ana ağda 18 Kasım 2026'dan beri).** Yükseltme, `qorechain-diana` üzerinde SVM hattını kapatır: SVM yazmaları başarısız olur, `MsgRegisterSVMPQCKey` reddedilir ve SVM JSON-RPC, genel zincir kimliklerinde yazma metotlarını reddeder; bir yönetişim oylaması hattı yeniden açana kadar böyle kalır (test ağında yönetişimle yönetilen bir anahtar vardır). Ana ağda hat kapalı kalır (19 Kasım 2026'da okundu: `enabled` `false`). İstemciler, SVM eylemleri sunmadan önce hattın durumunu SVM modül parametrelerinden (`enabled`) okumalıdır.
+**v3.2.8 sürümü (test ağında 12 Kasım 2026'dan beri, ana ağda 18 Kasım 2026'dan beri).** Yükseltme, yönetişim önerisi 37 hattı orada yeniden açana kadar `qorechain-diana` üzerinde SVM hattını kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi ve SVM JSON-RPC, genel zincir kimliklerinde yazma metotlarını reddetti). Ana ağda hat kapalıdır (`enabled` `false`, 29 Kasım 2026'da kontrol edildi). İstemciler, SVM eylemleri sunmadan önce hattın durumunu SVM modül parametrelerinden (`enabled`) okumalıdır.
 
-Genel uç noktalar (`https://svm.qore.host`, `https://svm-testnet.qore.host`) okumalara yanıt verir. 22 Kasım 2026'da genel test ağı ağ geçidi `sendTransaction` işlemini relay etmedi (hiçbir relayer anahtarı ayarlı olmadığını bildirdi); bu yüzden test ağında SVM işlemleri göndermek için taşıyıcı işlemi kendiniz gönderirsiniz veya kendi düğümünüzü (port 8899) çalıştırırsınız. Bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay). Ana ağda hat kapalıdır.
+Genel uç noktalar (`https://svm.qore.host`, `https://svm-testnet.qore.host`) okumalara yanıt verir. Bir ağ geçidi `sendTransaction` işlemini yalnızca bir relayer anahtarı ayarlıysa relay eder. Genel ağ geçidi olmadan test ağında gönderim yolları (taşıyıcı işlemi kendiniz göndermek veya 8899 portunda kendi düğümünüzü çalıştırmak) için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329#relay). Ana ağda hat kapalıdır.
 
 ---
 
@@ -86,7 +86,7 @@ Varsayılan değerler `enable = true` ve `address = "127.0.0.1:8899"` olduğunda
 | `getHealth`                          | SVM uç noktası için sağlık kontrolü                  |
 | `getGenesisHash`                    | Kümenin genesis hash'i (v3.2.7'den beri: testnet'te 6 Kasım 2026'dan, mainnet'te 12 Kasım 2026'dan itibaren; base58) |
 
-**Küme kimliği (v3.2.7).** Wallet Standard'ı izleyen cüzdanlar kararlı bir küme kimliğine ihtiyaç duyar. v3.2.7 sürümünden itibaren (6 Kasım 2026'dan beri testnet'te, 12 Kasım 2026'dan beri mainnet'te) düğüm, kümenin genesis hash'ini ve Wallet Standard zincir kimliğini sunar. 7 Kasım 2026'da testnet'te `GET /qorechain/svm/v1/cluster_info`, `chain_id` `qorechain-diana`, bir `genesis_hash`, bir `caip2_chain_id` (`solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `execution_enabled` `false` ile yanıt verdi; `https://svm-testnet.qore.host` üzerindeki `getGenesisHash` aynı genesis hash'i döndürdü. Hash, gerçek bir Solana kümesinden değil, zincir kimliğinden türetilir. **SVM yürütmesi her iki ağda da kapalı kalır**; bu yalnızca kümeyi tanımlar. 12 Kasım 2026'da aynı rota mainnet'te `chain_id` `qorechain-vladi`, kendi genesis hash'i ve `execution_enabled` `false` ile `200` yanıtı verdi.
+**Küme kimliği (v3.2.7).** Wallet Standard'ı izleyen cüzdanlar kararlı bir küme kimliğine ihtiyaç duyar. v3.2.7 sürümünden itibaren (6 Kasım 2026'dan beri testnet'te, 12 Kasım 2026'dan beri mainnet'te) düğüm, kümenin genesis hash'ini ve Wallet Standard zincir kimliğini sunar. 7 Kasım 2026'da testnet'te `GET /qorechain/svm/v1/cluster_info`, `chain_id` `qorechain-diana`, bir `genesis_hash`, bir `caip2_chain_id` (`solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `execution_enabled` `false` ile yanıt verdi; `https://svm-testnet.qore.host` üzerindeki `getGenesisHash` aynı genesis hash'i döndürdü. Hash, gerçek bir Solana kümesinden değil, zincir kimliğinden türetilir. O tarihte SVM yürütmesi her iki ağda da kapalıydı; bugün test ağında açık, ana ağda kapalıdır. Rotanın kendisi yalnızca kümeyi tanımlar. 12 Kasım 2026'da aynı rota mainnet'te `chain_id` `qorechain-vladi`, kendi genesis hash'i ve `execution_enabled` `false` ile `200` yanıtı verdi.
 
 ---
 
@@ -246,12 +246,17 @@ Hesaplama bütçesini aşan programlar durdurulur ve işlem geri alınır.
 
 ## VM'ler Arası Birlikte Çalışabilirlik
 
-SVM programları, `x/crossvm` modülünün `MsgCrossVMCall` mesajı aracılığıyla EVM ve QoreChain Native sözleşmeleriyle iletişim kurmak üzere tasarlanmıştır (kaynak hattı zincir kendisi belirler). VM'ler arası çağrılar ana ağda duraklatılmıştır ve SVM hattı orada kapalıdır; bu nedenle ana ağda bir SVM VM'ler arası yolu yoktur. Test ağında SVM hattı açıktır ve v3.2.9 kuralları [Test Ağında SVM](/developer-guide/svm-testnet-v329) sayfasındadır. Güncel durum, mesaj yaşam döngüsü ve zaman aşımı davranışı için [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) sayfasına bakın.
+SVM programları EVM'ye veya QoreChain Native sözleşmelerine çağrı yapmaz. Diğer yöndeki, yani bir SVM programının **içine** yapılan çağrılar yalnızca test ağında vardır:
+
+* bir EVM sözleşmesi veya hesabı, `0x0901` köprü precompile'ı üzerinden, yönetişim izin listesindeki bir programa (bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm));
+* 20 baytlık adresi olan bir QoreChain Native hesabı, `MsgCrossVMCall` ile.
+
+Bir QoreChain Native sözleşmesi SVM'yi çağıramaz. Ana ağda hiçbir VM'ler arası çağrı yapılamaz ve SVM hattı kapalıdır. Tam tablo ve kurallar için bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 ---
 
 ## Sonraki Adımlar
 
-* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) — SVM, EVM ve QoreChain Native arasında iletişim
+* [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what) — SVM'ye yapılan çağrılar dahil hangi VM'ler arası çağrıların var olduğu
 * [EVM Geliştirme](/developer-guide/evm-development) — QoreChain üzerinde Solidity akıllı sözleşmeleri
 * [QoreChain Native Geliştirme](/developer-guide/cosmwasm-development) — Rust tabanlı WebAssembly sözleşmeleri

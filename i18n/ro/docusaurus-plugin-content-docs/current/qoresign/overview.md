@@ -19,7 +19,7 @@ Versiunea curentă este **0.2.0** (publicată la 10 și 11 noiembrie 2026). Este
 |---|---|
 | **Nativ** (Cosmos SDK) | Semnare și verificare hibridă. Rețeaua cere implicit semnătura ML-DSA-87. |
 | **EVM** | Doar fereastra de autorizare: contul înregistrează o cheie ML-DSA-87 și deschide, de pe lane-ul nativ, o fereastră de autorizare limitată. Tranzacțiile Ethereum în sine nu poartă nicio semnătură ML-DSA-87. |
-| **SVM** | Încă neactivat în rețea (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Neacceptat (`LANE_NOT_AVAILABLE`). În rețea, lane-ul SVM este închis pe mainnet și deschis pe testnet. |
 
 Semnarea hibridă EVM necesită mai întâi suport PQC per lane în rețea. Vezi [Portofele EVM: fereastra de autorizare](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ Referința API: într-o clonă a depozitului, rulați `pnpm -C packages/ts docs`
 ## Domeniu de aplicare și limite {#scope}
 
 - QoreSign semnează local. Nu păstrează chei în locul dumneavoastră, nu face semnare threshold sau MPC și nu semnează pe portofele hardware.
-- Nu există semnătură hibridă EVM: `assertHybridLane("evm")` aruncă `LANE_NOT_AVAILABLE`. Conturile EVM folosesc în schimb fereastra de autorizare. Tranzacțiile SVM nu sunt deschise.
+- Nu există semnătură hibridă EVM: `assertHybridLane("evm")` aruncă `LANE_NOT_AVAILABLE`. Conturile EVM folosesc în schimb fereastra de autorizare. QoreSign nu semnează tranzacții SVM; lane-ul SVM este închis pe mainnet și deschis pe testnet.
 - Rust, Swift, Kotlin și Python nu au cod de rețea. Preluarea numerelor de cont, simularea și difuzarea rămân în aplicația dumneavoastră, sau folosiți helperii TypeScript ori Go.
 - `inspectTransaction` și `fetchEvmWindow` există doar în TypeScript. `inspectTransaction` verifică stratul față de cheia pe care semnatarul o are înregistrată acum, așa că, după o rotație de cheie, o tranzacție mai veche raportează `verified: false`.
 - Derivarea canonică necesită mnemonica. Portofelele fără ea (chei păstrate în hardware) generează o cheie aleatoare (`pqKeyFromSeed`) sau folosesc draftul HD și înregistrează acea cheie. Mnemonica trebuie să fie în formă canonică (litere mici, spații simple); alte scrieri sunt refuzate, nu normalizate.

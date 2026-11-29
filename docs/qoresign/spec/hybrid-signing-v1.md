@@ -124,7 +124,8 @@ signatures can be forged.
   bounded EVM authorization window from the native lane (expiry height, maximum
   transactions, maximum value). See
   [EVM wallets: authorization window](/qoresign/guides/evm-quantum-ready).
-- SVM lane: not open on the network yet.
+- SVM lane: not covered by this specification. On the network the lane is closed on
+  mainnet and open on the testnet.
 
 ## Test vectors {#test-vectors}
 

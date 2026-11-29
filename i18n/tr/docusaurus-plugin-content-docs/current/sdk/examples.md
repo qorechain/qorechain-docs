@@ -37,7 +37,7 @@ Tam ve çalıştırılabilir program için bağlantısı verilen kaynağa bakın
 
 Bir istemci oluşturun ve herkese açık zincir durumunu okuyun — yerel bir bank
 bakiyesi ve bir tokenomik anlık görüntüsü. Erişilebilir bir düğüm gerektirir.
-Depodaki örnek anlık görüntüyü, herkese açık uç noktaların sunmadığı bir `qor_`
+Depodaki örnek anlık görüntüyü, herkese açık ana ağ EVM uç noktasının sunmadığı bir `qor_`
 JSON-RPC çağrısı olan `client.qor` üzerinden okur; aşağıdaki kod parçası ise
 mainnet ve testnet'te çalışan REST karşılığını (yakım istatistikleri) kullanır.
 
@@ -96,9 +96,9 @@ console.log(result.transactionHash);
 `@qorechain/svm` kullanarak QoreChain'in Solana uyumlu (SVM) çalışma zamanında
 memo talimatı içeren bir SOL transferi oluşturun. İşlemi çevrimdışı oluşturur
 ve yazdırır. Gönderim için erişilebilir bir SVM JSON-RPC'si ve fonlanmış bir
-hesap gerekir ve herkese açık ağlarda başarılı olamaz: SVM işlem gönderimi
-ağ genelinde devre dışıdır ve herkese açık SVM uç noktaları salt okunurdur
-([SVM Geliştirme](/developer-guide/svm-development) sayfasına bakın).
+hesap gerekir. SVM hattının kapalı olduğu ana ağda başarılı olamaz. Hat test ağında
+açıktır (bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329)); bu örnekten
+gönderim bu sayfa için orada çalıştırılmadı.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -129,7 +129,7 @@ Salt okunur QoreChain precompile'larını çağırmak ve bir ERC-20 bakiyesini
 okumak için `@qorechain/evm` paketini (viem üzerinde ince bir katman) kullanın.
 EVM zincir kimliği `eth_chainId` aracılığıyla otomatik olarak algılanır.
 Precompile'lar mainnet'te etkin değildir ve testnet'te yalnızca PQC doğrulama,
-PQC anahtar durumu ve konsensüs parametreleri precompile'ları etkindir
+PQC anahtar durumu, konsensüs parametreleri ve VM'ler arası köprü precompile'ları etkindir
 ([Ağ durumu](/developer-guide/evm-precompiles#network-status) bölümüne bakın);
 bir precompile'ın etkin olmadığı yerde ve precompile'ların bulunmadığı bir düğümde bu çağrılar, her
 çağrı için ayrı ayrı raporlanan "feature not present" hatası fırlatır.

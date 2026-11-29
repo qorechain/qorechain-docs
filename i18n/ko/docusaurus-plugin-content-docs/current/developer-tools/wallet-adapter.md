@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-순서가 중요합니다. 윈도우를 열고, EVM 논스를 읽고, EVM 트랜잭션에 서명하세요. 윈도우를 열면 계정의 시퀀스가 증가하고 이 시퀀스가 곧 EVM 논스이기 때문입니다. 0.6.0부터 `openEvmWindowMsg`는 윈도우 범위도 받습니다. `nativeOnly`, `allowedTargets`, 그리고 체인 v3.2.8을 실행하는 네트워크에서는 `validators`, `stakingValidators`, `ibcReceivers`입니다. 배경 설명: [EVM 인가 윈도우](/sdk/guides/evm#evm-window), [첫 트랜잭션](/getting-started/first-transaction#evm-window).
+순서가 중요합니다. 윈도우를 열고, EVM 논스를 읽고, EVM 트랜잭션에 서명하세요. 윈도우를 열면 계정의 시퀀스가 증가하고 이 시퀀스가 곧 EVM 논스이기 때문입니다. 0.6.0부터 `openEvmWindowMsg`는 윈도우 범위도 받습니다. `nativeOnly`, `allowedTargets`, 그리고 체인 v3.2.8 이상을 실행하는 네트워크에서는 `validators`, `stakingValidators`, `ibcReceivers`입니다. 배경 설명: [EVM 인가 윈도우](/sdk/guides/evm#evm-window), [첫 트랜잭션](/getting-started/first-transaction#evm-window).
 
 ### 기타 진입점
 
@@ -167,7 +167,7 @@ if (!status.live) {
 
 ## 0.6.0의 변경 사항 {#whats-new-060}
 
-0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(테스트넷은 2026년 11월 20일부터 v3.2.9를 실행하며, wallet-adapter 0.6.0은 이를 기준으로 작성되지 않았습니다).
+0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(현재 두 네트워크 모두 이후 릴리스, 즉 메인넷은 v3.2.9, 테스트넷은 v3.2.10을 실행하며, wallet-adapter 0.6.0은 이를 기준으로 작성되지 않았습니다).
 
 **호환성을 깨는 변경.**
 
@@ -243,7 +243,7 @@ const msgs = linkAuthenticatorMsgs({
 - **서명만 하며, 브로드캐스트, 키 등록, 윈도우 열기는 하지 않습니다.** ML-DSA-87 키를 등록하는 함수는 없고, 대신 EVM 윈도우를 열어주는 것도 없습니다.
 - **소유 증명.** 0.6.0 이전에는 이 패키지로 만든 키 등록에 소유 증명이 없었습니다. 0.6.0부터 연결 함수가 이를 요구하며([0.6.0의 변경 사항](#whats-new-060) 참조), 체인은 v3.2.8을 실행하면 증명 없는 연결을 거부하고, 이전 네트워크에서는 증명이 있을 때 검증합니다([소유 증명](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet`은 폐기되었으며**(0.3.0) 항상 오류를 발생시킵니다. 이 함수로 키를 등록한 계정은 `rotateFromLegacyWalletKey`로 로테이션해야 합니다.
-- **윈도우 범위.** 0.6.0 이전에는 `openEvmWindowMsg`에 범위 필드가 없었습니다. `validators`, `stakingValidators`, `ibcReceivers` 필드는 체인 v3.2.8을 실행하는 네트워크에서만 효력이 있습니다.
+- **윈도우 범위.** 0.6.0 이전에는 `openEvmWindowMsg`에 범위 필드가 없었습니다. `validators`, `stakingValidators`, `ibcReceivers` 필드는 체인 v3.2.8 이상을 실행하는 네트워크에서만 효력이 있습니다.
 - **`qoreChainInfo`의 기본값은 테스트넷입니다.** 메인넷에서는 항상 `chainId`를 전달하세요.
 - **Authenticator 논스.** 연결된 키의 authenticator 시퀀스를 노출하는 쿼리가 아직 없으므로 직접 추적해야 하며, 값이 틀리면 체인은 `abstractaccount` 코드 11로 응답합니다. authenticator 모듈은 테스트넷에서 활성화되어 있고 메인넷에서는 꺼져 있습니다([SDK 개요](/sdk/overview) 참조).
 - **cosmjs 0.32 피어.** SDK는 cosmjs 0.39를 사용하므로 한 프로젝트에 둘을 함께 설치하면 `ERESOLVE` 오류가 발생합니다. 따로 두거나 `--legacy-peer-deps`를 전달하세요.

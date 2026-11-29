@@ -68,7 +68,7 @@ QoreChain は**オープンコア**モデルに従っています。
 
 どちらのビルドも同じ `qorechaind` バイナリ名を生成し、同一の CLI コマンドを公開します。違いは、それらのインターフェースの背後にある Keeper ロジックの実行時の動作にあります。
 
-[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) のタグ `v3.2.6` は、公開されている最新のオープンコアのソースタグです。メインネットは2026年11月18日から v3.2.8 を実行しており(テストネットは2026年11月12日から)、公開の `v3.2.7` および `v3.2.8` タグはまだありません。公開ビルドはスタブ Keeper を使用しており、コンセンサス状態を再現できないため、ノードはこのタグからビルドしたバイナリではなく、マニフェスト（[download.qore.host](https://download.qore.host/mainnet/latest.json) の `latest.json`）に記載されたリリースバンドルを使用する必要があります。
+[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) のタグ `v3.2.8` は、公開されている最新のオープンコアのソースタグです。ネットワークはより新しいリリースを実行しています。メインネットは2026年11月26日から v3.2.9、テストネットは2026年11月24日から v3.2.10 です。公開ビルドはスタブ Keeper を使用しており、コンセンサス状態を再現できないため、ノードはこのタグからビルドしたバイナリではなく、マニフェスト（[download.qore.host](https://download.qore.host/mainnet/latest.json) の `latest.json`）に記載されたリリースバンドルを使用する必要があります。
 
 ## コミュニティ版ビルド
 
@@ -112,7 +112,7 @@ CGO_ENABLED=1 go test ./x/svm/... -count=1 -v
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-`init` コマンドは、エラーなく `~/.qorechaind/` に genesis ファイルとノード設定を作成するはずです。上記の例は **`qorechain-diana`** テストネットに対して初期化しています。メインネットの場合は、稼働中のネットワークである `--chain-id qorechain-vladi`（執筆時点のノードリリースは **v3.2.4**。テストネットは **v3.2.6** を実行）に置き換えてください。
+`init` コマンドは、エラーなく `~/.qorechaind/` に genesis ファイルとノード設定を作成するはずです。上記の例は **`qorechain-diana`** テストネットに対して初期化しています。メインネットの場合は、稼働中のネットワークである `--chain-id qorechain-vladi`（ノードリリースは 2026年11月26日から **v3.2.9**。テストネットは **v3.2.10** を実行）に置き換えてください。
 
 ## Docker ビルド
 

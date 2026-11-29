@@ -19,7 +19,7 @@ QoreSign을 사용하면 QoreChain 자체 지갑이 아닌 지갑도 계정의 M
 |---|---|
 | **Native** (Cosmos SDK) | 하이브리드 서명 및 검증. 네트워크는 기본적으로 ML-DSA-87 서명을 요구합니다. |
 | **EVM** | 승인 윈도우만 지원: 계정이 ML-DSA-87 키를 등록하고 Native 레인에서 제한된 승인 윈도우를 엽니다. Ethereum 트랜잭션 자체에는 ML-DSA-87 서명이 포함되지 않습니다. |
-| **SVM** | 아직 네트워크에서 열리지 않았습니다(`LANE_NOT_AVAILABLE`). |
+| **SVM** | 지원되지 않습니다(`LANE_NOT_AVAILABLE`). 네트워크에서 SVM 레인은 메인넷에서 닫혀 있고 테스트넷에서는 열려 있습니다. |
 
 하이브리드 EVM 서명을 사용하려면 먼저 네트워크에서 레인별 PQC 지원이 필요합니다.
 [EVM 지갑: 승인 윈도우](/qoresign/guides/evm-quantum-ready)를 참고하세요.
@@ -229,7 +229,7 @@ API 레퍼런스: 저장소를 클론한 뒤 `pnpm -C packages/ts docs`(TypeScri
 ## 범위와 한계 {#scope}
 
 - QoreSign은 로컬에서 서명합니다. 사용자를 대신해 키를 보관하지 않으며, 임계값(threshold) 또는 MPC 서명을 지원하지 않고, 하드웨어 지갑에서의 서명도 지원하지 않습니다.
-- 하이브리드 EVM 서명은 없습니다. `assertHybridLane("evm")`은 `LANE_NOT_AVAILABLE`을 던집니다. EVM 계정은 대신 승인 윈도우를 사용합니다. SVM 트랜잭션은 열려 있지 않습니다.
+- 하이브리드 EVM 서명은 없습니다. `assertHybridLane("evm")`은 `LANE_NOT_AVAILABLE`을 던집니다. EVM 계정은 대신 승인 윈도우를 사용합니다. QoreSign은 SVM 트랜잭션에 서명하지 않습니다. SVM 레인은 메인넷에서 닫혀 있고 테스트넷에서는 열려 있습니다.
 - Rust, Swift, Kotlin, Python에는 네트워크 코드가 없습니다. 계정 번호 조회, 시뮬레이션, 브로드캐스트는 앱에서 처리하거나 TypeScript 또는 Go 헬퍼를 사용하세요.
 - `inspectTransaction`과 `fetchEvmWindow`는 TypeScript에만 있습니다. `inspectTransaction`은 서명자가 현재 등록한 키에 대해 계층을 검사하므로, 키 교체 후에는 이전 트랜잭션이 `verified: false`로 보고됩니다.
 - 표준 파생에는 니모닉이 필요합니다. 니모닉이 없는 지갑(하드웨어에 보관된 키)은 무작위 키(`pqKeyFromSeed`)를 생성하거나 HD 초안을 사용하고, 그 키를 등록합니다. 니모닉은 표준 형식(소문자, 공백 하나)이어야 하며, 다른 표기는 정규화되지 않고 거부됩니다.

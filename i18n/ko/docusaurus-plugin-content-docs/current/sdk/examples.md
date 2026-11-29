@@ -36,7 +36,7 @@ pnpm --filter @qorechain/example-pqc-hybrid-sign start
 
 클라이언트를 생성하고 공개 체인 상태 — 네이티브 bank 잔액과 토크노믹스
 스냅샷 — 를 읽습니다. 연결 가능한 노드가 필요합니다. 리포지토리 예제는
-스냅샷을 `client.qor`, 즉 공개 엔드포인트가 제공하지 않는 `qor_` JSON-RPC
+스냅샷을 `client.qor`, 즉 공개 메인넷 EVM 엔드포인트가 제공하지 않는 `qor_` JSON-RPC
 호출로 읽습니다. 아래 스니펫은 메인넷과 테스트넷에서 모두 동작하는 REST
 등가 호출(소각 통계)을 사용합니다.
 
@@ -95,9 +95,9 @@ console.log(result.transactionHash);
 `@qorechain/svm`을 사용하여 QoreChain의 Solana 호환(SVM) 런타임에서 메모
 명령이 포함된 SOL 전송을 구성합니다. 트랜잭션을 오프라인으로 구성하고
 출력합니다. 전송하려면 연결 가능한 SVM JSON-RPC와 자금이 있는 계정이
-필요하며, 공개 네트워크에서는 성공할 수 없습니다. SVM 트랜잭션 제출은
-네트워크 전체에서 비활성화되어 있고 공개 SVM 엔드포인트는 읽기 전용입니다
-([SVM 개발](/developer-guide/svm-development) 참조).
+필요합니다. SVM 레인이 닫혀 있는 메인넷에서는 성공할 수 없습니다. 테스트넷에서는
+레인이 열려 있습니다([테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조).
+이 페이지를 위해 이 예제의 전송을 테스트넷에서 실행하지는 않았습니다.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -127,7 +127,7 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 `@qorechain/evm`(viem 위의 얇은 레이어)을 사용하여 읽기 전용 QoreChain
 프리컴파일을 호출하고 ERC-20 잔액을 읽습니다. EVM 체인 ID는 `eth_chainId`를
 통해 자동 감지됩니다. 프리컴파일은 메인넷에서 활성화되어 있지 않고, 테스트넷에서는
-PQC 검증, PQC 키 상태, 컨센서스 파라미터 프리컴파일만 활성화되어 있습니다
+PQC 검증, PQC 키 상태, 컨센서스 파라미터, 크로스 VM 브리지 프리컴파일만 활성화되어 있습니다
 ([네트워크 상태](/developer-guide/evm-precompiles#network-status) 참조).
 프리컴파일이 비활성화된 곳과 프리컴파일이 없는 노드에서는 해당 호출이
 "feature not present" 오류를 던지며, 호출별로 보고됩니다.

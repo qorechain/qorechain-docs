@@ -12,13 +12,9 @@ sidebar_position: 11
 이 페이지는 개발자를 빈 컴퓨터에서 시작해 테스트넷에 프로그램을 배포하고 호출하는 데까지 안내합니다. 새로운 점, 도구, 키 증명을 직접 만드는 방법, 윈도우 열기와 닫기, 배포자 키 충전, `solana` 또는 `anchor`로 배포, 프로그램 호출, 결과 읽기, 그리고 실제 오류 문구 표를 다룹니다.
 
 :::note 테스트넷 전용, 2026년 11월 22일에 확인
-여기서 설명하는 모든 것은 2026년 11월 20일부터 v3.2.9를 실행 중인 **`qorechain-diana`** 테스트넷(거버넌스 제안 39, 높이 10,424,000)에서 동작합니다. Solana 호환(SVM) 레인은 거버넌스 제안 37 이후 그곳에서 열려 있습니다. **메인넷에서는 아무것도 동작하지 않습니다.** `qorechain-vladi`에서는 SVM 레인이 꺼져 있고, 크로스 VM 호출은 일시 중지된 상태이며, CosmWasm 컨트랙트 업로드는 거버넌스 전용입니다. 테스트넷만을 대상으로 빌드하세요. 테스트 QOR에는 가치가 없습니다. 일회용 키를 사용하세요.
+여기서 설명하는 모든 것은 **`qorechain-diana`** 테스트넷에서 동작합니다. 테스트넷은 2026년 11월 20일에 v3.2.9를 받았으며(거버넌스 제안 39, 높이 10,424,000) 2026년 11월 24일부터 v3.2.10을 실행합니다. Solana 호환(SVM) 레인은 거버넌스 제안 37 이후 그곳에서 열려 있습니다. **메인넷에서는 아무것도 동작하지 않습니다.** 메인넷은 2026년 11월 26일부터 v3.2.9를 실행하지만, `qorechain-vladi`에서는 SVM 레인이 꺼져 있고, 크로스 VM 호출은 일시 중지된 상태이며, CosmWasm 컨트랙트 업로드는 거버넌스 전용입니다. 테스트넷만을 대상으로 빌드하세요. 테스트 QOR에는 가치가 없습니다. 일회용 키를 사용하세요.
 
 이 페이지의 읽기 호출, 수수료 견적, 논스 경로, 키 증명 예시는 2026년 11월 22일에 실제 테스트넷에서 실행했습니다. 전체 흐름(윈도우, 충전, 배포, 호출, 업그레이드, 닫기)은 릴리스 전에 수정하지 않은 `solana-cli` 4.0.2와 `anchor-cli` 1.2.2로 로컬 테스트 네트워크에서 실행했습니다. 정확한 구분은 [확인한 내용](#tested)을 참고하세요.
-:::
-
-:::caution 공개 게이트웨이는 아직 트랜잭션을 릴레이하지 않습니다
-2026년 11월 22일 `https://svm-testnet.qore.host`는 형식이 올바른 모든 `sendTransaction`에 `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`로 응답했습니다. 읽기와 수수료 견적은 동작하지만, 그 게이트웨이의 운영자가 릴레이어 계정을 설정할 때까지 쓰기는 거부됩니다. 윈도우까지의 단계는 게이트웨이가 필요하지 않습니다. 전송이 필요한 단계는 [공개 게이트웨이 없이 전송하기](#relay)를 보고, 시작하기 전에 엔드포인트를 다시 확인하세요. [1단계](#step-config)의 명령을 실행한 다음 [6단계](#step-fund)처럼 `solana transfer`를 실행해 보면 됩니다.
 :::
 
 ## v3.2.9에서 SVM의 새로운 점 {#whats-new}
@@ -63,6 +59,7 @@ Solana 수수료는 릴레이어에게 가므로 릴레이어가 손해를 보�
 * 윈도우를 열려면 먼저 **등록된 포스트 퀀텀 키**가 있어야 합니다.
 * **Solana 키 하나는 한 번에 계정 하나만 인가합니다.** 윈도우를 다시 열면 이전 윈도우가 대체되고 그 키는 해제됩니다.
 * **포스트 퀀텀 키를 변경하거나 마이그레이션하면 윈도우가 종료됩니다.**
+* **EVM에서의 호출에는 브리지 예산이 필요합니다.** 테스트넷에서는 v3.2.10부터, `0x0901`을 통해 SVM 프로그램을 호출하는 EVM 계정에 EVM 윈도우 외에도 해당 프로그램을 허용하고 브리지 예산이 있는 SVM 윈도우가 필요합니다. 브리지 예산 없이 연 윈도우에는 브리지 예산이 없습니다. [EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm)를 참조하세요.
 * 가치 한도는 네이티브 잔액 외에도, 사용자의 서명이 다른 곳에서 제어하는 QOR도 계산합니다. 시드로 사용자의 계정에서 파생된 계정, 닫을 수 있는 토큰 계정, 사용자가 권한자인 조회 테이블과 로더 계정이 해당합니다. 지출되었거나 다른 사람에게 넘어갔다면 계산됩니다. 윈도우 키는 사용자 계정 자체의 주소를 지갑 상태에서 꺼낼 수 없습니다.
 * 윈도우가 열려 있는 동안 윈도우 키로 `getBalance`나 `getAccountInfo`를 읽으면 사용자의 네이티브 잔액이 보입니다.
 
@@ -149,7 +146,7 @@ macOS 또는 Linux 터미널, 약 10 QOR의 테스트 QOR, 그리고 다음 도�
 | Anchor(선택) | `anchor build`, `anchor deploy` | `anchor-cli` 1.2.2 |
 | Node.js 18 이상 | 키 증명 스크립트와 호출 스크립트 | 현재의 아무 LTS |
 | `@solana/web3.js` 1.x | 프로그램 호출 | 1.99 |
-| `qorechaind` v3.2.9 | 포스트 퀀텀 키 등록, 윈도우 열기와 닫기 | 릴리스 바이너리, 아래 참조 |
+| `qorechaind` v3.2.9 이상 | 포스트 퀀텀 키 등록, 윈도우 열기와 닫기 | 릴리스 바이너리, 아래 참조 |
 
 가지고 있는 것을 확인하세요.
 
@@ -160,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**`qorechaind`에 대해.** 윈도우를 여는 것은 ML-DSA-87 서명이 필요한 Native 메시지이며, `tx pqc open-svm-window` 명령은 v3.2.9에 포함되어 있습니다. 2026년 11월 22일 테스트넷 릴리스 매니페스트(`https://download.qore.host/testnet/latest.json`)에는 아직 버전 3.2.8이 올라 있었으므로, v3.2.9 번들은 거버넌스 제안 39의 본문(`GET https://api-testnet.qore.host/cosmos/gov/v1/proposals/39`)에 명시된 것입니다. 릴리스 바이너리는 Linux용으로 빌드되며, 패키지된 macOS 바이너리는 없습니다. 윈도우를 위한 SDK 헬퍼는 아직 게시되지 않았습니다. 이 가이드의 나머지는 노드가 필요하지 않습니다.
+**`qorechaind`에 대해.** 윈도우를 여는 것은 ML-DSA-87 서명이 필요한 Native 메시지이며, `tx pqc open-svm-window` 명령은 v3.2.9 이상에 포함되어 있습니다. 테스트넷 릴리스 매니페스트(`https://download.qore.host/testnet/latest.json`)에 명시된 번들을 받으세요. 매니페스트에는 버전 3.2.10이 올라 있습니다(2026년 11월 29일 확인). 릴리스 바이너리는 Linux용으로 빌드되며, 패키지된 macOS 바이너리는 없습니다. 윈도우를 위한 SDK 헬퍼는 아직 게시되지 않았습니다. 이 가이드의 나머지는 노드가 필요하지 않습니다.
 
 테스트 QOR가 있는 QoreChain 계정([페이시](/dashboard/faucet)에서 받으세요)과 등록된 포스트 퀀텀 키도 필요합니다. 아직 하지 않았다면 먼저 [키 등록](/developer-guide/post-quantum-signing#pqc-key-registration)을 따르세요. 아래 명령은 계정 키를 `mykey`, 그 포스트 퀀텀 키를 `mykey-mldsa`라고 부릅니다.
 
@@ -367,7 +364,7 @@ qsol balance <DEPLOYER_PUBKEY>
 
 첫 줄은 윈도우 키가 보는 사용자의 네이티브 잔액을 보여 줍니다("SOL"은 QOR로 읽으세요). 두 번째는 5 QOR를 보냅니다. `--keypair` 플래그는 이 명령 하나에서 윈도우 키를 서명자로 만들며, 배포자가 아직 아무것도 보유하지 않으므로 `--allow-unfunded-recipient`가 필요합니다. 세 번째는 `5 SOL`, 즉 5 QOR를 보여야 합니다. 이 전송은 사용자의 계정에 총 5.045 QOR가 듭니다. 5 QOR에 기본 수수료 0.045 QOR를 더한 값이며, 윈도우 카운터(`used_txs` 1, `used_value` 5,045,000)가 이를 보여 줍니다.
 
-`this node relays no Solana transactions`로 거부되면 [공개 게이트웨이 없이 전송하기](#relay)를 보세요.
+공개 게이트웨이 없이 전송하려면 [공개 게이트웨이 없이 전송하기](#relay)를 보세요.
 
 ### 7단계: 작은 프로그램 빌드 {#step-build}
 
@@ -542,7 +539,7 @@ qorechaind tx pqc cosign window-close.json --from mykey --pqc-key mykey-mldsa \
 
 ## 공개 게이트웨이 없이 전송하기 {#relay}
 
-`svm-testnet.qore.host`의 공개 게이트웨이는 2026년 11월 22일에 릴레이를 거부했습니다(맨 위의 상자 참조). 릴레이를 시작할 때까지 전송하는 방법은 두 가지입니다.
+공개 게이트웨이 없이 Solana 트랜잭션을 전송하는 방법은 두 가지입니다.
 
 **명령줄로 트랜잭션 하나.** QOR를 보유하고 등록된 포스트 퀀텀 키가 있는 모든 네이티브 계정은 사용자가 서명한 Solana 트랜잭션을 운반할 수 있습니다. 먼저 예를 들어 web3.js로 Solana 트랜잭션을 만들고 서명한 다음 base64로 출력하세요(`tx.serialize().toString("base64")`). 트랜잭션은 사용한 블록해시 이후 약 3.5분 동안 유효합니다. 그다음:
 
@@ -559,7 +556,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--from`의 계정이 릴레이어입니다. 운반 트랜잭션에 서명하고 가스를 지불하며, Solana 수수료 지불자가 이를 보전합니다. 릴레이어는 Solana 트랜잭션에 대한 어떤 권한도 얻지 않습니다. 운반 트랜잭션의 수수료는 Solana 트랜잭션이 지불하는 것으로 충당되어야 하며, 서명 하나에 45,000 uqor입니다. 이는 전송이나 호출에는 실용적이지만, 쓰기 트랜잭션이 많은 배포에는 그렇지 않습니다. 이 경로는 이 페이지를 위해 실제 테스트넷에서 실행하지 않았습니다.
 
-**자체 게이트웨이.** 테스트넷을 따르고 v3.2.9 바이너리를 실행하는 노드는 포트 8899에서 Solana JSON-RPC를 제공하며, `app.toml`의 `[svm-rpc]` 섹션에 릴레이어를 지정하면 릴레이합니다. `relayer-key`(노드 키링에 있는 충전된 계정, 또는 쉼표로 구분한 여러 개), `relayer-pqc-key`(노드의 `pqc` 폴더 아래 그 ML-DSA-87 키), `relayer-keyring-backend`입니다. `relayer-key`가 비어 있으면 오늘의 공개 엔드포인트처럼 `sendTransaction`이 거부됩니다. `relayer-fee`는 비워 두세요. 그러면 릴레이어가 Solana 트랜잭션이 지불하는 것에서 각 운반 트랜잭션의 가격을 정하므로 손해를 보지 않습니다. 릴리스 번들의 `lib/` 폴더 전체를 복사하세요. 이 설정은 이 페이지를 위해 실행하지 않았습니다. 노드 자체는 [노드 실행하기](/developer-guide/running-a-node)를 참고하세요.
+**자체 게이트웨이.** 테스트넷을 따르고 현재 릴리스(v3.2.10)를 실행하는 노드는 포트 8899에서 Solana JSON-RPC를 제공하며, `app.toml`의 `[svm-rpc]` 섹션에 릴레이어를 지정하면 릴레이합니다. `relayer-key`(노드 키링에 있는 충전된 계정, 또는 쉼표로 구분한 여러 개), `relayer-pqc-key`(노드의 `pqc` 폴더 아래 그 ML-DSA-87 키), `relayer-keyring-backend`입니다. `relayer-key`가 비어 있으면 `sendTransaction`이 거부됩니다. `relayer-fee`는 비워 두세요. 그러면 릴레이어가 Solana 트랜잭션이 지불하는 것에서 각 운반 트랜잭션의 가격을 정하므로 손해를 보지 않습니다. 릴리스 번들의 `lib/` 폴더 전체를 복사하세요. 이 설정은 이 페이지를 위해 실행하지 않았습니다. 노드 자체는 [노드 실행하기](/developer-guide/running-a-node)를 참고하세요.
 
 ## 계획해야 할 한도 {#limits}
 
@@ -578,7 +575,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 | 보이는 내용 | 의미 | 해야 할 일 |
 | ------------ | ------------- | ---------- |
-| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`(JSON-RPC 코드 `-32603`, live) | 게이트웨이에 릴레이어 계정이 없습니다 | [자체 게이트웨이 또는 명령줄 릴레이](#relay)를 사용하거나 운영자를 기다리세요 |
+| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`(JSON-RPC 코드 `-32603`) | 게이트웨이에 릴레이어 계정이 설정되어 있지 않습니다 | [자체 게이트웨이 또는 명령줄 릴레이](#relay)를 사용하세요 |
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)`(live, `solana`에서) | 키가 아무것도 보유하지 않습니다. SOL은 QOR로 읽으세요 | 윈도우를 열고 키를 충전하거나, 윈도우를 열고 윈도우 키를 서명자로 사용하세요 |
 | 시뮬레이션 `InsufficientFundsForFee`, 로그 `fee payer ... has no account: insufficient fee`(live) | 같은 원인을 시뮬레이션에서 본 것입니다 | 같은 해결 방법 |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1`(코드 `-32602`, live) | 바이트가 서명된 Solana 트랜잭션이 아닙니다 | 서명된 전체 와이어 트랜잭션을 base64 또는 base58로 보내세요 |
@@ -616,14 +613,13 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 | 공개된 예시에 대한 4단계의 키 증명 스크립트 | 실제 테스트넷 경로, 2026년 11월 22일 | 표와 동일한 서명 |
 | `cargo build-sbf`(4.0.0, platform tools v1.53)로 프로그램 빌드 | 로컬 컴퓨터, 2026년 11월 22일 | 18,896바이트 `hello.so` |
 | 충전되지 않은 키로 `solana program deploy` 비용 추정 | 실제 테스트넷, 2026년 11월 22일 | 지출 0.133 QOR와 수수료 1.035 QOR로 클라이언트 측에서 거부됨 |
-| 형식이 올바른 전송의 `sendTransaction` | 실제 테스트넷, 2026년 11월 22일 | 거부됨: `this node relays no Solana transactions` |
 | 공개 엔드포인트의 웹소켓 업그레이드 | 실제 테스트넷, 2026년 11월 22일 | HTTP 405 |
 | 윈도우 열기, 윈도우 키로 `solana transfer`, 배포, 호출, 업그레이드, 권한 설정, 확장, 닫기, `anchor deploy`와 업그레이드 | 릴리스 전 로컬 테스트 네트워크, `solana-cli` 4.0.2, `anchor-cli` 1.2.2, `@solana/web3.js` 1.99 | 통과 |
-| 실제 테스트넷에서 같은 단계 | 실행하지 않음: 공개 게이트웨이가 2026년 11월 22일에 아무것도 릴레이하지 않았고, 이 페이지를 위해 테스트 QOR를 쓰지 않았습니다 | 실행하지 않음 |
+| 실제 테스트넷에서 같은 단계 | 실행하지 않음: 이 페이지를 위해 테스트 QOR를 쓰지 않았습니다 | 실행하지 않음 |
 
 ## 메인넷 {#mainnet}
 
-메인넷은 이 중 아무것도 없는 릴리스를 실행합니다. 그곳에서는 SVM 레인이 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용이며, 크로스 VM 호출은 일시 중지된 상태이고, 컨트랙트 업로드는 거버넌스 전용입니다. 메인넷을 상대로 윈도우를 열거나, 배포하거나, Solana 트랜잭션을 보내지 마세요. 테스트넷만을 대상으로 계획하세요.
+메인넷은 2026년 11월 26일부터 v3.2.9를 실행하지만, 이 중 어느 것도 그곳에서 사용할 수 없습니다. SVM 레인은 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용이며, 크로스 VM 호출은 일시 중지된 상태이고, 컨트랙트 업로드는 거버넌스 전용입니다. 메인넷을 상대로 윈도우를 열거나, 배포하거나, Solana 트랜잭션을 보내지 마세요. 테스트넷만을 대상으로 계획하세요.
 
 ## 함께 보기 {#see-also}
 
@@ -632,5 +628,5 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 * [Solana 호환 JSON-RPC](/api-reference/json-rpc-solana-compatible): 메서드 목록.
 * [포스트 퀀텀 서명](/developer-guide/post-quantum-signing): ML-DSA-87 키 등록과 사용.
 * [EVM 인가 윈도우 레퍼런스](/developer-guide/evm-window-reference): 이더리움 방식 키를 위한 같은 개념.
-* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability): SVM, EVM, QoreChain Native 사이의 호출.
+* [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability#who-can-call-what): SVM으로의 호출을 포함해 어떤 크로스 VM 호출이 존재하는지.
 * [버전 기록](/appendix/version-history#v329): v3.2.9에서 바뀐 점.

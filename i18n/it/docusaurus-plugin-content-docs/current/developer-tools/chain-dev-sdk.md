@@ -109,7 +109,7 @@ Letto dagli endpoint pubblici il 27 ottobre 2026 (guida SDK `evm-differences.md`
 - **Comportamento diverso.** `eth_getProof` funziona ma restituisce le prove IAVL della chain, non prove Merkle-Patricia. `eth_getLogs` copre al massimo 10.000 blocchi per query. `eth_subscribe` funziona solo via WebSocket. `eth_accounts`, `eth_sign` e `eth_sendTransaction` sono rifiutati perché il nodo non detiene account: firma in locale e usa `eth_sendRawTransaction`. `txpool_content` è rifiutato sugli endpoint pubblici; `txpool_status` funziona. `web3_clientVersion` non è un modo affidabile per riconoscere il nodo.
 - **Saldi.** `eth_getBalance` restituisce il saldo bank in uqor per 10^12 più l'eventuale resto inferiore a un uqor.
 - **Precompile.** I precompile standard di Ethereum rispondono come al solito. `pqcVerify` (`0x0A01`) e `pqcKeyStatus` (`0x0A02`) sono **attivi solo sulla testnet**; nessuno è attivo sulla mainnet, e attivarne uno richiederebbe una decisione di governance, senza una data. La testnet elenca anche `0x0C01` (`rlConsensusParams`). Una chiamata a un precompile non attivo restituisce dati vuoti invece di annullare la transazione, quindi leggi `active_static_precompiles` a `/cosmos/evm/vm/v1/params` prima di fare affidamento su uno di essi. Vedi [Precompile EVM](/developer-guide/evm-precompiles#network-status).
-- **Strumenti.** QoreChain non è ancora in `viem/chains`: importa le chain da `@qorechain/evm`. Sourcify non elenca ancora gli chain ID 9800 o 9801. La lane SVM non è aperta.
+- **Strumenti.** QoreChain non è ancora in `viem/chains`: importa le chain da `@qorechain/evm`. Sourcify non elenca ancora gli chain ID 9800 o 9801. La lane SVM è chiusa sulla mainnet e aperta sulla testnet.
 
 ## Come si usa {#how-to-use}
 

@@ -91,9 +91,11 @@ gösterilen AYNI kimliktir:
 | SVM | 20 baytın sağdan 12 sıfır baytla doldurulmuş halinin (32 bayt) base58 kodlaması |
 
 Üç adresten **herhangi birine** yapılan yatırma işlemi **tek** bir bakiyeye
-düşer ve bu tek anahtar her hatta imzalayıcıdır (EVM hattında bir
-[yetkilendirme penceresi](/sdk/guides/evm#evm-window) içinde; SVM işlem hattı
-şu anda ağ genelinde devre dışıdır, dolayısıyla SVM bugün salt okunurdur):
+düşer ve bu tek anahtar Native ve EVM hatlarında imzalayıcıdır (EVM hattında bir
+[yetkilendirme penceresi](/sdk/guides/evm#evm-window) içinde). SVM hattı ana ağda
+kapalıdır, dolayısıyla SVM orada salt okunurdur; test ağında açıktır ve bir Solana
+(ed25519) anahtarı hesap adına yalnızca bir
+[SVM penceresi](/developer-guide/svm-testnet-v329#window) içinde hareket eder:
 
 ```ts
 import {
@@ -310,7 +312,7 @@ sonrası koruma kazanır. Kuantum sonrası kısım, işlem üzerinde bir
 `PQCHybridSignature` uzantısı olarak taşınır.
 
 :::caution Native yolda hibrit imzalama zorunludur
-Zincir sürümü **v3.2.0** itibarıyla (mainnet ve testnet v3.2.8 çalıştırır) ağ
+Zincir sürümü **v3.2.0** itibarıyla (mainnet v3.2.9, testnet v3.2.10 çalıştırır) ağ
 varsayılanı `hybrid_signature_mode = required` ve
 `allow_classical_fallback = false` şeklindedir. `buildHybridTx` /
 `signAndBroadcastHybrid` üzerinden (`rest` geçirerek) hibrit imzalama — veya

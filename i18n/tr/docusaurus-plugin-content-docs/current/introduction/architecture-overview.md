@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Mimari Genel Bakış
 
-QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. Ana ağ (`qorechain-vladi`, EVM chain ID **9801**), **v3.2.7** sürümü üzerinde (4.164.600 yüksekliğinde, 12 Kasım 2026'da uygulandı; v3.2.6, 4 Kasım'da 4.020.000 yüksekliğinde uygulanmıştı) 7 Haziran 2026'dan beri yayında; paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 20 Kasım 2026'dan beri v3.2.9 üzerinde, 12 Kasım'dan itibaren v3.2.8'in ardından, ana ağın bir sürüm önünde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
+QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. Ana ağ (`qorechain-vladi`, EVM chain ID **9801**), **v3.2.9** sürümü üzerinde (4.420.000 yüksekliğinde, 26 Kasım 2026'da uygulandı; v3.2.8, 18 Kasım'da 4.273.000 yüksekliğinde uygulanmıştı) 7 Haziran 2026'dan beri yayında; paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 üzerinde, ana ağın bir sürüm önünde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
 
 Aşağıdaki işlem yaşam döngüsü, gönderilen bir işlemin düğüm boyunca nasıl aktığını özetler — AnteHandler dekoratör zincirinden (güvenlik ve ücret kontrolleri) VM yürütmesine ve zincir üzerinde nihai uzlaşıya kadar:
 
@@ -38,10 +38,10 @@ flowchart LR
 │  ┌──────────────────── Virtual Machines ──────────────────────┐           │
 │  │  ┌───────┐    ┌──────────┐    ┌───────┐                   │           │
 │  │  │  EVM  │    │QoreChain │    │  SVM  │                   │           │
-│  │  │(Sol.) │◄──►│ Native   │◄──►│ (BPF) │                   │           │
+│  │  │(Sol.) │    │ Native   │    │ (BPF) │                   │           │
 │  │  └───┬───┘    └────┬─────┘    └───┬───┘                   │           │
 │  │      └─────────┬───┘──────────────┘                       │           │
-│  │           x/crossvm (bridge)                               │           │
+│  │    x/crossvm (calls between VMs, not every direction)      │           │
 │  └────────────────────────────────────────────────────────────┘           │
 │                                                                            │
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
@@ -164,7 +164,7 @@ QoreChain, işleve göre gruplandırılmış olarak **48 genesis modülü kayded
 
 * `x/vm` — VM yönlendirme ve yaşam döngüsü yönetimi
 * `x/svm` — SVM çalışma zamanı: BPF dağıtımı/yürütmesi, kira toplama, Solana uyumlu RPC
-* `x/crossvm` — VM'ler arası iletişim: EVM-QoreChain Native precompile + SVM asenkron olayları
+* `x/crossvm` — Köprü precompile'ı (EVM'den) ve `MsgCrossVMCall` üzerinden VM'ler arası iletişim; her yön mevcut değildir ve bugün ana ağda hiçbir VM'ler arası çağrı yapılamaz (bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **Tokenomik ve Likidite**
 

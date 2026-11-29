@@ -58,19 +58,20 @@ if (!preflight.safe) {
 プリコンパイル(`aiRiskScore` は `0x…0B01`、`aiAnomalyCheck` は `0x…0B02`)として
 *チェーンの内部で* 実行されるように設計されています。これらのプリコンパイルが
 有効化されるまで、上記のヘルパーはパブリックネットワークでエラーを投げます
-(`returned no data ("0x")`。テストネットで有効な 3 つのプリコンパイルは PQC とコンセンサス用のもので、これらではありません)。詳細は [AI プリフライト](/sdk/guides/ai-preflight) を
+(`returned no data ("0x")`。テストネットで有効なプリコンパイルにこの 2 つは含まれていません)。詳細は [AI プリフライト](/sdk/guides/ai-preflight) を
 参照してください。
 
 ---
 
-## 2. 統合クロス VM 呼び出し — 1 つのアカウント、3 つの VM、1 つのトランザクション
+## 2. 1 つの SDK インターフェースからのクロス VM 呼び出し
 
-**任意の VM 上のコントラクトを呼び出し、3 つの VM をまたぐ呼び出しをアトミックにバッチ処理します。**
+**ある VM から別の VM への呼び出しを構築し、複数の呼び出しを 1 つのトランザクションにまとめます。**
 
 QoreChain は QoreChain Native、EVM、SVM のコントラクトを、ネイティブなクロス VM ブリッジを
-備えた同一チェーン上で実行します。SDK はそのいずれをも呼び出せる単一のインター
-フェースを公開しており、複数のクロス VM 呼び出しを 1 回の署名で済む単一のアトミック
-トランザクションにまとめることもできます。
+備えた同一チェーン上で実行します。SDK は `MsgCrossVMCall` 向けの単一のインターフェースを公開しており、
+そうした複数の呼び出しを、一度の署名による 1 つのトランザクションにまとめることができます。すべての方向が存在するわけではありません。
+テストネットで許可される方向は[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)に記載されており、
+メインネットではクロス VM 呼び出しは一切行えません。
 
 ```ts
 import { connectQueryClients, createCrossVMClient } from "@qorechain/sdk";
@@ -85,19 +86,19 @@ await crossVM.call({
   evm: { abi, functionName: "transfer", args: [recipient, amount] },
 });
 
-// One signature, three VMs, atomic: EVM → SVM → QoreChain Native.
+// One signature, two calls, one transaction (testnet, from a native 20-byte account).
 await crossVM.callAtomic([
   { targetVm: "evm", targetContract: "0x…", evm: { abi, functionName: "approve", args } },
-  { targetVm: "svm", targetContract: "Prog…", svm: { data } },
   { targetVm: "cosmwasm", targetContract: "qor1…", cosmwasm: { swap: {} } },
 ]);
 ```
 
-**他との違い:** QoreChain は、ネイティブブリッジモジュール(`crossvm`、および有効化
-後は `CrossVMBridge` プリコンパイル。メインネットでは有効ではなく、テストネットでは許可リスト付きで有効で、2026年11月7日に `eth_call` でテストしました)を備えた 3 つの共存 VM を実行するため、1 つの
-SDK インターフェースで 3 つすべてを扱えます。単一 VM のチェーンには、ラップできる
-同等のものがありません。現時点では、呼び出しの到達範囲は対象とするレーンによって
-制限されます: `MsgCrossVMCall` はメインネットで無効化されており、SVM レーンはオフで、QoreChain Native のアップロードとインスタンス化は許可制です(テストネットではインスタンス化は開放されています)。詳細は
+**他との違い:** QoreChain は、ネイティブブリッジモジュール(`crossvm`、および `CrossVMBridge`
+プリコンパイル。メインネットでは有効ではなく、テストネットでは許可リスト付きで有効です)を備えた 3 つの共存 VM を実行するため、1 つの
+SDK インターフェースでブリッジを扱えます。現時点では、呼び出しの到達範囲はネットワーク、呼び出し元、
+対象によって異なります。メインネットでは `MsgCrossVMCall` は無効化され、SVM レーンは閉鎖され、プリコンパイルは
+有効ではありません。テストネットでは[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)に従ってください。
+QoreChain Native のアップロードとインスタンス化は許可制です(テストネットではインスタンス化は開放されています)。詳細は
 [クロス VM 呼び出し](/sdk/guides/cross-vm) を参照してください。
 
 ---
@@ -146,8 +147,8 @@ import { PqcStatusBadge } from "@qorechain/react";
 ## 4. 統合 eth ネイティブアカウント — 1 つの鍵、3 つのアドレス、1 つの残高
 
 **1 つの `eth_secp256k1` 鍵が、3 つのレーンすべてで 1 つの 20 バイト ID になります。**
-(SDK 0.6.0、チェーン v3.1.83。)SVM トランザクションレーンは現在ネットワーク全体で
-無効化されており、EVM レーンには
+(SDK 0.6.0、チェーン v3.1.83。)SVM トランザクションレーンはメインネットでは閉鎖され、テストネットでは開放されており、
+EVM レーンには
 [認可ウィンドウ](/sdk/guides/evm#evm-window)が必要です。共有残高とアドレスの
 マッピングは、いずれの場合も有効です。
 
@@ -159,7 +160,7 @@ account.cosmos; // "qor1…"  bech32 — Native lane
 account.evm;    // "0x…"    EIP-55 — EVM lane
 account.svm;    // base58   — SVM lane (same 20 bytes + 12 zero bytes)
 // A deposit to ANY of the three lands in ONE balance,
-// and the same key signs on every enabled lane (signHybridEth on the Native path).
+// and the same key signs on the Native (signHybridEth) and EVM lanes.
 ```
 
 **ユニークな理由:** 他所のマルチ VM 構成では、ランタイムごとに独自のアカウント空間が

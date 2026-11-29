@@ -139,7 +139,7 @@ Bu bölümdeki uç noktaların veya komutların hiçbiri bugün canlı ağlarda 
 
 ### JSON-RPC
 
-> **Henüz sunulmuyor:** yayımlanmış hiçbir düğüm sürümü `qor_` JSON-RPC ad alanını sunmaz; bu nedenle bu çağrı bugün her herkese açık uç noktada `-32601` (yöntem bulunamadı) döndürür. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
+> **Test ağı, ana ağ değil:** 29 Kasım 2026'da genel test ağı EVM uç noktası `qor_` ad alanını sunuyordu, genel ana ağ EVM uç noktası ise `-32601` (method not found) döndürdü. Bkz. [`qor_` ad alanı](/api-reference/json-rpc-qor_-namespace).
 
 | Yöntem                      | Parametreler         | Açıklama                                                      |
 | --------------------------- | ------------------ | ---------------------------------------------------------------- |

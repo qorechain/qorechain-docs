@@ -25,8 +25,8 @@ Transaktion), und jede Transaktion auf dem Native-Pfad muss danach die hybride S
 `isPqcRegistered` / `getPqcStatus` lesen, ob eine Adresse einen registrierten PQC-Schlüssel
 besitzt. Mit dem zusammengesetzten Client aus `createClient` lesen sie über REST
 (`GET /qorechain/pqc/v1/account/{address}`, von jedem öffentlichen Endpunkt bereitgestellt); mit
-einem reinen `QorClient` verwenden sie die JSON-RPC-Methode `qor_getPQCKeyStatus`, die **die
-öffentlichen Endpunkte nicht bereitstellen** (siehe
+einem reinen `QorClient` verwenden sie die JSON-RPC-Methode `qor_getPQCKeyStatus`, die **der
+öffentliche Mainnet-EVM-Endpunkt nicht bereitstellt** (siehe
 [den Namensraum `qor_`](/api-reference/json-rpc-qor_-namespace)); übergeben Sie daher gegen
 `*.qore.host` den zusammengesetzten Client. Releases vor 0.9.0 verwendeten immer die
 Methode `qor_` und scheiterten mit dem JSON-RPC-Fehler `-32601`; lesen Sie dort die REST-Route

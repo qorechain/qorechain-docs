@@ -68,7 +68,7 @@ QoreChain bir **açık çekirdek** modelini izler:
 
 Her iki derleme de aynı `qorechaind` ikili dosya adını üretir ve aynı CLI komutlarını sunar. Fark, bu arabirimlerin arkasındaki keeper mantığının çalışma zamanı davranışındadır.
 
-[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) deposunun `v3.2.6` etiketi, en son herkese açık open-core kaynak etiketidir; mainnet 18 Kasım 2026'dan beri v3.2.8 çalıştırır (testnet 12 Kasım 2026'dan beri) ve henüz herkese açık bir `v3.2.7` veya `v3.2.8` etiketi yoktur. Herkese açık derleme stub keeper'lar kullanır ve konsensüs durumunu yeniden üretemez; bu nedenle bir düğüm, bu etiketten derlenmiş bir ikili dosyayı değil, manifestte (`latest.json`, [download.qore.host](https://download.qore.host/mainnet/latest.json)) adı geçen sürüm paketini kullanmalıdır.
+[github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) deposunun `v3.2.8` etiketi, en son herkese açık open-core kaynak etiketidir. Ağlar daha yeni sürümler çalıştırır: mainnet 26 Kasım 2026'dan beri v3.2.9, testnet ise 24 Kasım 2026'dan beri v3.2.10. Herkese açık derleme stub keeper'lar kullanır ve konsensüs durumunu yeniden üretemez; bu nedenle bir düğüm, bu etiketten derlenmiş bir ikili dosyayı değil, manifestte (`latest.json`, [download.qore.host](https://download.qore.host/mainnet/latest.json)) adı geçen sürüm paketini kullanmalıdır.
 
 ## Topluluk Derlemesi
 
@@ -112,7 +112,7 @@ Başarılı bir derlemenin ardından ikili dosyayı doğrulayın:
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-`init` komutu, `~/.qorechaind/` içinde hatasız bir genesis dosyası ve düğüm yapılandırması oluşturmalıdır. Yukarıdaki örnek, **`qorechain-diana`** test ağına karşı başlatma yapar — ana ağ için canlı ağ olan `--chain-id qorechain-vladi` değerini kullanın (yazım sırasında düğüm sürümü **v3.2.4**; test ağı **v3.2.6** çalıştırır).
+`init` komutu, `~/.qorechaind/` içinde hatasız bir genesis dosyası ve düğüm yapılandırması oluşturmalıdır. Yukarıdaki örnek, **`qorechain-diana`** test ağına karşı başlatma yapar — ana ağ için canlı ağ olan `--chain-id qorechain-vladi` değerini kullanın (26 Kasım 2026'dan beri düğüm sürümü **v3.2.9**; test ağı **v3.2.10** çalıştırır).
 
 ## Docker Derlemesi
 

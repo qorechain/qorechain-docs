@@ -30,23 +30,29 @@ Les comptes, soldes et tokens sont partagés entre les environnements
 d'exécution, et la chaîne inclut le module IBC pour l'interopérabilité
 inter-chaînes (aucun canal IBC n'est ouvert sur le mainnet ; le testnet a un canal `transfer` ouvert vers une chaîne de test, vérifié le 27 octobre 2026).
 
-:::note Ce qui fonctionne aujourd'hui sur les réseaux actifs (le mainnet et le testnet exécutent la v3.2.8)
+:::note Ce qui fonctionne aujourd'hui sur les réseaux actifs (le mainnet exécute la v3.2.9, le testnet la v3.2.10)
 **Fonctionne :** les lectures sur toutes les voies, les transactions Native à signature hybride, les comptes
 unifiés, les transactions EVM à l'intérieur d'une
 [fenêtre d'autorisation](/sdk/guides/evm#evm-window), et les lectures SVM.
-**Pas encore disponible :** les précompilés EVM sur le mainnet (aucun n'y est actif ; le
-testnet en a trois d'actifs, vérification PQC, statut de clé PQC et paramètres de consensus, et
-la paire d'IA ainsi que le pont inter-VM sont inactifs sur les deux), l'espace de noms JSON-RPC `qor_`, les transactions SVM, les appels inter-VM sur le mainnet (`MsgCrossVMCall` est
-désactivé par le disjoncteur), le téléversement et l'instanciation QoreChain Native pour les comptes
-ordinaires (sur le testnet, l'instanciation est ouverte et le téléversement ne l'est pas), les flux authenticator /
-compte abstrait sur le mainnet (module désactivé là-bas, activé sur le
-testnet), xQORE et l'abstraction de gas. Chaque guide rappelle la réserve là où elle
-s'applique. Vérifié sur les points de terminaison actifs le 27 octobre 2026 ; le 7 novembre 2026, la liste des précompilés actifs du mainnet était toujours vide, tandis que celle du testnet contenait aussi le pont cross-VM `0x…0901` (actif avec une liste d'autorisation ; un `eth_call` en lecture seule a été testé le 7 novembre 2026).
+**Uniquement sur le testnet :** les transactions SVM (voir
+[SVM sur le testnet](/developer-guide/svm-testnet-v329)), les appels inter-VM, dans les
+sens listés dans [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what),
+et l'espace de noms JSON-RPC `qor_` sur le point de terminaison EVM public.
+**Non disponible sur le mainnet :** les précompilés EVM (aucun n'y est actif), les transactions
+SVM, les appels inter-VM, l'espace de noms JSON-RPC `qor_` sur le point de terminaison EVM
+public, et les flux authenticator / compte abstrait (module désactivé là-bas,
+activé sur le testnet).
+**Également limité :** la paire de précompilés d'IA est inactive sur les deux réseaux (le testnet a
+la vérification PQC, le statut de clé PQC, les paramètres de consensus et le pont inter-VM `0x…0901`
+actifs, le pont avec une liste d'autorisation), le téléversement et l'instanciation QoreChain Native ne sont pas
+ouverts aux comptes ordinaires (sur le testnet, l'instanciation est ouverte et le téléversement ne l'est pas), et
+xQORE et l'abstraction de gas ne sont pas disponibles. Chaque guide rappelle la réserve là où elle
+s'applique.
 
 Le SDK publié (0.14.0, 12 novembre 2026) signe sous la forme que vérifient les deux réseaux
 (sign-bytes hybrides v2, déterminés à partir de l'état de la chaîne), et le format de signature,
 les adresses, les décimales, les memos et les frais n'ont pas changé dans la v3.2.3, la v3.2.4 ni la v3.2.5 ni la v3.2.6 (le mainnet a exécuté la v3.2.7 à partir du 12 novembre 2026,
-hauteur 4,164,600, proposition de gouvernance 16, après la v3.2.6 le 4 novembre, et exécute la v3.2.8 depuis le 18 novembre 2026, hauteur 4,273,000, proposition de gouvernance 17 ; le testnet depuis le 27 octobre, et depuis le 6 novembre le testnet exécutait la v3.2.7, depuis le 12 novembre la v3.2.8 et depuis le 20 novembre il exécute la v3.2.9, qui ajoutent des messages pour lesquels le SDK 0.14.0 a des constructeurs ; les nouvelles règles s'appliquent à partir de la v3.2.8 sur les deux réseaux ; les messages de la v3.2.7 sont sur le mainnet depuis le 12 novembre 2026). Il porte
+hauteur 4,164,600, proposition de gouvernance 16, après la v3.2.6 le 4 novembre, a exécuté la v3.2.8 à partir du 18 novembre 2026, hauteur 4,273,000, proposition de gouvernance 17, et exécute la v3.2.9 depuis le 26 novembre 2026, hauteur 4,420,000, proposition de gouvernance 18 ; le testnet a appliqué la v3.2.6 le 27 octobre, la v3.2.7 le 6 novembre, la v3.2.8 le 12 novembre et la v3.2.9 le 20 novembre, et exécute la v3.2.10 depuis le 24 novembre 2026 ; le SDK 0.14.0 a des constructeurs pour les ajouts de la v3.2.8, et les nouvelles règles de la v3.2.8 s'appliquent sur les deux réseaux ; les messages de la v3.2.7 sont sur le mainnet depuis le 12 novembre 2026). Il porte
 le côté client des règles post-quantiques ultérieures (la preuve de possession lors de l'enregistrement
 de clé, les fenêtres EVM à portée restreinte, les messages de consentement EIP-7702) et de la v3.2.4 (niveaux
 de staking, le nonce d'authenticator, les interrupteurs de fonctionnalités de protocole) et de la v3.2.5 (gas exact pour
@@ -85,11 +91,11 @@ protocolaires qu'aucun autre Layer 1 ne possède :
   ainsi qu'un verdict de risque/anomalie issu de précompilés EVM
   déterministes, de sorte qu'un wallet ou une dApp peut avertir (ou bloquer)
   *avant* la signature. Les précompilés d'IA ne sont pas encore actifs sur le mainnet ni sur le testnet. Voir [AI pre-flight](/sdk/guides/ai-preflight).
-- **Appels inter-VM unifiés** — un compte, trois VM, une transaction.
-  `createCrossVMClient` appelle un contrat sur n'importe quelle VM et
-  `callAtomic` regroupe plusieurs appels inter-VM dans une seule transaction
-  atomique signée une seule fois. Voir
-  [Appels inter-VM](/sdk/guides/cross-vm).
+- **Appels inter-VM depuis une seule interface** (testnet ; non disponibles sur le mainnet).
+  `createCrossVMClient` construit des appels vers une autre VM et `callAtomic` en regroupe
+  plusieurs dans une seule transaction signée une seule fois. Tous les sens n'existent pas, voir
+  [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what) et le
+  [guide inter-VM](/sdk/guides/cross-vm).
 - **DX de signature hybride** — enregistrez la clé ML-DSA-87 d'un signataire en
   un seul appel idempotent (`ensurePqcRegistered` /
   `migrateToHybrid`), avec un badge React prêt à l'emploi. Voir

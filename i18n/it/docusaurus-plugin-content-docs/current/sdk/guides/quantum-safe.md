@@ -26,7 +26,7 @@ transazione), e poi ogni transazione del percorso Native deve portare la firma i
 registrata. Dato il client composto da `createClient`, leggono tramite REST
 (`GET /qorechain/pqc/v1/account/{address}`, servita da ogni endpoint pubblico); dato
 un `QorClient` semplice usano il metodo JSON-RPC `qor_getPQCKeyStatus`, che **gli
-endpoint pubblici non servono** (vedi
+endpoint EVM pubblico della mainnet non serve** (vedi
 [il namespace `qor_`](/api-reference/json-rpc-qor_-namespace)), quindi contro
 `*.qore.host` passa il client composto. Le release precedenti alla 0.9.0 usavano
 sempre il metodo `qor_` e fallivano con l'errore JSON-RPC `-32601`; lì leggi

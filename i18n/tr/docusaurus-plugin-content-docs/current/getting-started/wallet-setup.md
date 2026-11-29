@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain; native, EVM ve SVM yürütme ortamlarında birden fazla cüzdan türünü destekler. Kullanım senaryonuza uygun cüzdanı seçin.
 
 :::note
-Aşağıdaki değerler hem **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**, 7 Haziran 2026'dan beri yayında, 18 Kasım 2026'dan beri v3.2.8 sürümü) hem de **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**, 20 Kasım 2026'dan beri v3.2.9 sürümü, 12 Kasım'dan itibaren v3.2.8'in ardından) kapsar. Her iki ağın herkese açık uç noktaları [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir.
+Aşağıdaki değerler hem **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**, 7 Haziran 2026'dan beri yayında, 26 Kasım 2026'dan beri v3.2.9 sürümü) hem de **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 sürümü) kapsar. Her iki ağın herkese açık uç noktaları [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir.
 :::
 
 ## QoreX (önerilir) {#qorex}
@@ -117,8 +117,8 @@ Bir dApp içinde QoreChain hesabınızdan harcama yapmak için kök anahtarını
 
 ## Solana Cüzdanları (SVM)
 
-:::caution SVM işlem gönderimi şu anda devre dışı
-SVM yürütme hattı, **işlem gönderimi için ağ genelinde şu anda devre dışıdır** — QoreChain'e karşı bir Solana uyumlu cüzdan üzerinden şu anda işlem göndermeyin. Bakiye/slot okuma yine de çalışıyor olabilir; güncel durum için [SVM Geliştirme](/developer-guide/svm-development) sayfasına bakın.
+:::caution SVM işlemleri: ana ağda kapalı, test ağında açık
+SVM yürütme hattı **ana ağda kapalıdır**; bu nedenle `qorechain-vladi`'ye karşı Solana uyumlu bir cüzdan üzerinden işlem göndermeyin. Bakiye ve slot okuma çalışır. Hat **test ağında açıktır**; Solana biçimli işlemlerin orada nasıl gönderileceği [Test Ağında SVM](/developer-guide/svm-testnet-v329) sayfasında anlatılır. Güncel durum için [SVM Geliştirme](/developer-guide/svm-development) sayfasına bakın.
 :::
 
 QoreChain'in SVM yürütme ortamı standart Solana araçlarıyla uyumludur ve hesabın **native QOR bakiyesi doğrudan SVM arayüzünde görünür** (lamports cinsinden, 9 ondalık; 1 uqor = 1.000 lamports). Solana uyumlu herhangi bir cüzdanı veya kütüphaneyi bağlayabilirsiniz.
@@ -128,13 +128,13 @@ QoreChain'in SVM yürütme ortamı standart Solana araçlarıyla uyumludur ve he
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-Herkese açık SVM uç noktaları **salt okunurdur**; işlem göndermek için kendi düğümünüz gerekir. Ayrıntılar için [SVM Geliştirme](/developer-guide/svm-development) sayfasına bakın.
+Herkese açık ana ağ SVM uç noktası **salt okunurdur**. Test ağındaki SVM işlemleri için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329) ve [SVM Geliştirme](/developer-guide/svm-development).
 
 ## PQC Destekli Cüzdanlar (Cosmos Yolunda Zorunlu)
 

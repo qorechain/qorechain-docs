@@ -18,15 +18,17 @@ constructeurs d'instructions minimaux pour les programmes natifs.
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution L'envoi de transactions SVM est désactivé
-La voie d'exécution SVM est désactivée sur l'ensemble du réseau pour l'envoi de transactions
-(`code 11, "SVM module is disabled"`), et les points de terminaison RPC SVM publics sont
-en lecture seule. Les lectures (`getBalance`, `getAccountInfo`, `getSlot`,
-`getSignaturesForAddress`, `getMinimumBalanceForRentExemption`,
-`getLatestBlockhash`) fonctionnent. Ne construisez pas encore de flux de transfert ou de déploiement de programme sur
-SVM : les assistants de construction, de signature et d'envoi ci-dessous constituent la surface de la bibliothèque cliente
-et ne peuvent aujourd'hui faire aboutir aucune transaction sur les réseaux publics. Voir
-[Développement SVM](/developer-guide/svm-development).
+:::caution Fermée sur le mainnet, ouverte sur le testnet
+Sur le **mainnet**, la voie SVM est fermée (`enabled` vaut `false` dans
+`GET /qorechain/svm/v1/params`, vérifié le 29 novembre 2026) : une transaction SVM est
+refusée avec `code 11, "SVM module is disabled"`. Sur le **testnet**, la voie est ouverte.
+La manière dont le testnet accepte les transactions au format Solana, y compris la fenêtre SVM
+post-quantique dont une clé Solana a besoin pour agir au nom de votre compte QoreChain, est décrite dans
+[SVM sur le testnet](/developer-guide/svm-testnet-v329). Les lectures (`getBalance`,
+`getAccountInfo`, `getSlot`, `getSignaturesForAddress`,
+`getMinimumBalanceForRentExemption`, `getLatestBlockhash`) fonctionnent sur les points de terminaison
+SVM publics. Les assistants d'envoi ci-dessous n'ont pas été exécutés sur la voie du testnet pour cette
+page. Voir [Développement SVM](/developer-guide/svm-development).
 :::
 
 ## Créer un client
@@ -58,8 +60,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## Transférer du SOL
 
-Construisez un transfert non signé (hors ligne). L'envoi est présenté par souci d'exhaustivité, mais
-il ne peut pas aboutir sur les réseaux publics tant que la voie de transactions SVM est désactivée :
+Construisez un transfert non signé (hors ligne). L'envoi est présenté par souci d'exhaustivité ; il
+ne peut pas aboutir sur le mainnet, où la voie de transactions SVM est fermée :
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

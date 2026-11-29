@@ -68,7 +68,7 @@ QoreChain follows an **open-core** model:
 
 Both builds produce the same `qorechaind` binary name and expose the same CLI commands. The difference is in the runtime behaviour of the keeper logic behind those interfaces.
 
-Tag `v3.2.6` of [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) is the latest public open-core source tag; mainnet has run v3.2.8 since 18 November 2026 (and the testnet since 12 November 2026) and there is no public `v3.2.7` or `v3.2.8` tag yet. The public build uses stub keepers and cannot reproduce consensus state, so a node must use the release bundle named in the manifest (`latest.json` at [download.qore.host](https://download.qore.host/mainnet/latest.json)), not a binary built from this tag.
+Tag `v3.2.8` of [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) is the latest public open-core source tag. The networks run newer releases: mainnet v3.2.9 since 26 November 2026 and the testnet v3.2.10 since 24 November 2026. The public build uses stub keepers and cannot reproduce consensus state, so a node must use the release bundle named in the manifest (`latest.json` at [download.qore.host](https://download.qore.host/mainnet/latest.json)), not a binary built from this tag.
 
 ## Community Build
 
@@ -112,7 +112,7 @@ After a successful build, verify the binary:
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-The `init` command should create a genesis file and node configuration in `~/.qorechaind/` without errors. The example above initializes against the **`qorechain-diana`** testnet — for mainnet, substitute `--chain-id qorechain-vladi`, the live network (node release **v3.2.4** at the time of writing; the testnet runs **v3.2.6**).
+The `init` command should create a genesis file and node configuration in `~/.qorechaind/` without errors. The example above initializes against the **`qorechain-diana`** testnet — for mainnet, substitute `--chain-id qorechain-vladi`, the live network (node release **v3.2.9** since 26 November 2026; the testnet runs **v3.2.10**).
 
 ## Docker Build
 

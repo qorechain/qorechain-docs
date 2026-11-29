@@ -11,7 +11,7 @@ Versiunea QoreChain v3.2.8 schimbă felul în care se decontează rollup-urile. 
 
 :::note Activă pe ambele rețele
 
-v3.2.8 rulează pe testnet-ul public `qorechain-diana` din 12 noiembrie 2026 și pe mainnet-ul `qorechain-vladi` din 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000). Exemplele au fost rulate pe testnet.
+v3.2.8 a ajuns pe testnet-ul public `qorechain-diana` la 12 noiembrie 2026 și pe mainnet-ul `qorechain-vladi` la 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000); ambele rețele rulează acum versiuni ulterioare. Exemplele au fost rulate pe testnet.
 
 :::
 

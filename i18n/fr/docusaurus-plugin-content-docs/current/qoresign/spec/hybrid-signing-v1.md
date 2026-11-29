@@ -126,7 +126,8 @@ entièrement nulle est refusée, car ses signatures peuvent être falsifiées.
   enregistrée peut ouvrir, depuis la voie native, une fenêtre d'autorisation EVM
   bornée (hauteur d'expiration, nombre maximal de transactions, valeur maximale).
   Voir [Portefeuilles EVM : fenêtre d'autorisation](/qoresign/guides/evm-quantum-ready).
-- Voie SVM : pas encore ouverte sur le réseau.
+- Voie SVM : non couverte par cette spécification. Sur le réseau, la voie est fermée sur le
+  mainnet et ouverte sur le testnet.
 
 ## Vecteurs de test {#test-vectors}
 

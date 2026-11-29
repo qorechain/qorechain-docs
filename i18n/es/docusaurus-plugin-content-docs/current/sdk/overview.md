@@ -30,26 +30,30 @@ cadena incluye el módulo IBC para la interoperabilidad entre cadenas (no hay ni
 canal IBC abierto en mainnet; la testnet tiene un canal `transfer` abierto hacia una
 cadena de prueba, comprobado el 27 de octubre de 2026).
 
-:::note Qué funciona hoy en las redes en vivo (la mainnet y la testnet ejecutan la v3.2.8)
+:::note Qué funciona hoy en las redes en vivo (la mainnet ejecuta la v3.2.9, la testnet la v3.2.10)
 **Funciona:** lecturas en todos los carriles, transacciones Native con firma
 híbrida, cuentas unificadas, transacciones EVM dentro de una
 [ventana de autorización](/sdk/guides/evm#evm-window) y lecturas de SVM.
-**Aún no disponible:** los precompilados EVM en mainnet (ninguno está activo allí; la
-testnet tiene tres activos, verificación PQC, estado de clave PQC y parámetros de
-consenso, y el par de IA y el puente cross-VM están inactivos en ambas), el espacio de nombres
-JSON-RPC `qor_`, las transacciones SVM, las llamadas cross-VM en mainnet
-(`MsgCrossVMCall` está desactivado por el circuit breaker), la subida e
-instanciación de QoreChain Native para cuentas ordinarias (en la testnet, la
-instanciación está abierta y la subida no), los flujos de autenticador /
-cuenta abstracta en mainnet (módulo desactivado allí, habilitado en la
-testnet), xQORE y la abstracción de gas. Cada guía repite la advertencia donde
-corresponde. Comprobado contra los endpoints en vivo el 27 de octubre de 2026; el 7 de noviembre de 2026 la lista de precompilados activos de la mainnet seguía vacía, mientras que la de la testnet también contenía el puente cross-VM `0x…0901` (activo con una lista de permitidos; el 7 de noviembre de 2026 se probó un `eth_call` de solo lectura).
+**Solo en la testnet:** las transacciones SVM (consulta
+[SVM en la testnet](/developer-guide/svm-testnet-v329)), las llamadas cross-VM, en las
+direcciones enumeradas en [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what),
+y el espacio de nombres JSON-RPC `qor_` en el endpoint EVM público.
+**No disponible en la mainnet:** los precompilados EVM (ninguno está activo allí), las transacciones
+SVM, las llamadas cross-VM, el espacio de nombres JSON-RPC `qor_` en el endpoint EVM
+público y los flujos de autenticador / cuenta abstracta (módulo desactivado allí,
+habilitado en la testnet).
+**También limitado:** el par de precompilados de IA está inactivo en ambas redes (la testnet tiene
+activos verificación PQC, estado de clave PQC, parámetros de consenso y el puente cross-VM `0x…0901`,
+el puente con una lista de permitidos), la subida e instanciación de QoreChain Native no están
+abiertas a las cuentas ordinarias (en la testnet, la instanciación está abierta y la subida no), y
+xQORE y la abstracción de gas no están disponibles. Cada guía repite la advertencia donde
+corresponde.
 
 El SDK publicado (0.14.0, 12 de noviembre de 2026) firma en la forma que verifican ambas
 redes (sign-bytes híbridos v2, resueltos a partir del estado de la cadena), y el
 formato de firma, las direcciones, los decimales, los memos y las comisiones no
 cambiaron en la v3.2.3, la v3.2.4, la v3.2.5 ni la v3.2.6 (la mainnet ejecutó la v3.2.7 desde el 12 de noviembre de 2026,
-altura 4,164,600, propuesta de gobernanza 16, después de la v3.2.6 el 4 de noviembre, y ejecuta la v3.2.8 desde el 18 de noviembre de 2026, altura 4,273,000, propuesta de gobernanza 17; la testnet desde el 27 de octubre, y desde el 6 de noviembre la testnet ejecutó la v3.2.7, desde el 12 de noviembre la v3.2.8 y desde el 20 de noviembre ejecuta la v3.2.9, que añaden mensajes para los que el SDK 0.14.0 tiene constructores; las reglas nuevas se aplican desde la v3.2.8 en ambas redes; los mensajes de la v3.2.7 están en la mainnet desde el 12 de noviembre de 2026). Incluye el lado cliente de las reglas
+altura 4,164,600, propuesta de gobernanza 16, después de la v3.2.6 el 4 de noviembre, ejecutó la v3.2.8 desde el 18 de noviembre de 2026, altura 4,273,000, propuesta de gobernanza 17, y ejecuta la v3.2.9 desde el 26 de noviembre de 2026, altura 4,420,000, propuesta de gobernanza 18; la testnet aplicó la v3.2.6 el 27 de octubre, la v3.2.7 el 6 de noviembre, la v3.2.8 el 12 de noviembre y la v3.2.9 el 20 de noviembre, y ejecuta la v3.2.10 desde el 24 de noviembre de 2026; el SDK 0.14.0 tiene constructores para las novedades de la v3.2.8, y las reglas nuevas de la v3.2.8 se aplican en ambas redes; los mensajes de la v3.2.7 están en la mainnet desde el 12 de noviembre de 2026). Incluye el lado cliente de las reglas
 poscuánticas posteriores (la prueba de posesión en el registro de claves, las ventanas
 EVM con alcance, los mensajes de consentimiento EIP-7702) y de la v3.2.4 (niveles
 de staking, el nonce del autenticador, interruptores de funciones del protocolo) y de la v3.2.5 (gas exacto para
@@ -88,10 +92,11 @@ ninguna otra Layer 1 tiene:
   deterministas, de modo que una wallet o dApp puede advertir (o bloquear)
   *antes* de firmar. Los precompilados de IA aún no están activos en mainnet ni en
   testnet. Consulta [AI pre-flight](/sdk/guides/ai-preflight).
-- **Llamadas unificadas entre VMs** — una cuenta, tres VMs, una transacción.
-  `createCrossVMClient` llama a un contrato en cualquier VM y `callAtomic`
-  agrupa varias llamadas entre VMs en una sola transacción atómica firmada una
-  única vez. Consulta [Llamadas cross-VM](/sdk/guides/cross-vm).
+- **Llamadas cross-VM desde una sola interfaz** (testnet; no disponible en la mainnet).
+  `createCrossVMClient` construye llamadas hacia otra VM y `callAtomic` agrupa varias
+  de ellas en una sola transacción firmada una única vez. No existen todas las direcciones, consulta
+  [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what) y la
+  [guía de Cross-VM](/sdk/guides/cross-vm).
 - **DX de firma híbrida** — registra la clave ML-DSA-87 de un firmante con una
   sola llamada idempotente
   (`ensurePqcRegistered` / `migrateToHybrid`), con una insignia React lista

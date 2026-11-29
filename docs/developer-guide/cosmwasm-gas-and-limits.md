@@ -9,8 +9,8 @@ sidebar_position: 6
 
 QoreChain Native contracts (QoreChain's name for its CosmWasm runtime) are priced by what they cost a validator to run. From release **v3.2.8** the price of a contract call depends on three things: whether the contract code is already loaded in memory for the current block, how busy the block is with contract work, and how much memory the call touches. Code uploads are bounded in size and shape.
 
-:::note Testnet first
-v3.2.8 has run on the **`qorechain-diana`** testnet since 12 November 2026. Mainnet (`qorechain-vladi`) applies it with a later governance upgrade, so the figures below describe the testnet today and the mainnet after that upgrade. Every command uses `--chain-id qorechain-diana`; substitute `qorechain-vladi` once mainnet has upgraded.
+:::note Where these rules apply
+v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and mainnet (`qorechain-vladi`) on 18 November 2026, and the releases the networks run today (v3.2.10 on the testnet, v3.2.9 on mainnet) come after it. The figures below were measured on the testnet. Every command uses `--chain-id qorechain-diana`. Code upload and instantiation stay closed on mainnet.
 :::
 
 ## Why it matters {#why}

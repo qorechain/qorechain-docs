@@ -10,7 +10,7 @@ sidebar_position: 3
 QoreChain supports **QoreChain Native** smart contracts. QoreChain Native is QoreChain's name for its **CosmWasm** runtime: developers write secure, sandboxed programs in Rust against the standard CosmWasm libraries (`cosmwasm-std`) and compile them to WebAssembly. QoreChain Native contracts run alongside EVM and SVM programs within the QoreChain triple-VM architecture.
 
 :::note
-The commands below use the **`qorechain-vladi`** mainnet (live since 7 June 2026), which runs node release **v3.2.8** since 18 November 2026 (governance proposal 17, height 4,273,000; v3.2.7 since 12 November 2026; v3.2.6 since 4 November 2026; v3.2.5 since 29 October 2026, v3.2.4 since 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.2.9 (since 20 November 2026; v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
+The commands below use the **`qorechain-vladi`** mainnet (live since 7 June 2026), which runs node release **v3.2.9** since 26 November 2026 (governance proposal 18, height 4,420,000; v3.2.8 since 18 November 2026; v3.2.7 since 12 November 2026; v3.2.6 since 4 November 2026; v3.2.5 since 29 October 2026, v3.2.4 since 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.2.10 (since 24 November 2026; v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
 :::
 
 :::caution Code upload and instantiation require explicit permission on mainnet; the testnet differs
@@ -220,10 +220,10 @@ pub fn query(
 
 ## Cross-VM Calls
 
-Cross-VM calls are sent as `MsgCrossVMCall` transactions through the `x/crossvm` module; see [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) for the message lifecycle. QoreChain Native contracts do not have a dedicated contract-side binding for initiating a cross-VM call (there is no custom `QoreChainMsg` message for contracts to emit), so a contract cannot call an EVM or SVM contract from inside its `execute` entry point. Since v3.2.3 a call into the caller's own lane is refused and a queued call that fails leaves no side effects behind.
+A QoreChain Native contract can call the **EVM** by dispatching a `MsgCrossVMCall` chain message with itself as the sender, synchronously (the default) or queued; see [QoreChain Native contract to EVM contract](/developer-guide/cross-vm-reference#wasm-to-evm). There is no dedicated contract-side binding for this (no custom `QoreChainMsg` message for contracts to emit). A QoreChain Native contract **cannot call into the SVM**. Since v3.2.3 a call into the caller's own lane is refused and a queued call that fails leaves no side effects behind. A contract that was itself reached through the `0x0901` bridge cannot call back into the EVM. For every direction, see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
-:::caution Cross-VM calls are currently switched off on mainnet
-`MsgCrossVMCall` is on mainnet's circuit-breaker list (`qorechaind query circuit disabled-list`), and the SVM lane is disabled on both networks, so the cross-VM path is not usable for ordinary transactions today.
+:::caution Cross-VM calls are switched off on mainnet
+`MsgCrossVMCall` is on mainnet's circuit-breaker list (`qorechaind query circuit disabled-list`) and the SVM lane is off there, so no cross-VM call can be made on mainnet (checked 29 November 2026). On the testnet the call message is enabled.
 :::
 
 ---
@@ -272,6 +272,6 @@ This calls the `migrate` entry point on the new code with the existing contract 
 
 ## Next Steps
 
-* [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) — Call EVM and SVM contracts from QoreChain Native
+* [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability#who-can-call-what) — Which cross-VM calls exist, including calls from QoreChain Native to the EVM
 * [SVM Development](/developer-guide/svm-development) — Deploy BPF programs on QoreChain
-* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the Solidity precompiles (none is active on mainnet; three are active on the testnet)
+* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the Solidity precompiles (none is active on mainnet; four are on the testnet's active list)

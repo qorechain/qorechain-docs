@@ -30,25 +30,30 @@ Conturile, soldurile și token-urile sunt partajate între runtime-uri, iar lan�
 include modulul IBC pentru interoperabilitate cross-chain (niciun canal IBC nu este
 deschis pe mainnet; testnet-ul are un canal `transfer` deschis către un lanț de test, verificat la 27 octombrie 2026).
 
-:::note Ce funcționează astăzi pe rețelele live (mainnet-ul și testnet-ul rulează v3.2.8)
+:::note Ce funcționează astăzi pe rețelele live (mainnet-ul rulează v3.2.9, testnet-ul v3.2.10)
 **Funcționează:** citiri pe fiecare bandă, tranzacții Native semnate hibrid,
 conturi unificate, tranzacții EVM în interiorul unei
 [ferestre de autorizare](/sdk/guides/evm#evm-window) și citiri SVM.
-**Încă indisponibile:** precompilele EVM pe mainnet (niciuna nu este activă acolo;
-testnet-ul are trei active, verificare PQC, starea cheii PQC și parametrii de consens,
-iar perechea AI și puntea cross-VM sunt inactive pe ambele), spațiul de nume JSON-RPC
-`qor_`, tranzacțiile SVM, apelurile cross-VM pe mainnet (`MsgCrossVMCall` este
-oprit de circuit breaker), încărcarea și instanțierea QoreChain Native pentru conturile
-obișnuite (pe testnet, instanțierea este deschisă, iar încărcarea nu), fluxurile de
-autentificator / cont abstract pe mainnet (modul oprit acolo, activat pe testnet), xQORE
-și abstractizarea gazului. Fiecare ghid repetă avertismentul acolo unde se aplică.
-Verificat față de endpoint-urile live la 27 octombrie 2026; pe 7 noiembrie 2026 lista precompilărilor active a mainnet-ului era în continuare goală, în timp ce lista testnet-ului conținea și puntea cross-VM `0x…0901` (activă cu o listă de permisiuni; un `eth_call` doar-citire a fost testat pe 7 noiembrie 2026).
+**Doar pe testnet:** tranzacțiile SVM (vezi
+[SVM pe testnet](/developer-guide/svm-testnet-v329)), apelurile cross-VM, în
+direcțiile enumerate în [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what),
+și spațiul de nume JSON-RPC `qor_` pe endpoint-ul EVM public.
+**Indisponibile pe mainnet:** precompilele EVM (niciuna nu este activă acolo), tranzacțiile
+SVM, apelurile cross-VM, spațiul de nume JSON-RPC `qor_` pe endpoint-ul EVM
+public și fluxurile de autentificator / cont abstract (modul oprit acolo,
+activat pe testnet).
+**De asemenea limitate:** perechea de precompile AI este inactivă pe ambele rețele (testnet-ul are
+active verificarea PQC, starea cheii PQC, parametrii de consens și puntea cross-VM `0x…0901`,
+puntea cu o listă de permisiuni), încărcarea și instanțierea QoreChain Native nu sunt
+deschise conturilor obișnuite (pe testnet, instanțierea este deschisă, iar încărcarea nu), iar
+xQORE și abstractizarea gazului nu sunt disponibile. Fiecare ghid repetă avertismentul acolo unde
+se aplică.
 
 SDK-ul publicat (0.14.0, 12 noiembrie 2026) semnează în forma pe care o verifică
 ambele rețele (sign-bytes hibrid v2, stabilit din starea lanțului), iar formatul
 de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au schimbat în
 v3.2.3, v3.2.4, v3.2.5 sau v3.2.6 (mainnet-ul a rulat v3.2.7 din 12 noiembrie 2026,
-înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, și rulează v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17; testnet-ul din 27 octombrie, iar din 6 noiembrie testnet-ul a rulat v3.2.7, din 12 noiembrie a rulat v3.2.8 și din 20 noiembrie rulează v3.2.9, care adaugă mesaje pentru care SDK 0.14.0 are constructori; regulile noi se aplică de la v3.2.8 pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
+înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, a rulat v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17, și rulează v3.2.9 din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18; testnet-ul a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie și v3.2.9 pe 20 noiembrie și rulează v3.2.10 din 24 noiembrie 2026; SDK 0.14.0 are constructori pentru adăugirile v3.2.8, iar regulile noi v3.2.8 se aplică pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
 (dovada de posesie la înregistrarea cheii, ferestre EVM cu domeniu restrâns,
 mesaje de consimțământ EIP-7702) și a lui v3.2.4 (niveluri de staking, nonce-ul
 autentificatorului, comutatoarele de funcționalități de protocol) și a lui v3.2.5 (gaz exact pentru
@@ -88,10 +93,11 @@ care niciun alt Layer 1 nu le are:
   un portofel sau un dApp poate avertiza (sau bloca) *înainte* de semnare.
   Precompilele AI nu sunt încă active pe mainnet sau testnet. Vezi
   [AI pre-flight](/sdk/guides/ai-preflight).
-- **Apeluri cross-VM unificate** — un cont, trei VM-uri, o singură tranzacție.
-  `createCrossVMClient` apelează un contract pe oricare VM, iar `callAtomic`
-  împachetează mai multe apeluri cross-VM într-o singură tranzacție atomică,
-  semnată o singură dată. Vezi [Apeluri cross-VM](/sdk/guides/cross-vm).
+- **Apeluri cross-VM dintr-o singură interfață** (testnet; indisponibile pe mainnet).
+  `createCrossVMClient` construiește apeluri către alt VM, iar `callAtomic` împachetează mai multe
+  dintre ele într-o singură tranzacție, semnată o singură dată. Nu există toate direcțiile, vezi
+  [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what) și
+  [ghidul Cross-VM](/sdk/guides/cross-vm).
 - **DX pentru semnare hibridă** — înregistrează cheia ML-DSA-87 a unui semnatar
   într-un singur apel idempotent (`ensurePqcRegistered` / `migrateToHybrid`),
   cu un badge React gata de utilizare. Vezi

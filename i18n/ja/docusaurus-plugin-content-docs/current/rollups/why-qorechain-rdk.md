@@ -11,7 +11,7 @@ sidebar_position: 2
 
 - **ポスト量子（post-quantum）** の決済レイヤー、
 - オンチェーン AI/RL アドバイザリープリミティブ（QCAI）、
-- クロス VM 呼び出しを備えた **トリプル VM** ランタイム。
+- **トリプル VM** ランタイム。クロス VM 呼び出しは[一部の方向](/developer-guide/cross-vm-interoperability#who-can-call-what)にあります（テストネットのみ。メインネットではありません）。
 
 :::caution 初期段階: ステータス列をお読みください
 どちらのネットワークにも、まだロールアップは作成されていません（2026年10月27日時点で確認）。下の表は、現時点で動作するものを示しています。リリース済みの 0.6.x クライアントが変更した点と、残る制限は [RDK 0.8.0：変更点と制限](/rollups/deploying-a-rollup#rdk-050-limits) にまとめてあります。汎用的な optimistic/zk ロールアップだけが必要なら、どのキットでも構いません。ここで説明する機能は、RDK が TypeScript、Python、Go、Rust、Java で上乗せするものです。
@@ -21,7 +21,7 @@ sidebar_position: 2
 | --- | --- | --- |
 | **決済レシート** | 🟡 初期段階 | アンカーは Main Chain のポスト量子方式である ML-DSA-87 で署名されます。アンカーはまだ存在しないため、現行の検証器（チェーンに対して検証します）は実際のアンカーに対して一度も実行されていません |
 | **QCAI Rollup Copilot** | 🟡 公開エンドポイントではまだ利用不可 | 現在、公開エンドポイントが公開していないオンチェーン AI/RL アドバイザリーサービス |
-| **マルチ VM のクロス VM 呼び出し** | 🟡 稼働中のネットワークではまだ利用不可 | メインネットでは有効化されておらずテストネットでは許可リスト付きで有効なクロス VM プリコンパイルがあり（0.6.0 以降のエンコーダーはチェーンのレイアウトと一致します）、QoreChain Native のアップロードは閉じられています |
+| **マルチ VM のクロス VM 呼び出し** | 🟡 メインネットでは利用不可 | メインネットでは有効化されておらずテストネットでは許可リスト付きで有効なクロス VM プリコンパイルがあり（0.6.0 以降のエンコーダーはチェーンのレイアウトと一致します）、QoreChain Native のアップロードは閉じられています |
 
 ---
 
@@ -68,7 +68,7 @@ CLI から: `qorollup advise my-rollup`。詳細は [QCAI Copilot](/rollups/qcai
 
 RDK には、EVM（Solidity）コントラクトから **QoreChain Native** コントラクトへの呼び出しを、`0x…0901` の固定プリコンパイル経由でエンコードするヘルパーが含まれています。このプリコンパイルは、メインネットでは **有効ではなく**、**テストネットでは有効**です（レビュー済みコントラクトの許可リスト付き。2026年11月7日にテスト）（[EVM プリコンパイル: ネットワークの状況](/developer-guide/evm-precompiles#network-status) を参照）。`0x…0901` に対する `eth_getCode` は `0x` を返し（プリコンパイルにはバイトコードがありません）、そこへのコントラクト呼び出しはメインネットでは何の効果もなく成功します。テストネットでは、許可リストにあるターゲットはそのコントラクトに到達し、それ以外は「is not allowlisted」で拒否されます。
 
-ヘルパー `encodeCrossVmCalldata`(0.6.0 以降)は、ノードがデコードするレイアウトである `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` 用のコールデータを作成します（0.5.0 以前は、セレクターの異なる 2 引数の形式をエンコードしており、プリコンパイルに届くことは決してあり得ませんでした）。同じ呼び出しは自分でエンコードすることもできます（ここでは viem を使用。`targetVM` の 1 は QoreChain Native で、サポートされる唯一のターゲットです）。
+ヘルパー `encodeCrossVmCalldata`(0.6.0 以降)は、ノードがデコードするレイアウトである `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` 用のコールデータを作成します（0.5.0 以前は、セレクターの異なる 2 引数の形式をエンコードしており、プリコンパイルに届くことは決してあり得ませんでした）。同じ呼び出しは自分でエンコードすることもできます（ここでは viem を使用。`targetVM` の 1 は QoreChain Native で、このツールが対象とするターゲットです）。
 
 ```ts
 import { encodeFunctionData, parseAbi, toHex } from "viem";
@@ -106,9 +106,9 @@ function callCosmWasm(string calldata contractAddr, bytes calldata msg_)
 }
 ```
 
-現時点では `ok` だけでは何も証明されません。プリコンパイルにコードがない間は、呼び出しは空のデータとともに成功を返し、何も実行しないため、ターゲットコントラクトへの効果を確認してください。
+メインネットでは `ok` だけでは何も証明されません。プリコンパイルが有効でない場所では、呼び出しは空のデータとともに成功を返し、何も実行しないため、ターゲットコントラクトへの効果を確認してください。
 
-スターターは `npm create qorechain-rollup my-app -- --template multivm-rollup` でスキャフォールドできます。（EVM↔QoreChain Native のみ。SVM のクロス呼び出しは別枠です。）
+スターターは `npm create qorechain-rollup my-app -- --template multivm-rollup` でスキャフォールドできます。（このテンプレートが対象とするのは EVM から QoreChain Native のみです。SVM への呼び出しやその他すべての方向については、[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。）
 
 ---
 

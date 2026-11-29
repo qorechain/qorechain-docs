@@ -244,7 +244,7 @@ Noutăți principale față de 1.0.9 / 0.2.6:
 - Ecrane de aprobare care arată fiecare mesaj, comisionul, limitele de cheltuire și expirarea, și refuză ceea ce QoreX nu poate afișa; **`signAndBroadcast`** pentru dApp-uri; **Site-uri conectate** cu Revocare (extensia); **fereastra de acces EVM** - vezi [Securitate și recuperare](/qorex/security-and-recovery) și [Extensia de browser](/qorex/browser-extension).
 - Remedieri: un cont alimentat putea dispărea momentan din „Conturile tale" (1.0.9); butonul hardware Înapoi de pe Android revine acum cu un ecran (1.1.1); fraza de recuperare este ascunsă serviciilor care nu sunt de accesibilitate pe Android 14 și versiunile ulterioare (1.1.6).
 
-QoreX funcționează pe mainnet `qorechain-vladi` (activ din 7 iunie 2026), care rulează chain **v3.2.8** din 18 noiembrie 2026 (v3.2.7 din 12 noiembrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Formatul de semnare, adresele, zecimalele și memo-urile nu se schimbă în aceste actualizări. QoreX 1.2.4 / 0.4.3 a adăugat gestionarea regulilor v3.2.8 (domeniul ferestrei EVM, limitele de gaz și prețul gazului din rețea), așa că ține QoreX actualizat.
+QoreX funcționează pe mainnet `qorechain-vladi` (activ din 7 iunie 2026), care rulează chain **v3.2.9** din 26 noiembrie 2026 (v3.2.8 din 18 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Formatul de semnare, adresele, zecimalele și memo-urile nu s-au schimbat în actualizările până la v3.2.8. QoreX 1.2.4 / 0.4.3 a adăugat gestionarea regulilor v3.2.8 (domeniul ferestrei EVM, limitele de gaz și prețul gazului din rețea), așa că ține QoreX actualizat.
 
 ## Pentru dezvoltatori {#developers}
 

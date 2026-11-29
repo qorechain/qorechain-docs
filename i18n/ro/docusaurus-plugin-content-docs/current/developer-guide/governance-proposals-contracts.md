@@ -175,7 +175,7 @@ Ar trebui să vezi adresa contractului tău `qor1...`, un istoric cu **o singur�
 }
 ```
 
-Numerele de mai sus sunt valorile citite la 22 noiembrie 2026; folosește-le pe cele citite live de tine, nu pe acestea. Propunerea 40 a omis `wasm_congestion_factor_micro`, un câmp pe care îl arată și răspunsul live; urmează răspunsul live și șablonul propunerii 40 și compară rezultatul cu tabelul din [Referința între VM-uri](/developer-guide/cross-vm-reference#params) după vot.
+Numerele de mai sus sunt valorile citite la 22 noiembrie 2026; folosește-le pe cele citite live de tine, nu pe acestea, inclusiv orice câmp pe care răspunsul live îl arată și acest șablon nu. Propunerea 40 a omis `wasm_congestion_factor_micro`, un câmp pe care îl arată și răspunsul live; urmează răspunsul live și șablonul propunerii 40 și compară rezultatul cu tabelul din [Referința între VM-uri](/developer-guide/cross-vm-reference#params) după vot.
 
 ### Fixările: ce înseamnă `code_id` și `history_len` {#pins}
 
@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Ar trebui să vezi `code_id` ca al tău și `admin` gol în primul răspuns, iar în al doilea ținta ta `cosmwasm:qor1...` cu fixarea ei (`code_id`, `history_len` de `"1"`). La 22 noiembrie 2026, lista avea patru ținte; a patra era `qday-receipts` la `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fixată pe codul 865.
+Ar trebui să vezi `code_id` ca al tău și `admin` gol în primul răspuns, iar în al doilea ținta ta `cosmwasm:qor1...` cu fixarea ei (`code_id`, `history_len` de `"1"`). La 22 noiembrie 2026, lista avea patru ținte (s-a schimbat de atunci: la 29 noiembrie 2026 conținea cinci intrări `cosmwasm:` și o intrare `svm:`, așa că citește-o în direct); a patra la 22 noiembrie era `qday-receipts` la `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fixată pe codul 865.
 
 ## Pasul 8: apeleaz-o dintr-un contract EVM {#call}
 

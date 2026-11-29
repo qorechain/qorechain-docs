@@ -10,7 +10,7 @@ sidebar_position: 5
 Diese Anleitung führt durch das Senden von QOR-Token, das Abfragen von Transaktionen und die Interaktion mit QoreChain über seine nativen, EVM- und SVM-Schnittstellen.
 
 :::note
-Die folgenden Befehle verwenden das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 aktiv und läuft seit dem 18. November 2026 auf Release v3.2.8 (das Testnet läuft seit dem 20. November 2026 auf v3.2.9, nach v3.2.8 ab dem 12. November) — ersetzen Sie beim Durchführen von Transaktionen auf dem Mainnet die Chain-ID und die Endpunkte durch die des Mainnets von der Seite **Verbindung zum Mainnet**.
+Die folgenden Befehle verwenden das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 aktiv und läuft seit dem 26. November 2026 auf Release v3.2.9 (das Testnet läuft seit dem 24. November 2026 auf v3.2.10, nach v3.2.9 ab dem 20. November) — ersetzen Sie beim Durchführen von Transaktionen auf dem Mainnet die Chain-ID und die Endpunkte durch die des Mainnets von der Seite **Verbindung zum Mainnet**.
 :::
 
 ## Ihr Guthaben prüfen
@@ -286,7 +286,7 @@ Das Fenster gilt nur für den EVM-Pfad. Transaktionen auf dem Cosmos-Pfad tragen
 
 ## Verwendung von SVM RPC
 
-Die SVM-Ausführungsumgebung von QoreChain stellt an Port `8899` eine Solana-kompatible RPC-Schnittstelle bereit. Die SVM-Transaktionsspur ist derzeit netzwerkweit deaktiviert, daher sind diese Lesemethoden der Teil, den Sie heute nutzen können.
+Die SVM-Ausführungsumgebung von QoreChain stellt an Port `8899` eine Solana-kompatible RPC-Schnittstelle bereit. Die SVM-Transaktionsspur ist im Mainnet geschlossen, daher sind diese Lesemethoden der Teil, den Sie dort nutzen können. Im Testnet ist die Lane offen; wie Sie Transaktionen senden, steht unter [SVM im Testnet](/developer-guide/svm-testnet-v329).
 
 ### Den aktuellen Slot abrufen
 

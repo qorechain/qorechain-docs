@@ -25,8 +25,8 @@ transaction), puis chaque transaction du chemin Native doit porter la signature 
 `isPqcRegistered` / `getPqcStatus` lisent si une adresse possède une clé PQC enregistrée.
 Avec le client composé issu de `createClient`, ils lisent via REST
 (`GET /qorechain/pqc/v1/account/{address}`, servi par chaque point d'accès public) ; avec un
-`QorClient` nu, ils utilisent la méthode JSON-RPC `qor_getPQCKeyStatus`, que **les points
-d'accès publics ne servent pas** (voir
+`QorClient` nu, ils utilisent la méthode JSON-RPC `qor_getPQCKeyStatus`, que **le point
+d'accès EVM public du mainnet ne sert pas** (voir
 [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace)) ; contre
 `*.qore.host`, passez donc le client composé. Les versions antérieures à la 0.9.0
 utilisaient toujours la méthode `qor_` et échouaient avec l'erreur JSON-RPC `-32601` ; lisez-y

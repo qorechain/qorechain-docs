@@ -12,13 +12,9 @@ Versiunea **v3.2.9** permite liniei de comandă Solana standard să comunice cu 
 Această pagină duce un dezvoltator de la o mașină goală până la un program implementat și apelat pe testnet: ce este nou, uneltele, construirea manuală a dovezii cheii, deschiderea și închiderea ferestrei, alimentarea unei chei de implementare, implementarea cu `solana` sau `anchor`, apelarea programului, citirea rezultatului și un tabel cu textele reale ale erorilor.
 
 :::note Doar testnet, verificat la 22 noiembrie 2026
-Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**, care rulează v3.2.9 din 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000). Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
+Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**. Acesta a primit v3.2.9 la 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000) și rulează v3.2.10 din 24 noiembrie 2026. Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, dar lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
 
 Apelurile de citire, oferta de comision, ruta nonce-ului și exemplul de dovadă a cheii de pe această pagină au fost rulate pe testnet-ul live la 22 noiembrie 2026. Fluxul complet (fereastră, alimentare, implementare, apel, upgrade, închidere) a fost rulat înainte de lansare pe o rețea locală de test, cu `solana-cli` 4.0.2 și `anchor-cli` 1.2.2 nemodificate. Vezi [Ce a fost verificat](#tested) pentru împărțirea exactă.
-:::
-
-:::caution Gateway-ul public nu retransmite încă tranzacții
-La 22 noiembrie 2026, `https://svm-testnet.qore.host` a răspuns la fiecare `sendTransaction` bine format cu `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. Citirile funcționează, ofertele de comision funcționează, scrierile sunt refuzate până când operatorii acelui gateway setează un cont de relayer. Pașii până la fereastră inclusiv nu au nevoie de gateway. Pentru pașii care trimit, vezi [Trimiterea fără gateway-ul public](#relay) și verifică din nou endpoint-ul înainte să începi: rulează comanda din [Pasul 1](#step-config) și apoi un `solana transfer`, ca în [Pasul 6](#step-fund).
 :::
 
 ## Ce este nou în v3.2.9 pentru SVM {#whats-new}
@@ -63,6 +59,7 @@ Reguli care decurg din design:
 * Ai nevoie de o **cheie post-cuantică înregistrată** înainte să poți deschide o fereastră.
 * **O cheie Solana autorizează un singur cont la un moment dat.** Deschiderea din nou a unei ferestre o înlocuiește pe cea veche și eliberează cheia ei.
 * **Schimbarea sau migrarea cheii tale post-cuantice încheie fereastra.**
+* **Apelurile din EVM au nevoie de un buget de punte.** Începând cu v3.2.10 pe testnet, un cont EVM care apelează un program SVM prin `0x0901` are nevoie de o fereastră SVM care admite programul și are un buget de punte, pe lângă o fereastră EVM. O fereastră deschisă fără buget de punte nu are niciunul. Vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm).
 * Pe lângă soldul nativ, limita de valoare numără și QOR-ul pe care semnătura ta îl controlează în altă parte: conturi derivate din al tău cu un seed, conturi de token pe care le poți închide, tabele de căutare și conturi de loader pentru care ești autoritatea. Cheltuite sau date altcuiva, ele se numără. O cheie de fereastră nu poate scoate niciodată adresa proprie a contului tău din starea portofelului.
 * Citirea `getBalance` sau `getAccountInfo` pentru cheia ferestrei arată soldul tău nativ cât timp fereastra este deschisă.
 
@@ -149,7 +146,7 @@ Ai nevoie de un terminal pe macOS sau Linux, de aproximativ 10 QOR de test și d
 | Anchor (opțional) | `anchor build`, `anchor deploy` | `anchor-cli` 1.2.2 |
 | Node.js 18 sau mai nou | Scriptul dovezii cheii și scriptul de apel | orice LTS curent |
 | `@solana/web3.js` 1.x | Apelează programul | 1.99 |
-| `qorechaind` v3.2.9 | Înregistrează cheia post-cuantică, deschide și închide fereastra | binarul de lansare, vezi mai jos |
+| `qorechaind` v3.2.9 sau ulterior | Înregistrează cheia post-cuantică, deschide și închide fereastra | binarul de lansare, vezi mai jos |
 
 Verifică ce ai:
 
@@ -160,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**Despre `qorechaind`.** Deschiderea unei ferestre este un mesaj Native care cere semnătura ta ML-DSA-87, iar comanda `tx pqc open-svm-window` face parte din v3.2.9. La 22 noiembrie 2026, manifestul de lansare al testnet-ului (`https://download.qore.host/testnet/latest.json`) încă enumera versiunea 3.2.8, deci bundle-ul v3.2.9 este cel numit în textul propunerii de guvernanță 39 (`GET https://api-testnet.qore.host/cosmos/gov/v1/proposals/39`). Binarul de lansare este construit pentru Linux; nu există un binar macOS împachetat. Un helper SDK pentru fereastră nu este încă publicat. Tot restul din acest ghid nu are nevoie de un nod.
+**Despre `qorechaind`.** Deschiderea unei ferestre este un mesaj Native care cere semnătura ta ML-DSA-87, iar comanda `tx pqc open-svm-window` face parte din v3.2.9 și versiunile ulterioare. Ia bundle-ul numit în manifestul de lansare al testnet-ului (`https://download.qore.host/testnet/latest.json`), care enumeră versiunea 3.2.10 (citit la 29 noiembrie 2026). Binarul de lansare este construit pentru Linux; nu există un binar macOS împachetat. Un helper SDK pentru fereastră nu este încă publicat. Tot restul din acest ghid nu are nevoie de un nod.
 
 Mai ai nevoie de un cont QoreChain cu QOR de test (ia-l de la [faucet](/dashboard/faucet)) și de o cheie post-cuantică înregistrată. Dacă nu ai făcut asta, urmează mai întâi [Înregistrarea cheii](/developer-guide/post-quantum-signing#pqc-key-registration). Comenzile de mai jos numesc cheia contului `mykey` și cheia lui post-cuantică `mykey-mldsa`.
 
@@ -367,7 +364,7 @@ qsol balance <DEPLOYER_PUBKEY>
 
 Prima linie arată soldul tău Native așa cum îl vede cheia ferestrei (în „SOL”, citește QOR). A doua trimite 5 QOR; indicatorul `--keypair` face din cheia ferestrei semnatarul pentru această singură comandă, iar `--allow-unfunded-recipient` este necesar pentru că cheia de implementare nu ține încă nimic. A treia ar trebui să arate `5 SOL`, adică 5 QOR. Transferul costă contul tău 5,045 QOR în total: cei 5 QOR plus comisionul de bază de 0,045 QOR, iar contoarele ferestrei (`used_txs` 1, `used_value` 5.045.000) o arată.
 
-Dacă este refuzat cu `this node relays no Solana transactions`, vezi [Trimiterea fără gateway-ul public](#relay).
+Pentru a trimite fără gateway-ul public, vezi [Trimiterea fără gateway-ul public](#relay).
 
 ### Pasul 7: Construiește un program mic {#step-build}
 
@@ -542,7 +539,7 @@ Pentru a deschide o fereastră nouă pentru aceeași cheie, rulează din nou Pas
 
 ## Trimiterea fără gateway-ul public {#relay}
 
-Gateway-ul public de la `svm-testnet.qore.host` a refuzat să retransmită la 22 noiembrie 2026 (vezi caseta de la începutul paginii). Există două moduri de a trimite până când retransmite.
+Există două moduri de a trimite o tranzacție Solana fără gateway-ul public.
 
 **O singură tranzacție prin linia de comandă.** Orice cont nativ care ține QOR și are o cheie post-cuantică înregistrată poate transporta o tranzacție Solana pe care ai semnat-o. Construiește și semnează mai întâi tranzacția Solana, de exemplu cu web3.js, și afișează-o în base64 (`tx.serialize().toString("base64")`). O tranzacție este valabilă aproximativ 3,5 minute de la blockhash-ul pe care îl folosește. Apoi:
 
@@ -559,7 +556,7 @@ Măsurat pe testnet: un transfer simplu relayat astfel a folosit 327.570 de gaz,
 
 Contul din `--from` este relayer-ul. El semnează transportorul și îi plătește gazul, iar plătitorul de comision Solana îl rambursează. Relayer-ul nu primește nicio autoritate asupra tranzacției Solana. Comisionul transportorului trebuie acoperit de ce plătește tranzacția Solana: 45.000 uqor pentru o semnătură. Este practic pentru un transfer sau un apel, nu pentru o implementare cu multe tranzacții de scriere. Această cale nu a fost rulată pe testnet-ul live pentru această pagină.
 
-**Propriul tău gateway.** Un nod care urmează testnet-ul și rulează binarul v3.2.9 servește JSON-RPC Solana pe portul 8899 și retransmite când secțiunea `[svm-rpc]` din `app.toml` numește un relayer: `relayer-key` (un cont alimentat din keyring-ul nodului sau mai multe, separate prin virgulă), `relayer-pqc-key` (cheile lor ML-DSA-87 din folderul `pqc` al nodului) și `relayer-keyring-backend`. Cu `relayer-key` gol, `sendTransaction` este refuzat, ca pe endpoint-ul public astăzi. Lasă `relayer-fee` gol: relayer-ul stabilește atunci prețul fiecărui transportor din ce plătește tranzacția Solana, deci nu pierde niciodată bani. Copiază întregul folder `lib/` din bundle-ul de lansare. Această configurare nu a fost rulată pentru această pagină; vezi [Rularea unui nod](/developer-guide/running-a-node) pentru nodul însuși.
+**Propriul tău gateway.** Un nod care urmează testnet-ul și rulează versiunea sa curentă (v3.2.10) servește JSON-RPC Solana pe portul 8899 și retransmite când secțiunea `[svm-rpc]` din `app.toml` numește un relayer: `relayer-key` (un cont alimentat din keyring-ul nodului sau mai multe, separate prin virgulă), `relayer-pqc-key` (cheile lor ML-DSA-87 din folderul `pqc` al nodului) și `relayer-keyring-backend`. Cu `relayer-key` gol, `sendTransaction` este refuzat. Lasă `relayer-fee` gol: relayer-ul stabilește atunci prețul fiecărui transportor din ce plătește tranzacția Solana, deci nu pierde niciodată bani. Copiază întregul folder `lib/` din bundle-ul de lansare. Această configurare nu a fost rulată pentru această pagină; vezi [Rularea unui nod](/developer-guide/running-a-node) pentru nodul însuși.
 
 ## Limite de luat în calcul {#limits}
 
@@ -578,7 +575,7 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 
 | Ce vezi | Ce înseamnă | Ce faci |
 | ------------ | ------------- | ---------- |
-| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (cod JSON-RPC `-32603`, live) | Gateway-ul nu are cont de relayer | Folosește [propriul gateway sau retransmiterea din linia de comandă](#relay) sau așteaptă operatorii |
+| `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` (cod JSON-RPC `-32603`) | Gateway-ul nu are setat niciun cont de relayer | Folosește [propriul gateway sau retransmiterea din linia de comandă](#relay) |
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (live, de la `solana`) | Cheia nu ține nimic. Citește SOL ca QOR | Deschide fereastra și alimentează cheia sau deschide fereastra și folosește cheia ferestrei ca semnatar |
 | Simularea `InsufficientFundsForFee`, log `fee payer ... has no account: insufficient fee` (live) | Aceeași cauză, văzută dintr-o simulare | Aceeași remediere |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (cod `-32602`, live) | Octeții nu sunt o tranzacție Solana semnată | Trimite tranzacția completă semnată, în base64 sau base58 |
@@ -616,14 +613,13 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 | Scriptul dovezii cheii din Pasul 4 față de exemplul publicat | ruta testnet-ului live, 22 noiembrie 2026 | semnătură identică cu tabelul |
 | Construirea programului cu `cargo build-sbf` (4.0.0, platform tools v1.53) | mașină locală, 22 noiembrie 2026 | `hello.so` de 18.896 de octeți |
 | Estimarea costului `solana program deploy` de la o cheie nealimentată | testnet live, 22 noiembrie 2026 | refuzat de client, cu cheltuială 0,133 QOR și comision 1,035 QOR |
-| `sendTransaction` pentru un transfer bine format | testnet live, 22 noiembrie 2026 | refuzat: `this node relays no Solana transactions` |
 | Actualizare websocket pe endpoint-ul public | testnet live, 22 noiembrie 2026 | HTTP 405 |
 | Deschidere fereastră, `solana transfer` de la cheia ferestrei, implementare, apel, upgrade, setare autoritate, extindere, închidere, `anchor deploy` și upgrade | rețea locală de test înainte de lansare, `solana-cli` 4.0.2, `anchor-cli` 1.2.2, `@solana/web3.js` 1.99 | reușit |
-| Aceiași pași pe testnet-ul live | nerulat: gateway-ul public nu a retransmis nimic la 22 noiembrie 2026, iar pentru această pagină nu s-a cheltuit QOR de test | nerulat |
+| Aceiași pași pe testnet-ul live | nerulat: pentru această pagină nu s-a cheltuit QOR de test | nerulat |
 
 ## Mainnet {#mainnet}
 
-Mainnet rulează o versiune fără nimic din toate acestea: lane-ul SVM este oprit acolo, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
+Mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, dar nimic din toate acestea nu poate fi folosit acolo: lane-ul SVM este oprit, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
 
 ## Vezi și {#see-also}
 
@@ -632,5 +628,5 @@ Mainnet rulează o versiune fără nimic din toate acestea: lane-ul SVM este opr
 * [JSON-RPC compatibil Solana](/api-reference/json-rpc-solana-compatible): lista metodelor.
 * [Semnarea post-cuantică](/developer-guide/post-quantum-signing): înregistrarea și folosirea cheii tale ML-DSA-87.
 * [Referință pentru fereastra de autorizare EVM](/developer-guide/evm-window-reference): aceeași idee pentru chei de tip Ethereum.
-* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability): apeluri între SVM, EVM și QoreChain Native.
+* [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability#who-can-call-what): ce apeluri cross-VM există, inclusiv apelurile către SVM.
 * [Istoricul versiunilor](/appendix/version-history#v329): ce a schimbat v3.2.9.

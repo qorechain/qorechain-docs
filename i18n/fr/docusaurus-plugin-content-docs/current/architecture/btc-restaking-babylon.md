@@ -139,7 +139,7 @@ Aucun des points de terminaison ni des commandes de cette section n'est servi ni
 
 ### JSON-RPC
 
-> **Pas encore servi :** aucune version publiée du nœud ne sert l'espace de noms JSON-RPC `qor_`, de sorte que cet appel renvoie `-32601` (méthode introuvable) sur chaque point de terminaison public aujourd'hui. Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, pas le mainnet :** le 29 novembre 2026, l'endpoint EVM public du testnet servait l'espace de noms `qor_`, et l'endpoint EVM public du mainnet renvoyait `-32601` (method not found). Voir [l'espace de noms `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 | Méthode                     | Paramètres         | Description                                                      |
 | --------------------------- | ------------------ | ---------------------------------------------------------------- |

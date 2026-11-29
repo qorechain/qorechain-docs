@@ -14,7 +14,7 @@ Das Abstract-Account-Modul ist zum Zeitpunkt der Erstellung **auf dem Mainnet `q
 :::
 
 :::note
-Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), das die Node-Version **v3.2.8** ausführt (angewendet bei Höhe 4.273.000 am 18. November 2026, Governance-Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet, Vorschlag 14, und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026). Ersetzen Sie für das Testnet, das v3.2.9 ausführt (seit dem 20. November 2026; v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026), `--chain-id qorechain-diana`.
+Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), das die Node-Version **v3.2.9** ausführt (angewendet bei Höhe 4.420.000 am 26. November 2026, Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet, Vorschlag 14, und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026). Ersetzen Sie für das Testnet, das v3.2.10 ausführt (seit dem 24. November 2026; v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026), `--chain-id qorechain-diana`.
 :::
 
 :::caution Jede Cosmos-Lane-Transaktion benötigt die hybride Post-Quantum-Mitsignatur
@@ -285,7 +285,7 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Einen Schlüssel in v3.2.8 verknüpfen: durchgespieltes Beispiel {#link-example-v328}
 
-Dieser Abschnitt führt eine vollständige Verknüpfung im **Testnet `qorechain-diana`** durch, das seit dem 20. November 2026 mit v3.2.9 läuft, nach v3.2.8 ab dem 12. November. Das Mainnet läuft ebenfalls mit v3.2.8 (seit dem 18. November 2026), aber sein Abstract-Account-Modul war bei der letzten Prüfung (27. Oktober 2026) abgeschaltet, daher galt nichts davon dort bei dieser Prüfung. Kurz gesagt: Der Schlüssel, den Sie verknüpfen, muss einen kurzen Text signieren, um zu zeigen, dass er der Verknüpfung zustimmt, ein Schlüssel, der Wert bewegen kann, braucht eine Ausgabenregel auf dem Konto, und wenn ein verknüpfter Schlüssel später ausgibt, wird eine fehlgeschlagene Ausgabe innerhalb einer erfolgreichen Transaktion gemeldet.
+Dieser Abschnitt führt eine vollständige Verknüpfung im **Testnet `qorechain-diana`** durch, das seit dem 24. November 2026 mit v3.2.10 läuft (die Anleitung stammt von v3.2.8, das das Testnet ab dem 12. November ausführte). Das Mainnet läuft mit v3.2.9 (seit dem 26. November 2026; v3.2.8 ab dem 18. November), aber sein Abstract-Account-Modul war bei der letzten Prüfung (27. Oktober 2026) abgeschaltet, daher galt nichts davon dort bei dieser Prüfung. Kurz gesagt: Der Schlüssel, den Sie verknüpfen, muss einen kurzen Text signieren, um zu zeigen, dass er der Verknüpfung zustimmt, ein Schlüssel, der Wert bewegen kann, braucht eine Ausgabenregel auf dem Konto, und wenn ein verknüpfter Schlüssel später ausgibt, wird eine fehlgeschlagene Ausgabe innerhalb einer erfolgreichen Transaktion gemeldet.
 
 Warum das wichtig ist: Ab v3.2.8 wirkt der Inhaber des Schlüssels an der Verknüpfung mit, sodass ein Schlüssel nur von jemandem verknüpft werden kann, der ihn tatsächlich hält, und ein Schlüssel, der Wert bewegen kann, immer durch ein Limit auf dem Konto begrenzt ist.
 
@@ -489,7 +489,7 @@ Auf dem Mainnet ist die Kontoliste leer. Das Testnet listet einige Konten auf (v
 
 ### JSON-RPC
 
-> **Noch nicht bereitgestellt:** Kein veröffentlichter Node-Build stellt den JSON-RPC-Namespace `qor_` bereit, daher liefert `qor_getAbstractAccount` heute auf jedem öffentlichen Endpunkt `-32601` (Methode nicht gefunden). Verwenden Sie die REST-Routen oben oder die CLI. Siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace).
+> **Testnet, nicht Mainnet:** Am 29. November 2026 stellte der öffentliche Testnet-EVM-Endpunkt den Namespace `qor_` bereit, einschließlich `qor_getAbstractAccount`, und der öffentliche Mainnet-EVM-Endpunkt lieferte `-32601` (Methode nicht gefunden). Verwenden Sie für das Mainnet die REST-Routen oben oder die CLI. Siehe [den `qor_`-Namespace](/api-reference/json-rpc-qor_-namespace).
 
 ### Beispiel einer Kontoantwort
 

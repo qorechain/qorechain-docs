@@ -109,7 +109,7 @@ sidebar_position: 34
 - **異なる動作。** `eth_getProof` は動作しますが、Merkle-Patricia 証明ではなくチェーンの IAVL 証明を返します。`eth_getLogs` は 1 回のクエリで最大 10,000 ブロックまでです。`eth_subscribe` は WebSocket 経由でのみ動作します。ノードはアカウントを保持しないため、`eth_accounts`、`eth_sign`、`eth_sendTransaction` は拒否されます。ローカルで署名して `eth_sendRawTransaction` を使ってください。`txpool_content` は公開エンドポイントでは拒否され、`txpool_status` は動作します。`web3_clientVersion` はノードを検出する信頼できる方法ではありません。
 - **残高。** `eth_getBalance` は、uqor 単位の銀行残高に 10^12 を掛けたものに、uqor 未満の端数を加えた値を返します。
 - **プリコンパイル。** Ethereum の標準プリコンパイルは通常どおり応答します。`pqcVerify`（`0x0A01`）と `pqcKeyStatus`（`0x0A02`）は**テストネットでのみ有効**で、メインネットで有効なものはなく、有効化にはガバナンスの決定が必要で、日付は未定です。テストネットには `0x0C01`（`rlConsensusParams`）も一覧されています。有効でないプリコンパイルへの呼び出しは、リバートせず空のデータを返すため、頼る前に `/cosmos/evm/vm/v1/params` の `active_static_precompiles` を読み取ってください。[EVM プリコンパイル](/developer-guide/evm-precompiles#network-status)を参照してください。
-- **ツール。** QoreChain はまだ `viem/chains` に含まれていません。`@qorechain/evm` からチェーンをインポートしてください。Sourcify にはまだチェーン ID 9800 も 9801 も掲載されていません。SVM レーンは開かれていません。
+- **ツール。** QoreChain はまだ `viem/chains` に含まれていません。`@qorechain/evm` からチェーンをインポートしてください。Sourcify にはまだチェーン ID 9800 も 9801 も掲載されていません。SVM レーンはメインネットでは閉鎖され、テストネットでは開放されています。
 
 ## 使い方 {#how-to-use}
 

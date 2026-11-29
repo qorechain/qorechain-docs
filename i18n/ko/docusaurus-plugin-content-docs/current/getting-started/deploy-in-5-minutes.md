@@ -144,7 +144,7 @@ qorechaind tx pqc cosign window.json --from deployer --pqc-key deployer-mldsa \
 ## 테스트넷에서 다른 점 {#diana-notes}
 
 - **CosmWasm**은 테스트넷에서 거버넌스가 승인한 코드만 받아들이므로, 직접 만든 컨트랙트를 업로드할 수 없습니다. 열려 있는 경로는 Solidity입니다.
-- **SVM**은 사용할 수 없습니다.
+- **SVM** 트랜잭션은 테스트넷에서 열려 있지만 이 가이드에서는 다루지 않습니다. [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참조하세요.
 - 메인넷도 체인 ID 9801과 `https://evm.qore.host`로 같은 방식으로 동작하지만, 테스트넷에서 먼저 시작하세요.
 
 ## 자주 발생하는 오류 {#errors}

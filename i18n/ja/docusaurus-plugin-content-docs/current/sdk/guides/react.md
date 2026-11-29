@@ -31,7 +31,7 @@ npm i @qorechain/react @qorechain/sdk react react-dom
 プロバイダーの合成クライアントとともに
 `getPqcStatus` を通じてステータスを読み取ります。これは SDK 0.9.0 以降 REST
 （`/qorechain/pqc/v1/account/{address}`）経由で読み取るため、`*.qore.host` に対して動作します
-（キット 0.8.x は `qor_getPQCKeyStatus` を読み取っていましたが、公開エンドポイントはこれを提供しておらず、
+（キット 0.8.x は `qor_getPQCKeyStatus` を読み取っていましたが、当時の公開エンドポイントはこれを提供しておらず、
 そこで鍵を確認できませんでした）。残高の読み取り（`useBalance`）と
 ウォレット接続は動作します。
 :::

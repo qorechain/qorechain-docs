@@ -43,8 +43,9 @@ npx create-qorechain-dapp my-dapp --template evm-solidity --yes --no-install
 스테이크)은 예시일 뿐입니다. 브로드캐스트하기 전에 [프리셋 프로필](/rollups/preset-profiles)과
 라이브 모듈 파라미터에서 실제 프로필 이름과 스테이크를 가져오세요.
 
-`fullstack-web` 템플릿은 `client.qor`를 통해 토크노믹스 개요를 읽는데, 이는 공개 엔드포인트가
-제공하지 않는 `qor_` JSON-RPC 호출이므로 메인넷과 테스트넷에서는 해당 패널에 오류가 표시되며,
+`fullstack-web` 템플릿은 `client.qor`를 통해 토크노믹스 개요를 읽는데, 이는 공개 메인넷 EVM 엔드포인트가
+제공하지 않는 `qor_` JSON-RPC 호출이므로 메인넷에서는 해당 패널에 오류가 표시됩니다
+(테스트넷 엔드포인트는 이 네임스페이스를 제공합니다. 그곳에서 패널을 다시 테스트하지는 않았습니다).
 잔액 조회는 동작합니다. 공개 네트워크용으로는 `client.rest.getBurnStats()` 같은 REST 조회로
 전환하세요.
 

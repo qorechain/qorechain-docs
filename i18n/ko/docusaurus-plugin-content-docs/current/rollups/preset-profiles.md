@@ -38,7 +38,7 @@ qorechaind tx rdk create-rollup [rollup-id] [profile] [stake-amount]
 RDK v0.4.2부터 Wasm VM 옵션(QoreChain Native 컨트랙트를 실행하는 런타임)의 이름은 **`native`** — QoreChain Native 입니다. `cosmwasm`은 여전히 허용되는 레거시 별칭이며, 두 값 모두 와이어 상에서는 `cosmwasm`으로 매핑되므로 체인, 익스플로러, Dashboard는 변경되지 않습니다.
 
 :::note
-프리셋별 구성은 v3.2.3 소스의 체인 프로필 표를 기준으로 검증되었으며, 이 표는 v3.2.4 소스와 v3.2.6 소스(테스트넷)에서도 바뀌지 않았습니다(2026년 10월 27일 확인). 메인넷은 2026년 11월 4일부터 v3.2.6을, 11월 12일부터 v3.2.7을 실행하고 테스트넷은 이후 v3.2.7로, 이어서 v3.2.8로 옮겼으므로, 프로필 표는 그 소스들에 대해 다시 읽지 않았습니다). 이 표에서 `create-rollup`은 프로필의 프리셋을 자동으로 적용합니다: **`defi` = zk + EVM, `gaming` = based + custom VM, `nft` = optimistic + QoreChain Native (Wasm), `enterprise` = based + EVM, `custom` = optimistic + EVM (기본값)**. `custom` 프리셋은 모든 필드를 열어 두며, 표시된 값은 그 시작 기본값일 뿐입니다.
+프리셋별 구성은 v3.2.3 소스의 체인 프로필 표를 기준으로 검증되었으며, 이 표는 v3.2.4 소스와 v3.2.6 소스(테스트넷)에서도 바뀌지 않았습니다(2026년 10월 27일 확인). 메인넷은 2026년 11월 4일부터 v3.2.6을, 11월 12일부터 v3.2.7을 실행하고 이후 두 네트워크 모두 이후 릴리스로 옮겼으므로, 프로필 표는 그 소스들에 대해 다시 읽지 않았습니다. 이 표에서 `create-rollup`은 프로필의 프리셋을 자동으로 적용합니다: **`defi` = zk + EVM, `gaming` = based + custom VM, `nft` = optimistic + QoreChain Native (Wasm), `enterprise` = based + EVM, `custom` = optimistic + EVM (기본값)**. `custom` 프리셋은 모든 필드를 열어 두며, 표시된 값은 그 시작 기본값일 뿐입니다.
 :::
 
 네 가지 도메인 프리셋은 합리적인 출발점으로, **`custom`** 프로필은 완전히 열린 옵션으로 생각하세요. 번들된 정확한 파라미터는 릴리스 간에 변경될 수 있으므로, 신뢰할 수 있는 값은 아래의 `rdk config` 조회로 확인한 뒤, 가장 가까운 프리셋에서 시작하여 다듬어 나가세요.
@@ -60,7 +60,7 @@ RDK v0.4.2부터 Wasm VM 옵션(QoreChain Native 컨트랙트를 실행하는 �
 
 ## 프로필 선택하기 {#getting-a-recommendation}
 
-`suggest-profile` 쿼리와 RDK의 `suggestProfile()` 헬퍼는 일반 언어로 된 설명으로부터 프리셋을 추천하도록 만들어졌습니다. 이들은 공개 엔드포인트가 제공하지 않는 `qor_suggestRollupProfile` JSON-RPC 메서드에 의존하므로, 현재 `suggestProfile()`은 **폴백**으로 항상 `defi`를 반환하고, `qorechaind query rdk suggest-profile`은 해당 RPC를 안내하는 문구만 출력합니다. 대신 위의 표에서 프로필을 고르고, 자신의 요구 사항(정산 보장, 시퀀서 신뢰 모델, 데이터 가용성 요구, VM)에 비추어 검토하세요.
+`suggest-profile` 쿼리와 RDK의 `suggestProfile()` 헬퍼는 일반 언어로 된 설명으로부터 프리셋을 추천하도록 만들어졌습니다. 이들은 `qor_suggestRollupProfile` JSON-RPC 메서드에 의존합니다. 공개 메인넷 EVM 엔드포인트는 `qor_` 네임스페이스를 제공하지 않습니다(2026년 11월 29일에 테스트넷은 이를 제공했으며, 이 페이지를 위해 헬퍼를 테스트넷에서 테스트하지는 않았습니다). `suggestProfile()`이 응답을 받지 못하면 **폴백**으로 `defi`를 반환하고, `qorechaind query rdk suggest-profile`은 해당 RPC를 안내하는 문구만 출력합니다. 대신 위의 표에서 프로필을 고르고, 자신의 요구 사항(정산 보장, 시퀀서 신뢰 모델, 데이터 가용성 요구, VM)에 비추어 검토하세요.
 
 ---
 

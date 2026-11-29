@@ -68,7 +68,7 @@ QoreChain suit un modèle **open-core** :
 
 Les deux compilations produisent un binaire portant le même nom `qorechaind` et exposent les mêmes commandes CLI. La différence réside dans le comportement à l'exécution de la logique des keepers derrière ces interfaces.
 
-Le tag `v3.2.6` de [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) est le dernier tag public de la source open-core ; le mainnet exécute la v3.2.8 depuis le 18 novembre 2026 (et le testnet depuis le 12 novembre 2026), et il n'existe pas encore de tag public `v3.2.7` ni `v3.2.8`. La compilation publique utilise des keepers factices (stub) et ne peut pas reproduire l'état de consensus ; un nœud doit donc utiliser le bundle de release nommé dans le manifeste (`latest.json` sur [download.qore.host](https://download.qore.host/mainnet/latest.json)), et non un binaire compilé à partir de ce tag.
+Le tag `v3.2.8` de [github.com/qorechain/qorechain-core](https://github.com/qorechain/qorechain-core) est le dernier tag public de la source open-core. Les réseaux exécutent des versions plus récentes : le mainnet la v3.2.9 depuis le 26 novembre 2026 et le testnet la v3.2.10 depuis le 24 novembre 2026. La compilation publique utilise des keepers factices (stub) et ne peut pas reproduire l'état de consensus ; un nœud doit donc utiliser le bundle de release nommé dans le manifeste (`latest.json` sur [download.qore.host](https://download.qore.host/mainnet/latest.json)), et non un binaire compilé à partir de ce tag.
 
 ## Compilation communautaire
 
@@ -112,7 +112,7 @@ Après une compilation réussie, vérifiez le binaire :
 ./qorechaind init test-node --chain-id qorechain-diana
 ```
 
-La commande `init` doit créer un fichier genesis et une configuration de nœud dans `~/.qorechaind/` sans erreur. L'exemple ci-dessus initialise le nœud sur le testnet **`qorechain-diana`** — pour le mainnet, remplacez par `--chain-id qorechain-vladi`, le réseau en production (version du nœud **v3.2.4** au moment de la rédaction ; le testnet exécute la **v3.2.6**).
+La commande `init` doit créer un fichier genesis et une configuration de nœud dans `~/.qorechaind/` sans erreur. L'exemple ci-dessus initialise le nœud sur le testnet **`qorechain-diana`** — pour le mainnet, remplacez par `--chain-id qorechain-vladi`, le réseau en production (version du nœud **v3.2.9** depuis le 26 novembre 2026 ; le testnet exécute la **v3.2.10**).
 
 ## Compilation Docker
 

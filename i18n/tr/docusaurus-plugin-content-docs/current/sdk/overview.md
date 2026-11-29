@@ -30,23 +30,29 @@ Hesaplar, bakiyeler ve token'lar çalışma ortamları arasında paylaşılır v
 zincir, zincirler arası birlikte çalışabilirlik için IBC modülünü içerir
 (mainnet üzerinde açık bir IBC kanalı yoktur; testnet'te test zincirine giden açık bir `transfer` kanalı vardır, 27 Ekim 2026'da kontrol edildi).
 
-:::note Canlı ağlarda bugün çalışanlar (mainnet ve testnet v3.2.8 çalıştırır)
+:::note Canlı ağlarda bugün çalışanlar (mainnet v3.2.9, testnet v3.2.10 çalıştırır)
 **Çalışır:** her şeritte okumalar, hibrit imzalı Native işlemler, birleşik
 hesaplar, bir [yetkilendirme penceresi](/sdk/guides/evm#evm-window) içindeki EVM
 işlemleri ve SVM okumaları.
-**Henüz kullanılamaz:** mainnet'te EVM ön derlemeleri (hiçbiri etkin değil; testnet'te
-üçü etkindir: PQC verify, PQC key status ve consensus parametreleri; AI çifti ve
-cross-VM köprüsü her iki ağda da etkin değildir), `qor_` JSON-RPC ad
-alanı, SVM işlemleri, mainnet'te VM'ler arası çağrılar (`MsgCrossVMCall`
-devre kesici tarafından kapatılmıştır), sıradan hesaplar için QoreChain Native yükleme ve
-örnekleme (testnet'te instantiate açıktır, yükleme değildir), mainnet'te authenticator /
-soyut hesap akışları (modül orada kapalı, testnet'te açık), xQORE ve gaz
-soyutlaması. Her kılavuz, geçerli olduğu yerde bu uyarıyı yineler. 27 Ekim 2026'da canlı uç noktalara karşı kontrol edildi; 7 Kasım 2026'da mainnet'in etkin ön derleme listesi hâlâ boştu, testnet'in listesi ise ayrıca VM'ler arası köprü `0x…0901` adresini de içeriyordu (bir izin listesiyle etkin; 7 Kasım 2026'da salt okunur bir `eth_call` test edildi).
+**Yalnızca testnet'te:** SVM işlemleri (bkz.
+[Test Ağında SVM](/developer-guide/svm-testnet-v329)),
+[Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what) bölümünde
+listelenen yönlerde VM'ler arası çağrılar ve herkese açık EVM uç noktasında `qor_`
+JSON-RPC ad alanı.
+**Mainnet'te kullanılamaz:** EVM ön derlemeleri (orada hiçbiri etkin değil), SVM
+işlemleri, VM'ler arası çağrılar, herkese açık EVM uç noktasında `qor_` JSON-RPC ad
+alanı ve authenticator / soyut hesap akışları (modül orada kapalı, testnet'te açık).
+**Ayrıca sınırlı:** AI ön derleme çifti her iki ağda da etkin değildir (testnet'te PQC
+verify, PQC key status, consensus parametreleri ve VM'ler arası köprü `0x…0901`
+etkindir; köprü bir izin listesiyle), QoreChain Native yükleme ve örnekleme sıradan
+hesaplara açık değildir (testnet'te instantiate açıktır, yükleme değildir) ve xQORE ile
+gaz soyutlaması kullanılamaz. Her kılavuz, geçerli olduğu yerde bu uyarıyı
+yineler.
 
 Yayımlanan SDK (0.14.0, 12 Kasım 2026), her iki ağın doğruladığı biçimde imzalar
 (v2 hibrit sign-bytes, zincir durumundan çözümlenir); imzalama biçimi, adresler,
 ondalık basamaklar, memo'lar ve ücretler v3.2.3, v3.2.4, v3.2.5 veya v3.2.6'da değişmedi (mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı,
-yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, ve 18 Kasım 2026'dan beri v3.2.8 çalıştırır, yükseklik 4.273.000, yönetişim önerisi 17; testnet 27 Ekim'den beri; testnet 6 Kasım'dan beri v3.2.7, 12 Kasım'dan beri v3.2.8 ve 20 Kasım'dan beri v3.2.9 çalıştırır ve bu sürümler, SDK 0.14.0'ın oluşturucularına sahip olduğu mesajlar ekler; yeni kurallar v3.2.8'den itibaren her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
+yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, ve 26 Kasım 2026'dan beri v3.2.9 çalıştırır, yükseklik 4.420.000, yönetişim önerisi 18; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da uyguladı ve 24 Kasım 2026'dan beri v3.2.10 çalıştırır; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
 kuantum sonrası kuralların istemci tarafını (anahtar kaydında sahiplik
 kanıtı, kapsamlı EVM pencereleri, EIP-7702 onay mesajları) ve v3.2.4'ün istemci tarafını (staking
 katmanları, authenticator nonce'u, protokol özelliği anahtarları) ve v3.2.5'in (hibrit işlemler için kesin gas,
@@ -85,11 +91,12 @@ protokol özellikleri üzerine inşa edilmiştir:
   böylece bir cüzdan veya dApp, imzalamadan *önce* uyarabilir (veya
   engelleyebilir). AI precompile'ları mainnet veya testnet üzerinde henüz etkin
   değildir. Bkz. [AI ön kontrolü](/sdk/guides/ai-preflight).
-- **Birleşik VM'ler arası çağrılar** — tek hesap, üç VM, tek işlem.
-  `createCrossVMClient` herhangi bir VM üzerindeki bir sözleşmeyi çağırır ve
-  `callAtomic`, birden fazla VM'ler arası çağrıyı tek seferde imzalanan tek
-  bir atomik işlemde paketler. Bkz.
-  [VM'ler arası çağrılar](/sdk/guides/cross-vm).
+- **Tek bir arayüzden VM'ler arası çağrılar** (testnet; mainnet'te kullanılamaz).
+  `createCrossVMClient` başka bir VM'ye yönelik çağrılar oluşturur ve `callAtomic`
+  bunların birkaçını tek seferde imzalanan tek bir işlemde paketler. Her yön mevcut
+  değildir; bkz.
+  [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what) ve
+  [VM'ler arası çağrılar kılavuzu](/sdk/guides/cross-vm).
 - **Hibrit imzalama geliştirici deneyimi (DX)** — bir imzalayıcının ML-DSA-87
   anahtarını tek bir idempotent çağrıyla (`ensurePqcRegistered` /
   `migrateToHybrid`) kaydedin; hazır bir React rozetiyle birlikte.

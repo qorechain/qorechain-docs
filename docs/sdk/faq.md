@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Is mainnet live?
 
 Yes. Mainnet is **live** (chain id `qorechain-vladi`, live since 7 June 2026) and
-runs chain version v3.2.8 (applied at height 4,273,000 on 18 November 2026, governance proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet has run v3.2.6 since 27 October 2026, v3.2.7 from 6 November and v3.2.8 since 12 November 2026 (height 9,929,500). The testnet preset
+runs chain version v3.2.9 (applied at height 4,420,000 on 26 November 2026, governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet runs v3.2.10 since 24 November 2026 (height 10,654,800; v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November and v3.2.9 from 20 November). The testnet preset
 (`qorechain-diana`) also remains available. From SDK 0.12.0 both presets default to
 the public endpoints; select the network with `createClient({ network: "mainnet" })`
 and override `endpoints` only for your own node. See
@@ -55,7 +55,7 @@ npm i @qorechain/svm @solana/web3.js
 ## A precompile call throws "returned no data" / "feature not present"
 
 The QoreChain EVM precompiles are compiled into the node but are **not active
-on mainnet**, and only three are active on the testnet: they answer only where
+on mainnet**, and only some are active on the testnet: they answer only where
 their addresses are listed in the EVM module's `active_static_precompiles`
 parameter. That list is empty on mainnet; on the testnet it holds the PQC verify
 (`0x…0A01`), PQC key status (`0x…0A02`) and consensus-parameters (`0x…0C01`)
@@ -70,8 +70,8 @@ per call.
 ## My `client.qor` call fails with -32601
 
 `client.qor` calls the `qor_` JSON-RPC namespace, which the public mainnet EVM
-endpoint does not serve (mainnet runs v3.2.8; `rpc_modules` there lists only `eth`,
-`net`, `rpc`, `txpool` and `web3`). The testnet endpoint serves it from v3.2.9. Use a REST route instead, for example
+endpoint does not serve (on 29 November 2026 it returned `-32601` for all 26 `qor_`
+methods, while the testnet endpoint served all 26). Use a REST route instead, for example
 `GET /qorechain/pqc/v1/account/{address}` (PQC key status) or
 `GET /qorechain/burn/v1/stats`, through `client.rest.get(...)`. See
 [the `qor_` namespace](/api-reference/json-rpc-qor_-namespace).
@@ -150,8 +150,8 @@ eth-native).
 ## Which chain versions does the SDK work with?
 
 SDK **0.12.0** is the client release for chain **v3.2.5** (mainnet since 29 October
-2026 at height 3,906,833; the testnet since 26 October). Mainnet runs v3.2.8
-(since 18 November) and the testnet v3.2.8 (since 12 November; v3.2.7 from 6 November, v3.2.6 from 27 October); the signing format did not
+2026 at height 3,906,833; the testnet since 26 October). Mainnet runs v3.2.9
+(since 26 November; v3.2.8 from 18 November) and the testnet v3.2.10 (since 24 November; v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October); the signing format did not
 change up to v3.2.7, and 0.12.0 was not re-checked against v3.2.8 (0.14.0 is the client for v3.2.8). 0.12.0 has no builders for the v3.2.7 additions (PQC multisig registration, the textual sign mode, the APR, cluster identity and verification key messages), which are on mainnet since 12 November 2026, and its signing path was not re-checked against v3.2.7; use the CLI for those. It adds the exact gas rule for hybrid transactions,
 the ML-KEM key registry builders and read, the abstract-account reads and the checked
 governance parameter builders (see [What 0.12.0 adds](/sdk/install#whats-new-0120)),
@@ -164,8 +164,8 @@ SDK **0.8.1 or later** also transacts on both networks (the v2 hybrid sign-bytes
 form, registration, hybrid sends and the EVM window work unchanged), but it has none
 of those builders: use the CLI for them (see
 [Versions before 0.9.0](/sdk/install#before-090)). The signing format did not change
-in v3.2.4, v3.2.5 or v3.2.6. Mainnet and the testnet both run v3.2.8 (the testnet applied v3.2.5 on 26 October 2026,
-v3.2.6 on 27 October, v3.2.7 on 6 November and v3.2.8 on 12 November; mainnet applied v3.2.5 on 29 October, v3.2.6 on 4 November, v3.2.7 on 12 November and v3.2.8 on 18 November). SDK 0.10.0 and 0.9.0 keep working on them but have no builders for the
+in v3.2.4, v3.2.5 or v3.2.6. Mainnet runs v3.2.9 and the testnet v3.2.10 (the testnet applied v3.2.5 on 26 October 2026,
+v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November and v3.2.10 on 24 November; mainnet applied v3.2.5 on 29 October, v3.2.6 on 4 November, v3.2.7 on 12 November, v3.2.8 on 18 November and v3.2.9 on 26 November). SDK 0.10.0 and 0.9.0 kept working through the upgrades up to v3.2.8 but have no builders for the
 v3.2.5 additions (the ML-KEM key registry, the exact gas rule); with those releases use the CLI, or upgrade to 0.14.0. 0.12.0 was built and checked against v3.2.5.
 
 ## My PQC key registration was refused but the fee was taken

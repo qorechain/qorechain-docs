@@ -63,7 +63,7 @@ Referință alfabetică a termenilor, abrevierilor și acronimelor folosite în 
 
 **QCAI** — QoreChain Artificial Intelligence. Termenul umbrelă pentru subsistemul AI al QoreChain, incluzând motorul euristic on-chain (modulul `x/ai`) și sidecar-ul QCAI off-chain care oferă capabilități avansate de inferență.
 
-**QoreChain Native** — Numele dat de QoreChain runtime-ului său de contracte inteligente CosmWasm: contractele sunt scrise în Rust, pe baza bibliotecilor CosmWasm standard, și compilate în WebAssembly. Este unul dintre cele trei runtime-uri (EVM, QoreChain Native, SVM). Încărcarea și instanțierea obișnuită a contractelor sunt în prezent închise pe ambele rețele (vezi [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development)).
+**QoreChain Native** — Numele dat de QoreChain runtime-ului său de contracte inteligente CosmWasm: contractele sunt scrise în Rust, pe baza bibliotecilor CosmWasm standard, și compilate în WebAssembly. Este unul dintre cele trei runtime-uri (EVM, QoreChain Native, SVM). Încărcarea contractelor este închisă pentru conturile obișnuite pe ambele rețele (pe testnet trece prin guvernanță); instanțierea este închisă pe mainnet și deschisă pe testnet (vezi [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development)).
 
 **QCB** — QoreChain Bridge. Protocolul de bridge nativ al QoreChain pentru conectarea la lanțuri non-IBC (de ex., Ethereum, Bitcoin, Solana, Avalanche). QCB folosește un prag de atestare al validatorilor (7 din 10 semnături ML-DSA-87) pentru atestarea cross-chain. Vezi [Arhitectura bridge-ului](/architecture/bridge-architecture).
 

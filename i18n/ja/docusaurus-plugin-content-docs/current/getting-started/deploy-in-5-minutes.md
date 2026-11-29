@@ -144,7 +144,7 @@ qorechaind tx pqc cosign window.json --from deployer --pqc-key deployer-mldsa \
 ## テストネットでの違い {#diana-notes}
 
 - **CosmWasm**は、テストネットではガバナンスで承認されたコードのみを受け付けるため、独自のコントラクトをそこにアップロードすることはできません。公開されている経路はSolidityです。
-- **SVM**は利用できません。
+- **SVM** トランザクションはテストネットでは開放されていますが、このガイドの対象外です。[テストネットの SVM](/developer-guide/svm-testnet-v329)を参照してください。
 - メインネットも同じ方法で動作し、チェーンIDは9801、エンドポイントは`https://evm.qore.host`ですが、まずはテストネットから始めてください。
 
 ## よくあるエラー {#errors}

@@ -34,9 +34,10 @@ El SDK se comunica con un nodo a través de varios endpoints:
   (`0x0A02`) están activos solo en la testnet; ninguno está activo en mainnet (la
   activación requiere una decisión de gobernanza, sin fecha). Consulta
   [Precompilados de EVM](/developer-guide/evm-precompiles#network-status).
-- **SVM JSON-RPC** — RPC compatible con Solana para el runtime SVM (solo lectura
-  en los endpoints públicos; el envío de transacciones SVM está deshabilitado en
-  toda la red).
+- **SVM JSON-RPC**: RPC compatible con Solana para el runtime SVM. Las lecturas
+  funcionan en los endpoints públicos. El carril SVM está cerrado en la mainnet y
+  abierto en la testnet (consulta
+  [SVM en la testnet](/developer-guide/svm-testnet-v329)).
 
 En los nodos que lo habilitan, el namespace JSON-RPC `qor_*` expone lecturas
 específicas de QoreChain como tokenómica, estado de las claves PQC, modo de firma
@@ -47,7 +48,7 @@ rutas REST (por ejemplo `GET /qorechain/pqc/v1/account/{address}` para el estado
 de las claves PQC y `GET /qorechain/burn/v1/stats` para las estadísticas de
 quema).
 
-> **Aún no se sirve:** ninguna compilación de nodo publicada sirve el namespace JSON-RPC `qor_`, por lo que hoy toda llamada `qor_*` devuelve `-32601` (método no encontrado) en todos los endpoints públicos. Consulta [el namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
+> **Solo en la testnet en los endpoints públicos:** el 29 de noviembre de 2026 el endpoint EVM público de la testnet servía el espacio de nombres `qor_` y el endpoint EVM público de la mainnet devolvía `-32601` (método no encontrado). Consulta [el namespace `qor_`](/api-reference/json-rpc-qor_-namespace).
 
 ## Tokens y denominaciones
 
@@ -84,11 +85,14 @@ de derivación.
 
 ## Cross-VM
 
-El módulo `x/crossvm` de QoreChain permite que los contratos de una VM activen
-acciones en otra. La ruta EVM→native se ejecuta on-chain a través del
-**precompilado del puente cross-VM** (`@qorechain/evm`; todavía no activo en las redes públicas), y el SDK proporciona
+El módulo `x/crossvm` de QoreChain permite que un llamador de una VM ejecute código
+en otra, solo en algunas direcciones y solo en la testnet; consulta
+[Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what). Las llamadas desde la
+EVM se ejecutan on-chain a través del **precompilado del puente cross-VM** (`@qorechain/evm`; activo
+en la testnet con una lista de permitidos, no activo en la mainnet), y el SDK proporciona
 helpers tipados de lectura REST (`getCrossVmMessage`, `getPendingCrossVmMessages`,
 `getCrossVmParams`) además de `client.qor.getCrossVmMessage(...)` para rastrear el
-estado de los mensajes. En los endpoints públicos los helpers REST y `client.qor`
-no se sirven; lee los mensajes con `connectQueryClients(rpc).crossvm`. Consulta la
+estado de los mensajes.
+El endpoint EVM público de la mainnet no sirve las llamadas `qor_` que hay detrás de `client.qor`;
+`connectQueryClients(rpc).crossvm` lee los mensajes a través del RPC de consenso. Consulta la
 [guía cross-VM](/sdk/guides/cross-vm).

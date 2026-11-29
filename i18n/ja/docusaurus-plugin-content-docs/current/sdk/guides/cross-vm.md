@@ -8,25 +8,31 @@ sidebar_position: 4
 # クロス VM ガイド
 
 QoreChain は **EVM、SVM、QoreChain Native を並行して**実行し、`x/crossvm`
-モジュールによって、単一のネイティブアカウントがそのいずれのコントラクトも呼び出せます。SDK は
+モジュールによって、そのうちの 1 つの上の呼び出し元が別のものの上のコードを呼び出せます。すべての方向が存在するわけではありません。
+[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。SDK は
 これらの呼び出しを構築・署名・ブロードキャストするための高レベルヘルパー `createCrossVMClient` を提供しており、
-複数の呼び出しを**3 つの VM すべてにまたがる 1 つのアトミックなトランザクション**にまとめることもできます。
+複数の呼び出しを **1 つのトランザクション**にまとめることもできます。
 さらに、メッセージの状態を追跡するための型付き読み取りヘルパーもあります。*EVM 内部から*
-開始される EVM→ネイティブのルーティングは、引き続き `@qorechain/evm` の**クロス VM ブリッジ
+開始される呼び出しは、`@qorechain/evm` の**クロス VM ブリッジ
 プリコンパイル**を介してオンチェーンで実行されます。
 
 :::caution 現時点で動作するもの
-クロス VM 呼び出しは、対象レーンが利用可能な範囲でのみ利用できます:
-
-- `MsgCrossVMCall` は **メインネット**ではチェーンのサーキットブレーカーによって無効化されています
-  （`GET /cosmos/circuit/v1/disable_list` に `/qorechain.crossvm.v1.MsgCrossVMCall` が列挙されています）。
-  テストネットでは有効です。
-- SVM のトランザクションレーンはネットワーク全体で無効化されており、QoreChain Native のアップロードと
-  インスタンス化は許可制です（メインネットにはコントラクトがありません）。また、EVM
-  ブリッジプリコンパイルは有効ではありません（
-  [EVM プリコンパイル](/developer-guide/evm-precompiles#network-status)を参照）。
-- 以下の型付き REST 読み取りヘルパーは、公開ゲートウェイが提供していないルートを呼び出します。
-  代わりに `connectQueryClients(rpc).crossvm` でメッセージを読み取ってください。
+- **メインネット**では、クロス VM 呼び出しは一切行えません。`MsgCrossVMCall` は
+  チェーンのサーキットブレーカーによって無効化されており
+  （`GET /cosmos/circuit/v1/disable_list` に `/qorechain.crossvm.v1.MsgCrossVMCall` が列挙されています）、
+  EVM ブリッジプリコンパイルは有効ではなく
+  （[EVM プリコンパイル](/developer-guide/evm-precompiles#network-status)を参照）、ブリッジの
+  許可リストは空で、SVM レーンは閉鎖されています（2026 年 11 月 29 日に確認）。
+- **テストネット**では、このメッセージは有効で、プリコンパイルは許可リスト付きで有効であり、
+  SVM レーンは開放されています。ネイティブの 20 バイトアカウントは、QoreChain Native、EVM、
+  SVM を呼び出せます。QoreChain Native コントラクトは EVM を呼び出せますが、SVM は呼び出せ**ません**。また SVM
+  プログラムは他の VM を呼び出せません。このメッセージによる SVM への呼び出しは、
+  アカウント自身のメッセージでなければならず（authz の付与の下で送信されないこと）、資金は運べません。
+- QoreChain Native のアップロードとインスタンス化は許可制です（メインネットにはコントラクトが
+  ありません。テストネットではインスタンス化が開放されています）。
+- 公開ゲートウェイは、以下の型付き読み取りヘルパーが呼び出す REST ルートを提供しています。
+  このページのために、ヘルパーをそれらに対して実行してはいません。型付きクエリクライアント
+  （`connectQueryClients(rpc).crossvm`）はコンセンサス RPC 経由で読み取ります。
 - すべての Native パスのトランザクションと同様に、クロス VM 呼び出しもハイブリッド署名を
   持たなければなりません。署名用クライアントをアカウントの鍵ペアと接続すると
   （`client.connectTx(signer, { pqcKeypair })`、SDK 0.9.0 以降）、クロス VM クライアントが
@@ -89,12 +95,14 @@ const msg = xvm.buildCall({
 });
 ```
 
-## アトミックなトリプル VM トランザクション
+## 1 つのトランザクションに複数の呼び出し
 
 `callAtomic` は複数の `MsgCrossVMCall` メッセージを **1 つのトランザクション
-本体**にまとめ、1 つの署名のもとでアトミックに実行します。これがトリプル VM の
-目玉機能です。1 つの署名で、EVM + SVM + QoreChain Native にまたがる呼び出しがすべて同時に成功するか、
-まったく成功しないかのどちらかになります:
+本体**にまとめ、1 つの署名で送ります。デフォルトの同期呼び出しでは、すべてがまとめて
+成功するか、まったく成功しないかのどちらかになります（キューに入る `async` の呼び出しはブロックをまたいでアトミックではありません）。各呼び出しは、
+送信者に許可された方向でなければなりません。
+[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。この例は、
+ネイティブアカウントから EVM と QoreChain Native を呼び出します:
 
 ```ts
 const { messageIds, result } = await xvm.callAtomic([
@@ -103,7 +111,6 @@ const { messageIds, result } = await xvm.callAtomic([
     targetContract: "0xToken",
     evm: { abi: erc20Abi, functionName: "transfer", args: ["0xRecipient", 2n] },
   },
-  { targetVm: "svm", targetContract: "Prog...", svm: { data: instructionBytes } },
   { targetVm: "cosmwasm", targetContract: "qor1c...", cosmwasm: { ping: {} } },
 ]);
 ```
@@ -111,7 +118,7 @@ const { messageIds, result } = await xvm.callAtomic([
 ## メッセージの読み戻し
 
 `getMessage` は ID でクロス VM メッセージを読み取り、型付きクエリクライアントを優先し、
-`qor_getCrossVMMessage` JSON-RPC メソッド（公開エンドポイントは
+`qor_getCrossVMMessage` JSON-RPC メソッド（公開メインネットの EVM エンドポイントは
 提供していません）にフォールバックします。コンセンサス RPC 経由で読み取る
 型付きクエリクライアントを渡してください:
 
@@ -132,10 +139,9 @@ const pending = await queries.crossvm.pendingMessages();
 ## クロス VM メッセージの状態を読み取る
 
 `@qorechain/sdk` は `x/crossvm` の上に型付き REST ラッパーをエクスポートしています。これらは
-`/qorechain/crossvm/v1/{message/{id},pending,params}` を呼び出しますが、公開ゲートウェイは
-これを**提供しておらず**（`api.qore.host` と `api-testnet.qore.host` では `Not Implemented`）、
-そのため公開エンドポイントに対しては `QoreHttpError` を投げます。これらは
-それらのルートを公開しているノード向けです。公開ネットワークでは、上記の `connectQueryClients` を使用してください。
+`/qorechain/crossvm/v1/{message/{id},pending,params}` を呼び出し、公開ゲートウェイ
+`api.qore.host` と `api-testnet.qore.host` はこれを提供しています。このページのために、ラッパーを
+それらに対して実行してはいません。失敗する場合は、上記の `connectQueryClients` を使用してください。
 
 ```ts
 import {
@@ -164,10 +170,10 @@ const params = await getCrossVmParams(client.rest);
 これらは型付きの形を返します: `CrossVmMessage`、`CrossVmMessageResponse`、
 `PendingCrossVmMessagesResponse`、`CrossVmParamsResponse`。
 
-ノードが提供するようになれば、`qor_` JSON-RPC 名前空間を通じてメッセージを
+そのネームスペースを提供するノードでは、`qor_` JSON-RPC 名前空間を通じてメッセージを
 読み取ることもできます:
 
-> **まだ提供されていません:** リリース済みのノードビルドで `qor_` JSON-RPC 名前空間を提供しているものはないため、この呼び出しは現時点ですべての公開エンドポイントで `-32601`（メソッドが見つかりません）を返します。[`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace)を参照してください。
+> **公開エンドポイントではテストネットのみ:** 2026 年 11 月 29 日、公開テストネットの EVM エンドポイントは `qor_` 名前空間を提供し、公開メインネットの EVM エンドポイントは `-32601`（メソッドが見つかりません）を返しました。[`qor_` 名前空間](/api-reference/json-rpc-qor_-namespace)を参照してください。
 
 ```ts
 const m = await client.qor.getCrossVmMessage(messageId);
@@ -175,7 +181,7 @@ const m = await client.qor.getCrossVmMessage(messageId);
 
 ## EVM ブリッジプリコンパイル
 
-EVM→ネイティブのルーティングは、`@qorechain/evm` で公開されている
+EVM からの呼び出しは、`@qorechain/evm` で公開されている
 クロス VM ブリッジプリコンパイルを介してオンチェーンで実行されます:
 
 ```ts
@@ -191,6 +197,7 @@ console.log(PRECOMPILE_ADDRESSES.crossVmBridge);
 > それへの読み取り専用の `eth_call` は許可リストにあるコントラクトに到達し、それ以外のターゲットには拒否されました（「is not allowlisted」）。
 > [EVM プリコンパイル: ネットワークの状況](/developer-guide/evm-precompiles#network-status)を参照してください。
 
-有効になれば、Solidity コントラクト（または viem）がそのアドレスのプリコンパイルを呼び出して
-ネイティブレイヤーへメッセージをルーティングし、上記の読み取りヘルパーでその状態を追跡します。
+有効な場所（現在はテストネット）では、Solidity コントラクト（または viem）がそのアドレスの
+プリコンパイルを呼び出して、許可リストにある QoreChain Native コントラクトまたは SVM プログラムを同じ
+トランザクション内で実行します（[EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照）。
 プリコンパイルの完全な一覧は [EVM ガイド](/sdk/guides/evm)を参照してください。

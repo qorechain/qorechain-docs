@@ -40,7 +40,7 @@ Les innovations derrière ces applications :
 | Enveloppe | Le message scellé, enregistré dans un fichier texte que vous pouvez envoyer comme vous voulez |
 | Native | QoreChain Native, la voie CosmWasm où les contrats s'écrivent en Rust |
 | Precompile du pont | Un contrat intégré à `0x0000000000000000000000000000000000000901` qui permet à un contrat EVM d'appeler un contrat Native |
-| Liste autorisée | Les contrats Native que la gouvernance a approuvés pour que le pont les atteigne |
+| Liste autorisée | Les cibles que la gouvernance a approuvées pour que le pont les atteigne. Cet atelier utilise les contrats Native qui y figurent |
 | Fenêtre EVM | Une courte permission limitée d'envoyer des transactions de type Ethereum depuis un compte. L'ouvrir exige une transaction signée avec les deux clés |
 
 :::caution Des comptes de testnet jetables uniquement
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argument | Signification |
 | --- | --- |
-| `targetVM` | `1` pour Native |
+| `targetVM` | `1` pour Native, la valeur utilisée dans cet atelier (`2` vise un programme SVM, voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | L'adresse `qor1...` du contrat Native |
 | `payload` | Le message JSON du contrat Native |
 
-Le pont n'atteint que les contrats Native que la **gouvernance** a approuvés. La liste est publique, dans les paramètres crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), et chaque entrée est liée au code du contrat : un contrat approuvé ne peut donc pas être remplacé plus tard par un autre code.
+Côté Native, le pont n'atteint que les contrats que la **gouvernance** a approuvés. La liste est publique, dans les paramètres crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), et chaque entrée est liée au code du contrat : un contrat approuvé ne peut donc pas être remplacé plus tard par un autre code.
 
 Le contrat Native que vous allez appeler, `qday-receipts`, figure sur la liste autorisée du testnet (proposition de gouvernance 40, code id 865) :
 

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go 모듈 프록시, Maven Central, Swift Package Manager)에 작은 패키지로 게시합니다. 이 페이지는 색인입니다. 각 패키지의 용도, 정확한 레지스트리 이름, 언어, 현재 버전, 설치 명령, 상태, 그리고 사용법을 읽을 수 있는 위치를 안내합니다. QoreChain 위에서 dApp, 지갑, 백엔드, 롤업을 만들며 가이드를 읽기 전에 알맞은 패키지를 고르려는 개발자를 위한 페이지입니다.
 
-표의 버전은 2026년 11월 4일에 레지스트리에서 읽은 값입니다. 메인넷 `qorechain-vladi`는 v3.2.8을 실행합니다(2026년 11월 18일 높이 4,273,000에서 거버넌스 제안 17로 적용, v3.2.7은 11월 12일, v3.2.6은 11월 4일, v3.2.5는 10월 29일). 테스트넷 `qorechain-diana`는 10월 27일에 v3.2.6을, 2026년 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를 적용했으므로 테스트넷은 메인넷(v3.2.8)보다 한 릴리스 앞서 있습니다. 해당 페이지에 명시되어 있지 않은 한, 이 표의 어떤 패키지에도 v3.2.7 메시지용 빌더는 없습니다. 게시된 것으로 표시된 모든 패키지는 Apache-2.0 라이선스입니다.
+표의 버전은 2026년 11월 4일에 레지스트리에서 읽은 값입니다. 메인넷 `qorechain-vladi`는 v3.2.9를 실행합니다(2026년 11월 26일 높이 4,420,000에서 거버넌스 제안 18로 적용, v3.2.8은 11월 18일, v3.2.7은 11월 12일, v3.2.6은 11월 4일, v3.2.5는 10월 29일). 테스트넷 `qorechain-diana`는 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를, 2026년 11월 24일에 v3.2.10을 적용했으므로 테스트넷은 메인넷보다 한 릴리스 앞서 있습니다. 해당 페이지에 명시되어 있지 않은 한, 이 표의 어떤 패키지에도 v3.2.7 메시지용 빌더는 없습니다. 게시된 것으로 표시된 모든 패키지는 Apache-2.0 라이선스입니다.
 
 ## 혁신 {#innovations}
 
@@ -57,7 +57,7 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 
 - **계정과 키:** 읽기에는 필요하지 않습니다. 보내려면 QOR이 있는 계정이 필요하며(테스트넷 QOR은 [Faucet](/dashboard/faucet)에서 받습니다), 네이티브 레인에서는 그 계정에 등록된 ML-DSA-87 키가 필요합니다.
 - **비용:** 패키지는 무료입니다. 트랜잭션은 네트워크 수수료를 지불하며, 수수료 하한은 가스당 0.1 uqor입니다.
-- **서명 규칙:** 네이티브 레인 트랜잭션은 하이브리드(secp256k1 + ML-DSA-87) 서명을 포함해야 합니다. EVM 트랜잭션은 등록된 ML-DSA-87 키가 있고 열려 있는 EVM 인가 윈도우가 있는 계정에서만 허용됩니다. SVM 읽기는 동작하며, SVM 트랜잭션은 아직 열려 있지 않습니다. [계정과 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
+- **서명 규칙:** 네이티브 레인 트랜잭션은 하이브리드(secp256k1 + ML-DSA-87) 서명을 포함해야 합니다. EVM 트랜잭션은 등록된 ML-DSA-87 키가 있고 열려 있는 EVM 인가 윈도우가 있는 계정에서만 허용됩니다. SVM 읽기는 동작합니다. SVM 트랜잭션은 메인넷에서 닫혀 있고 테스트넷에서는 열려 있습니다([테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조). [계정과 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
 - **퀵스타트 관례:** 예제는 공개 테스트넷 faucet 계정을 읽고 공개 테스트 구문(`abandon` 11번 뒤에 `about`)으로 서명합니다. 그 구문에서 파생된 계정에는 절대 자금을 넣지 마세요. 어떤 퀵스타트도 트랜잭션을 보내지 않습니다.
 
 ### 대시보드 개발자 페이지 {#dashboard-developers}
@@ -87,7 +87,7 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 | [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | Published |
 | [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton`, PQC 상태 배지(`PqcStatusBadge`, 그리고 0.10.0부터 유지되는 `QuantumSafeBadge`) |
 | [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | Published. viem 체인 정의와 EVM 윈도우 헬퍼 포함([체인 개발자 키트](#group-chain-dev-sdk) 참조) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Published. 라이브 네트워크에서는 읽기만 가능 |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Published. SVM 레인은 메인넷에서 닫혀 있고(그곳에서는 읽기만 가능) 테스트넷에서는 열려 있음 |
 | [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | Published. 템플릿 일곱 가지 |
 | [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | Published |
 | [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
@@ -300,8 +300,8 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **두 라이브 네트워크, 하나의 체인 버전.** 메인넷은 v3.2.8을 실행하고(2026년 11월 18일부터) 테스트넷도 마찬가지입니다(2026년 11월 12일부터). 테스트넷에만 있는 기능(예: EVM PQC 프리컴파일)은 해당 페이지에 표시됩니다.
-- **아직 라이브가 아닌 것:** Asset Kit 네이티브 모듈(일정이 잡혀 있지 않은 제안), QoreSign 및 QoreSeal Python 패키지의 Windows 휠, SVM 트랜잭션, 메인넷의 EVM 프리컴파일(테스트넷에서만 활성. 레인별 목록은 [SDK 개요](/sdk/overview) 참조).
+- **두 라이브 네트워크, 두 체인 버전.** 메인넷은 v3.2.9를(2026년 11월 26일부터), 테스트넷은 v3.2.10을(2026년 11월 24일부터) 실행합니다. 테스트넷에만 있는 기능(예: EVM PQC 프리컴파일)은 해당 페이지에 표시됩니다.
+- **아직 라이브가 아닌 것:** Asset Kit 네이티브 모듈(일정이 잡혀 있지 않은 제안), QoreSign 및 QoreSeal Python 패키지의 Windows 휠, 메인넷의 SVM 트랜잭션(레인은 테스트넷에서 열려 있음), 메인넷의 EVM 프리컴파일(테스트넷에서만 활성. 레인별 목록은 [SDK 개요](/sdk/overview) 참조).
 - **QoreSeal 레지스트리와 PQ 라이트 클라이언트.** 체인에서 읽은 주소로 암호화하려면 KEM 키 레지스트리가 필요하며, 이는 테스트넷에서 라이브이며 읽기 라우트는 v3.2.5부터 메인넷에서도 응답합니다(2026년 11월 4일에 다시 확인: 메인넷에 게시된 키는 없었습니다). PQ 라이트 클라이언트는 어느 네트워크에도 연결되지 않으며, 해당 체크포인트에 대한 체인 지원은 예정되어 있지 않습니다.
 - **Kotlin 2.3 이상.** QoreSign과 QoreSeal의 Kotlin 및 Android 아티팩트에는 Kotlin 2.3 이상 컴파일러가 필요합니다. Kotlin 2.1은 이를 대상으로 컴파일에 실패합니다.
 - **Windows wheel 없음.** QoreSign과 QoreSeal Python 패키지의 wheel은 macOS와 Linux용만 있으며, 다른 플랫폼은 소스 배포본에서 빌드하고 이때 Rust가 필요합니다.

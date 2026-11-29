@@ -11,7 +11,7 @@ QoreChain-Release v3.2.8 ändert, wie Rollups abgewickelt werden. Rollups könne
 
 :::note Auf beiden Netzwerken aktiv
 
-v3.2.8 läuft seit dem 12. November 2026 im öffentlichen Testnet `qorechain-diana` und seit dem 18. November 2026 im Mainnet `qorechain-vladi` (Governance-Vorschlag 17, Höhe 4.273.000). Die Beispiele wurden im Testnet ausgeführt.
+v3.2.8 erreichte das öffentliche Testnet `qorechain-diana` am 12. November 2026 und das Mainnet `qorechain-vladi` am 18. November 2026 (Governance-Vorschlag 17, Höhe 4.273.000); beide Netzwerke führen inzwischen spätere Releases aus. Die Beispiele wurden im Testnet ausgeführt.
 
 :::
 

@@ -34,8 +34,8 @@ sursa din link pentru programul complet, rulabil.
 
 Creați un client și citiți starea publică a lanțului — un sold bancar nativ și
 un instantaneu de tokenomics. Necesită un nod accesibil. Exemplul din repository citește
-instantaneul prin `client.qor`, un apel JSON-RPC `qor_` pe care endpoint-urile publice nu
-îl servesc; fragmentul de mai jos folosește echivalentul REST (statisticile de ardere), care
+instantaneul prin `client.qor`, un apel JSON-RPC `qor_` pe care endpoint-ul EVM public de mainnet
+nu îl servește; fragmentul de mai jos folosește echivalentul REST (statisticile de ardere), care
 funcționează pe mainnet și pe testnet.
 
 ```ts
@@ -92,10 +92,10 @@ console.log(result.transactionHash);
 
 Construiți un transfer SOL cu o instrucțiune memo pe runtime-ul QoreChain
 compatibil Solana (SVM), folosind `@qorechain/svm`. Construiește și afișează tranzacția
-offline. Trimiterea necesită un JSON-RPC SVM accesibil și un cont finanțat și nu poate
-reuși pe rețelele publice: trimiterea tranzacțiilor SVM este dezactivată
-la nivelul întregii rețele, iar endpoint-urile SVM publice sunt doar pentru citire (consultați
-[Dezvoltare SVM](/developer-guide/svm-development)).
+offline. Trimiterea necesită un JSON-RPC SVM accesibil și un cont finanțat. Nu poate
+reuși pe mainnet, unde lane-ul SVM este închis. Lane-ul este deschis pe testnet
+(vezi [SVM pe testnet](/developer-guide/svm-testnet-v329)); trimiterea din acest
+exemplu nu a fost rulată acolo pentru această pagină.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -125,7 +125,7 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 Folosiți `@qorechain/evm` (un strat subțire peste viem) pentru a apela precompile-urile
 QoreChain în mod read-only și pentru a citi un sold ERC-20. ID-ul de lanț EVM este detectat automat prin
 `eth_chainId`. Precompile-urile nu sunt active pe mainnet, iar pe testnet sunt active doar
-cele de verificare PQC, de stare a cheii PQC și de parametri de consens (consultați
+cele de verificare PQC, de stare a cheii PQC, de parametri de consens și puntea cross-VM (consultați
 [Starea rețelei](/developer-guide/evm-precompiles#network-status)); acolo unde un
 precompile este inactiv, și pe un nod fără ele, acele apeluri aruncă eroarea "feature not present",
 raportată per apel.

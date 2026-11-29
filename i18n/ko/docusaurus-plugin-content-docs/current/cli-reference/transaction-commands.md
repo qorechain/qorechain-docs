@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-라이브 메인넷에 브로드캐스트하려면 `--chain-id qorechain-vladi`를, 테스트넷에는 `--chain-id qorechain-diana`를 설정하세요. 두 네트워크 모두 v3.2 라인을 실행합니다. 메인넷 노드 릴리스는 **v3.2.8**(2026년 11월 18일 거버넌스 제안 17에 의해 높이 4,273,000에서 적용됨. v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용됨), 테스트넷은 **v3.2.9**(2026년 11월 20일 높이 10,424,000에서 적용됨. 그에 앞서 v3.2.8이 2026년 11월 12일 높이 9,929,500에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.4가 10월 19일 높이 8,337,253에서 적용됨)입니다. 현재 릴리스는 [download.qore.host](https://download.qore.host)의 `latest.json`에서 확인하세요. `--chain-id`를 생략하면 클라이언트는 로컬 클라이언트 설정의 `chain-id`를 사용합니다.
+라이브 메인넷에 브로드캐스트하려면 `--chain-id qorechain-vladi`를, 테스트넷에는 `--chain-id qorechain-diana`를 설정하세요. 두 네트워크 모두 v3.2 라인을 실행합니다. 메인넷 노드 릴리스는 **v3.2.9**(2026년 11월 26일 거버넌스 제안 18에 의해 높이 4,420,000에서 적용됨. v3.2.8은 2026년 11월 18일 높이 4,273,000에서, v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용됨), 테스트넷은 **v3.2.10**(2026년 11월 24일 높이 10,654,800에서 적용됨. 그에 앞서 v3.2.9가 2026년 11월 20일 높이 10,424,000에서, v3.2.8이 2026년 11월 12일 높이 9,929,500에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.4가 10월 19일 높이 8,337,253에서 적용됨)입니다. 현재 릴리스는 [download.qore.host](https://download.qore.host)의 `latest.json`에서 확인하세요. `--chain-id`를 생략하면 클라이언트는 로컬 클라이언트 설정의 `chain-id`를 사용합니다.
 
 이 페이지의 명령어와 플래그는 v3.2.3 릴리스 바이너리에 v3.2.4 추가분을 더해 확인했습니다. v3.2.4부터만 존재하는 항목(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터)에는 그렇게 표시합니다. v3.2.6 소스는 새로운 `tx` 명령어를 추가하지 않습니다. 대신 테스트넷의 상태(테스트 토큰, 활성화된 추상 계정 모듈, 열린 QoreChain Native 인스턴스화)를 바꾸며, 아래 섹션에서 관련이 있는 곳에 언급합니다.
 :::
@@ -477,7 +477,7 @@ qorechaind tx gasabstraction fund-float <amount> [flags]
 qorechaind tx crossvm call <evm|cosmwasm|svm> <target_contract> --payload <hex> [--funds <coins>] [--async] [flags]
 ```
 
-`call`은 메인넷에서 서킷 브레이커에 의해 꺼져 있으며([아래](#disabled-messages) 참조), 테스트넷에서는 대상 레인을 사용할 수 있는 경우에만 동작합니다. 실패한 대기열 호출(`--async`)은 부작용을 남기지 않고 `Failed` 레코드만 남기며(v3.2.3부터), 파생된 소스 레인이 대상 레인과 같은 호출은 거부됩니다. [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참조하세요.
+`call`은 메인넷에서 서킷 브레이커에 의해 꺼져 있으며([아래](#disabled-messages) 참조), 테스트넷에서는 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)에 나열된 방향에서만 동작합니다. 실패한 대기열 호출(`--async`)은 부작용을 남기지 않고 `Failed` 레코드만 남기며(v3.2.3부터), 파생된 소스 레인이 대상 레인과 같은 호출은 거부됩니다. [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참조하세요.
 
 ---
 
@@ -541,10 +541,11 @@ qorechaind tx multilayer update-layer-status <layer_id> <new_status> <reason> [f
 | 명령어                                                    | 사유                                                                                           |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `tx wasm store`, `tx wasm instantiate`, `instantiate2`    | 메인넷: 업로드 및 인스턴스화 권한이 `Nobody`이며 세 메시지 타입 모두 서킷 브레이커 목록에 올라 있습니다. 테스트넷: 업로드는 `Nobody`이고 `MsgStoreCode`가 목록에 올라 있으며(코드는 거버넌스가 저장), 인스턴스화는 열려 있고(`Everybody`) 목록에 없습니다 |
+| `tx authz grant`                                          | `MsgGrant`는 메인넷 서킷 브레이커 목록에 있음(2026년 11월 29일 확인) |
 | `tx crossvm call`                                         | 메인넷에서 서킷 브레이커에 의해 비활성화됨. 테스트넷에서는 활성화됨                            |
 | `tx vesting create-vesting-account`, `create-periodic-vesting-account`, `create-permanent-locked-account` | 메인넷 서킷 브레이커 목록에 올라 있음. v3.2.3부터는 어떤 경우든 베스팅 계정을 서명자 본인에게만 만들 수 있음 |
 | PQC `MsgDeprecateAlgorithm` / `MsgDisableAlgorithm`        | 거버넌스 제안 메시지(CLI 명령어 없음)이며 메인넷 서킷 브레이커 목록에 올라 있음. v3.2.3부터 거버넌스도 마지막 활성 서명 알고리즘은 제거할 수 없음 |
-| `tx svm deploy-program`, `execute`, `create-account`      | SVM 트랜잭션 경로가 네트워크 전체에서 비활성화됨                                               |
+| `tx svm deploy-program`, `execute`, `create-account`      | 메인넷: SVM 트랜잭션 레인이 닫혀 있음. 테스트넷: 레인이 열려 있음([테스트넷의 SVM](/developer-guide/svm-testnet-v329) 참조) |
 | `tx abstractaccount create`, `register-authenticator`, `execute-cosmos`, `execute-evm` | 메인넷: 추상 계정 모듈이 꺼져 있음 (`query abstractaccount config`가 `enabled: false`를 표시). 테스트넷: 거버넌스로 켜짐(`enabled: true`, 2026년 10월 27일 확인) |
 | `tx rlconsensus *`, `tx amm pause-pool`/`resume-pool`      | 거버넌스 권한 메시지. 메인넷 서킷 브레이커 목록에도 올라 있음                                  |
 | `tx license *`                                            | 권한 전용 (라이선스는 네트워크의 라이선스 권한자가 부여하며, v3.2.3부터 거버넌스가 `MsgUpdateAuthority`로 그 권한자를 교체할 수 있음) |

@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain은 네이티브, EVM, SVM 실행 환경 전반에서 여러 지갑 유형을 지원합니다. 사용 목적에 맞는 지갑을 선택하세요.
 
 :::note
-아래 값들은 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 2026년 6월 7일부터 운영 중, 2026년 11월 12일부터 릴리스 v3.2.8)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 2026년 11월 20일부터 릴리스 v3.2.9, 그 전에는 11월 12일부터 v3.2.8)을 모두 다룹니다. 두 네트워크의 공개 엔드포인트는 [네트워크](/appendix/networks#public-endpoints) 문서에 정리되어 있습니다.
+아래 값들은 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 2026년 6월 7일부터 운영 중, 2026년 11월 26일부터 릴리스 v3.2.9)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 2026년 11월 24일부터 릴리스 v3.2.10, 그 전에는 11월 20일부터 v3.2.9)을 모두 다룹니다. 두 네트워크의 공개 엔드포인트는 [네트워크](/appendix/networks#public-endpoints) 문서에 정리되어 있습니다.
 :::
 
 ## QoreX (권장) {#qorex}
@@ -117,8 +117,8 @@ dApp에서 QoreChain 계정의 자금을 사용하기 위해 루트 키를 노�
 
 ## Solana 지갑 (SVM)
 
-:::caution SVM 트랜잭션 제출이 현재 비활성화되어 있습니다
-SVM 실행 레인은 **현재 네트워크 전역에서 트랜잭션 제출이 비활성화**되어 있습니다 — 지금은 Solana 호환 지갑을 통해 QoreChain에 트랜잭션을 보내지 마세요. 잔액/슬롯 조회는 계속 동작할 수 있습니다. 현재 상태는 [SVM 개발](/developer-guide/svm-development) 문서를 참고하세요.
+:::caution SVM 트랜잭션: 메인넷에서는 닫혀 있고 테스트넷에서는 열려 있음
+SVM 실행 레인은 **메인넷에서 닫혀 있으므로**, `qorechain-vladi`에 대해 Solana 호환 지갑으로 트랜잭션을 보내지 마세요. 잔액과 슬롯 조회는 동작합니다. 이 레인은 **테스트넷에서 열려 있습니다**. 그곳에서 Solana 형식 트랜잭션을 보내는 방법은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)에 설명되어 있습니다. 현재 상태는 [SVM 개발](/developer-guide/svm-development) 문서를 참고하세요.
 :::
 
 QoreChain의 SVM 실행 환경은 표준 Solana 툴링과 호환되며, 계정의 **네이티브 QOR 잔액은 SVM 인터페이스에서 직접 확인**할 수 있습니다(lamports 단위, 9자리 소수점; 1 uqor = 1,000 lamports). 모든 Solana 호환 지갑이나 라이브러리를 연결할 수 있습니다.
@@ -128,13 +128,13 @@ QoreChain의 SVM 실행 환경은 표준 Solana 툴링과 호환되며, 계정�
 ```javascript
 import { Connection } from "@solana/web3.js";
 
-// Public read-only endpoint (or http://localhost:8899 on your own node)
+// Public mainnet endpoint, read-only (or http://localhost:8899 on your own node)
 const connection = new Connection("https://svm.qore.host");
 const slot = await connection.getSlot();
 console.log("Current slot:", slot);
 ```
 
-공개 SVM 엔드포인트는 **읽기 전용**입니다. 트랜잭션 제출에는 자체 노드가 필요합니다. 자세한 내용은 [SVM 개발](/developer-guide/svm-development) 문서를 참고하세요.
+공개 메인넷 SVM 엔드포인트는 **읽기 전용**입니다. 테스트넷의 SVM 트랜잭션은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)과 [SVM 개발](/developer-guide/svm-development) 문서를 참고하세요.
 
 ## PQC 지원 지갑 (Cosmos 경로에서 필수)
 

@@ -19,7 +19,7 @@ Die aktuelle Version ist **0.2.0** (veröffentlicht am 10. und 11. November 2026
 |---|---|
 | **Native** (Cosmos SDK) | Hybrides Signieren und Prüfen. Das Netzwerk verlangt standardmäßig die ML-DSA-87-Signatur. |
 | **EVM** | Nur Autorisierungsfenster: Das Konto registriert einen ML-DSA-87-Schlüssel und öffnet von der nativen Lane aus ein begrenztes Autorisierungsfenster. Ethereum-Transaktionen selbst tragen keine ML-DSA-87-Signatur. |
-| **SVM** | Im Netzwerk noch nicht geöffnet (`LANE_NOT_AVAILABLE`). |
+| **SVM** | Nicht unterstützt (`LANE_NOT_AVAILABLE`). Im Netzwerk ist die SVM-Lane im Mainnet geschlossen und im Testnet offen. |
 
 Hybrides EVM-Signieren setzt zuerst PQC-Unterstützung pro Lane im Netzwerk voraus. Siehe [EVM-Wallets: Autorisierungsfenster](/qoresign/guides/evm-quantum-ready).
 
@@ -227,7 +227,7 @@ API-Referenz: Führen Sie in einem Klon des Repositorys `pnpm -C packages/ts doc
 ## Umfang und Grenzen {#scope}
 
 - QoreSign signiert lokal. Es verwahrt keine Schlüssel für Sie, unterstützt weder Threshold- noch MPC-Signaturen und signiert nicht auf Hardware-Wallets.
-- Es gibt keine hybride EVM-Signatur: `assertHybridLane("evm")` wirft `LANE_NOT_AVAILABLE`. EVM-Konten verwenden stattdessen das Autorisierungsfenster. SVM-Transaktionen sind nicht geöffnet.
+- Es gibt keine hybride EVM-Signatur: `assertHybridLane("evm")` wirft `LANE_NOT_AVAILABLE`. EVM-Konten verwenden stattdessen das Autorisierungsfenster. QoreSign signiert keine SVM-Transaktionen; die SVM-Lane ist im Mainnet geschlossen und im Testnet offen.
 - Rust, Swift, Kotlin und Python haben keinen Netzwerkcode. Kontonummern abrufen, simulieren und senden bleibt Ihrer App überlassen, oder Sie nutzen die Helfer für TypeScript oder Go.
 - `inspectTransaction` und `fetchEvmWindow` gibt es nur in TypeScript. `inspectTransaction` prüft die Schicht gegen den Schlüssel, den der Signierer jetzt registriert hat; nach einer Schlüsselrotation meldet eine ältere Transaktion daher `verified: false`.
 - Die kanonische Ableitung braucht die Mnemonic. Wallets ohne sie (Schlüssel in Hardware) erzeugen einen zufälligen Schlüssel (`pqKeyFromSeed`) oder nutzen den HD-Entwurf und registrieren diesen Schlüssel. Die Mnemonic muss in kanonischer Form vorliegen (Kleinbuchstaben, einzelne Leerzeichen); andere Schreibweisen werden abgelehnt, nicht normalisiert.

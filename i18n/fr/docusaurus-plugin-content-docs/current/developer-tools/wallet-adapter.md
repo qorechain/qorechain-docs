@@ -154,7 +154,7 @@ if (!status.live) {
 }
 ```
 
-L'ordre compte : ouvrez la fenêtre, puis lisez le nonce EVM, puis signez la transaction EVM, car l'ouverture d'une fenêtre fait avancer la séquence du compte, qui est aussi son nonce EVM. À partir de la 0.6.0, `openEvmWindowMsg` prend aussi le périmètre de la fenêtre : `nativeOnly`, `allowedTargets` et, sur un réseau qui exécute la chaîne v3.2.8, `validators`, `stakingValidators` et `ibcReceivers`. Contexte : [Fenêtre d'autorisation EVM](/sdk/guides/evm#evm-window) et [Votre première transaction](/getting-started/first-transaction#evm-window).
+L'ordre compte : ouvrez la fenêtre, puis lisez le nonce EVM, puis signez la transaction EVM, car l'ouverture d'une fenêtre fait avancer la séquence du compte, qui est aussi son nonce EVM. À partir de la 0.6.0, `openEvmWindowMsg` prend aussi le périmètre de la fenêtre : `nativeOnly`, `allowedTargets` et, sur un réseau qui exécute la chaîne v3.2.8 ou une version ultérieure, `validators`, `stakingValidators` et `ibcReceivers`. Contexte : [Fenêtre d'autorisation EVM](/sdk/guides/evm#evm-window) et [Votre première transaction](/getting-started/first-transaction#evm-window).
 
 ### Autres points d'entrée
 
@@ -167,7 +167,7 @@ L'ordre compte : ouvrez la fenêtre, puis lisez le nonce EVM, puis signez la tra
 
 ## Ce que change la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 novembre 2026) ajoute la prise en charge de la chaîne v3.2.8 (le testnet l'exécute depuis le 12 novembre 2026, le mainnet depuis le 18 novembre 2026). Les nouvelles règles s'appliquent sur un réseau dès qu'il exécute la v3.2.8, ce que font désormais les deux réseaux (le testnet exécute la v3.2.9 depuis le 20 novembre 2026, pour laquelle wallet-adapter 0.6.0 n'a pas été écrit).
+La 0.6.0 (12 novembre 2026) ajoute la prise en charge de la chaîne v3.2.8 (le testnet l'exécute depuis le 12 novembre 2026, le mainnet depuis le 18 novembre 2026). Les nouvelles règles s'appliquent sur un réseau dès qu'il exécute la v3.2.8, ce que font désormais les deux réseaux (les deux exécutent aujourd'hui des versions ultérieures, le mainnet la v3.2.9 et le testnet la v3.2.10, pour lesquelles wallet-adapter 0.6.0 n'a pas été écrit).
 
 **Changements incompatibles.**
 
@@ -243,7 +243,7 @@ Source : [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qore
 - **Il signe ; il ne diffuse pas, n'enregistre pas de clés et n'ouvre pas de fenêtres.** Aucune fonction n'enregistre la clé ML-DSA-87, et rien n'ouvre de fenêtre EVM à votre place.
 - **Preuve de possession.** Avant la 0.6.0, un enregistrement de clé réalisé avec ce paquet n'en portait aucune. À partir de la 0.6.0, les fonctions de liaison en exigent une (voir [Ce que change la 0.6.0](#whats-new-060)) ; la chaîne refuse un lien sans preuve dès qu'elle exécute la v3.2.8, et vérifie la preuve lorsqu'il y en a une sur les réseaux antérieurs ([Preuve de possession](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` est retirée** (0.3.0) et lève toujours une erreur. Les comptes qui ont enregistré une clé avec elle doivent la faire pivoter avec `rotateFromLegacyWalletKey`.
-- **Périmètre de fenêtre.** Avant la 0.6.0, `openEvmWindowMsg` n'avait aucun champ de périmètre ; les champs `validators`, `stakingValidators` et `ibcReceivers` ne prennent effet que sur un réseau qui exécute la chaîne v3.2.8.
+- **Périmètre de fenêtre.** Avant la 0.6.0, `openEvmWindowMsg` n'avait aucun champ de périmètre ; les champs `validators`, `stakingValidators` et `ibcReceivers` ne prennent effet que sur un réseau qui exécute la chaîne v3.2.8 ou une version ultérieure.
 - **`qoreChainInfo` utilise le testnet par défaut.** Passez toujours `chainId` pour le mainnet.
 - **Nonces d'authenticator.** Aucune requête n'expose encore la séquence d'authenticator de la clé liée, vous devez donc la suivre vous-même ; la chaîne répond `abstractaccount` code 11 lorsque la valeur est incorrecte. Le module d'authenticator est activé sur le testnet et désactivé sur le mainnet (voir la [vue d'ensemble du SDK](/sdk/overview)).
 - **Pairs cosmjs 0.32.** Le SDK utilise cosmjs 0.39 ; installer les deux dans un même projet provoque une erreur `ERESOLVE` : gardez-les séparés ou passez `--legacy-peer-deps`.

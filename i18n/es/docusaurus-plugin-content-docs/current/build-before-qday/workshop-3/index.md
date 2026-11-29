@@ -40,7 +40,7 @@ Las innovaciones que hay detrás:
 | Sobre | El mensaje sellado, guardado como un archivo de texto que puedes enviar como quieras |
 | Native | QoreChain Native, el carril CosmWasm donde los contratos se escriben en Rust |
 | Precompile del puente | Un contrato integrado en `0x0000000000000000000000000000000000000901` que permite a un contrato EVM llamar a un contrato Native |
-| Lista de permitidos | Los contratos Native que la gobernanza ha aprobado para que el puente los alcance |
+| Lista de permitidos | Los destinos que la gobernanza ha aprobado para que el puente los alcance. Este taller usa los contratos Native que figuran en ella |
 | Ventana EVM | Un permiso corto y limitado para enviar transacciones de estilo Ethereum desde una cuenta. Abrirla requiere una transacción firmada con ambas claves |
 
 :::caution Solo cuentas de testnet desechables
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | Argumento | Significado |
 | --- | --- |
-| `targetVM` | `1` para Native |
+| `targetVM` | `1` para Native, el valor que usa este taller (`2` apunta a un programa SVM, consulta [De EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)) |
 | `targetContract` | La dirección `qor1...` del contrato Native |
 | `payload` | El mensaje JSON del contrato Native |
 
-El puente solo llega a contratos Native que la **gobernanza** ha aprobado. La lista es pública, en los parámetros de crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), y cada entrada queda fijada al código del contrato, así que un contrato aprobado no puede cambiarse más tarde por otro código distinto.
+En el lado Native, el puente solo llega a contratos Native que la **gobernanza** ha aprobado. La lista es pública, en los parámetros de crossvm (`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`), y cada entrada queda fijada al código del contrato, así que un contrato aprobado no puede cambiarse más tarde por otro código distinto.
 
 El contrato Native al que vas a llamar, `qday-receipts`, está en la lista de permitidos de la testnet (propuesta de gobernanza 40, code id 865):
 

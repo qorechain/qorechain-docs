@@ -17,15 +17,17 @@ sidebar_position: 2
 npm i @qorechain/svm @solana/web3.js
 ```
 
-:::caution إرسال معاملات SVM معطَّل
-مسار تنفيذ SVM معطَّل على مستوى الشبكة بأكملها لإرسال المعاملات
-(`code 11, "SVM module is disabled"`)، ونقاط نهاية SVM RPC العامة للقراءة فقط.
-تعمل عمليات القراءة (`getBalance` و`getAccountInfo` و`getSlot` و
-`getSignaturesForAddress` و`getMinimumBalanceForRentExemption` و
-`getLatestBlockhash`). لا تبنِ تدفق تحويل أو نشر برامج على SVM بعد: فمساعدات
-البناء والتوقيع والإرسال أدناه هي واجهة مكتبة العميل ولا يمكنها اليوم إدراج
-معاملة على الشبكات العامة. انظر
-[تطوير SVM](/developer-guide/svm-development).
+:::caution مغلق على الشبكة الرئيسية ومفتوح على شبكة الاختبار
+على **الشبكة الرئيسية** مسار SVM مغلق (`enabled` تساوي `false` في
+`GET /qorechain/svm/v1/params`، جرى التحقق في 29 نوفمبر 2026): تُرفض معاملة SVM
+بالرد `code 11, "SVM module is disabled"`. وعلى **شبكة الاختبار** المسار مفتوح.
+طريقة قبول شبكة الاختبار لمعاملات بصيغة Solana، بما في ذلك نافذة SVM ما بعد الكمومية
+التي يحتاجها مفتاح Solana ليتصرف باسم حسابك على QoreChain، موصوفة في
+[SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329). وتعمل القراءات (`getBalance`،
+`getAccountInfo`، `getSlot`، `getSignaturesForAddress`،
+`getMinimumBalanceForRentExemption`، `getLatestBlockhash`) على نقاط نهاية SVM
+العامة. ولم تُشغَّل مساعِدات الإرسال أدناه على مسار شبكة الاختبار لأجل هذه
+الصفحة. انظر [تطوير SVM](/developer-guide/svm-development).
 :::
 
 ## إنشاء عميل
@@ -57,8 +59,8 @@ console.log(svmAddress(keypair)); // base58
 
 ## تحويل SOL
 
-ابنِ تحويلًا غير موقّع (دون اتصال). يُعرض الإرسال للاكتمال فحسب، ولا يمكن أن
-ينجح على الشبكات العامة ما دام مسار معاملات SVM معطَّلًا:
+ابنِ تحويلًا غير موقّع (دون اتصال). يُعرض الإرسال للاكتمال فحسب؛ ولا يمكن أن
+ينجح على الشبكة الرئيسية، حيث مسار SVM مغلق:
 
 ```ts
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";

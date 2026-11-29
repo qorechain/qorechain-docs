@@ -43,7 +43,7 @@ Hybrid builders take a `signBytesVersion` option (`"auto"` | `"v1"` | `"v2"`); `
 asks the network and therefore needs the REST endpoint (`rest`) on
 `qorechain-vladi` / `qorechain-diana`: it throws instead of guessing. See
 [Which sign-bytes form?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-The form did not change in chain v3.2.3 or v3.2.4 (v3.2.4 runs on the testnet since 19 October 2026 and on mainnet since 23 October 2026; v3.2.5 and v3.2.6 changed nothing here; mainnet runs v3.2.7 from 12 November 2026 and v3.2.8 since 18 November 2026): `"auto"`
+The form did not change in chain v3.2.3 or v3.2.4 (v3.2.4 runs on the testnet since 19 October 2026 and on mainnet since 23 October 2026; v3.2.5 and v3.2.6 changed nothing here; mainnet ran v3.2.7 from 12 November 2026, v3.2.8 from 18 November and runs v3.2.9 since 26 November 2026): `"auto"`
 resolves to v2 on both networks, because both applied the upgrade that switched to it.
 :::
 
@@ -140,7 +140,7 @@ Keep the recovery code: a different code gives a different key.
 
 SDK 0.12.0 is the client release for chain **v3.2.5**, which mainnet applied at
 height 3,906,833 on 29 October 2026 (the testnet applied it on 26 October). Mainnet
-has run v3.2.6 since 4 November, v3.2.7 since 12 November and v3.2.8 since 18 November; the testnet ran v3.2.6 from 27 October, v3.2.7 from 6 to 12 November and v3.2.8 since 12 November; the
+ran v3.2.6 from 4 November, v3.2.7 from 12 November, v3.2.8 from 18 November and runs v3.2.9 since 26 November; the testnet ran v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November, v3.2.9 from 20 November and runs v3.2.10 since 24 November; the
 hybrid signing format, addresses, decimals and memos did not change, so a
 transaction built with 0.10.0 stays valid. TypeScript, Python, Go, Rust and Java
 all move to 0.12.0, with `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -164,8 +164,7 @@ removed there, plus reads on mainnet.
 **Behaviour change to check when you upgrade.** If your code relied on the
 localhost default, select `localnet` or pass `endpoints`. The public testnet
 endpoints are rate limited per IP, so production traffic should run or use its own
-node. No preset sets a gRPC or an SVM endpoint on the public networks (SVM
-transactions are not open), and mainnet has no public EVM WebSocket: code that needs
+node. No preset sets a gRPC or an SVM endpoint on the public networks, and mainnet has no public EVM WebSocket: code that needs
 one of them fails with an error naming the endpoint to pass, instead of falling back
 to localhost. In Rust the optional endpoints are now `Option<String>`; in Python, Go
 and Java an unset endpoint is `None`, an empty string and `null`.
@@ -184,8 +183,8 @@ every language with real transactions on the testnet. It had no builders for
 anything introduced after v3.2.4; the v3.2.5 additions came with
 [0.12.0](#whats-new-0120). Mainnet ran v3.2.7 from 12 November 2026 (height
 4,164,600, governance proposal 16; v3.2.6 from 4 November at height 4,020,000; v3.2.5 before it, from 29 October at height
-3,906,833) and has run v3.2.8 since 18 November 2026 (height 4,273,000, proposal 17); 0.10.0 was built for v3.2.4 and the signing format did not
-change up to v3.2.7. The testnet applied v3.2.5 and v3.2.6 on 26 and 27 October 2026, v3.2.7 on 6 November and v3.2.8 on 12 November (no SDK release has builders for the v3.2.7 messages, which are on mainnet since 12 November 2026). What 0.10.0
+3,906,833), ran v3.2.8 from 18 November 2026 (height 4,273,000, proposal 17) and runs v3.2.9 since 26 November 2026 (height 4,420,000, proposal 18); 0.10.0 was built for v3.2.4 and the signing format did not
+change up to v3.2.7. The testnet applied v3.2.5 and v3.2.6 on 26 and 27 October 2026, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November and v3.2.10 on 24 November (no SDK release has builders for the v3.2.7 messages, which are on mainnet since 12 November 2026). What 0.10.0
 brought (all of it is still in 0.14.0):
 
 | Area | In 0.10.0 |
@@ -205,7 +204,7 @@ at 0.14.0 now.
 ## What 0.9.0 added {#whats-new-090}
 
 SDK 0.9.0 was the client release for chain **v3.2.2** and **v3.2.3** (mainnet
-applied them at heights 3,556,788 and 3,662,051; mainnet ran v3.2.4 from 23 October 2026 (height 3,742,566) ran v3.2.5 from 29 October and v3.2.6 from 4 November, ran v3.2.7 from 12 November 2026 and runs v3.2.8 since 18 November 2026; the testnet has run v3.2.4 or later since 19 October 2026). The
+applied them at heights 3,556,788 and 3,662,051; mainnet ran v3.2.4 from 23 October 2026 (height 3,742,566) ran v3.2.5 from 29 October and v3.2.6 from 4 November, ran v3.2.7 from 12 November 2026, ran v3.2.8 from 18 November and runs v3.2.9 since 26 November 2026; the testnet has run v3.2.4 or later since 19 October 2026). The
 signing format, addresses, decimals, memos and fees did not change, so the
 v2 hybrid sign-bytes form that 0.8.1 and later sign is still the right one.
 What is new:
@@ -239,7 +238,7 @@ some of them cost a fee if you do not know them:
 | --- | --- |
 | No proof-of-possession, scoped-window or EIP-7702 consent builders | Use `qorechaind tx pqc register-key-v2 … --pqc-key <name>`, `open-evm-window --native-only` / `--allowed-targets`, and `authorize-evm-delegation` / `clear-evm-delegation` (see [EVM authorisation window](/getting-started/first-transaction#evm-window), [EIP-7702 delegations](/architecture/post-quantum-security#eip-7702)) |
 | `ensurePqcRegistered` without a `status` broadcast the registration unchecked, and reported success when a different key was registered | A second registration for an account that already holds a key is refused **after the fee is taken**. Read `GET /qorechain/pqc/v1/account/{address}` first and pass `status: { registered: found }` |
-| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | They called a plural `/accounts/` path or the `qor_` namespace, which the public endpoints do not serve (HTTP 501, `-32601`). Read the singular REST route above |
+| `client.rest.getPqcAccount`, `isPqcRegistered`, `getPqcStatus` | They called a plural `/accounts/` path or the `qor_` namespace, which the public endpoints did not serve then (HTTP 501, `-32601`). Read the singular REST route above |
 | `TxClient` / `bankSend` and the rollup, multilayer and cross-VM clients signed classical-only | The networks refuse that for any account that has a key. Send through `signAndBroadcastHybrid` |
 | Failed in-block transactions lost their codespace | Read the transaction from `GET /cosmos/tx/v1beta1/txs/{hash}` |
 | The exported `VERSION` constant of 0.8.3 reported `0.8.0` | Read the installed version from `package.json` |

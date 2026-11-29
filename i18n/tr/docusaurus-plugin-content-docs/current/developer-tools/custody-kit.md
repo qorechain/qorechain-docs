@@ -20,7 +20,7 @@ Saklama kuruluşları, borsalar, ödeme işleyicileri ve cüzdan arka uçları i
 - **Yayın öncesi iki imzanın da kontrolü.** `verifyTx`, `SignDoc` üzerindeki secp256k1 imzasını, ML-DSA-87 katmanını sizin verdiğiniz bir anahtara karşı ve işlemin içindeki açık anahtarın beklediğiniz anahtar olup olmadığını kontrol eder. `{ valid, classical, signerKey, pq }` döndürür ve yalnızca hatalı biçimlendirilmiş girdide hata fırlatır, kötü bir imzada asla. İkinci bir süreç, hiçbir şey gönderilmeden önce imzalanmış her çekim üzerinde bunu çalıştırabilir.
 - **Gerekçeli para yatırma kararları.** `extractDeposits`, bir işlemin gelen her transferini bir `creditable` bayrağı ve bir `reason` ile (`evm_failed`, `fee_refund`, `unsupported_message` veya `null`) döndürür. EVM entegratörlerini şaşırtan durumu yakalar: başarısız bir EVM yürütmesi native düzeyde yine 0 sonuç kodu bildirir.
 - **Düğümle eşleşen bir sorgu oluşturucu.** `buildDepositQuery`, bir adrese gelen transferler için tam olarak yüzde kodlanmış REST yolunu üretir (limit 1 ile 100, yükseklik sınırları, artan sıralama) ve `0x` girdisini `qor1` biçimine çevirir.
-- **Ray başına yazılmış rehberlik.** Kılavuz native rayı, EVM rayını yetkilendirme pencereleriyle birlikte kapsar ve SVM rayının işlemlere açık olmadığını, dolayısıyla onun üzerine hiçbir para yatırma veya çekim akışı kurulmaması gerektiğini belirtir.
+- **Ray başına yazılmış rehberlik.** Kılavuz native rayı, EVM rayını yetkilendirme pencereleriyle birlikte kapsar ve SVM rayının işlemlere açık olmadığını, dolayısıyla onun üzerine hiçbir para yatırma veya çekim akışı kurulmaması gerektiğini belirtir. Ağlarda ray ana ağda kapalı, test ağında açıktır.
 
 ## Kullanım senaryoları {#use-cases}
 
@@ -61,7 +61,7 @@ Kit hiçbir imza şeması uygulamaz. ML-DSA-87 ve secp256k1 doğrulaması QoreSi
 |---|---|---|
 | Native (Cosmos SDK) | secp256k1 `SIGN_MODE_DIRECT` artı bir ML-DSA-87 (FIPS 204) katmanı. Kayıtlı anahtarı olan bir hesabın klasik yolu yoktur; anahtarsız bir hesap yalnızca anahtarını kaydetmek (veya jail'den çıkmak) için klasik gönderebilir. | açık |
 | EVM | Sıradan secp256k1 Ethereum işlemleri (EIP-155 ve EIP-1559); kayıtlı bir ML-DSA-87 anahtarı ve canlı bir yetkilendirme penceresi olan gönderici için kabul edilir, pencere hibrit bir native ray işlemiyle açılır: pencere başına bir ML-DSA-87 imzası. | açık |
-| SVM | Uygulanamaz | işlemlere açık değil |
+| SVM | Uygulanamaz | kit tarafından kapsanmıyor; ana ağda kapalı, test ağında açık |
 
 ### Hibrit native ray işlemleri {#hybrid}
 
@@ -272,12 +272,12 @@ Codespace ve kod üzerinden birlikte dallanın ve ham günlüğü saklayın.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Düğüm sürümü | v3.2.8 (18 Kasım 2026'da uygulandı; v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.2.9 (20 Kasım'da uygulandı; v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
+| Düğüm sürümü | v3.2.9 (26 Kasım 2026'da uygulandı; v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.2.10 (24 Kasım'da uygulandı; v3.2.9, 20 Kasım'da, v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
 
 - Birim `uqor`'dur (1 QOR = 10^6 uqor; EVM rayında 1 uqor = 10^12 wei). Asgari gaz fiyatı 0,1 uqor, unbonding süresi 21 gün ve memo sınırı 256 karakterdir. Bu değerler 27 Ekim 2026'da her iki ağdan okundu (mainnet 4 Kasım 2026'da yeniden okundu: unbonding 1.814.400 saniye, asgari gaz fiyatı 0,1 uqor, memo sınırı 256 karakter) ve yönetişimle değişebilir; bu yüzden üretimde bunları zincirden okuyun.
 - Para yatırmalar anahtar veya kayıt gerektirmez. Göndermek, sıcak adres başına kayıtlı bir ML-DSA-87 anahtarı gerektirir.
 - Üretim için kendi tam düğümlerinizi çalıştırın. Genel uç noktalar hız sınırlıdır ve geliştirme içindir. Bir betik `403 Forbidden` alırsa açık bir `User-Agent` başlığı ayarlayın. Bkz. [düğüm çalıştırma](/developer-guide/running-a-node) ve [mainnet'e bağlanma](/getting-started/connecting-to-mainnet).
-- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.2.8'e kadar olanları uyguladı; testnet ayrıca v3.2.8'i ve v3.2.9'u).
+- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.2.9'a kadar olanları uyguladı; testnet ayrıca v3.2.10'u).
 - Testnet üzerindeki test token'ları (`erc20:0x...` biçimindeki bank denom'ları, bir IBC token'ı) mainnet'te yoktur. Her iki ağda da `uqor` kaydedin.
 - Testnet QOR'u QoreChain dashboard faucet'inden gelir ve değeri yoktur. Bkz. [testnet'e bağlanma](/getting-started/connecting-to-testnet).
 
@@ -313,7 +313,7 @@ Lisans Apache-2.0. Bakımcı: QoreChain Association.
 - `validateAddress` 20 baytlık adresleri kabul eder. Daha uzun modül ve sözleşme hesap adresleri, para yatırma ve ödeme adresleri için olması gerektiği gibi reddedilir.
 - `extractDeposits`, `MsgSend`, `MsgMultiSend` ve başarılı `MsgEthereumTx` işlemlerini otomatik olarak hesaba kaydeder. Diğer mesajlar (ödül çekimleri, sözleşme çağrıları, IBC transferleri) hesaba kaydedilmez, inceleme için döndürülür.
 - `verifyTx` tek imzalayıcılı işlemleri doğrular.
-- SVM rayı işlemlere açık değildir. Onun üzerine para yatırma veya çekim akışları kurmayın.
+- Kit, ana ağda kapalı, test ağında açık olan SVM rayını kapsamaz. Onun üzerine para yatırma veya çekim akışları kurmayın.
 - Kitin kendi kodu 0.1.0 sürümünde örnek koddur. İşlev adları ve imzaları sürümler arasında değişebilir ve Go modülü etiketi kararlı bir API sözü vermez.
 - Bu sayfa yazılırken yalnızca Go örnekleri ve test paketi çalıştırıldı. Diğer dört dildeki canlı kontroller ve vektör kontrolleri yeniden çalıştırılmadı.
 - Deponun Python README dosyası, `qorechain-qoresign` 0.1.1 PyPI'de olana kadar `verify_tx` işlevinin bir içe aktarma hatası verdiğini hâlâ söylüyor olabilir. Bu sürüm yayınlanmıştır, dolayısıyla bu not güncel değildir.

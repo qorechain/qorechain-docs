@@ -35,7 +35,7 @@ esempio. Consulta il sorgente collegato per il programma completo ed eseguibile.
 Crea un client e leggi lo stato pubblico della chain — un saldo bancario nativo
 e uno snapshot della tokenomics. Richiede un nodo raggiungibile. L'esempio nel
 repository legge lo snapshot tramite `client.qor`, una chiamata JSON-RPC `qor_`
-che gli endpoint pubblici non servono; lo snippet qui sotto usa l'equivalente
+che l'endpoint EVM pubblico della mainnet non serve; lo snippet qui sotto usa l'equivalente
 REST (le statistiche di burn), che funziona su mainnet e testnet.
 
 ```ts
@@ -94,9 +94,9 @@ console.log(result.transactionHash);
 Costruisci un trasferimento SOL con un'istruzione memo sul runtime
 compatibile con Solana (SVM) di QoreChain, usando `@qorechain/svm`. Costruisce
 e stampa la transazione offline. L'invio richiede un JSON-RPC SVM raggiungibile
-e un account con fondi, e non può riuscire sulle reti pubbliche: l'invio di
-transazioni SVM è disabilitato su tutta la rete e gli endpoint SVM pubblici
-sono di sola lettura (vedi [Sviluppo SVM](/developer-guide/svm-development)).
+e un account con fondi. Non può riuscire sulla mainnet, dove la lane SVM è chiusa. La lane è aperta sulla testnet
+(vedi [SVM sulla testnet](/developer-guide/svm-testnet-v329)); per questa pagina
+l'invio da questo esempio non è stato eseguito lì.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -126,8 +126,8 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 Usa `@qorechain/evm` (un livello sottile sopra viem) per chiamare i precompile
 di sola lettura di QoreChain e leggere un saldo ERC-20. L'id della chain EVM
 viene rilevato automaticamente tramite `eth_chainId`. I precompile non sono
-attivi sulla mainnet, e sulla testnet lo sono solo quelli di verifica PQC, di stato
-delle chiavi PQC e dei parametri di consenso (vedi
+attivi sulla mainnet, e sulla testnet lo sono quelli di verifica PQC, di stato
+delle chiavi PQC, dei parametri di consenso e del bridge cross-VM (vedi
 [Stato della rete](/developer-guide/evm-precompiles#network-status)); dove un
 precompile è inattivo, e su un nodo che ne è privo, quelle chiamate lanciano "feature
 not present", segnalato per singola chiamata.

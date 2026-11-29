@@ -144,7 +144,7 @@ Ne restreignez pas une fenêtre de déploiement avec `--native-only` ou `--allow
 ## Ce qui est différent sur le testnet {#diana-notes}
 
 - **CosmWasm** n'accepte sur le testnet que des codes approuvés par la gouvernance : vous ne pouvez donc pas y téléverser votre propre contrat. Solidity est la voie ouverte.
-- **SVM** n'est pas disponible.
+- Les transactions **SVM** sont ouvertes sur le testnet mais ne sont pas couvertes par ce guide. Voir [SVM sur le testnet](/developer-guide/svm-testnet-v329).
 - Le mainnet fonctionne de la même façon avec le chain ID 9801 et `https://evm.qore.host`, mais commencez par le testnet.
 
 ## Erreurs courantes {#errors}

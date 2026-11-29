@@ -35,7 +35,7 @@ ejemplo. Consulta el código fuente enlazado para ver el programa completo y eje
 Crea un cliente y lee el estado público de la cadena: un saldo bancario nativo y
 una instantánea de la tokenómica. Necesita un nodo accesible. El ejemplo del
 repositorio lee la instantánea a través de `client.qor`, una llamada JSON-RPC
-`qor_` que los endpoints públicos no sirven; el fragmento siguiente usa el
+`qor_` que el endpoint EVM público de la mainnet no sirve; el fragmento siguiente usa el
 equivalente REST (las estadísticas de quema), que funciona en mainnet y testnet.
 
 ```ts
@@ -94,10 +94,10 @@ console.log(result.transactionHash);
 Construye una transferencia de SOL con una instrucción de memo en el runtime
 compatible con Solana (SVM) de QoreChain, usando `@qorechain/svm`. Construye e
 imprime la transacción sin conexión. Para enviarla se necesita un JSON-RPC de
-SVM accesible y una cuenta con fondos, y no puede tener éxito en las redes
-públicas: el envío de transacciones SVM está deshabilitado en toda la red y los
-endpoints SVM públicos son de solo lectura (consulta
-[Desarrollo SVM](/developer-guide/svm-development)).
+SVM accesible y una cuenta con fondos. No puede tener éxito en la mainnet, donde
+el carril SVM está cerrado. El carril está abierto en la testnet (consulta
+[SVM en la testnet](/developer-guide/svm-testnet-v329)); el envío desde este ejemplo
+no se ejecutó allí para esta página.
 
 ```ts
 import { deriveSvmAccount } from "@qorechain/sdk";
@@ -126,8 +126,8 @@ tx.add(createMemoInstruction("hello from @qorechain/svm", [keypair.publicKey]));
 
 Usa `@qorechain/evm` (una capa ligera sobre viem) para invocar precompilados de
 QoreChain de solo lectura y leer un saldo ERC-20. El chain id de EVM se detecta
-automáticamente mediante `eth_chainId`. Los precompilados no están activos en mainnet, y en la testnet solo lo están los de verificación PQC, estado de clave PQC y parámetros de
-consenso (consulta el
+automáticamente mediante `eth_chainId`. Los precompilados no están activos en mainnet, y en la testnet solo lo están los de verificación PQC, estado de clave PQC, parámetros de
+consenso y puente cross-VM (consulta el
 [Estado de la red](/developer-guide/evm-precompiles#network-status)); donde un
 precompilado no está activo, y en un nodo que no los tenga, esas llamadas lanzan "feature not
 present", y se informa por cada llamada.

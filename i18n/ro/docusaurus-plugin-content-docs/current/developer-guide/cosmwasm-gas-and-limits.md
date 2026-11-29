@@ -9,8 +9,8 @@ sidebar_position: 6
 
 Contractele QoreChain Native (numele sub care QoreChain își denumește mediul de execuție CosmWasm) sunt tarifate după costul pe care îl are rularea lor pentru un validator. Începând cu versiunea **v3.2.8**, prețul unui apel de contract depinde de trei lucruri: dacă codul contractului este deja încărcat în memorie pentru blocul curent, cât de aglomerat este blocul cu lucru de contract și câtă memorie atinge apelul. Încărcările de cod sunt limitate ca dimensiune și ca formă.
 
-:::note Mai întâi testnet
-v3.2.8 rulează pe testnet-ul **`qorechain-diana`** din 12 noiembrie 2026. Mainnet-ul (`qorechain-vladi`) o aplică printr-un upgrade ulterior de guvernanță, deci cifrele de mai jos descriu testnet-ul de azi și mainnet-ul după acel upgrade. Fiecare comandă folosește `--chain-id qorechain-diana`; înlocuiți cu `qorechain-vladi` după ce mainnet-ul s-a actualizat.
+:::note Unde se aplică aceste reguli
+v3.2.8 a ajuns pe testnet-ul **`qorechain-diana`** pe 12 noiembrie 2026 și pe mainnet (`qorechain-vladi`) pe 18 noiembrie 2026, iar versiunile pe care rețelele le rulează astăzi (v3.2.10 pe testnet, v3.2.9 pe mainnet) sunt ulterioare ei. Cifrele de mai jos au fost măsurate pe testnet. Fiecare comandă folosește `--chain-id qorechain-diana`. Încărcarea codului și instanțierea rămân închise pe mainnet.
 :::
 
 ## De ce contează {#why}

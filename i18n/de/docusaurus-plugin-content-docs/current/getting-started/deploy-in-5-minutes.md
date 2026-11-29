@@ -144,7 +144,7 @@ Engen Sie ein Deployment-Fenster nicht mit `--native-only` oder `--allowed-targe
 ## Was im Testnet anders ist {#diana-notes}
 
 - **CosmWasm** akzeptiert im Testnet nur von der Governance genehmigte Codes, Sie können dort also keinen eigenen Contract hochladen. Solidity ist der offene Weg.
-- **SVM** ist nicht verfügbar.
+- **SVM**-Transaktionen sind im Testnet offen, werden aber in diesem Leitfaden nicht behandelt. Siehe [SVM im Testnet](/developer-guide/svm-testnet-v329).
 - Das Mainnet funktioniert genauso mit Chain-ID 9801 und `https://evm.qore.host`, aber beginnen Sie im Testnet.
 
 ## Häufige Fehler {#errors}

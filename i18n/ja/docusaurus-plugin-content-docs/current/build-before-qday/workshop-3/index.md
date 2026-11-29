@@ -40,7 +40,7 @@ date: 2026-11-20
 | 封筒 | 封をしたメッセージ。好きな方法で送れるテキストファイルとして保存されます |
 | Native | QoreChain Native。コントラクトを Rust で書く CosmWasm のレーン |
 | ブリッジ precompile | `0x0000000000000000000000000000000000000901` にある組み込みのコントラクトで、EVM コントラクトから Native コントラクトを呼び出せるようにします |
-| 許可リスト | ブリッジが到達してよいとガバナンスが承認した Native コントラクトの一覧 |
+| 許可リスト | ブリッジが到達してよいとガバナンスが承認したターゲット。このワークショップでは、その中の Native コントラクトを使います |
 | EVM ウィンドウ | アカウントから Ethereum 形式のトランザクションを送るための、短く限定された許可。開くには両方の鍵で署名したトランザクションが必要です |
 
 :::caution 使い捨てのテストネットアカウントだけを使う
@@ -283,11 +283,11 @@ executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)
 
 | 引数 | 意味 |
 | --- | --- |
-| `targetVM` | Native は `1` |
+| `targetVM` | Native は `1` で、このワークショップで使う値です（`2` は SVM プログラムを対象にします。[EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照） |
 | `targetContract` | Native コントラクトの `qor1...` アドレス |
 | `payload` | Native コントラクトへの JSON メッセージ |
 
-ブリッジが到達できるのは、**ガバナンス**が承認した Native コントラクトだけです。一覧は crossvm パラメーター（`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`）で公開されており、各エントリーはコントラクトのコードに固定されています。そのため、承認されたコントラクトを、あとから別のコードに差し替えることはできません。
+Native 側では、ブリッジが到達できるのは、**ガバナンス**が承認した Native コントラクトだけです。一覧は crossvm パラメーター（`GET https://api-testnet.qore.host/qorechain/crossvm/v1/params`）で公開されており、各エントリーはコントラクトのコードに固定されています。そのため、承認されたコントラクトを、あとから別のコードに差し替えることはできません。
 
 呼び出す Native コントラクト `qday-receipts` は、テストネットの許可リストに入っています（ガバナンス提案 40、コード ID 865）。
 
