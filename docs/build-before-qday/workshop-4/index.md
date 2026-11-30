@@ -326,7 +326,7 @@ Everything is in one file, `ibc.mjs`. `sendTx()` builds and signs a hybrid QoreC
 
 Guide: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). There is no new code: you use the [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) from Workshop 1.
 
-The steps below use the **QoreX 0.4.5 browser extension** on Chrome or Firefox. The Safari extension is an earlier version. The QoreX app (1.2.5, iPhone and Android) has Developer mode too: you switch it on in **Settings**, as explained in [Developer mode](/qorex/developer-mode).
+The steps below use the **QoreX 0.4.5 browser extension** on Chrome or Firefox. The current builds are extension 0.4.6, Safari 1.8.3 and app 1.2.6; release 1.2.6 / 0.4.6 did not change Developer mode, and the steps were not run again on it. The QoreX app (iPhone and Android) has Developer mode too: you switch it on in **Settings**, as explained in [Developer mode](/qorex/developer-mode).
 
 ### What a dApp talks to {#providers}
 

@@ -9,7 +9,7 @@ sidebar_position: 2
 
 QoreX **브라우저 확장 프로그램**은 데스크톱용 QoreChain 지갑입니다. 지갑을 생성하거나 가져오고, QOR을 보관, 전송, 스테이킹하며, dApp에 연결할 수 있는 **독립형 지갑**인 동시에, 모든 웹사이트가 QoreX를 발견하고 모든 요청을 명시적이고 해독된 승인 절차로 바꿀 수 있게 해주는 구성 요소입니다. 데스크톱 브라우저에서 QoreChain을 사용하는 모든 분과, 웹 앱이 QoreChain 지갑과 함께 동작하기를 원하는 개발자를 위한 것입니다.
 
-세 개의 스토어(Chrome, Firefox, Safari)에서 **정식 공개되어 사용 가능**하며, 모두 확장 프로그램 0.4.5를 제공합니다. [브라우저별로 어떤 버전이 서비스 중인가](#versions)를 참고하세요.
+세 개의 스토어(Chrome, Firefox, Safari)에서 **정식 공개되어 사용 가능**하며, 모두 확장 프로그램 0.4.6를 제공합니다. [브라우저별로 어떤 버전이 서비스 중인가](#versions)를 참고하세요.
 
 ## 혁신 요소 {#innovations}
 
@@ -50,20 +50,20 @@ QoreX **브라우저 확장 프로그램**은 데스크톱용 QoreChain 지갑�
 ### 브라우저별로 어떤 버전이 서비스 중인가 {#versions}
 
 :::note
-2026년 11월 27일에 확인한 버전입니다. iPhone 및 Android 앱 1.2.5와 Chrome 및 Firefox 확장 프로그램 0.4.5는 출시되었습니다. 확장 프로그램 0.4.5가 포함된 Safari 1.8.2는 스토어 심사 중입니다. Safari에서는 이 설명서가 0.4.5에 대해 설명하는 기능을 Mac App Store에서 업데이트를 제공할 때 이용할 수 있습니다. 공유한 결제 링크의 웹 페이지가 공개되었습니다. [앱 없이 결제 링크 열기](/qorex/send-and-receive#pay-web)를 참고하세요.
+2026년 12월 1일에 확인한 버전입니다. iPhone 및 Android 앱 1.2.6, Chrome 및 Firefox 확장 프로그램 0.4.6, 그리고 확장 프로그램 0.4.6이 포함된 Safari 1.8.3은 출시되었습니다. 공유한 결제 링크의 웹 페이지가 공개되었습니다. [앱 없이 결제 링크 열기](/qorex/send-and-receive#pay-web)를 참고하세요.
 :::
 
 각 스토어의 현재 버전:
 
 | 스토어 | 현재 버전 |
 |---|---|
-| Chrome Web Store | 0.4.5 |
-| Firefox Add-ons | 0.4.5 |
-| Safari (Mac App Store, **QoreX Wallet** macOS 앱) | 1.8.1, 확장 프로그램 0.4.3 포함 (Mac App Store는 자체 `1.x` 번호 체계를 사용합니다) |
+| Chrome Web Store | 0.4.6 |
+| Firefox Add-ons | 0.4.6 |
+| Safari (Mac App Store, **QoreX Wallet** macOS 앱) | 1.8.3, 확장 프로그램 0.4.6 포함 (Mac App Store는 자체 `1.x` 번호 체계를 사용합니다) |
 
 스토어 심사 완료 시점이 서로 다르기 때문에 한 스토어가 다른 스토어보다 오래된 빌드를 제공할 수 있습니다. 스토어 등록 정보에는 항상 현재 버전이 표시됩니다. [브라우저별로 어떤 버전이 서비스 중인가](/qorex/overview#versions)도 참고하세요.
 
-확장 프로그램 0.4.x에는 [자동 잠금](#unlock), [모든 전송 전 검토](#send), [CSV 내보내기가 있는 내역](#history), [결제 요청](#pay-requests), [연락처](#contacts), [내 자산 보호](#protection), [양자 내성 키 복구, 교체, 멀티시그](#pqc-care), 분리된 [스테이킹 화면](#stake), [코인 선택부터 시작하는 받기 화면](#receive), [dApp용 EVM 서명](#standards), [더 안전한 EVM 접근 창](#evm-window), [개발자 도구](#developer-tools)가 추가됩니다. 버전별 전체 목록은 [1.2.5 / 0.4.5 빌드에서 추가된 점](/qorex/overview#whats-new-125)과 그 뒤의 목록에 있습니다.
+확장 프로그램 0.4.x에는 [자동 잠금](#unlock), [모든 전송 전 검토](#send), [CSV 내보내기가 있는 내역](#history), [결제 요청](#pay-requests), [연락처](#contacts), [내 자산 보호](#protection), [양자 내성 키 복구, 교체, 멀티시그](#pqc-care), 분리된 [스테이킹 화면](#stake), [코인 선택부터 시작하는 받기 화면](#receive), [dApp용 EVM 서명](#standards), [더 안전한 EVM 접근 창](#evm-window), [개발자 도구](#developer-tools)가 추가됩니다. 버전별 전체 목록은 [1.2.6 / 0.4.6 빌드에서 추가된 점](/qorex/overview#whats-new-126), [1.2.5 / 0.4.5 빌드에서 추가된 점](/qorex/overview#whats-new-125)과 그 뒤의 목록에 있습니다.
 
 0.2.6 이후 확장 프로그램에는 다음도 추가되었습니다. [하나의 비밀번호로 여러 지갑](#wallets), [직접 추가하는 Ethereum 방식 계정](#coin60), [Claim & restake](#stake)(청구 후 재스테이킹), **언스테이킹 진행 중** 목록, [컨트랙트로 토큰 추가](#custom-tokens), [모든 네트워크에서 받기](#receive), [취소 기능이 있는 연결된 사이트](#connected-sites), [EVM 접근 창](#evm-window), [dApp용 `signAndBroadcast`](#sign-and-broadcast), 그리고 모든 메시지, 수수료, 만료 시점을 보여주는 승인 화면.
 
@@ -261,7 +261,7 @@ QoreX는 세 가지 인터페이스를 노출하며, 모두 페이지에 `window
 :::note SVM 레인에 직접 접근하기
 동일한 인터페이스는 `window.qorex.svm`에서도 사용할 수 있습니다 (`connect` / `signAndSendTransaction` / `signMessage`). Wallet-Standard 자동 탐지와 완전히 구현된 SVM 레인은 **0.1.5**에서 출시되었으며, Chrome과 Firefox 양쪽에서 모두 서비스 중입니다([브라우저별로 어떤 버전이 서비스 중인가](#versions) 참고).
 
-Solana 승인 화면은 **명령(instruction)마다 한 줄**을 표시하며, QoreX가 해독할 수 있는 경우 해독합니다. SOL 전송(수신자와 lamports), SPL 토큰 전송, **"ALLOW SPENDING of your tokens"**(approve), **"HAND OVER control of the account"**(set authority), 토큰 계정 닫기가 이에 해당하며, 그 외에는 프로그램과 함께 "instruction QoreX cannot read"라고 표시합니다. approve 또는 set-authority 명령이 포함된 요청에는 "wants authority over your Solana tokens - read every line below"라는 머리말이 붙습니다. 사용자의 지갑을 서명자로 명시하지 않은 트랜잭션은 거부되고, `signMessage`는 실제로는 트랜잭션인 바이트에는 서명하지 않으며, 서명은 **고전 서명**으로 표시됩니다. [하이브리드 서명](#pqc)을 참고하세요.
+Solana 승인 화면은 **명령(instruction)마다 한 줄**을 표시하며, QoreX가 해독할 수 있는 경우 해독합니다. SOL 전송(수신자와 lamports), SPL 토큰 전송, **"ALLOW SPENDING of your tokens"**(approve), **"HAND OVER control of the account"**(set authority), 토큰 계정 닫기가 이에 해당하며, 그 외에는 프로그램과 함께 "instruction QoreX cannot read"라고 표시합니다. approve 또는 set-authority 명령이 포함된 요청에는 "wants authority over your Solana tokens - read every line below"라는 머리말이 붙습니다. 사용자의 지갑을 서명자로 명시하지 않은 트랜잭션은 거부되고, `signMessage`는 실제로는 트랜잭션인 바이트에는 서명하지 않으며, 서명은 **고전 서명**으로 표시됩니다. [하이브리드 서명](#pqc)을 참고하세요. 확장 프로그램 0.4.6부터 `signMessage`는 <strong>읽을 수 있는 텍스트만</strong> 서명하고 전체를 보여 줍니다. [Solana](/qorex/dapp-integration#solana)를 참고하세요.
 :::
 
 ## 코인 및 토큰 {#custom-tokens}
@@ -392,15 +392,15 @@ QoreX가 직접 개시하는 모든 네이티브 QOR 전송은 두 번 서명됩
 
 | 스토어 | 등록 정보 | 현재 버전 | 링크 |
 |---|---|---|---|
-| Chrome Web Store | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox Add-ons | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store (Safari) | **QoreX Wallet**, 앱 1.8.1 | 확장 프로그램 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome Web Store | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox Add-ons | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store (Safari) | **QoreX Wallet**, 앱 1.8.3 | 확장 프로그램 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 QoreX 소스 코드는 공개되어 있지 않습니다. 스토어 등록 정보에는 항상 현재 버전이 표시됩니다.
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **EVM 서명에는 제한이 있습니다.** 프로바이더는 `personal_sign`, `eth_signTypedData_v4`, `eth_sendTransaction`(QoreChain, 그리고 사이트별 Ethereum)에 서명하며 다른 서명 메서드는 거부합니다. QoreChain에서는 MetaMask에서 가져온 계정만 보낼 수 있고, EVM 트랜잭션에는 인가 창이 필요하며(승인 화면이 해당 트랜잭션용 창을 엽니다), secp256k1 서명만 담습니다. [QoreX와 dApp 연동하기](/qorex/dapp-integration#evm)를 참고하세요.
+- **EVM 서명에는 제한이 있습니다.** 프로바이더는 `personal_sign`, `eth_signTypedData_v4`, `eth_sendTransaction`(QoreChain, 그리고 사이트별 Ethereum)에 서명하며 다른 서명 메서드는 거부합니다. QoreChain에서는 MetaMask에서 가져온 계정만 보낼 수 있고, EVM 트랜잭션에는 인가 창이 필요하며(승인 화면이 해당 트랜잭션용 창을 엽니다), secp256k1 서명만 담습니다. [QoreX와 dApp 연동하기](/qorex/dapp-integration#evm)를 참고하세요. 확장 프로그램 0.4.6부터 `personal_sign`은 읽을 수 있는 텍스트만 서명합니다([EVM dApp](/qorex/dapp-integration#evm) 참고).
 - **`window.qorex.native`는 Keplr 방식이며 Keplr의 완전한 대체물이 아닙니다.** `window.keplr` 별칭이 없습니다. `signAmino`와 `sendTx`가 없으며, Amino는 코드 `4200`으로 거부됩니다. `getOfflineSigner`와 `signDirect`는 작동하며, 페이지가 ML-DSA-87 계층을 가져오지 않으면 QoreX가 추가합니다. `signArbitrary`와 `verifyArbitrary`(메시지 서명)는 0.4.0부터 작동합니다. dApp은 네트워크를 전환할 수 없고, 지갑 전용 메시지(키 관리, 지출 규칙, EVM 창, 특정 권한 부여)는 모든 사이트에서 거부됩니다.
 - **모바일 전용:** 포트폴리오, Q-Day 스캐너, 소셜 복구, Legacy, 로그인, 기기 연결, @핸들 청구.
 - 확장 프로그램에는 **Swap 화면이 없습니다.**

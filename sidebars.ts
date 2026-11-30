@@ -363,6 +363,7 @@ const sidebars: SidebarsConfig = {
         "qorex/browser-extension",
         "qorex/getting-started",
         "qorex/send-and-receive",
+        "qorex/my-money",
         "qorex/portfolio-and-staking",
         "qorex/security-and-recovery",
         "qorex/account-and-dashboard",

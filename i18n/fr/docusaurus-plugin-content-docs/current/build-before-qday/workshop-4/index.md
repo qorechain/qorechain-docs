@@ -326,7 +326,7 @@ Tout est dans un seul fichier, `ibc.mjs`. `sendTx()` construit et signe une tran
 
 Guide : [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). Il n'y a pas de nouveau code : vous utilisez le [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) de l'atelier 1.
 
-Les étapes ci-dessous utilisent l'**extension de navigateur QoreX 0.4.5** sur Chrome ou Firefox. L'extension Safari est une version antérieure. L'application QoreX (1.2.5, iPhone et Android) a aussi le Mode développeur : vous l'activez dans les **Réglages**, comme expliqué dans [Mode développeur](/qorex/developer-mode).
+Les étapes ci-dessous utilisent l'**extension de navigateur QoreX 0.4.5** sur Chrome ou Firefox. Les versions actuelles sont l'extension 0.4.6, Safari 1.8.3 et l'application 1.2.6 ; la publication 1.2.6 / 0.4.6 n'a pas modifié le Mode développeur, et les étapes n'ont pas été rejouées avec elle. L'application QoreX (iPhone et Android) a aussi le Mode développeur : vous l'activez dans les **Réglages**, comme expliqué dans [Mode développeur](/qorex/developer-mode).
 
 ### Avec quoi une dApp communique {#providers}
 

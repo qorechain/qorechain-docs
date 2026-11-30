@@ -74,6 +74,8 @@ QoreX lehnt ab: einen Token, der bereits mitgeliefert wird, einen, den Sie schon
 
 ## Zahlungsanforderungen {#payment-requests}
 
+In der App (1.2.6 und neuer) kann [Mein Geld](/qorex/my-money#split) eine Ausgabe in eine signierte Anforderung pro Person aufteilen, und es warnt Sie in der Prüfansicht beim Senden, wenn eine Zahlung Geld verwenden würde, das für ein [Sparziel](/qorex/my-money#goals) zurückgelegt ist.
+
 Fordern Sie mit einem signierten Link, den Sie teilen oder kopieren, einen QOR-Betrag von jemandem an. Das funktioniert in der App, der Erweiterung und der Safari-Erweiterung, im Mainnet und im Testnet, und erfordert **keine** QoreX-Anmeldung.
 
 **Eine Anforderung erstellen**
@@ -102,7 +104,7 @@ QoreX bezahlt Anforderungen vorerst nur in QOR. Bei einer Testnet-Anforderung st
 
 ### Einen Zahlungslink ohne die App öffnen {#pay-web}
 
-Auf einem iPhone oder Android-Telefon mit QoreX 1.2.5 öffnet ein Link `https://link.qore.network/pay?` die App. Ohne die App zeigt er eine Webseite auf Englisch. Die Seite prüft die Signatur in Ihrem Browser, auch dass der Unterzeichner die Empfangsadresse besitzt, und lehnt einen Link, der die Prüfung nicht besteht, mit Begründung ab. Zum Prüfen und Anzeigen der Anforderung stellt sie keine eigenen Netzwerkanfragen, und sie verwendet weder Analyse-Werkzeuge noch Cookies. Bei einem gültigen Link zeigt sie Betrag, Empfänger, eine etwaige Notiz, das Memo-Kennzeichen und das Netzwerk. Ein @handle kann sie nicht prüfen: QoreX prüft ihn im Register, bevor Sie zahlen. Die Seite bietet:
+Auf einem iPhone oder Android-Telefon mit QoreX 1.2.5 oder neuer öffnet ein Link `https://link.qore.network/pay?` die App. Ohne die App zeigt er eine Webseite auf Englisch. Die Seite prüft die Signatur in Ihrem Browser, auch dass der Unterzeichner die Empfangsadresse besitzt, und lehnt einen Link, der die Prüfung nicht besteht, mit Begründung ab. Zum Prüfen und Anzeigen der Anforderung stellt sie keine eigenen Netzwerkanfragen, und sie verwendet weder Analyse-Werkzeuge noch Cookies. Bei einem gültigen Link zeigt sie Betrag, Empfänger, eine etwaige Notiz, das Memo-Kennzeichen und das Netzwerk. Ein @handle kann sie nicht prüfen: QoreX prüft ihn im Register, bevor Sie zahlen. Die Seite bietet:
 
 - **Open in QoreX**.
 - **Pay with Keplr**. Damit wird die Zahlung nicht gesendet. Die Seite fügt QoreChain zu Keplr hinzu und zeigt Ihre Keplr-Adresse, mit Schaltflächen zum Kopieren von Empfängeradresse, Betrag und Memo. Sie fordert Keplr nicht zum Signieren auf, weil QoreChain für diese Zahlung eine (hybride) Post-Quanten-Signatur verlangt, die Keplr heute nicht selbst hinzufügen kann. Zahlen Sie in QoreX oder in einer anderen Wallet, die QoreChain-Zahlungen signiert, und übernehmen Sie das Memo unverändert.

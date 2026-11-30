@@ -9,7 +9,7 @@ sidebar_position: 2
 
 **Extensia de browser** QoreX este portofelul QoreChain pentru desktop. Este un **portofel de sine stătător** (creezi sau imporți un portofel, deții, trimiți și pui în stake QOR și te conectezi la dApp-uri) și este elementul care permite oricărui site web să descopere QoreX și să transforme fiecare cerere într-o aprobare explicită și decodată. Este pentru oricine folosește QoreChain dintr-un browser de desktop și pentru dezvoltatorii care vor ca aplicația lor web să funcționeze cu un portofel QoreChain.
 
-Este **live și public** pe trei magazine (Chrome, Firefox și Safari), toate purtând extensia 0.4.5. Vezi [ce versiune este live unde](#versions).
+Este **live și public** pe trei magazine (Chrome, Firefox și Safari), toate purtând extensia 0.4.6. Vezi [ce versiune este live unde](#versions).
 
 ## Inovații {#innovations}
 
@@ -50,20 +50,20 @@ Instalează întotdeauna din una dintre aceste listări.
 ### Ce versiune este live unde {#versions}
 
 :::note
-Versiuni verificate pe 27 noiembrie 2026. Aplicațiile 1.2.5 pentru iPhone și Android și extensiile 0.4.5 pentru Chrome și Firefox sunt disponibile. Safari 1.8.2, care conține extensia 0.4.5, este în verificare la magazin: pe Safari, funcțiile pe care acest manual le descrie pentru 0.4.5 ajung la tine când Mac App Store oferă actualizarea. Pagina web a linkurilor de plată distribuite este online; vezi [Deschiderea unui link de plată fără aplicație](/qorex/send-and-receive#pay-web).
+Versiuni verificate pe 1 decembrie 2026. Aplicațiile 1.2.6 pentru iPhone și Android, extensiile 0.4.6 pentru Chrome și Firefox și Safari 1.8.3, care conține extensia 0.4.6, sunt disponibile. Pagina web a linkurilor de plată distribuite este online; vezi [Deschiderea unui link de plată fără aplicație](/qorex/send-and-receive#pay-web).
 :::
 
 Versiunea curentă din fiecare magazin:
 
 | Magazin | Versiunea curentă |
 |---|---|
-| Chrome Web Store | 0.4.5 |
-| Firefox Add-ons | 0.4.5 |
-| Safari (Mac App Store, aplicația macOS **QoreX Wallet**) | 1.8.1, care conține extensia 0.4.3 (Mac App Store folosește propria numerotare `1.x`) |
+| Chrome Web Store | 0.4.6 |
+| Firefox Add-ons | 0.4.6 |
+| Safari (Mac App Store, aplicația macOS **QoreX Wallet**) | 1.8.3, care conține extensia 0.4.6 (Mac App Store folosește propria numerotare `1.x`) |
 
 Recenziile magazinelor ajung în momente diferite, astfel încât un magazin poate servi un build mai vechi decât altul; listarea din magazin arată mereu versiunea sa curentă. Vezi și [Ce versiune este live unde](/qorex/overview#versions).
 
-Extensia 0.4.x adaugă [blocarea automată](#unlock), o [verificare înaintea fiecărui transfer](#send), [Istoricul cu export CSV](#history), [cererile de plată](#pay-requests), [contactele](#contacts), [Protecția banilor mei](#protection), [repararea, rotirea și multisig-ul cheii post-cuantice](#pqc-care), [ecrane de staking](#stake) separate, un [ecran Primește care începe cu moneda](#receive), [semnarea EVM pentru dApp-uri](#standards), [ferestre de acces EVM mai sigure](#evm-window) și [Uneltele pentru dezvoltatori](#developer-tools). Lista completă pe versiuni este în [Ce adaugă versiunile 1.2.5 / 0.4.5](/qorex/overview#whats-new-125) și în listele care urmează.
+Extensia 0.4.x adaugă [blocarea automată](#unlock), o [verificare înaintea fiecărui transfer](#send), [Istoricul cu export CSV](#history), [cererile de plată](#pay-requests), [contactele](#contacts), [Protecția banilor mei](#protection), [repararea, rotirea și multisig-ul cheii post-cuantice](#pqc-care), [ecrane de staking](#stake) separate, un [ecran Primește care începe cu moneda](#receive), [semnarea EVM pentru dApp-uri](#standards), [ferestre de acces EVM mai sigure](#evm-window) și [Uneltele pentru dezvoltatori](#developer-tools). Lista completă pe versiuni este în [Ce adaugă versiunile 1.2.6 / 0.4.6](/qorex/overview#whats-new-126), [Ce adaugă versiunile 1.2.5 / 0.4.5](/qorex/overview#whats-new-125) și în listele care urmează.
 
 De la 0.2.6, extensia a primit și: [mai multe portofele cu o singură parolă](#wallets), un [cont în stil Ethereum pe care îl adaugi manual](#coin60), [Revendică și restachează](#stake), o listă **Retrageri din staking în curs**, [adăugarea unui token prin contract](#custom-tokens), [Primește pe orice rețea](#receive), [Site-uri conectate cu Revocă](#connected-sites), [fereastra de acces EVM](#evm-window), [`signAndBroadcast` pentru dApp-uri](#sign-and-broadcast) și ecrane de aprobare care arată fiecare mesaj, comision și expirare.
 
@@ -261,7 +261,7 @@ QoreX expune trei interfețe, toate injectate în pagină ca `window.qorex` (`{ 
 :::note Accesarea directă a lane-ului SVM
 Aceeași interfață este disponibilă și pe `window.qorex.svm` (`connect` / `signAndSendTransaction` / `signMessage`). Descoperirea automată Wallet-Standard și lane-ul SVM complet implementat au fost livrate în **0.1.5** și sunt live atât pe Chrome, cât și pe Firefox (vezi [ce versiune este live unde](#versions)).
 
-Aprobările Solana afișează **o linie pe instrucțiune**, decodată acolo unde QoreX poate: transferuri de SOL (destinatar și lamport), transferuri de token-uri SPL, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) și închiderea unui cont de token - și spun "instruction QoreX cannot read" pentru orice altceva, împreună cu programul. O cerere care include o instrucțiune approve sau set-authority are titlul "wants authority over your Solana tokens - read every line below". Tranzacțiile care nu listează portofelul tău ca semnatar sunt respinse, `signMessage` nu va semna octeți care sunt de fapt o tranzacție, iar semnătura este marcată drept **clasică**. Vezi [Semnarea hibridă](#pqc).
+Aprobările Solana afișează **o linie pe instrucțiune**, decodată acolo unde QoreX poate: transferuri de SOL (destinatar și lamport), transferuri de token-uri SPL, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) și închiderea unui cont de token - și spun "instruction QoreX cannot read" pentru orice altceva, împreună cu programul. O cerere care include o instrucțiune approve sau set-authority are titlul "wants authority over your Solana tokens - read every line below". Tranzacțiile care nu listează portofelul tău ca semnatar sunt respinse, `signMessage` nu va semna octeți care sunt de fapt o tranzacție, iar semnătura este marcată drept **clasică**. Vezi [Semnarea hibridă](#pqc). Începând cu extensia 0.4.6, `signMessage` semnează **doar text lizibil** și îl arată în întregime; vezi [Solana](/qorex/dapp-integration#solana).
 :::
 
 ## Monede și token-uri {#custom-tokens}
@@ -392,15 +392,15 @@ Fiecare transfer nativ de QOR pe care QoreX îl inițiază singur este semnat de
 
 | Magazin | Listare | Versiunea curentă | Link |
 |---|---|---|---|
-| Chrome Web Store | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox Add-ons | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store (Safari) | **QoreX Wallet**, aplicația 1.8.1 | extensia 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome Web Store | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox Add-ons | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store (Safari) | **QoreX Wallet**, aplicația 1.8.3 | extensia 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 Codul sursă QoreX nu este public. Listările din magazine arată mereu versiunea curentă.
 
 ## Limite și probleme cunoscute {#limits}
 
-- **Semnarea EVM are limite.** Furnizorul semnează `personal_sign`, `eth_signTypedData_v4` și `eth_sendTransaction` (QoreChain și Ethereum, per site) și refuză alte metode de semnare. Pe QoreChain pot trimite doar conturile importate din MetaMask, o tranzacție EVM are nevoie de o fereastră de autorizare (aprobarea deschide una pentru acea tranzacție) și poartă doar o semnătură secp256k1. Vezi [Integrează un dApp cu QoreX](/qorex/dapp-integration#evm).
+- **Semnarea EVM are limite.** Furnizorul semnează `personal_sign`, `eth_signTypedData_v4` și `eth_sendTransaction` (QoreChain și Ethereum, per site) și refuză alte metode de semnare. Pe QoreChain pot trimite doar conturile importate din MetaMask, o tranzacție EVM are nevoie de o fereastră de autorizare (aprobarea deschide una pentru acea tranzacție) și poartă doar o semnătură secp256k1. Vezi [Integrează un dApp cu QoreX](/qorex/dapp-integration#evm). Începând cu extensia 0.4.6, `personal_sign` semnează doar text lizibil (vezi [dApp-uri EVM](/qorex/dapp-integration#evm)).
 - **`window.qorex.native` este în stil Keplr, nu un înlocuitor complet pentru Keplr.** Nu există alias `window.keplr`. `signAmino` și `sendTx` lipsesc: Amino este refuzat cu codul `4200`. `getOfflineSigner` și `signDirect` funcționează, iar QoreX adaugă stratul ML-DSA-87 când pagina nu aduce niciunul. `signArbitrary` și `verifyArbitrary` (semnarea de mesaje) funcționează de la 0.4.0. Un dApp nu poate comuta rețeaua, iar mesajele rezervate portofelului (gestionarea cheilor, regulile de cheltuieli, ferestrele EVM, anumite granturi) sunt refuzate de pe orice site.
 - **Doar pe mobil:** Portfolio, Q-Day Scanner, recuperarea socială, Legacy, autentificarea, asocierea dispozitivelor și revendicarea unui @handle.
 - **Fără ecran Swap** în extensie.

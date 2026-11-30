@@ -15,7 +15,7 @@ sidebar_position: 8
 - **الاكتشاف بحسب القدرات لا بحسب الإصدار.** تسرد `window.qorex.native.capabilities` ما تفعله البنية، فيعمل مسار شيفرة واحد على كل إصدار.
 - **لا يُستولى على شيء.** تعلن QoreX عن نفسها عبر EIP-6963 وSolana Wallet Standard، ولا تضبط `window.keplr` أبدًا، ولا تستبدل أبدًا `window.ethereum` الخاص بمحفظة أخرى.
 - **توقيع رسائل بنصف ما بعد كمومي.** يوقّع `signArbitrary` بالمفتاح الكلاسيكي للحساب (ADR-36) وبـ ML-DSA-87. ويتحقق الخادم من كليهما بـ `@qorechain/qoresign` مقابل المفتاح المسجَّل على السلسلة.
-- **EVM على QoreChain، مشروحًا للمستخدم.** يُفك ترميز `personal_sign` و`eth_signTypedData_v4` و`eth_sendTransaction` على الجهاز، وتُحاكى حيث تسمح العقدة، وتفتح الموافقة نافذة التفويض لكل معاملة التي يحتاجها مسار EVM في QoreChain.
+- **EVM على QoreChain، مشروحًا للمستخدم.** يُفك ترميز `personal_sign` و`eth_signTypedData_v4` و`eth_sendTransaction` على الجهاز، وتُحاكى حيث تسمح العقدة، وتفتح الموافقة نافذة التفويض لكل معاملة التي يحتاجها مسار EVM في QoreChain. بدءًا من التطبيق 1.2.6 والإضافة 0.4.6، لا يوقّع `personal_sign` إلا النص القابل للقراءة.
 - **لا توقيع أعمى، وقائمة قصيرة بما لا يمكن لموقع طلبه أبدًا.** تُرفض الرسالة التي لا تستطيع QoreX عرضها، وتُرفض من أي موقع الرسائل الخاصة بالمحفظة وحدها (إدارة المفاتيح، وقواعد الإنفاق، والنوافذ، والمنح).
 - **روابط يمكن لخدمة إنشاؤها.** افتح صفحة في التطبيق، أو اطلب دفعة موقَّعة بمفتاح المستلم نفسه، أو سلّم اقتراحًا من وكيل.
 
@@ -64,7 +64,7 @@ const can = (name) => native?.capabilities?.includes(name) === true;
 | `signArbitrary` | 0.4.0 | 1.2.1 (الطريقة موجودة من 1.2.0) |
 | `listAccounts`, `connectProofPicksAccount`, `executeRequest` | 0.3.x | ليست في التطبيق |
 
-في التطبيق 1.2.0 الطرق موجودة لكنه لا يعلن أي قدرات؛ ولتغطيته ارجع إلى `typeof window.qorex?.native?.signArbitrary === "function"`. أما `executeRequest` فهو جسر Dashboard، ويعمل لـ `dashboard.qorechain.io` فقط (راجع [جسر Dashboard](/qorex/browser-extension#dashboard-bridge))؛ ولا تحتاج إليه المواقع الأخرى. وتعلن البنيتان 1.2.5 و0.4.5 القدرات نفسها كما من قبل.
+في التطبيق 1.2.0 الطرق موجودة لكنه لا يعلن أي قدرات؛ ولتغطيته ارجع إلى `typeof window.qorex?.native?.signArbitrary === "function"`. أما `executeRequest` فهو جسر Dashboard، ويعمل لـ `dashboard.qorechain.io` فقط (راجع [جسر Dashboard](/qorex/browser-extension#dashboard-bridge))؛ ولا تحتاج إليه المواقع الأخرى. وتعلن البنيتان 1.2.5 / 0.4.5 و1.2.6 / 0.4.6 القدرات نفسها كما من قبل.
 
 **الإضافة أم التطبيق.** لا تستطيع الصفحة أن تسأل أيهما تخاطب، ولا ينبغي أن تحتاج إلى ذلك. والفروق المهمة في الجدول أدناه.
 
@@ -149,6 +149,12 @@ const res = await provider.signAndBroadcast({
 
 يطلق رفض المستخدم `QoreX: signature rejected` بالرمز `4001`.
 
+### رسائل الـ rollup والرسائل العابرة للأجهزة الافتراضية {#rollup-messages}
+
+بدءًا من التطبيق 1.2.6 والإضافة 0.4.6، تعرض QoreX رسائل [RDK](/rollups/overview) التالية بالكلمات وتستطيع توقيعها. تحمل جميعها البادئة `/qorechain.rdk.v1.`: `MsgDepositToRollup`، و`MsgPostRollupData` (تُعرض بحجم البيانات وتجزئة SHA-256 الخاصة بها؛ أما البيانات نفسها فلا تُعرض)، و`MsgBondRollupSubmitter`، و`MsgUnbondRollupSubmitter`، و`MsgExecuteWithdrawal`، و`MsgCreateRollup`، و`MsgSetRollupMembers`، و`MsgPauseRollup`، و`MsgResumeRollup`، و`MsgStopRollup`، و`MsgChallengeBatch`. وتُرفض رسائل الحوكمة (`MsgUpdateParams` و`MsgSetRollupSequencing` و`MsgUpdateVerificationKey`) ورسائل المشغّلين (`MsgSubmitBatch` و`MsgResolveChallenge` و`MsgSetVerificationKey`). والرسالة التي تحتوي على حقول غير معروفة أو مكررة، أو غير المرمَّزة على النحو المتوقع لأي سبب آخر، تُعدّ غير مقروءة وتُرفض.
+
+تعرض QoreX أيضًا `/qorechain.crossvm.v1.MsgCrossVMCall`: الجهاز الافتراضي المستهدف والعقد، والحمولة كاملة، والأموال، وما إذا كان الاستدعاء يوضع في قائمة انتظار. ولا تُعرض حمولة QoreChain Native نصًا إلا إذا كانت سطرًا مرئيًا واحدًا؛ وإلا، وكذلك لأهداف EVM وSVM، تُعرض بالنظام الست عشري. وعرض الرسالة لا يجعل الشبكة تقبلها: على الشبكة الرئيسية لا يمكن إجراء أي استدعاء عابر للأجهزة الافتراضية (راجع [من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what)).
+
 ## cosmjs وcosmos-kit وInterchain Kit {#cosmjs}
 
 تُرجع `getOfflineSigner(chainId)` و`getOfflineSignerOnlyDirect(chainId)` و`getOfflineSignerAuto(chainId)` موقّع cosmjs من نوع `OfflineDirectSigner`، فيعمل `SigningStargateClient` دون تغيير:
@@ -219,6 +225,10 @@ const hash = await qorex.provider.request({
 
 **ما تفك الموافقة ترميزه.** تذكر كل نافذة ما يُفوَّض، بعد فك ترميزه على الجهاز: التحويلات، ومخصصات الرموز (غير المحدود منها يقول UNLIMITED)، و`setApprovalForAll`، وتواقيع Permit وPermit2، ومعاملات Safe (يُعلَّم DELEGATECALL بأنه عالي المخاطر). والاستدعاء الذي لا تستطيع QoreX فك ترميزه يُعرض على أنه غير معروف وعالي المخاطر ويتطلب نقرة ثانية. وتُرفض تفويضات EIP-7702.
 
+**لا يوقّع `personal_sign` إلا النصوص** (التطبيق 1.2.6 والإضافة 0.4.6)، على كل شبكة. وقبل فتح أي نافذة موافقة، ترفض QoreX بالرمز `4100` الرسالة التي ليست نص UTF-8 سليم الصياغة، أو التي تحتوي على محارف تحكم أو محارف تغيير اتجاه النص أو محارف غير مرئية، أو التي طولها 32 بايتًا بالضبط، وهو حجم ملخّص (digest) يمكنه تفويض معاملة. ولذلك لا يعمل مع QoreX موقع يطلب `personal_sign` على تجزئة خام، ولا يمكن استخدام مفتاح QoreX المرتبط بحساب آخر لتفويض الإنفاق من ذلك الحساب بهذه الطريقة. استخدم `eth_signTypedData_v4` للبيانات المنظمة، وجملة عادية لتسجيل الدخول.
+
+وبدءًا من الإصدارات نفسها، تسرد الموافقة بيانات استدعاء EVM كاملة: محدِّد الدالة وكل وسيط بطول 32 بايتًا، مع ترقيمها. وتمثّل **Value** مقدار QOR المرسَل مع الاستدعاء فقط؛ أما ما ينقله العقد نفسه فغير مشمول فيها.
+
 **المحاكاة.** قبل التوقيع تعرض النافذة ما تغيّره المعاملة في رصيد المستخدم.
 
 - مع `eth_simulateV1` (تتبّع التحويلات) على العقدة، تعرض التغيرات في QOR والرموز.
@@ -249,13 +259,13 @@ const hash = await qorex.provider.request({
 
 تسجّل الإضافة نفسها في Solana Wallet Standard على الشبكة الرئيسية لـ Solana (`solana:mainnet`)، فتجدها تطبيقات Solana اللامركزية دون شيفرة مخصصة. الميزات: connect وdisconnect والأحداث و`solana:signMessage` و`solana:signTransaction` و`solana:signAndSendTransaction`، لمعاملات legacy وv0. و`connect({ silent: true })` مدعوم.
 
-تفك الموافقة ترميز تحويلات System، وتحويلات SPL Token وToken-2022، والموافقات، وتغييرات الصلاحية، وإغلاق الحسابات، وتعرض نص المذكرة. والتعليمة التي لا تستطيع QoreX فك ترميزها تُعلَّم في الورقة بأنها غير مقروءة وتتطلب الموافقة نقرة ثانية. وتُرفض المعاملة التي لا تدرج المحفظة موقِّعًا، ولن يوقّع `signMessage` بايتات هي في الحقيقة معاملة. التواقيع كلاسيكية ومعلَّمة كذلك.
+تفك الموافقة ترميز تحويلات System، وتحويلات SPL Token وToken-2022، والموافقات، وتغييرات الصلاحية، وإغلاق الحسابات، وتعرض نص المذكرة. والتعليمة التي لا تستطيع QoreX فك ترميزها تُعلَّم في الورقة بأنها غير مقروءة وتتطلب الموافقة نقرة ثانية. وتُرفض المعاملة التي لا تدرج المحفظة موقِّعًا، ولن يوقّع `signMessage` بايتات هي في الحقيقة معاملة. بدءًا من الإضافة 0.4.6 (Safari 1.8.3)، لا يوقّع `signMessage` إلا النص القابل للقراءة ويعرضه كاملًا: فالرسالة التي ليست UTF-8 سليم الصياغة، أو التي تحتوي على محارف تحكم أو محارف تغيير اتجاه النص أو محارف غير مرئية، أو التي طولها 32 بايتًا بالضبط، تُرفض بالرمز `4100` قبل فتح أي نافذة. التواقيع كلاسيكية ومعلَّمة كذلك.
 
 المتصفح المدمج في التطبيق لا يوقّع معاملات Solana. أما سولانا على QoreChain نفسها فميزة منفصلة داخل المحفظة للشبكة التجريبية فقط: راجع [ميزات الشبكة التجريبية فقط](/qorex/testnet-features).
 
 ## عندما تكون المحفظة مقفلة {#locked}
 
-بدءًا من الإضافة 0.4.5 وSafari 1.8.2، فإن طلب التوقيع المقدَّم أثناء قفل QoreX (Native أو EVM أو Solana) يفتح المحفظة على شاشة كلمة المرور مع تسمية الموقع. وبعد أن يفتح المستخدم القفل، تُغلق النافذة ويعرض الطلب موافقته الخاصة. وإذا أغلق المستخدم النافذة بدلًا من ذلك، يُرفض الطلب بالرمز `4001`. وقبل ذلك كان مثل هذا الطلب يفشل فورًا بـ "wallet is locked".
+بدءًا من الإضافة 0.4.5 (وعلى Safari بدءًا من 1.8.3)، فإن طلب التوقيع المقدَّم أثناء قفل QoreX (Native أو EVM أو Solana) يفتح المحفظة على شاشة كلمة المرور مع تسمية الموقع. وبعد أن يفتح المستخدم القفل، تُغلق النافذة ويعرض الطلب موافقته الخاصة. وإذا أغلق المستخدم النافذة بدلًا من ذلك، يُرفض الطلب بالرمز `4001`. وقبل ذلك كان مثل هذا الطلب يفشل فورًا بـ "wallet is locked".
 
 - توقظ `enable` و`getKey` و`eth_requestAccounts` وطرق التوقيع المحفظة بهذه الطريقة.
 - عمليات القراءة التي تجريها الصفحة عند التحميل (`eth_accounts` و`eth_chainId` وقراءات السلسلة) لا تفتح نافذة أبدًا: فـ `eth_accounts` تعيد قائمة فارغة فقط.
@@ -271,9 +281,10 @@ const hash = await qorex.provider.request({
 - الـ authenticators وقواعد الإنفاق: تسجيل مفتاح توقيع أو إلغاؤه، وقواعد الإنفاق، وإنشاء حساب مجرّد (abstract account)؛
 - فتح نافذة EVM وإغلاقها ومسحها (وموافقة التفويض)؛
 - فتح نافذة سولانا على QoreChain وإغلاقها، ورسالة ترحيل Solana؛
-- منحة authz (`MsgGrant`) لـ `MsgGrant` أو `MsgExec`، لأن مثل هذه المنحة تتيح للمُستفيد التصرف بصفة الحساب.
+- منحة authz (`MsgGrant`) لـ `MsgGrant` أو `MsgExec`، لأن مثل هذه المنحة تتيح للمُستفيد التصرف بصفة الحساب؛
+- بدءًا من التطبيق 1.2.6 والإضافة 0.4.6: سماح الرسوم (`MsgGrantAllowance`) الذي لا يتضمن **كلًّا** من حد إجمالي للإنفاق وتاريخ انتهاء، ومنحة authz لـ `MsgGrantAllowance`. أما السماح الذي يتضمن حدًّا إجماليًا للإنفاق وتاريخ انتهاء فيُعرض ويمكن توقيعه.
 
-ينطبق الرفض مباشرةً، وداخل `MsgExec` بأي عمق، وكمنحة عامة لإحدى هذه الرسائل. ونص الخطأ `QoreX: <type> is managed by the wallet itself, not by a website`.
+ينطبق الرفض مباشرةً، وداخل `MsgExec` بأي عمق، وكمنحة عامة لإحدى هذه الرسائل. ونص الخطأ `QoreX: <type> is managed by the wallet itself, not by a website`. ولسماح الرسوم المفتوح غير المحدود رسالة خاصة به تبدأ بـ `QoreX refused to sign: a fee allowance with no spend limit or no end date`.
 
 ## الأخطاء والأحداث {#errors}
 
@@ -359,6 +370,9 @@ qorex://propose?d=<base64url of the proposal JSON>
 | `4100`، `pqc-key-missing` | ليس للحساب مفتاح ما بعد كم على الشبكة بعد. اطلب من المستخدم إرسال معاملة واحدة من QoreX، أو استخدم `signAndBroadcast`. |
 | `4200`، `amino-unsupported` | مكتبتك تطلب Amino. اضبط التوقيع المباشر. |
 | `QoreX: <type> is managed by the wallet itself, not by a website` | رسالة خاصة بالمحفظة وحدها. احذفها؛ فالمستخدم يقوم بذلك من QoreX. |
+| `QoreX: refusing to sign a message that is not readable text` (`4100`) | `personal_sign` أو `signMessage` في Solana ببايتات ليست نصًا قابلًا للقراءة. أرسل جملة عادية، أو استخدم البيانات المنظمة. |
+| `QoreX: refusing to sign a 32-byte message: that is the size of a digest that can authorise a transaction` (`4100`) | طول الرسالة 32 بايتًا بالضبط. لا تطلب من المستخدمين توقيع تجزئات خام. |
+| `QoreX refused to sign: a fee allowance with no spend limit or no end date ...` | اطلب سماح رسوم له حد إجمالي للإنفاق وتاريخ انتهاء. |
 | `QoreX cannot show what <type> does, so it will not sign it` | رسالة لا تستطيع QoreX فك ترميزها. استخدم نوعًا تستطيع عرضه. |
 | `QoreX: send between 1 and 32 messages` | قسّم الطلب. |
 | `QoreX: the memo may be at most 256 bytes` | قصّر المذكرة. |

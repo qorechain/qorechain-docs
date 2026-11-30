@@ -326,7 +326,7 @@ Totul se află într-un singur fișier, `ibc.mjs`. `sendTx()` construiește și 
 
 Ghid: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). Nu există cod nou: folosești [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) din Workshop 1.
 
-Pașii de mai jos folosesc **extensia de browser QoreX 0.4.5** pe Chrome sau Firefox. Extensia de Safari este o versiune mai veche. Aplicația QoreX (1.2.5, iPhone și Android) are și ea modul dezvoltator: îl activezi în **Setări**, așa cum se explică în [Modul dezvoltator](/qorex/developer-mode).
+Pașii de mai jos folosesc **extensia de browser QoreX 0.4.5** pe Chrome sau Firefox. Versiunile curente sunt extensia 0.4.6, Safari 1.8.3 și aplicația 1.2.6; lansarea 1.2.6 / 0.4.6 nu a modificat modul dezvoltator, iar pașii nu au fost rulați din nou pe ea. Aplicația QoreX (iPhone și Android) are și ea modul dezvoltator: îl activezi în **Setări**, așa cum se explică în [Modul dezvoltator](/qorex/developer-mode).
 
 ### Cu ce vorbește un dApp {#providers}
 

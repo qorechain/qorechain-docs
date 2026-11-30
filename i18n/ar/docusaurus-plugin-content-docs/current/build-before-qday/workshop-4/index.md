@@ -326,7 +326,7 @@ node ibc.mjs back
 
 الدليل: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). لا توجد شيفرة جديدة: تستخدم [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) من الورشة 1.
 
-تستخدم الخطوات أدناه <strong>إضافة المتصفح QoreX 0.4.5</strong> على Chrome أو Firefox. إضافة Safari إصدار أقدم. وفي تطبيق QoreX (1.2.5، على iPhone وAndroid) وضع المطوّر أيضًا: تشغّله من <strong>الإعدادات</strong>، كما هو موضح في [وضع المطوّر](/qorex/developer-mode).
+تستخدم الخطوات أدناه <strong>إضافة المتصفح QoreX 0.4.5</strong> على Chrome أو Firefox. الإصدارات الحالية هي الإضافة 0.4.6 وSafari 1.8.3 والتطبيق 1.2.6؛ لم يغيّر الإصدار 1.2.6 / 0.4.6 وضع المطوّر، ولم تُجرَ الخطوات عليه مرة أخرى. وفي تطبيق QoreX (على iPhone وAndroid) وضع المطوّر أيضًا: تشغّله من <strong>الإعدادات</strong>، كما هو موضح في [وضع المطوّر](/qorex/developer-mode).
 
 ### ما الذي يتحدث إليه dApp {#providers}
 

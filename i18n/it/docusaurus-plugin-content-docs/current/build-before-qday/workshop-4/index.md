@@ -326,7 +326,7 @@ Rimanda a casa ogni voucher attraverso `channel-600`. La transazione sull'Hub vi
 
 Guida: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). Non c'è codice nuovo: usi l'[Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) del Workshop 1.
 
-I passaggi qui sotto usano l'**estensione per browser QoreX 0.4.5** su Chrome o Firefox. L'estensione per Safari è una versione precedente. Anche l'app QoreX (1.2.5, iPhone e Android) ha la modalità sviluppatore: la attivi nelle **Impostazioni**, come spiegato in [Modalità sviluppatore](/qorex/developer-mode).
+I passaggi qui sotto usano l'**estensione per browser QoreX 0.4.5** su Chrome o Firefox. Le build attuali sono l'estensione 0.4.6, Safari 1.8.3 e l'app 1.2.6; il rilascio 1.2.6 / 0.4.6 non ha modificato la modalità sviluppatore, e i passaggi non sono stati rieseguiti con esso. Anche l'app QoreX (iPhone e Android) ha la modalità sviluppatore: la attivi nelle **Impostazioni**, come spiegato in [Modalità sviluppatore](/qorex/developer-mode).
 
 ### Con cosa parla una dApp {#providers}
 

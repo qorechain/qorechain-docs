@@ -37,6 +37,7 @@ QoreX este non-custodial: QoreChain Association nu poate recupera, reseta sau re
 - **Un istoric clar.** Fiecare tranzacție apare ca în așteptare, confirmată sau eșuată, citită din lanț, per cont, cu export în CSV care se deschide în siguranță într-o foaie de calcul.
 - **Un banner de stare a rețelei.** Dacă blocurile nu mai sosesc, QoreX spune acest lucru, folosind orele de bloc ale lanțului însuși. Nu spune nimic cât timp rețeaua este în regulă.
 - **Îngrijirea cheii post-cuantice.** Dacă înregistrarea cheii post-cuantice a unui cont nu mai poate semna, QoreX îți propune să o înregistrezi din nou (niciodată automat, două apăsări). Poți, de asemenea, să rotești cheia ML-DSA-87 din fraza de recuperare și să creezi, să co-semnezi și să trimiți dintr-un cont **multisig** post-cuantic.
+- **Banii mei (aplicație).** Obiective de economisire, un calendar al banilor, mementouri de plată pe care le confirmi tu, cheltuieli împărțite, un rezumat lunar, portofele urmărite și alerte, toate păstrate pe telefon. Vezi [Banii mei](/qorex/my-money).
 - **Mod dezvoltator.** Un comutator (dezactivat implicit) care adaugă 17 unelte: inspectoare, un simulator de tranzacții, verificarea contractelor și a implementărilor, profiluri de rollup, semnare offline și multisig și un loc în care agenții AI pot propune tranzacții pe care le aprobi tu. Nimic din el nu schimbă vreo regulă de semnare. Vezi [Modul dezvoltator](/qorex/developer-mode).
 - **Funcții de rețea doar pe testnet.** Trimiterea pe alt lanț prin IBC, un ecran QoreChain Bridge și Solana pe QoreChain există doar pe testnet. Vezi [Funcții de testnet](/qorex/testnet-features).
 - **Amprentă mică.** Extensia cere browserului o singură permisiune API, `storage`, și nu include niciun cod de analiză sau de urmărire. Notificările push comunică serverului doar adresele tale publice, iar notificarea spune doar „QOR received".
@@ -69,11 +70,11 @@ QoreX este non-custodial: QoreChain Association nu poate recupera, reseta sau re
 
 | Versiune | Listare și nume de pachet | Versiunea curentă | Link |
 |---|---|---|---|
-| Aplicația iOS | App Store, **QoreX** (id 6791256626) | 1.2.5 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
-| Aplicația Android | Google Play, `network.qore.qorex` | 1.2.5 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
-| Extensia Chrome | Chrome Web Store, **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Extensia Firefox | Firefox Add-ons, `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Extensia Safari | Mac App Store, **QoreX Wallet** (id 6794132220) | aplicația 1.8.1, extensia 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Aplicația iOS | App Store, **QoreX** (id 6791256626) | 1.2.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
+| Aplicația Android | Google Play, `network.qore.qorex` | 1.2.6 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
+| Extensia Chrome | Chrome Web Store, **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Extensia Firefox | Firefox Add-ons, `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Extensia Safari | Mac App Store, **QoreX Wallet** (id 6794132220) | aplicația 1.8.3, extensia 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 | Kitul pentru dezvoltatori | șase pachete npm, vezi [Pentru dezvoltatori](#developers) | 0.1.0 | [Integrări QoreX](/developer-tools/qorex-integrations) |
 
 Revizuirea din magazine se desfășoară după propriul program, astfel încât un magazin poate servi o versiune mai veche decât altul; vezi [Ce versiune este disponibilă unde](#versions). Codul sursă QoreX nu este public.
@@ -107,6 +108,7 @@ Revizuirea din magazine se desfășoară după propriul program, astfel încât 
 | Contacte, favorite și **Repetă plata** | ✅ | ✅ |
 | Istoric per cont (în așteptare, confirmate, eșuate) și export CSV | ✅ (Activitate) | ✅ (**Istoric**) |
 | **Protecția banilor mei** | ✅ | ✅ |
+| [**Banii mei**](/qorex/my-money): obiective, calendar, mementouri, împărțirea cheltuielilor, rezumat, portofele urmărite, alerte, ajutor cu o plată | ✅ | - |
 | **Asistență** (canale oficiale) | ✅ | ✅ |
 | Banner de stare a rețelei | ✅ | ✅ |
 | Blocare automată (implicit 15 minute) | ✅ (cere din nou biometria sau PIN-ul) | ✅ (cere din nou parola) |
@@ -142,20 +144,29 @@ Instalează din listările oficiale de la [Cum accesezi](#how-to-access). Aplica
 ## Ce versiune este disponibilă unde {#versions}
 
 :::note
-Versiuni verificate pe 27 noiembrie 2026. Aplicațiile 1.2.5 pentru iPhone și Android și extensiile 0.4.5 pentru Chrome și Firefox sunt disponibile. Safari 1.8.2, care conține extensia 0.4.5, este în verificare la magazin: pe Safari, funcțiile pe care acest manual le descrie pentru 0.4.5 ajung la tine când Mac App Store oferă actualizarea. Pagina web a linkurilor de plată distribuite este online; vezi [Deschiderea unui link de plată fără aplicație](/qorex/send-and-receive#pay-web).
+Versiuni verificate pe 1 decembrie 2026. Aplicațiile 1.2.6 pentru iPhone și Android, extensiile 0.4.6 pentru Chrome și Firefox și Safari 1.8.3, care conține extensia 0.4.6, sunt disponibile. Pagina web a linkurilor de plată distribuite este online; vezi [Deschiderea unui link de plată fără aplicație](/qorex/send-and-receive#pay-web).
 :::
 
 Revizuirea din magazine se desfășoară după propriul program, astfel încât un magazin poate servi pentru o vreme o versiune mai veche decât altul. Aceasta este versiunea curentă din fiecare magazin:
 
 | Magazin | Versiune curentă | Notă |
 |---|---|---|
-| Apple App Store (iOS) | 1.2.5 | |
-| Google Play (Android) | 1.2.5 | |
-| Chrome Web Store | 0.4.5 | |
-| Firefox Add-ons | 0.4.5 | |
-| Safari (Mac App Store) | 1.8.1, cu extensia 0.4.3 | Mac App Store folosește propria numerotare `1.x` |
+| Apple App Store (iOS) | 1.2.6 | |
+| Google Play (Android) | 1.2.6 | |
+| Chrome Web Store | 0.4.6 | |
+| Firefox Add-ons | 0.4.6 | |
+| Safari (Mac App Store) | 1.8.3, cu extensia 0.4.6 | Mac App Store folosește propria numerotare `1.x` |
 
 Magazinele afișează întotdeauna versiunea lor curentă, iar un magazin care încă servește o versiune mai veche se va actualiza automat.
+
+### Ce adaugă versiunile 1.2.6 / 0.4.6 {#whats-new-126}
+
+- **Banii mei (doar în aplicație):** obiective de economisire, un calendar al banilor, mementouri de plată pe care le confirmi tu, împărțirea unei cheltuieli, un rezumat lunar, portofele urmărite, alerte programate de telefon și ajutor cu o plată care nu apare. Vezi [Banii mei](/qorex/my-money).
+- **Semnarea de mesaje pentru site-urile EVM și Solana acceptă doar text lizibil.** Vezi [dApp-uri EVM](/qorex/dapp-integration#evm) și [Solana](/qorex/dapp-integration#solana).
+- **Alocațiile de comisioane cerute de site-uri au nevoie de o limită de cheltuire și de o expirare.** De asemenea, un site nu poate cere un grant authz care ar permite altei adrese să creeze alocații de comisioane în numele tău. Vezi [Mesaje pe care un site nu le poate cere niciodată](/qorex/dapp-integration#wallet-only).
+- **Aprobările arată mai mult.** Datele de apel EVM sunt listate în întregime, argument cu argument, iar QoreX arată acum și poate semna mesajele de rollup RDK și `MsgCrossVMCall`. Vezi [Mesaje de rollup și cross-VM](/qorex/dapp-integration#rollup-messages).
+- **Rotirea cheii spune ce rămâne activ.** Vezi [Rotește cheia post-cuantică](/qorex/security-and-recovery#pqc-rotation).
+- **Prima trimitere a unui cont nou nu mai așteaptă la nesfârșit** dacă rețeaua nu răspunde în timpul înregistrării unice a cheii.
 
 ### Ce adaugă versiunile 1.2.5 / 0.4.5 {#whats-new-125}
 
@@ -263,6 +274,7 @@ QoreX nu are **nicio analiză, nicio raportare de erori și niciun SDK de urmăr
 
 **Doar dacă le activezi:**
 
+- **Portofele urmărite** (aplicație, [Banii mei](/qorex/my-money#watched)) - fiecare adresă **publică** pe care alegi să o urmărești este trimisă serviciului public al rețelei ei ca să i se citească soldul.
 - **Notificări push** (mobil) - dezactivate până când le activezi. Serverul primește apoi token-ul dispozitivului tău și adresele publice `qor1…` ale portofelului în uz (până la 10). Un dispozitiv de la care serverul nu a mai primit semnale timp de 90 de zile este uitat.
 - **Recuperare socială** - releul stochează **doar text cifrat**.
 - **Autentificare** (e-mail, sau Apple ori Google) - necesară pentru a revendica un @handle, pentru a te asocia cu Dashboard și pentru a folosi în aplicație cererile de plată bazate pe cont.
@@ -272,6 +284,6 @@ QoreX nu are **nicio analiză, nicio raportare de erori și niciun SDK de urmăr
 
 **Widget-ul de pe ecranul principal** nu face nicio cerere proprie către serverele QoreChain: aplicația îi transmite local adresa, soldul și indicatorul de confidențialitate, iar widget-ul reîmprospătează soldul de la punctul final REST public QoreChain.
 
-**Păstrate doar pe dispozitiv:** contactele, site-urile dApp favorite și recente din aplicație (salvate fără query-ul sau fragmentul adresei), exportul de istoric pe care îl faci, precum și testul de recuperare și verificarea backupului (cuvintele pe care le scrii nu sunt păstrate sau trimise). Bannerul de **stare a rețelei** citește ultimul bloc de la endpoint-urile publice QoreChain, nu dintr-un serviciu de stare separat.
+**Păstrate doar pe dispozitiv:** obiectivele tale din Banii mei, mementourile de plată, cheltuielile împărțite, lista de portofele urmărite și alegerile pentru alerte (telefonul programează singur alertele), contactele, site-urile dApp favorite și recente din aplicație (salvate fără query-ul sau fragmentul adresei), exportul de istoric pe care îl faci, precum și testul de recuperare și verificarea backupului (cuvintele pe care le scrii nu sunt păstrate sau trimise). Bannerul de **stare a rețelei** citește ultimul bloc de la endpoint-urile publice QoreChain, nu dintr-un serviciu de stare separat.
 
 În niciuna dintre aplicații nu există **nici chat AI, nici serviciu QCAI**. Unealta **Agenți AI** din modul dezvoltator îi permite unui asistent AI pe care îl rulezi tu să propună tranzacții către QoreX; QoreX nu are în el niciun serviciu AI propriu, iar nimic nu se semnează fără aprobarea ta.

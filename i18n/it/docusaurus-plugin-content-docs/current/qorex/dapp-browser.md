@@ -39,7 +39,7 @@ Un link sul web può aprire una pagina nel browser dApp: `https://link.qore.netw
 - **Le connessioni durano finché non le revochi.** Dalla 1.2.5 l'indirizzo del sito è salvato su questo dispositivo, per wallet. Vedi e revoca i siti collegati in [La protezione del mio denaro](/qorex/security-and-recovery#protection). Una connessione non firma mai nulla da sola: ogni firma richiede comunque la propria approvazione.
 - **Le transazioni native passano da `signAndBroadcast`:** QoreX mostra ogni messaggio, la commissione e l'account firmatario, aggiunge il livello ML-DSA-87 e trasmette. Vedi [Cosa mostra la finestra di approvazione](/qorex/security-and-recovery#approvals).
 - **Le dApp EVM** possono chiedere `personal_sign`, typed data e transazioni su QoreChain. L'approvazione li decodifica e mostra cosa fa la transazione al tuo saldo, dove la rete lo consente. Sulla lane EVM di QoreChain l'approvazione apre anche la breve finestra di autorizzazione richiesta dalla transazione e nomina ogni contratto che ammette; vedi [Finestra di accesso EVM](/qorex/security-and-recovery#evm-window). Solo gli account importati da MetaMask possono inviare su quella lane.
-- **Firma di messaggi:** una pagina può chiederti di firmare un messaggio; prima lo vedi per intero.
+- **Firma di messaggi:** una pagina può chiederti di firmare un messaggio; prima lo vedi per intero. Dalla 1.2.6, `personal_sign` firma solo testo leggibile: i byte che non sono testo leggibile, o un messaggio di esattamente 32 byte, vengono rifiutati (vedi [dApp EVM](/qorex/dapp-integration#evm)).
 - **Rete:** una pagina non può cambiare rete. Cambiala in QoreX stesso (vedi le impostazioni qui sotto), e la pagina deve essere sulla stessa rete del wallet.
 
 ## Q-Day Scanner

@@ -326,7 +326,7 @@ node ibc.mjs back
 
 가이드: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). 새 코드는 없습니다. 워크숍 1의 [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector)를 사용합니다.
 
-아래 단계는 Chrome 또는 Firefox의 <strong>QoreX 0.4.5 브라우저 확장 프로그램</strong>을 사용합니다. Safari 확장 프로그램은 이전 버전입니다. QoreX 앱(1.2.5, iPhone 및 Android)에도 개발자 모드가 있습니다. [개발자 모드](/qorex/developer-mode)에 설명된 대로 <strong>설정</strong>에서 켭니다.
+아래 단계는 Chrome 또는 Firefox의 <strong>QoreX 0.4.5 브라우저 확장 프로그램</strong>을 사용합니다. 현재 빌드는 확장 프로그램 0.4.6, Safari 1.8.3, 앱 1.2.6입니다. 릴리스 1.2.6 / 0.4.6은 개발자 모드를 변경하지 않았으며, 이 단계는 해당 릴리스에서 다시 실행하지 않았습니다. QoreX 앱(iPhone 및 Android)에도 개발자 모드가 있습니다. [개발자 모드](/qorex/developer-mode)에 설명된 대로 <strong>설정</strong>에서 켭니다.
 
 ### dApp이 통신하는 대상 {#providers}
 

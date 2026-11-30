@@ -15,7 +15,7 @@ Bu, bir web uygulamasının QoreX cüzdanıyla çalışmasını isteyen bir geli
 - **Sürüme göre değil, yeteneğe göre algılama.** `window.qorex.native.capabilities` bir yapının neler yaptığını listeler, böylece tek bir kod yolu her sürümde çalışır.
 - **Hiçbir şey ele geçirilmez.** QoreX kendisini EIP-6963 ve Solana Wallet Standard ile duyurur, `window.keplr` değerini asla ayarlamaz ve başka bir cüzdanın `window.ethereum` değerinin üzerine asla yazmaz.
 - **Kuantum sonrası yarısı olan mesaj imzalama.** `signArbitrary`, hesabın klasik anahtarıyla (ADR-36) ve ML-DSA-87 ile imzalar. Bir sunucu ikisini de `@qorechain/qoresign` ile zincirde kayıtlı anahtara karşı doğrular.
-- **QoreChain üzerinde EVM, kullanıcıya açıklanmış hâlde.** `personal_sign`, `eth_signTypedData_v4` ve `eth_sendTransaction` cihazda çözülür, düğüm izin verdiği ölçüde simüle edilir ve onay, QoreChain'in EVM lane'inin ihtiyaç duyduğu işlem başına yetkilendirme penceresini açar.
+- **QoreChain üzerinde EVM, kullanıcıya açıklanmış hâlde.** `personal_sign`, `eth_signTypedData_v4` ve `eth_sendTransaction` cihazda çözülür, düğüm izin verdiği ölçüde simüle edilir ve onay, QoreChain'in EVM lane'inin ihtiyaç duyduğu işlem başına yetkilendirme penceresini açar. Uygulama 1.2.6 ve uzantı 0.4.6'dan itibaren `personal_sign` yalnızca okunabilir metin imzalar.
 - **Kör imzalama yok ve bir sitenin asla isteyemeyeceği şeylerin kısa bir listesi var.** QoreX'in gösteremediği bir mesaj reddedilir ve yalnızca cüzdana özgü mesajlar (anahtar yönetimi, harcama kuralları, pencereler, yetkiler) her siteden reddedilir.
 - **Bir hizmetin üretebileceği bağlantılar.** Uygulamada bir sayfa açın, alıcının kendi anahtarıyla imzalanmış bir ödeme isteyin veya bir ajan önerisi iletin.
 
@@ -64,7 +64,7 @@ const can = (name) => native?.capabilities?.includes(name) === true;
 | `signArbitrary` | 0.4.0 | 1.2.1 (yöntem 1.2.0'dan itibaren mevcut) |
 | `listAccounts`, `connectProofPicksAccount`, `executeRequest` | 0.3.x | uygulamada yok |
 
-Uygulama 1.2.0'da yöntemler vardır ancak hiçbir yetenek bildirmez; onu da kapsamak için `typeof window.qorex?.native?.signArbitrary === "function"` kontrolüne geri dönün. `executeRequest`, yalnızca `dashboard.qorechain.io` için çalışan Dashboard köprüsüdür ([Dashboard köprüsü](/qorex/browser-extension#dashboard-bridge) bölümüne bakın); diğer sitelerin buna ihtiyacı yoktur. 1.2.5 ve 0.4.5 yapıları öncekilerle aynı yetenekleri bildirir.
+Uygulama 1.2.0'da yöntemler vardır ancak hiçbir yetenek bildirmez; onu da kapsamak için `typeof window.qorex?.native?.signArbitrary === "function"` kontrolüne geri dönün. `executeRequest`, yalnızca `dashboard.qorechain.io` için çalışan Dashboard köprüsüdür ([Dashboard köprüsü](/qorex/browser-extension#dashboard-bridge) bölümüne bakın); diğer sitelerin buna ihtiyacı yoktur. 1.2.5 / 0.4.5 ve 1.2.6 / 0.4.6 yapıları öncekilerle aynı yetenekleri bildirir.
 
 **Eklenti mi uygulama mı.** Bir sayfa hangisiyle konuştuğunu soramaz ve sormasına da gerek olmamalıdır. Önemli farklar aşağıdaki tablodadır.
 
@@ -149,6 +149,12 @@ const res = await provider.signAndBroadcast({
 
 Kullanıcının reddi, `4001` koduyla `QoreX: signature rejected` fırlatır.
 
+### Rollup ve cross-VM mesajları {#rollup-messages}
+
+Uygulama 1.2.6 ve uzantı 0.4.6'dan itibaren QoreX şu [RDK](/rollups/overview) mesajlarını sözcüklerle gösterir ve imzalayabilir. Hepsi `/qorechain.rdk.v1.` önekini taşır: `MsgDepositToRollup`, `MsgPostRollupData` (verinin boyutu ve SHA-256 değeri olarak gösterilir; verinin kendisi görüntülenmez), `MsgBondRollupSubmitter`, `MsgUnbondRollupSubmitter`, `MsgExecuteWithdrawal`, `MsgCreateRollup`, `MsgSetRollupMembers`, `MsgPauseRollup`, `MsgResumeRollup`, `MsgStopRollup` ve `MsgChallengeBatch`. Yönetişim mesajları (`MsgUpdateParams`, `MsgSetRollupSequencing`, `MsgUpdateVerificationKey`) ve operatör mesajları (`MsgSubmitBatch`, `MsgResolveChallenge`, `MsgSetVerificationKey`) reddedilir. Bilinmeyen veya yinelenen alanlar içeren ya da başka bir biçimde beklendiği gibi kodlanmamış bir mesaj okunamaz sayılır ve reddedilir.
+
+QoreX `/qorechain.crossvm.v1.MsgCrossVMCall` mesajını da gösterir: hedef VM ve sözleşme, payload'un tamamı, fonlar ve çağrının kuyruğa alınıp alınmadığı. Bir QoreChain Native payload'u yalnızca tek bir görünür satırsa metin olarak gösterilir; aksi halde, ve EVM ile SVM hedeflerinde, hex olarak gösterilir. Bir mesajın gösterilmesi ağın onu kabul edeceği anlamına gelmez: mainnet'te hiçbir cross-VM çağrısı yapılamaz (bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what)).
+
 ## cosmjs, cosmos-kit ve Interchain Kit {#cosmjs}
 
 `getOfflineSigner(chainId)`, `getOfflineSignerOnlyDirect(chainId)` ve `getOfflineSignerAuto(chainId)` bir cosmjs `OfflineDirectSigner` döndürür, böylece `SigningStargateClient` değişiklik olmadan çalışır:
@@ -219,6 +225,10 @@ const hash = await qorex.provider.request({
 
 **Onayın çözdükleri.** Her pencere neye yetki verildiğini cihazda çözülmüş olarak söyler: transferler, token harcama izinleri (sınırsız olanda UNLIMITED yazar), `setApprovalForAll`, Permit ve Permit2 imzaları ve Safe işlemleri (bir DELEGATECALL yüksek riskli olarak işaretlenir). QoreX'in çözemediği bir çağrı bilinmeyen ve yüksek riskli olarak gösterilir ve ikinci bir dokunuş gerektirir. EIP-7702 delegasyonları reddedilir.
 
+**`personal_sign` yalnızca metin imzalar** (uygulama 1.2.6 ve uzantı 0.4.6), her ağda. Herhangi bir onay penceresi açılmadan önce QoreX, düzgün biçimlendirilmiş UTF-8 metni olmayan, denetim karakterleri, yön geçersiz kılmaları veya görünmez karakterler içeren ya da tam 32 bayt olan (bir işlemi yetkilendirebilecek bir özetin boyutu) bir mesajı `4100` koduyla reddeder. Dolayısıyla ham bir hash üzerinde `personal_sign` isteyen bir site QoreX ile çalışmaz ve başka bir hesaba bağlı bir QoreX anahtarı, o hesabın harcamasını bu yolla yetkilendirmek için kullanılamaz. Yapılandırılmış veri için `eth_signTypedData_v4`, oturum açma için düz bir cümle kullanın.
+
+Aynı yapılardan itibaren bir onay, EVM çağrı verisinin tamamını listeler: fonksiyon seçicisi ve her 32 baytlık argüman, numaralandırılmış olarak. **Value** yalnızca çağrıyla gönderilen QOR'dur; sözleşmenin kendisinin taşıdıkları buna dahil değildir.
+
 **Simülasyon.** İmzalamadan önce pencere, işlemin kullanıcının bakiyesinde neyi değiştirdiğini gösterir.
 
 - Düğümde `eth_simulateV1` (transfer izleme) varsa QOR ve token değişikliklerini gösterir.
@@ -249,13 +259,13 @@ Onay, pencerenin kabul edeceği her sözleşmeyi (yakın zamanda aynı site içi
 
 Eklenti, Solana mainnet'inde (`solana:mainnet`) Solana Wallet Standard'a kaydolur, böylece Solana dApp'leri onu özel kod olmadan bulur. Özellikler: legacy ve v0 işlemler için connect, disconnect, events, `solana:signMessage`, `solana:signTransaction` ve `solana:signAndSendTransaction`. `connect({ silent: true })` desteklenir.
 
-Onay, System transferlerini, SPL Token ve Token-2022 transferlerini, onayları, yetki değişikliklerini ve hesap kapatmalarını çözer ve bir memo'nun metnini gösterir. QoreX'in çözemediği bir talimat ekranda okunamaz olarak işaretlenir ve onay ikinci bir dokunuş gerektirir. Cüzdanı imzacı olarak listelemeyen bir işlem reddedilir ve `signMessage`, aslında bir işlem olan baytları imzalamaz. İmzalar klasiktir ve öyle işaretlenir.
+Onay, System transferlerini, SPL Token ve Token-2022 transferlerini, onayları, yetki değişikliklerini ve hesap kapatmalarını çözer ve bir memo'nun metnini gösterir. QoreX'in çözemediği bir talimat ekranda okunamaz olarak işaretlenir ve onay ikinci bir dokunuş gerektirir. Cüzdanı imzacı olarak listelemeyen bir işlem reddedilir ve `signMessage`, aslında bir işlem olan baytları imzalamaz. Uzantı 0.4.6'dan (Safari 1.8.3) itibaren `signMessage` yalnızca okunabilir metin imzalar ve metnin tamamını gösterir: düzgün biçimlendirilmiş UTF-8 olmayan, denetim karakterleri, yön geçersiz kılmaları veya görünmez karakterler içeren ya da tam 32 bayt olan bir mesaj, herhangi bir pencere açılmadan önce `4100` koduyla reddedilir. İmzalar klasiktir ve öyle işaretlenir.
 
 Uygulamanın uygulama içi tarayıcısı Solana işlemlerini imzalamaz. QoreChain'in kendisindeki Solana, cüzdanın içinde ayrı, yalnızca testnet'e özgü bir özelliktir: [Yalnızca testnet özellikleri](/qorex/testnet-features) sayfasına bakın.
 
 ## Cüzdan kilitliyken {#locked}
 
-Eklenti 0.4.5 ve Safari 1.8.2'den itibaren, QoreX kilitliyken yapılan bir imzalama isteği (native, EVM veya Solana), siteyi adıyla belirterek cüzdanı parola ekranında açar. Kullanıcı kilidi açtıktan sonra pencere kapanır ve istek kendi onayını gösterir. Kullanıcı bunun yerine pencereyi kapatırsa istek `4001` koduyla reddedilir. Bundan önce böyle bir istek hemen "wallet is locked" ile başarısız oluyordu.
+Eklenti 0.4.5'ten (Safari'de 1.8.3'ten) itibaren, QoreX kilitliyken yapılan bir imzalama isteği (native, EVM veya Solana), siteyi adıyla belirterek cüzdanı parola ekranında açar. Kullanıcı kilidi açtıktan sonra pencere kapanır ve istek kendi onayını gösterir. Kullanıcı bunun yerine pencereyi kapatırsa istek `4001` koduyla reddedilir. Bundan önce böyle bir istek hemen "wallet is locked" ile başarısız oluyordu.
 
 - `enable`, `getKey`, `eth_requestAccounts` ve imzalama yöntemleri cüzdanı bu şekilde uyandırır.
 - Bir sayfanın yüklenirken yaptığı okumalar (`eth_accounts`, `eth_chainId`, zincir okumaları) asla pencere açmaz: `eth_accounts` yalnızca boş bir liste döndürür.
@@ -271,9 +281,10 @@ QoreX bunları her siteden ve her yoldan (`signAndBroadcast`, `signDirect`, bir 
 - authenticator'lar ve harcama kuralları: imzalama anahtarı kaydetme veya iptal etme, harcama kuralları, soyut hesap oluşturma;
 - EVM penceresi açma, kapatma ve temizleme (ve delegasyon onayı);
 - QoreChain üzerinde Solana penceresi açma ve kapatma ve Solana iletim mesajı;
-- `MsgGrant` veya `MsgExec` için bir authz yetkisi (`MsgGrant`), çünkü böyle bir yetki, yetki verilenin hesap gibi davranmasına izin verirdi.
+- `MsgGrant` veya `MsgExec` için bir authz yetkisi (`MsgGrant`), çünkü böyle bir yetki, yetki verilenin hesap gibi davranmasına izin verirdi;
+- uygulama 1.2.6 ve uzantı 0.4.6'dan itibaren: **hem** toplam harcama limiti **hem de** bitiş tarihi olmayan bir ücret izni (`MsgGrantAllowance`) ve `MsgGrantAllowance` için bir authz yetkisi. Toplam harcama limiti ve bitiş tarihi olan bir izin gösterilir ve imzalanabilir.
 
-Ret, doğrudan, herhangi bir derinlikte `MsgExec` içinde ve bu mesajlardan birinin genel yetkisi olarak uygulanır. Hata `QoreX: <type> is managed by the wallet itself, not by a website` şeklindedir.
+Ret, doğrudan, herhangi bir derinlikte `MsgExec` içinde ve bu mesajlardan birinin genel yetkisi olarak uygulanır. Hata `QoreX: <type> is managed by the wallet itself, not by a website` şeklindedir. Sınırsız veya süresiz bir ücret izninin kendi mesajı vardır; bu mesaj `QoreX refused to sign: a fee allowance with no spend limit or no end date` ile başlar.
 
 ## Hatalar ve olaylar {#errors}
 
@@ -359,6 +370,9 @@ Ardından her ekranda bir TESTNET bandı görünür, testnet bakiyelerinde USD d
 | `4100`, `pqc-key-missing` | Hesabın ağda henüz kuantum sonrası anahtarı yok. Kullanıcıdan QoreX'ten bir işlem göndermesini isteyin veya `signAndBroadcast` kullanın. |
 | `4200`, `amino-unsupported` | Kütüphaneniz Amino istiyor. Doğrudan imzalamayı yapılandırın. |
 | `QoreX: <type> is managed by the wallet itself, not by a website` | Yalnızca cüzdana özgü bir mesaj. Kaldırın; kullanıcı bunu QoreX'ten yapar. |
+| `QoreX: refusing to sign a message that is not readable text` (`4100`) | Okunabilir metin olmayan baytlarla `personal_sign` veya Solana `signMessage`. Düz bir cümle gönderin veya typed data kullanın. |
+| `QoreX: refusing to sign a 32-byte message: that is the size of a digest that can authorise a transaction` (`4100`) | Mesaj tam 32 bayt. Kullanıcılardan ham hash imzalamalarını istemeyin. |
+| `QoreX refused to sign: a fee allowance with no spend limit or no end date ...` | Toplam harcama limiti ve bitiş tarihi olan bir izin isteyin. |
 | `QoreX cannot show what <type> does, so it will not sign it` | QoreX'in çözemediği bir mesaj. Gösterebileceği bir tür kullanın. |
 | `QoreX: send between 1 and 32 messages` | İsteği bölün. |
 | `QoreX: the memo may be at most 256 bytes` | Memo'yu kısaltın. |

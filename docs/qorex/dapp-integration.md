@@ -15,7 +15,7 @@ This is the complete guide for a developer who wants a web app to work with the 
 - **Detection by capability, not by version.** `window.qorex.native.capabilities` lists what a build does, so one code path works on every release.
 - **Nothing is taken over.** QoreX announces itself with EIP-6963 and the Solana Wallet Standard, never sets `window.keplr`, and never overwrites another wallet's `window.ethereum`.
 - **Message signing with a post-quantum half.** `signArbitrary` signs with the account's classical key (ADR-36) and with ML-DSA-87. A server verifies both with `@qorechain/qoresign` against the key registered on chain.
-- **EVM on QoreChain, explained to the user.** `personal_sign`, `eth_signTypedData_v4` and `eth_sendTransaction` are decoded on the device, simulated where the node allows, and the approval opens the per-transaction authorisation window QoreChain's EVM lane needs.
+- **EVM on QoreChain, explained to the user.** `personal_sign`, `eth_signTypedData_v4` and `eth_sendTransaction` are decoded on the device, simulated where the node allows, and the approval opens the per-transaction authorisation window QoreChain's EVM lane needs. From app 1.2.6 and extension 0.4.6, `personal_sign` signs readable text only.
 - **No blind signing, and a short list of things a site can never ask for.** A message QoreX cannot display is refused, and wallet-only messages (key management, spending rules, windows, grants) are refused from any site.
 - **Links a service can generate.** Open a page in the app, ask for a payment signed by the recipient's own key, or hand over an agent proposal.
 
@@ -64,7 +64,7 @@ const can = (name) => native?.capabilities?.includes(name) === true;
 | `signArbitrary` | 0.4.0 | 1.2.1 (method present from 1.2.0) |
 | `listAccounts`, `connectProofPicksAccount`, `executeRequest` | 0.3.x | not in the app |
 
-App 1.2.0 has the methods but declares no capabilities; to cover it, fall back to `typeof window.qorex?.native?.signArbitrary === "function"`. `executeRequest` is the Dashboard bridge, which works for `dashboard.qorechain.io` only (see [Dashboard bridge](/qorex/browser-extension#dashboard-bridge)); other sites do not need it. Builds 1.2.5 and 0.4.5 declare the same capabilities as before.
+App 1.2.0 has the methods but declares no capabilities; to cover it, fall back to `typeof window.qorex?.native?.signArbitrary === "function"`. `executeRequest` is the Dashboard bridge, which works for `dashboard.qorechain.io` only (see [Dashboard bridge](/qorex/browser-extension#dashboard-bridge)); other sites do not need it. Builds 1.2.5 / 0.4.5 and 1.2.6 / 0.4.6 declare the same capabilities as before.
 
 **Extension or app.** A page cannot ask which one it is talking to, and should not need to. The differences that matter are in the table below.
 
@@ -149,6 +149,12 @@ const res = await provider.signAndBroadcast({
 
 A rejection by the user throws `QoreX: signature rejected` with code `4001`.
 
+### Rollup and cross-VM messages {#rollup-messages}
+
+From app 1.2.6 and extension 0.4.6, QoreX shows these [RDK](/rollups/overview) messages in words and can sign them. All have the prefix `/qorechain.rdk.v1.`: `MsgDepositToRollup`, `MsgPostRollupData` (shown as the size and SHA-256 of the data; the data itself is not displayed), `MsgBondRollupSubmitter`, `MsgUnbondRollupSubmitter`, `MsgExecuteWithdrawal`, `MsgCreateRollup`, `MsgSetRollupMembers`, `MsgPauseRollup`, `MsgResumeRollup`, `MsgStopRollup` and `MsgChallengeBatch`. Governance messages (`MsgUpdateParams`, `MsgSetRollupSequencing`, `MsgUpdateVerificationKey`) and operator messages (`MsgSubmitBatch`, `MsgResolveChallenge`, `MsgSetVerificationKey`) are refused. A message with unknown or repeated fields, or one that is otherwise not encoded as expected, counts as unreadable and is refused.
+
+QoreX also shows `/qorechain.crossvm.v1.MsgCrossVMCall`: the target VM and contract, the whole payload, the funds, and whether the call is queued. A QoreChain Native payload is shown as text only when it is one visible line; otherwise, and for EVM and SVM targets, it is shown as hex. Showing a message does not make the network accept it: on mainnet no cross-VM call can be made (see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what)).
+
 ## cosmjs, cosmos-kit and Interchain Kit {#cosmjs}
 
 `getOfflineSigner(chainId)`, `getOfflineSignerOnlyDirect(chainId)` and `getOfflineSignerAuto(chainId)` return a cosmjs `OfflineDirectSigner`, so `SigningStargateClient` works unchanged:
@@ -219,6 +225,10 @@ const hash = await qorex.provider.request({
 
 **What the approval decodes.** Every window says what is being authorised, decoded on the device: transfers, token allowances (an unlimited one says UNLIMITED), `setApprovalForAll`, Permit and Permit2 signatures, and Safe transactions (a DELEGATECALL is marked high risk). A call QoreX cannot decode is shown as unknown and high risk and needs a second tap. EIP-7702 delegations are refused.
 
+**`personal_sign` signs text only** (app 1.2.6 and extension 0.4.6), on every network. Before any approval window opens, QoreX refuses with code `4100` a message that is not well-formed UTF-8 text, that has control characters, direction overrides or invisible characters, or that is exactly 32 bytes, the size of a digest that can authorise a transaction. So a site that asks for `personal_sign` over a raw hash does not work with QoreX, and a QoreX key linked to another account cannot be used to authorise that account's spending this way. Use `eth_signTypedData_v4` for structured data and a plain sentence for sign-in.
+
+From the same builds, an approval lists EVM call data whole: the function selector and every 32-byte argument, numbered. **Value** is only the QOR sent with the call; what the contract itself moves is not included.
+
 **Simulation.** Before signing, the window shows what the transaction changes in the user's balance.
 
 - With `eth_simulateV1` (transfer tracing) on the node, it shows the changes in QOR and tokens.
@@ -249,13 +259,13 @@ The approval names every contract the window would admit (including contracts th
 
 The extension registers with the Solana Wallet Standard on Solana mainnet (`solana:mainnet`), so Solana dApps find it without custom code. Features: connect, disconnect, events, `solana:signMessage`, `solana:signTransaction` and `solana:signAndSendTransaction`, for legacy and v0 transactions. `connect({ silent: true })` is supported.
 
-The approval decodes System transfers, SPL Token and Token-2022 transfers, approvals, authority changes and account closes, and shows a memo's text. An instruction QoreX cannot decode is marked on the sheet as unreadable and the approval needs a second tap. A transaction that does not list the wallet as a signer is refused, and `signMessage` will not sign bytes that are really a transaction. Signatures are classical and marked so.
+The approval decodes System transfers, SPL Token and Token-2022 transfers, approvals, authority changes and account closes, and shows a memo's text. An instruction QoreX cannot decode is marked on the sheet as unreadable and the approval needs a second tap. A transaction that does not list the wallet as a signer is refused, and `signMessage` will not sign bytes that are really a transaction. From extension 0.4.6 (Safari 1.8.3), `signMessage` signs readable text only and shows it whole: a message that is not well-formed UTF-8, that has control characters, direction overrides or invisible characters, or that is exactly 32 bytes is refused with code `4100` before any window opens. Signatures are classical and marked so.
 
 The app's in-app browser does not sign Solana transactions. Solana on QoreChain itself is a separate, testnet-only feature inside the wallet: see [Testnet-only features](/qorex/testnet-features).
 
 ## When the wallet is locked {#locked}
 
-From extension 0.4.5 and Safari 1.8.2, a signing request made while QoreX is locked (native, EVM or Solana) opens the wallet on the password screen, naming the site. After the user unlocks, the window closes and the request shows its own approval. If the user closes the window instead, the request is refused with code `4001`. Before this, such a request failed at once with "wallet is locked".
+From extension 0.4.5 (on Safari, from 1.8.3), a signing request made while QoreX is locked (native, EVM or Solana) opens the wallet on the password screen, naming the site. After the user unlocks, the window closes and the request shows its own approval. If the user closes the window instead, the request is refused with code `4001`. Before this, such a request failed at once with "wallet is locked".
 
 - `enable`, `getKey`, `eth_requestAccounts` and the signing methods wake the wallet this way.
 - Reads a page makes on load (`eth_accounts`, `eth_chainId`, chain reads) never open a window: `eth_accounts` just returns an empty list.
@@ -271,9 +281,10 @@ QoreX refuses these from any site on every path (`signAndBroadcast`, `signDirect
 - authenticators and spending rules: registering or revoking a signing key, spending rules, creating an abstract account;
 - EVM window open, close and clear (and the delegation consent);
 - Solana-on-QoreChain window open and close, and the Solana relay message;
-- an authz grant (`MsgGrant`) of `MsgGrant` or `MsgExec`, because such a grant would let the grantee act as the account.
+- an authz grant (`MsgGrant`) of `MsgGrant` or `MsgExec`, because such a grant would let the grantee act as the account;
+- from app 1.2.6 and extension 0.4.6: a fee allowance (`MsgGrantAllowance`) that does not have **both** a total spend limit and an expiry, and an authz grant of `MsgGrantAllowance`. An allowance with a total spend limit and an expiry is shown and can be signed.
 
-The refusal applies directly, inside `MsgExec` at any depth, and as a generic grant of one of these messages. The error reads `QoreX: <type> is managed by the wallet itself, not by a website`.
+The refusal applies directly, inside `MsgExec` at any depth, and as a generic grant of one of these messages. The error reads `QoreX: <type> is managed by the wallet itself, not by a website`. An open-ended fee allowance has its own message, which starts `QoreX refused to sign: a fee allowance with no spend limit or no end date`.
 
 ## Errors and events {#errors}
 
@@ -359,6 +370,9 @@ A TESTNET banner then shows on every screen, testnet balances show no USD value,
 | `4100`, `pqc-key-missing` | The account has no post-quantum key on the network yet. Ask the user to send one transaction from QoreX, or use `signAndBroadcast`. |
 | `4200`, `amino-unsupported` | Your library is asking for Amino. Configure direct signing. |
 | `QoreX: <type> is managed by the wallet itself, not by a website` | A wallet-only message. Remove it; the user does this from QoreX. |
+| `QoreX: refusing to sign a message that is not readable text` (`4100`) | `personal_sign` or Solana `signMessage` with bytes that are not readable text. Send a plain sentence, or use typed data. |
+| `QoreX: refusing to sign a 32-byte message: that is the size of a digest that can authorise a transaction` (`4100`) | The message is exactly 32 bytes. Do not ask users to sign raw hashes. |
+| `QoreX refused to sign: a fee allowance with no spend limit or no end date ...` | Ask for an allowance with a total spend limit and an expiry. |
 | `QoreX cannot show what <type> does, so it will not sign it` | A message QoreX cannot decode. Use a type it can display. |
 | `QoreX: send between 1 and 32 messages` | Split the request. |
 | `QoreX: the memo may be at most 256 bytes` | Shorten the memo. |

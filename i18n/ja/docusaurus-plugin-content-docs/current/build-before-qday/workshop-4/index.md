@@ -326,7 +326,7 @@ node ibc.mjs back
 
 ガイド: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode)。新しいコードはありません。ワークショップ1の [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) を使います。
 
-以下のステップでは、Chrome または Firefox の <strong>QoreX 0.4.5 ブラウザ拡張機能</strong>を使います。Safari 拡張機能はそれより前のバージョンです。QoreX アプリ（1.2.5、iPhone と Android）にも開発者モードがあります。[開発者モード](/qorex/developer-mode)の説明のとおり、<strong>設定</strong>でオンにします。
+以下のステップでは、Chrome または Firefox の <strong>QoreX 0.4.5 ブラウザ拡張機能</strong>を使います。現在のビルドは拡張機能 0.4.6、Safari 1.8.3、アプリ 1.2.6 です。リリース 1.2.6 / 0.4.6 では開発者モードは変更されておらず、このステップはそのリリースで再実行していません。QoreX アプリ（iPhone と Android）にも開発者モードがあります。[開発者モード](/qorex/developer-mode)の説明のとおり、<strong>設定</strong>でオンにします。
 
 ### dApp がやり取りする相手 {#providers}
 

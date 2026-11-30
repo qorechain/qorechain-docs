@@ -37,6 +37,7 @@ QoreX는 비수탁형입니다. QoreChain Association은 분실한 지갑을 복
 - **명확한 내역.** 각 트랜잭션은 체인에서 읽어 계정별로 대기 중, 확인됨, 실패로 표시되며, 스프레드시트에서 안전하게 열 수 있는 CSV로 내보낼 수 있습니다.
 - **네트워크 상태 배너.** 블록이 더 이상 도착하지 않으면 QoreX가 체인 자체의 블록 시간을 사용해 이를 알려 줍니다. 네트워크가 정상일 때는 아무것도 표시하지 않습니다.
 - **양자 내성 키 관리.** 계정의 양자 내성 키 기록으로 더 이상 서명할 수 없으면 QoreX가 다시 등록하도록 제안합니다(절대 자동으로 하지 않으며 두 번 탭해야 합니다). 복구 구문에서 ML-DSA-87 키를 교체할 수도 있고, 양자 내성 **멀티시그** 계정을 만들고, 공동 서명하고, 그 계정에서 보낼 수 있습니다.
+- **내 돈(앱).** 저축 목표, 머니 캘린더, 직접 확인하는 결제 알림, 비용 나누기, 월간 요약, 지켜보는 지갑, 알림을 제공하며 모두 휴대폰에 보관됩니다. [내 돈](/qorex/my-money)을 참고하세요.
 - **개발자 모드.** 기본으로 꺼져 있는 스위치로, 17가지 도구를 추가합니다. 인스펙터, 트랜잭션 시뮬레이터, 컨트랙트 및 배포 검토, 롤업 프로필, 오프라인 및 멀티시그 서명, 그리고 AI 에이전트가 트랜잭션을 제안하면 사용자가 승인하는 공간입니다. 어떤 도구도 서명 규칙을 바꾸지 않습니다. [개발자 모드](/qorex/developer-mode)를 참고하세요.
 - **테스트넷 전용 네트워크 기능.** IBC를 통한 다른 체인으로의 보내기, QoreChain Bridge 화면, QoreChain의 Solana는 테스트넷에만 있습니다. [테스트넷 기능](/qorex/testnet-features)을 참고하세요.
 - **작은 사용 범위.** 확장 프로그램은 브라우저에 API 권한 `storage` 하나만 요청하며, 분석이나 추적 코드를 포함하지 않습니다. 푸시는 서버에 사용자의 공개 주소만 알리며 알림에는 "QOR received"라고만 표시됩니다.
@@ -69,11 +70,11 @@ QoreX는 비수탁형입니다. QoreChain Association은 분실한 지갑을 복
 
 | 빌드 | 목록 및 패키지 이름 | 현재 버전 | 링크 |
 |---|---|---|---|
-| iOS 앱 | App Store, **QoreX** (id 6791256626) | 1.2.5 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
-| Android 앱 | Google Play, `network.qore.qorex` | 1.2.5 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
-| Chrome 확장 프로그램 | Chrome Web Store, **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox 확장 프로그램 | Firefox Add-ons, `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Safari 확장 프로그램 | Mac App Store, **QoreX Wallet** (id 6794132220) | 앱 1.8.1, 확장 프로그램 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| iOS 앱 | App Store, **QoreX** (id 6791256626) | 1.2.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
+| Android 앱 | Google Play, `network.qore.qorex` | 1.2.6 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
+| Chrome 확장 프로그램 | Chrome Web Store, **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox 확장 프로그램 | Firefox Add-ons, `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Safari 확장 프로그램 | Mac App Store, **QoreX Wallet** (id 6794132220) | 앱 1.8.3, 확장 프로그램 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 | 개발자 키트 | npm 패키지 6개, [개발자용](#developers) 참고 | 0.1.0 | [QoreX 연동](/developer-tools/qorex-integrations) |
 
 스토어 심사는 자체 일정에 따라 진행되므로 한 스토어가 다른 스토어보다 이전 빌드를 제공할 수 있습니다. [어느 버전이 어디에 배포되어 있는지](#versions)를 참고하세요. QoreX 소스 코드는 공개되어 있지 않습니다.
@@ -107,6 +108,7 @@ QoreX는 비수탁형입니다. QoreChain Association은 분실한 지갑을 복
 | 연락처, 즐겨찾기, **결제 반복** | ✅ | ✅ |
 | 계정별 내역(대기 중, 확인됨, 실패) 및 CSV 내보내기 | ✅ (활동) | ✅ (**내역**) |
 | **내 자산 보호** | ✅ | ✅ |
+| [**내 돈**](/qorex/my-money): 목표, 캘린더, 결제 알림, 비용 나누기, 요약, 지켜보는 지갑, 알림, 결제 도움말 | ✅ | - |
 | **지원**(공식 채널) | ✅ | ✅ |
 | 네트워크 상태 배너 | ✅ | ✅ |
 | 자동 잠금(기본 15분) | ✅ (생체 인증 또는 PIN을 다시 요청) | ✅ (비밀번호를 다시 요청) |
@@ -142,20 +144,29 @@ QoreX는 비수탁형입니다. QoreChain Association은 분실한 지갑을 복
 ## 어느 버전이 어디에 배포되어 있는지 {#versions}
 
 :::note
-2026년 11월 27일에 확인한 버전입니다. iPhone 및 Android 앱 1.2.5와 Chrome 및 Firefox 확장 프로그램 0.4.5는 출시되었습니다. 확장 프로그램 0.4.5가 포함된 Safari 1.8.2는 스토어 심사 중입니다. Safari에서는 이 설명서가 0.4.5에 대해 설명하는 기능을 Mac App Store에서 업데이트를 제공할 때 이용할 수 있습니다. 공유한 결제 링크의 웹 페이지가 공개되었습니다. [앱 없이 결제 링크 열기](/qorex/send-and-receive#pay-web)를 참고하세요.
+2026년 12월 1일에 확인한 버전입니다. iPhone 및 Android 앱 1.2.6, Chrome 및 Firefox 확장 프로그램 0.4.6, 그리고 확장 프로그램 0.4.6이 포함된 Safari 1.8.3은 출시되었습니다. 공유한 결제 링크의 웹 페이지가 공개되었습니다. [앱 없이 결제 링크 열기](/qorex/send-and-receive#pay-web)를 참고하세요.
 :::
 
 스토어 심사는 자체 일정에 따라 진행되므로 한 스토어가 다른 스토어보다 한동안 이전 빌드를 제공할 수 있습니다. 다음은 **각 스토어**의 현재 버전입니다.
 
 | 스토어 | 현재 버전 | 비고 |
 |---|---|---|
-| Apple App Store (iOS) | 1.2.5 | |
-| Google Play (Android) | 1.2.5 | |
-| Chrome Web Store | 0.4.5 | |
-| Firefox Add-ons | 0.4.5 | |
-| Safari (Mac App Store) | 1.8.1, 확장 프로그램 0.4.3 포함 | Mac App Store는 자체 `1.x` 번호 체계를 사용 |
+| Apple App Store (iOS) | 1.2.6 | |
+| Google Play (Android) | 1.2.6 | |
+| Chrome Web Store | 0.4.6 | |
+| Firefox Add-ons | 0.4.6 | |
+| Safari (Mac App Store) | 1.8.3, 확장 프로그램 0.4.6 포함 | Mac App Store는 자체 `1.x` 번호 체계를 사용 |
 
 스토어에는 항상 현재 버전이 표시되며, 아직 이전 빌드를 제공하는 스토어는 자동으로 따라잡습니다.
+
+### 1.2.6 / 0.4.6 빌드에서 추가된 점 {#whats-new-126}
+
+- **내 돈(앱 전용):** 저축 목표, 머니 캘린더, 직접 확인하는 결제 알림, 비용 나누기, 월간 요약, 지켜보는 지갑, 휴대폰이 예약하는 알림, 보이지 않는 결제에 대한 도움말. [내 돈](/qorex/my-money)을 참고하세요.
+- **EVM 및 Solana 사이트의 메시지 서명은 읽을 수 있는 텍스트만 받습니다.** [EVM dApp](/qorex/dapp-integration#evm)과 [Solana](/qorex/dapp-integration#solana)를 참고하세요.
+- **사이트의 수수료 허용에는 지출 한도와 만료 시점이 필요합니다.** 또한 사이트는 다른 주소가 사용자를 대신해 수수료 허용을 만들 수 있게 하는 authz 권한 부여를 요청할 수 없습니다. [사이트가 절대 요청할 수 없는 메시지](/qorex/dapp-integration#wallet-only)를 참고하세요.
+- **승인 화면이 더 많은 것을 보여 줍니다.** EVM 호출 데이터는 인수별로 전부 나열되며, 이제 QoreX는 RDK 롤업 메시지와 `MsgCrossVMCall`을 보여 주고 서명할 수 있습니다. [롤업 및 크로스 VM 메시지](/qorex/dapp-integration#rollup-messages)를 참고하세요.
+- **키를 교체할 때 무엇이 계속 활성 상태인지 알려 줍니다.** [양자 내성 키 교체](/qorex/security-and-recovery#pqc-rotation)를 참고하세요.
+- 일회성 키 등록 중에 네트워크가 응답하지 않아도 **새 계정의 첫 전송이 더 이상 끝없이 기다리지 않습니다**.
 
 ### 1.2.5 / 0.4.5 빌드에서 추가된 점 {#whats-new-125}
 
@@ -263,6 +274,7 @@ QoreX에는 **분석도, 크래시 보고도, 추적 SDK도 없습니다**. 키,
 
 **사용자가 켠 경우에만:**
 
+- **지켜보는 지갑**(앱, [내 돈](/qorex/my-money#watched)) - 지켜보기로 선택한 각 **공개** 주소는 잔액을 읽기 위해 해당 네트워크의 공개 서비스로 전송됩니다.
 - **푸시 알림**(모바일) - 사용자가 활성화하기 전까지는 꺼져 있습니다. 활성화하면 서버는 기기 토큰과 사용 중인 지갑의 공개 `qor1…` 주소(최대 10개)를 받습니다. 서버가 90일 동안 소식을 듣지 못한 기기는 삭제됩니다.
 - **소셜 복구** - 릴레이는 **암호문만** 저장합니다.
 - **로그인**(이메일, 또는 Apple이나 Google) - @핸들을 청구하고, Dashboard에 연결하고, 앱의 계정 기반 결제 요청을 사용하는 데 필요합니다.
@@ -272,6 +284,6 @@ QoreX에는 **분석도, 크래시 보고도, 추적 SDK도 없습니다**. 키,
 
 **홈 화면 위젯**은 QoreChain 서버로 자체 요청을 보내지 않습니다. 앱이 주소, 잔액, 개인정보 보호 플래그를 로컬에서 위젯에 전달하고, 위젯은 공개 QoreChain REST 엔드포인트에서 잔액을 새로 고칩니다.
 
-**기기에만 보관:** 연락처, 앱의 즐겨찾기 및 최근 dApp 사이트(주소의 쿼리나 프래그먼트 없이 저장), 직접 만든 내역 내보내기 파일, 복구 테스트와 백업 확인(입력한 단어는 보관하거나 전송하지 않습니다). **네트워크 상태** 배너는 별도의 상태 서비스가 아니라 공개 QoreChain 엔드포인트에서 최신 블록을 읽습니다.
+**기기에만 보관:** 내 돈의 목표, 결제 알림, 비용 나누기, 지켜보는 지갑 목록, 알림 설정(알림은 휴대폰이 직접 예약합니다), 연락처, 앱의 즐겨찾기 및 최근 dApp 사이트(주소의 쿼리나 프래그먼트 없이 저장), 직접 만든 내역 내보내기 파일, 복구 테스트와 백업 확인(입력한 단어는 보관하거나 전송하지 않습니다). **네트워크 상태** 배너는 별도의 상태 서비스가 아니라 공개 QoreChain 엔드포인트에서 최신 블록을 읽습니다.
 
 두 앱 모두 **AI 채팅도, QCAI 서비스도 없습니다**. 개발자 모드의 **AI 에이전트** 도구는 직접 실행하는 AI 어시스턴트가 QoreX에 트랜잭션을 제안할 수 있게 합니다. QoreX 자체의 AI 서비스는 들어 있지 않으며, 승인 없이는 아무것도 서명되지 않습니다.

@@ -326,7 +326,7 @@ Her şey tek bir dosyadadır: `ibc.mjs`. `sendTx()`, QoreSign ile hibrit bir Qor
 
 Kılavuz: [workshop-4/03-qorex-developer-mode](https://github.com/qorechain/build-before-qday/tree/main/workshop-4/03-qorex-developer-mode). Yeni kod yok: Workshop 1'deki [Hybrid Inspector](/build-before-qday/workshop-1/apps/hybrid-inspector) uygulamasını kullanırsınız.
 
-Aşağıdaki adımlar Chrome veya Firefox'ta **QoreX 0.4.5 tarayıcı uzantısını** kullanır. Safari uzantısı daha eski bir sürümdür. QoreX uygulamasında (1.2.5, iPhone ve Android) da Geliştirici modu vardır: [Geliştirici Modu](/qorex/developer-mode) sayfasında anlatıldığı gibi **Ayarlar** bölümünden açarsınız.
+Aşağıdaki adımlar Chrome veya Firefox'ta **QoreX 0.4.5 tarayıcı uzantısını** kullanır. Güncel yapılar uzantı 0.4.6, Safari 1.8.3 ve uygulama 1.2.6'dır; 1.2.6 / 0.4.6 sürümü Geliştirici modunu değiştirmedi ve adımlar bu sürümde yeniden çalıştırılmadı. QoreX uygulamasında (iPhone ve Android) da Geliştirici modu vardır: [Geliştirici Modu](/qorex/developer-mode) sayfasında anlatıldığı gibi **Ayarlar** bölümünden açarsınız.
 
 ### Bir dApp neyle konuşur {#providers}
 

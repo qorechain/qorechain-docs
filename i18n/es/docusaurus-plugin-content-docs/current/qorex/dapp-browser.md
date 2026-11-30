@@ -39,7 +39,7 @@ Un enlace en la web puede abrir una página en el navegador de dApps: `https://l
 - **Las conexiones duran hasta que las revocas.** Desde la 1.2.5, la dirección del sitio se guarda en este dispositivo, por billetera. Consulta y revoca los sitios conectados en [La protección de mi dinero](/qorex/security-and-recovery#protection). Una conexión nunca firma nada por sí sola: cada firma sigue necesitando su propia aprobación.
 - **Las transacciones nativas pasan por `signAndBroadcast`:** QoreX muestra cada mensaje, la comisión y la cuenta firmante, añade la capa ML-DSA-87 y difunde la transacción. Consulta [Qué muestra la ventana de aprobación](/qorex/security-and-recovery#approvals).
 - **Las dApps EVM** pueden pedir `personal_sign`, datos tipados y transacciones en QoreChain. La aprobación los decodifica y muestra lo que la transacción hace con tu saldo cuando la red lo permite. En el carril EVM de QoreChain la aprobación también abre la breve ventana de autorización que necesita la transacción y nombra todos los contratos que admite; consulta [Ventana de acceso EVM](/qorex/security-and-recovery#evm-window). Solo las cuentas importadas de MetaMask pueden enviar en ese carril.
-- **Firma de mensajes:** una página puede pedirte que firmes un mensaje; primero lo ves entero.
+- **Firma de mensajes:** una página puede pedirte que firmes un mensaje; primero lo ves entero. Desde la 1.2.6, `personal_sign` firma solo texto legible: se rechazan los bytes que no son texto legible y los mensajes de exactamente 32 bytes (consulta [dApps EVM](/qorex/dapp-integration#evm)).
 - **Red:** una página no puede cambiar la red. Cámbiala en el propio QoreX (consulta los ajustes más abajo); la página debe estar en la misma red que la billetera.
 
 ## Q-Day Scanner

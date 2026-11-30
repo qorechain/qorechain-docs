@@ -37,6 +37,7 @@ QoreX è non-custodial: QoreChain Association non può recuperare un wallet pers
 - **Una cronologia chiara.** Ogni transazione risulta in attesa, confermata o fallita, letta dalla chain, per account, con un'esportazione in CSV sicura da aprire in un foglio di calcolo.
 - **Un banner sullo stato della rete.** Se i blocchi smettono di arrivare, QoreX lo dice, usando gli orari dei blocchi della chain stessa. Non dice nulla mentre la rete funziona bene.
 - **Cura della chiave post-quantistica.** Se il record della chiave post-quantistica di un account non può più firmare, QoreX propone di registrarla di nuovo (mai automaticamente, due tocchi). Puoi anche ruotare la chiave ML-DSA-87 dalla tua frase di recupero, e creare, cofirmare e inviare da un account **multisig** post-quantistico.
+- **I miei soldi (app).** Obiettivi di risparmio, un calendario dei soldi, promemoria di pagamento che confermi tu, spese divise, un riepilogo mensile, wallet osservati e avvisi, tutto conservato sul telefono. Vedi [I miei soldi](/qorex/my-money).
 - **Modalità sviluppatore.** Un interruttore (disattivato per impostazione predefinita) che aggiunge 17 strumenti: ispettori, un simulatore di transazioni, la revisione di contratti e deploy, profili di rollup, firma offline e multisig, e un posto in cui gli agenti IA propongono transazioni che approvi tu. Nulla al suo interno cambia una regola di firma. Vedi [Modalità sviluppatore](/qorex/developer-mode).
 - **Funzionalità di rete solo testnet.** L'invio a un'altra chain via IBC, una schermata del QoreChain Bridge e Solana su QoreChain esistono solo sulla testnet. Vedi [Funzionalità della testnet](/qorex/testnet-features).
 - **Ingombro ridotto.** L'estensione chiede al browser un solo permesso API, `storage`, e non include alcun codice di analytics o tracciamento. Le notifiche push comunicano al server solo i tuoi indirizzi pubblici e la notifica dice soltanto "QOR received".
@@ -69,11 +70,11 @@ QoreX è non-custodial: QoreChain Association non può recuperare un wallet pers
 
 | Build | Scheda e nome del pacchetto | Versione corrente | Link |
 |---|---|---|---|
-| App iOS | App Store, **QoreX** (id 6791256626) | 1.2.5 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
-| App Android | Google Play, `network.qore.qorex` | 1.2.5 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
-| Estensione Chrome | Chrome Web Store, **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Estensione Firefox | Firefox Add-ons, `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Estensione Safari | Mac App Store, **QoreX Wallet** (id 6794132220) | app 1.8.1, estensione 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| App iOS | App Store, **QoreX** (id 6791256626) | 1.2.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
+| App Android | Google Play, `network.qore.qorex` | 1.2.6 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
+| Estensione Chrome | Chrome Web Store, **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Estensione Firefox | Firefox Add-ons, `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Estensione Safari | Mac App Store, **QoreX Wallet** (id 6794132220) | app 1.8.3, estensione 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 | Kit per sviluppatori | sei pacchetti npm, vedi [Per gli sviluppatori](#developers) | 0.1.0 | [Integrazioni QoreX](/developer-tools/qorex-integrations) |
 
 La revisione degli store segue una propria tempistica, quindi uno store può servire una build più vecchia di un altro; vedi [Quale versione è live dove](#versions). Il codice sorgente di QoreX non è pubblico.
@@ -107,6 +108,7 @@ La revisione degli store segue una propria tempistica, quindi uno store può ser
 | Contatti, preferiti e **Ripeti pagamento** | ✅ | ✅ |
 | Cronologia per account (in attesa, confermata, fallita) ed esportazione CSV | ✅ (Attività) | ✅ (**Cronologia**) |
 | **La protezione del mio denaro** | ✅ | ✅ |
+| [**I miei soldi**](/qorex/my-money): obiettivi, calendario, promemoria, divisione, riepilogo, wallet osservati, avvisi, aiuto con i pagamenti | ✅ | - |
 | **Assistenza** (canali ufficiali) | ✅ | ✅ |
 | Banner sullo stato della rete | ✅ | ✅ |
 | Blocco automatico (predefinito 15 minuti) | ✅ (chiede di nuovo il dato biometrico o il PIN) | ✅ (chiede di nuovo la password) |
@@ -142,20 +144,29 @@ Installa dalle schede ufficiali indicate in [Come accedere](#how-to-access). L'a
 ## Quale versione è live dove {#versions}
 
 :::note
-Versioni verificate il 27 novembre 2026. Le app 1.2.5 per iPhone e Android e le estensioni 0.4.5 per Chrome e Firefox sono disponibili. Safari 1.8.2, che include l'estensione 0.4.5, è in revisione nello store: su Safari le funzioni che questo manuale descrive per la 0.4.5 arrivano quando il Mac App Store propone l'aggiornamento. La pagina web dei link di pagamento condivisi è online; vedi [Aprire un link di pagamento senza l'app](/qorex/send-and-receive#pay-web).
+Versioni verificate il 1° dicembre 2026. Le app 1.2.6 per iPhone e Android, le estensioni 0.4.6 per Chrome e Firefox e Safari 1.8.3, che include l'estensione 0.4.6, sono disponibili. La pagina web dei link di pagamento condivisi è online; vedi [Aprire un link di pagamento senza l'app](/qorex/send-and-receive#pay-web).
 :::
 
 La revisione degli store segue una propria tempistica, quindi uno store può servire per un po' una build più vecchia di un altro. Questa è la versione corrente **su ciascuno store**:
 
 | Store | Versione corrente | Nota |
 |---|---|---|
-| Apple App Store (iOS) | 1.2.5 | |
-| Google Play (Android) | 1.2.5 | |
-| Chrome Web Store | 0.4.5 | |
-| Firefox Add-ons | 0.4.5 | |
-| Safari (Mac App Store) | 1.8.1, con l'estensione 0.4.3 | il Mac App Store usa una propria numerazione `1.x` |
+| Apple App Store (iOS) | 1.2.6 | |
+| Google Play (Android) | 1.2.6 | |
+| Chrome Web Store | 0.4.6 | |
+| Firefox Add-ons | 0.4.6 | |
+| Safari (Mac App Store) | 1.8.3, con l'estensione 0.4.6 | il Mac App Store usa una propria numerazione `1.x` |
 
 Gli store mostrano sempre la loro versione corrente, e uno store che serve ancora una build più vecchia si aggiornerà automaticamente.
+
+### Cosa aggiungono le build 1.2.6 / 0.4.6 {#whats-new-126}
+
+- **I miei soldi (solo app):** obiettivi di risparmio, un calendario dei soldi, promemoria di pagamento che confermi tu, la divisione di una spesa, un riepilogo mensile, wallet osservati, avvisi programmati dal telefono e aiuto con un pagamento mancante. Vedi [I miei soldi](/qorex/my-money).
+- **La firma di messaggi per i siti EVM e Solana accetta solo testo leggibile.** Vedi [dApp EVM](/qorex/dapp-integration#evm) e [Solana](/qorex/dapp-integration#solana).
+- **Le autorizzazioni di commissione richieste dai siti richiedono un limite di spesa e una scadenza.** Un sito non può nemmeno richiedere una concessione authz che permetterebbe a un altro indirizzo di creare autorizzazioni di commissione per conto tuo. Vedi [Messaggi che un sito non può mai richiedere](/qorex/dapp-integration#wallet-only).
+- **Le approvazioni mostrano di più.** I dati di chiamata EVM sono elencati per intero, argomento per argomento, e QoreX ora mostra e può firmare i messaggi rollup dell'RDK e `MsgCrossVMCall`. Vedi [Messaggi rollup e cross-VM](/qorex/dapp-integration#rollup-messages).
+- **La rotazione della chiave dice cosa resta attivo.** Vedi [Ruotare la chiave post-quantistica](/qorex/security-and-recovery#pqc-rotation).
+- **Il primo invio di un nuovo account non attende più senza fine** se la rete non risponde durante la registrazione una tantum della chiave.
 
 ### Cosa aggiungono le build 1.2.5 / 0.4.5 {#whats-new-125}
 
@@ -263,6 +274,7 @@ QoreX non ha **alcun analytics, alcun crash reporting e alcun SDK di tracciament
 
 **Solo se lo attivi:**
 
+- **Wallet osservati** (app, [I miei soldi](/qorex/my-money#watched)) - ogni indirizzo **pubblico** che scegli di osservare viene inviato al servizio pubblico della sua rete per leggerne il saldo.
 - **Notifiche push** (mobile) - disattivate finché non le abiliti. Il server riceve allora il token del tuo dispositivo e gli indirizzi pubblici `qor1…` del wallet in uso (fino a 10). Un dispositivo da cui il server non riceve notizie da 90 giorni viene dimenticato.
 - **Recupero sociale** - il relay conserva **solo testo cifrato**.
 - **Accesso** (email, oppure Apple o Google) - necessario per rivendicare un @handle, per collegarti alla Dashboard e per usare le richieste di pagamento basate su account nell'app.
@@ -272,6 +284,6 @@ QoreX non ha **alcun analytics, alcun crash reporting e alcun SDK di tracciament
 
 **Il widget della schermata Home** non effettua alcuna richiesta propria ai server di QoreChain: l'app gli passa localmente il tuo indirizzo, il saldo e l'impostazione di privacy, e il widget aggiorna il saldo dall'endpoint REST pubblico di QoreChain.
 
-**Conservati solo sul dispositivo:** i contatti, i siti dApp preferiti e recenti della tua app (salvati senza la query o il fragment dell'indirizzo), l'esportazione della cronologia che crei, e il test di recupero e la verifica del backup (le parole che digiti non vengono conservate né inviate). Il banner sullo **stato della rete** legge l'ultimo blocco dagli endpoint pubblici di QoreChain, non da un servizio di stato separato.
+**Conservati solo sul dispositivo:** i tuoi obiettivi, promemoria di pagamento, spese divise, l'elenco dei wallet osservati e le scelte sugli avvisi di I miei soldi (è il telefono stesso a programmare gli avvisi), i contatti, i siti dApp preferiti e recenti della tua app (salvati senza la query o il fragment dell'indirizzo), l'esportazione della cronologia che crei, e il test di recupero e la verifica del backup (le parole che digiti non vengono conservate né inviate). Il banner sullo **stato della rete** legge l'ultimo blocco dagli endpoint pubblici di QoreChain, non da un servizio di stato separato.
 
 In nessuna delle due app esistono **chat AI né servizio QCAI**. Lo strumento **Agenti IA** della Modalità sviluppatore consente a un assistente IA che esegui tu di proporre transazioni a QoreX; QoreX non contiene un proprio servizio IA, e nulla viene firmato senza la tua approvazione.

@@ -30,7 +30,7 @@ sidebar_position: 2
 - **iOS**: App Store (iOS 15.1 sau ulterior): https://apps.apple.com/us/app/qorex-wallet/id6791256626
 :::
 
-Versiunile curente sunt listate la [Ce versiune este live unde](/qorex/overview#versions): aplicația iOS și Android este 1.2.5. Aplicația este gratuită și nu necesită cont. Mainnet `qorechain-vladi` este implicit; **Setări → Folosește testnet (dezvoltatori)** comută la `qorechain-diana`. Trimiterea și staking-ul plătesc taxa normală de rețea (prag de 0,1 uqor per gas). Aplicația are 10 limbi, inclusiv araba cu aranjare de la dreapta la stânga, și urmează limba telefonului.
+Versiunile curente sunt listate la [Ce versiune este live unde](/qorex/overview#versions): aplicația iOS și Android este 1.2.6. Aplicația este gratuită și nu necesită cont. Mainnet `qorechain-vladi` este implicit; **Setări → Folosește testnet (dezvoltatori)** comută la `qorechain-diana`. Trimiterea și staking-ul plătesc taxa normală de rețea (prag de 0,1 uqor per gas). Aplicația are 10 limbi, inclusiv araba cu aranjare de la dreapta la stânga, și urmează limba telefonului.
 
 ## Cum folosești {#how-to-use}
 
@@ -130,6 +130,7 @@ Un cont de tip Ethereum nu are @handle (handle-urile se revendică pe un cont Qo
 - **Căutare** - lupa din partea de sus a ecranului Acasă caută ecrane („stake"), monede („USDC"), persoane (un @handle sau o adresă), memo-uri și începutul unui hash de tranzacție; dacă tastezi un @handle sau o adresă `qor1…`, îți oferă direct **Trimite QOR către …**.
 - **Tur** - prima dată când un portofel se deschide pe Acasă, cinci carduri scurte explică ce face QoreX și unde sunt lucrurile. Rulează o singură dată; reia-l din Setări → **Revezi turul aplicației**. După el urmează [Ce vrei să faci mai întâi?](#first-run).
 - **Setări** are și **Cereri de plată**, **Plătește o cerere**, **Contacte**, **Protecția banilor mei**, **Asistență** și **Ce vrei să faci?** (și, doar pe testnet, trimiterea pe alt lanț și ecranul QoreChain Bridge - vezi [Funcții de testnet](/qorex/testnet-features)).
+- **Banii mei** (aplicație, de la 1.2.6) - în Setări și ca un card sub activele tale: obiective, calendar, mementouri de plată, împărțirea unei cheltuieli, rezumat lunar, portofele urmărite, alerte și ajutor cu o plată. Vezi [Banii mei](/qorex/my-money).
 - **Mod dezvoltator** - un comutator din Setări, dezactivat implicit. Când este activ, în bara de jos apare un tab **Dezvoltator** cu o pictogramă `</>`. Vezi [Modul dezvoltator](/qorex/developer-mode).
 - **Blocare automată** - QoreX cere din nou biometria sau PIN-ul după un timp fără utilizare; setează intervalul (1, 5, 15, 30, 60 sau 240 de minute, implicit 15) cu **Blochează automat după** în Setări → Securitate.
 - **Starea rețelei** - dacă ultimul bloc al lanțului este mai vechi de un minut sau rețeaua nu poate fi accesată, un banner anunță acest lucru.

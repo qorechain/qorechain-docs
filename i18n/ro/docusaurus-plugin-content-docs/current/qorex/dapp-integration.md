@@ -15,7 +15,7 @@ Acesta este ghidul complet pentru un dezvoltator care vrea ca o aplicație web s
 - **Detectare după capabilitate, nu după versiune.** `window.qorex.native.capabilities` listează ce face un build, așa că o singură cale de cod funcționează pe orice versiune.
 - **Nu preia nimic.** QoreX se anunță prin EIP-6963 și Solana Wallet Standard, nu setează niciodată `window.keplr` și nu suprascrie niciodată `window.ethereum` al altui portofel.
 - **Semnare de mesaje cu o jumătate post-cuantică.** `signArbitrary` semnează cu cheia clasică a contului (ADR-36) și cu ML-DSA-87. Un server le verifică pe ambele cu `@qorechain/qoresign` față de cheia înregistrată pe lanț.
-- **EVM pe QoreChain, explicat utilizatorului.** `personal_sign`, `eth_signTypedData_v4` și `eth_sendTransaction` sunt decodificate pe dispozitiv, simulate acolo unde nodul permite, iar aprobarea deschide fereastra de autorizare per tranzacție de care are nevoie lane-ul EVM al QoreChain.
+- **EVM pe QoreChain, explicat utilizatorului.** `personal_sign`, `eth_signTypedData_v4` și `eth_sendTransaction` sunt decodificate pe dispozitiv, simulate acolo unde nodul permite, iar aprobarea deschide fereastra de autorizare per tranzacție de care are nevoie lane-ul EVM al QoreChain. Începând cu aplicația 1.2.6 și extensia 0.4.6, `personal_sign` semnează doar text lizibil.
 - **Fără semnare oarbă și o listă scurtă de lucruri pe care un site nu le poate cere niciodată.** Un mesaj pe care QoreX nu îl poate afișa este refuzat, iar mesajele rezervate portofelului (gestionarea cheilor, reguli de cheltuieli, ferestre, granturi) sunt refuzate de pe orice site.
 - **Linkuri pe care le poate genera un serviciu.** Deschide o pagină în aplicație, cere o plată semnată cu cheia proprie a destinatarului sau predă o propunere de la un agent.
 
@@ -64,7 +64,7 @@ const can = (name) => native?.capabilities?.includes(name) === true;
 | `signArbitrary` | 0.4.0 | 1.2.1 (metoda este prezentă din 1.2.0) |
 | `listAccounts`, `connectProofPicksAccount`, `executeRequest` | 0.3.x | nu sunt în aplicație |
 
-Aplicația 1.2.0 are metodele, dar nu declară nicio capabilitate; ca să o acoperi, folosește ca rezervă `typeof window.qorex?.native?.signArbitrary === "function"`. `executeRequest` este puntea Dashboard, care funcționează doar pentru `dashboard.qorechain.io` (vezi [Puntea Dashboard](/qorex/browser-extension#dashboard-bridge)); celelalte site-uri nu au nevoie de ea. Build-urile 1.2.5 și 0.4.5 declară aceleași capabilități ca înainte.
+Aplicația 1.2.0 are metodele, dar nu declară nicio capabilitate; ca să o acoperi, folosește ca rezervă `typeof window.qorex?.native?.signArbitrary === "function"`. `executeRequest` este puntea Dashboard, care funcționează doar pentru `dashboard.qorechain.io` (vezi [Puntea Dashboard](/qorex/browser-extension#dashboard-bridge)); celelalte site-uri nu au nevoie de ea. Build-urile 1.2.5 / 0.4.5 și 1.2.6 / 0.4.6 declară aceleași capabilități ca înainte.
 
 **Extensie sau aplicație.** O pagină nu poate întreba cu care vorbește și nici nu ar trebui să aibă nevoie. Diferențele care contează sunt în tabelul de mai jos.
 
@@ -149,6 +149,12 @@ const res = await provider.signAndBroadcast({
 
 Un refuz din partea utilizatorului aruncă `QoreX: signature rejected` cu codul `4001`.
 
+### Mesaje de rollup și cross-VM {#rollup-messages}
+
+Începând cu aplicația 1.2.6 și extensia 0.4.6, QoreX arată în cuvinte aceste mesaje [RDK](/rollups/overview) și le poate semna. Toate au prefixul `/qorechain.rdk.v1.`: `MsgDepositToRollup`, `MsgPostRollupData` (arătat ca dimensiunea și SHA-256 ale datelor; datele în sine nu sunt afișate), `MsgBondRollupSubmitter`, `MsgUnbondRollupSubmitter`, `MsgExecuteWithdrawal`, `MsgCreateRollup`, `MsgSetRollupMembers`, `MsgPauseRollup`, `MsgResumeRollup`, `MsgStopRollup` și `MsgChallengeBatch`. Mesajele de guvernanță (`MsgUpdateParams`, `MsgSetRollupSequencing`, `MsgUpdateVerificationKey`) și mesajele de operator (`MsgSubmitBatch`, `MsgResolveChallenge`, `MsgSetVerificationKey`) sunt refuzate. Un mesaj cu câmpuri necunoscute sau repetate ori care nu este codificat altfel cum se așteaptă este considerat ilizibil și este refuzat.
+
+QoreX arată și `/qorechain.crossvm.v1.MsgCrossVMCall`: VM-ul și contractul țintă, întregul payload, fondurile și dacă apelul este pus în coadă. Un payload QoreChain Native este arătat ca text doar când este o singură linie vizibilă; altfel, și pentru ținte EVM și SVM, este arătat în hex. Faptul că un mesaj este afișat nu face ca rețeaua să îl accepte: pe mainnet nu se poate face niciun apel cross-VM (vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what)).
+
 ## cosmjs, cosmos-kit și Interchain Kit {#cosmjs}
 
 `getOfflineSigner(chainId)`, `getOfflineSignerOnlyDirect(chainId)` și `getOfflineSignerAuto(chainId)` returnează un `OfflineDirectSigner` cosmjs, așa că `SigningStargateClient` funcționează neschimbat:
@@ -219,6 +225,10 @@ const hash = await qorex.provider.request({
 
 **Ce decodifică aprobarea.** Fiecare fereastră spune ce se autorizează, decodificat pe dispozitiv: transferuri, alocări de tokeni (una nelimitată spune UNLIMITED), `setApprovalForAll`, semnături Permit și Permit2 și tranzacții Safe (un DELEGATECALL este marcat risc ridicat). Un apel pe care QoreX nu îl poate decodifica apare ca necunoscut și risc ridicat și cere o a doua apăsare. Delegările EIP-7702 sunt refuzate.
 
+**`personal_sign` semnează doar text** (aplicația 1.2.6 și extensia 0.4.6), pe toate rețelele. Înainte să se deschidă vreo fereastră de aprobare, QoreX refuză cu codul `4100` un mesaj care nu este text UTF-8 bine format, care are caractere de control, suprascrieri de direcție sau caractere invizibile ori care are exact 32 de octeți, dimensiunea unui digest care poate autoriza o tranzacție. Așadar, un site care cere `personal_sign` peste un hash brut nu funcționează cu QoreX, iar o cheie QoreX legată de alt cont nu poate fi folosită în acest fel ca să autorizeze cheltuieli din acel cont. Folosește `eth_signTypedData_v4` pentru date structurate și o propoziție simplă pentru autentificare.
+
+Începând cu aceleași versiuni, o aprobare listează datele de apel EVM în întregime: selectorul funcției și fiecare argument de 32 de octeți, numerotat. **Value** este doar QOR trimis odată cu apelul; ce mută contractul însuși nu este inclus.
+
 **Simulare.** Înainte de semnare, fereastra arată ce schimbă tranzacția în soldul utilizatorului.
 
 - Cu `eth_simulateV1` (urmărirea transferurilor) pe nod, arată modificările în QOR și tokeni.
@@ -249,13 +259,13 @@ Aprobarea numește fiecare contract pe care fereastra l-ar admite (inclusiv cont
 
 Extensia se înregistrează în Solana Wallet Standard pe Solana mainnet (`solana:mainnet`), așa că dApp-urile Solana o găsesc fără cod special. Funcții: connect, disconnect, events, `solana:signMessage`, `solana:signTransaction` și `solana:signAndSendTransaction`, pentru tranzacții legacy și v0. `connect({ silent: true })` este acceptat.
 
-Aprobarea decodifică transferurile System, transferurile SPL Token și Token-2022, aprobările, schimbările de autoritate și închiderile de conturi și arată textul unui memo. O instrucțiune pe care QoreX nu o poate decodifica este marcată pe foaie ca ilizibilă, iar aprobarea cere o a doua apăsare. O tranzacție care nu listează portofelul ca semnatar este refuzată, iar `signMessage` nu va semna octeți care sunt de fapt o tranzacție. Semnăturile sunt clasice și marcate ca atare.
+Aprobarea decodifică transferurile System, transferurile SPL Token și Token-2022, aprobările, schimbările de autoritate și închiderile de conturi și arată textul unui memo. O instrucțiune pe care QoreX nu o poate decodifica este marcată pe foaie ca ilizibilă, iar aprobarea cere o a doua apăsare. O tranzacție care nu listează portofelul ca semnatar este refuzată, iar `signMessage` nu va semna octeți care sunt de fapt o tranzacție. Începând cu extensia 0.4.6 (Safari 1.8.3), `signMessage` semnează doar text lizibil și îl arată în întregime: un mesaj care nu este UTF-8 bine format, care are caractere de control, suprascrieri de direcție sau caractere invizibile ori care are exact 32 de octeți este refuzat cu codul `4100` înainte să se deschidă vreo fereastră. Semnăturile sunt clasice și marcate ca atare.
 
 Browserul integrat al aplicației nu semnează tranzacții Solana. Solana pe QoreChain însuși este o funcție separată, doar pe testnet, din interiorul portofelului: vezi [Funcții doar pe testnet](/qorex/testnet-features).
 
 ## Când portofelul este blocat {#locked}
 
-Începând cu extensia 0.4.5 și Safari 1.8.2, o cerere de semnare făcută cât timp QoreX este blocat (nativă, EVM sau Solana) deschide portofelul pe ecranul de parolă, numind site-ul. După ce utilizatorul deblochează, fereastra se închide, iar cererea își afișează propria aprobare. Dacă utilizatorul închide în schimb fereastra, cererea este refuzată cu codul `4001`. Înainte, o astfel de cerere eșua imediat cu "wallet is locked".
+Începând cu extensia 0.4.5 (pe Safari, de la 1.8.3), o cerere de semnare făcută cât timp QoreX este blocat (nativă, EVM sau Solana) deschide portofelul pe ecranul de parolă, numind site-ul. După ce utilizatorul deblochează, fereastra se închide, iar cererea își afișează propria aprobare. Dacă utilizatorul închide în schimb fereastra, cererea este refuzată cu codul `4001`. Înainte, o astfel de cerere eșua imediat cu "wallet is locked".
 
 - `enable`, `getKey`, `eth_requestAccounts` și metodele de semnare trezesc portofelul în acest fel.
 - Citirile pe care o pagină le face la încărcare (`eth_accounts`, `eth_chainId`, citiri din lanț) nu deschid niciodată o fereastră: `eth_accounts` returnează pur și simplu o listă goală.
@@ -271,9 +281,10 @@ QoreX le refuză de pe orice site, pe orice cale (`signAndBroadcast`, `signDirec
 - autentificatorii și regulile de cheltuieli: înregistrarea sau revocarea unei chei de semnare, regulile de cheltuieli, crearea unui cont abstract;
 - deschiderea, închiderea și ștergerea ferestrei EVM (și consimțământul de delegare);
 - deschiderea și închiderea ferestrei Solana pe QoreChain și mesajul de releu Solana;
-- un grant authz (`MsgGrant`) pentru `MsgGrant` sau `MsgExec`, deoarece un astfel de grant i-ar permite beneficiarului să acționeze ca acel cont.
+- un grant authz (`MsgGrant`) pentru `MsgGrant` sau `MsgExec`, deoarece un astfel de grant i-ar permite beneficiarului să acționeze ca acel cont;
+- începând cu aplicația 1.2.6 și extensia 0.4.6: o alocație de comisioane (`MsgGrantAllowance`) care nu are **atât** o limită totală de cheltuire, cât și o dată de expirare, și un grant authz pentru `MsgGrantAllowance`. O alocație cu limită totală de cheltuire și expirare este afișată și poate fi semnată.
 
-Refuzul se aplică direct, în interiorul `MsgExec` la orice adâncime și ca grant generic al unuia dintre aceste mesaje. Eroarea spune `QoreX: <type> is managed by the wallet itself, not by a website`.
+Refuzul se aplică direct, în interiorul `MsgExec` la orice adâncime și ca grant generic al unuia dintre aceste mesaje. Eroarea spune `QoreX: <type> is managed by the wallet itself, not by a website`. O alocație de comisioane fără limite are propriul mesaj, care începe cu `QoreX refused to sign: a fee allowance with no spend limit or no end date`.
 
 ## Erori și evenimente {#errors}
 
@@ -359,6 +370,9 @@ Apoi pe fiecare ecran apare un banner TESTNET, soldurile de testnet nu au valoar
 | `4100`, `pqc-key-missing` | Contul nu are încă o cheie post-cuantică în rețea. Cere utilizatorului să trimită o tranzacție din QoreX sau folosește `signAndBroadcast`. |
 | `4200`, `amino-unsupported` | Biblioteca ta cere Amino. Configurează semnarea directă. |
 | `QoreX: <type> is managed by the wallet itself, not by a website` | Un mesaj rezervat portofelului. Elimină-l; utilizatorul face asta din QoreX. |
+| `QoreX: refusing to sign a message that is not readable text` (`4100`) | `personal_sign` sau `signMessage` Solana cu octeți care nu sunt text lizibil. Trimite o propoziție simplă sau folosește date tipizate. |
+| `QoreX: refusing to sign a 32-byte message: that is the size of a digest that can authorise a transaction` (`4100`) | Mesajul are exact 32 de octeți. Nu le cere utilizatorilor să semneze hash-uri brute. |
+| `QoreX refused to sign: a fee allowance with no spend limit or no end date ...` | Cere o alocație cu limită totală de cheltuire și expirare. |
 | `QoreX cannot show what <type> does, so it will not sign it` | Un mesaj pe care QoreX nu îl poate decodifica. Folosește un tip pe care îl poate afișa. |
 | `QoreX: send between 1 and 32 messages` | Împarte cererea. |
 | `QoreX: the memo may be at most 256 bytes` | Scurtează memo-ul. |

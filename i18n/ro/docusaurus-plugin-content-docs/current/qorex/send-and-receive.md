@@ -74,6 +74,8 @@ QoreX refuză un token care este deja inclus, unul pe care l-ai adăugat deja, o
 
 ## Cereri de plată {#payment-requests}
 
+În aplicație (1.2.6 și ulterior), [Banii mei](/qorex/my-money#split) poate împărți o cheltuială în câte o cerere semnată pentru fiecare persoană și te avertizează la verificarea trimiterii când o plată ar folosi bani puși deoparte pentru un [obiectiv de economisire](/qorex/my-money#goals).
+
 Cere cuiva o sumă de QOR cu un link semnat pe care îl distribui sau îl copiezi. Funcționează în aplicație, în extensie și în extensia Safari, pe mainnet și pe testnet, și **nu** are nevoie de autentificare în QoreX.
 
 **Creează o cerere**
@@ -102,7 +104,7 @@ Deocamdată, QoreX plătește cererile doar în QOR. O cerere de testnet spune *
 
 ### Deschiderea unui link de plată fără aplicație {#pay-web}
 
-Pe un iPhone sau un telefon Android cu QoreX 1.2.5, un link `https://link.qore.network/pay?` deschide aplicația. Fără aplicație, afișează o pagină web, în engleză. Pagina verifică semnătura în browserul tău, inclusiv faptul că semnatarul deține adresa de primire, și refuză un link care nu trece verificarea, spunând motivul. Nu face cereri de rețea proprii ca să verifice sau să afișeze cererea și nu are instrumente de analiză sau cookie-uri. Pentru un link valid afișează suma, destinatarul, nota dacă există, eticheta din memo și rețeaua. Nu poate verifica un @handle: QoreX îl verifică în registru înainte să plătești. Pagina oferă:
+Pe un iPhone sau un telefon Android cu QoreX 1.2.5 sau o versiune ulterioară, un link `https://link.qore.network/pay?` deschide aplicația. Fără aplicație, afișează o pagină web, în engleză. Pagina verifică semnătura în browserul tău, inclusiv faptul că semnatarul deține adresa de primire, și refuză un link care nu trece verificarea, spunând motivul. Nu face cereri de rețea proprii ca să verifice sau să afișeze cererea și nu are instrumente de analiză sau cookie-uri. Pentru un link valid afișează suma, destinatarul, nota dacă există, eticheta din memo și rețeaua. Nu poate verifica un @handle: QoreX îl verifică în registru înainte să plătești. Pagina oferă:
 
 - **Open in QoreX**.
 - **Pay with Keplr**. Această opțiune nu trimite plata. Adaugă QoreChain în Keplr și afișează adresa ta din Keplr, cu butoane de copiat adresa destinatarului, suma și memo-ul. Nu îi cere lui Keplr să semneze, pentru că QoreChain cere la această plată o semnătură post-cuantică (hibridă), pe care Keplr nu o poate adăuga singur astăzi. Plătește în QoreX sau în alt portofel care semnează plăți QoreChain și păstrează memo-ul exact cum este.

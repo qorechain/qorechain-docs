@@ -37,6 +37,7 @@ QoreX は非カストディアルです。QoreChain Association が、紛失し�
 - **わかりやすい履歴。** 各取引は、チェーンから読み取った保留中、確定、失敗の状態がアカウントごとに表示され、表計算ソフトで安全に開ける CSV に書き出せます。
 - **ネットワーク状態のバナー。** ブロックの到着が止まると、QoreX はチェーン自体のブロック時刻を使って知らせます。ネットワークが正常な間は何も表示しません。
 - **ポスト量子鍵の管理。** アカウントのポスト量子鍵レコードが署名できなくなった場合、QoreX は登録し直しを提案します（自動では行わず、2 回のタップが必要です）。リカバリーフレーズから ML-DSA-87 鍵をローテーションすることや、ポスト量子**マルチシグ**アカウントの作成、共同署名、送金もできます。
+- **マイマネー（アプリ）。** 貯蓄目標、マネーカレンダー、自分で確認する支払いリマインダー、費用の割り勘、月間まとめ、ウォッチ中のウォレット、アラート。すべてスマートフォンに保存されます。[マイマネー](/qorex/my-money)を参照してください。
 - **開発者モード。** デフォルトでオフのスイッチで、17 個のツールが追加されます。インスペクター、トランザクションシミュレーター、コントラクトとデプロイの確認、ロールアップのプロファイル、オフラインおよびマルチシグ署名、そして AI エージェントがあなたの承認するトランザクションを提案する場所です。署名のルールは一切変わりません。[開発者モード](/qorex/developer-mode)を参照してください。
 - **テストネット専用のネットワーク機能。** IBC による別のチェーンへの送金、QoreChain Bridge 画面、QoreChain 上の Solana は、テストネットにのみあります。[テストネット機能](/qorex/testnet-features)を参照してください。
 - **小さな使用範囲。** 拡張機能がブラウザに求める API 権限は `storage` の1つだけで、解析やトラッキングのコードは含まれません。プッシュ通知でサーバーに伝わるのは公開アドレスだけで、通知の文面は「QOR received」だけです。
@@ -69,11 +70,11 @@ QoreX は非カストディアルです。QoreChain Association が、紛失し�
 
 | ビルド | 掲載名とパッケージ名 | 現在のバージョン | リンク |
 |---|---|---|---|
-| iOS アプリ | App Store, **QoreX** (id 6791256626) | 1.2.5 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
-| Android アプリ | Google Play, `network.qore.qorex` | 1.2.5 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
-| Chrome 拡張機能 | Chrome Web Store, **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox 拡張機能 | Firefox Add-ons, `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Safari 拡張機能 | Mac App Store, **QoreX Wallet** (id 6794132220) | アプリ 1.8.1、拡張機能 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| iOS アプリ | App Store, **QoreX** (id 6791256626) | 1.2.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
+| Android アプリ | Google Play, `network.qore.qorex` | 1.2.6 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
+| Chrome 拡張機能 | Chrome Web Store, **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox 拡張機能 | Firefox Add-ons, `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Safari 拡張機能 | Mac App Store, **QoreX Wallet** (id 6794132220) | アプリ 1.8.3、拡張機能 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 | 開発者キット | npm パッケージ6つ、[開発者向け](#developers)を参照 | 0.1.0 | [QoreX integrations](/developer-tools/qorex-integrations) |
 
 ストアの審査は各ストアごとのスケジュールで進むため、あるストアが別のストアより古いビルドを配信していることがあります。[どのバージョンがどこで提供されているか](#versions)をご覧ください。QoreX のソースコードは公開されていません。
@@ -107,6 +108,7 @@ QoreX は非カストディアルです。QoreChain Association が、紛失し�
 | 連絡先、お気に入り、**同じ支払いを繰り返す** | ✅ | ✅ |
 | アカウントごとの履歴（保留中、確定、失敗）と CSV 書き出し | ✅（**履歴**） | ✅（**履歴**） |
 | **資産の保護状況** | ✅ | ✅ |
+| [**マイマネー**](/qorex/my-money): 目標、カレンダー、リマインダー、割り勘、まとめ、ウォッチ中のウォレット、アラート、支払いのヘルプ | ✅ | - |
 | **サポート**（公式の窓口） | ✅ | ✅ |
 | ネットワーク状態のバナー | ✅ | ✅ |
 | 自動ロック（デフォルト 15 分） | ✅（生体認証か PIN を再び要求） | ✅（パスワードを再び要求） |
@@ -142,20 +144,29 @@ QoreX は非カストディアルです。QoreChain Association が、紛失し�
 ## どのバージョンがどこで提供されているか {#versions}
 
 :::note
-2026年11月27日時点で確認したバージョンです。iPhone と Android のアプリ 1.2.5、Chrome と Firefox の拡張機能 0.4.5 は公開されています。拡張機能 0.4.5 を搭載した Safari 1.8.2 はストア審査中です。Safari では、このマニュアルが 0.4.5 向けに説明している機能は、Mac App Store で更新が提供された時点で利用できます。共有した支払いリンクの Web ページは公開されています。[アプリなしで支払いリンクを開く](/qorex/send-and-receive#pay-web)をご覧ください。
+2026年12月1日時点で確認したバージョンです。iPhone と Android のアプリ 1.2.6、Chrome と Firefox の拡張機能 0.4.6、拡張機能 0.4.6 を搭載した Safari 1.8.3 は公開されています。共有した支払いリンクの Web ページは公開されています。[アプリなしで支払いリンクを開く](/qorex/send-and-receive#pay-web)をご覧ください。
 :::
 
 ストアの審査は各ストアごとのスケジュールで進むため、あるストアが別のストアより古いビルドをしばらく配信することがあります。**各ストアの**現在のバージョンは次のとおりです。
 
 | ストア | 現在のバージョン | 備考 |
 |---|---|---|
-| Apple App Store（iOS） | 1.2.5 | |
-| Google Play（Android） | 1.2.5 | |
-| Chrome Web Store | 0.4.5 | |
-| Firefox Add-ons | 0.4.5 | |
-| Safari（Mac App Store） | 1.8.1（拡張機能 0.4.3 を搭載） | Mac App Store は独自の `1.x` 番号体系を使用します |
+| Apple App Store（iOS） | 1.2.6 | |
+| Google Play（Android） | 1.2.6 | |
+| Chrome Web Store | 0.4.6 | |
+| Firefox Add-ons | 0.4.6 | |
+| Safari（Mac App Store） | 1.8.3（拡張機能 0.4.6 を搭載） | Mac App Store は独自の `1.x` 番号体系を使用します |
 
 ストアには常に現在のバージョンが表示され、まだ古いビルドを配信しているストアも自動的に追いつきます。
+
+### 1.2.6 / 0.4.6 ビルドの追加点 {#whats-new-126}
+
+- **マイマネー（アプリのみ）:** 貯蓄目標、マネーカレンダー、自分で確認する支払いリマインダー、費用の割り勘、月間まとめ、ウォッチ中のウォレット、スマートフォンが予定するアラート、届かない支払いのヘルプ。[マイマネー](/qorex/my-money)を参照してください。
+- **EVM と Solana のサイト向けのメッセージ署名は、読めるテキストのみを受け付けます。** [EVM の dApp](/qorex/dapp-integration#evm)と [Solana](/qorex/dapp-integration#solana) を参照してください。
+- **サイトからの手数料の許可枠には、支出上限と有効期限が必要です。** また、別のアドレスがあなたの代わりに手数料の許可枠を作れるようになる authz grant を、サイトが要求することもできません。[サイトが決して要求できないメッセージ](/qorex/dapp-integration#wallet-only)を参照してください。
+- **承認画面の表示が増えました。** EVM の呼び出しデータは引数ごとに全体が一覧表示され、QoreX は RDK のロールアップメッセージと `MsgCrossVMCall` を表示して署名できるようになりました。[ロールアップとクロス VM のメッセージ](/qorex/dapp-integration#rollup-messages)を参照してください。
+- **鍵のローテーションでは、有効なまま残るものが示されます。** [ポスト量子鍵のローテーション](/qorex/security-and-recovery#pqc-rotation)を参照してください。
+- **新しいアカウントの最初の送金が、終わりなく待ち続けることはなくなりました。** 一度だけの鍵登録の間にネットワークが応答しない場合の改善です。
 
 ### 1.2.5 / 0.4.5 ビルドの追加点 {#whats-new-125}
 
@@ -263,6 +274,7 @@ QoreX には **解析ツールも、クラッシュレポートも、トラッ�
 
 **有効にした場合のみ:**
 
+- **ウォッチ中のウォレット**（アプリ、[マイマネー](/qorex/my-money#watched)） - ウォッチすることを選んだ各**公開**アドレスは、残高を読み取るために、そのネットワークの公開サービスに送信されます。
 - **プッシュ通知**（モバイル）- 有効にするまでオフです。有効にすると、サーバーは端末トークンと、使用中のウォレットの公開 `qor1…` アドレス（最大10個）を受け取ります。サーバーが90日間通信を受けていない端末は削除されます。
 - **ソーシャルリカバリー** - リレーは**暗号文のみ**を保存します。
 - **サインイン**（メール、または Apple や Google）- @handle の取得、Dashboard へのリンク、アプリのアカウントベースの支払いリクエストの利用に必要です。
@@ -272,6 +284,6 @@ QoreX には **解析ツールも、クラッシュレポートも、トラッ�
 
 **ホーム画面ウィジェット**は、QoreChain のサーバーに対して独自のリクエストを行いません。アプリがあなたのアドレス、残高、プライバシーフラグをローカルでウィジェットに渡し、ウィジェットは公開された QoreChain の REST エンドポイントから残高を更新します。
 
-**端末にのみ保存するもの:** 連絡先、アプリの dApp のお気に入りと最近のサイト（アドレスのクエリやフラグメントを除いて保存）、作成した履歴の書き出し、復元テストとバックアップ確認（入力した単語は保存も送信もされません）。**ネットワーク状態**のバナーは、別のステータスサービスではなく、公開 QoreChain エンドポイントから最新ブロックを読み取ります。
+**端末にのみ保存するもの:** マイマネーの目標、支払いリマインダー、割り勘、ウォッチ中のウォレットの一覧、アラートの設定（アラートはスマートフォン自体が予定します）、連絡先、アプリの dApp のお気に入りと最近のサイト（アドレスのクエリやフラグメントを除いて保存）、作成した履歴の書き出し、復元テストとバックアップ確認（入力した単語は保存も送信もされません）。**ネットワーク状態**のバナーは、別のステータスサービスではなく、公開 QoreChain エンドポイントから最新ブロックを読み取ります。
 
 どちらのアプリにも **AI チャットも QCAI サービスもありません**。開発者モードの **AI エージェント**ツールは、あなた自身が実行する AI アシスタントが QoreX にトランザクションを提案できるようにするものです。QoreX はそこに独自の AI サービスを持たず、あなたの承認なしには何も署名されません。

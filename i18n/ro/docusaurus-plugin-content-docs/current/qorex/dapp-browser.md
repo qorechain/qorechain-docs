@@ -39,7 +39,7 @@ Un link de pe web poate deschide o pagină în browserul dApp: `https://link.qor
 - **Conexiunile durează până când le revoci.** Începând cu 1.2.5, adresa site-ului este salvată pe acest dispozitiv, per portofel. Vezi și revocă site-urile conectate în [Protecția banilor tăi](/qorex/security-and-recovery#protection). O conexiune nu semnează niciodată nimic de la sine: fiecare semnătură are în continuare nevoie de propria aprobare.
 - **Tranzacțiile native trec prin `signAndBroadcast`:** QoreX afișează fiecare mesaj, comisionul și contul de semnare, adaugă stratul ML-DSA-87 și transmite tranzacția. Vezi [Ce afișează fereastra de aprobare](/qorex/security-and-recovery#approvals).
 - **dApp-urile EVM** pot cere `personal_sign`, date tipizate și tranzacții pe QoreChain. Aprobarea le decodifică și arată ce face tranzacția cu soldul tău, acolo unde rețeaua permite. Pe lane-ul EVM al QoreChain, aprobarea deschide și fereastra scurtă de autorizare de care are nevoie tranzacția și numește fiecare contract pe care îl admite; vezi [Fereastra de acces EVM](/qorex/security-and-recovery#evm-window). Doar conturile importate din MetaMask pot trimite pe acel lane.
-- **Semnarea de mesaje:** o pagină îți poate cere să semnezi un mesaj; îl vezi mai întâi în întregime.
+- **Semnarea de mesaje:** o pagină îți poate cere să semnezi un mesaj; îl vezi mai întâi în întregime. Începând cu 1.2.6, `personal_sign` semnează doar text lizibil: octeții care nu sunt text lizibil sau un mesaj de exact 32 de octeți sunt refuzați (vezi [dApp-uri EVM](/qorex/dapp-integration#evm)).
 - **Rețea:** o pagină nu poate schimba rețeaua. Schimb-o chiar în QoreX (vezi setările de mai jos), iar pagina trebuie să fie pe aceeași rețea ca portofelul.
 
 ## Q-Day Scanner

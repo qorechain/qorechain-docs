@@ -15,7 +15,7 @@ sidebar_position: 8
 - **バージョンではなくケイパビリティで検出。** `window.qorex.native.capabilities` にはビルドができることが一覧になっているため、1 つのコードパスがすべてのリリースで動作します。
 - **何も乗っ取りません。** QoreX は EIP-6963 と Solana Wallet Standard で自身を通知し、`window.keplr` を設定せず、他のウォレットの `window.ethereum` を上書きすることもありません。
 - **ポスト量子の署名部分を持つメッセージ署名。** `signArbitrary` は、アカウントの従来型鍵（ADR-36）と ML-DSA-87 で署名します。サーバーは `@qorechain/qoresign` を使い、チェーンに登録された鍵に対して両方を検証します。
-- **ユーザーに説明する QoreChain 上の EVM。** `personal_sign`、`eth_signTypedData_v4`、`eth_sendTransaction` は端末上でデコードされ、ノードが許す範囲でシミュレーションされ、承認画面は QoreChain の EVM レーンに必要なトランザクションごとの認可ウィンドウを開きます。
+- **ユーザーに説明する QoreChain 上の EVM。** `personal_sign`、`eth_signTypedData_v4`、`eth_sendTransaction` は端末上でデコードされ、ノードが許す範囲でシミュレーションされ、承認画面は QoreChain の EVM レーンに必要なトランザクションごとの認可ウィンドウを開きます。アプリ 1.2.6 と拡張機能 0.4.6 以降、`personal_sign` は読めるテキストにのみ署名します。
 - **ブラインド署名はなく、サイトが決して要求できないものの短い一覧があります。** QoreX が表示できないメッセージは拒否され、ウォレット専用のメッセージ（鍵の管理、支出ルール、ウィンドウ、grant）はどのサイトからも拒否されます。
 - **サービスが生成できるリンク。** アプリでページを開く、受取人自身の鍵で署名された支払いを請求する、エージェントの提案を渡すことができます。
 
@@ -64,7 +64,7 @@ const can = (name) => native?.capabilities?.includes(name) === true;
 | `signArbitrary` | 0.4.0 | 1.2.1（メソッドは 1.2.0 から存在） |
 | `listAccounts`、`connectProofPicksAccount`、`executeRequest` | 0.3.x | アプリにはなし |
 
-アプリ 1.2.0 にはメソッドがありますが、ケイパビリティは宣言しません。これに対応するには、`typeof window.qorex?.native?.signArbitrary === "function"` にフォールバックしてください。`executeRequest` は Dashboard ブリッジで、`dashboard.qorechain.io` でのみ動作します（[Dashboard ブリッジ](/qorex/browser-extension#dashboard-bridge)を参照）。他のサイトには必要ありません。ビルド 1.2.5 と 0.4.5 は、以前と同じケイパビリティを宣言します。
+アプリ 1.2.0 にはメソッドがありますが、ケイパビリティは宣言しません。これに対応するには、`typeof window.qorex?.native?.signArbitrary === "function"` にフォールバックしてください。`executeRequest` は Dashboard ブリッジで、`dashboard.qorechain.io` でのみ動作します（[Dashboard ブリッジ](/qorex/browser-extension#dashboard-bridge)を参照）。他のサイトには必要ありません。ビルド 1.2.5 / 0.4.5 と 1.2.6 / 0.4.6 は、以前と同じケイパビリティを宣言します。
 
 **拡張機能かアプリか。** ページは相手がどちらかを問い合わせることはできず、その必要もないはずです。重要な違いは次の表のとおりです。
 
@@ -149,6 +149,12 @@ const res = await provider.signAndBroadcast({
 
 ユーザーが拒否すると、コード `4001` で `QoreX: signature rejected` が throw されます。
 
+### ロールアップとクロス VM のメッセージ {#rollup-messages}
+
+アプリ 1.2.6 と拡張機能 0.4.6 以降、QoreX は次の [RDK](/rollups/overview) メッセージを言葉で表示し、署名できます。いずれもプレフィックスは `/qorechain.rdk.v1.` です: `MsgDepositToRollup`、`MsgPostRollupData`（データのサイズと SHA-256 を表示します。データそのものは表示されません）、`MsgBondRollupSubmitter`、`MsgUnbondRollupSubmitter`、`MsgExecuteWithdrawal`、`MsgCreateRollup`、`MsgSetRollupMembers`、`MsgPauseRollup`、`MsgResumeRollup`、`MsgStopRollup`、`MsgChallengeBatch`。ガバナンスメッセージ（`MsgUpdateParams`、`MsgSetRollupSequencing`、`MsgUpdateVerificationKey`）とオペレーターメッセージ（`MsgSubmitBatch`、`MsgResolveChallenge`、`MsgSetVerificationKey`）は拒否されます。未知のフィールドや重複したフィールドがあるメッセージ、またはそのほか想定どおりにエンコードされていないメッセージは、読み取り不能とみなされ、拒否されます。
+
+QoreX は `/qorechain.crossvm.v1.MsgCrossVMCall` も表示します。対象の VM とコントラクト、ペイロード全体、資金、呼び出しがキューに入るかどうかです。QoreChain Native のペイロードは、目に見える 1 行である場合にのみテキストとして表示されます。それ以外の場合と、EVM および SVM が対象の場合は、16 進数で表示されます。メッセージが表示されても、ネットワークがそれを受け付けるわけではありません。メインネットではクロス VM 呼び出しは一切行えません（[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照）。
+
 ## cosmjs、cosmos-kit、Interchain Kit {#cosmjs}
 
 `getOfflineSigner(chainId)`、`getOfflineSignerOnlyDirect(chainId)`、`getOfflineSignerAuto(chainId)` は cosmjs の `OfflineDirectSigner` を返すため、`SigningStargateClient` はそのまま動作します。
@@ -219,6 +225,10 @@ const hash = await qorex.provider.request({
 
 **承認画面でデコードされる内容。** すべてのウィンドウは、何を許可するのかを端末上でデコードして示します。送金、トークンの allowance（無制限の場合は UNLIMITED と表示）、`setApprovalForAll`、Permit と Permit2 の署名、Safe のトランザクション（DELEGATECALL は高リスクと表示）です。QoreX がデコードできない呼び出しは不明かつ高リスクと表示され、2 回目のタップが必要です。EIP-7702 の委任は拒否されます。
 
+**`personal_sign` が署名するのはテキストのみです**（アプリ 1.2.6 と拡張機能 0.4.6）。これはすべてのネットワークに適用されます。承認ウィンドウが開く前に、QoreX は、整形式の UTF-8 テキストではないメッセージ、制御文字、文字方向の上書き、不可視文字を含むメッセージ、またはちょうど 32 バイト（トランザクションを認可できるダイジェストのサイズ）のメッセージを、コード `4100` で拒否します。そのため、生のハッシュに対する `personal_sign` を要求するサイトは QoreX では動作せず、別のアカウントにリンクされた QoreX の鍵が、この方法でそのアカウントの支出を認可するために使われることもありません。構造化データには `eth_signTypedData_v4` を、サインインには普通の文章を使ってください。
+
+同じビルド以降、承認画面は EVM の呼び出しデータを全体で一覧表示します。関数セレクターと、番号を付けた 32 バイトの引数すべてです。**Value** は呼び出しとともに送られる QOR のみです。コントラクト自体が移動する分は含まれません。
+
 **シミュレーション。** 署名の前に、ウィンドウはトランザクションがユーザーの残高をどう変えるかを表示します。
 
 - ノードで `eth_simulateV1`（送金トレース）が使える場合は、QOR とトークンの変化を表示します。
@@ -249,13 +259,13 @@ const hash = await qorex.provider.request({
 
 拡張機能は Solana mainnet（`solana:mainnet`）で Solana Wallet Standard に登録するため、Solana の dApp は独自のコードなしで QoreX を見つけます。機能は connect、disconnect、イベント、`solana:signMessage`、`solana:signTransaction`、`solana:signAndSendTransaction` で、legacy と v0 のトランザクションに対応します。`connect({ silent: true })` もサポートします。
 
-承認画面は、System の送金、SPL Token と Token-2022 の送金、承認、権限の変更、アカウントのクローズをデコードし、メモの本文を表示します。QoreX がデコードできない命令はシート上で読み取り不能と表示され、承認には 2 回目のタップが必要です。ウォレットを署名者に含まないトランザクションは拒否され、`signMessage` は実際にはトランザクションであるバイト列に署名しません。署名は従来型で、そのように表示されます。
+承認画面は、System の送金、SPL Token と Token-2022 の送金、承認、権限の変更、アカウントのクローズをデコードし、メモの本文を表示します。QoreX がデコードできない命令はシート上で読み取り不能と表示され、承認には 2 回目のタップが必要です。ウォレットを署名者に含まないトランザクションは拒否され、`signMessage` は実際にはトランザクションであるバイト列に署名しません。拡張機能 0.4.6（Safari 1.8.3）以降、`signMessage` は読めるテキストにのみ署名し、全文を表示します。整形式の UTF-8 ではないメッセージ、制御文字、文字方向の上書き、不可視文字を含むメッセージ、またはちょうど 32 バイトのメッセージは、ウィンドウが開く前にコード `4100` で拒否されます。署名は従来型で、そのように表示されます。
 
 アプリのアプリ内ブラウザは Solana トランザクションに署名しません。QoreChain 自体の上の Solana は、ウォレット内の別のテストネット専用機能です。[テストネット専用の機能](/qorex/testnet-features)を参照してください。
 
 ## ウォレットがロックされている場合 {#locked}
 
-拡張機能 0.4.5 と Safari 1.8.2 以降、QoreX がロックされている間の署名リクエスト（ネイティブ、EVM、Solana）は、サイト名を表示したパスワード画面でウォレットを開きます。ユーザーがロックを解除すると、そのウィンドウは閉じ、リクエストの承認画面が表示されます。代わりにユーザーがウィンドウを閉じると、リクエストはコード `4001` で拒否されます。以前は、このようなリクエストは「wallet is locked」ですぐに失敗していました。
+拡張機能 0.4.5（Safari では 1.8.3）以降、QoreX がロックされている間の署名リクエスト（ネイティブ、EVM、Solana）は、サイト名を表示したパスワード画面でウォレットを開きます。ユーザーがロックを解除すると、そのウィンドウは閉じ、リクエストの承認画面が表示されます。代わりにユーザーがウィンドウを閉じると、リクエストはコード `4001` で拒否されます。以前は、このようなリクエストは「wallet is locked」ですぐに失敗していました。
 
 - `enable`、`getKey`、`eth_requestAccounts` と署名メソッドは、このようにウォレットを起こします。
 - ページが読み込み時に行う読み取り（`eth_accounts`、`eth_chainId`、チェーンの読み取り）はウィンドウを開きません。`eth_accounts` は空のリストを返すだけです。
@@ -272,8 +282,9 @@ QoreX は、これらをどの経路（`signAndBroadcast`、`signDirect`、エ�
 - EVM ウィンドウの開閉とクリア（および委任の同意）
 - QoreChain 上の Solana のウィンドウの開閉と、Solana のリレーメッセージ
 - `MsgGrant` または `MsgExec` の authz grant（`MsgGrant`）。そのような付与があると、受け手がアカウントとして行動できるためです。
+- アプリ 1.2.6 と拡張機能 0.4.6 以降: 支出の合計上限と有効期限の<strong>両方</strong>がない手数料の許可枠（`MsgGrantAllowance`）と、`MsgGrantAllowance` の authz grant。合計上限と有効期限のある許可枠は表示され、署名できます。
 
-この拒否は、直接の場合、どの深さの `MsgExec` の中でも、そしてこれらのメッセージの汎用 grant としても適用されます。エラーは `QoreX: <type> is managed by the wallet itself, not by a website` です。
+この拒否は、直接の場合、どの深さの `MsgExec` の中でも、そしてこれらのメッセージの汎用 grant としても適用されます。エラーは `QoreX: <type> is managed by the wallet itself, not by a website` です。無期限・無制限の手数料の許可枠には専用のエラーメッセージがあり、`QoreX refused to sign: a fee allowance with no spend limit or no end date` で始まります。
 
 ## エラーとイベント {#errors}
 
@@ -359,6 +370,9 @@ qorex://propose?d=<base64url of the proposal JSON>
 | `4100`、`pqc-key-missing` | アカウントにまだネットワーク上のポスト量子鍵がありません。ユーザーに QoreX から 1 回トランザクションを送ってもらうか、`signAndBroadcast` を使ってください。 |
 | `4200`、`amino-unsupported` | ライブラリが Amino を要求しています。direct 署名に設定してください。 |
 | `QoreX: <type> is managed by the wallet itself, not by a website` | ウォレット専用のメッセージです。削除してください。ユーザーが QoreX から行います。 |
+| `QoreX: refusing to sign a message that is not readable text`（`4100`） | `personal_sign` または Solana の `signMessage` に、読めるテキストではないバイト列が渡されました。普通の文章を送るか、型付きデータを使ってください。 |
+| `QoreX: refusing to sign a 32-byte message: that is the size of a digest that can authorise a transaction`（`4100`） | メッセージがちょうど 32 バイトです。ユーザーに生のハッシュへの署名を求めないでください。 |
+| `QoreX refused to sign: a fee allowance with no spend limit or no end date ...` | 支出の合計上限と有効期限のある許可枠を要求してください。 |
 | `QoreX cannot show what <type> does, so it will not sign it` | QoreX がデコードできないメッセージです。表示できるタイプを使ってください。 |
 | `QoreX: send between 1 and 32 messages` | リクエストを分割してください。 |
 | `QoreX: the memo may be at most 256 bytes` | メモを短くしてください。 |

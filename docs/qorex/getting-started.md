@@ -30,7 +30,7 @@ The **QoreX mobile app** (iOS and Android) is the full QoreChain wallet in your 
 - **iOS**: the App Store (iOS 15.1 or later): https://apps.apple.com/us/app/qorex-wallet/id6791256626
 :::
 
-Current versions are listed under [Which version is live where](/qorex/overview#versions): the iOS and Android app is 1.2.5. The app is free and needs no account. Mainnet `qorechain-vladi` is the default; **Settings → Use testnet (developers)** switches to `qorechain-diana`. Sending and staking pay the normal network fee (floor 0.1 uqor per gas). The app has 10 languages, including Arabic with right-to-left layout, and follows the phone's language.
+Current versions are listed under [Which version is live where](/qorex/overview#versions): the iOS and Android app is 1.2.6. The app is free and needs no account. Mainnet `qorechain-vladi` is the default; **Settings → Use testnet (developers)** switches to `qorechain-diana`. Sending and staking pay the normal network fee (floor 0.1 uqor per gas). The app has 10 languages, including Arabic with right-to-left layout, and follows the phone's language.
 
 ## How to use {#how-to-use}
 
@@ -130,6 +130,7 @@ An Ethereum-style account has no @handle (handles are claimed on a QoreChain `qo
 - **Search** - the magnifier at the top of Home searches screens ("stake"), coins ("USDC"), people (an @handle or address), memos and the start of a transaction hash; typing an @handle or `qor1…` address offers **Send QOR to …** directly.
 - **Tour** - the first time a wallet opens on Home, five short cards explain what QoreX does and where things are. It runs once; replay it from Settings → **Take the tour again**. [What do you want to do first?](#first-run) follows it.
 - **Settings** also has **Payment requests**, **Pay a request**, **Contacts**, **My money's protection**, **Support** and **What do you want to do?** (and, on the testnet only, sending to another chain and the QoreChain Bridge screen - see [Testnet features](/qorex/testnet-features)).
+- **My money** (app, from 1.2.6) - in Settings, and as a card under your assets: goals, calendar, payment reminders, split, monthly summary, watched wallets, alerts and payment help. See [My money](/qorex/my-money).
 - **Developer mode** - a switch in Settings, off by default. When it is on, a **Developer** tab with a `</>` icon appears in the bottom bar. See [Developer mode](/qorex/developer-mode).
 - **Auto-lock** - QoreX asks for your biometric or PIN again after a while without use; set the interval (1, 5, 15, 30, 60 or 240 minutes, default 15) with **Lock automatically after** in Settings → Security.
 - **Network status** - if the chain's latest block is more than a minute old, or the network cannot be reached, a banner says so.

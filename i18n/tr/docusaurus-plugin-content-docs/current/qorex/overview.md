@@ -37,6 +37,7 @@ QoreX saklamasızdır: QoreChain Association kaybolan bir cüzdanı kurtaramaz, 
 - **Anlaşılır bir geçmiş.** Her işlem, zincirden okunarak, hesap başına beklemede, onaylandı veya başarısız olarak görünür ve bir elektronik tabloda güvenle açılabilen CSV dışa aktarımı vardır.
 - **Ağ durumu bandı.** Bloklar gelmeyi bırakırsa QoreX bunu zincirin kendi blok zamanlarını kullanarak söyler. Ağ iyiyken hiçbir şey söylemez.
 - **Kuantum sonrası anahtar bakımı.** Bir hesabın kuantum sonrası anahtar kaydı artık imzalayamıyorsa QoreX onu yeniden kaydetmeyi önerir (asla otomatik değil, iki dokunuşla). Ayrıca ML-DSA-87 anahtarını kurtarma ifadenizden döndürebilir ve kuantum sonrası bir **multisig** hesabı oluşturabilir, birlikte imzalayabilir ve ondan gönderebilirsiniz.
+- **Param (uygulama).** Birikim hedefleri, bir para takvimi, kendinizin onayladığı ödeme hatırlatıcıları, harcama bölüşme, aylık özet, izlenen cüzdanlar ve uyarılar; hepsi telefonda saklanır. Bkz. [Param](/qorex/my-money).
 - **Geliştirici modu.** 17 araç ekleyen bir anahtar (varsayılan olarak kapalı): denetçiler, bir işlem simülatörü, sözleşme ve dağıtım incelemesi, rollup profilleri, çevrimdışı ve multisig imzalama ve yapay zeka ajanlarının sizin onayladığınız işlemler önerdiği bir yer. İçindeki hiçbir şey bir imzalama kuralını değiştirmez. Bkz. [Geliştirici modu](/qorex/developer-mode).
 - **Yalnızca testnet ağ özellikleri.** IBC üzerinden başka bir zincire gönderme, QoreChain Bridge ekranı ve QoreChain üzerinde Solana yalnızca testnet'te vardır. Bkz. [Testnet özellikleri](/qorex/testnet-features).
 - **Küçük ayak izi.** Eklenti tarayıcıdan tek bir API izni, `storage`, ister ve hiçbir analitik veya izleme kodu içermez. Anlık bildirim sunucuya yalnızca herkese açık adreslerinizi söyler ve bildirim yalnızca "QOR received" der.
@@ -69,11 +70,11 @@ QoreX saklamasızdır: QoreChain Association kaybolan bir cüzdanı kurtaramaz, 
 
 | Yapı | Liste ve paket adı | Güncel sürüm | Bağlantı |
 |---|---|---|---|
-| iOS uygulaması | App Store, **QoreX** (id 6791256626) | 1.2.5 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
-| Android uygulaması | Google Play, `network.qore.qorex` | 1.2.5 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
-| Chrome eklentisi | Chrome Web Store, **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox eklentisi | Firefox Add-ons, `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Safari eklentisi | Mac App Store, **QoreX Wallet** (id 6794132220) | uygulama 1.8.1, eklenti 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| iOS uygulaması | App Store, **QoreX** (id 6791256626) | 1.2.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6791256626) |
+| Android uygulaması | Google Play, `network.qore.qorex` | 1.2.6 | [play.google.com](https://play.google.com/store/apps/details?id=network.qore.qorex) |
+| Chrome eklentisi | Chrome Web Store, **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox eklentisi | Firefox Add-ons, `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Safari eklentisi | Mac App Store, **QoreX Wallet** (id 6794132220) | uygulama 1.8.3, eklenti 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 | Geliştirici kiti | altı npm paketi, bkz. [Geliştiriciler için](#developers) | 0.1.0 | [QoreX entegrasyonları](/developer-tools/qorex-integrations) |
 
 Mağaza incelemesi kendi takvimine göre çalışır, bu yüzden bir mağaza diğerinden daha eski bir yapı sunabilir; bkz. [Hangi sürüm nerede canlı](#versions). QoreX kaynak kodu herkese açık değildir.
@@ -107,6 +108,7 @@ Mağaza incelemesi kendi takvimine göre çalışır, bu yüzden bir mağaza di�
 | Kişiler, favoriler ve **Ödemeyi tekrarla** | ✅ | ✅ |
 | Hesap başına geçmiş (beklemede, onaylandı, başarısız) ve CSV dışa aktarma | ✅ (Hareketler) | ✅ (**Geçmiş**) |
 | **Paramın korunması** | ✅ | ✅ |
+| [**Param**](/qorex/my-money): hedefler, takvim, hatırlatıcılar, harcama bölüşme, özet, izlenen cüzdanlar, uyarılar, ödeme yardımı | ✅ | - |
 | **Destek** (resmi kanallar) | ✅ | ✅ |
 | Ağ durumu bandı | ✅ | ✅ |
 | Otomatik kilit (varsayılan 15 dakika) | ✅ (biyometrinizi veya PIN'inizi yeniden ister) | ✅ (parolanızı yeniden ister) |
@@ -142,20 +144,29 @@ Mağaza incelemesi kendi takvimine göre çalışır, bu yüzden bir mağaza di�
 ## Hangi sürüm nerede canlı {#versions}
 
 :::note
-Sürümler 27 Kasım 2026 tarihinde kontrol edilmiştir. iPhone ve Android uygulamaları 1.2.5 ile Chrome ve Firefox eklentileri 0.4.5 yayında. 0.4.5 eklentisini içeren Safari 1.8.2 mağaza incelemesinde: Safari'de bu kılavuzun 0.4.5 için anlattığı özellikler, Mac App Store güncellemeyi sunduğunda gelir. Paylaşılan ödeme bağlantılarının web sayfası yayında; bkz. [Uygulama olmadan ödeme bağlantısı açma](/qorex/send-and-receive#pay-web).
+Sürümler 1 Aralık 2026 tarihinde kontrol edilmiştir. iPhone ve Android uygulamaları 1.2.6, Chrome ve Firefox eklentileri 0.4.6 ve 0.4.6 eklentisini içeren Safari 1.8.3 yayında. Paylaşılan ödeme bağlantılarının web sayfası yayında; bkz. [Uygulama olmadan ödeme bağlantısı açma](/qorex/send-and-receive#pay-web).
 :::
 
 Mağaza incelemesi kendi takvimine göre çalışır, bu yüzden bir mağaza bir süre diğerinden daha eski bir yapı sunabilir. Bu, **her mağazadaki** güncel sürümdür:
 
 | Mağaza | Güncel sürüm | Not |
 |---|---|---|
-| Apple App Store (iOS) | 1.2.5 | |
-| Google Play (Android) | 1.2.5 | |
-| Chrome Web Store | 0.4.5 | |
-| Firefox Add-ons | 0.4.5 | |
-| Safari (Mac App Store) | 1.8.1, eklenti 0.4.3 ile birlikte | Mac App Store kendi `1.x` numaralandırmasını kullanır |
+| Apple App Store (iOS) | 1.2.6 | |
+| Google Play (Android) | 1.2.6 | |
+| Chrome Web Store | 0.4.6 | |
+| Firefox Add-ons | 0.4.6 | |
+| Safari (Mac App Store) | 1.8.3, eklenti 0.4.6 ile birlikte | Mac App Store kendi `1.x` numaralandırmasını kullanır |
 
 Mağazalar her zaman güncel sürümlerini gösterir ve hâlâ eski bir yapı sunan bir mağaza otomatik olarak yetişir.
+
+### 1.2.6 / 0.4.6 yapılarının ekledikleri {#whats-new-126}
+
+- **Param (yalnızca uygulamada):** birikim hedefleri, bir para takvimi, kendinizin onayladığı ödeme hatırlatıcıları, bir harcamayı bölüşme, aylık özet, izlenen cüzdanlar, telefonun zamanladığı uyarılar ve görünmeyen bir ödemeyle ilgili yardım. Bkz. [Param](/qorex/my-money).
+- **EVM ve Solana siteleri için mesaj imzalama yalnızca okunabilir metin kabul eder.** Bkz. [EVM dApp'leri](/qorex/dapp-integration#evm) ve [Solana](/qorex/dapp-integration#solana).
+- **Sitelerden gelen ücret izinleri için bir harcama limiti ve bir bitiş tarihi gerekir.** Bir site, başka bir adresin sizin adınıza ücret izni oluşturmasına olanak verecek bir authz yetkisi de isteyemez. Bkz. [Bir sitenin asla isteyemeyeceği mesajlar](/qorex/dapp-integration#wallet-only).
+- **Onaylar daha fazlasını gösterir.** EVM çağrı verisi argüman argüman eksiksiz listelenir; QoreX artık RDK rollup mesajlarını ve `MsgCrossVMCall` mesajını gösterir ve imzalayabilir. Bkz. [Rollup ve cross-VM mesajları](/qorex/dapp-integration#rollup-messages).
+- **Anahtar rotasyonu neyin etkin kaldığını söyler.** Bkz. [Kuantum sonrası anahtarı döndürme](/qorex/security-and-recovery#pqc-rotation).
+- **Yeni bir hesabın ilk gönderimi artık sonsuza kadar beklemez**: tek seferlik anahtar kaydı sırasında ağ yanıt vermezse bekleme sona erer.
 
 ### 1.2.5 / 0.4.5 yapılarının ekledikleri {#whats-new-125}
 
@@ -263,6 +274,7 @@ QoreX'te **hiçbir analitik, çökme raporlama veya izleme SDK'sı yoktur**. Ana
 
 **Yalnızca siz açarsanız:**
 
+- **İzlenen cüzdanlar** (uygulama, [Param](/qorex/my-money#watched)) - izlemeyi seçtiğiniz her **herkese açık** adres, bakiyesini okumak için kendi ağının herkese açık hizmetine gönderilir.
 - **Anlık bildirimler** (mobil) - etkinleştirene kadar kapalıdır. Sunucu bu durumda cihaz belirtecinizi ve kullanımdaki cüzdanın herkese açık `qor1…` adreslerini (en fazla 10) alır. Sunucunun 90 gündür haber almadığı bir cihaz unutulur.
 - **Sosyal kurtarma** - aktarıcı (relay) **yalnızca şifreli metni** saklar.
 - **Oturum açma** (e-posta ya da Apple veya Google) - bir @handle talep etmek, Dashboard'a bağlamak ve uygulamadaki hesap tabanlı ödeme isteklerini kullanmak için gereklidir.
@@ -272,6 +284,6 @@ QoreX'te **hiçbir analitik, çökme raporlama veya izleme SDK'sı yoktur**. Ana
 
 **Ana ekran widget'ı**, QoreChain sunucularına kendi başına hiçbir istek yapmaz: uygulama ona adresinizi, bakiyenizi ve gizlilik işaretini yerel olarak verir ve widget bakiyeyi herkese açık QoreChain REST uç noktasından yeniler.
 
-**Yalnızca cihazda tutulanlar:** kişiler, uygulamanızın favori ve son dApp siteleri (adresin sorgu veya parça kısmı olmadan kaydedilir), yaptığınız geçmiş dışa aktarımı ve kurtarma testi ile yedek kontrolü (yazdığınız kelimeler saklanmaz veya gönderilmez). **Ağ durumu** bandı, en son bloğu ayrı bir durum hizmetinden değil, herkese açık QoreChain uç noktalarından okur.
+**Yalnızca cihazda tutulanlar:** Param hedefleriniz, ödeme hatırlatıcılarınız, harcama bölüşümleriniz, izlenen cüzdan listeniz ve uyarı tercihleriniz (uyarıları telefon kendisi zamanlar), kişiler, uygulamanızın favori ve son dApp siteleri (adresin sorgu veya parça kısmı olmadan kaydedilir), yaptığınız geçmiş dışa aktarımı ve kurtarma testi ile yedek kontrolü (yazdığınız kelimeler saklanmaz veya gönderilmez). **Ağ durumu** bandı, en son bloğu ayrı bir durum hizmetinden değil, herkese açık QoreChain uç noktalarından okur.
 
 Her iki uygulamada da **yapay zeka sohbeti ve QCAI hizmeti yoktur**. Geliştirici modundaki **Yapay zeka ajanları** aracı, kendi çalıştırdığınız bir yapay zeka asistanının QoreX'e işlem önermesine izin verir; QoreX'in içinde kendine ait bir yapay zeka hizmeti yoktur ve onayınız olmadan hiçbir şey imzalanmaz.

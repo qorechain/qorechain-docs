@@ -74,6 +74,8 @@ QoreX refuses a token that is already bundled, one you already added, a non-EVM 
 
 ## Payment requests {#payment-requests}
 
+In the app (1.2.6 and later), [My money](/qorex/my-money#split) can split an expense into one signed request per person, and warns you on the Send review when a payment would use money set aside for a [savings goal](/qorex/my-money#goals).
+
 Ask someone for an amount of QOR with a signed link that you share or copy. It works in the app, the extension and the Safari extension, on mainnet and on testnet, and it does **not** need a QoreX sign-in.
 
 **Create a request**
@@ -102,7 +104,7 @@ QoreX pays requests in QOR only for now. A testnet request says *"Testnet reques
 
 ### Opening a payment link without the app {#pay-web}
 
-On an iPhone or Android phone with QoreX 1.2.5, a `https://link.qore.network/pay?` link opens the app. Without the app, it shows a web page, in English. The page checks the signature in your browser, including that the signer owns the receiving address, and refuses a link that fails, with the reason. It makes no network requests of its own to check or show the request, and has no analytics or cookies. For a valid link it shows the amount, the recipient, any note, the memo tag and the network. It cannot check an @handle: QoreX checks it with the registry before you pay. The page offers:
+On an iPhone or Android phone with QoreX 1.2.5 or later, a `https://link.qore.network/pay?` link opens the app. Without the app, it shows a web page, in English. The page checks the signature in your browser, including that the signer owns the receiving address, and refuses a link that fails, with the reason. It makes no network requests of its own to check or show the request, and has no analytics or cookies. For a valid link it shows the amount, the recipient, any note, the memo tag and the network. It cannot check an @handle: QoreX checks it with the registry before you pay. The page offers:
 
 - **Open in QoreX**.
 - **Pay with Keplr**. This does not send the payment. It adds QoreChain to Keplr and shows your Keplr address, with buttons to copy the recipient address, the amount and the memo. It does not ask Keplr to sign, because QoreChain requires a post-quantum (hybrid) signature on this payment and Keplr cannot add it by itself today. Pay in QoreX or in another wallet that signs QoreChain payments, and keep the memo exactly as it is.

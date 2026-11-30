@@ -9,7 +9,7 @@ sidebar_position: 2
 
 The QoreX **browser extension** is the desktop QoreChain wallet. It is a **standalone wallet** (create or import a wallet, hold, send and stake QOR, and connect to dApps) and it is the piece that lets any website discover QoreX and turn every request into an explicit, decoded approval. It is for anyone who uses QoreChain from a desktop browser, and for developers who want their web app to work with a QoreChain wallet.
 
-It is **live and public** on three stores (Chrome, Firefox and Safari), all carrying extension 0.4.5. See [which version is live where](#versions).
+It is **live and public** on three stores (Chrome, Firefox and Safari), all carrying extension 0.4.6. See [which version is live where](#versions).
 
 ## Innovations {#innovations}
 
@@ -50,20 +50,20 @@ Always install from one of these listings.
 ### Which version is live where {#versions}
 
 :::note
-Versions as checked on 27 November 2026. The iPhone and Android apps 1.2.5 and the Chrome and Firefox extensions 0.4.5 are live. Safari 1.8.2, which carries extension 0.4.5, is in store review: on Safari, the features this manual describes for 0.4.5 arrive when the Mac App Store offers the update. The web page behind shared payment links is online; see [Opening a payment link without the app](/qorex/send-and-receive#pay-web).
+Versions as checked on 1 December 2026. The iPhone and Android apps 1.2.6, the Chrome and Firefox extensions 0.4.6 and Safari 1.8.3, which carries extension 0.4.6, are live. The web page behind shared payment links is online; see [Opening a payment link without the app](/qorex/send-and-receive#pay-web).
 :::
 
 Current version on each store:
 
 | Store | Current version |
 |---|---|
-| Chrome Web Store | 0.4.5 |
-| Firefox Add-ons | 0.4.5 |
-| Safari (Mac App Store, **QoreX Wallet** macOS app) | 1.8.1, carrying extension 0.4.3 (the Mac App Store uses its own `1.x` numbering) |
+| Chrome Web Store | 0.4.6 |
+| Firefox Add-ons | 0.4.6 |
+| Safari (Mac App Store, **QoreX Wallet** macOS app) | 1.8.3, carrying extension 0.4.6 (the Mac App Store uses its own `1.x` numbering) |
 
 Store reviews land at different times, so a store can serve an older build than another; the store listing always shows its current version. See also [Which version is live where](/qorex/overview#versions).
 
-Extension 0.4.x adds [auto-lock](#unlock), a [review before every transfer](#send), [History with CSV export](#history), [payment requests](#pay-requests), [contacts](#contacts), [My money's protection](#protection), [post-quantum key repair, rotation and multisig](#pqc-care), separate [staking screens](#stake), a [coin-first Receive screen](#receive), [EVM signing for dApps](#standards), [safer EVM access windows](#evm-window) and [Developer tools](#developer-tools). The full list by version is in [What the 1.2.5 / 0.4.5 builds add](/qorex/overview#whats-new-125) and the lists that follow it.
+Extension 0.4.x adds [auto-lock](#unlock), a [review before every transfer](#send), [History with CSV export](#history), [payment requests](#pay-requests), [contacts](#contacts), [My money's protection](#protection), [post-quantum key repair, rotation and multisig](#pqc-care), separate [staking screens](#stake), a [coin-first Receive screen](#receive), [EVM signing for dApps](#standards), [safer EVM access windows](#evm-window) and [Developer tools](#developer-tools). The full list by version is in [What the 1.2.6 / 0.4.6 builds add](/qorex/overview#whats-new-126), [What the 1.2.5 / 0.4.5 builds add](/qorex/overview#whats-new-125) and the lists that follow it.
 
 Since 0.2.6 the extension also gained: [several wallets with one password](#wallets), an [Ethereum-style account you add by hand](#coin60), [Claim & restake](#stake), an **Unstaking in progress** list, [adding a token by contract](#custom-tokens), [Receive on any network](#receive), [Connected sites with Revoke](#connected-sites), the [EVM access window](#evm-window), [`signAndBroadcast` for dApps](#sign-and-broadcast), and approval screens that show every message, fee and expiry.
 
@@ -261,7 +261,7 @@ QoreX exposes three interfaces, all injected on the page as `window.qorex` (`{ e
 :::note Reaching the SVM lane directly
 The same interface is also available on `window.qorex.svm` (`connect` / `signAndSendTransaction` / `signMessage`). Wallet-Standard auto-discovery and the fully implemented SVM lane shipped in **0.1.5** and are live on both Chrome and Firefox (see [which version is live where](#versions)).
 
-Solana approvals show **one line per instruction**, decoded where QoreX can: SOL transfers (recipient and lamports), SPL token transfers, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) and closing a token account - and say "instruction QoreX cannot read" for anything else, with the program. A request that includes an approve or set-authority instruction is headlined "wants authority over your Solana tokens - read every line below". Transactions that do not list your wallet as a signer are rejected, `signMessage` will not sign bytes that are really a transaction, and the signature is marked **classical**. See [Hybrid signing](#pqc).
+Solana approvals show **one line per instruction**, decoded where QoreX can: SOL transfers (recipient and lamports), SPL token transfers, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) and closing a token account - and say "instruction QoreX cannot read" for anything else, with the program. A request that includes an approve or set-authority instruction is headlined "wants authority over your Solana tokens - read every line below". Transactions that do not list your wallet as a signer are rejected, `signMessage` will not sign bytes that are really a transaction, and the signature is marked **classical**. See [Hybrid signing](#pqc). From extension 0.4.6, `signMessage` signs **readable text only** and shows it whole; see [Solana](/qorex/dapp-integration#solana).
 :::
 
 ## Coins and tokens {#custom-tokens}
@@ -392,15 +392,15 @@ Every native QOR transfer QoreX itself initiates is signed twice: with a classic
 
 | Store | Listing | Current version | Link |
 |---|---|---|---|
-| Chrome Web Store | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox Add-ons | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store (Safari) | **QoreX Wallet**, app 1.8.1 | extension 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome Web Store | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox Add-ons | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store (Safari) | **QoreX Wallet**, app 1.8.3 | extension 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 The QoreX source code is not public. The store listings always show the current version.
 
 ## Limits and known issues {#limits}
 
-- **EVM signing has limits.** The provider signs `personal_sign`, `eth_signTypedData_v4` and `eth_sendTransaction` (QoreChain, and Ethereum per site) and refuses other signing methods. On QoreChain only accounts imported from MetaMask can send, an EVM transaction needs an authorisation window (the approval opens one for that transaction), and it carries a secp256k1 signature only. See [Integrate a dApp with QoreX](/qorex/dapp-integration#evm).
+- **EVM signing has limits.** The provider signs `personal_sign`, `eth_signTypedData_v4` and `eth_sendTransaction` (QoreChain, and Ethereum per site) and refuses other signing methods. On QoreChain only accounts imported from MetaMask can send, an EVM transaction needs an authorisation window (the approval opens one for that transaction), and it carries a secp256k1 signature only. See [Integrate a dApp with QoreX](/qorex/dapp-integration#evm). From extension 0.4.6, `personal_sign` signs readable text only (see [EVM dApps](/qorex/dapp-integration#evm)).
 - **`window.qorex.native` is Keplr-style, not a Keplr drop-in.** There is no `window.keplr` alias. `signAmino` and `sendTx` are absent: Amino is refused with code `4200`. `getOfflineSigner` and `signDirect` work, and QoreX adds the ML-DSA-87 layer when the page brings none. `signArbitrary` and `verifyArbitrary` (message signing) work from 0.4.0. A dApp cannot switch the network, and wallet-only messages (key management, spending rules, EVM windows, certain grants) are refused from any site.
 - **Mobile only:** Portfolio, Q-Day Scanner, social recovery, Legacy, sign-in, device linking and claiming an @handle.
 - **No Swap screen** in the extension.

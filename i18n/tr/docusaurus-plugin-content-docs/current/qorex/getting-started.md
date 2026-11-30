@@ -30,7 +30,7 @@ sidebar_position: 2
 - **iOS**: App Store (iOS 15.1 veya üzeri): https://apps.apple.com/us/app/qorex-wallet/id6791256626
 :::
 
-Güncel sürümler [Hangi sürüm nerede yayında](/qorex/overview#versions) bölümünde listelenir: iOS ve Android uygulaması 1.2.5'tir. Uygulama ücretsizdir ve hesap gerektirmez. Varsayılan olarak mainnet `qorechain-vladi` kullanılır; **Ayarlar → Testneti kullan (geliştiriciler)** `qorechain-diana`'ya geçer. Gönderme ve staking, normal ağ ücretini öder (taban gas başına 0.1 uqor). Uygulama, sağdan sola düzenli Arapça dahil 10 dili destekler ve telefonun dilini takip eder.
+Güncel sürümler [Hangi sürüm nerede yayında](/qorex/overview#versions) bölümünde listelenir: iOS ve Android uygulaması 1.2.6'dır. Uygulama ücretsizdir ve hesap gerektirmez. Varsayılan olarak mainnet `qorechain-vladi` kullanılır; **Ayarlar → Testneti kullan (geliştiriciler)** `qorechain-diana`'ya geçer. Gönderme ve staking, normal ağ ücretini öder (taban gas başına 0.1 uqor). Uygulama, sağdan sola düzenli Arapça dahil 10 dili destekler ve telefonun dilini takip eder.
 
 ## Nasıl kullanılır {#how-to-use}
 
@@ -129,6 +129,7 @@ Ethereum tarzı bir hesabın @kullanıcı adı yoktur (kullanıcı adları coin 
 - **Arama** - Ana Sayfa'nın üstündeki büyüteç ekranları ("stake"), coinleri ("USDC"), kişileri (bir @kullanıcı adı veya adres), notları ve bir işlem hash'inin başlangıcını arar; bir @kullanıcı adı veya `qor1…` adresi yazmak doğrudan **… adresine QOR gönder** seçeneğini sunar.
 - **Tur** - bir cüzdan Ana Sayfa'da ilk kez açıldığında, beş kısa kart QoreX'in ne yaptığını ve şeylerin nerede olduğunu açıklar. Bir kez çalışır; Ayarlar → **Turu yeniden izle** ile tekrar oynatın. Ardından [Önce ne yapmak istersiniz?](#first-run) gelir.
 - **Ayarlar**'da ayrıca **Ödeme istekleri**, **Bir isteği öde**, **Kişiler**, **Paramın korunması**, **Destek** ve **Ne yapmak istersiniz?** (yalnızca testnet'te ise başka bir zincire gönderme ve QoreChain Bridge ekranı - bkz. [Testnet özellikleri](/qorex/testnet-features)) bulunur.
+- **Param** (uygulama, 1.2.6'dan itibaren) - Ayarlar'da ve varlıklarınızın altında bir kart olarak: hedefler, takvim, ödeme hatırlatıcıları, harcama bölüşme, aylık özet, izlenen cüzdanlar, uyarılar ve ödeme yardımı. Bkz. [Param](/qorex/my-money).
 - **Geliştirici modu** - Ayarlar'da bir anahtardır, varsayılan olarak kapalıdır. Açıkken alt çubukta `</>` simgeli bir **Geliştirici** sekmesi belirir. Bkz. [Geliştirici modu](/qorex/developer-mode).
 - **Otomatik kilit** - QoreX bir süre kullanılmadıktan sonra biyometrinizi veya PIN'inizi yeniden ister; aralığı (1, 5, 15, 30, 60 veya 240 dakika, varsayılan 15) Ayarlar → Güvenlik'te **Otomatik kilitleme süresi** ile belirleyin.
 - **Ağ durumu** - zincirin en son bloğu bir dakikadan eskiyse veya ağa ulaşılamıyorsa bir bant bunu söyler.

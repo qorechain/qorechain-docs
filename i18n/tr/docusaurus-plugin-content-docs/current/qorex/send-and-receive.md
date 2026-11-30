@@ -73,6 +73,8 @@ QoreX; zaten pakete dahil olan bir token'ı, daha önce eklediğiniz bir token'�
 
 ## Ödeme istekleri {#payment-requests}
 
+Uygulamada (1.2.6 ve sonrası) [Param](/qorex/my-money#split), bir harcamayı kişi başına bir imzalı istek olacak şekilde bölebilir ve bir ödeme bir [birikim hedefi](/qorex/my-money#goals) için ayrılan parayı kullanacaksa gönderim incelemesinde sizi uyarır.
+
 Birinden paylaşacağınız veya kopyalayacağınız imzalı bir bağlantıyla belirli bir miktar QOR isteyin. Uygulamada, eklentide ve Safari eklentisinde, mainnet ve testnet'te çalışır ve QoreX'te oturum açmayı **gerektirmez**.
 
 **İstek oluşturma**
@@ -101,7 +103,7 @@ QoreX şimdilik istekleri yalnızca QOR ile öder. Bir testnet isteği *"Testnet
 
 ### Uygulama olmadan ödeme bağlantısı açma {#pay-web}
 
-QoreX 1.2.5 yüklü bir iPhone veya Android telefonda `https://link.qore.network/pay?` bağlantısı uygulamayı açar. Uygulama yoksa İngilizce bir web sayfası gösterir. Sayfa, imzalayanın alıcı adresin sahibi olduğu dahil, imzayı tarayıcınızda doğrular ve doğrulamayı geçemeyen bağlantıyı nedenini belirterek reddeder. İsteği doğrulamak veya göstermek için kendi ağ isteği göndermez; analiz aracı ve çerez kullanmaz. Geçerli bir bağlantı için tutarı, alıcıyı, varsa notu, memo etiketini ve ağı gösterir. Bir @handle'ı doğrulayamaz: siz ödemeden önce QoreX onu kayıt defterinden kontrol eder. Sayfa şunları sunar:
+QoreX 1.2.5 veya sonrası yüklü bir iPhone veya Android telefonda `https://link.qore.network/pay?` bağlantısı uygulamayı açar. Uygulama yoksa İngilizce bir web sayfası gösterir. Sayfa, imzalayanın alıcı adresin sahibi olduğu dahil, imzayı tarayıcınızda doğrular ve doğrulamayı geçemeyen bağlantıyı nedenini belirterek reddeder. İsteği doğrulamak veya göstermek için kendi ağ isteği göndermez; analiz aracı ve çerez kullanmaz. Geçerli bir bağlantı için tutarı, alıcıyı, varsa notu, memo etiketini ve ağı gösterir. Bir @handle'ı doğrulayamaz: siz ödemeden önce QoreX onu kayıt defterinden kontrol eder. Sayfa şunları sunar:
 
 - **Open in QoreX**.
 - **Pay with Keplr**. Bu seçenek ödemeyi göndermez. QoreChain'i Keplr'a ekler ve Keplr adresinizi gösterir; alıcı adresini, tutarı ve memo'yu kopyalama düğmeleri sunar. Keplr'dan imza istemez, çünkü QoreChain bu ödemede kuantum sonrası (hibrit) bir imza şart koşar ve Keplr bugün bunu tek başına ekleyemez. QoreX'te ya da QoreChain ödemelerini imzalayabilen başka bir cüzdanda ödeyin ve memo'yu aynen koruyun.

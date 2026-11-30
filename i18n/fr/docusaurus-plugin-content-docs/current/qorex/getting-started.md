@@ -30,7 +30,7 @@ L'**application mobile QoreX** (iOS et Android) est le portefeuille QoreChain co
 - **iOS** : l'App Store (iOS 15.1 ou version ultérieure) : https://apps.apple.com/us/app/qorex-wallet/id6791256626
 :::
 
-Les versions actuelles sont listées sous [Quelle version est en ligne et où](/qorex/overview#versions) : l'application iOS et Android est en 1.2.5. L'application est gratuite et ne nécessite aucun compte. Le mainnet `qorechain-vladi` est le réseau par défaut ; **Réglages → Utiliser le testnet (développeurs)** bascule vers `qorechain-diana`. L'envoi et le staking paient les frais de réseau normaux (plancher de 0.1 uqor par unité de gaz). L'application existe en 10 langues, dont l'arabe avec une mise en page de droite à gauche, et suit la langue du téléphone.
+Les versions actuelles sont listées sous [Quelle version est en ligne et où](/qorex/overview#versions) : l'application iOS et Android est en 1.2.6. L'application est gratuite et ne nécessite aucun compte. Le mainnet `qorechain-vladi` est le réseau par défaut ; **Réglages → Utiliser le testnet (développeurs)** bascule vers `qorechain-diana`. L'envoi et le staking paient les frais de réseau normaux (plancher de 0.1 uqor par unité de gaz). L'application existe en 10 langues, dont l'arabe avec une mise en page de droite à gauche, et suit la langue du téléphone.
 
 ## Comment l'utiliser {#how-to-use}
 
@@ -130,6 +130,7 @@ Un compte de type Ethereum n'a pas de @handle (les handles se réclament sur un 
 - **Recherche** - la loupe en haut de l'accueil recherche des écrans (« stake »), des jetons (« USDC »), des personnes (un @handle ou une adresse), des mémos et le début d'un hash de transaction ; saisir un @handle ou une adresse `qor1…` propose directement **Envoyer des QOR à …**.
 - **Visite** - la première fois qu'un portefeuille s'ouvre sur l'accueil, cinq courtes cartes expliquent ce que fait QoreX et où se trouvent les choses. Elle ne s'affiche qu'une fois ; relancez-la depuis Réglages → **Revoir la visite**. [Que veux-tu faire en premier ?](#first-run) la suit.
 - Les **Réglages** contiennent aussi **Demandes de paiement**, **Payer une demande**, **Contacts**, **La protection de mon argent**, **Assistance** et **Que veux-tu faire ?** (et, sur le testnet uniquement, l'envoi vers une autre chaîne et l'écran QoreChain Bridge - voir [Fonctionnalités du testnet](/qorex/testnet-features)).
+- **Mon argent** (application, à partir de la 1.2.6) - dans les Réglages et sous forme de carte sous vos actifs : objectifs, calendrier, rappels de paiement, partage, résumé mensuel, portefeuilles suivis, alertes et aide pour un paiement. Voir [Mon argent](/qorex/my-money).
 - **Mode développeur** - un interrupteur dans les Réglages, désactivé par défaut. Quand il est activé, un onglet **Développeur** avec une icône `</>` apparaît dans la barre du bas. Voir [Mode développeur](/qorex/developer-mode).
 - **Verrouillage automatique** - QoreX redemande votre biométrie ou votre code après un moment d'inactivité ; réglez l'intervalle (1, 5, 15, 30, 60 ou 240 minutes, 15 par défaut) avec **Verrouiller automatiquement après** dans Réglages → Sécurité.
 - **État du réseau** - si le dernier bloc de la chaîne date de plus d'une minute, ou si le réseau est injoignable, une bannière le signale.

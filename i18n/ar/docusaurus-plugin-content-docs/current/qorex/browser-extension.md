@@ -9,7 +9,7 @@ sidebar_position: 2
 
 **إضافة المتصفح** الخاصة بـ QoreX هي محفظة QoreChain لسطح المكتب. إنها **محفظة قائمة بذاتها** (أنشئ محفظة أو استوردها، واحتفظ بـ QOR وأرسله وارهنه، واتصل بتطبيقات dApp) وهي القطعة التي تتيح لأي موقع اكتشاف QoreX وتحويل كل طلب إلى موافقة صريحة ومفكوكة الترميز. وهي موجهة لكل من يستخدم QoreChain من متصفح سطح المكتب، وللمطورين الذين يريدون أن يعمل تطبيق الويب الخاص بهم مع محفظة QoreChain.
 
-وهي **متاحة ومنشورة للعموم** في ثلاثة متاجر (Chrome وFirefox وSafari)، وكلها تحمل الإضافة 0.4.5. راجع [أي إصدار متاح وأين](#versions).
+وهي **متاحة ومنشورة للعموم** في ثلاثة متاجر (Chrome وFirefox وSafari)، وكلها تحمل الإضافة 0.4.6. راجع [أي إصدار متاح وأين](#versions).
 
 ## الابتكارات {#innovations}
 
@@ -50,20 +50,20 @@ sidebar_position: 2
 ### أي إصدار متاح وأين {#versions}
 
 :::note
-الإصدارات كما تم التحقق منها في 27 نوفمبر 2026. تطبيقا iPhone وAndroid بالإصدار 1.2.5 وإضافتا Chrome وFirefox بالإصدار 0.4.5 متاحة الآن. أما Safari 1.8.2، الذي يحمل الإضافة 0.4.5، فهو قيد مراجعة المتجر: على Safari تصل الميزات التي يصفها هذا الدليل للإصدار 0.4.5 عندما يقدّم Mac App Store التحديث. صفحة الويب الخاصة بروابط الدفع المشارَكة متاحة الآن على الإنترنت؛ راجع [فتح رابط دفع بدون التطبيق](/qorex/send-and-receive#pay-web).
+الإصدارات كما تم التحقق منها في 1 ديسمبر 2026. تطبيقا iPhone وAndroid بالإصدار 1.2.6، وإضافتا Chrome وFirefox بالإصدار 0.4.6، وSafari 1.8.3 الذي يحمل الإضافة 0.4.6، متاحة الآن. صفحة الويب الخاصة بروابط الدفع المشارَكة متاحة الآن على الإنترنت؛ راجع [فتح رابط دفع بدون التطبيق](/qorex/send-and-receive#pay-web).
 :::
 
 الإصدار الحالي في كل متجر:
 
 | المتجر | الإصدار الحالي |
 |---|---|
-| Chrome Web Store | 0.4.5 |
-| Firefox Add-ons | 0.4.5 |
-| Safari (Mac App Store، تطبيق **QoreX Wallet** لنظام macOS) | 1.8.1، ويحمل الإضافة 0.4.3 (ويستخدم Mac App Store ترقيمه الخاص `1.x`) |
+| Chrome Web Store | 0.4.6 |
+| Firefox Add-ons | 0.4.6 |
+| Safari (Mac App Store، تطبيق **QoreX Wallet** لنظام macOS) | 1.8.3، ويحمل الإضافة 0.4.6 (ويستخدم Mac App Store ترقيمه الخاص `1.x`) |
 
 تصل مراجعات المتاجر في أوقات مختلفة، لذا قد يقدّم متجر إصدارًا أقدم من متجر آخر؛ وتعرض صفحة المتجر دائمًا إصداره الحالي. راجع أيضًا [أي إصدار متاح وأين](/qorex/overview#versions).
 
-تضيف الإضافة 0.4.x [القفل التلقائي](#unlock)، و[مراجعة قبل كل تحويل](#send)، و[سجلًا مع تصدير CSV](#history)، و[طلبات الدفع](#pay-requests)، و[جهات الاتصال](#contacts)، و[حماية أموالي](#protection)، و[إصلاح مفتاح ما بعد الكم وتدويره والحسابات متعددة التوقيع](#pqc-care)، و[شاشات رهن](#stake) منفصلة، و[شاشة استلام تبدأ باختيار العملة](#receive)، و[توقيع EVM للتطبيقات اللامركزية](#standards)، و[نوافذ وصول EVM أكثر أمانًا](#evm-window)، و[أدوات المطوّرين](#developer-tools). القائمة الكاملة حسب الإصدار في [ما الذي تضيفه إصدارات 1.2.5 / 0.4.5](/qorex/overview#whats-new-125) والقوائم التي تليها.
+تضيف الإضافة 0.4.x [القفل التلقائي](#unlock)، و[مراجعة قبل كل تحويل](#send)، و[سجلًا مع تصدير CSV](#history)، و[طلبات الدفع](#pay-requests)، و[جهات الاتصال](#contacts)، و[حماية أموالي](#protection)، و[إصلاح مفتاح ما بعد الكم وتدويره والحسابات متعددة التوقيع](#pqc-care)، و[شاشات رهن](#stake) منفصلة، و[شاشة استلام تبدأ باختيار العملة](#receive)، و[توقيع EVM للتطبيقات اللامركزية](#standards)، و[نوافذ وصول EVM أكثر أمانًا](#evm-window)، و[أدوات المطوّرين](#developer-tools). القائمة الكاملة حسب الإصدار في [ما الذي تضيفه إصدارات 1.2.6 / 0.4.6](/qorex/overview#whats-new-126)، و[ما الذي تضيفه إصدارات 1.2.5 / 0.4.5](/qorex/overview#whats-new-125) والقوائم التي تليها.
 
 منذ 0.2.6 أضافت الإضافة أيضًا: [عدة محافظ بكلمة مرور واحدة](#wallets)، و[حسابًا بنمط Ethereum تضيفه يدويًا](#coin60)، و[Claim & restake](#stake)، وقائمة **إلغاء الرهن قيد التنفيذ**، و[إضافة رمز عبر عقده](#custom-tokens)، و[الاستلام على أي شبكة](#receive)، و[المواقع المتصلة مع إمكانية الإلغاء](#connected-sites)، و[نافذة وصول EVM](#evm-window)، و[`signAndBroadcast` لتطبيقات dApp](#sign-and-broadcast)، وشاشات موافقة تعرض كل رسالة والرسوم وتاريخ الانتهاء.
 
@@ -261,7 +261,7 @@ sidebar_position: 2
 :::note الوصول إلى مسار SVM مباشرةً
 الواجهة نفسها متاحة أيضًا على `window.qorex.svm` (`connect` / `signAndSendTransaction` / `signMessage`). شُحن الاكتشاف التلقائي عبر Wallet-Standard ومسار SVM مكتمل التنفيذ مع الإصدار **0.1.5**، وهما متاحان الآن على كل من Chrome وFirefox (راجع [أي إصدار متاح وأين](#versions)).
 
-تعرض موافقات Solana **سطرًا واحدًا لكل تعليمة (instruction)**، مفكوكة الترميز حيثما استطاع QoreX: تحويلات SOL (المستلم وقيمة lamports)، وتحويلات رموز SPL، و<strong>«السماح بإنفاق رموزك»</strong> (approve)، و<strong>«تسليم التحكم في الحساب»</strong> (set authority)، وإغلاق حساب رمز - وتقول «تعليمة لا يستطيع QoreX قراءتها» لأي شيء آخر، مع ذكر البرنامج. والطلب الذي يتضمن تعليمة approve أو set-authority يُعنوَن «يريد سلطة على رموز Solana الخاصة بك - اقرأ كل سطر أدناه». وتُرفض المعاملات التي لا تُدرج محفظتك كموقِّع، ولن يوقّع `signMessage` بايتات هي في الحقيقة معاملة، ويوضع على التوقيع وسم **كلاسيكي**. راجع [التوقيع الهجين](#pqc).
+تعرض موافقات Solana **سطرًا واحدًا لكل تعليمة (instruction)**، مفكوكة الترميز حيثما استطاع QoreX: تحويلات SOL (المستلم وقيمة lamports)، وتحويلات رموز SPL، و<strong>«السماح بإنفاق رموزك»</strong> (approve)، و<strong>«تسليم التحكم في الحساب»</strong> (set authority)، وإغلاق حساب رمز - وتقول «تعليمة لا يستطيع QoreX قراءتها» لأي شيء آخر، مع ذكر البرنامج. والطلب الذي يتضمن تعليمة approve أو set-authority يُعنوَن «يريد سلطة على رموز Solana الخاصة بك - اقرأ كل سطر أدناه». وتُرفض المعاملات التي لا تُدرج محفظتك كموقِّع، ولن يوقّع `signMessage` بايتات هي في الحقيقة معاملة، ويوضع على التوقيع وسم **كلاسيكي**. راجع [التوقيع الهجين](#pqc). بدءًا من الإضافة 0.4.6، لا يوقّع `signMessage` إلا **النص القابل للقراءة** ويعرضه كاملًا؛ راجع [Solana](/qorex/dapp-integration#solana).
 :::
 
 ## العملات والرموز {#custom-tokens}
@@ -392,15 +392,15 @@ QoreX مبني ليكون قابلًا للتحقق، لا ليكون محل ث�
 
 | المتجر | الصفحة | الإصدار الحالي | الرابط |
 |---|---|---|---|
-| Chrome Web Store | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox Add-ons | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store (Safari) | **QoreX Wallet**، التطبيق 1.8.1 | الإضافة 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome Web Store | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox Add-ons | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store (Safari) | **QoreX Wallet**، التطبيق 1.8.3 | الإضافة 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 شيفرة QoreX المصدرية ليست عامة. وتعرض صفحات المتاجر دائمًا الإصدار الحالي.
 
 ## الحدود والمشكلات المعروفة {#limits}
 
-- **لتوقيع EVM حدود.** يوقّع المزوّد `personal_sign` و`eth_signTypedData_v4` و`eth_sendTransaction` (على QoreChain، وعلى Ethereum لكل موقع) ويرفض طرق التوقيع الأخرى. وعلى QoreChain لا تستطيع الإرسال إلا الحسابات المستوردة من MetaMask، وتحتاج معاملة EVM إلى نافذة تفويض (تفتح الموافقة واحدة لتلك المعاملة)، وتحمل توقيع secp256k1 فقط. راجع [دمج تطبيق لامركزي مع QoreX](/qorex/dapp-integration#evm).
+- **لتوقيع EVM حدود.** يوقّع المزوّد `personal_sign` و`eth_signTypedData_v4` و`eth_sendTransaction` (على QoreChain، وعلى Ethereum لكل موقع) ويرفض طرق التوقيع الأخرى. وعلى QoreChain لا تستطيع الإرسال إلا الحسابات المستوردة من MetaMask، وتحتاج معاملة EVM إلى نافذة تفويض (تفتح الموافقة واحدة لتلك المعاملة)، وتحمل توقيع secp256k1 فقط. راجع [دمج تطبيق لامركزي مع QoreX](/qorex/dapp-integration#evm). بدءًا من الإضافة 0.4.6، لا يوقّع `personal_sign` إلا النص القابل للقراءة (راجع [تطبيقات EVM اللامركزية](/qorex/dapp-integration#evm)).
 - **`window.qorex.native` بنمط Keplr، وليس بديلًا كاملًا لـ Keplr.** لا يوجد اسم بديل `window.keplr`. و`signAmino` و`sendTx` غير موجودتين: ويُرفض Amino بالرمز `4200`. يعمل `getOfflineSigner` و`signDirect`، ويضيف QoreX طبقة ML-DSA-87 عندما لا تأتي بها الصفحة. ويعمل `signArbitrary` و`verifyArbitrary` (توقيع الرسائل) من 0.4.0. ولا تستطيع dApp تبديل الشبكة، وتُرفض الرسائل الخاصة بالمحفظة وحدها (إدارة المفاتيح، وقواعد الإنفاق، ونوافذ EVM، ومنح معيّنة) من أي موقع.
 - **حصرية لتطبيق الهاتف:** المحفظة الاستثمارية (Portfolio)، وماسح Q-Day، والاسترداد الاجتماعي، وLegacy، وتسجيل الدخول، وربط الأجهزة، والمطالبة بـ @handle.
 - **لا توجد شاشة Swap** في الإضافة.

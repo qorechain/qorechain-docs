@@ -9,7 +9,7 @@ sidebar_position: 2
 
 QoreX の **ブラウザ拡張機能** は、デスクトップ向けの QoreChain ウォレットです。**単体で完結するウォレット**であり(ウォレットの作成/インポート、QOR の保有・送金・ステーキング、dApp との接続ができます)、あらゆるウェブサイトが QoreX を検出し、すべてのリクエストを明示的にデコードされた承認へと変える役割も担っています。デスクトップブラウザから QoreChain を使うすべての人と、自分のウェブアプリを QoreChain ウォレットに対応させたい開発者を対象としています。
 
-3つのストア(Chrome、Firefox、Safari)で **公開・提供中** で、いずれも拡張機能 0.4.5 を提供しています。[どのバージョンがどこで提供されているか](#versions)を参照してください。
+3つのストア(Chrome、Firefox、Safari)で **公開・提供中** で、いずれも拡張機能 0.4.6 を提供しています。[どのバージョンがどこで提供されているか](#versions)を参照してください。
 
 ## 革新的な点 {#innovations}
 
@@ -50,20 +50,20 @@ QoreX の **ブラウザ拡張機能** は、デスクトップ向けの QoreCha
 ### どのバージョンがどこで提供されているか {#versions}
 
 :::note
-2026年11月27日時点で確認したバージョンです。iPhone と Android のアプリ 1.2.5、Chrome と Firefox の拡張機能 0.4.5 は公開されています。拡張機能 0.4.5 を搭載した Safari 1.8.2 はストア審査中です。Safari では、このマニュアルが 0.4.5 向けに説明している機能は、Mac App Store で更新が提供された時点で利用できます。共有した支払いリンクの Web ページは公開されています。[アプリなしで支払いリンクを開く](/qorex/send-and-receive#pay-web)をご覧ください。
+2026年12月1日時点で確認したバージョンです。iPhone と Android のアプリ 1.2.6、Chrome と Firefox の拡張機能 0.4.6、拡張機能 0.4.6 を搭載した Safari 1.8.3 は公開されています。共有した支払いリンクの Web ページは公開されています。[アプリなしで支払いリンクを開く](/qorex/send-and-receive#pay-web)をご覧ください。
 :::
 
 各ストアの現在のバージョン:
 
 | ストア | 現在のバージョン |
 |---|---|
-| Chrome ウェブストア | 0.4.5 |
-| Firefox アドオン | 0.4.5 |
-| Safari(Mac App Store、**QoreX Wallet** macOS アプリ) | 1.8.1、拡張機能 0.4.3 を内蔵(Mac App Store は独自の `1.x` 番号体系を使用) |
+| Chrome ウェブストア | 0.4.6 |
+| Firefox アドオン | 0.4.6 |
+| Safari(Mac App Store、**QoreX Wallet** macOS アプリ) | 1.8.3、拡張機能 0.4.6 を内蔵(Mac App Store は独自の `1.x` 番号体系を使用) |
 
 ストアの審査完了時期はそれぞれ異なるため、ストアによっては他のストアより古いビルドが提供されることがあります。ストアの掲載ページには常に現在のバージョンが表示されます。[どのバージョンがどこで提供されているか](/qorex/overview#versions)も参照してください。
 
-拡張機能 0.4.x では、[自動ロック](#unlock)、[すべての送金前の確認画面](#send)、[CSV 書き出し付きの履歴](#history)、[支払いリクエスト](#pay-requests)、[連絡先](#contacts)、[資産の保護状況](#protection)、[ポスト量子鍵の修復、ローテーション、マルチシグ](#pqc-care)、個別の[ステーキング画面](#stake)、[コインを先に選ぶ受け取り画面](#receive)、[dApp 向けの EVM 署名](#standards)、[より安全な EVM アクセスウィンドウ](#evm-window)、[開発者ツール](#developer-tools)が追加されます。バージョンごとの完全な一覧は、[1.2.5 / 0.4.5 ビルドの追加点](/qorex/overview#whats-new-125)とそれに続く一覧にあります。
+拡張機能 0.4.x では、[自動ロック](#unlock)、[すべての送金前の確認画面](#send)、[CSV 書き出し付きの履歴](#history)、[支払いリクエスト](#pay-requests)、[連絡先](#contacts)、[資産の保護状況](#protection)、[ポスト量子鍵の修復、ローテーション、マルチシグ](#pqc-care)、個別の[ステーキング画面](#stake)、[コインを先に選ぶ受け取り画面](#receive)、[dApp 向けの EVM 署名](#standards)、[より安全な EVM アクセスウィンドウ](#evm-window)、[開発者ツール](#developer-tools)が追加されます。バージョンごとの完全な一覧は、[1.2.6 / 0.4.6 ビルドの追加点](/qorex/overview#whats-new-126)、[1.2.5 / 0.4.5 ビルドの追加点](/qorex/overview#whats-new-125)とそれに続く一覧にあります。
 
 0.2.6 以降、拡張機能には次の機能も追加されました: [1つのパスワードで複数のウォレット](#wallets)、[手動で追加するイーサリアム形式のアカウント](#coin60)、[受け取って再ステーク](#stake)、**アンステーク処理中**の一覧、[コントラクトによるトークンの追加](#custom-tokens)、[任意のネットワークでの受け取り](#receive)、[取り消し可能な接続済みサイト](#connected-sites)、[EVM アクセスウィンドウ](#evm-window)、[dApp 向けの `signAndBroadcast`](#sign-and-broadcast)、そしてすべてのメッセージ・手数料・有効期限を表示する承認画面。
 
@@ -261,7 +261,7 @@ QoreX は3つのインターフェースを公開しており、いずれもペ�
 :::note SVM レーンに直接アクセスする
 同じインターフェースは `window.qorex.svm`(`connect` / `signAndSendTransaction` / `signMessage`)でも利用できます。Wallet-Standard による自動検出と、完全実装された SVM レーンは **0.1.5** で提供され、Chrome と Firefox の両方で利用可能です([どのバージョンがどこで提供されているか](#versions)を参照)。
 
-Solana の承認画面では**命令ごとに1行**が表示され、QoreX がデコードできるものはデコードされます。SOL 転送(受取人と lamports)、SPL トークン転送、**"ALLOW SPENDING of your tokens"**(approve)、**"HAND OVER control of the account"**(set authority)、トークンアカウントのクローズ。それ以外は、プログラムとともに「instruction QoreX cannot read」と表示されます。approve または set authority 命令を含むリクエストには、「wants authority over your Solana tokens - read every line below」という見出しが付きます。あなたのウォレットが署名者として含まれていないトランザクションは拒否され、`signMessage` は実際にはトランザクションであるバイト列には署名せず、署名は **classical(従来型)** として表示されます。[ハイブリッド署名](#pqc)を参照してください。
+Solana の承認画面では**命令ごとに1行**が表示され、QoreX がデコードできるものはデコードされます。SOL 転送(受取人と lamports)、SPL トークン転送、**"ALLOW SPENDING of your tokens"**(approve)、**"HAND OVER control of the account"**(set authority)、トークンアカウントのクローズ。それ以外は、プログラムとともに「instruction QoreX cannot read」と表示されます。approve または set authority 命令を含むリクエストには、「wants authority over your Solana tokens - read every line below」という見出しが付きます。あなたのウォレットが署名者として含まれていないトランザクションは拒否され、`signMessage` は実際にはトランザクションであるバイト列には署名せず、署名は **classical(従来型)** として表示されます。[ハイブリッド署名](#pqc)を参照してください。拡張機能 0.4.6 以降、`signMessage` が署名するのは<strong>読めるテキストのみ</strong>で、全文が表示されます。[Solana](/qorex/dapp-integration#solana)を参照してください。
 :::
 
 ## コインとトークン {#custom-tokens}
@@ -392,15 +392,15 @@ QoreX 自身が開始するすべてのネイティブ QOR 送金は、`@qorecha
 
 | ストア | 掲載名 | 現在のバージョン | リンク |
 |---|---|---|---|
-| Chrome ウェブストア | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox アドオン | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store(Safari) | **QoreX Wallet**、アプリ 1.8.1 | 拡張機能 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome ウェブストア | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox アドオン | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store(Safari) | **QoreX Wallet**、アプリ 1.8.3 | 拡張機能 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 QoreX のソースコードは公開されていません。ストアの掲載ページには常に現在のバージョンが表示されます。
 
 ## 制限事項と既知の問題 {#limits}
 
-- **EVM の署名には制限があります。** プロバイダーは `personal_sign`、`eth_signTypedData_v4`、`eth_sendTransaction`(QoreChain、および Ethereum はサイトごと)に署名し、その他の署名メソッドは拒否します。QoreChain で送信できるのは MetaMask からインポートしたアカウントのみで、EVM トランザクションには認可ウィンドウが必要です(承認画面がそのトランザクション用に開きます)。持つのは secp256k1 署名のみです。[dApp を QoreX と連携する](/qorex/dapp-integration#evm)を参照してください。
+- **EVM の署名には制限があります。** プロバイダーは `personal_sign`、`eth_signTypedData_v4`、`eth_sendTransaction`(QoreChain、および Ethereum はサイトごと)に署名し、その他の署名メソッドは拒否します。QoreChain で送信できるのは MetaMask からインポートしたアカウントのみで、EVM トランザクションには認可ウィンドウが必要です(承認画面がそのトランザクション用に開きます)。持つのは secp256k1 署名のみです。[dApp を QoreX と連携する](/qorex/dapp-integration#evm)を参照してください。拡張機能 0.4.6 以降、`personal_sign` は読めるテキストにのみ署名します（[EVM の dApp](/qorex/dapp-integration#evm)を参照）。
 - **`window.qorex.native` は Keplr 形式であり、Keplr の完全な代替ではありません。** `window.keplr` のエイリアスはありません。`signAmino` と `sendTx` はありません。Amino はコード `4200` で拒否されます。`getOfflineSigner` と `signDirect` は動作し、ページがレイヤーを付けない場合は QoreX が ML-DSA-87 レイヤーを追加します。`signArbitrary` と `verifyArbitrary`(メッセージ署名)は 0.4.0 以降で動作します。dApp はネットワークを切り替えられず、ウォレット専用のメッセージ(鍵の管理、支出ルール、EVM ウィンドウ、特定の grant)はどのサイトからも拒否されます。
 - **モバイル専用:** ポートフォリオ、Q-Day Scanner、ソーシャルリカバリー、Legacy、サインイン、端末リンク、@handle の取得。
 - 拡張機能には **Swap 画面がありません**。

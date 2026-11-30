@@ -30,7 +30,7 @@ L'**app mobile QoreX** (iOS e Android) è il wallet completo di QoreChain nella 
 - **iOS**: l'App Store (iOS 15.1 o successivo): https://apps.apple.com/us/app/qorex-wallet/id6791256626
 :::
 
-Le versioni attuali sono elencate in [Quale versione è attiva dove](/qorex/overview#versions): l'app iOS e Android è la 1.2.5. L'app è gratuita e non richiede un account. La mainnet `qorechain-vladi` è l'impostazione predefinita; **Impostazioni → Usa la testnet (sviluppatori)** passa a `qorechain-diana`. L'invio e lo staking pagano la normale commissione di rete (soglia minima 0,1 uqor per gas). L'app è disponibile in 10 lingue, incluso l'arabo con layout da destra a sinistra, e segue la lingua del telefono.
+Le versioni attuali sono elencate in [Quale versione è attiva dove](/qorex/overview#versions): l'app iOS e Android è la 1.2.6. L'app è gratuita e non richiede un account. La mainnet `qorechain-vladi` è l'impostazione predefinita; **Impostazioni → Usa la testnet (sviluppatori)** passa a `qorechain-diana`. L'invio e lo staking pagano la normale commissione di rete (soglia minima 0,1 uqor per gas). L'app è disponibile in 10 lingue, incluso l'arabo con layout da destra a sinistra, e segue la lingua del telefono.
 
 ## Come usarlo {#how-to-use}
 
@@ -130,6 +130,7 @@ Un account in stile Ethereum non ha un @handle (gli handle si rivendicano su un 
 - **Ricerca** - la lente in alto nella Home cerca schermate («stake»), monete («USDC»), persone (un @handle o un indirizzo), memo e l'inizio di un hash di transazione; digitando un @handle o un indirizzo `qor1…` viene proposto direttamente **Invia QOR a …**.
 - **Tour** - la prima volta che un wallet si apre sulla Home, cinque brevi schede spiegano cosa fa QoreX e dove si trovano le cose. Viene eseguito una sola volta; rivedilo da Impostazioni → **Rivedi il tour**. Dopo viene [Cosa vuoi fare per prima cosa?](#first-run).
 - **Impostazioni** contiene anche **Richieste di pagamento**, **Paga una richiesta**, **Contatti**, **La protezione del mio denaro**, **Assistenza** e **Cosa vuoi fare?** (e, solo sulla testnet, l'invio a un'altra chain e la schermata del QoreChain Bridge - vedi [Funzionalità della testnet](/qorex/testnet-features)).
+- **I miei soldi** (app, dalla 1.2.6) - nelle Impostazioni e come scheda sotto i tuoi asset: obiettivi, calendario, promemoria di pagamento, divisione delle spese, riepilogo mensile, wallet osservati, avvisi e aiuto con i pagamenti. Vedi [I miei soldi](/qorex/my-money).
 - **Modalità sviluppatore** - un interruttore nelle Impostazioni, disattivato per impostazione predefinita. Quando è attivo, nella barra inferiore compare una scheda **Sviluppo** con l'icona `</>`. Vedi [Modalità sviluppatore](/qorex/developer-mode).
 - **Blocco automatico** - dopo un po' di inattività QoreX chiede di nuovo il dato biometrico o il PIN; imposta l'intervallo (1, 5, 15, 30, 60 o 240 minuti, predefinito 15) con **Blocca automaticamente dopo** in Impostazioni → Sicurezza.
 - **Stato della rete** - se l'ultimo blocco della chain ha più di un minuto, o la rete non è raggiungibile, un banner lo segnala.

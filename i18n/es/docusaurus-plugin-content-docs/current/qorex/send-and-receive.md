@@ -74,6 +74,8 @@ QoreX rechaza un token que ya viene incluido, uno que ya añadiste, una red que 
 
 ## Solicitudes de pago {#payment-requests}
 
+En la app (1.2.6 y posteriores), [Mi dinero](/qorex/my-money#split) puede dividir un gasto en una solicitud firmada por persona, y te avisa en la revisión de Enviar cuando un pago usaría dinero apartado para un [objetivo de ahorro](/qorex/my-money#goals).
+
 Pide a alguien una cantidad de QOR con un enlace firmado que compartes o copias. Funciona en la app, en la extensión y en la extensión de Safari, en mainnet y en testnet, y **no** necesita iniciar sesión en QoreX.
 
 **Crear una solicitud**
@@ -102,7 +104,7 @@ Por ahora QoreX paga solicitudes solo en QOR. Una solicitud de testnet dice *"So
 
 ### Abrir un enlace de pago sin la app {#pay-web}
 
-En un iPhone o un teléfono Android con QoreX 1.2.5, un enlace `https://link.qore.network/pay?` abre la app. Sin la app, muestra una página web, en inglés. La página comprueba la firma en tu navegador, incluido que el firmante es dueño de la dirección de cobro, y rechaza un enlace que no la supere, indicando el motivo. No hace peticiones de red propias para comprobar o mostrar la solicitud, y no tiene analítica ni cookies. Con un enlace válido muestra el importe, el destinatario, la nota si la hay, la etiqueta del memo y la red. No puede comprobar un @handle: QoreX lo comprueba en el registro antes de que pagues. La página ofrece:
+En un iPhone o un teléfono Android con QoreX 1.2.5 o posterior, un enlace `https://link.qore.network/pay?` abre la app. Sin la app, muestra una página web, en inglés. La página comprueba la firma en tu navegador, incluido que el firmante es dueño de la dirección de cobro, y rechaza un enlace que no la supere, indicando el motivo. No hace peticiones de red propias para comprobar o mostrar la solicitud, y no tiene analítica ni cookies. Con un enlace válido muestra el importe, el destinatario, la nota si la hay, la etiqueta del memo y la red. No puede comprobar un @handle: QoreX lo comprueba en el registro antes de que pagues. La página ofrece:
 
 - **Open in QoreX**.
 - **Pay with Keplr**. Esta opción no envía el pago. Añade QoreChain a Keplr y muestra tu dirección de Keplr, con botones para copiar la dirección del destinatario, el importe y el memo. No pide a Keplr que firme, porque QoreChain exige en este pago una firma poscuántica (híbrida) y hoy Keplr no puede añadirla por sí solo. Paga en QoreX o en otra wallet que firme pagos de QoreChain, y conserva el memo exactamente igual.

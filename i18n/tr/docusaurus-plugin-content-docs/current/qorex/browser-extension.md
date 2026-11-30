@@ -9,7 +9,7 @@ sidebar_position: 2
 
 QoreX **tarayıcı uzantısı**, masaüstü QoreChain cüzdanıdır. **Bağımsız bir cüzdandır** (cüzdan oluşturabilir veya içe aktarabilir, QOR tutup gönderebilir, stake edebilir ve dApp'lere bağlanabilirsiniz) ve herhangi bir web sitesinin QoreX'i keşfetmesini ve her isteği açık, çözümlenmiş bir onaya dönüştürmesini sağlayan parçadır. QoreChain'i masaüstü tarayıcıdan kullanan herkes ve web uygulamasının bir QoreChain cüzdanıyla çalışmasını isteyen geliştiriciler içindir.
 
-Üç mağazada (Chrome, Firefox ve Safari) **yayında ve herkese açıktır** ve hepsi uzantı 0.4.5 sürümünü taşır. Bkz. [hangi sürüm nerede yayında](#versions).
+Üç mağazada (Chrome, Firefox ve Safari) **yayında ve herkese açıktır** ve hepsi uzantı 0.4.6 sürümünü taşır. Bkz. [hangi sürüm nerede yayında](#versions).
 
 ## Yenilikler {#innovations}
 
@@ -50,20 +50,20 @@ Her zaman bu listelemelerden birinden kurun.
 ### Hangi sürüm nerede yayında {#versions}
 
 :::note
-Sürümler 27 Kasım 2026 tarihinde kontrol edilmiştir. iPhone ve Android uygulamaları 1.2.5 ile Chrome ve Firefox eklentileri 0.4.5 yayında. 0.4.5 eklentisini içeren Safari 1.8.2 mağaza incelemesinde: Safari'de bu kılavuzun 0.4.5 için anlattığı özellikler, Mac App Store güncellemeyi sunduğunda gelir. Paylaşılan ödeme bağlantılarının web sayfası yayında; bkz. [Uygulama olmadan ödeme bağlantısı açma](/qorex/send-and-receive#pay-web).
+Sürümler 1 Aralık 2026 tarihinde kontrol edilmiştir. iPhone ve Android uygulamaları 1.2.6, Chrome ve Firefox eklentileri 0.4.6 ve 0.4.6 eklentisini içeren Safari 1.8.3 yayında. Paylaşılan ödeme bağlantılarının web sayfası yayında; bkz. [Uygulama olmadan ödeme bağlantısı açma](/qorex/send-and-receive#pay-web).
 :::
 
 Her mağazadaki güncel sürüm:
 
 | Mağaza | Güncel sürüm |
 |---|---|
-| Chrome Web Store | 0.4.5 |
-| Firefox Add-ons | 0.4.5 |
-| Safari (Mac App Store, **QoreX Wallet** macOS uygulaması) | 1.8.1, 0.4.3 uzantısını taşır (Mac App Store kendi `1.x` numaralandırmasını kullanır) |
+| Chrome Web Store | 0.4.6 |
+| Firefox Add-ons | 0.4.6 |
+| Safari (Mac App Store, **QoreX Wallet** macOS uygulaması) | 1.8.3, 0.4.6 uzantısını taşır (Mac App Store kendi `1.x` numaralandırmasını kullanır) |
 
 Mağaza incelemeleri farklı zamanlarda sonuçlandığı için bir mağaza diğerinden daha eski bir derleme sunabilir; mağaza listelemesi her zaman güncel sürümünü gösterir. Ayrıca bkz. [Hangi sürüm nerede yayında](/qorex/overview#versions).
 
-Uzantı 0.4.x şunları ekler: [otomatik kilit](#unlock), [her transferden önce inceleme](#send), [CSV dışa aktarımlı Geçmiş](#history), [ödeme istekleri](#pay-requests), [kişiler](#contacts), [Paramın korunması](#protection), [kuantum sonrası anahtar onarımı, rotasyonu ve multisig](#pqc-care), ayrı [staking ekranları](#stake), [coin ile başlayan bir Al ekranı](#receive), [dApp'ler için EVM imzalama](#standards), [daha güvenli EVM erişim pencereleri](#evm-window) ve [Geliştirici araçları](#developer-tools). Sürüme göre tam liste [1.2.5 / 0.4.5 yapılarının ekledikleri](/qorex/overview#whats-new-125) ve onu izleyen listelerdedir.
+Uzantı 0.4.x şunları ekler: [otomatik kilit](#unlock), [her transferden önce inceleme](#send), [CSV dışa aktarımlı Geçmiş](#history), [ödeme istekleri](#pay-requests), [kişiler](#contacts), [Paramın korunması](#protection), [kuantum sonrası anahtar onarımı, rotasyonu ve multisig](#pqc-care), ayrı [staking ekranları](#stake), [coin ile başlayan bir Al ekranı](#receive), [dApp'ler için EVM imzalama](#standards), [daha güvenli EVM erişim pencereleri](#evm-window) ve [Geliştirici araçları](#developer-tools). Sürüme göre tam liste [1.2.6 / 0.4.6 yapılarının ekledikleri](/qorex/overview#whats-new-126), [1.2.5 / 0.4.5 yapılarının ekledikleri](/qorex/overview#whats-new-125) ve onu izleyen listelerdedir.
 
 0.2.6'dan bu yana uzantıya ayrıca şunlar eklendi: [tek parolayla birden fazla cüzdan](#wallets), [elle eklediğiniz Ethereum tarzı bir hesap](#coin60), [Talep et ve yeniden stake et](#stake), bir **Stake'ten çıkış sürüyor** listesi, [bir token'ı kontratıyla ekleme](#custom-tokens), [her ağda Al](#receive), [İptal özellikli bağlı siteler](#connected-sites), [EVM erişim penceresi](#evm-window), [dApp'ler için `signAndBroadcast`](#sign-and-broadcast) ve her mesajı, ücreti ve son kullanma süresini gösteren onay ekranları.
 
@@ -261,7 +261,7 @@ QoreX, tamamı sayfaya `window.qorex` (`{ evm, native, svm }`) olarak enjekte ed
 :::note SVM hattına doğrudan erişim
 Aynı arayüz `window.qorex.svm` üzerinde de mevcuttur (`connect` / `signAndSendTransaction` / `signMessage`). Wallet-Standard otomatik keşfi ve tamamen uygulanmış SVM hattı **0.1.5** ile piyasaya sürüldü ve hem Chrome hem de Firefox'ta yayındadır (bkz. [hangi sürüm nerede yayında](#versions)).
 
-Solana onayları **talimat başına bir satır** gösterir ve QoreX'in çözebildiği yerlerde çözümler: SOL transferleri (alıcı ve lamports), SPL token transferleri, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) ve bir token hesabını kapatma - başka her şey için programla birlikte "instruction QoreX cannot read" der. Bir approve veya set-authority talimatı içeren bir istek "wants authority over your Solana tokens - read every line below" başlığını taşır. Cüzdanınızı imzalayan olarak listelemeyen işlemler reddedilir, `signMessage` aslında bir işlem olan baytları imzalamaz ve imza **klasik** olarak işaretlenir. Bkz. [Hibrit imzalama](#pqc).
+Solana onayları **talimat başına bir satır** gösterir ve QoreX'in çözebildiği yerlerde çözümler: SOL transferleri (alıcı ve lamports), SPL token transferleri, **"ALLOW SPENDING of your tokens"** (approve), **"HAND OVER control of the account"** (set authority) ve bir token hesabını kapatma - başka her şey için programla birlikte "instruction QoreX cannot read" der. Bir approve veya set-authority talimatı içeren bir istek "wants authority over your Solana tokens - read every line below" başlığını taşır. Cüzdanınızı imzalayan olarak listelemeyen işlemler reddedilir, `signMessage` aslında bir işlem olan baytları imzalamaz ve imza **klasik** olarak işaretlenir. Bkz. [Hibrit imzalama](#pqc). Uzantı 0.4.6'dan itibaren `signMessage` **yalnızca okunabilir metin** imzalar ve metnin tamamını gösterir; bkz. [Solana](/qorex/dapp-integration#solana).
 :::
 
 ## Coinler ve tokenlar {#custom-tokens}
@@ -392,15 +392,15 @@ QoreX'in kendi başlattığı her Native QOR transferi iki kez imzalanır: klasi
 
 | Mağaza | Listeleme | Güncel sürüm | Bağlantı |
 |---|---|---|---|
-| Chrome Web Store | **QoreX** | 0.4.5 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
-| Firefox Add-ons | `qorex` | 0.4.5 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
-| Mac App Store (Safari) | **QoreX Wallet**, uygulama 1.8.1 | uzantı 0.4.3 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
+| Chrome Web Store | **QoreX** | 0.4.6 | [chromewebstore.google.com](https://chromewebstore.google.com/detail/qorex/cflpnggbnnifibblifgbeobogdpfjpcg) |
+| Firefox Add-ons | `qorex` | 0.4.6 | [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/qorex/) |
+| Mac App Store (Safari) | **QoreX Wallet**, uygulama 1.8.3 | uzantı 0.4.6 | [apps.apple.com](https://apps.apple.com/us/app/qorex-wallet/id6794132220) |
 
 QoreX kaynak kodu herkese açık değildir. Mağaza listelemeleri her zaman güncel sürümü gösterir.
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
-- **EVM imzalamanın sınırları var.** Sağlayıcı `personal_sign`, `eth_signTypedData_v4` ve `eth_sendTransaction` imzalar (QoreChain'de ve site başına Ethereum'da) ve diğer imzalama yöntemlerini reddeder. QoreChain'de yalnızca MetaMask'tan içe aktarılan hesaplar gönderim yapabilir, bir EVM işlemi bir yetkilendirme penceresi gerektirir (onay o işlem için bir tane açar) ve yalnızca secp256k1 imzası taşır. Bkz. [Bir dApp'i QoreX ile entegre edin](/qorex/dapp-integration#evm).
+- **EVM imzalamanın sınırları var.** Sağlayıcı `personal_sign`, `eth_signTypedData_v4` ve `eth_sendTransaction` imzalar (QoreChain'de ve site başına Ethereum'da) ve diğer imzalama yöntemlerini reddeder. QoreChain'de yalnızca MetaMask'tan içe aktarılan hesaplar gönderim yapabilir, bir EVM işlemi bir yetkilendirme penceresi gerektirir (onay o işlem için bir tane açar) ve yalnızca secp256k1 imzası taşır. Bkz. [Bir dApp'i QoreX ile entegre edin](/qorex/dapp-integration#evm). Uzantı 0.4.6'dan itibaren `personal_sign` yalnızca okunabilir metin imzalar (bkz. [EVM dApp'leri](/qorex/dapp-integration#evm)).
 - **`window.qorex.native` Keplr tarzıdır, Keplr'in yerine geçen bir şey değildir.** `window.keplr` takma adı yoktur. `signAmino` ve `sendTx` yoktur: Amino `4200` koduyla reddedilir. `getOfflineSigner` ve `signDirect` çalışır ve sayfa getirmediğinde QoreX ML-DSA-87 katmanını ekler. `signArbitrary` ve `verifyArbitrary` (mesaj imzalama) 0.4.0'dan itibaren çalışır. Bir dApp ağı değiştiremez ve yalnızca cüzdana özgü mesajlar (anahtar yönetimi, harcama kuralları, EVM pencereleri, belirli yetkiler) her siteden reddedilir.
 - **Yalnızca mobil:** Portfolio, Q-Day Scanner, sosyal kurtarma, Legacy, oturum açma, cihaz bağlama ve bir @handle talep etme.
 - Uzantıda **Swap ekranı yok**.

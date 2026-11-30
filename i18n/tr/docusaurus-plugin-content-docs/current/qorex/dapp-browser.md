@@ -39,7 +39,7 @@ Web'deki bir bağlantı dApp tarayıcısında bir sayfa açabilir: `https://link
 - **Bağlantılar siz iptal edene kadar sürer.** 1.2.5'ten itibaren sitenin adresi bu cihazda, cüzdan başına kaydedilir. Bağlı siteleri [Paramın korunması](/qorex/security-and-recovery#protection) ekranında görün ve iptal edin. Bir bağlantı tek başına hiçbir şeyi imzalamaz: her imza yine kendi onayını gerektirir.
 - **Yerel işlemler `signAndBroadcast` üzerinden geçer:** QoreX her mesajı, ücreti ve imzalayan hesabı gösterir, ML-DSA-87 katmanını ekler ve yayınlar. Bkz. [Onay penceresinin gösterdikleri](/qorex/security-and-recovery#approvals).
 - **EVM dApp'leri** QoreChain'de `personal_sign`, typed data ve işlem isteyebilir. Onay bunları çözer ve ağın izin verdiği ölçüde işlemin bakiyenize ne yaptığını gösterir. QoreChain'in EVM lane'inde onay ayrıca işlemin ihtiyaç duyduğu kısa yetkilendirme penceresini açar ve pencerenin kabul ettiği her sözleşmeyi adıyla belirtir; bkz. [EVM erişim penceresi](/qorex/security-and-recovery#evm-window). Bu lane'de yalnızca MetaMask'tan içe aktarılan hesaplar gönderim yapabilir.
-- **Mesaj imzalama:** bir sayfa sizden bir mesaj imzalamanızı isteyebilir; önce mesajın tamamını görürsünüz.
+- **Mesaj imzalama:** bir sayfa sizden bir mesaj imzalamanızı isteyebilir; önce mesajın tamamını görürsünüz. 1.2.6'dan itibaren `personal_sign` yalnızca okunabilir metin imzalar: okunabilir metin olmayan baytlar veya tam 32 baytlık bir mesaj reddedilir (bkz. [EVM dApp'leri](/qorex/dapp-integration#evm)).
 - **Ağ:** bir sayfa ağı değiştiremez. Ağı QoreX'in içinden değiştirin (aşağıdaki ayarlara bakın); sayfa da cüzdanla aynı ağda olmalıdır.
 
 ## Q-Day Scanner
