@@ -157,7 +157,7 @@ The binary and the example config come from the [QORel repository](https://githu
 ## Limits and known issues {#limits}
 
 - **Testnet only.** Mainnet IBC is not open; do not point this flow at mainnet.
-- **You need your own QoreChain node.** There is no public gRPC endpoint.
+- **You need your own QoreChain node.** There is no public native gRPC endpoint (the REST hosts answer only gRPC-web).
 - **A new channel costs fees on both chains** and adds a client and a connection. Prefer relaying `channel-0` unless you need your own.
 - **Public Hub-side endpoints may rate-limit.** QORel keeps retrying, but for steady relaying use your own nodes.
 - **Pending until relayed.** If no relayer is running for the channel, a transfer stays pending until one is started or the packet times out.

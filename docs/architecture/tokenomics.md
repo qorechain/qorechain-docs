@@ -30,7 +30,7 @@ The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain 
 
 ## Supply and Emission Model {#supply-and-emission}
 
-QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,000 QOR** (4,500,000,000 QOR planned; 80,000,000 QOR, 1.78 %, was burned at the Token Generation Event before genesis). After genesis the protocol changes the supply through two mechanisms:
+QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,000 QOR** (4,500,000,000 QOR was the planned allocation; its 80,000,000 QOR Burn Reserve, 1.78 %, was never minted, so it was not burned on chain either). After genesis the protocol changes the supply through two mechanisms:
 
 * **Emission** — the `x/inflation` module mints a fixed amount each epoch, under a **hard cumulative cap of 590,000,000 QOR**. Minted tokens enter the fee collector and pass through the same fee split as transaction fees (see [Fee Distribution](#fee-distribution)).
 * **Burns** — the `x/burn` module permanently removes the burn share of everything in the fee collector.
@@ -56,7 +56,7 @@ QoreChain does not expose a live staking-return figure; treat any quoted percent
 
 ## x/burn — Multi-Channel Burn Engine
 
-The `x/burn` module defines **12 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet only `gas_fee` (31,626,314.61 QOR as of 23 October 2026) and, since v3.2.2, `failed_tx` (0.1355 QOR) have recorded burns; the others are defined but have recorded none. From v3.2.4 there is a thirteenth source, `staking_tier_penalty`, which records the penalty burned when a time-locked delegation is unlocked early (live on the testnet since 19 October 2026 and on mainnet since 23 October 2026; no early unlock has been recorded on mainnet yet; see [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking)).
+The `x/burn` module defines **12 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet `gas_fee` (31,626,314.61 QOR as of 23 October 2026) and, since v3.2.2, `failed_tx` (0.1355 QOR) have recorded burns. From v3.2.4 there is a thirteenth source, `staking_tier_penalty`, which records the penalty burned when a time-locked delegation is unlocked early (live on the testnet since 19 October 2026 and on mainnet since 23 October 2026); it is the third channel with recorded burns on mainnet, 588.05 QOR as of 6 December 2026. The other channels are defined but have recorded none. See [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Burn Channels
 
@@ -70,10 +70,11 @@ The `x/burn` module defines **12 burn sources** on mainnet today. Every burned t
 | 6  | `failed_tx`        | Failed transaction gas     | 10% of gas from failed transactions burned (applied by the chain since v3.2.2) |
 | 7  | `xqore_penalty`    | xQORE early exit penalties | Penalty amounts routed through burn           |
 | 8  | `auto_buyback`     | Automated buyback program  | Protocol-level automated burns                |
-| 9  | `tge`              | Token generation event     | The 80,000,000 QOR TGE burn happened before genesis (genesis supply is 4,420,000,000 QOR); this channel is reserved and records 0 |
+| 9  | `tge`              | Token generation event     | Reserved and records 0. The 80,000,000 QOR Burn Reserve of the 4,500,000,000 QOR plan was never minted: genesis created 4,420,000,000 QOR |
 | 10 | `rollup_create`    | Rollup deployment          | 1% of rollup creation stake burned            |
 | 11 | `milestone`        | Transaction-count milestones | Scheduled burns at fixed cumulative transaction counts (none triggered yet) |
 | 12 | `amm`              | AMM                        | Reserved for AMM protocol fees (none recorded) |
+| 13 | `staking_tier_penalty` | Time-locked staking    | Penalty burned on an early unlock (from v3.2.4; 588.05 QOR recorded on mainnet by 6 December 2026) |
 
 The `contract_create`, `ai_service`, `bridge_fee` and `auto_buyback` channels are inactive today: QoreChain Native upload is closed, AI service fees and the bridge are not live.
 

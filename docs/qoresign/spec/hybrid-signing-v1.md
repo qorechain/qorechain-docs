@@ -36,8 +36,10 @@ refused.
 
 The ML-DSA-87 public key must be registered for the account with
 `MsgRegisterPQCKeyV2` before hybrid transactions verify (see
-[Registration](#registration)). A transaction may instead embed the public key
-in the extension (field 3) to register it on first use.
+[Registration](#registration)). The chain never registers a key from a
+transaction: the public key carried in the extension (field 3) is informational,
+and a hybrid transaction from an account with no registered key is refused
+(`pqc` code 8) unless the transaction is the registration itself.
 
 ## The extension {#extension}
 

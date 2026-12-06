@@ -16,7 +16,7 @@ A consolidated reference for the QoreChain networks — chain identifiers, EVM c
 | **Status** | Live | Active testnet |
 | **Cosmos chain ID** | `qorechain-vladi` | `qorechain-diana` |
 | **EVM chain ID (EIP-155)** | **9801** (hex `0x2649`) | **9800** (hex `0x2648`) |
-| **Live since** | 7 June 2026 | 1 July 2026 (continuous since; no reset) |
+| **Live since** | 7 June 2026 (first public launch). The chain running today started from a new genesis on **29 June 2026, 17:03 UTC**: that is its `genesis_time` and the time of block 1, and the token generation event took place in that genesis | 1 July 2026 (continuous since; no reset) |
 | **Chain version** | v3.2.9 (applied at height 4,420,000, 26 November 2026, governance proposal 18). v3.2.8 was applied at height 4,273,000 on 18 November 2026 (proposal 17), v3.2.7 was applied at height 4,164,600 on 12 November 2026 (proposal 16), v3.2.6 at height 4,020,000 on 4 November 2026 (proposal 15), v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026 | v3.2.10 (applied at height 10,654,800, 24 November 2026, by expedited governance proposal 43; testnet only, one release ahead of mainnet). v3.2.9 was applied at height 10,424,000 on 20 November 2026 (proposal 39), v3.2.8 was applied at height 9,929,500 on 12 November 2026, v3.2.7 at height 9,594,600 on 6 November, v3.2.6 at height 8,970,638 on 27 October, v3.2.5 at 8,890,800 on 26 October and v3.2.4 at 8,337,253 on 19 October |
 | **Block time (measured average)** | about 3.1 s | about 1.3 s |
 | **Release manifest** | [download.qore.host/mainnet/latest.json](https://download.qore.host/mainnet/latest.json) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
@@ -43,8 +43,12 @@ All public endpoints are served over HTTPS.
 | Downloads (binary / genesis / snapshot) | [download.qore.host](https://download.qore.host) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |
 
 :::note
-The public mainnet SVM endpoint is **read-only**. For SVM transactions on the testnet, see [SVM on the Testnet](/developer-guide/svm-testnet-v329). For heavy or production workloads, run your own node — see [Running a Node](/developer-guide/running-a-node). There is no public gRPC endpoint and no public mainnet EVM WebSocket. On the public EVM endpoints, `eth_getLogs` accepts at most 10,000 blocks per query and `txpool_content` is disabled (a self-hosted node serves the full namespace); see [eth_ Namespace](/api-reference/json-rpc-eth_-namespace).
+The public mainnet SVM endpoint is **read-only**. For SVM transactions on the testnet, see [SVM on the Testnet](/developer-guide/svm-testnet-v329). For heavy or production workloads, run your own node; see [Running a Node](/developer-guide/running-a-node). There is no public native gRPC endpoint (the REST hosts answer gRPC-web; see [REST / gRPC Endpoints](/api-reference/rest-grpc-endpoints)) and no public mainnet EVM WebSocket. On the public EVM endpoints, `eth_getLogs` accepts at most 10,000 blocks per query and `txpool_content` is disabled (a self-hosted node serves the full namespace); see [eth_ Namespace](/api-reference/json-rpc-eth_-namespace).
 :::
+
+### History on the public consensus RPC {#rpc-history}
+
+The public consensus RPC nodes keep a bounded history, and their block and transaction index starts where the serving node last began indexing (for a node rebuilt by state sync, the state-sync height), not at block 1. `/status` reports `earliest_block_height`, and `/block` below it answers with an explicit "not available" error. `/block_search` and `/tx_search` do not: a query for heights below the index start returns `total_count` `0` with no error. An empty search result from a public RPC therefore does not prove that nothing happened at those heights. On the testnet the index currently starts several million blocks after genesis. For complete history, query an archive node you run yourself (with `pruning = "nothing"` and the transaction indexer on from genesis) or use the block explorer.
 
 :::tip
 If a script gets `403 Forbidden` from a public endpoint, set an explicit `User-Agent` header (Python's default `urllib` agent is blocked; `requests`, `curl`, Node and Go clients work as-is).

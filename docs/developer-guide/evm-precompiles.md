@@ -40,9 +40,15 @@ Because an inactive (or non-QoreChain) address returns success with no data, nev
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+`pqcKeyStatus` returns four values (`registered`, `algorithmId`, `pubkey`, `possessionProven`); decode all four. A contract that trusts a registered key as an identity should also require `possessionProven`: proof of possession is optional at registration, so without it an account can register a public key copied from someone else.
+
+**Argument order.** The precompile is `pqcVerify(bytes pubkey, bytes signature, bytes message)`. The SDK's local helper `pqcVerify(publicKey, message, signature)` from `@qorechain/sdk` takes the message second and the signature third. Do not pass arguments in the SDK order to the precompile (or the other way round): the call returns `false`. The EVM helper `pqcVerify(client, { pubkey, signature, message })` from `@qorechain/evm` takes named fields and calls the precompile in its own order.
 
 Do not send value to these addresses. They are not payable, and value sent to an inactive precompile address stays there with no way to recover it.
 

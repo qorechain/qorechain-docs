@@ -98,7 +98,7 @@ The split applies to everything that enters the fee collector, which holds trans
 
 ## Burn Channels
 
-QoreChain's burn module defines 12 burn sources. QOR burned through any of them is permanently removed from circulation. On mainnet only the gas-fee and failed-transaction channels have recorded burns so far; the others are defined but have recorded nothing. From v3.2.4 (testnet since 19 October 2026, mainnet since 23 October 2026) there is a thirteenth source, `staking_tier_penalty`, for the optional time-locked staking module.
+QoreChain's burn module defines 12 burn sources. QOR burned through any of them is permanently removed from circulation. From v3.2.4 (testnet since 19 October 2026, mainnet since 23 October 2026) there is a thirteenth source, `staking_tier_penalty`, for the optional time-locked staking module. On mainnet three channels have recorded burns: `gas_fee`, `failed_tx` and `staking_tier_penalty` (588.05 QOR of early-unlock penalties, read on 6 December 2026); the others are defined but have recorded nothing.
 
 | Channel            | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ QoreChain's burn module defines 12 burn sources. QOR burned through any of them 
 | `failed_tx`        | 10% of the gas of failed transactions; applied by the chain since v3.2.2         |
 | `xqore_penalty`    | xQORE early-exit penalties routed through burn (xQORE is not live)               |
 | `auto_buyback`     | Protocol-level automated burns (inactive)                                        |
-| `tge`              | Reserved; the TGE burn happened before genesis and this channel records nothing  |
+| `tge`              | Reserved and records nothing: the 80,000,000 QOR Burn Reserve was never minted   |
 | `rollup_create`    | 1% of the rollup creation stake is burned                                        |
 | `milestone`        | Scheduled burns at fixed cumulative transaction counts (none triggered yet)      |
 | `amm`              | Reserved for AMM protocol fees (none recorded)                                   |
+| `staking_tier_penalty` | The penalty burned when a time-locked delegation is unlocked early (from v3.2.4) |
 
 The burn module has no CLI query; read the cumulative burn per source from REST:
 
