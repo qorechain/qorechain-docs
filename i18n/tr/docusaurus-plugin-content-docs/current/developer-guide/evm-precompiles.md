@@ -40,9 +40,15 @@ Etkin olmayan (veya QoreChain'e ait olmayan) bir adres veri olmadan başarı dö
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+`pqcKeyStatus` dört değer döndürür (`registered`, `algorithmId`, `pubkey`, `possessionProven`); dördünün de kodunu çözün. Kayıtlı bir anahtara kimlik olarak güvenen bir sözleşme `possessionProven` değerini de şart koşmalıdır: sahiplik kanıtı kayıtta isteğe bağlıdır, bu yüzden o olmadan bir hesap başkasından kopyalanmış bir açık anahtarı kaydedebilir.
+
+**Argüman sırası.** Ön derleme `pqcVerify(bytes pubkey, bytes signature, bytes message)` şeklindedir. `@qorechain/sdk` içindeki SDK yerel yardımcısı `pqcVerify(publicKey, message, signature)` mesajı ikinci, imzayı üçüncü argüman olarak alır. Ön derlemeye argümanları SDK sırasıyla geçirmeyin (veya tersini yapmayın): çağrı `false` döndürür. `@qorechain/evm` içindeki EVM yardımcısı `pqcVerify(client, { pubkey, signature, message })` adlandırılmış alanlar alır ve ön derlemeyi kendi sırasıyla çağırır.
 
 Bu adreslere değer göndermeyin. Bunlar payable değildir ve etkin olmayan bir ön derleme adresine gönderilen değer orada kalır ve geri alınmasının bir yolu yoktur.
 

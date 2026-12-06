@@ -40,9 +40,15 @@ Deoarece o adresă inactivă (sau care nu aparține QoreChain) întoarce succes 
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+`pqcKeyStatus` întoarce patru valori (`registered`, `algorithmId`, `pubkey`, `possessionProven`); decodează-le pe toate patru. Un contract care are încredere într-o cheie înregistrată ca identitate ar trebui să ceară și `possessionProven`: dovada deținerii este opțională la înregistrare, deci fără ea un cont poate înregistra o cheie publică copiată de la altcineva.
+
+**Ordinea argumentelor.** Precompilatul este `pqcVerify(bytes pubkey, bytes signature, bytes message)`. Helper-ul local din SDK `pqcVerify(publicKey, message, signature)` din `@qorechain/sdk` primește mesajul al doilea și semnătura a treia. Nu transmite precompilatului argumentele în ordinea din SDK (sau invers): apelul întoarce `false`. Helper-ul EVM `pqcVerify(client, { pubkey, signature, message })` din `@qorechain/evm` primește câmpuri cu nume și apelează precompilatul în ordinea lui proprie.
 
 Nu trimite valoare către aceste adrese. Nu sunt payable, iar valoarea trimisă către o adresă de precompilat inactivă rămâne acolo, fără nicio posibilitate de recuperare.
 

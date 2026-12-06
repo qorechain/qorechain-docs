@@ -157,7 +157,7 @@ Zaman aşımından önce teslim edilmeyen bir transfer, relayer tarafından kayn
 ## Sınırlar ve bilinen sorunlar {#limits}
 
 - **Yalnızca testnet.** Mainnet IBC açık değildir; bu akışı mainnet'e yöneltmeyin.
-- **Kendi QoreChain düğümünüze ihtiyacınız var.** Genel gRPC uç noktası yoktur.
+- **Kendi QoreChain düğümünüze ihtiyacınız var.** Genel bir yerel gRPC uç noktası yoktur (REST ana makineleri yalnızca gRPC-web'e yanıt verir).
 - **Yeni bir kanal her iki zincirde ücrete mal olur** ve bir istemci ile bir bağlantı ekler. Kendi kanalınıza ihtiyacınız yoksa `channel-0` rölelemeyi tercih edin.
 - **Hub tarafı genel uç noktalar hız sınırı uygulayabilir.** QORel yeniden denemeye devam eder, ancak sürekli röle için kendi düğümlerinizi kullanın.
 - **Röleleninceye kadar beklemede.** Kanal için çalışan bir relayer yoksa, bir tane başlatılana veya paket zaman aşımına uğrayana kadar transfer beklemede kalır.

@@ -76,11 +76,11 @@ Su entrambe le reti in produzione (mainnet e testnet), il modulo FairBlock è un
 
 ## Prioritizzazione delle transazioni a 5 corsie
 
-QoreChain implementa un'architettura del mempool a 5 corsie che categorizza le transazioni per tipo e assegna a ciascuna corsia un livello di priorità e un'allocazione di spazio nel blocco.
+QoreChain definisce una configurazione a 5 corsie che classificherebbe le transazioni per tipo e assegnerebbe a ciascuna corsia un livello di priorità e un'allocazione di spazio nel blocco. **Non è attiva**: il mempool e il gestore delle proposte distribuiti non applicano alcuna corsia e non riservano spazio nel blocco per nessuna corsia, quindi le priorità e le percentuali qui sotto sono il design previsto, non il modo in cui i blocchi vengono costruiti oggi.
 
 ### Configurazione delle corsie
 
-| Corsia      |     Priorità  | Spazio nel blocco | Tipo di transazione                                          |
+| Corsia      |     Priorità  | Spazio nel blocco previsto | Tipo di transazione                                          |
 | ----------- | ------------: | ----------------: | ------------------------------------------------------------ |
 | **PQC**     | 100 (massima) |               15% | Transazioni con firme ibride post-quantistiche               |
 | **MEV**     |            90 |               20% | Transazioni crittografate con tIBE di FairBlock              |
@@ -88,7 +88,7 @@ QoreChain implementa un'architettura del mempool a 5 corsie che categorizza le t
 | **Default** |            50 |               40% | Transazioni standard                                         |
 | **Free**    |   10 (minima) |               10% | Transazioni con gas astratto e sponsorizzate                 |
 
-### Descrizione delle corsie
+### Descrizione delle corsie (design)
 
 **Corsia PQC** (Priorità 100, 15% dello spazio nel blocco)\
 Le transazioni firmate con firme crittografiche ibride post-quantistiche ricevono la priorità più alta. Ciò incentiva l'adozione della firma ibrida ML-DSA-87 delle transazioni e garantisce che le operazioni con firma ibrida non vengano mai escluse durante la congestione.

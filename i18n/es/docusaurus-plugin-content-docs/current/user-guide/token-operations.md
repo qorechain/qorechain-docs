@@ -98,7 +98,7 @@ El reparto se aplica a todo lo que entra en el fee collector, que contiene las c
 
 ## Canales de Quema
 
-El módulo de quema de QoreChain define 12 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo los canales de comisiones de gas y de transacciones fallidas han registrado quemas; los demás están definidos pero no han registrado nada. Desde v3.2.4 (testnet desde el 19 de octubre de 2026, mainnet desde el 23 de octubre de 2026) hay una decimotercera fuente, `staking_tier_penalty`, para el módulo opcional de staking con bloqueo temporal.
+El módulo de quema de QoreChain define 12 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. Desde v3.2.4 (testnet desde el 19 de octubre de 2026, mainnet desde el 23 de octubre de 2026) hay una decimotercera fuente, `staking_tier_penalty`, para el módulo opcional de staking con bloqueo temporal. En mainnet tres canales han registrado quemas: `gas_fee`, `failed_tx` y `staking_tier_penalty` (588.05 QOR de penalizaciones por desbloqueo anticipado, leído el 6 de diciembre de 2026); los demás están definidos pero no han registrado nada.
 
 | Canal              | Descripción                                                         |
 | -------------------- | ------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ El módulo de quema de QoreChain define 12 fuentes de quema. El QOR quemado a tr
 | `failed_tx`        | 10% del gas de las transacciones fallidas; la cadena lo aplica desde v3.2.2         |
 | `xqore_penalty`    | Penalizaciones de salida anticipada de xQORE canalizadas mediante quema (xQORE no está activo) |
 | `auto_buyback`     | Quemas automatizadas a nivel de protocolo (inactivo)                           |
-| `tge`              | Reservado; la quema del TGE ocurrió antes del génesis y este canal no registra nada |
+| `tge`              | Reservado y no registra nada: la Burn Reserve de 80.000.000 QOR nunca se acuñó |
 | `rollup_create`    | Se quema el 1% del stake de creación del rollup                                |
 | `milestone`        | Quemas programadas en recuentos acumulados fijos de transacciones (todavía ninguna activada) |
 | `amm`              | Reservado para comisiones de protocolo del AMM (ninguna registrada)            |
+| `staking_tier_penalty` | La penalización que se quema cuando una delegación con bloqueo temporal se desbloquea antes de tiempo (desde v3.2.4) |
 
 El módulo de quema no tiene consulta por CLI; lee la quema acumulada por fuente desde REST:
 

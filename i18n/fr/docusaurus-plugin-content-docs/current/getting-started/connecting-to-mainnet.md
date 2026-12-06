@@ -259,7 +259,7 @@ http://localhost:1317
 | Chain ID               | `qorechain-vladi`                      |
 | Chain ID EVM           | `9801` (hex `0x2649`)                  |
 | Version de chaîne      | v3.2.9 (appliquée à la hauteur 4 420 000 le 26 novembre 2026) |
-| En production depuis   | 7 juin 2026                            |
+| En production depuis   | 7 juin 2026 (premier lancement public) ; genèse de la chaîne actuelle le 29 juin 2026, 17:03 UTC (`genesis_time`, bloc 1) |
 | Temps de bloc          | environ 3,1 secondes (moyenne mesurée) |
 | Jeton                  | QOR (`uqor`, 10^6 micro-unités = 1 QOR) |
 | Prix de gaz minimum    | `0.1uqor`                              |

@@ -98,7 +98,7 @@ Comisioanele de tranzacție pe QoreChain sunt distribuite către cinci destinaț
 
 ## Canale de ardere
 
-Modulul de ardere al QoreChain definește 12 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. Pe mainnet, până acum doar canalele comisioanelor de gaz și ale tranzacțiilor eșuate au înregistrat arderi; celelalte sunt definite, dar nu au înregistrat nimic. De la v3.2.4 (testnet din 19 octombrie 2026, mainnet din 23 octombrie 2026) există o a treisprezecea sursă, `staking_tier_penalty`, pentru modulul opțional de staking cu blocare în timp.
+Modulul de ardere al QoreChain definește 12 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. De la v3.2.4 (testnet din 19 octombrie 2026, mainnet din 23 octombrie 2026) există o a treisprezecea sursă, `staking_tier_penalty`, pentru modulul opțional de staking cu blocare în timp. Pe mainnet, trei canale au înregistrat arderi: `gas_fee`, `failed_tx` și `staking_tier_penalty` (588.05 QOR din penalizări de deblocare anticipată, citiți pe 6 decembrie 2026); celelalte sunt definite, dar nu au înregistrat nimic.
 
 | Canal              | Descriere                                                                        |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ Modulul de ardere al QoreChain definește 12 surse de ardere. QOR ars prin orica
 | `failed_tx`        | 10% din gazul tranzacțiilor eșuate; aplicat de lanț începând cu v3.2.2            |
 | `xqore_penalty`    | Penalizările de ieșire anticipată xQORE direcționate prin ardere (xQORE nu este live) |
 | `auto_buyback`     | Arderi automate la nivel de protocol (inactiv)                                    |
-| `tge`              | Rezervat; arderea TGE a avut loc înainte de genesis, iar acest canal nu înregistrează nimic |
+| `tge`              | Rezervat și nu înregistrează nimic: Rezerva de ardere (Burn Reserve) de 80.000.000 QOR nu a fost niciodată emisă |
 | `rollup_create`    | 1% din stake-ul de creare a rollup-ului este ars                                  |
 | `milestone`        | Arderi programate la numere cumulative fixe de tranzacții (încă niciuna declanșată) |
 | `amm`              | Rezervat pentru comisioanele de protocol AMM (nimic înregistrat)                  |
+| `staking_tier_penalty` | Penalizarea arsă când o delegare blocată în timp este deblocată anticipat (din v3.2.4) |
 
 Modulul de ardere nu are interogare CLI; citiți arderea cumulată pe fiecare sursă din REST:
 

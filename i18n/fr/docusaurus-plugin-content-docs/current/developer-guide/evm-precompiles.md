@@ -40,9 +40,15 @@ Comme une adresse inactive (ou non QoreChain) renvoie un succès sans données, 
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+`pqcKeyStatus` renvoie quatre valeurs (`registered`, `algorithmId`, `pubkey`, `possessionProven`) ; décodez-les toutes les quatre. Un contrat qui considère une clé enregistrée comme une identité doit aussi exiger `possessionProven` : la preuve de possession est facultative à l'enregistrement, donc sans elle un compte peut enregistrer une clé publique copiée sur quelqu'un d'autre.
+
+**Ordre des arguments.** Le précompilé est `pqcVerify(bytes pubkey, bytes signature, bytes message)`. L'assistant local du SDK `pqcVerify(publicKey, message, signature)` de `@qorechain/sdk` prend le message en deuxième position et la signature en troisième. Ne passez pas au précompilé des arguments dans l'ordre du SDK (ni l'inverse) : l'appel renvoie `false`. L'assistant EVM `pqcVerify(client, { pubkey, signature, message })` de `@qorechain/evm` prend des champs nommés et appelle le précompilé dans son propre ordre.
 
 N'envoyez pas de valeur à ces adresses. Elles ne sont pas payable, et la valeur envoyée à l'adresse d'un précompilé inactif y reste sans aucun moyen de la récupérer.
 

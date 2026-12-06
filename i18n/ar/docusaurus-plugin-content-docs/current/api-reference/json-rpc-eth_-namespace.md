@@ -61,7 +61,7 @@ sidebar_position: 3
 
 | الطريقة               | المعاملات   | الوصف                              |
 | -------------------- | ------------ | ---------------------------------------- |
-| `web3_clientVersion` | لا شيء        | تُرجِع سلسلة نصّية لإصدار العميل        |
+| `web3_clientVersion` | لا شيء        | تُرجِع سلسلة نصّية لإصدار العميل. لا تحمل ثنائيات إصدارات QoreChain رقم إصدار مختومًا، لذا تُرجِع `Version dev ()` ولا تحدّد الإصدار؛ انظر [سجل الإصدارات](/appendix/version-history) لمعرفة ما تشغّله كل شبكة |
 | `web3_sha3`          | `data` (hex) | تُرجِع تجزئة Keccak-256 للمُدخَل |
 
 ## طرق txpool_
@@ -108,12 +108,17 @@ gas-cap = 25000000
 # EVM execution timeout
 evm-timeout = "5s"
 
-# Transaction fee cap (in QOR)
+# Transaction fee cap (in QOR). Applied only to eth_resend: eth_sendRawTransaction
+# does not check it, so it does not protect a signed raw transaction
 txfee-cap = 1
 
 # Maximum open WebSocket connections
 max-open-connections = 0
 ```
+
+## الغاز المحتسَب لمعاملة EVM {#gas-charged}
+
+تُحتسَب على معاملة EVM رسوم `max(gas used, 0.5 x gas limit)`: قيمة `min_gas_multiplier` في سوق الرسوم هي **0.5** على الشبكتين (اقرأها عبر `GET /cosmos/evm/feemarket/v1/params`؛ أما المسار `/cosmos/feemarket/v1/params` فغير موجود). يُرجِع `eth_estimateGas` الغاز الذي يستهلكه الاستدعاء من دون هذا الحد الأدنى، لذا فإن حد غاز أعلى بكثير من التقدير يُحتسَب عليه نصف الحد. استخدم التقدير مع هامش صغير حدًّا للغاز.
 
 ## حدود نقاط النهاية العامة {#public-limits}
 

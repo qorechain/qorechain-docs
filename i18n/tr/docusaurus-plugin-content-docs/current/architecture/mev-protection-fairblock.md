@@ -76,11 +76,11 @@ Her iki canlı ağda da (mainnet ve testnet) FairBlock modülü bir **taslak (st
 
 ## 5 Şeritli İşlem Önceliklendirmesi
 
-QoreChain, işlemleri türe göre sınıflandıran ve her şeride bir öncelik düzeyi ile blok alanı tahsisi atayan 5 şeritli bir mempool mimarisi uygular.
+QoreChain, işlemleri türe göre sınıflandıracak ve her şeride bir öncelik düzeyi ile blok alanı tahsisi atayacak 5 şeritli bir yapılandırma tanımlar. Bu yapılandırma **etkin değildir**: dağıtılan mempool ve blok önerisi işleyicisi hiçbir şerit uygulamaz ve hiçbir şerit için blok alanı ayırmaz; bu yüzden aşağıdaki öncelikler ve yüzdeler bugün blokların nasıl oluşturulduğunu değil, planlanan tasarımı gösterir.
 
 ### Şerit Yapılandırması
 
-| Şerit       |       Öncelik | Blok Alanı  | İşlem Türü                                       |
+| Şerit       |       Öncelik | Planlanan Blok Alanı | İşlem Türü                                       |
 | ----------- | ------------: | ----------: | ------------------------------------------------ |
 | **PQC**     | 100 (en yüksek) |       %15 | Kuantum sonrası hibrit imzalı işlemler           |
 | **MEV**     |            90 |         %20 | FairBlock tIBE ile şifrelenmiş işlemler          |
@@ -88,7 +88,7 @@ QoreChain, işlemleri türe göre sınıflandıran ve her şeride bir öncelik d
 | **Default** |            50 |         %40 | Standart işlemler                                |
 | **Free**    |   10 (en düşük) |       %10 | Gaz soyutlamalı ve sponsorlu işlemler            |
 
-### Şerit Açıklamaları
+### Şerit Açıklamaları (tasarım)
 
 **PQC Şeridi** (Öncelik 100, %15 blok alanı)\
 Hibrit kuantum sonrası kriptografik imzalarla imzalanan işlemler en yüksek önceliği alır. Bu, hibrit ML-DSA-87 işlem imzalamanın benimsenmesini teşvik eder ve hibrit imzalı işlemlerin tıkanıklık sırasında asla sıkışıp kalmamasını sağlar.

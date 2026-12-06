@@ -36,8 +36,10 @@ refuzată.
 
 Cheia publică ML-DSA-87 trebuie înregistrată pentru cont cu
 `MsgRegisterPQCKeyV2` înainte ca tranzacțiile hibride să se verifice (vezi
-[Înregistrare](#registration)). În schimb, o tranzacție poate include cheia
-publică în extensie (câmpul 3) pentru a o înregistra la prima utilizare.
+[Înregistrare](#registration)). Lanțul nu înregistrează niciodată o cheie dintr-o
+tranzacție: cheia publică purtată în extensie (câmpul 3) este informativă, iar o
+tranzacție hibridă de la un cont fără cheie înregistrată este refuzată
+(`pqc` codul 8), cu excepția cazului în care tranzacția este chiar înregistrarea.
 
 ## Extensia {#extension}
 

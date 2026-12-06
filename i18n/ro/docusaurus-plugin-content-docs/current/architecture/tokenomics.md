@@ -30,7 +30,7 @@ Cifrele de pe această pagină descriu **mainnet-ul** (`qorechain-vladi`, EVM ch
 
 ## Modelul de ofertă și emisie {#supply-and-emission}
 
-QoreChain are o **cale de ofertă finită, plafonată**. Oferta la genesis a fost de **4.420.000.000 QOR** (4.500.000.000 QOR planificați; 80.000.000 QOR, 1,78 %, au fost arși la Token Generation Event înainte de genesis). După genesis, protocolul modifică oferta prin două mecanisme:
+QoreChain are o **cale de ofertă finită, plafonată**. Oferta la genesis a fost de **4.420.000.000 QOR** (4.500.000.000 QOR era alocarea planificată; Rezerva de ardere (Burn Reserve) de 80.000.000 QOR din aceasta, 1,78 %, nu a fost niciodată emisă, deci nici nu a fost arsă pe lanț). După genesis, protocolul modifică oferta prin două mecanisme:
 
 * **Emisia** — modulul `x/inflation` emite o sumă fixă la fiecare epocă, sub un **plafon cumulativ dur de 590.000.000 QOR**. Tokenurile emise intră în colectorul de taxe și trec prin aceeași împărțire ca taxele de tranzacție (vezi [Distribuția taxelor](#fee-distribution)).
 * **Arderile** — modulul `x/burn` elimină permanent cota de ardere din tot ce se află în colectorul de taxe.
@@ -56,7 +56,7 @@ QoreChain nu expune o cifră live a randamentului de staking; tratează orice pr
 
 ## x/burn — Motor de ardere pe mai multe canale
 
-Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare token ars este eliminat permanent din ofertă. Pe mainnet, doar `gas_fee` (31.626.314,61 QOR la 23 octombrie 2026) și, din v3.2.2, `failed_tx` (0,1355 QOR) au arderi înregistrate; celelalte sunt definite, dar nu au înregistrat nimic. Începând cu v3.2.4 există o a treisprezecea sursă, `staking_tier_penalty`, care înregistrează penalizarea arsă atunci când o delegare blocată în timp este deblocată anticipat (activă pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; pe mainnet nu a fost înregistrată încă nicio deblocare anticipată; vezi [Staking și delegare](/user-guide/staking-and-delegation#time-locked-staking)).
+Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare token ars este eliminat permanent din ofertă. Pe mainnet, `gas_fee` (31.626.314,61 QOR la 23 octombrie 2026) și, din v3.2.2, `failed_tx` (0,1355 QOR) au arderi înregistrate. Începând cu v3.2.4 există o a treisprezecea sursă, `staking_tier_penalty`, care înregistrează penalizarea arsă atunci când o delegare blocată în timp este deblocată anticipat (activă pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026); este al treilea canal cu arderi înregistrate pe mainnet, 588.05 QOR la 6 decembrie 2026. Celelalte canale sunt definite, dar nu au înregistrat nimic. Vezi [Staking și delegare](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Canale de ardere
 
@@ -70,10 +70,11 @@ Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare t
 | 6  | `failed_tx`        | Gas din tranzacții eșuate     | 10% din gasul tranzacțiilor eșuate este ars (aplicat de lanț din v3.2.2)    |
 | 7  | `xqore_penalty`    | Penalități de ieșire timpurie xQORE | Sumele de penalitate dirijate prin ardere           |
 | 8  | `auto_buyback`     | Program automat de răscumpărare  | Arderi automate la nivel de protocol               |
-| 9  | `tge`              | Token generation event     | Arderea TGE de 80.000.000 QOR a avut loc înainte de genesis (oferta la genesis este de 4.420.000.000 QOR); acest canal este rezervat și înregistrează 0       |
+| 9  | `tge`              | Token generation event     | Rezervat și înregistrează 0. Rezerva de ardere (Burn Reserve) de 80.000.000 QOR din planul de 4.500.000.000 QOR nu a fost niciodată emisă: genesis-ul a creat 4.420.000.000 QOR |
 | 10 | `rollup_create`    | Implementare de rollup          | 1% din stake-ul de creare a rollup-ului ars            |
 | 11 | `milestone`        | Praguri de număr de tranzacții | Arderi programate la numere cumulative fixe de tranzacții (niciuna declanșată încă) |
 | 12 | `amm`              | AMM                        | Rezervat pentru taxele de protocol AMM (nimic înregistrat) |
+| 13 | `staking_tier_penalty` | Staking blocat în timp | Penalizarea arsă la o deblocare anticipată (din v3.2.4; 588.05 QOR înregistrați pe mainnet până la 6 decembrie 2026) |
 
 Canalele `contract_create`, `ai_service`, `bridge_fee` și `auto_buyback` sunt inactive astăzi: încărcarea QoreChain Native este închisă, iar taxele serviciilor AI și bridge-ul nu sunt live.
 

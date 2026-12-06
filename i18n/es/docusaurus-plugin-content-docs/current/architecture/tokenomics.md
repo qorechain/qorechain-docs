@@ -30,7 +30,7 @@ Las cifras de esta página describen la **mainnet** (`qorechain-vladi`, EVM chai
 
 ## Modelo de suministro y emisión {#supply-and-emission}
 
-QoreChain tiene una **trayectoria de suministro finita y con tope**. El suministro de génesis fue de **4.420.000.000 QOR** (estaban previstos 4.500.000.000 QOR; 80.000.000 QOR, el 1,78 %, se quemaron en el Token Generation Event antes del génesis). Después del génesis el protocolo modifica el suministro mediante dos mecanismos:
+QoreChain tiene una **trayectoria de suministro finita y con tope**. El suministro de génesis fue de **4.420.000.000 QOR** (4.500.000.000 QOR era la asignación prevista; su Burn Reserve de 80.000.000 QOR, el 1,78 %, nunca se acuñó, así que tampoco se quemó en cadena). Después del génesis el protocolo modifica el suministro mediante dos mecanismos:
 
 * **Emisión** — el módulo `x/inflation` acuña una cantidad fija en cada época, bajo un **límite acumulado estricto de 590.000.000 QOR**. Los tokens acuñados entran en el colector de tarifas y pasan por el mismo reparto que las tarifas de transacción (consulta [Distribución de tarifas](#fee-distribution)).
 * **Quemas** — el módulo `x/burn` elimina de forma permanente la parte de quema de todo lo que hay en el colector de tarifas.
@@ -56,7 +56,7 @@ QoreChain no expone una cifra de retorno de staking en vivo; trata cualquier por
 
 ## x/burn — Motor de quema multicanal
 
-El módulo `x/burn` define hoy **12 orígenes de quema** en la mainnet. Cada token quemado se elimina permanentemente del suministro. En la mainnet solo `gas_fee` (31.626.314,61 QOR a 23 de octubre de 2026) y, desde v3.2.2, `failed_tx` (0,1355 QOR) tienen quemas registradas; los demás están definidos pero no han registrado ninguna. Desde v3.2.4 hay un decimotercer origen, `staking_tier_penalty`, que registra la penalización quemada cuando una delegación con bloqueo temporal se desbloquea anticipadamente (en vivo en la testnet desde el 19 de octubre de 2026 y en la mainnet desde el 23 de octubre de 2026; todavía no se ha registrado ningún desbloqueo anticipado en la mainnet; consulta [Staking y delegación](/user-guide/staking-and-delegation#time-locked-staking)).
+El módulo `x/burn` define hoy **12 orígenes de quema** en la mainnet. Cada token quemado se elimina permanentemente del suministro. En la mainnet `gas_fee` (31.626.314,61 QOR a 23 de octubre de 2026) y, desde v3.2.2, `failed_tx` (0,1355 QOR) tienen quemas registradas. Desde v3.2.4 hay un decimotercer origen, `staking_tier_penalty`, que registra la penalización quemada cuando una delegación con bloqueo temporal se desbloquea anticipadamente (en vivo en la testnet desde el 19 de octubre de 2026 y en la mainnet desde el 23 de octubre de 2026); es el tercer canal con quemas registradas en la mainnet, 588.05 QOR a 6 de diciembre de 2026. Los demás canales están definidos pero no han registrado ninguna. Consulta [Staking y delegación](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Canales de quema
 
@@ -70,10 +70,11 @@ El módulo `x/burn` define hoy **12 orígenes de quema** en la mainnet. Cada tok
 | 6  | `failed_tx`        | Gas de transacciones fallidas | Se quema el 10% del gas de transacciones fallidas (aplicado por la cadena desde v3.2.2) |
 | 7  | `xqore_penalty`    | Penalizaciones por salida anticipada de xQORE | Los montos de penalización se enrutan a través de la quema |
 | 8  | `auto_buyback`     | Programa de recompra automatizado | Quemas automatizadas a nivel de protocolo |
-| 9  | `tge`              | Token generation event     | La quema de 80.000.000 QOR del TGE ocurrió antes del génesis (el suministro de génesis es de 4.420.000.000 QOR); este canal está reservado y registra 0 |
+| 9  | `tge`              | Token generation event     | Reservado y registra 0. La Burn Reserve de 80.000.000 QOR del plan de 4.500.000.000 QOR nunca se acuñó: el génesis creó 4.420.000.000 QOR |
 | 10 | `rollup_create`    | Despliegue de rollup       | Se quema el 1% del stake de creación del rollup |
 | 11 | `milestone`        | Hitos de recuento de transacciones | Quemas programadas en recuentos acumulados fijos de transacciones (ninguna activada todavía) |
 | 12 | `amm`              | AMM                        | Reservado para las tarifas de protocolo del AMM (ninguna registrada) |
+| 13 | `staking_tier_penalty` | Staking con bloqueo temporal | Penalización quemada en un desbloqueo anticipado (desde v3.2.4; 588.05 QOR registrados en la mainnet hasta el 6 de diciembre de 2026) |
 
 Los canales `contract_create`, `ai_service`, `bridge_fee` y `auto_buyback` están inactivos hoy: la carga de QoreChain Native está cerrada, y las tarifas de servicios de IA y el bridge no están en vivo.
 

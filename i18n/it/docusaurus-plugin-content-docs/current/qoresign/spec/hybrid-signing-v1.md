@@ -36,8 +36,10 @@ registrano o mantengono la chiave ML-DSA-87 dell'account, una transazione che ne
 
 La chiave pubblica ML-DSA-87 deve essere registrata per l'account con
 `MsgRegisterPQCKeyV2` prima che le transazioni ibride si verifichino (vedi
-[Registrazione](#registration)). In alternativa, una transazione può incorporare
-la chiave pubblica nell'estensione (campo 3) per registrarla al primo utilizzo.
+[Registrazione](#registration)). La chain non registra mai una chiave a partire da
+una transazione: la chiave pubblica contenuta nell'estensione (campo 3) è informativa,
+e una transazione ibrida da un account senza chiave registrata viene rifiutata
+(`pqc` codice 8), a meno che la transazione non sia la registrazione stessa.
 
 ## L'estensione {#extension}
 

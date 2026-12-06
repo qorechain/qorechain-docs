@@ -61,7 +61,7 @@ L'interface JSON-RPC EVM est servie par le mainnet **`qorechain-vladi`** (chain 
 
 | Méthode               | Paramètres   | Description                              |
 | -------------------- | ------------ | ---------------------------------------- |
-| `web3_clientVersion` | aucun         | Renvoie la chaîne de version du client        |
+| `web3_clientVersion` | aucun         | Renvoie la chaîne de version du client. Les binaires de version de QoreChain ne portent pas de numéro de version intégré : la méthode renvoie donc `Version dev ()` et n'identifie pas la version ; voir [Historique des versions](/appendix/version-history) pour ce qu'exécute chaque réseau |
 | `web3_sha3`          | `data` (hex) | Renvoie le hachage Keccak-256 de l'entrée |
 
 ## Méthodes txpool_
@@ -108,12 +108,17 @@ gas-cap = 25000000
 # EVM execution timeout
 evm-timeout = "5s"
 
-# Transaction fee cap (in QOR)
+# Transaction fee cap (in QOR). Applied only to eth_resend: eth_sendRawTransaction
+# does not check it, so it does not protect a signed raw transaction
 txfee-cap = 1
 
 # Maximum open WebSocket connections
 max-open-connections = 0
 ```
+
+## Gas facturé pour une transaction EVM {#gas-charged}
+
+Une transaction EVM est facturée pour `max(gas used, 0.5 x gas limit)` : le `min_gas_multiplier` du marché des frais vaut **0,5** sur les deux réseaux (lisez-le sur `GET /cosmos/evm/feemarket/v1/params` ; la route `/cosmos/feemarket/v1/params` n'existe pas). `eth_estimateGas` renvoie le gas utilisé par l'appel, sans ce plancher, de sorte qu'une limite de gas très supérieure à l'estimation est facturée pour la moitié de la limite. Utilisez comme limite de gas l'estimation plus une petite marge.
 
 ## Limites des points de terminaison publics {#public-limits}
 

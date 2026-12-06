@@ -36,9 +36,11 @@ eine Transaktion ohne sie abgelehnt.
 
 Der ML-DSA-87-Public-Key muss mit `MsgRegisterPQCKeyV2` für das Konto registriert
 sein, bevor sich hybride Transaktionen verifizieren lassen (siehe
-[Registrierung](#registration)). Eine Transaktion kann den Public Key stattdessen
-in der Erweiterung (Feld 3) einbetten, um ihn bei der ersten Verwendung zu
-registrieren.
+[Registrierung](#registration)). Die Chain registriert niemals einen Schlüssel aus
+einer Transaktion: Der in der Erweiterung (Feld 3) mitgeführte Public Key ist rein
+informativ, und eine hybride Transaktion von einem Konto ohne registrierten
+Schlüssel wird abgelehnt (`pqc`-Code 8), es sei denn, die Transaktion ist die
+Registrierung selbst.
 
 ## Die Erweiterung {#extension}
 

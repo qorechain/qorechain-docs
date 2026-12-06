@@ -83,7 +83,7 @@ That is the pre-send check doing its job. The log line names the missing piece: 
 Two processes are signing with the same relayer key. Run one relayer per key; this includes a systemd service plus a container, and a second Kubernetes pod.
 
 **I see `429 Too Many Requests` in the logs.**
-The endpoint is rate-limiting, usually a public one after a restart. QORel treats it as retryable and keeps its packet workers running, retrying at every clear interval. For steady relaying use your own nodes or a paid endpoint. The QoreChain testnet has no public gRPC endpoint, so the QoreChain side needs your own node anyway.
+The endpoint is rate-limiting, usually a public one after a restart. QORel treats it as retryable and keeps its packet workers running, retrying at every clear interval. For steady relaying use your own nodes or a paid endpoint. The QoreChain testnet has no public native gRPC endpoint, so the QoreChain side needs your own node anyway.
 
 **Fees or out-of-gas errors on QoreChain.**
 The fee is gas limit times price, with no refund, and the floor is 0.1 uqor per gas. Check `gas_price`, that `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` is set, and the account balance (`qorel keys balance --chain qorechain-diana`).

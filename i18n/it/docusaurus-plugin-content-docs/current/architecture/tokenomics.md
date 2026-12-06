@@ -30,7 +30,7 @@ Le cifre riportate in questa pagina descrivono la **mainnet** (`qorechain-vladi`
 
 ## Modello di offerta ed emissione {#supply-and-emission}
 
-QoreChain ha un **percorso di offerta finito e con tetto massimo**. L'offerta di genesi era di **4.420.000.000 QOR** (4.500.000.000 QOR previsti; 80.000.000 QOR, l'1,78%, sono stati bruciati al Token Generation Event prima della genesi). Dopo la genesi il protocollo modifica l'offerta attraverso due meccanismi:
+QoreChain ha un **percorso di offerta finito e con tetto massimo**. L'offerta di genesi era di **4.420.000.000 QOR** (4.500.000.000 QOR erano l'allocazione prevista; la sua Burn Reserve di 80.000.000 QOR, l'1,78%, non è mai stata coniata, quindi non è stata nemmeno bruciata on chain). Dopo la genesi il protocollo modifica l'offerta attraverso due meccanismi:
 
 * **Emissione** — il modulo `x/inflation` conia un importo fisso a ogni epoca, sotto un **tetto cumulativo rigido di 590.000.000 QOR**. I token coniati entrano nel fee collector e attraversano la stessa ripartizione delle commissioni di transazione (vedi [Distribuzione delle commissioni](#fee-distribution)).
 * **Burn** — il modulo `x/burn` rimuove definitivamente la quota di burn di tutto ciò che si trova nel fee collector.
@@ -56,7 +56,7 @@ QoreChain non espone una cifra di rendimento dello staking in tempo reale; consi
 
 ## x/burn — Motore di burn multi-canale
 
-Il modulo `x/burn` definisce **12 sorgenti di burn** sulla mainnet oggi. Ogni token bruciato viene rimosso definitivamente dall'offerta. Sulla mainnet solo `gas_fee` (31.626.314,61 QOR al 23 ottobre 2026) e, dalla v3.2.2, `failed_tx` (0,1355 QOR) hanno registrato burn; gli altri sono definiti ma non ne hanno registrati. Dalla v3.2.4 c'è una tredicesima sorgente, `staking_tier_penalty`, che registra la penale bruciata quando una delega con blocco temporale viene sbloccata in anticipo (attiva sulla testnet dal 19 ottobre 2026 e sulla mainnet dal 23 ottobre 2026; sulla mainnet non è stato ancora registrato alcuno sblocco anticipato; vedi [Staking e delega](/user-guide/staking-and-delegation#time-locked-staking)).
+Il modulo `x/burn` definisce **12 sorgenti di burn** sulla mainnet oggi. Ogni token bruciato viene rimosso definitivamente dall'offerta. Sulla mainnet `gas_fee` (31.626.314,61 QOR al 23 ottobre 2026) e, dalla v3.2.2, `failed_tx` (0,1355 QOR) hanno registrato burn. Dalla v3.2.4 c'è una tredicesima sorgente, `staking_tier_penalty`, che registra la penale bruciata quando una delega con blocco temporale viene sbloccata in anticipo (attiva sulla testnet dal 19 ottobre 2026 e sulla mainnet dal 23 ottobre 2026); è il terzo canale con burn registrati sulla mainnet, 588.05 QOR al 6 dicembre 2026. Gli altri canali sono definiti ma non ne hanno registrati. Vedi [Staking e delega](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Canali di burn
 
@@ -70,10 +70,11 @@ Il modulo `x/burn` definisce **12 sorgenti di burn** sulla mainnet oggi. Ogni to
 | 6  | `failed_tx`        | Gas delle transazioni fallite     | Il 10% del gas delle transazioni fallite viene bruciato (applicato dalla chain dalla v3.2.2)    |
 | 7  | `xqore_penalty`    | Penali di uscita anticipata xQORE | Importi delle penali instradati al burn           |
 | 8  | `auto_buyback`     | Programma di buyback automatizzato  | Burn automatizzati a livello di protocollo |
-| 9  | `tge`              | Token generation event     | Il burn TGE di 80.000.000 QOR è avvenuto prima della genesi (l'offerta di genesi è 4.420.000.000 QOR); questo canale è riservato e registra 0       |
+| 9  | `tge`              | Token generation event     | Riservato e registra 0. La Burn Reserve di 80.000.000 QOR del piano da 4.500.000.000 QOR non è mai stata coniata: la genesi ha creato 4.420.000.000 QOR |
 | 10 | `rollup_create`    | Distribuzione di rollup          | Il 1% dello stake di creazione del rollup viene bruciato            |
 | 11 | `milestone`        | Traguardi del numero di transazioni | Burn programmati a numeri cumulativi di transazioni prefissati (nessuno ancora attivato) |
 | 12 | `amm`              | AMM                        | Riservato alle commissioni di protocollo dell'AMM (nessuna registrata) |
+| 13 | `staking_tier_penalty` | Staking con blocco temporale | Penale bruciata a uno sblocco anticipato (dalla v3.2.4; 588.05 QOR registrati sulla mainnet al 6 dicembre 2026) |
 
 I canali `contract_create`, `ai_service`, `bridge_fee` e `auto_buyback` sono oggi inattivi: il caricamento di QoreChain Native è chiuso, e le commissioni del servizio AI e il bridge non sono attivi.
 

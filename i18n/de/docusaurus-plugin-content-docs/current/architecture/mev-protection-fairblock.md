@@ -76,11 +76,11 @@ In beiden aktiven Netzwerken (Mainnet und Testnet) ist das FairBlock-Modul eine 
 
 ## 5-Lane-Transaktionspriorisierung
 
-QoreChain implementiert eine 5-Lane-Mempool-Architektur, die Transaktionen nach Typ kategorisiert und jeder Lane eine Prioritätsstufe sowie einen Blockraum-Anteil zuweist.
+QoreChain definiert eine 5-Lane-Konfiguration, die Transaktionen nach Typ kategorisieren und jeder Lane eine Prioritätsstufe sowie einen Blockraum-Anteil zuweisen würde. Sie ist **nicht aktiv**: Der ausgelieferte Mempool und der Proposal-Handler wenden keine Lanes an und reservieren für keine Lane Blockraum; die Prioritäten und Prozentsätze unten sind daher das geplante Design, nicht die Art, wie Blöcke heute gebaut werden.
 
 ### Lane-Konfiguration
 
-| Lane        |      Priorität | Blockraum | Transaktionstyp                                 |
+| Lane        |      Priorität | Geplanter Blockraum | Transaktionstyp                                 |
 | ----------- | ------------: | ----------: | ------------------------------------------------ |
 | **PQC**     | 100 (höchste) |         15% | Transaktionen mit Post-Quantum-Hybridsignaturen |
 | **MEV**     |            90 |         20% | FairBlock-tIBE-verschlüsselte Transaktionen            |
@@ -88,7 +88,7 @@ QoreChain implementiert eine 5-Lane-Mempool-Architektur, die Transaktionen nach 
 | **Default** |            50 |         40% | Standardtransaktionen                            |
 | **Free**    |   10 (niedrigste) |         10% | Gas-abstrahierte und gesponserte Transaktionen        |
 
-### Lane-Beschreibungen
+### Lane-Beschreibungen (Design)
 
 **PQC-Lane** (Priorität 100, 15% Blockraum)\
 Transaktionen, die mit hybriden Post-Quantum-Kryptografiesignaturen signiert sind, erhalten die höchste Priorität. Dies fördert die Einführung der hybriden ML-DSA-87-Transaktionssignierung und stellt sicher, dass hybrid signierte Operationen bei Überlastung niemals verdrängt werden.

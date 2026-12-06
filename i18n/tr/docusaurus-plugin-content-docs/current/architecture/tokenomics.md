@@ -30,7 +30,7 @@ Bu sayfadaki rakamlar, 7 Haziran 2026'dan bu yana canlı olan, 26 Kasım 2026'da
 
 ## Arz ve Emisyon Modeli {#supply-and-emission}
 
-QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.420.000.000 QOR**'du (4.500.000.000 QOR planlanmıştı; 80.000.000 QOR, %1,78, genesis'ten önce Token Üretim Etkinliği'nde yakıldı). Genesis'ten sonra protokol arzı iki mekanizmayla değiştirir:
+QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.420.000.000 QOR**'du (4.500.000.000 QOR planlanan tahsisti; bunun 80.000.000 QOR'luk Yakım Rezervi (Burn Reserve), %1,78, hiç basılmadı, dolayısıyla zincir üzerinde yakılmadı da). Genesis'ten sonra protokol arzı iki mekanizmayla değiştirir:
 
 * **Emisyon** — `x/inflation` modülü, **590.000.000 QOR'luk sabit kümülatif üst sınır** altında her epoch'ta sabit bir miktar basar. Basılan token'lar ücret toplayıcıya girer ve işlem ücretleriyle aynı ücret bölüşümünden geçer (bkz. [Ücret Dağılımı](#fee-distribution)).
 * **Yakmalar** — `x/burn` modülü, ücret toplayıcıdaki her şeyin yakma payını kalıcı olarak kaldırır.
@@ -56,7 +56,7 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 
 ## x/burn — Çok Kanallı Yakma Motoru
 
-`x/burn` modülü bugün mainnet'te **12 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te yalnızca `gas_fee` (23 Ekim 2026 itibarıyla 31.626.314,61 QOR) ve v3.2.2'den beri `failed_tx` (0,1355 QOR) için kayıtlı yakma vardır; diğerleri tanımlıdır ancak kayıtlı yakma yoktur. v3.2.4'ten itibaren on üçüncü bir kaynak olan `staking_tier_penalty` vardır; zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (testnet'te 19 Ekim 2026'dan beri ve mainnet'te 23 Ekim 2026'dan beri canlı; mainnet'te henüz erken açma kaydedilmedi; bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking)).
+`x/burn` modülü bugün mainnet'te **12 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te `gas_fee` (23 Ekim 2026 itibarıyla 31.626.314,61 QOR) ve v3.2.2'den beri `failed_tx` (0,1355 QOR) için kayıtlı yakma vardır. v3.2.4'ten itibaren on üçüncü bir kaynak olan `staking_tier_penalty` vardır; zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (testnet'te 19 Ekim 2026'dan beri ve mainnet'te 23 Ekim 2026'dan beri canlı). Bu, mainnet'te kayıtlı yakması olan üçüncü kanaldır: 6 Aralık 2026 itibarıyla 588.05 QOR. Diğer kanallar tanımlıdır ancak kayıtlı yakma yoktur. Bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Yakma Kanalları
 
@@ -70,10 +70,11 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 | 6  | `failed_tx`         | Başarısız işlem gası            | Başarısız işlemlerden gelen gas'ın %10'u yakılır (zincir tarafından v3.2.2'den itibaren uygulanır) |
 | 7  | `xqore_penalty`     | xQORE erken çıkış cezaları      | Ceza tutarları yakma sürecinden geçirilir       |
 | 8  | `auto_buyback`      | Otomatik geri alım programı     | Protokol düzeyinde otomatik yakmalar            |
-| 9  | `tge`               | Token üretim etkinliği          | 80.000.000 QOR'luk TGE yakması genesis'ten önce gerçekleşti (genesis arzı 4.420.000.000 QOR'dur); bu kanal ayrılmıştır ve 0 kaydeder |
+| 9  | `tge`               | Token üretim etkinliği          | Ayrılmıştır ve 0 kaydeder. 4.500.000.000 QOR'luk planın 80.000.000 QOR'luk Yakım Rezervi (Burn Reserve) hiç basılmadı: genesis 4.420.000.000 QOR oluşturdu |
 | 10 | `rollup_create`     | Rollup dağıtımı                 | Rollup oluşturma stake'inin %1'i yakılır        |
 | 11 | `milestone`         | İşlem sayısı kilometre taşları  | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz tetiklenen yok) |
 | 12 | `amm`               | AMM                             | AMM protokol ücretleri için ayrılmıştır (kayıt yok) |
+| 13 | `staking_tier_penalty` | Zaman kilitli staking        | Erken açmada yakılan ceza (v3.2.4'ten itibaren; 6 Aralık 2026'ya kadar mainnet'te 588.05 QOR kaydedildi) |
 
 `contract_create`, `ai_service`, `bridge_fee` ve `auto_buyback` kanalları bugün etkin değildir: QoreChain Native yüklemesi kapalıdır, AI hizmet ücretleri ve köprü canlı değildir.
 

@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-Abre `~/.hermes/config.toml` y sustituye los marcadores de posición del nodo de QoreChain (`YOUR-QORECHAIN-NODE`) por las direcciones RPC, gRPC y WebSocket de un nodo de testnet que ejecutes tú. QoreChain no tiene un endpoint gRPC público, así que necesitas tu propio nodo; consulta [Ejecutar un nodo](/developer-guide/running-a-node) y [Conectarse a la testnet](/getting-started/connecting-to-testnet). Cada ajuste se explica en [Configuración](/qorel/configuration).
+Abre `~/.hermes/config.toml` y sustituye los marcadores de posición del nodo de QoreChain (`YOUR-QORECHAIN-NODE`) por las direcciones RPC, gRPC y WebSocket de un nodo de testnet que ejecutes tú. QoreChain no tiene un endpoint gRPC nativo público, así que necesitas tu propio nodo; consulta [Ejecutar un nodo](/developer-guide/running-a-node) y [Conectarse a la testnet](/getting-started/connecting-to-testnet). Cada ajuste se explica en [Configuración](/qorel/configuration).
 
 La configuración de ejemplo tiene dos cadenas: `qorechain-diana` con `signing = 'qorechain-hybrid'`, y `provider` con la firma estándar por defecto. Limita el relé a `transfer/channel-0` en QoreChain y a `transfer/channel-600` en la testnet de Hub.
 
@@ -157,7 +157,7 @@ El binario y la configuración de ejemplo proceden del [repositorio de QORel](ht
 ## Límites y problemas conocidos {#limits}
 
 - **Solo testnet.** El IBC de mainnet no está abierto; no apuntes este flujo a mainnet.
-- **Necesitas tu propio nodo de QoreChain.** No hay un endpoint gRPC público.
+- **Necesitas tu propio nodo de QoreChain.** No hay un endpoint gRPC nativo público (los hosts REST solo responden a gRPC-web).
 - **Un canal nuevo cuesta comisiones en ambas cadenas** y añade un cliente y una conexión. Prefiere retransmitir `channel-0` salvo que necesites uno propio.
 - **Los endpoints públicos del lado de Hub pueden limitar las peticiones.** QORel sigue reintentando, pero para un relé estable usa tus propios nodos.
 - **Pendiente hasta que se retransmite.** Si no hay un relayer en marcha para el canal, una transferencia queda pendiente hasta que se arranque uno o el paquete caduque.

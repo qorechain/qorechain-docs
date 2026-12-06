@@ -160,6 +160,8 @@ Cheia privată recuperată este scrisă ca hex necriptat (mod 0600) în `<home>/
 
 Rotația este **semnată dublu**: atât cheia veche, cât și cea nouă semnează mesajul cu separare de domeniu `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Replay-ul este structural imposibil — odată rotită, cheia veche nu mai corespunde cheii înregistrate, deci același mesaj nu se poate reaplica. Rotația este o operațiune **exclusiv pentru cheia rădăcină** (niciodată delegabilă unui [authenticator](/developer-guide/account-abstraction#authenticators)), iar tranzacția în sine este în continuare semnată hibrid cu cheia *veche*, dovedind proprietatea curentă.
 
+O rotație eșuată raportează codurile de eroare pe care le are în comun cu migrarea de algoritm: `pqc` codul **18** (`PQC key migration failed`) când cheia veche nu este cea înregistrată sau cheia nouă este egală cu cheia curentă, și codul **17** (`dual signature verification failed`) când oricare dintre semnături nu se verifică. O rotație reușită este numărată în statisticile de migrare a cheilor ale modulului.
+
 CLI într-un singur pas (mnemonicul pe stdin; recuperează cheia veche, derivă sau generează cheia nouă, semnează dublu, difuzează):
 
 ```bash

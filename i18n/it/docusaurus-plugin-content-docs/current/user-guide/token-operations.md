@@ -98,7 +98,7 @@ La ripartizione si applica a tutto ciò che entra nel fee collector, che contien
 
 ## Canali di Burn
 
-Il modulo di burn di QoreChain definisce 12 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Sulla mainnet finora solo i canali delle gas fee e delle transazioni fallite hanno registrato burn; gli altri sono definiti ma non hanno registrato nulla. Dalla v3.2.4 (testnet dal 19 ottobre 2026, mainnet dal 23 ottobre 2026) esiste una tredicesima sorgente, `staking_tier_penalty`, per il modulo opzionale di staking con blocco temporale.
+Il modulo di burn di QoreChain definisce 12 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Dalla v3.2.4 (testnet dal 19 ottobre 2026, mainnet dal 23 ottobre 2026) esiste una tredicesima sorgente, `staking_tier_penalty`, per il modulo opzionale di staking con blocco temporale. Sulla mainnet tre canali hanno registrato burn: `gas_fee`, `failed_tx` e `staking_tier_penalty` (588.05 QOR di penali per sblocco anticipato, letti il 6 dicembre 2026); gli altri sono definiti ma non hanno registrato nulla.
 
 | Canale                | Descrizione                                                         |
 | --------------------- | -------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ Il modulo di burn di QoreChain definisce 12 sorgenti di burn. I QOR bruciati att
 | `failed_tx`            | Il 10% del gas delle transazioni fallite; applicato dalla chain dalla v3.2.2 |
 | `xqore_penalty`        | Penali di uscita anticipata xQORE instradate nel burn (xQORE non è live) |
 | `auto_buyback`         | Burn automatizzati a livello di protocollo (inattivo) |
-| `tge`                  | Riservato; il burn del TGE è avvenuto prima del genesis e questo canale non registra nulla |
+| `tge`                  | Riservato e non registra nulla: la Burn Reserve di 80.000.000 QOR non è mai stata coniata |
 | `rollup_create`        | L'1% dello stake di creazione del rollup viene bruciato |
 | `milestone`            | Burn programmati a numeri cumulativi fissi di transazioni (nessuno ancora attivato) |
 | `amm`                  | Riservato alle commissioni di protocollo dell'AMM (nessuna registrata) |
+| `staking_tier_penalty` | La penale bruciata quando una delega con blocco temporale viene sbloccata in anticipo (dalla v3.2.4) |
 
 Il modulo di burn non ha una query CLI; leggi il burn cumulativo per sorgente da REST:
 

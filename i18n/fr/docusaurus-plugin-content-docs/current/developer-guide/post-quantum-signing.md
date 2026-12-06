@@ -160,6 +160,8 @@ Depuis la version **v3.1.85** de la chaîne, **`MsgRotatePQCKey`** fait tourner 
 
 La rotation est **doublement signée** : l'ancienne et la nouvelle clé signent toutes deux le message à séparation de domaine `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Le rejeu est structurellement impossible — une fois la rotation effectuée, l'ancienne clé ne correspond plus à la clé enregistrée, donc le même message ne peut pas être réappliqué. La rotation est une opération **réservée à la clé racine** (jamais délégable à un [authenticator](/developer-guide/account-abstraction#authenticators)), et la transaction elle-même reste signée en mode hybride avec l'*ancienne* clé, ce qui prouve la propriété actuelle du compte.
 
+Une rotation qui échoue signale les codes d'erreur qu'elle partage avec la migration d'algorithme : `pqc` code **18** (`PQC key migration failed`) lorsque l'ancienne clé n'est pas celle enregistrée ou que la nouvelle clé est identique à la clé actuelle, et code **17** (`dual signature verification failed`) lorsque l'une des signatures ne se vérifie pas. Une rotation réussie est comptabilisée dans les statistiques de migration de clés du module.
+
 CLI en une seule commande (mnémonique sur stdin ; récupère l'ancienne clé, dérive ou génère la nouvelle, double-signe, diffuse) :
 
 ```bash

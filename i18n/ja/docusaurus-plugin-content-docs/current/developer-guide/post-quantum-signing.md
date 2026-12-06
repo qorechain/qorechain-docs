@@ -160,6 +160,8 @@ qorechaind tx pqc recover-key mykey qor1youraddress... --derivation bridge < mne
 
 ローテーションは**二重署名**されます。すなわち、旧鍵と新鍵の両方が、ドメイン分離されたメッセージ `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"` に署名します。リプレイは構造的に不可能です — ローテーション完了後は旧鍵が登録済みの鍵と一致しなくなるため、同じメッセージを再適用することはできません。ローテーションは**ルート鍵のみ**の操作であり（[オーセンティケーター](/developer-guide/account-abstraction#authenticators)に委任することは決してできません）、トランザクション自体は依然として*旧*鍵によるハイブリッド署名が行われ、現在の所有権を証明します。
 
+失敗したローテーションは、アルゴリズム移行と共通のエラーコードを返します。旧鍵が登録済みの鍵でない場合、または新鍵が現在の鍵と同じ場合は `pqc` コード **18**（`PQC key migration failed`）、いずれかの署名が検証に失敗した場合はコード **17**（`dual signature verification failed`）です。成功したローテーションは、モジュールの鍵移行統計に計上されます。
+
 ワンショット CLI（ニーモニックは stdin から入力。旧鍵を復元し、新鍵を導出または生成し、二重署名してブロードキャストします）:
 
 ```bash

@@ -167,8 +167,8 @@ PRISM arbeitet in einem von vier Modi, die per Governance gesteuert werden (die 
 
 | Modus             | ID | Max. Änderung | Verhalten                                                                                   |
 | ---------------- | -- | ---------- | ------------------------------------------------------------------------------------------ |
-| **Shadow**       | 0  | 0%         | Nur Empfehlungen beobachten und protokollieren. Es werden keine Parameter geändert. Standard im Code. Seit dem Testnet-Governance-Proposal 29 läuft der **Testnet-Agent im Shadow-Modus**; der Mainnet-Agent befindet sich im Modus Conservative (Genesis-Einstellung) ohne geladene Policy und wendet daher keine Änderung an. |
-| **Conservative** | 1  | +/- 10%    | Parameteränderungen innerhalb enger Grenzen anwenden. Geeignet für den anfänglichen Live-Einsatz (aktueller Modus des Mainnets, ohne geladene Policy). |
+| **Shadow**       | 0  | 0%         | Nur Empfehlungen beobachten und protokollieren. Es werden keine Parameter geändert. Seit dem Testnet-Governance-Proposal 29 läuft der **Testnet-Agent im Shadow-Modus**; der Mainnet-Agent befindet sich im Modus Conservative (Genesis-Einstellung) ohne geladene Policy und wendet daher keine Änderung an. |
+| **Conservative** | 1  | +/- 10%    | Parameteränderungen innerhalb enger Grenzen anwenden. Standard im Code (`DefaultParams`) und aktueller Modus des Mainnets, ohne geladene Policy. |
 | **Autonomous**   | 2  | +/- 25%    | Parameteränderungen innerhalb weiterer Grenzen anwenden. Für ausgereifte Netzwerke mit validierten Policies.  |
 | **Paused**       | 3  | 0%         | PRISM ist vollständig im Leerlauf. Es werden keine Beobachtungen erfasst und keine Inferenz ausgeführt.             |
 

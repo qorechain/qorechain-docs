@@ -36,8 +36,10 @@ la clave ML-DSA-87 de la cuenta, una transacción sin ella es rechazada.
 
 La clave pública ML-DSA-87 debe registrarse para la cuenta con
 `MsgRegisterPQCKeyV2` antes de que las transacciones híbridas se verifiquen
-(consulta [Registro](#registration)). En cambio, una transacción puede incrustar
-la clave pública en la extensión (campo 3) para registrarla en el primer uso.
+(consulta [Registro](#registration)). La cadena nunca registra una clave a partir
+de una transacción: la clave pública que lleva la extensión (campo 3) es
+informativa, y una transacción híbrida de una cuenta sin clave registrada se
+rechaza (`pqc` código 8) salvo que la transacción sea el propio registro.
 
 ## La extensión {#extension}
 

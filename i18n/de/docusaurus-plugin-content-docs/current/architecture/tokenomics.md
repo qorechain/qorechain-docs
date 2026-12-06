@@ -30,7 +30,7 @@ Die Angaben auf dieser Seite beschreiben das **Mainnet** (`qorechain-vladi`, EVM
 
 ## Angebots- und Emissionsmodell {#supply-and-emission}
 
-QoreChain hat einen **endlichen, gedeckelten Angebotspfad**. Das Genesis-Angebot betrug **4.420.000.000 QOR** (geplant waren 4.500.000.000 QOR; 80.000.000 QOR, 1,78 %, wurden beim Token Generation Event vor dem Genesis verbrannt). Nach dem Genesis verändert das Protokoll das Angebot über zwei Mechanismen:
+QoreChain hat einen **endlichen, gedeckelten Angebotspfad**. Das Genesis-Angebot betrug **4.420.000.000 QOR** (4.500.000.000 QOR waren die geplante Zuteilung; deren Burn Reserve von 80.000.000 QOR, 1,78 %, wurde nie gemintet und daher auch nicht on-chain verbrannt). Nach dem Genesis verändert das Protokoll das Angebot über zwei Mechanismen:
 
 * **Emission** — das `x/inflation`-Modul prägt in jeder Epoche einen festen Betrag, unter einer **harten kumulativen Obergrenze von 590.000.000 QOR**. Geprägte Token gelangen in den Fee-Collector und durchlaufen dieselbe Gebührenaufteilung wie Transaktionsgebühren (siehe [Gebührenverteilung](#fee-distribution)).
 * **Burns** — das `x/burn`-Modul entfernt den Burn-Anteil von allem im Fee-Collector dauerhaft.
@@ -56,7 +56,7 @@ QoreChain stellt keine Live-Zahl zur Staking-Rendite bereit; behandeln Sie jede 
 
 ## x/burn — Mehrkanalige Burn-Engine
 
-Das `x/burn`-Modul definiert heute auf dem Mainnet **12 Burn-Quellen**. Jeder verbrannte Token wird dauerhaft aus dem Angebot entfernt. Auf dem Mainnet haben bisher nur `gas_fee` (31.626.314,61 QOR Stand 23. Oktober 2026) und seit v3.2.2 `failed_tx` (0,1355 QOR) Burns verzeichnet; die übrigen sind definiert, haben aber keine verzeichnet. Ab v3.2.4 gibt es eine dreizehnte Quelle, `staking_tier_penalty`, die die Strafe erfasst, die beim vorzeitigen Entsperren einer zeitgesperrten Delegation verbrannt wird (live im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026; im Mainnet wurde noch kein vorzeitiges Entsperren verzeichnet; siehe [Staking und Delegation](/user-guide/staking-and-delegation#time-locked-staking)).
+Das `x/burn`-Modul definiert heute auf dem Mainnet **12 Burn-Quellen**. Jeder verbrannte Token wird dauerhaft aus dem Angebot entfernt. Auf dem Mainnet haben `gas_fee` (31.626.314,61 QOR Stand 23. Oktober 2026) und seit v3.2.2 `failed_tx` (0,1355 QOR) Burns verzeichnet. Ab v3.2.4 gibt es eine dreizehnte Quelle, `staking_tier_penalty`, die die Strafe erfasst, die beim vorzeitigen Entsperren einer zeitgesperrten Delegation verbrannt wird (live im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026); sie ist der dritte Kanal mit verzeichneten Burns im Mainnet, 588.05 QOR Stand 6. Dezember 2026. Die übrigen Kanäle sind definiert, haben aber keine Burns verzeichnet. Siehe [Staking und Delegation](/user-guide/staking-and-delegation#time-locked-staking).
 
 ### Burn-Kanäle
 
@@ -70,10 +70,11 @@ Das `x/burn`-Modul definiert heute auf dem Mainnet **12 Burn-Quellen**. Jeder ve
 | 6  | `failed_tx`         | Gas fehlgeschlagener Transaktionen | 10 % des Gas fehlgeschlagener Transaktionen werden verbrannt (von der Chain ab v3.2.2 angewendet) |
 | 7  | `xqore_penalty`     | Strafen bei vorzeitigem xQORE-Ausstieg | Strafbeträge werden über den Burn-Mechanismus geleitet |
 | 8  | `auto_buyback`      | Automatisiertes Buyback-Programm | Automatisierte Burns auf Protokollebene         |
-| 9  | `tge`               | Token Generation Event        | Der TGE-Burn von 80.000.000 QOR erfolgte vor dem Genesis (das Genesis-Angebot beträgt 4.420.000.000 QOR); dieser Kanal ist reserviert und verzeichnet 0 |
+| 9  | `tge`               | Token Generation Event        | Reserviert und verzeichnet 0. Die Burn Reserve von 80.000.000 QOR aus dem Plan von 4.500.000.000 QOR wurde nie gemintet: Die Genesis erzeugte 4.420.000.000 QOR |
 | 10 | `rollup_create`     | Rollup-Deployment             | 1 % des Rollup-Erstellungs-Stakes wird verbrannt  |
 | 11 | `milestone`         | Meilensteine der Transaktionsanzahl | Geplante Burns bei festen kumulativen Transaktionszahlen (bisher keiner ausgelöst) |
 | 12 | `amm`               | AMM                           | Reserviert für AMM-Protokollgebühren (keine verzeichnet) |
+| 13 | `staking_tier_penalty` | Zeitgesperrtes Staking | Strafe, die bei vorzeitigem Entsperren verbrannt wird (ab v3.2.4; 588.05 QOR bis zum 6. Dezember 2026 im Mainnet verzeichnet) |
 
 Die Kanäle `contract_create`, `ai_service`, `bridge_fee` und `auto_buyback` sind derzeit inaktiv: Der QoreChain Native-Upload ist geschlossen, KI-Servicegebühren und die Bridge sind nicht live.
 

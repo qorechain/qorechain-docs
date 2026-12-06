@@ -259,7 +259,7 @@ http://localhost:1317
 | Chain ID           | `qorechain-vladi`                      |
 | EVM chain ID       | `9801` (hex `0x2649`)                  |
 | Versiune de chain  | v3.2.9 (aplicată la înălțimea 4,420,000, pe 26 noiembrie 2026) |
-| Live din           | 7 iunie 2026                           |
+| Live din           | 7 iunie 2026 (prima lansare publică); geneza lanțului actual 29 iunie 2026, 17:03 UTC (`genesis_time`, blocul 1) |
 | Timp de bloc       | aproximativ 3,1 secunde (medie măsurată) |
 | Token              | QOR (`uqor`, 10^6 micro-unități = 1 QOR) |
 | Preț minim gas     | `0.1uqor`                              |

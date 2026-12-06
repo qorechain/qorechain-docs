@@ -157,7 +157,7 @@ Il binario e la configurazione di esempio provengono dal [repository di QORel](h
 ## Limiti e problemi noti {#limits}
 
 - **Solo testnet.** L'IBC su mainnet non è aperto; non puntare questo flusso alla mainnet.
-- **Ti serve un tuo nodo QoreChain.** Non esiste un endpoint gRPC pubblico.
+- **Ti serve un tuo nodo QoreChain.** Non esiste un endpoint gRPC nativo pubblico (gli host REST rispondono solo in gRPC-web).
 - **Un nuovo canale costa commissioni su entrambe le chain** e aggiunge un client e una connessione. Preferisci il relay di `channel-0` a meno che non ti serva un canale tuo.
 - **Gli endpoint pubblici lato Hub possono limitare la frequenza.** QORel continua a riprovare, ma per un relay continuo usa i tuoi nodi.
 - **In sospeso finché non viene inoltrato.** Se per il canale non è in esecuzione alcun relayer, un trasferimento resta in sospeso finché non ne viene avviato uno o il pacchetto scade.

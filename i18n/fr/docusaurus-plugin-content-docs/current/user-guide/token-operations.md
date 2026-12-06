@@ -98,7 +98,7 @@ La répartition s'applique à tout ce qui entre dans le collecteur de frais, qui
 
 ## Canaux de destruction
 
-Le module de destruction de QoreChain définit 12 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. Sur le mainnet, seuls les canaux des frais de gas et des transactions échouées ont enregistré des destructions jusqu'à présent ; les autres sont définis mais n'ont rien enregistré. À partir de la v3.2.4 (testnet depuis le 19 octobre 2026, mainnet depuis le 23 octobre 2026), il existe une treizième source, `staking_tier_penalty`, pour le module facultatif de staking à verrouillage temporel.
+Le module de destruction de QoreChain définit 12 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. À partir de la v3.2.4 (testnet depuis le 19 octobre 2026, mainnet depuis le 23 octobre 2026), il existe une treizième source, `staking_tier_penalty`, pour le module facultatif de staking à verrouillage temporel. Sur le mainnet, trois canaux ont enregistré des destructions : `gas_fee`, `failed_tx` et `staking_tier_penalty` (588.05 QOR de pénalités de déverrouillage anticipé, relevés le 6 décembre 2026) ; les autres sont définis mais n'ont rien enregistré.
 
 | Canal              | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ Le module de destruction de QoreChain définit 12 sources de destruction. Les QO
 | `failed_tx`        | 10 % du gas des transactions échouées ; appliqué par la chaîne depuis v3.2.2   |
 | `xqore_penalty`    | Pénalités de sortie anticipée xQORE acheminées vers la destruction (xQORE n'est pas en service)               |
 | `auto_buyback`     | Destructions automatisées au niveau du protocole (inactif)                                        |
-| `tge`              | Réservé ; la destruction du TGE a eu lieu avant la genèse et ce canal n'enregistre rien  |
+| `tge`              | Réservé et n'enregistre rien : la Burn Reserve de 80 000 000 QOR n'a jamais été frappée   |
 | `rollup_create`    | 1% du stake de création de rollup est détruit                                        |
 | `milestone`        | Destructions programmées à des nombres cumulés de transactions fixes (aucune déclenchée pour l'instant)      |
 | `amm`              | Réservé aux frais de protocole de l'AMM (aucun enregistré)                                   |
+| `staking_tier_penalty` | La pénalité détruite lorsqu'une délégation verrouillée dans le temps est déverrouillée de façon anticipée (depuis v3.2.4) |
 
 Le module de destruction n'a pas de requête CLI ; lisez la destruction cumulée par source via REST :
 

@@ -259,7 +259,7 @@ http://localhost:1317
 | Zincir kimliği     | `qorechain-vladi`                      |
 | EVM zincir kimliği | `9801` (onaltılık `0x2649`)            |
 | Zincir sürümü      | v3.2.9 (26 Kasım 2026'da 4,420,000 yüksekliğinde uygulandı) |
-| Canlıya geçiş tarihi | 7 Haziran 2026                       |
+| Canlıya geçiş tarihi | 7 Haziran 2026 (ilk genel lansman); mevcut zincir genesis'i 29 Haziran 2026, 17:03 UTC (`genesis_time`, blok 1) |
 | Blok süresi        | yaklaşık 3.1 saniye (ölçülen ortalama) |
 | Token              | QOR (`uqor`, 10^6 mikro birim = 1 QOR) |
 | Asgari gaz fiyatı  | `0.1uqor`                              |

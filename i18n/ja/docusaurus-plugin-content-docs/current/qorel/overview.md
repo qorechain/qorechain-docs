@@ -92,7 +92,7 @@ qorel start
 
 - **ネットワーク。** テストネット `qorechain-diana` のみ（メインネットは 2026年11月26日からチェーン v3.2.9、テストネットは 2026年11月24日から v3.2.10 で動作しています。QORel は v3.2.6 で測定しており、それより後のリリースでは再確認していません）。メインネット `qorechain-vladi` には、開かれた IBC チャネルがありません。各ネットワークの状況は[アセットのブリッジ](/user-guide/bridging-assets#ibc-testnet-v326)を参照してください。
 - **カウンターパーティ。** Cosmos Hub 公開テストネット（チェーン ID `provider`）、`channel-600` 経由。他の Cosmos SDK チェーンも、サンプル設定の `provider` エントリと同じ方法で動作します。
-- **エンドポイント。** QORel には、各チェーンについて、コンセンサス RPC、WebSocket、gRPC エンドポイントが必要です。QoreChain テストネットには公開 RPC（`https://rpc-testnet.qore.host`）と REST（`https://api-testnet.qore.host`）がありますが、現時点で公開 gRPC エンドポイントはなく、提供の予定もありません。そのため、`qorechain-diana` 向けのサードパーティのリレイヤーには、ご自身のテストネットノードが必要です（[ノードの運用](/developer-guide/running-a-node)、[テストネットへの接続](/getting-started/connecting-to-testnet)）。リレイヤーにレート制限をかける公開エンドポイントは、短いテストには使えますが、継続的なリレーには使えません。
+- **エンドポイント。** QORel には、各チェーンについて、コンセンサス RPC、WebSocket、gRPC エンドポイントが必要です。QoreChain テストネットには公開 RPC（`https://rpc-testnet.qore.host`）と REST（`https://api-testnet.qore.host`）がありますが、現時点で公開ネイティブ gRPC エンドポイントはなく（REST ホストは gRPC-web に応答しますが、リレイヤーはこれを使用できません）、提供の予定もありません。そのため、`qorechain-diana` 向けのサードパーティのリレイヤーには、ご自身のテストネットノードが必要です（[ノードの運用](/developer-guide/running-a-node)、[テストネットへの接続](/getting-started/connecting-to-testnet)）。リレイヤーにレート制限をかける公開エンドポイントは、短いテストには使えますが、継続的なリレーには使えません。
 - **アカウント。** 各チェーンに、手数料用の少額の残高を持つ専用のリレイヤーアカウントを 1 つ用意します。テストネット QOR は[ダッシュボードのファウセット](/dashboard/faucet)から入手できます。価値はありません。バリデーターのオペレーター鍵は絶対に使わないでください。
 - **費用。** QORel は無料です。QoreChain では、トランザクションの費用はガス × 価格で、下限はガス 1 あたり 0.1 uqor、手数料の全額が返金なしで課金されます。
 - **プラットフォーム。** Linux x86_64 と arm64（glibc 2.28 以降）、macOS Apple Silicon と Intel、それ以外にはコンテナイメージ。Windows はサポートされていません。WSL2 でコンテナを使用してください。

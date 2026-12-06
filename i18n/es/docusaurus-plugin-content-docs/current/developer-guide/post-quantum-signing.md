@@ -160,6 +160,8 @@ A partir de la versión de cadena **v3.1.85**, **`MsgRotatePQCKey`** rota la cla
 
 La rotación lleva **doble firma**: tanto la clave antigua como la nueva firman el mensaje con separación de dominio `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. El replay es estructuralmente imposible — una vez rotada, la clave antigua ya no coincide con la clave registrada, por lo que el mismo mensaje no puede volver a aplicarse. La rotación es una operación **exclusiva de la clave raíz** (nunca delegable a un [authenticator](/developer-guide/account-abstraction#authenticators)), y la propia transacción sigue firmándose en modo híbrido con la clave *antigua*, lo que demuestra la propiedad actual.
 
+Una rotación que falla informa de los códigos de error que comparte con la migración de algoritmo: `pqc` código **18** (`PQC key migration failed`) cuando la clave antigua no es la registrada o la clave nueva es igual a la actual, y código **17** (`dual signature verification failed`) cuando alguna de las dos firmas no se verifica. Una rotación correcta se cuenta en las estadísticas de migración de claves del módulo.
+
 CLI de un solo paso (mnemónico por stdin; recupera la clave antigua, deriva o genera la nueva, aplica la doble firma y difunde):
 
 ```bash

@@ -34,9 +34,10 @@ muaf mesaj kümesi dışında, imzasız bir işlem reddedilir.
 | Kuantum sonrası | ML-DSA-87, algoritma kimliği `1` | açık anahtar 2592 bayt, imza 4627 bayt |
 
 Hibrit işlemler doğrulanmadan önce ML-DSA-87 açık anahtarı hesap için
-`MsgRegisterPQCKeyV2` ile kaydedilmelidir (bkz. [Kayıt](#registration)). Bir
-işlem bunun yerine açık anahtarı uzantıya (alan 3) gömerek ilk kullanımda
-kaydedebilir.
+`MsgRegisterPQCKeyV2` ile kaydedilmelidir (bkz. [Kayıt](#registration)). Zincir
+hiçbir zaman bir işlemden anahtar kaydetmez: uzantıda (alan 3) taşınan açık anahtar
+bilgi amaçlıdır ve kayıtlı anahtarı olmayan bir hesaptan gelen hibrit bir işlem,
+işlemin kendisi kayıt olmadıkça reddedilir (`pqc` kodu 8).
 
 ## Uzantı {#extension}
 

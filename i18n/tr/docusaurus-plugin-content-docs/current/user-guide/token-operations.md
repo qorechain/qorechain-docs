@@ -98,7 +98,7 @@ Bu pay, ücret toplayıcıya (fee collector) giren her şeye uygulanır; ücret 
 
 ## Yakma Kanalları
 
-QoreChain'in yakma modülü 12 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti ve başarısız işlem kanallarında yakma kaydedilmiştir; diğerleri tanımlıdır ancak hiçbir şey kaydetmemiştir. v3.2.4'ten itibaren (test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri) isteğe bağlı zaman kilitli staking modülü için on üçüncü bir kaynak olan `staking_tier_penalty` vardır.
+QoreChain'in yakma modülü 12 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. v3.2.4'ten itibaren (test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri) isteğe bağlı zaman kilitli staking modülü için on üçüncü bir kaynak olan `staking_tier_penalty` vardır. Mainnet'te üç kanalda yakma kaydedilmiştir: `gas_fee`, `failed_tx` ve `staking_tier_penalty` (6 Aralık 2026'da okunan 588.05 QOR erken açma cezası); diğerleri tanımlıdır ancak hiçbir şey kaydetmemiştir.
 
 | Kanal              | Açıklama                                                                         |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ QoreChain'in yakma modülü 12 yakma kaynağı tanımlar. Bunlardan herhangi bir
 | `failed_tx`        | Başarısız işlemlerin gas'ının %10'u; zincir tarafından v3.2.2'den itibaren uygulanır |
 | `xqore_penalty`    | Yakma yoluyla yönlendirilen xQORE erken çıkış cezaları (xQORE canlı değil)        |
 | `auto_buyback`     | Protokol düzeyinde otomatik yakmalar (devre dışı)                                 |
-| `tge`              | Ayrılmış; TGE yakması genesis'ten önce gerçekleşti ve bu kanal hiçbir şey kaydetmez |
+| `tge`              | Ayrılmış ve hiçbir şey kaydetmez: 80.000.000 QOR'luk Yakım Rezervi (Burn Reserve) hiç basılmadı |
 | `rollup_create`    | Rollup oluşturma stake'inin %1'i yakılır                                          |
 | `milestone`        | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz hiçbiri tetiklenmedi) |
 | `amm`              | AMM protokol ücretleri için ayrılmış (kayıtlı bir şey yok)                        |
+| `staking_tier_penalty` | Zaman kilitli bir delegasyon erken açıldığında yakılan ceza (v3.2.4'ten itibaren) |
 
 Yakma modülünün CLI sorgusu yoktur; kaynak başına kümülatif yakmayı REST üzerinden okuyun:
 

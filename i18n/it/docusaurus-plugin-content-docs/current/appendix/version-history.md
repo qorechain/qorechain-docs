@@ -376,7 +376,7 @@ I full node devono eseguire la **v3.1.83+**. Un nodo precedente alla 3.1.83 non 
 
 **Focus della release:** lancio della mainnet ed evento di generazione del token.
 
-* **Genesis della mainnet** — La mainnet QoreChain (`qorechain-vladi`, chain ID EVM 9801) è attiva dal **7 giugno 2026**, con il token generation event (TGE) alla genesis.
+* **Genesis della mainnet** - La mainnet QoreChain (`qorechain-vladi`, chain ID EVM 9801) è stata lanciata pubblicamente per la prima volta il **7 giugno 2026**. La chain in funzione oggi è partita da una nuova genesis il **29 giugno 2026, 17:03 UTC** (il suo `genesis_time` e l'ora del blocco 1), con il token generation event (TGE) in quella genesis.
 * **Ripartizione delle fee a cinque vie** — Distribuzione delle fee di protocollo tra validatori, burn, treasury, staker e light node (**37 / 30 / 20 / 10 / 3**), con l'aggiunta di una quota dedicata ai light node.
 * **AMM on-chain** — Modulo nativo di automated market maker (`x/amm`) per pool di liquidità e swap on-chain.
 * **Licensing on-chain** — Modulo di licenze on-chain (`x/license`) per registrare e gestire i diritti di protocollo.

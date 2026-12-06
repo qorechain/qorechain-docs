@@ -98,7 +98,7 @@ Die Aufteilung gilt für alles, was in den Fee Collector fließt, der die Transa
 
 ## Burn-Kanäle
 
-Das Burn-Modul von QoreChain definiert 12 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Im Mainnet haben bisher nur der Gas-Gebühren-Kanal und der Kanal für fehlgeschlagene Transaktionen Burns verzeichnet; die anderen sind definiert, haben aber nichts verzeichnet. Ab v3.2.4 (Testnet seit dem 19. Oktober 2026, Mainnet seit dem 23. Oktober 2026) gibt es eine dreizehnte Quelle, `staking_tier_penalty`, für das optionale Modul für zeitgesperrtes Staking.
+Das Burn-Modul von QoreChain definiert 12 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Ab v3.2.4 (Testnet seit dem 19. Oktober 2026, Mainnet seit dem 23. Oktober 2026) gibt es eine dreizehnte Quelle, `staking_tier_penalty`, für das optionale Modul für zeitgesperrtes Staking. Im Mainnet haben drei Kanäle Burns verzeichnet: `gas_fee`, `failed_tx` und `staking_tier_penalty` (588.05 QOR an Strafen für vorzeitiges Entsperren, abgelesen am 6. Dezember 2026); die anderen sind definiert, haben aber nichts verzeichnet.
 
 | Kanal               | Beschreibung                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -110,10 +110,11 @@ Das Burn-Modul von QoreChain definiert 12 Burn-Quellen. QOR, das über eine davo
 | `failed_tx`        | 10% des Gas fehlgeschlagener Transaktionen; wird von der Chain ab v3.2.2 angewendet |
 | `xqore_penalty`    | xQORE-Strafen für vorzeitigen Ausstieg, die über Burn geleitet werden (xQORE ist nicht live) |
 | `auto_buyback`     | Automatisierte Burns auf Protokollebene (inaktiv)                                |
-| `tge`              | Reserviert; der TGE-Burn fand vor dem Genesis statt, und dieser Kanal verzeichnet nichts |
+| `tge`              | Reserviert und verzeichnet nichts: Die Burn Reserve von 80.000.000 QOR wurde nie gemintet |
 | `rollup_create`    | 1% des Rollup-Erstellungs-Stakes werden verbrannt                                |
 | `milestone`        | Geplante Burns bei festen kumulativen Transaktionszahlen (bisher keiner ausgelöst) |
 | `amm`              | Reserviert für AMM-Protokollgebühren (keine verzeichnet)                         |
+| `staking_tier_penalty` | Die Strafe, die verbrannt wird, wenn eine zeitgesperrte Delegation vorzeitig entsperrt wird (ab v3.2.4) |
 
 Das Burn-Modul hat keine CLI-Abfrage; lesen Sie den kumulativen Burn je Quelle über REST:
 

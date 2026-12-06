@@ -37,8 +37,10 @@ en est dépourvue est refusée.
 
 La clé publique ML-DSA-87 doit être enregistrée pour le compte avec
 `MsgRegisterPQCKeyV2` avant que les transactions hybrides ne se vérifient (voir
-[Enregistrement](#registration)). Une transaction peut aussi inclure la clé
-publique dans l'extension (champ 3) pour l'enregistrer à la première utilisation.
+[Enregistrement](#registration)). La chaîne n'enregistre jamais une clé à partir
+d'une transaction : la clé publique portée dans l'extension (champ 3) est informative,
+et une transaction hybride provenant d'un compte sans clé enregistrée est refusée
+(`pqc` code 8), sauf si la transaction est l'enregistrement lui-même.
 
 ## L'extension {#extension}
 

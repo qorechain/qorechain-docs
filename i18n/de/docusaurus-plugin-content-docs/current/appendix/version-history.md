@@ -376,7 +376,7 @@ Full Nodes müssen **v3.1.83+** ausführen. Ein Node vor 3.1.83 kann eine eth-na
 
 **Release-Schwerpunkt:** Mainnet-Start und Token-Generation-Event.
 
-* **Mainnet-Genesis** — Das QoreChain-Mainnet (`qorechain-vladi`, EVM-Chain-ID 9801) ist seit dem **7. Juni 2026** live, mit dem Token-Generation-Event (TGE) bei Genesis.
+* **Mainnet-Genesis** - Das QoreChain-Mainnet (`qorechain-vladi`, EVM-Chain-ID 9801) wurde am **7. Juni 2026** erstmals öffentlich gestartet. Die heute laufende Chain startete aus einer neuen Genesis am **29. Juni 2026, 17:03 UTC** (ihre `genesis_time` und die Zeit von Block 1), mit dem Token-Generation-Event (TGE) in dieser Genesis.
 * **Fünfteilige Gebührenaufteilung** — Verteilung der Protokollgebühren auf Validatoren, Burn, Treasury, Staker und Light-Nodes (**37 / 30 / 20 / 10 / 3**), mit einem eigenen Anteil für Light-Nodes.
 * **On-Chain-AMM** — Natives Automated-Market-Maker-Modul (`x/amm`) für On-Chain-Liquiditätspools und Swaps.
 * **Chain-Lizenzierung** — On-Chain-Lizenzmodul (`x/license`) zur Registrierung und Verwaltung von Protokoll-Berechtigungen.
