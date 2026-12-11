@@ -17,7 +17,7 @@ QoreChain은 EVM 호환 JSON-RPC 인터페이스를 구현하여, 표준 이더�
 | WebSocket | `ws://localhost:8546`   |
 
 :::note
-EVM JSON-RPC 인터페이스는 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 16진수 `0x2649`, 노드 릴리스 **v3.2.9**, 2026년 11월 26일 높이 4,420,000부터(거버넌스 제안 18), 2026년 6월 7일부터 운영 중)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 16진수 `0x2648`, 노드 릴리스 **v3.2.10**, 2026년 11월 24일 높이 10,654,800부터. 그 전에는 2026년 11월 20일 높이 10,424,000부터 v3.2.9를, 2026년 11월 12일 높이 9,929,500부터 v3.2.8을 실행)에서 제공됩니다. v3.2.7부터(테스트넷은 2026년 11월 6일, 메인넷은 2026년 11월 12일부터) `eth_getBlockByNumber`, `eth_getBlockReceipts`, `eth_feeHistory`는 실패한 EVM 트랜잭션이 포함된 블록에 대해서도 더 안정적으로 응답합니다. 위의 로컬 주소는 직접 실행하는 노드에 적용됩니다. 공개 HTTP 엔드포인트는 `https://evm.qore.host`(메인넷)와 `https://evm-testnet.qore.host`(테스트넷)이며, [네트워크](/appendix/networks#public-endpoints)에 나열되어 있습니다. 공개 EVM WebSocket은 테스트넷 것(`wss://evm-ws-testnet.qore.host`)뿐이며, 공개 메인넷 EVM WebSocket은 없습니다.
+EVM JSON-RPC 인터페이스는 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 16진수 `0x2649`, 노드 릴리스 **v3.2.10**, 2026년 12월 9일 높이 4,653,500부터(긴급 거버넌스 제안 21). 최초 출시는 2026년 6월 7일, 현재 체인의 첫 블록은 2026년 6월 29일)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 16진수 `0x2648`, 노드 릴리스 **v3.3.0**, 2026년 12월 8일 높이 11,529,500부터. 그 전에는 2026년 11월 24일 높이 10,654,800부터 v3.2.10을, 2026년 11월 20일 높이 10,424,000부터 v3.2.9를, 2026년 11월 12일 높이 9,929,500부터 v3.2.8을 실행)에서 제공됩니다. v3.2.7부터(테스트넷은 2026년 11월 6일, 메인넷은 2026년 11월 12일부터) `eth_getBlockByNumber`, `eth_getBlockReceipts`, `eth_feeHistory`는 실패한 EVM 트랜잭션이 포함된 블록에 대해서도 더 안정적으로 응답합니다. 위의 로컬 주소는 직접 실행하는 노드에 적용됩니다. 공개 HTTP 엔드포인트는 `https://evm.qore.host`(메인넷)와 `https://evm-testnet.qore.host`(테스트넷)이며, [네트워크](/appendix/networks#public-endpoints)에 나열되어 있습니다. 공개 EVM WebSocket은 테스트넷 것(`wss://evm-ws-testnet.qore.host`)뿐이며, 공개 메인넷 EVM WebSocket은 없습니다.
 :::
 
 ## 지원되는 네임스페이스
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## 공개 엔드포인트의 제한 {#public-limits}
 
 :::note
-- `eth_getLogs`는 `fromBlock`과 `toBlock` 사이에 최대 **10,000블록**까지만 허용합니다. 더 넓은 범위는 `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`를 반환합니다. 10,000블록 이하의 구간으로 나누어 조회하세요. 별도의 `filter-cap` 설정은 반환되는 로그 수를 제한합니다.
-- `txpool_status`는 공개 엔드포인트에서 동작합니다. `txpool_content`와 `txpool_inspect`는 공개 메인넷과 공개 테스트넷 엔드포인트 모두에서 비활성화되어 있습니다(`api` 목록에 `txpool`이 있는 직접 실행 노드에서는 동작합니다).
+- `eth_getLogs`는 `fromBlock`과 `toBlock` 사이에 최대 **10,000블록**까지만 허용합니다. 더 넓은 범위는 `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`를 반환합니다. 10,000블록 이하의 구간으로 나누어 조회하세요. 별도의 `logs-cap` 설정은 반환되는 로그 수를 제한합니다.
+- `txpool_status`는 공개 엔드포인트에서 동작합니다. `txpool_content`와 `txpool_inspect`는 공개 메인넷과 공개 테스트넷 엔드포인트 모두에서 비활성화되어 있습니다(직접 실행하는 노드에서는 `api` 목록에 `txpool`을 추가하고 `[json-rpc]` 아래에 `txpool-content-enabled = true`를 설정하세요).
 - `debug_*` 메서드와 `eth_signTransaction`은 사용할 수 없습니다.
 - `eth_subscribe`에는 WebSocket 연결이 필요합니다. HTTP에서는 `-32601 notifications not supported`를 반환합니다. [WebSocket 이벤트](/api-reference/websocket-events)를 참조하세요.
 - 공개 엔드포인트에서는 오래된 높이의 상태가 프루닝되므로, 먼 과거 블록에 대한 `eth_call`은 상태 버전 오류로 실패할 수 있습니다.
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - 체인 ID는 16진수 문자열로 반환됩니다. 지갑 설정을 위해 10진수로 변환하세요 — `0x2649`는 **9801**(메인넷), `0x2648`은 **9800**(테스트넷)입니다.
 - 가스 가격 책정은 EIP-1559 모델을 따릅니다. 기본 수수료 및 우선 수수료 추정에는 `eth_feeHistory`를 사용하세요.
 - 허용되는 블록 태그: `"latest"`, `"earliest"`, `"pending"`, 또는 16진수 블록 번호.
-- 필터 제한 사항: `eth_getLogs`는 쿼리당 `filter-cap` 결과 수로 제한되며(기본값 10,000), 공개 엔드포인트는 10,000블록보다 넓은 범위를 거부합니다. 대용량 데이터셋의 경우 더 좁은 블록 범위를 사용하세요.
+- 필터 제한 사항: `eth_getLogs`는 쿼리당 `logs-cap` 결과 수로 제한되며(기본값 10,000), 공개 엔드포인트는 10,000블록보다 넓은 범위를 거부합니다. 대용량 데이터셋의 경우 더 좁은 블록 범위를 사용하세요.
 
 :::

@@ -9,8 +9,8 @@ sidebar_position: 10
 
 The `x/fairblock` module is QoreChain's design for defending against Maximal Extractable Value (MEV) attacks using threshold identity-based encryption. Combined with a 5-lane transaction prioritization system, it is intended to form an anti-MEV architecture that protects users from front-running, sandwich attacks, and other forms of mempool-based value extraction.
 
-:::note Current status (settings checked 20 October 2026 on v3.2.4; mainnet runs v3.2.9 since 26 November 2026 and the testnet runs v3.2.10 since 24 November 2026, after v3.2.9 from 20 November)
-FairBlock is **disabled on both mainnet and testnet** (`enabled = false`), and the 5-lane definitions are configuration only: block-space lanes are not enforced by the live mempool or proposal handler. The node serves no FairBlock transaction or query service, and no release up to v3.2.8 changes any of this on mainnet (the FairBlock REST routes also answer "not implemented" on the testnet, checked 27 October 2026). This page describes the intended design.
+:::note Current status (settings checked 20 October 2026 on v3.2.4; mainnet runs v3.2.10 since 9 December 2026 and the testnet runs v3.3.0 since 8 December 2026)
+FairBlock is **disabled on both mainnet and testnet** (`enabled = false`), and the 5-lane definitions are configuration only: block-space lanes are not enforced by the live mempool or proposal handler. There is no FairBlock transaction; the only query is the config route (`GET /qorechain/fairblock/v1/config`, `enabled: false` on both networks, checked 11 December 2026). This page describes the intended design.
 
 What the live networks do instead for AMM swaps is described in [AMM & On-Chain Liquidity](/architecture/amm#swap-rules): a price-impact cap and a block-open price check for swaps that set no slippage bound. These are protocol rules on the swap, not transaction encryption.
 :::
@@ -30,10 +30,10 @@ These attacks extract value from ordinary users and undermine fairness in DeFi, 
 QoreChain addresses MEV through **threshold Identity-Based Encryption (tIBE)**, a cryptographic scheme where:
 
 1. **Encryption**: Users encrypt their transactions before broadcasting. Encrypted transactions are **opaque** — proposers, validators, and mempool observers cannot read transaction contents.
-2. **Inclusion**: Proposers include encrypted transactions in blocks without knowing their contents. Since the data is unreadable, information asymmetry is eliminated.
+2. **Inclusion**: Proposers include encrypted transactions in blocks without knowing their contents. The data is unreadable to them at this stage.
 3. **Decryption**: After a transaction is committed to a block, a threshold number of validators contribute decryption shares. Once the threshold is met, the transaction is decrypted and executed.
 
-This approach ensures that no single party can decrypt a transaction before it is irreversibly committed, eliminating the MEV attack vector at its root.
+The approach is intended to limit front-running by hiding transaction contents until inclusion.
 
 ### Encrypted Transaction Structure
 
@@ -63,7 +63,7 @@ On both live networks (mainnet and testnet), the FairBlock module is a **stub im
 
 * The `FairBlockDecorator` ante handler is wired into the transaction processing pipeline but **passes through** all transactions without modification.
 * When `enabled` is `false` (the default), the decorator immediately delegates to the next handler in the chain.
-* Full tIBE activation is planned for a future release, pending a validator key ceremony to establish the threshold encryption parameters.
+* Full tIBE activation is not implemented; it would require a validator key ceremony to establish the threshold encryption parameters.
 
 ### FairBlock Configuration
 
@@ -107,7 +107,7 @@ Gas-abstracted and sponsored transactions. This lane enables zero-fee user exper
 
 ### Implementation Status
 
-Lane configuration is **data-only** on the live networks. The lane definitions (priority, block space allocation) are registered at application initialization, but actual mempool reordering via `PrepareProposal` and `ProcessProposal` is a future milestone. Currently, all transactions are processed in standard order regardless of lane assignment.
+Lane configuration is **data-only** on the live networks. The lane definitions (priority, block space allocation) are registered at application initialization, but mempool reordering via `PrepareProposal` and `ProcessProposal` is not implemented. Currently, all transactions are processed in standard order regardless of lane assignment.
 
 ## Combined Anti-MEV Effect (design)
 
@@ -115,4 +115,4 @@ Lane configuration is **data-only** on the live networks. The lane definitions (
 2. **Layer 2: Prioritization (Lanes)** — Encrypted MEV-lane transactions get 20% reserved block space. Priority 90 ensures inclusion even during congestion.
 3. **Layer 3: Threshold Decryption** — Only after block commitment do validators reveal decryption shares. The threshold requirement prevents any single validator from early decryption.
 
-Intended result: information asymmetry is removed at every stage of the transaction lifecycle, from broadcast to execution, once FairBlock is activated. The threshold requirement distributes trust across the validator set, which time-delayed decryption or single-party commit-reveal schemes do not.
+Intended result, if FairBlock is activated: front-running is limited because transaction contents are hidden until inclusion. The threshold requirement distributes trust across the validator set, which time-delayed decryption or single-party commit-reveal schemes do not.

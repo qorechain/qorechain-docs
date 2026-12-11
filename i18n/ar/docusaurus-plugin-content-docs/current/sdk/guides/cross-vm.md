@@ -45,7 +45,8 @@ sidebar_position: 4
 تلفّ `createCrossVMClient` الرسالة `MsgCrossVMCall` (عنوان النوع
 `/qorechain.crossvm.v1.MsgCrossVMCall`) كي لا تضطر أبدًا إلى بناء `{ typeUrl,
 value }` يدويًا أو ترميز حمولة بنفسك. مُرسِل العميل هو عنوان
-`TxClient` المتصل؛ وتكون قيمة `sourceVm` الافتراضية `"evm"`.
+`TxClient` المتصل؛ وتكون قيمة `sourceVm` الافتراضية `"evm"`، أو `"cosmwasm"` عندما يكون الهدف هو EVM (SDK
+0.15.0؛ واضبطها بنفسك في الإصدارات الأقدم لهدف EVM).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

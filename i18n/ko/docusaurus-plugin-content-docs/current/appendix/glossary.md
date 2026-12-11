@@ -39,11 +39,11 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **IBC** — Inter-Blockchain Communication(블록체인 간 통신). 독립적인 블록체인 간 인증된 메시지 전달을 위한 프로토콜. QoreChain은 크로스체인 토큰 전송 및 데이터 릴레이를 위한 IBC 채널을 지원합니다.
 
-**Light Node** — 전체 상태를 보유하지 않고, 블록 헤더를 하나 이상의 RPC 엔드포인트와 교차 확인하여 체인을 따라가는 리소스 경량 클라이언트. 다른 사용자에게 쿼리를 제공하지 않습니다. 프로토콜 수수료 분배에서는 라이트 노드 보상 프로그램을 위해 **3%** 몫을 따로 확보해 둡니다. 이 프로그램의 등록은 열려 있으며 `lightnode_operator` 라이선스(50달러, 대시보드에서 구매)로 제한됩니다. 2026년 10월 27일 기준으로 메인넷에서 라이선스 7개가 부여되었고 각 네트워크에 라이트 노드 1개가 등록되었습니다. 노드 운영에는 라이선스가 필요하지 않습니다. [라이트 노드](/light-node/overview)와 그 [보상 프로그램 현황](/light-node/overview#reward-program-status)을 참조하세요.
+**Light Node** — 전체 상태를 보유하지 않고, 블록 헤더를 하나 이상의 RPC 엔드포인트와 교차 확인하여 체인을 따라가는 리소스 경량 클라이언트. 다른 사용자에게 쿼리를 제공하지 않습니다. 프로토콜 수수료 분배에서는 라이트 노드 보상 프로그램을 위해 **3%** 몫을 따로 확보해 둡니다. 이 프로그램의 등록은 열려 있으며 `lightnode_operator` 라이선스(50달러, 대시보드에서 구매)로 제한됩니다. 2026년 12월 11일 기준으로 각 네트워크에서 라이선스 12개가 부여되었고 각 네트워크에 라이트 노드 4개가 등록되어 있었습니다(메인넷에서는 그중 3개가 활성). 노드 운영에는 라이선스가 필요하지 않습니다. [라이트 노드](/light-node/overview)와 그 [보상 프로그램 현황](/light-node/overview#reward-program-status)을 참조하세요.
 
 **MEV** — Maximal Extractable Value(최대 추출 가능 가치). 블록 내 트랜잭션을 재정렬, 삽입, 검열하여 얻을 수 있는 이익. QoreChain의 FairBlock 모듈(tIBE 암호화)은 MEV 추출을 완화하도록 설계되었으며, 아직 활성화되지 않았습니다.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm(보안 수준 5). QoreChain이 네이티브 레인의 하이브리드 트랜잭션 서명에 secp256k1과 함께 사용하는 NIST 표준화 포스트 양자 디지털 서명 체계. 4,627바이트의 서명과 2,592바이트의 공개키를 생성합니다.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm(보안 수준 5). QoreChain이 네이티브 레인의 하이브리드 트랜잭션 서명에 secp256k1과 함께 사용하는 NIST 표준화 포스트 양자 디지털 서명 체계. 4,627바이트의 서명과 2,592바이트의 공개키를 생성합니다. 이는 계정 서명에 관한 것입니다. 메인넷 검증인은 Ed25519로만 블록에 서명하는 반면, 테스트넷은 블록 11,572,700부터 ML-DSA-65 검증인 서명도 요구합니다.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism(보안 수준 5). 향후 암호화 통신 채널을 위해 QoreChain의 PQC 알고리즘 레지스트리에서 사용 가능한 NIST 표준화 포스트 양자 키 캡슐화 체계.
 
@@ -55,7 +55,7 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **PRISM** — Policy-driven Reinforcement-learning for Intelligent State Machines. QoreChain 컨센서스 엔진(`x/rlconsensus` 모듈을 통해)에 내장된 강화학습 최적화 계층. PRISM은 네트워크 지표를 관측하며, 서킷 브레이커 안전 제어 하에 결정론적 컨센서스 파라미터 조정을 제안하도록 설계되었습니다. 현재는 관찰 모드로 실행됩니다. [PRISM 컨센서스 엔진](/architecture/prism-consensus-engine)을 참조하세요.
 
-**Proof of possession (PoP)(소유 증명)** — 포스트 양자 키가 자신의 등록 정보에 대해 만드는 서명으로, 등록자가 개인키를 보유하고 있음을 증명합니다. v3.2.3부터 계정 키 등록 시 선택 사항입니다(`tx pqc register-key-v2 ... --pqc-key <name>`). v3.2.4부터(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터) 브리지 검증자 키에 필수입니다.
+**Proof of possession (PoP)(소유 증명)** — 포스트 양자 키가 자신의 등록 정보에 대해 만드는 서명으로, 등록자가 개인키를 보유하고 있음을 증명합니다. v3.2.3부터 계정 키 등록 시 사용할 수 있습니다(`tx pqc register-key-v2 ... --pqc-key <name>`). 메인넷에서는 선택 사항이고, 테스트넷에서는 첫 등록에 필수입니다. v3.2.4부터(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터) 브리지 검증자 키에 필수입니다.
 
 **Protocol feature(프로토콜 기능)** — 릴리스의 업그레이드 핸들러가 모든 노드에서 특정 블록 높이에 켜는 동작 스위치(예: `pqc-sign-bytes-v2`, `evm-pqc-authorisation-window`)로, 그 높이 이전의 히스토리는 변경 없이 그대로 재생됩니다.
 
@@ -79,7 +79,7 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **SNARK** — Succinct Non-interactive Argument of Knowledge. 작은 증명 크기로 빠르게 검증할 수 있는 영지식 증명의 한 종류. zk-롤업을 위한 RDK 모듈의 정산 패러다임으로 지원됩니다.
 
-**STARK** — Scalable Transparent Argument of Knowledge. 신뢰할 수 있는 설정(trusted setup)이 필요 없고 타원 곡선이 아닌 해시 함수를 기반으로 하는 영지식 증명 시스템. RDK에서 zk-롤업 정산을 위한 대체 증명 시스템으로 사용할 수 있습니다.
+**STARK** — Scalable Transparent Argument of Knowledge. 신뢰할 수 있는 설정(trusted setup)이 필요 없고 타원 곡선이 아닌 해시 함수를 기반으로 하는 영지식 증명 시스템. RDK에 증명 시스템으로 정의되어 있지만, v3.2.8부터 STARK 키와 배치는 거부됩니다.
 
 **Stranded staker share / reward-pool reserve(미지급 스테이커 지분 / 보상 풀 준비금)** — v3.2.0 업그레이드 시점에 기록된 금액으로, 거버넌스 투표를 통해서만 이동합니다. 거버넌스는 2026년 10월에 이를 해제했습니다(v3.2.3에서 다시 계산된 미지급 지분의 수정된 잔액은 제안 12로 해제되었습니다). [토크노믹스](/architecture/tokenomics#stranded-and-reserve)를 참조하세요.
 

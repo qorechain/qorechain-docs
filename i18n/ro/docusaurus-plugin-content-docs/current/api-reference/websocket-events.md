@@ -141,10 +141,10 @@ Filtrează după tipul evenimentului pentru a primi doar evenimente dintr-un mod
 
 ## Referință evenimente pe module
 
-Evenimentele sunt emise ca evenimente standard ale motorului de consens. Abonează-te cu o interogare `tm.event='Tx'` filtrată după tipul și atributul evenimentului (de exemplu `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Evenimentele la nivel de bloc (cele emise de logica de la sfârșitul blocului, precum evenimentele PRISM de mai jos) sunt livrate cu `tm.event='NewBlock'`, nu cu `Tx`. Numele și atributele de mai jos sunt cele ale versiunii de chain v3.2.6 (mainnet din 4 noiembrie 2026, testnet din 27 octombrie 2026); v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026) adaugă evenimentul `pqc_evm_window_used`; mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, după v3.2.8 din 18 noiembrie; evenimentele adăugate în v3.2.4 sunt marcate. v3.2.6 a adăugat un eveniment, `rl_action_proposed`, listat alături de evenimentele PRISM.
+Evenimentele sunt emise ca evenimente standard ale motorului de consens. Abonează-te cu o interogare `tm.event='Tx'` filtrată după tipul și atributul evenimentului (de exemplu `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Evenimentele la nivel de bloc (cele emise de logica de la sfârșitul blocului, precum evenimentele PRISM de mai jos) sunt livrate cu `tm.event='NewBlock'`, nu cu `Tx`. Numele și atributele de mai jos sunt cele ale versiunii de chain v3.2.6 (mainnet din 4 noiembrie 2026, testnet din 27 octombrie 2026); v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026) adaugă evenimentul `pqc_evm_window_used`; mainnet-ul rulează v3.2.10 din 9 decembrie 2026, după v3.2.9 din 26 noiembrie și v3.2.8 din 18 noiembrie; evenimentele adăugate în v3.2.4 sunt marcate. v3.2.6 a adăugat un eveniment, `rl_action_proposed`, listat alături de evenimentele PRISM.
 
 :::note Ce evenimente vei vedea efectiv
-Multe dintre aceste module sunt inactive pe rețelele publice: bridge-ul nu este live, nu este încă înregistrat niciun layer multilayer sau rollup, iar xQORE nu poate fi folosit. Evenimentele lor sunt definite, dar nu se declanșează până nu există activitate. Evenimentele de observare și de recompensă PRISM (`rl_observation_collected`, `rl_reward_computed`) sunt emise aproximativ la fiecare 10 blocuri pe ambele rețele; din v3.2.6 agentul emite la fiecare pas făcut și `rl_action_proposed` (pe mainnet agentul nu făcuse niciun pas la 4 noiembrie 2026).
+Multe dintre aceste module sunt inactive pe rețelele publice: bridge-ul nu este live, mainnet-ul nu are niciun layer multilayer sau rollup (testnet-ul le are pe ambele), iar xQORE nu poate fi folosit. Evenimentele lor sunt definite, dar nu se declanșează până nu există activitate. Evenimentele de observare și de recompensă PRISM (`rl_observation_collected`, `rl_reward_computed`) sunt emise aproximativ la fiecare 10 blocuri pe ambele rețele; din v3.2.6 agentul emite la fiecare pas făcut și `rl_action_proposed` (pe mainnet agentul nu făcuse niciun pas la 4 noiembrie 2026).
 :::
 
 ### Modulul PQC
@@ -180,7 +180,7 @@ Cheile PQC se înregistrează explicit printr-o tranzacție de înregistrare; nu
 | Tip eveniment      | Atribute cheie                                                              | Descriere                                             |
 | ------------------ | --------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender`         | Emis atunci când este inițiat un apel cross-VM        |
-| `crossvm_response` | `message_id`, `status`                                                      | Emis atunci când un apel cross-VM se finalizează      |
+| `crossvm_response` | `message_id`, `status` și `error` la un apel eșuat                        | Emis atunci când un apel cross-VM se finalizează      |
 | `crossvm_timeout`  | `message_id`                                                                | Emis atunci când un mesaj cross-VM depășește timpul de așteptare în coadă |
 
 ### Modulul Multilayer
@@ -328,6 +328,6 @@ ws.onmessage = (event) => {
 
 ## Note
 
-- **Limite de conexiune**: Pe un nod pe care îl rulezi tu însuți, numărul maxim implicit de conexiuni WebSocket este nelimitat (`max-open-connections = 0`). Setează o limită în `app.toml` pentru mediile de producție. Endpoint-urile publice aplică propriile limite.
+- **Limite de conexiune**: Un nod pe care îl rulezi tu însuți limitează implicit conexiunile WebSocket EVM (`ws-max-connections` în `app.toml`, 1000; o valoare zero sau lipsă înseamnă tot 1000). Endpoint-urile publice aplică propriile limite.
 - **Buffer de evenimente**: WebSocket-ul RPC stochează în buffer un număr limitat de evenimente per abonament (implicit 200 pe un nod găzduit de tine). Dacă clientul rămâne în urmă, evenimentele mai vechi sunt eliminate.
 - **Reconectare**: Clienții ar trebui să implementeze reconectare automată cu backoff exponențial, deoarece conexiunile WebSocket pot fi întrerupte în timpul repornirilor sau upgrade-urilor nodului.

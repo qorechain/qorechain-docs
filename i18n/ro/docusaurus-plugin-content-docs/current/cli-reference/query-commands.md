@@ -14,7 +14,7 @@ qorechaind query <module> <command> [args] [flags]
 ```
 
 :::note
-Interogările rulează pe nodul indicat de `--node`. Folosește un endpoint RPC mainnet **`qorechain-vladi`** pentru date live (de exemplu `--node https://rpc.qore.host:443`) sau un endpoint testnet **`qorechain-diana`** (`--node https://rpc-testnet.qore.host:443`) pentru testare. Valoarea implicită `tcp://localhost:26657` țintește un nod pe care îl rulezi tu însuți. Mainnet-ul rulează versiunea de nod v3.2.9 din 26 noiembrie 2026 (aplicată la înălțimea 4.420.000 prin propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie și v3.2.8 din 12 noiembrie (v3.2.4 din 19 octombrie 2026, v3.2.5 din 26 octombrie, v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie). Versiunea v3.2.4 adaugă câteva rute și comenzi (marcate **v3.2.4** mai jos): ele funcționează pe ambele rețele, iar un nod aflat încă pe o versiune mai veche le răspunde cu `Not Implemented`. Versiunea v3.2.6 adaugă două comenzi (marcate **v3.2.6**, pe ambele rețele). Comenzile de pe această pagină au fost verificate pe binarul de release v3.2.3, rulat pe `https://rpc.qore.host:443`; rutele v3.2.4 au fost verificate prin REST pe 23 octombrie 2026, iar comenzile v3.2.6 pe sursa v3.2.6; rutele REST corespunzătoare au fost verificate pe ambele rețele (mainnet pe 4 noiembrie 2026).
+Interogările rulează pe nodul indicat de `--node`. Folosește un endpoint RPC mainnet **`qorechain-vladi`** pentru date live (de exemplu `--node https://rpc.qore.host:443`) sau un endpoint testnet **`qorechain-diana`** (`--node https://rpc-testnet.qore.host:443`) pentru testare. Valoarea implicită `tcp://localhost:26657` țintește un nod pe care îl rulezi tu însuți. Mainnet-ul rulează versiunea de nod v3.2.10 din 9 decembrie 2026 (aplicată la înălțimea 4.653.500 prin propunerea de guvernanță expedited 21; v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.3.0 din 8 decembrie 2026, după v3.2.10 din 24 noiembrie, v3.2.9 din 20 noiembrie și v3.2.8 din 12 noiembrie (v3.2.4 din 19 octombrie 2026, v3.2.5 din 26 octombrie, v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie). Versiunea v3.2.4 adaugă câteva rute și comenzi (marcate **v3.2.4** mai jos): ele funcționează pe ambele rețele, iar un nod aflat încă pe o versiune mai veche le răspunde cu `Not Implemented`. Versiunea v3.2.6 adaugă două comenzi (marcate **v3.2.6**, pe ambele rețele). Comenzile de pe această pagină au fost verificate pe binarul de release v3.2.3, rulat pe `https://rpc.qore.host:443`; rutele v3.2.4 au fost verificate prin REST pe 23 octombrie 2026, iar comenzile v3.2.6 pe sursa v3.2.6; rutele REST corespunzătoare au fost verificate pe ambele rețele (mainnet pe 4 noiembrie 2026).
 :::
 
 Flag-urile comune se aplică fiecărei subcomenzi `query`:
@@ -169,7 +169,7 @@ qorechaind query reputation params
 qorechaind query qca config
 ```
 
-Nu există interogări de reputație per validator sau de clasificare a pool-urilor.
+CLI-ul nu are o interogare de reputație per validator; folosește `GET /qorechain/reputation/v1/validator/{address}`. Nu există nicio interogare de clasificare a pool-urilor.
 
 `query reputation params` (REST `GET /qorechain/reputation/v1/params`) răspunde pe ambele rețele începând cu v3.2.6 (verificat pe mainnet la 4 noiembrie 2026: `200`, cu `alpha` 0.3, `beta` 0.35, `gamma` 0.2, `delta` 0.15, `lambda` 1000 și `min_score` 0.1). Un nod mai vechi decât v3.2.6 răspunde `Not Implemented`.
 
@@ -324,7 +324,7 @@ qorechaind query amm quote-exact-in <pool_id> <denom_in> <amount_in>
 qorechaind query amm quote-exact-out <pool_id> <denom_out> <amount_out>
 ```
 
-La momentul redactării, nu există niciun pool pe niciuna dintre rețele. Pe testnet, cele trei tokenuri de test Fest sunt disponibile ca a doua denominație a unui pool (vezi [Tokenuri de test pe testnet](/api-reference/rest-grpc-endpoints#fest-tokens)).
+Mainnet-ul nu are niciun pool; testnet-ul are pool-uri (7 la 11 decembrie 2026). Pe testnet, cele trei tokenuri de test Fest sunt disponibile ca a doua denominație a unui pool (vezi [Tokenuri de test pe testnet](/api-reference/rest-grpc-endpoints#fest-tokens)).
 
 ---
 
@@ -351,7 +351,7 @@ qorechaind query upgrade applied <upgrade_name>
 qorechaind query upgrade module-versions
 ```
 
-`query upgrade applied <name>` este modul de a citi când a intrat în vigoare un upgrade: pe mainnet `v3.2.2` a fost aplicat la înălțimea 3.556.788 și `v3.2.3` la înălțimea 3.662.051 și `v3.2.4` la înălțimea 3.742.566, `v3.2.5` la înălțimea 3.906.833 și `v3.2.6` la înălțimea 4.020.000 și `v3.2.7` la înălțimea 4.164.600 și `v3.2.8` la înălțimea 4.273.000 și `v3.2.9` la înălțimea 4.420.000; pe testnet `v3.2.2` la 6.905.034, `v3.2.3` la 8.003.746, `v3.2.4` la 8.337.253, `v3.2.5` la 8.890.800, `v3.2.6` la 8.970.638, `v3.2.7` la 9.594.600, `v3.2.8` la 9.929.500, `v3.2.9` la 10.424.000 și `v3.2.10` la 10.654.800 (`0` înseamnă neaplicat). Lista circuit-breaker a mainnet-ului (`disabled-list`) conține în prezent authz `MsgGrant`, mesajele de creare a conturilor de vesting, store și instantiate QoreChain Native, pauza și reluarea pool-urilor AMM, apelul cross-VM, actualizarea stării unui strat multilayer, depreciarea și dezactivarea algoritmilor PQC și mesajele de guvernanță a consensului PRISM; cea a testnet-ului conține doar mesajul QoreChain Native `MsgStoreCode` (ambele liste citite la 29 noiembrie 2026; instanțierea a fost permisă prin guvernanța testnet-ului).
+`query upgrade applied <name>` este modul de a citi când a intrat în vigoare un upgrade: pe mainnet `v3.2.2` a fost aplicat la înălțimea 3.556.788 și `v3.2.3` la înălțimea 3.662.051 și `v3.2.4` la înălțimea 3.742.566, `v3.2.5` la înălțimea 3.906.833 și `v3.2.6` la înălțimea 4.020.000 și `v3.2.7` la înălțimea 4.164.600 și `v3.2.8` la înălțimea 4.273.000 și `v3.2.9` la înălțimea 4.420.000 și `v3.2.10` la înălțimea 4.653.500; pe testnet `v3.2.2` la 6.905.034, `v3.2.3` la 8.003.746, `v3.2.4` la 8.337.253, `v3.2.5` la 8.890.800, `v3.2.6` la 8.970.638, `v3.2.7` la 9.594.600, `v3.2.8` la 9.929.500, `v3.2.9` la 10.424.000, `v3.2.10` la 10.654.800 și `v3.3.0` la 11.529.500 (`0` înseamnă neaplicat). Lista circuit-breaker a mainnet-ului (`disabled-list`) conține în prezent authz `MsgGrant`, mesajele de creare a conturilor de vesting, store și instantiate QoreChain Native, pauza și reluarea pool-urilor AMM, apelul cross-VM, actualizarea stării unui strat multilayer, depreciarea și dezactivarea algoritmilor PQC și mesajele de guvernanță a consensului PRISM; cea a testnet-ului conține doar mesajul QoreChain Native `MsgStoreCode` (ambele liste citite la 29 noiembrie 2026; instanțierea a fost permisă prin guvernanța testnet-ului).
 
 ---
 
@@ -370,10 +370,10 @@ qorechaind query wasm contract <contract_address>
 qorechaind query wasm contract-state smart <contract_address> '<json_query>'
 ```
 
-`query erc20 token-pairs` este gol pe mainnet; pe testnet listează cele trei tokenuri de test Fest (fUSD, fETH, fBTC) și un token IBC. Denominațiile lor bank sunt `erc20:` plus adresa contractului EIP-55 și sunt sensibile la majuscule; vezi [Tokenurile de test Fest de pe testnet](/developer-guide/evm-development#fest-tokens). Pe testnet, `query wasm params` arată `code_upload_access` `Nobody` și `instantiate_default_permission` `Everybody`; pe mainnet ambele sunt `Nobody` (vezi [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development)).
+`query erc20 token-pairs` este gol pe mainnet; pe testnet listează cele trei tokenuri de test Fest (fUSD, fETH, fBTC) plus alte tokenuri ERC-20 și IBC (15 perechi la 11 decembrie 2026). Denominațiile bank ale tokenurilor Fest sunt `erc20:` plus adresa contractului EIP-55 și sunt sensibile la majuscule; vezi [Tokenurile de test Fest de pe testnet](/developer-guide/evm-development#fest-tokens). Pe testnet, `query wasm params` arată `code_upload_access` `Nobody` și `instantiate_default_permission` `Everybody`; pe mainnet ambele sunt `Nobody` (vezi [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development)).
 
 ---
 
 ## Module fără CLI
 
-`xqore`, `babylon` și `fairblock` nu au comenzi de tranzacție sau de interogare. Nu pot fi folosite în prezent din CLI sau printr-un API public.
+`xqore` are doar comenzi de interogare (`position`, `totals`, `params`). `babylon` și `fairblock` nu au comenzi CLI. Niciunul dintre cele trei nu are o comandă de tranzacție.

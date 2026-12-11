@@ -24,7 +24,7 @@ sidebar_position: 13
 
 ### SDKs {#sdks}
 
-**Ne yapar.** Her QoreChain kütüphanesini ürüne göre gruplayarak listeler. 30 Ekim 2026 tarihli manifesto, TypeScript, Python, Go, Rust, Java, Kotlin, Swift ve Solidity genelinde 60 paket içerir. 59'u kararlıdır ve 1'i kullanımdan kaldırılmıştır; hiçbiri **Not published yet** olarak işaretli değildir (daha önce işaretli olan npm için QoreSeal, 0.1.0 sürümünde yayımlanmıştır). Ürünler, gösterildikleri sırayla şunlardır: QoreChain SDK (çekirdek, React hook'ları, EVM, SVM, dApp başlangıç şablonu ve Python, Rust, Go ve Java portları, hepsi bu manifestoda 0.12.0'da; SDK 11 Kasım 2026'dan beri 0.13.0'dadır), QoreSign (Python için QoreSign dahil), QoreSeal (hesaplara ML-KEM-1024 ile şifreleme, testnet; bkz. [QoreSeal](/developer-tools/qoreseal); TypeScript, Rust, Go, Python, Swift, Kotlin ve Android'de), Asset Kit ([Asset Kit](/developer-tools/asset-kit)), PQ light client, saklama kiti, QoreScan, RDK (rollup geliştirme kiti, komut satırı aracı, rollup başlangıç şablonu ve Python, Rust, Go ve Java portları), PQC kütüphanesi, cüzdan adaptörü, zincir köprüsü, Handles, QoreX entegrasyonları ve MCP ile `qore` CLI.
+**Ne yapar.** Her QoreChain kütüphanesini ürüne göre gruplayarak listeler. 30 Ekim 2026 tarihli manifesto, TypeScript, Python, Go, Rust, Java, Kotlin, Swift ve Solidity genelinde 60 paket içerir. 59'u kararlıdır ve 1'i kullanımdan kaldırılmıştır; hiçbiri **Not published yet** olarak işaretli değildir (daha önce işaretli olan npm için QoreSeal, 0.1.0 sürümünde yayımlanmıştır). Ürünler, gösterildikleri sırayla şunlardır: QoreChain SDK (çekirdek, React hook'ları, EVM, SVM, dApp başlangıç şablonu ve Python, Rust, Go ve Java portları, hepsi bu manifestoda 0.12.0'da; SDK npm ve PyPI'de 0.15.0'dadır, 11 Aralık 2026'da kontrol edildi), QoreSign (Python için QoreSign dahil), QoreSeal (hesaplara ML-KEM-1024 ile şifreleme, testnet; bkz. [QoreSeal](/developer-tools/qoreseal); TypeScript, Rust, Go, Python, Swift, Kotlin ve Android'de), Asset Kit ([Asset Kit](/developer-tools/asset-kit)), PQ light client, saklama kiti, QoreScan, RDK (rollup geliştirme kiti, komut satırı aracı, rollup başlangıç şablonu ve Python, Rust, Go ve Java portları), PQC kütüphanesi, cüzdan adaptörü, zincir köprüsü, Handles, QoreX entegrasyonları ve MCP ile `qore` CLI.
 
 **Nasıl çalışır.** Her ürün bir karttır. Ürün birden çok dilde sunuluyorsa, bir dil seçici (hap düğmeler) gösterilen paketi değiştirir. Her paket şunları gösterir:
 
@@ -153,7 +153,7 @@ Pencere, hesabın ML-DSA-87 anahtarıyla native hattan açılır ve blok sınır
 
 **Ne yapar.** QoreChain MCP sunucusunun durumunu (bir MCP istemcisinin QoreChain zincir verilerini okumasını ve geliştirici araçlarını kullanmasını sağlayan bir Model Context Protocol sunucusu) ve bir MCP istemcisinde nasıl kurulacağını gösterir.
 
-**Nasıl çalışır.** Sekmeyi açtığınızda sayfa paket kayıt defterine canlı sorar ve durumu (**Published**) güncel sürümle birlikte gösterir (`@qorechain/mcp`, yazım sırasında 0.1.0; aynı zamanda PyPI üzerinde `qorechain-mcp` adıyla da bulunur). Ardından bir MCP istemcisi için kurulumu kopyalanabilir bloklar olarak gösterir:
+**Nasıl çalışır.** Sekmeyi açtığınızda sayfa paket kayıt defterine canlı sorar ve durumu (**Published**) güncel sürümle birlikte gösterir (`@qorechain/mcp`, yazım sırasında 0.1.1; aynı zamanda PyPI üzerinde `qorechain-mcp` adıyla da bulunur). Ardından bir MCP istemcisi için kurulumu kopyalanabilir bloklar olarak gösterir:
 
 - **Yerel (stdio), birincil seçenek.** MCP istemcinizin sunucu yapılandırmasına `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` ekleyin. Anahtar gerektirmez.
 - **Kendi barındırdığınız (Streamable HTTP).** `qorechain-mcp serve --port 8787` komutunu çalıştırın ve istemciyi `http://localhost:8787/mcp` adresine yönlendirin.
@@ -187,7 +187,7 @@ Sınırlar: hesap başına bir etkin anahtar, saniyede 10 istek (ani yük 20) ve
 | İmzalama kütüphanesi | npm `@qorechain/qoresign` (`inspectTransaction` 0.1.1'den beri), PyPI Python için QoreSign, kaynak `github.com/qorechain/qoresign`, bkz. [QoreSign](/qoresign/overview) | yok |
 | Test cüzdanı paketi | npm `@qorechain/qorex-wallet-mock`, kaynak `github.com/qorechain/qorex-integrations` | Testnet |
 | Paket dizini | [Geliştirici Paketleri](/developer-tools/overview) | yok |
-| MCP sunucusu | npm `@qorechain/mcp` 0.1.0 ve `@qorechain/qore-cli` 0.1.0, PyPI `qorechain-mcp` 0.1.0; kılavuz: [QoreChain MCP sunucusu](/developer-tools/mcp) | Varsayılan olarak testnet |
+| MCP sunucusu | npm `@qorechain/mcp` 0.1.1 ve `@qorechain/qore-cli` 0.1.1, PyPI `qorechain-mcp` 0.1.1; kılavuz: [QoreChain MCP sunucusu](/developer-tools/mcp) | Varsayılan olarak testnet |
 
 Paket sürümleri değişir; güncel olanları **SDKs** sekmesinde veya kayıt defterlerinde okuyun.
 

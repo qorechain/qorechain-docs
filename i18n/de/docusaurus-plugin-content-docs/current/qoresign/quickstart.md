@@ -114,8 +114,8 @@ node sign.mjs
 
 Verwenden Sie Ihr eigenes Testnet-Konto (niemals die Mnemonic eines
 Mainnet-Kontos in Skripten). Das Konto benötigt Testnet-QOR und einen
-registrierten ML-DSA-87-Schlüssel; QoreChain-Wallets registrieren ihn bei der
-Erstellung des Kontos, und
+registrierten ML-DSA-87-Schlüssel; QoreChain-Wallets registrieren ihn mit der
+ersten Transaktion des Kontos, und
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)
 zeigt, wie Sie ihn mit QoreSign registrieren.
 

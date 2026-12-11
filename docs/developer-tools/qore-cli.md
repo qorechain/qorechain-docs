@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` reads QoreChain from the terminal. It is for developers, operators and scripts that want to look up a transaction, check whether its post-quantum signature verifies, read an account or the validator set, simulate a transaction, or prepare an unsigned transfer, without writing code. Every command runs one tool of the [QoreChain MCP server](/developer-tools/mcp), and `--json` prints exactly the JSON that the tool returns, so a script and an AI agent see the same data.
 
-Nothing is ever signed or broadcast, and the CLI holds no keys. Version **0.1.0**, published on 27 October 2026, Apache-2.0, Node.js 20 or later.
+Nothing is ever signed or broadcast, and the CLI holds no keys. Version **0.1.1**, published on 15 November 2026 (0.1.0 on 27 October 2026), Apache-2.0, Node.js 20 or later.
 
 ## Innovations {#innovations}
 
@@ -149,7 +149,7 @@ On 27 October 2026 `@qorechain/qore-cli` 0.1.0 and `@qorechain/mcp` 0.1.0 were i
 
 | Registry | Package | Version | Install | Notes |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 or later |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 or later |
 
 Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), folder `packages/cli` (public, Apache-2.0, checked 27 October 2026). There is no Python or Rust build of the CLI; the server itself is also on PyPI as [`qorechain-mcp`](/developer-tools/mcp#where-published).
 
@@ -162,7 +162,7 @@ Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorech
 - **Output limits.** At most 100 transaction hashes per block, 50 messages per transaction, 100 balances per account, 200 validators per call. Each request has a 10 second default timeout, a 4 MiB response limit and no retries.
 - **Secrets are refused.** Input that looks like a recovery phrase or a bare private key is rejected with `INVALID_INPUT`. Do not put one in a command line: shell history keeps it.
 - **EVM post-quantum precompiles** `0x...0A01` and `0x...0A02` are active on testnet only.
-- **First release.** 0.1.0: command names and options can change in later versions. Use `--json` and the exit codes for scripts, and pin the version.
+- **Early versions.** 0.1.x: command names and options can change in later versions. Use `--json` and the exit codes for scripts, and pin the version.
 
 ## Related pages {#related}
 

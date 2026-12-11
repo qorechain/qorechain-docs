@@ -75,7 +75,7 @@ JavaScript、Rust、Python、Go、Java の各バインディングはすべて�
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-`--gas` は明示的に設定してください。2,592 バイトの公開鍵はデフォルトの 200,000 ガスを超えることがあり（メインネットでの登録はおよそ 220,000〜310,000 を消費しています。所有証明付きの登録はさらに 4,627 バイトの署名を 1 つ運ぶため、約 46,000 ガス多くかかります）、手数料は少なくとも gas × 0.1 uqor 必要です。そのため `--gas 600000` には `--fees 60000uqor` 以上が必要です。従来の形式 `qorechaind tx pqc register-key <pubkey-hex> hybrid` は Dilithium-5 では同等です。それ以降は、各 Cosmos レーンのトランザクションを `--generate-only` で構築し、`qorechaind tx pqc cosign` で署名します。鍵ファイルはアカウントのポスト量子署名鍵です。読み取れる人は誰でも従来型の鍵と合わせてアカウントの副署名ができてしまうため、ニーモニックと同様にバックアップしてください（ニーモニックから再導出できます。後述）。
+`--gas` は明示的に設定してください。2,592 バイトの公開鍵はデフォルトの 200,000 ガスを超えることがあり（メインネットでの登録はおよそ 220,000〜310,000 を消費しています。所有証明付きの登録はさらに 4,627 バイトの署名を 1 つ運ぶため、約 46,000 ガス多くかかります）、手数料は少なくとも gas × 0.1 uqor 必要です。そのため `--gas 600000` には `--fees 60000uqor` 以上が必要です。従来のコマンド `qorechaind tx pqc register-key` は所有証明を含められないため、テストネットは初回登録にこれを拒否します。両ネットワークで `--pqc-key` を付けた `register-key-v2` を使用してください（v3.2.3 以降で動作します）。すでに登録済みのアカウントは何もする必要はありません。それ以降は、各 Cosmos レーンのトランザクションを `--generate-only` で構築し、`qorechaind tx pqc cosign` で署名します。鍵ファイルはアカウントのポスト量子署名鍵です。読み取れる人は誰でも従来型の鍵と合わせてアカウントの副署名ができてしまうため、ニーモニックと同様にバックアップしてください（ニーモニックから再導出できます。後述）。
 
 登録済みの鍵は、EVM トランザクションを送信するための 2 つの要件のうちの 1 つ目でもあります。2 つ目は開いている [EVM 認可ウィンドウ](/developer-guide/evm-development#evm-window)です。
 
@@ -97,15 +97,15 @@ v3.2.3 アップグレード（2026年10月20日にブロック高 3,662,051 で
 | ポスト量子保護を提供しない鍵（誰も秘密を必要としない縮退した鍵）は、登録、ローテーション、移行のいずれでも拒否されます | コード 230 |
 | アカウントが以前に使用した鍵は、再登録することも、その鍵へローテーションで戻すこともできません（アカウントは廃止された鍵を記憶しています） | コード 232 |
 | 登録に含まれる従来型の鍵は、署名者自身の圧縮 secp256k1 鍵でなければなりません（v3.2.2 以降） | コード 45 |
-| 任意の所有証明は、存在する場合は検証に通らなければなりません | コード 231 |
+| 所有証明は、存在する場合は検証に通らなければなりません（テストネットでは初回登録に必須でもあります） | コード 231 |
 | すでに鍵を保持しているアカウントは、以降のすべての鍵メッセージ（登録、移行）にハイブリッド署名をしなければなりません。使用可能な鍵を持たないレコードの修復のみ、従来型でも構いません | コード 234 |
 | アルゴリズムの廃止や無効化によって、チェーンが有効な署名アルゴリズムを失うことはあってはなりません | コード 233 |
 
 さらに v3.2.3 以降、どの鍵メッセージ（`MsgRegisterPQCKey`、`MsgRegisterPQCKeyV2`、`MsgRotatePQCKey`、`MsgMigratePQCKey`）も、`authz` を通じてアカウントに代わって送信することはできません。トランザクションが運べるハイブリッド署名拡張は最大**1 つ**です。そして、登録済みの鍵を**持たない**アカウントは、検証対象のないハイブリッド拡張をもはや添付できません（拡張がまったくない場合と全く同様に、通過できるのは登録のみです）。
 
-### 所有証明（任意） {#proof-of-possession}
+### 所有証明 {#proof-of-possession}
 
-登録では、登録者が新しい鍵の秘密を保持していることを証明することもできます。鍵は `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` に署名し（アルゴリズム ID は ML-DSA-87 では `1`、公開鍵は小文字の 16 進数）、その署名を `MsgRegisterPQCKeyV2` の `proof_of_possession` フィールドに入れます。CLI では、`register-key-v2 ... --pqc-key <name>` がこれを構築して添付します。TypeScript SDK 0.9.0 では、ネットワークが v3.2.3 を適用した後は `ensurePqcRegistered` が自動的に証明を添付します（`signProofOfPossession` / `verifyProofOfPossession` で手動で作成・検証することもできます）。`@qorechain/chain-bridge` 0.2.3 も、`cosmosRest` を渡した場合は同様に動作します。`@qorechain/wallet-adapter`（0.4.0）と 0.9.0 より前の SDK リリースは添付しないため、それらを通じた登録には所有証明が含まれませんが、チェーンはそれでも受け入れます。チェーンは所有証明が**存在する場合**にそれを検証し、検証に通らなければ登録を拒否します（コード 231）。証明のない登録は、メインネットでは引き続き受け入れられます。メッセージにはチェーン、アルゴリズム、アカウント、鍵が明記されているため、それらのうち 1 つのために作られた証明は、別のものについては何も証明しません。
+登録では、登録者が新しい鍵の秘密を保持していることを証明することもできます。鍵は `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` に署名し（アルゴリズム ID は ML-DSA-87 では `1`、公開鍵は小文字の 16 進数）、その署名を `MsgRegisterPQCKeyV2` の `proof_of_possession` フィールドに入れます。CLI では、`register-key-v2 ... --pqc-key <name>` がこれを構築して添付します。TypeScript SDK 0.9.0 以降では、ネットワークが v3.2.3 を適用した後は `ensurePqcRegistered` が自動的に証明を添付します（`signProofOfPossession` / `verifyProofOfPossession` で手動で作成・検証することもできます）。`@qorechain/chain-bridge` 0.2.3 も、`cosmosRest` を渡した場合は同様に動作します。`@qorechain/wallet-adapter`（0.6.1）と 0.9.0 より前の SDK リリースは添付しないため、自分で追加しない限り、それらを通じた登録には所有証明が含まれません。チェーンは所有証明が**存在する場合**にそれを検証し、検証に通らなければ登録を拒否します（コード 231）。メインネットでは証明のない登録も受け付けられますが、テストネットは証明のない初回登録を拒否します（コード 231、手数料なし）。メッセージにはチェーン、アルゴリズム、アカウント、鍵が明記されているため、それらのうち 1 つのために作られた証明は、別のものについては何も証明しません。
 
 **所有フラグとブリッジバリデーター（v3.2.4）。** アカウントレコードは、そのアカウントの現在の鍵が証明済みかどうかを報告します（`GET /qorechain/pqc/v1/account/{address}` の `possession_proven`）。鍵が検証済みの所有証明つきで登録された場合、またはローテーションによって設定された場合（新しい鍵がローテーションに署名することで、それが証明されます）は `true` となり、証明なしで登録したアカウントでは `false` のままです。このフラグは、誰が送信または受信できるかには何の影響も与えません。**ブリッジバリデーター**の登録には、さらにバリデーターのポスト量子鍵の所有証明が必要で（登録の `proof_of_possession`。鍵は `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>` に署名し、CLI では `--pqc-key` を使用します）、同じ鍵を 2 つのブリッジバリデーターが登録することはできません。クロスチェーンブリッジ自体は本番稼働していません。どちらの変更も、テストネットでは 2026年10月19日から、メインネットでは 2026年10月23日から有効です（v3.2.4、ガバナンス提案 13 により高さ 3,742,566 で適用）。
 
@@ -120,7 +120,7 @@ v3.2.3 アップグレード（2026年10月20日にブロック高 3,662,051 で
 | 60, 61 | EIP-7702 の委任: この委任に対するポスト量子の同意がありません / 委任リクエストが無効です |
 | 62, 63 | 委任されたアカウントに、そのアクションを対象とするウィンドウがありません / Ethereum トランザクションは EVM レーンでのみ実行されます |
 | 230 | 脆弱な鍵、または `classical_only` の登録 |
-| 231 | 所有証明が検証に通りません |
+| 231 | 所有証明が検証に通りません（テストネットでは、所有証明のない初回登録も含みます） |
 | 232 | この鍵はこのアカウントで以前に使用されています |
 | 233 | 有効な署名アルゴリズムが残らなくなります |
 | 234 | 鍵を持つアカウントによる鍵の保守にはハイブリッド署名が必要です |
@@ -278,7 +278,7 @@ QoreChain のウォレット互換な**ハイブリッド拡張 sign-bytes フ�
 このハイブリッド署名を生成する方法は 3 つあります:
 
 * **CLI** — `qorechaind tx pqc cosign` がトランザクションに Dilithium-5 の副署名を添付してブロードキャストします（事前に `qorechaind tx pqc gen-key` を実行し、鍵を登録しておきます）。リリース版バイナリにのみ含まれています。[トランザクションコマンド](/cli-reference/transaction-commands)を参照してください。
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`（sign-bytes の形式が解決されるよう `rest` を渡します）が TypeScript、Python、Go、Rust、Java で同等の処理を行います。TypeScript では、`client.connectTx(signer, { pqcKeypair })`（SDK 0.9.0 以降。現在のリリースは 0.13.0）がすべてのトランザクションをハイブリッド署名します。先に鍵を登録してください（上記参照）。[SDK アカウントと PQC 署名](/sdk/concepts/accounts-pqc)を参照してください。
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`（sign-bytes の形式が解決されるよう `rest` を渡します）が TypeScript、Python、Go、Rust、Java で同等の処理を行います。TypeScript では、`client.connectTx(signer, { pqcKeypair })`（SDK 0.9.0 以降。現在のリリースは 0.15.0）がすべてのトランザクションをハイブリッド署名します。先に鍵を登録してください（上記参照）。[SDK アカウントと PQC 署名](/sdk/concepts/accounts-pqc)を参照してください。
 * **`qorechain-pqc` を直接使用** — サポートされている 6 言語のいずれかで SDK 外のツールを構築する場合は、`hybridSignBytes` で sign bytes をフレーミングし、`mldsa.sign` で Dilithium-5 署名を生成してください。
 
 ## オンチェーンフットプリントの最適化

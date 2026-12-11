@@ -67,7 +67,7 @@ La extensión 0.4.x añade [bloqueo automático](#unlock), una [revisión antes 
 
 Desde 0.2.6 la extensión también ha incorporado: [varias wallets con una sola contraseña](#wallets), una [cuenta al estilo Ethereum que añades a mano](#coin60), [Claim & restake](#stake), una lista **Unstaking en curso**, [añadir un token por contrato](#custom-tokens), [Recibir en cualquier red](#receive), [Sitios conectados con Revocar](#connected-sites), la [ventana de acceso EVM](#evm-window), [`signAndBroadcast` para dApps](#sign-and-broadcast) y pantallas de aprobación que muestran cada mensaje, comisión y caducidad.
 
-**La superficie de permisos no ha cambiado desde 0.1.3.** Ver [Qué permisos solicita QoreX](#permissions).
+**Desde la 0.4.5, las compilaciones de Chrome y Firefox declaran además `nativeMessaging`.** Ver [Qué permisos solicita QoreX](#permissions).
 
 :::note
 En Safari, las aprobaciones se abren en una pestaña del navegador en lugar de una ventana emergente. La extensión se empaqueta con el envoltorio de extensiones web de Safari de Apple, a partir de la misma base de código. La herramienta **Agentes de IA** del modo desarrollador no está disponible en Safari.

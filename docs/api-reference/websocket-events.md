@@ -141,10 +141,10 @@ Filter by event type to receive only events from a specific module:
 
 ## Module Events Reference
 
-Events are emitted as standard consensus-engine events. Subscribe with a `tm.event='Tx'` query filtered on the event type and attribute (for example `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Block-level events (those emitted by end-of-block logic, such as the PRISM events below) are delivered with `tm.event='NewBlock'`, not `Tx`. The names and attributes below are those of chain version v3.2.6 (mainnet since 4 November 2026, testnet since 27 October 2026); v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026) adds the `pqc_evm_window_used` event; mainnet has run v3.2.9 since 26 November 2026, after v3.2.8 from 18 November; events added in v3.2.4 are marked. v3.2.6 added one event, `rl_action_proposed`, listed with the PRISM events.
+Events are emitted as standard consensus-engine events. Subscribe with a `tm.event='Tx'` query filtered on the event type and attribute (for example `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Block-level events (those emitted by end-of-block logic, such as the PRISM events below) are delivered with `tm.event='NewBlock'`, not `Tx`. The names and attributes below are those of chain version v3.2.6 (mainnet since 4 November 2026, testnet since 27 October 2026); v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026) adds the `pqc_evm_window_used` event; mainnet has run v3.2.10 since 9 December 2026, after v3.2.9 from 26 November and v3.2.8 from 18 November; events added in v3.2.4 are marked. v3.2.6 added one event, `rl_action_proposed`, listed with the PRISM events.
 
 :::note Which events you will actually see
-Many of these modules are idle on the public networks: the bridge is not live, no multilayer layers or rollups are registered yet, and xQORE is not usable. Their events are defined but do not fire until there is activity. The PRISM observation and reward events (`rl_observation_collected`, `rl_reward_computed`) are emitted about every 10 blocks on both networks; from v3.2.6 the agent also emits `rl_action_proposed` at each step it takes (on mainnet the agent had taken no step as of 4 November 2026).
+Many of these modules are idle on the public networks: the bridge is not live, mainnet has no multilayer layers or rollups (the testnet has both), and xQORE is not usable. Their events are defined but do not fire until there is activity. The PRISM observation and reward events (`rl_observation_collected`, `rl_reward_computed`) are emitted about every 10 blocks on both networks; from v3.2.6 the agent also emits `rl_action_proposed` at each step it takes (on mainnet the agent had taken no step as of 4 November 2026).
 :::
 
 ### PQC Module
@@ -180,7 +180,7 @@ PQC keys are registered explicitly with a registration transaction; there is no 
 | Event Type         | Key Attributes                                                              | Description                                           |
 | ------------------ | --------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender`         | Emitted when a cross-VM call is initiated             |
-| `crossvm_response` | `message_id`, `status`                                                      | Emitted when a cross-VM call completes                |
+| `crossvm_response` | `message_id`, `status`, and `error` on a failed call                        | Emitted when a cross-VM call completes                |
 | `crossvm_timeout`  | `message_id`                                                                | Emitted when a cross-VM message exceeds its queue timeout |
 
 ### Multilayer Module
@@ -328,6 +328,6 @@ ws.onmessage = (event) => {
 
 ## Notes
 
-- **Connection limits**: On a node you run yourself, the default maximum number of WebSocket connections is unlimited (`max-open-connections = 0`). Set a limit in `app.toml` for production deployments. The public endpoints apply their own limits.
+- **Connection limits**: A node you run yourself limits EVM WebSocket connections by default (`ws-max-connections` in `app.toml`, 1000; a zero or missing value also means 1000). The public endpoints apply their own limits.
 - **Event buffer**: The RPC WebSocket buffers a bounded number of events per subscription (a default of 200 on a self-hosted node). If the client falls behind, older events are dropped.
 - **Reconnection**: Clients should implement automatic reconnection with exponential backoff, as WebSocket connections may be interrupted during node restarts or upgrades.

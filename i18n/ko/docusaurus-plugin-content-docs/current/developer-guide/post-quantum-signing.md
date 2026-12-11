@@ -75,7 +75,7 @@ JavaScript, Rust, Python, Go, Java 바인딩은 모두 버전 **0.2.3**으로 **
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-`--gas`를 명시적으로 설정하세요: 2,592바이트 공개 키는 기본 200,000 가스를 초과할 수 있으며(메인넷 등록은 대략 220,000~310,000을 사용했고, 소유 증명이 포함된 등록은 4,627바이트 서명이 하나 더 실리므로 약 46,000 가스가 더 듭니다), 수수료는 최소 gas × 0.1 uqor여야 하므로 `--gas 600000`에는 `--fees 60000uqor` 이상이 필요합니다. 레거시 형식 `qorechaind tx pqc register-key <pubkey-hex> hybrid`는 Dilithium-5에서 동일하게 동작합니다. 이후에는 각 Cosmos 레인 트랜잭션을 `--generate-only`로 구성하고 `qorechaind tx pqc cosign`으로 서명하세요. 키 파일은 계정의 양자내성 서명 키입니다: 이를 읽을 수 있는 사람은 누구든 클래식 키와 함께 계정의 공동 서명을 할 수 있으므로 니모닉처럼 백업하세요(아래에 설명된 대로 니모닉에서 다시 파생할 수 있습니다).
+`--gas`를 명시적으로 설정하세요: 2,592바이트 공개 키는 기본 200,000 가스를 초과할 수 있으며(메인넷 등록은 대략 220,000~310,000을 사용했고, 소유 증명이 포함된 등록은 4,627바이트 서명이 하나 더 실리므로 약 46,000 가스가 더 듭니다), 수수료는 최소 gas × 0.1 uqor여야 하므로 `--gas 600000`에는 `--fees 60000uqor` 이상이 필요합니다. 레거시 명령 `qorechaind tx pqc register-key`는 소유 증명을 담을 수 없으므로 테스트넷은 첫 등록에 이를 거부합니다. 두 네트워크 모두에서 `--pqc-key`와 함께 `register-key-v2`를 사용하세요(v3.2.3부터 동작합니다). 이미 등록된 계정은 아무것도 할 필요가 없습니다. 이후에는 각 Cosmos 레인 트랜잭션을 `--generate-only`로 구성하고 `qorechaind tx pqc cosign`으로 서명하세요. 키 파일은 계정의 양자내성 서명 키입니다: 이를 읽을 수 있는 사람은 누구든 클래식 키와 함께 계정의 공동 서명을 할 수 있으므로 니모닉처럼 백업하세요(아래에 설명된 대로 니모닉에서 다시 파생할 수 있습니다).
 
 등록된 키는 EVM 트랜잭션을 보내기 위한 두 가지 요건 중 첫 번째이기도 합니다. 두 번째는 열려 있는 [EVM 승인 윈도우](/developer-guide/evm-development#evm-window)입니다.
 
@@ -97,15 +97,15 @@ v3.2.3 업그레이드(2026년 10월 20일 메인넷 높이 3,662,051에서 적�
 | 양자내성 보호를 제공하지 않는 키(비밀 값이 필요 없는 퇴화된 키)는 등록, 로테이션, 마이그레이션 모두에서 거부됩니다 | 코드 230 |
 | 계정이 이전에 사용한 키는 다시 등록하거나 그 키로 되돌려 로테이션할 수 없습니다(계정이 폐기된 키를 기억합니다) | 코드 232 |
 | 등록에 포함되는 클래식 키는 서명자 본인의 압축 secp256k1 키여야 합니다(v3.2.2부터) | 코드 45 |
-| 선택적인 소유 증명이 있으면 검증되어야 합니다 | 코드 231 |
+| 소유 증명이 있으면 검증되어야 합니다(테스트넷은 첫 등록에도 이를 요구합니다) | 코드 231 |
 | 이미 키를 가진 계정은 이후의 모든 키 메시지(등록, 마이그레이션)에 하이브리드 서명을 해야 합니다. 사용 가능한 키가 없는 레코드를 복구하는 경우에만 클래식 서명이 허용됩니다 | 코드 234 |
 | 알고리즘을 폐기하거나 비활성화하더라도 체인에 활성 서명 알고리즘이 하나도 남지 않는 상황이 되어서는 안 됩니다 | 코드 233 |
 
 또한 v3.2.3부터 어떤 키 메시지(`MsgRegisterPQCKey`, `MsgRegisterPQCKeyV2`, `MsgRotatePQCKey`, `MsgMigratePQCKey`)도 `authz`를 통해 계정을 대신해 보낼 수 없습니다. 트랜잭션은 하이브리드 서명 확장을 최대 **하나**만 담을 수 있습니다. 등록된 키가 **없는** 계정은 더 이상 검증할 대상이 없는 하이브리드 확장을 첨부할 수 없습니다(확장이 전혀 없는 경우와 똑같이, 등록만 통과할 수 있습니다).
 
-### 소유 증명 (선택 사항) {#proof-of-possession}
+### 소유 증명 {#proof-of-possession}
 
-등록 시 등록자가 새 키의 비밀을 보유하고 있음을 함께 증명할 수도 있습니다. 키가 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 서명하고(알고리즘 ID는 ML-DSA-87의 경우 `1`이며, 공개 키는 소문자 hex입니다) 그 서명을 `MsgRegisterPQCKeyV2`의 `proof_of_possession` 필드에 넣습니다. CLI에서는 `register-key-v2 ... --pqc-key <name>`이 이를 만들어 첨부합니다. TypeScript SDK 0.9.0에서는 네트워크가 v3.2.3을 적용한 뒤 `ensurePqcRegistered`가 증명을 스스로 첨부하며(`signProofOfPossession` / `verifyProofOfPossession`으로 직접 만들고 검증할 수도 있습니다), `@qorechain/chain-bridge` 0.2.3도 `cosmosRest`가 주어지면 동일하게 동작합니다. `@qorechain/wallet-adapter`(0.4.0)와 0.9.0 이전의 SDK 릴리스는 증명을 첨부하지 않으므로 이들을 통한 등록에는 증명이 없으며, 체인은 이를 여전히 수락합니다. 체인은 증명이 **있을 때** 이를 검증하고, 검증되지 않으면 등록을 거부합니다(코드 231). 증명이 없는 등록은 메인넷에서 여전히 수락됩니다. 메시지에 체인, 알고리즘, 계정, 키가 모두 명시되므로, 그중 하나를 위해 만든 증명은 다른 것에 대해서는 아무것도 증명하지 못합니다.
+등록 시 등록자가 새 키의 비밀을 보유하고 있음을 함께 증명할 수도 있습니다. 키가 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 서명하고(알고리즘 ID는 ML-DSA-87의 경우 `1`이며, 공개 키는 소문자 hex입니다) 그 서명을 `MsgRegisterPQCKeyV2`의 `proof_of_possession` 필드에 넣습니다. CLI에서는 `register-key-v2 ... --pqc-key <name>`이 이를 만들어 첨부합니다. TypeScript SDK 0.9.0 이상에서는 네트워크가 v3.2.3을 적용한 뒤 `ensurePqcRegistered`가 증명을 스스로 첨부하며(`signProofOfPossession` / `verifyProofOfPossession`으로 직접 만들고 검증할 수도 있습니다), `@qorechain/chain-bridge` 0.2.3도 `cosmosRest`가 주어지면 동일하게 동작합니다. `@qorechain/wallet-adapter`(0.6.1)와 0.9.0 이전의 SDK 릴리스는 증명을 첨부하지 않으므로 직접 추가하지 않는 한 이들을 통한 등록에는 증명이 없습니다. 체인은 증명이 **있을 때** 이를 검증하고, 검증되지 않으면 등록을 거부합니다(코드 231). 메인넷에서는 증명이 없는 등록이 수락되지만, 테스트넷은 증명이 없는 첫 등록을 거부합니다(코드 231, 수수료 없음). 메시지에 체인, 알고리즘, 계정, 키가 모두 명시되므로, 그중 하나를 위해 만든 증명은 다른 것에 대해서는 아무것도 증명하지 못합니다.
 
 **소유 플래그와 브리지 밸리데이터(v3.2.4).** 계정 레코드는 계정의 현재 키가 증명되었는지 여부를 보고합니다: `GET /qorechain/pqc/v1/account/{address}`의 `possession_proven`입니다. 키가 검증된 소유 증명과 함께 등록되었거나 로테이션으로 설치된 경우(새 키가 로테이션에 서명하므로 이것이 증명이 됩니다) `true`이며, 증명 없이 등록한 계정에서는 `false`로 유지됩니다. 이 플래그는 누가 송금하거나 수신할 수 있는지에 아무런 영향을 주지 않습니다. **브리지 밸리데이터**를 등록하려면 추가로 밸리데이터의 포스트 양자 키에 대한 소유 증명이 필요하며(등록 시의 `proof_of_possession`; 키는 `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>`에 서명하고, CLI에서는 `--pqc-key`를 사용합니다), 두 브리지 밸리데이터가 같은 키를 등록할 수 없습니다. 크로스체인 브리지 자체는 프로덕션 단계가 아닙니다. 두 변경 사항은 테스트넷에서는 2026년 10월 19일부터, 메인넷에서는 2026년 10월 23일부터 적용되고 있습니다(v3.2.4, 거버넌스 제안 13으로 높이 3,742,566에서 적용).
 
@@ -120,7 +120,7 @@ v3.2.3 업그레이드(2026년 10월 20일 메인넷 높이 3,662,051에서 적�
 | 60, 61 | EIP-7702 위임: 이 위임에 대한 양자내성 동의 없음 / 잘못된 위임 요청 |
 | 62, 63 | 위임된 계정에 해당 동작을 포함하는 윈도우가 없음 / Ethereum 트랜잭션은 EVM 레인에서만 실행됨 |
 | 230 | 취약한 키 또는 `classical_only` 등록 |
-| 231 | 소유 증명이 검증되지 않음 |
+| 231 | 소유 증명이 검증되지 않음(테스트넷에서는 증명이 없는 첫 등록도 해당) |
 | 232 | 이 계정이 이전에 사용한 키 |
 | 233 | 활성 서명 알고리즘이 남지 않게 됨 |
 | 234 | 키가 있는 계정의 키 관리에는 하이브리드 서명이 필요함 |
@@ -278,7 +278,7 @@ QoreChain의 지갑 호환 **하이브리드 확장 서명 바이트(sign-bytes)
 이 하이브리드 서명을 생성하는 방법은 세 가지입니다:
 
 * **CLI** — `qorechaind tx pqc cosign`이 트랜잭션에 Dilithium-5 공동 서명을 첨부하고 브로드캐스트합니다(`qorechaind tx pqc gen-key` 실행 및 키 등록 이후). 릴리스 바이너리에만 포함되어 있습니다. [트랜잭션 명령어](/cli-reference/transaction-commands)를 참조하세요.
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.13.0)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.15.0)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
 * **`qorechain-pqc` 직접 사용** — 지원되는 6개 언어 중 하나로 SDK 외부에서 툴링을 구축하는 경우, `hybridSignBytes`로 서명 바이트를 프레이밍하고 `mldsa.sign`으로 Dilithium-5 서명을 생성하세요.
 
 ## 온체인 풋프린트 최적화

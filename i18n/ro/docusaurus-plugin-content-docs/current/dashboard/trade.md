@@ -10,7 +10,7 @@ sidebar_position: 4
 Pagina **Tranzacționare** (intitulată „QoreChain DEX") este un ecran de schimb cu tokenuri de test, cu patru file: **Swap**, **Pools**, **Add Liquidity** și **My Positions**. Este făcută pentru a încerca un flux de schimb de la cap la coadă cu tokenuri de test, înainte să existe pool-uri reale. Pentru designul automated market maker-ului nativ al QoreChain, vezi [AMM și lichiditate on-chain](/architecture/amm).
 
 :::caution Deocamdată doar tokenuri de test
-Tot ce rulează pe această pagină rulează pe **testnet**, indiferent ce rețea arată antetul. Pe mainnet, pagina este în continuare condiționată de autentificare și de confirmare, dar afișează `qorechain-diana` și tokenuri de testnet. Doar cinci tokenuri de test QoreSwap se decontează on-chain; tot restul de aici este o zonă de exersare. Modulul AMM nativ al QoreChain este activ, dar încă nu au fost create pool-uri pe niciuna dintre rețele (`GET /qorechain/amm/v1/pools` returnează o listă goală pe ambele, verificat la 27 octombrie 2026).
+Tot ce rulează pe această pagină rulează pe **testnet**, indiferent ce rețea arată antetul. Pe mainnet, pagina este în continuare condiționată de autentificare și de confirmare, dar afișează `qorechain-diana` și tokenuri de testnet. Doar cinci tokenuri de test QoreSwap se decontează on-chain; tot restul de aici este o zonă de exersare. Modulul AMM nativ al QoreChain este activ. Mainnet-ul nu are niciun pool; testnet-ul are pool-uri (`GET /qorechain/amm/v1/pools`, verificat la 11 decembrie 2026), iar pagina Trade nu le folosește.
 :::
 
 ## Inovații {#innovations}
@@ -67,13 +67,13 @@ Fiecare intrare afișează perechea de tokenuri, suma din fiecare token, pondere
 | --- | --- | --- | --- |
 | Schimb de WQOR, QUSDC, QUSDT, QWETH, QWBTC | `dashboard.qorechain.io/trade` | EVM testnet, chain ID 9800 | Da |
 | Alte perechi, Pools, Add Liquidity, My Positions | `dashboard.qorechain.io/trade` | Testnet | Nu, registru de exersare |
-| AMM nativ | Vezi [AMM](/architecture/amm) | Ambele rețele | Nu există încă pool-uri |
+| AMM nativ | Vezi [AMM](/architecture/amm) | Ambele rețele | Niciun pool pe mainnet; pool-uri pe testnet, nefolosite de această pagină |
 
 ## Limite și probleme cunoscute {#limits}
 
 - **Fără tranzacționare pe mainnet.** Pagina ignoră comutatorul de rețea și afișează conținut de testnet și pe mainnet.
 - **Doar cinci tokenuri se decontează on-chain.** Tokenurile Fest din [Faucet](/dashboard/faucet#fest-tokens) nu sunt pe această pagină.
-- **AMM-ul nativ nu are pool-uri** pe niciuna dintre rețele. Pool-urile reale vor fi descrise când vor exista.
+- **Mainnet-ul nu are niciun pool AMM nativ.** Testnet-ul are pool-uri, pe care pagina Trade nu le folosește.
 - **Cifrele pool-urilor** sunt date de exersare, nu date de piață.
 - **Tokenurile de testnet nu au valoare** și nu pot fi schimbate pe nimic.
 

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Architecture Overview
 
-QoreChain is a modular blockchain node composed of three primary processes — the chain node, AI sidecar, and block indexer — backed by a Postgres database and monitored via Prometheus and Grafana. Mainnet (`qorechain-vladi`, EVM chain ID **9801**) has been live since 7 June 2026 on release **v3.2.9** (applied at height 4,420,000 on 26 November 2026; v3.2.8 had been applied at height 4,273,000 on 18 November), with a parallel testnet (`qorechain-diana`, EVM chain ID **9800**, on v3.2.10 since 24 November 2026, after v3.2.9 from 20 November, one release ahead of mainnet). The chain is built on the Cosmos SDK v0.53. The following diagram shows the high-level component layout.
+QoreChain is a modular blockchain node composed of three primary processes — the chain node, AI sidecar, and block indexer — backed by a Postgres database and monitored via Prometheus and Grafana. Mainnet (`qorechain-vladi`, EVM chain ID **9801**), first launched 7 June 2026; first block of the current chain 29 June 2026, runs release **v3.2.10** (applied at height 4,653,500 on 9 December 2026), with a parallel testnet (`qorechain-diana`, EVM chain ID **9800**, on v3.3.0 since 8 December 2026). The chain is built on the Cosmos SDK v0.53. The following diagram shows the high-level component layout.
 
 The transaction lifecycle below summarises how a submitted transaction flows through the node — from the AnteHandler decorator chain (security and fee checks) into VM execution and on-chain settlement:
 
@@ -47,7 +47,7 @@ flowchart LR
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
 │  │  ┌──────┐   ┌───────┐   ┌───────────┐                    │           │
 │  │  │x/burn│   │x/xqore│   │x/inflation│                    │           │
-│  │  │12 src│   │lock/  │   │capped     │                    │           │
+│  │  │14 src│   │lock/  │   │capped     │                    │           │
 │  │  │37/30/│   │unlock │   │emission   │                    │           │
 │  │  │20/10/│   │PvP    │   │emission   │                    │           │
 │  │  │3     │   │       │   │590M cap   │                    │           │
@@ -60,8 +60,8 @@ flowchart LR
 │  │  │37 QCB    │  │BTC re-   │  │ account   │  │abstract. │ │           │
 │  │  │configs   │  │staking   │  │session key│  │multi-tok │ │           │
 │  │  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────┘ │           │
-│  │  QCB Bridge     Babylon IBC   ERC-4337-like   ibc/USDC    │           │
-│  │  PQC-signed     BTC finality  social recov.   ibc/ATOM    │           │
+│  │  QCB Bridge     Babylon IBC   ERC-4337-like   QOR only    │           │
+│  │  PQC-signed     BTC finality  social recov.   accepted    │           │
 │  │  36 ext chains  checkpoint    spending rules  fee convert  │           │
 │  │  ┌──────────┐                                              │           │
 │  │  │x/fair    │  Lane config (not enforced): PQC|MEV|AI|... │           │
@@ -162,13 +162,13 @@ QoreChain registers **48 genesis modules, 20 of them QoreChain-specific**, group
 
 **Virtual Machines**
 
-* `x/vm` — VM routing and lifecycle management
+* `x/vm` — The EVM module (from the EVM framework)
 * `x/svm` — SVM runtime: BPF deployment/execution, rent collection, Solana-compatible RPC
 * `x/crossvm` — Cross-VM communication through the bridge precompile (from the EVM) and `MsgCrossVMCall`; not every direction exists, and no cross-VM call can be made on mainnet today (see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **Tokenomics and Liquidity**
 
-* `x/burn` — 12 burn sources (13 from v3.2.4), EndBlocker fee distribution (37/30/20/10/3 split)
+* `x/burn` — 14 burn sources, EndBlocker fee distribution (37/30/20/10/3 split)
 * `x/xqore` — Governance-boosted staking design: lock/unlock, graduated exit penalties, PvP rebase (accounting only; lock and unlock transactions are not yet wired on the live networks)
 * `x/inflation` — Capped emission: a fixed amount minted per epoch until a hard cumulative cap (590,000,000 QOR) is reached
 * `x/amm` — On-chain liquidity / automated market maker
@@ -183,8 +183,13 @@ QoreChain registers **48 genesis modules, 20 of them QoreChain-specific**, group
 
 * `x/abstractaccount` — Smart accounts: multisig, social recovery, session keys, spending rules (switched off on mainnet, `enabled = false`; enabled on the testnet)
 * `x/fairblock` — MEV protection: threshold IBE encrypted mempool framework (disabled on both networks)
-* `x/gasabstraction` — Multi-token gas payment design: ibc/USDC, ibc/ATOM fee conversion (no IBC fee token is accepted yet, so fees are paid in QOR)
+* `x/gasabstraction` — Multi-token gas payment design (the accepted token list contains only `uqor`, so fees are paid in QOR)
 * `x/license` — Chain licensing
+
+**Light Nodes and Staking**
+
+* `x/lightnode`: light node registration, heartbeats and the 3% reward share
+* `x/stakingtier`: optional time-locked staking (added by a later upgrade, v3.2.4; not one of the genesis modules)
 
 **Rollups**
 
@@ -196,7 +201,7 @@ Every transaction passes through a decorator chain before execution; any decorat
 
 **Cosmos lane** (in order): `RejectMessages` (no `MsgEthereumTx` on this lane) → `AuthzLimiter` (no EVM or vesting-creation messages inside authz, and from v3.2.3 no post-quantum key-management messages) → `SetUpContext` → mempool and multisig-depth guards → QoreChain Native simulation-gas, tx-counter, gas-register and contracts decorators → `CircuitBreaker` → extension-option check → `ValidateBasic` → `TxTimeout` → `Memo` → validator-licence gate (`MsgCreateValidator`) → `PQCVerify` → `PQCHybridVerify` → `PQCReplayGuard` → `AIAnomaly` (includes the per-sender rate limit) → `FairBlock` → `SVMComputeBudget` → `SVMDeductFee` → `MinGasPrice` → `ConsumeTxSize` → `GasAbstraction` → `DeductFee` → `SetPubKey` → `ValidateSigCount` → `SigGasConsume` → `SigVerify` → `IncrementSequence` → burn transaction counter → IBC redundant-relay check → gas-wanted tracking.
 
-**EVM lane** (transactions carrying the Ethereum extension option): `CircuitBreaker` → the EVM mono decorator (signature, nonce, fee and balance checks) → `EVMWindowDecorator` (registered post-quantum key and a live authorisation window; see [EVM authorisation window](/getting-started/first-transaction#evm-window)).
+**EVM lane** (transactions carrying the Ethereum extension option): `CircuitBreaker` → replay guard → the EVM mono decorator (signature, nonce, fee and balance checks) → `EVMWindowDecorator` (registered post-quantum key and a live authorisation window; see [EVM authorisation window](/getting-started/first-transaction#evm-window)) → AI anomaly and rate limit → burn transaction counter.
 
 Key decorators on the Cosmos lane:
 

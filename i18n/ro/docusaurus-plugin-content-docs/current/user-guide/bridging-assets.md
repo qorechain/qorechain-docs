@@ -10,11 +10,11 @@ sidebar_position: 5
 Acest ghid descrie cum este proiectată mutarea activelor între QoreChain și alte rețele blockchain. Stratul de interoperabilitate al QoreChain este construit în jurul a **37 de configurații de lanț** (36 de lanțuri externe plus Injective, accesat prin IBC) și până la **8 contrapărți IBC** pentru lanțurile din ecosistemul Cosmos.
 
 :::caution Nu este activ pe nicio rețea
-Modulul de punte este implementat pe mainnet și testnet, dar **nicio rută de punte nu este activă**: toate cele 37 de configurații de lanț sunt în starea `pending`, fără niciun contract de punte setat, nu este înregistrat niciun validator de punte, nu a fost creată vreodată nicio operațiune de punte și nu există niciun canal IBC pe mainnet (testnet-ul are un singur canal de test ICS-20 către un lanț cu ID `provider`, niciunul către contrapărțile numite mai jos). Tot ce urmează descrie designul intenționat. Nu trimite active așteptând să fie transferate prin punte. Vezi [Arhitectura punții](/architecture/bridge-architecture) pentru tabelul stării curente.
+Modulul de punte este implementat pe mainnet și testnet, dar **nicio rută de punte nu este activă**: toate cele 37 de configurații de lanț sunt în starea `pending`, fără niciun contract de punte setat, și nu a fost creată vreodată nicio operațiune de punte. Mainnet-ul nu are niciun validator de punte și niciun canal IBC. Testnet-ul are trei validatori de punte înregistrați pentru testare și zece canale ICS-20 deschise către rețele publice de test (vezi [IBC](#ibc-test-channel)). Tot ce urmează descrie designul intenționat. Nu trimite active așteptând să fie transferate prin punte. Vezi [Arhitectura punții](/architecture/bridge-architecture) pentru tabelul stării curente.
 :::
 
 :::note
-Comenzile de mai jos folosesc testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea de lanț **v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) rulează versiunea de lanț **v3.2.9** (din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18; v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie). Înlocuiește chain ID-ul și endpoint-urile de mainnet din pagina **Conectarea la Mainnet** după ce o rută este activată. Stare verificată la 27 octombrie 2026: toate cele 37 de configurații de lanț sunt `pending` pe ambele rețele.
+Comenzile de mai jos folosesc testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea de lanț **v3.3.0** din 8 decembrie 2026, după v3.2.10 din 24 noiembrie). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) rulează versiunea de lanț **v3.2.10** (din 9 decembrie 2026, înălțimea 4.653.500, propunerea de guvernanță 21; v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie). Înlocuiește chain ID-ul și endpoint-urile de mainnet din pagina **Conectarea la Mainnet** după ce o rută este activată. Stare verificată la 11 decembrie 2026: toate cele 37 de configurații de lanț sunt `pending` pe ambele rețele.
 :::
 
 ---
@@ -25,7 +25,7 @@ QoreChain este proiectat să ofere două protocoale de punte:
 
 | Protocol                                 | Conexiuni                          | Caz de utilizare                                                                 |
 | ---------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
-| **IBC** (Inter-Blockchain Communication) | până la 8 canale (niciunul deschis) | Interoperabilitate nativă cu lanțuri compatibile IBC                          |
+| **IBC** (Inter-Blockchain Communication) | până la 8 canale (niciunul pe mainnet) | Interoperabilitate nativă cu lanțuri compatibile IBC                          |
 | **QCB** (QoreChain Bridge)               | 37 de configurații (toate pending) | Transferuri cross-chain cu rețele non-IBC prin atestări securizate PQC |
 
 O enumerare completă a fiecărei configurații de lanț se găsește pe pagina **Arhitectura punții**. Acest ghid se concentrează pe modul în care este proiectat să funcționeze un transfer prin punte.
@@ -34,30 +34,30 @@ O enumerare completă a fiecărei configurații de lanț se găsește pe pagina 
 
 ## IBC
 
-IBC face parte din design (Cosmos Hub, Osmosis, Noble, Celestia, Stride, Akash, Babylon, Injective), dar **niciuna dintre aceste contrapărți nu este încă conectată**: mainnet-ul nu are niciun canal sau client IBC, iar testnet-ul are doar un singur canal de test ICS-20 către un lanț cu ID `provider` (verificat la 27 octombrie 2026), așa că pentru aceste lanțuri nu există nimic prin care să se poată transfera. Această pagină va lista canalele după ce vor fi deschise.
+IBC face parte din design (Cosmos Hub, Osmosis, Noble, Celestia, Stride, Akash, Babylon, Injective). Mainnet-ul nu are niciun canal sau client IBC, deci acolo nu există nimic prin care să se poată transfera. Testnet-ul are zece canale ICS-20 deschise către rețele publice de test: Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora și ixo (verificat la 11 decembrie 2026).
 
 ### Completări IBC în v3.2.6 {#ibc-testnet-v326}
 
-Trei funcționalități IBC au sosit cu v3.2.6: pe testnet din 27 octombrie 2026, pe mainnet din 4 noiembrie 2026, unde propunerea de guvernanță 15 le-a activat ca funcționalități de protocol (lista mainnet-ului de la `/qorechain/pqc/v1/protocol_features` arată `ibc-rate-limit`, `ibc-packet-forward` și `ibc-wasm-light-client` ca activate, iar `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` răspunde cu `200` și o listă goală; verificat la 4 noiembrie 2026). Activat nu înseamnă folosit: mainnet-ul tot nu are niciun client sau canal IBC, iar setările de mai jos se stabilesc ulterior prin voturi separate de guvernanță.
+Trei funcționalități IBC au sosit cu v3.2.6: pe testnet din 27 octombrie 2026, pe mainnet din 4 noiembrie 2026, unde propunerea de guvernanță 15 le-a activat ca funcționalități de protocol (lista mainnet-ului de la `/qorechain/pqc/v1/protocol_features` arată `ibc-rate-limit`, `ibc-packet-forward` și `ibc-wasm-light-client` ca activate, iar `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` a răspuns cu `200` și o listă goală când a fost verificat la 4 noiembrie 2026). Activat nu înseamnă folosit: mainnet-ul tot nu are niciun client sau canal IBC, iar setările de mai jos se stabilesc ulterior prin voturi separate de guvernanță.
 
-* **Limită de rată IBC.** Guvernanța poate seta o cotă pe canal pentru transferurile IBC (un procent întreg din ofertă pe fereastră de ore). **Nu este automată**: nu este setată nicio limită în prezent, iar un set gol înseamnă nelimitat. Un pachet redirecționat este taxat pe ambele canale, iar o rambursare returnează cota. Aceasta este separată de întrerupătoarele automate ale punții descrise la [Modelul de securitate](#security-model).
+* **Limită de rată IBC.** Guvernanța poate seta o cotă pe canal pentru transferurile IBC (un procent întreg din ofertă pe fereastră de ore). **Nu este automată**: un set gol înseamnă nelimitat. Mainnet-ul nu are limite; testnet-ul limitează QOR la 1% din ofertă la 24 de ore pe fiecare dintre canalele sale. Un pachet redirecționat este taxat pe ambele canale, iar o rambursare returnează cota. Aceasta este separată de întrerupătoarele automate ale punții descrise la [Modelul de securitate](#security-model).
 * **Redirecționarea pachetelor (packet forwarding).** Un transfer care sosește prin IBC v1 poate purta un memo de forma `{"forward":{"receiver":"...","port":"transfer","channel":"channel-N"}}` pentru a fi trimis mai departe către alt lanț, cu rambursări către expeditor dacă un hop eșuează. Nu există reîncercări, iar un hop expiră implicit după 10 minute. Un token care se convertește într-un ERC-20 la sosire nu poate fi redirecționat.
 * **Clienți light 08-wasm.** Stocarea, migrarea și eliminarea unui binar de client light wasm sunt rezervate autorității, iar tipurile de client permise conțin doar clientul standard până când guvernanța adaugă `08-wasm`.
 
-Citește limitele cu `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (`{"rate_limits":[]}` astăzi pe ambele rețele).
+Citește limitele cu `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (la 11 decembrie 2026 `{"rate_limits":[]}` pe mainnet și o limită `uqor` pe canal pe testnet).
 
-**Ce rețea ce are (testnet verificat la 27 octombrie 2026, mainnet la 4 noiembrie 2026).**
+**Ce rețea ce are (verificat la 11 decembrie 2026).**
 
-| | Mainnet `qorechain-vladi` (acum v3.2.9) | Testnet `qorechain-diana` (acum v3.2.10) |
+| | Mainnet `qorechain-vladi` (acum v3.2.10) | Testnet `qorechain-diana` (acum v3.3.0) |
 |---|---|---|
-| Transfer ICS-20 (IBC v1) | Integrat, dar niciun canal nu este deschis | Integrat, un canal deschis |
-| Limită de rată IBC | Activată, fără limite setate (interogarea răspunde `200`, listă goală) | Disponibilă, fără limite setate |
+| Transfer ICS-20 (IBC v1) | Integrat, dar niciun canal nu este deschis | Integrat, zece canale deschise |
+| Limită de rată IBC | Activată, fără limite setate (interogarea răspunde `200`, listă goală) | O limită QOR de 1% la 24 de ore pe fiecare canal |
 | Redirecționarea pachetelor | Activată ca funcționalitate de protocol; niciun canal pe care să redirecționeze | Disponibilă (doar IBC v1) |
 | Clienți light 08-wasm | Activați ca funcționalitate de protocol; lista de checksum-uri este goală, niciun client wasm până când guvernanța permite `08-wasm` | Setul de mesaje există, dar nu se poate crea niciun client wasm până când guvernanța permite `08-wasm` |
 
-### Canalul de test de pe testnet {#ibc-test-channel}
+### Canalele de test de pe testnet {#ibc-test-channel}
 
-Testnet-ul are un singur canal de transfer deschis, `channel-0` (port `transfer`, `connection-0`, versiunea `ics20-1`, neordonat). Contrapartea sa este testnet-ul Cosmos Hub (ID de lanț `provider`, canal `channel-600`). Testnet-ul a văzut o singură denominație IBC, `uatom`, sosind prin `channel-0`; QoreChain păstrează pentru ea și o pereche ERC-20, deținută de modul. Citește starea cu:
+Testnet-ul are zece canale de transfer deschise, de la `channel-0` la `channel-9` (port `transfer`, versiunea `ics20-1`). Exemplele de mai jos folosesc `channel-0`, a cărui contraparte este testnet-ul Cosmos Hub (ID de lanț `provider`, canal `channel-600`). Citește canalele și denominațiile curente cu:
 
 ```bash
 curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels
@@ -72,7 +72,7 @@ qorechaind tx ibc-transfer transfer transfer channel-0 <receiver_on_the_hub_test
 qorechaind tx pqc cosign ibc.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
 ```
 
-Acesta este un canal de test între două rețele de test; tokenurile nu au valoare. Livrarea unui pachet necesită un relayer care rulează pentru canal. Poți rula unul propriu cu [QORel](/qorel/overview); acest manual nu promite un serviciu de relayer rulat de QoreChain, așa că un transfer poate rămâne în așteptare. Nu folosi comenzile de mai sus pe mainnet: acolo nu există niciun canal deschis, iar tranzacția ar eșua.
+Acestea sunt canale între rețele de test; tokenurile nu au valoare. Livrarea unui pachet necesită un relayer care rulează pentru canal. Poți rula unul propriu cu [QORel](/qorel/overview); acest manual nu promite un serviciu de relayer rulat de QoreChain, așa că un transfer poate rămâne în așteptare. Nu folosi comenzile de mai sus pe mainnet: mainnet-ul nu are niciun canal deschis, iar tranzacția ar eșua.
 
 ---
 
@@ -152,7 +152,7 @@ Puntea QoreChain este proiectată să fie protejată prin mai multe straturi de 
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Multisig PQC 7-din-10**    | Fiecare operațiune de punte necesită atestări de la cel puțin 7 din 10 validatori ai punții, fiecare folosind semnături criptografice post-cuantice.  |
 | **Perioadă de contestare de 24 de ore** | Transferurile care depășesc pragul pentru transferuri mari (100,000 QOR) intră într-o fereastră de contestare de 24 de ore, în care validatorii sau observatorii pot semnala tranzacții frauduloase. |
-| **Întrerupătoare automate**  | Proiectate pentru puntea QCB: limitatoare automate opresc operațiunile punții dacă sunt detectate volume anormale sau tipare suspecte, iar operațiunile sunt reluate după o verificare manuală. Se aplică punții QCB, nu IBC; limita de rată IBC (doar pe testnet) este setată de guvernanță, nu este automată și în prezent nu are nicio limită setată. |
+| **Întrerupătoare automate**  | Proiectate pentru puntea QCB: limitatoare automate opresc operațiunile punții dacă sunt detectate volume anormale sau tipare suspecte, iar operațiunile sunt reluate după o verificare manuală. Se aplică punții QCB, nu IBC; limita de rată IBC există pe ambele rețele și este setată de guvernanță. Mainnet-ul nu are limite și niciun canal; testnet-ul limitează QOR la 1% din ofertă la 24 de ore pe fiecare canal. |
 
 ---
 

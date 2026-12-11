@@ -39,7 +39,7 @@ Tout ce qui figure dans cette section relève de la conception proposée, et tou
 3. Un client léger accepte un checkpoint signé par plus des deux tiers de la puissance de l'ensemble que nommait son dernier checkpoint de confiance.
 4. Deux checkpoints différents pour une même époque, chacun avec un quorum, constituent une mauvaise conduite ; la preuve nomme les doubles signataires.
 
-Le consensus par bloc resterait inchangé. Les hauteurs à l'intérieur d'une époque restent classiques jusqu'au checkpoint suivant ; un client qui a besoin de la garantie post-quantique utilise les hauteurs de checkpoint et accepte jusqu'à une époque de latence.
+La conception des checkpoints laisse le consensus par bloc inchangé. Dans cette conception, les hauteurs à l'intérieur d'une époque ne sont couvertes qu'à partir du checkpoint suivant ; un client qui a besoin de la garantie post-quantique utilise les hauteurs de checkpoint et accepte jusqu'à une époque de latence.
 
 **Formats** (tous les entiers en big-endian, octet de version `0x01`) :
 
@@ -208,11 +208,11 @@ Source : [github.com/qorechain/qorechain-pq-light-client](https://github.com/qor
 
 ## Limites et problèmes connus {#limits}
 
-- **Il ne rend post-quantique ni QoreChain, ni aucun canal IBC, pont ou relayeur.** Les clés de consensus des validateurs ne sont pas post-quantiques aujourd'hui, et aucune mise à niveau pour changer cela n'est programmée.
+- **Il ne rend post-quantique ni QoreChain, ni aucun canal IBC, pont ou relayeur.** Les signatures des validateurs du mainnet ne sont pas post-quantiques aujourd'hui. Le package ne lit ni ne vérifie les signatures de blocs ML-DSA-65 du testnet.
 - **Il ne peut pas suivre un réseau en production.** `fetchCheckpoint` échoue toujours avec `REQUIRES_CHAIN_SUPPORT`. Il fonctionne sur des ensembles de validateurs simulés et sur les vecteurs partagés.
 - **La spécification est un brouillon, ouvert à la relecture.** Rien dans celle-ci n'est un engagement.
 - **Notes de conception sans code :** le type de client IBC (section 14) et les vérificateurs EVM et Solana (section 15).
-- **Les hauteurs à l'intérieur d'une époque restent classiques.** Même avec des checkpoints, la vérification post-quantique s'appliquerait aux hauteurs de checkpoint.
+- **Les hauteurs à l'intérieur d'une époque ne sont pas couvertes par un checkpoint.** Dans cette conception, la vérification par checkpoint s'applique aux hauteurs de checkpoint.
 - **Ce qui peut être qualifié de route post-quantique.** Une route peut être qualifiée de post-quantique lorsque les deux extrémités vérifient l'état signé de façon post-quantique de l'autre extrémité, dans les deux sens, sans étape classique : aucun client léger classique à aucune extrémité, aucun wrapper SNARK à base d'appariements, aucun comité d'attestateurs classique. Des signatures de compte post-quantiques ne suffisent pas à rendre une route post-quantique. Les comptes QoreChain signent avec ML-DSA-87 et secp256k1 ; décrivez cela comme des « signatures de compte post-quantiques », pas comme une route post-quantique.
 - **Les racines de confiance sont subjectives.** Le protocole ne peut pas protéger un client qui part d'une mauvaise racine.
 - **Pré-1.0.** Les versions mineures peuvent modifier l'API.

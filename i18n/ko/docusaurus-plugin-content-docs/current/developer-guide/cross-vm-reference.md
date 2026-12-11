@@ -12,7 +12,7 @@ sidebar_position: 9
 이 페이지는 릴리스 v3.2.8의 필드, 비용, 제한을 정리한 레퍼런스이며 실행 예시를 담고 있습니다. 모든 방향이 존재하는 것은 아닙니다. [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요. 개념, 수명 주기, 이전 동작은 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)에, SDK 안내는 [크로스 VM 가이드](/sdk/guides/cross-vm)에 있습니다.
 
 :::note v3.2.8이 실행되는 곳
-**`qorechain-vladi`** 메인넷은 2026년 11월 26일부터 **v3.2.9**를 실행합니다(거버넌스 제안 18, 높이 4,420,000). **`qorechain-diana`** 테스트넷은 2026년 11월 24일부터 **v3.2.10**을 실행합니다(높이 10,654,800). 두 네트워크 모두 여기에 설명된 v3.2.8 규칙을 포함합니다(테스트넷은 11월 12일부터, 메인넷은 11월 18일부터 v3.2.8을 실행했습니다). 테스트넷에서는 v3.2.10부터 EVM에서 SVM으로의 호출이 존재합니다([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조). 메인넷에서는 크로스 VM 호출을 할 수 없습니다. 아래의 예제와 확인은 각 항목 옆에 명시된 릴리스의 테스트넷에서 실행한 것입니다.
+**`qorechain-vladi`** 메인넷은 2026년 12월 9일부터 **v3.2.10**을 실행합니다(긴급 거버넌스 제안 21, 높이 4,653,500). **`qorechain-diana`** 테스트넷은 2026년 12월 8일부터 **v3.3.0**을 실행합니다(높이 11,529,500). 두 네트워크 모두 여기에 설명된 v3.2.8 규칙을 포함합니다(테스트넷은 11월 12일부터, 메인넷은 11월 18일부터 v3.2.8을 실행했습니다). 테스트넷에서는 v3.2.10부터 EVM에서 SVM으로의 호출이 존재합니다([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조). 메인넷에서는 크로스 VM 호출을 할 수 없습니다. 아래의 예제와 확인은 각 항목 옆에 명시된 릴리스의 테스트넷에서 실행한 것입니다.
 :::
 
 :::caution 호출 메시지를 지금 사용할 수 있나요?
@@ -59,9 +59,9 @@ curl -s https://api-testnet.qore.host/cosmos/circuit/v1/disable_list
 | 20바이트 주소를 가진 계정(테스트넷) | SVM | 가능, 계정 자신의 메시지로, 자금 없이 | 이 페이지에서 다루지 않음 |
 | QoreChain Native 컨트랙트, `MsgCrossVMCall`을 자기 자신으로 디스패치 | EVM | 예(`async`가 false, 기본값) | 예 |
 | QoreChain Native 컨트랙트, `MsgCrossVMCall`을 자기 자신으로 디스패치 | QoreChain Native | 거부됨(자기 레인) | 거부됨(자기 레인) |
-| QoreChain Native 컨트랙트 | SVM | 불가능 | 불가능 |
-| `0x0901`을 통해 도달한 QoreChain Native 컨트랙트 | EVM | 거부됨 | 거부됨 |
-| SVM 프로그램 | EVM, QoreChain Native | 불가능 | 불가능 |
+| QoreChain Native 컨트랙트 | SVM | 테스트넷에서 v3.3.0부터 가능. 컨트랙트를 위해 파생된 주소로 서명 | 이 페이지에서 다루지 않음 |
+| `0x0901`을 통해 도달한 QoreChain Native 컨트랙트 | EVM | 테스트넷에서 v3.3.0부터 가능 | 이 페이지에서 다루지 않음 |
+| SVM 프로그램 | EVM, QoreChain Native | 거버넌스에 등록된 프로그램만(테스트넷, v3.3.0부터). 2026년 12월 11일 기준 등록된 프로그램 없음 | 이 페이지에서 다루지 않음 |
 
 이 표는 `MsgCrossVMCall`을 다룹니다. EVM 컨트랙트와 계정은 대신 EVM 트랜잭션 안에서 `0x0901` 브리지 프리컴파일을 통해 호출합니다. [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하세요. 메인넷에서는 크로스 VM 호출을 할 수 없습니다.
 
@@ -141,7 +141,7 @@ curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params
 | `max_message_size` | `65536` | 페이로드의 최대 바이트 수. |
 | `max_queue_size` | `1000` | 한 번에 큐에 넣을 수 있는 최대 호출 수. |
 | `queue_timeout_blocks` | `100` | 실행되지 않은 호출이 시간 초과되기까지의 블록 수. |
-| `bridge_allowed_targets` | 테스트넷에서는 `cosmwasm:qor1...` 항목 다섯 개와 `svm:` 항목 하나(System 프로그램)(2026년 11월 29일. 거버넌스에 따라 변경되므로 실시간으로 읽으세요), 메인넷에서는 비어 있음 | `0x0901` 브리지가 호출할 수 있는 QoreChain Native 컨트랙트와 SVM 프로그램. 비어 있으면 브리지가 닫힌 상태입니다. |
+| `bridge_allowed_targets` | 테스트넷에서는 `cosmwasm:qor1...` 항목 여덟 개와 `svm:` 항목 하나(System 프로그램)(2026년 12월 11일. 거버넌스에 따라 변경되므로 실시간으로 읽으세요), 메인넷에서는 비어 있음 | `0x0901` 브리지가 호출할 수 있는 QoreChain Native 컨트랙트와 SVM 프로그램. 비어 있으면 브리지가 닫힌 상태입니다. |
 | `bridge_target_pins` | 고정된 QoreChain Native 대상: `target`, `code_id`, `history_len` | 브리지가 호출하려면 고정된 대상이 계속 실행하고 있어야 하는 코드. SVM 프로그램 고정은 [EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm)를 참조하세요. |
 | `max_pending_per_sender` | `100` | 한 발신자가 가질 수 있는 큐 호출 수. |
 | `max_cosmos_tx_gas` | `"50000000"` | Native 트랜잭션 하나가 선언할 수 있는 최대 가스. |
@@ -357,7 +357,7 @@ QoreChain Native 컨트랙트는 자기 자신을 발신자로 하여 `MsgCrossV
 - EVM은 컨트랙트를 32바이트 주소의 **마지막 20바이트**로 봅니다. EVM 컨트랙트가 `msg.sender`가 일반 계정이라는 점에 의존하지 않도록 하세요.
 - v3.2.8부터는 호출자가 시작할 때보다 더 많은 네이티브 QOR를 보유하게 되는 호출은 실패하며 비용이 청구됩니다. 이 방향을 염두에 둔 EVM 컨트랙트는 `msg.sender`에게 네이티브 QOR를 지급하지 말고 ERC-20 토큰이나 호출에 명시된 20바이트 계정에 지급해야 합니다.
 - 자기 자신으로 동작하는 컨트랙트는 EVM 윈도우의 제한을 받지 않습니다. 계정의 authz 부여 아래에서 디스패치된 호출은 제한을 받습니다. 아래를 참조하세요.
-- `0x0901`을 통해 도달한 QoreChain Native 컨트랙트는 EVM을 다시 호출할 수 없습니다. 브리지 아래에서 authz `MsgExec`는 다른 계정의 `MsgCrossVMCall`을 담을 수 없습니다.
+- 테스트넷에서는 v3.3.0부터 `0x0901`을 통해 도달한 QoreChain Native 컨트랙트가 EVM을 다시 호출할 수 있습니다. 브리지 아래에서 authz `MsgExec`는 다른 계정의 `MsgCrossVMCall`을 담을 수 없습니다.
 
 두 모드 모두 이전에 테스트넷에서 실행했습니다(동기는 높이 9,795,779, 비동기는 높이 9,795,783). 이 메시지를 디스패치하는 컨트랙트 쪽 Rust 코드는 이 페이지를 위해 실행하지 않았습니다.
 

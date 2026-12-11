@@ -10,7 +10,7 @@ sidebar_position: 7
 O tranzacție Ethereum poartă o singură semnătură secp256k1 și nimic altceva, deci nu poate purta semnătura post-cuantică (ML-DSA-87) pe care QoreChain o cere oricărei alte tranzacții. **Fereastra de autorizare EVM** închide această lacună. Contul deschide mai întâi o fereastră limitată printr-un mesaj QoreChain Native care **este** semnat cu cheia lui post-cuantică, iar lane-ul EVM admite apoi tranzacțiile obișnuite ale contului (MetaMask, ethers.js, Hardhat sau Foundry) doar cât timp fereastra le acoperă. Această pagină este referința completă despre cum se comportă o fereastră în versiunea **v3.2.8**.
 
 :::note Unde rulează v3.2.8
-Mainnet-ul **`qorechain-vladi`** rulează **v3.2.9** din 26 noiembrie 2026 (propunerea de guvernanță 18, înălțimea 4.420.000); testnet-ul **`qorechain-diana`** rulează **v3.2.10** din 24 noiembrie 2026. Opțiunile și regulile marcate „v3.2.8" mai jos se aplică pe ambele, la fel și listele din interogare marcate „v3.2.9". Un nod sub v3.2.8 refuză un mesaj de fereastră care setează listele noi. Verificările și rulările de test de pe această pagină au fost făcute pe testnet.
+Mainnet-ul **`qorechain-vladi`** rulează **v3.2.10** din 9 decembrie 2026 (propunerea de guvernanță expedited 21, înălțimea 4.653.500); testnet-ul **`qorechain-diana`** rulează **v3.3.0** din 8 decembrie 2026. Opțiunile și regulile marcate „v3.2.8" mai jos se aplică pe ambele, la fel și listele din interogare marcate „v3.2.9". Un nod sub v3.2.8 refuză un mesaj de fereastră care setează listele noi. Verificările și rulările de test de pe această pagină au fost făcute pe testnet.
 :::
 
 ## De ce contează {#why}
@@ -244,7 +244,7 @@ SDK-ul nu deschide niciodată o fereastră în locul dumneavoastră. O fereastr�
 
 | Câmp (flag CLI) | Limită | Semnificație |
 | --------------- | ------ | ------------ |
-| `blocks` (primul argument) | 1 până la 17,280 | Fereastra nu admite nimic după înălțimea de deschidere plus `blocks`. Este un număr de blocuri, nu o durată: aproximativ 5 ore pe testnet și aproximativ 15 ore pe mainnet la timpii de bloc de azi |
+| `blocks` (primul argument) | 1 până la 17,280 | Fereastra nu admite nimic după înălțimea de deschidere plus `blocks`. Este un număr de blocuri, nu o durată: aproximativ 7 ore pe testnet și aproximativ 23 de ore pe mainnet la timpii de bloc de azi |
 | `max_txs` (al doilea argument) | 1 până la 1,000 | Câte tranzacții EVM admite |
 | `max_value` (al treilea argument) | pozitiv | Total uqor pe care fereastra îl lasă să iasă din cont: valoarea transferată **plus** comisionul maxim (limita de gaz înmulțită cu plafonul comisionului) al fiecărei tranzacții admise |
 | `native_only` (`--native-only`) | true sau false | Admite doar transferuri simple de QOR: fără calldata, fără creare de contract, fără destinatar care poartă cod, fără autorizare EIP-7702 |
@@ -321,7 +321,7 @@ Testnet-ul a răspuns pe 12 noiembrie 2026 cu `tx_max_gas` **30000000** și `pre
 
 | Limită | Valoare | Semnificație |
 | ------ | ------- | ------------ |
-| `tx_max_gas` | 30,000,000 | Cel mai mult gaz pe care îl poate cere o tranzacție EVM; peste el tranzacția este refuzată înainte să ruleze. Execuțiile EVM pornite de un singur mesaj Native împart același buget |
+| `tx_max_gas` | 30,000,000 pe mainnet; 16,777,216 pe testnet din v3.3.0 | Cel mai mult gaz pe care îl poate cere o tranzacție EVM; peste el tranzacția este refuzată înainte să ruleze. Execuțiile EVM pornite de un singur mesaj Native împart același buget |
 | `precompile_input_max_bytes` | 16,384 | Cea mai mare intrare pe care o acceptă un precompilat cu stare protejat |
 | `blocks` fereastră | 17,280 | Cea mai lungă fereastră |
 | `max_txs` fereastră | 1,000 | Cele mai multe tranzacții într-o fereastră |

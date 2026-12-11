@@ -49,7 +49,7 @@ A partir de la versión de cadena **v3.1.82**, la interfaz SVM sirve el **saldo 
 | `getTokenAccountsByOwner`           | `owner`, filtro          | Devuelve las cuentas de token de un propietario                |
 | `getTokenAccountsByDelegate`        | `delegate`, filtro       | Devuelve las cuentas de token de un delegado                   |
 
-Esta tabla y las comprobaciones siguientes son anteriores a la versión v3.2.9; para los métodos de transacción de la testnet consulta [SVM en la testnet](/developer-guide/svm-testnet-v329). En esas comprobaciones, los métodos fuera de esta lista, como `getEpochInfo`, devolvieron `-32601 method not found` (comprobado contra `https://svm.qore.host` y `https://svm-testnet.qore.host`, 23 de octubre de 2026, y `getEpochInfo` de nuevo en la testnet el 7 de noviembre de 2026). **Testnet, v3.2.7:** `getGenesisHash` se responde (devolvió `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` el 7 de noviembre de 2026) y `getVersion` informa además de `qorechain-chain-id`, `qorechain-cluster` (el ID de cadena de Wallet Standard, `solana:` seguido de los primeros 32 caracteres del hash génesis) y `qorechain-genesis-hash`. La misma identidad se sirve por REST en `GET /qorechain/svm/v1/cluster_info` (consulte [Endpoints REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). En la mainnet (v3.2.6) `getGenesisHash` sigue respondiendo `-32601` y `getVersion` solo tiene `solana-core` y `feature-set` (comprobado el 7 de noviembre de 2026). En la mainnet el lane SVM sigue desactivado: allí, esta identidad permite a una wallet reconocer el clúster, no habilita transacciones. Desde v3.2.2, las direcciones base58 en las consultas RPC y gRPC deben ser canónicas y de longitud acotada; una dirección mal formada se rechaza. `getTransaction` se acepta, pero actualmente responde con un sobre que no tiene el campo `result`, así que no cuentes con él. El slot que informa `getSlot` sigue la altura de bloque de la cadena.
+La tabla anterior no es la lista completa. Desde v3.2.9 el servidor implementa el conjunto más amplio de métodos de Solana, incluidos `getEpochInfo`, `getTransaction`, `getSignatureStatuses`, `getBlock`, `getSupply`, `simulateTransaction` y `sendTransaction`, y las suscripciones por websocket; para enviar transacciones en la testnet consulta [SVM en la testnet](/developer-guide/svm-testnet-v329). En la mainnet el lane está cerrado y el endpoint público es de solo lectura. `getGenesisHash` y `getVersion` devuelven la identidad del clúster en ambas redes: `getVersion` informa además de `qorechain-chain-id`, `qorechain-cluster` (el ID de cadena de Wallet Standard, `solana:` seguido de los primeros 32 caracteres del hash génesis) y `qorechain-genesis-hash`. La misma identidad se sirve por REST en `GET /qorechain/svm/v1/cluster_info` (consulta [Endpoints REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). En la mainnet la identidad permite a una wallet reconocer el clúster; no habilita transacciones. Desde v3.2.2, las direcciones base58 en las consultas RPC y gRPC deben ser canónicas y de longitud acotada; una dirección mal formada se rechaza. El slot que informa `getSlot` sigue la altura de bloque de la cadena.
 
 ---
 
@@ -166,7 +166,10 @@ curl -X POST http://localhost:8899 \
   "id": 3,
   "result": {
     "solana-core": "1.18.0-qorechain",
-    "feature-set": 0
+    "feature-set": 4067254875,
+    "qorechain-chain-id": "qorechain-vladi",
+    "qorechain-cluster": "solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi",
+    "qorechain-genesis-hash": "4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er"
   }
 }
 ```

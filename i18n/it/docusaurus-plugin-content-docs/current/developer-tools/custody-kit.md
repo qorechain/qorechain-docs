@@ -68,7 +68,7 @@ Il kit non implementa alcuno schema di firma. La verifica ML-DSA-87 e secp256k1 
 - Una transazione ibrida è un normale `TxRaw` firmato due volte dallo stesso account. La firma ML-DSA-87 viaggia nel body come extension option `/qorechain.pqc.v1.PQCHybridSignature` (`algorithm_id = 1`, una firma di 4.627 byte, facoltativamente la chiave pubblica di 2.592 byte). La firma secp256k1 è la solita firma `SIGN_MODE_DIRECT` sul body finale, extension inclusa.
 - La firma ML-DSA-87 copre sign-bytes che escludono l'extension. Entrambe le reti pubbliche verificano i sign-bytes v2 (una stringa di dominio, il chain id, poi i byte di body e auth info). Sono accettate sia le firme FIPS 204 hedged sia quelle deterministiche. Il formato normativo è la [specifica di firma ibrida di QoreSign](/qoresign/spec/hybrid-signing-v1).
 - Ordine delle operazioni: codifica body e auth info (commissione e gas fissati), calcola i sign-bytes v2, firma con ML-DSA-87, aggiungi l'extension, firma il `SignDoc` con secp256k1, trasmetti.
-- Registrazione della chiave: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, con una prova di possesso facoltativa e consigliata), firmato in modo classico dall'account senza chiave, una volta per ogni indirizzo hot. QoreSign costruisce l'intero messaggio.
+- Registrazione della chiave: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, con una prova di possesso: la testnet la richiede per una prima registrazione e ne rifiuta una che ne sia priva con il codice `pqc` 231; sulla mainnet è opzionale e consigliata), firmato in modo classico dall'account senza chiave, una volta per ogni indirizzo hot. QoreSign costruisce l'intero messaggio.
 - Una transazione ibrida è circa 4,7 KB più grande di una classica e usa più gas, quindi simula sempre.
 
 ### Indirizzi {#addresses}
@@ -272,12 +272,12 @@ Distingui in base a codespace e codice insieme, e conserva il log grezzo.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Release del nodo | v3.2.9 (applicata il 26 novembre 2026; la v3.2.8 il 18 novembre, la v3.2.7 il 12 novembre, la v3.2.6 il 4 novembre, la v3.2.5 il 29 ottobre) | v3.2.10 (applicata il 24 novembre; la v3.2.9 il 20 novembre, la v3.2.8 il 12 novembre, la v3.2.7 il 6 novembre, la v3.2.6 il 27 ottobre, la v3.2.5 il 26 ottobre) |
+| Release del nodo | v3.2.10 (applicata il 9 dicembre 2026; la v3.2.9 il 26 novembre, la v3.2.8 il 18 novembre, la v3.2.7 il 12 novembre, la v3.2.6 il 4 novembre, la v3.2.5 il 29 ottobre) | v3.3.0 (applicata l'8 dicembre 2026; la v3.2.10 il 24 novembre, la v3.2.9 il 20 novembre, la v3.2.8 il 12 novembre, la v3.2.7 il 6 novembre, la v3.2.6 il 27 ottobre, la v3.2.5 il 26 ottobre) |
 
 - La denominazione è `uqor` (1 QOR = 10^6 uqor; sul rail EVM 1 uqor = 10^12 wei). Il gas price minimo è 0.1 uqor, il periodo di unbonding è di 21 giorni e il limite del memo è di 256 caratteri. Questi valori sono stati letti da entrambe le reti il 27 ottobre 2026 (mainnet riletta il 4 novembre 2026: unbonding 1.814.400 secondi, gas price minimo 0.1 uqor, limite del memo 256 caratteri) e possono cambiare per governance, quindi in produzione leggili dalla chain.
 - I depositi non richiedono né chiavi né registrazione. Inviare richiede una chiave ML-DSA-87 registrata per ogni indirizzo hot.
 - Esegui i tuoi full node per la produzione. Gli endpoint pubblici hanno limiti di frequenza e sono pensati per lo sviluppo. Se uno script riceve `403 Forbidden`, imposta un header `User-Agent` esplicito. Vedi [eseguire un nodo](/developer-guide/running-a-node) e [connettersi alla mainnet](/getting-started/connecting-to-mainnet).
-- La testnet riceve ogni release del nodo prima della mainnet. Cambia le regole del gas controllando l'upgrade applicato, non la data (entrambe le reti hanno applicato dalla v3.2.5 alla v3.2.9; la testnet anche la v3.2.10).
+- La testnet riceve ogni release del nodo prima della mainnet. Cambia le regole del gas controllando l'upgrade applicato, non la data (entrambe le reti hanno applicato dalla v3.2.5 alla v3.2.10; la testnet anche la v3.3.0).
 - I token di test sulla testnet (denom bank della forma `erc20:0x...`, un token IBC) non esistono sulla mainnet. Accredita `uqor` su entrambe le reti.
 - I QOR di testnet provengono dal faucet della dashboard di QoreChain e non hanno alcun valore. Vedi [connettersi alla testnet](/getting-started/connecting-to-testnet).
 

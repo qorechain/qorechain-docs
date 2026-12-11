@@ -57,8 +57,7 @@ Gli export deliberati e supportati di `@qorechain/sdk`:
   modulo, inclusi `amm`, `license`, `abstractaccount`
   (`permissionSchema`) e le query di state-anchor `Anchor`/`Anchors` del
   modulo `multilayer`. Sugli endpoint pubblici alcuni helper REST tipizzati
-  chiamano route che il gateway non serve: `getAiStats`, `getFeeEstimate`,
-  `getXqorePosition`, `getInflationRate` e `getReputation`.
+  chiamano route che il gateway non serve: `getFeeEstimate` e `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema` e (dalla
   0.9.0, che ha corretto il suo percorso `accounts` al plurale nel percorso singolare servito
   `/qorechain/pqc/v1/account/{address}`) `getPqcAccount` funzionano.
@@ -151,10 +150,10 @@ program-id.
 
 | Linguaggio | Documentazione generata | Installazione |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstring sull'API pubblica | `pip install qorechain-sdk` alla `0.14.0` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (tag `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; import `qorechain`) |
-| Java | Javadoc su Maven Central | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) , docstring sull'API pubblica | `pip install qorechain-sdk` alla `0.15.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (tag `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; import `qorechain`) |
+| Java | Javadoc su Maven Central | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Ogni pacchetto rispecchia la stessa superficie (preset di rete, utility per
 denom/indirizzi, derivazione HD — inclusi gli account unificati eth-native —

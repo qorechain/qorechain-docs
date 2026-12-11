@@ -193,7 +193,8 @@ simple transfer on one call and runs out on the next. From release v3.2.8
   fee by hand as above.
 - **Stay below the transaction cap.** A Cosmos transaction may not set a gas limit
   above 50,000,000 and is refused before its fee is charged. SDK 0.14.0 refuses such
-  a limit before signing (and an EVM transaction above 30,000,000), gives CosmWasm and
+  a limit before signing (and an EVM transaction above the network's `tx_max_gas`,
+  30,000,000 on mainnet and 16,777,216 on the testnet), gives CosmWasm and
   cross-VM transactions at least 1.3 times the simulated gas, and never falls back to a
   fixed gas limit for them. It also has opt-in helpers that read the network's minimum
   gas price; the default gas price is unchanged.

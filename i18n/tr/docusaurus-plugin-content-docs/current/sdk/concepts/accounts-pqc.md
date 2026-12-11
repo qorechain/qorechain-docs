@@ -214,9 +214,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -312,7 +313,7 @@ sonrası koruma kazanır. Kuantum sonrası kısım, işlem üzerinde bir
 `PQCHybridSignature` uzantısı olarak taşınır.
 
 :::caution Native yolda hibrit imzalama zorunludur
-Zincir sürümü **v3.2.0** itibarıyla (mainnet v3.2.9, testnet v3.2.10 çalıştırır) ağ
+Zincir sürümü **v3.2.0** itibarıyla (mainnet v3.2.10, testnet v3.3.0 çalıştırır) ağ
 varsayılanı `hybrid_signature_mode = required` ve
 `allow_classical_fallback = false` şeklindedir. `buildHybridTx` /
 `signAndBroadcastHybrid` üzerinden (`rest` geçirerek) hibrit imzalama — veya
@@ -413,16 +414,21 @@ Bir hibrit işlemin PQC doğrulamasından geçebilmesi için, imzalayanın PQC g
 anahtarı `MsgRegisterPQCKeyV2` ile (klasik imzalı, henüz anahtarı olmayan bir
 hesap için hibrit kuraldan muaf) **kaydedilmiş** olmalıdır. SDK'nın
 `ensurePqcRegistered` / `buildRegisterPqcKeyMsg` işlevleri, `qorechaind tx pqc
-register-key` veya bir QoreChain cüzdanı bunu yapar. `includePqcPublicKey: true`
+register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(`<name>`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtardır; komut
+v3.2.3'ten itibaren çalışır) veya bir QoreChain cüzdanı bunu yapar. Eski
+`tx pqc register-key` komutu geride kalmıştır (legacy) ve sahiplik kanıtı
+taşıyamaz, bu yüzden test ağı ondan gelen ilk kaydı reddeder. `includePqcPublicKey: true`
 yalnızca anahtarı uzantıya gömer; anahtarı **kaydetmez** ve zincir bir anahtarı
 ilk kullanımda kaydetmez. v3.2.3'ten beri zincir zayıf, dejenere ve yeniden
-kullanılmış anahtarları reddeder ve isteğe bağlı bir sahiplik kanıtını (proof of
-possession) kabul eder (bkz.
+kullanılmış anahtarları reddeder ve bir sahiplik kanıtını (proof of possession)
+kabul eder; bu kanıt mainnet'te isteğe bağlıdır, test ağında ise ilk kayıt için
+zorunludur (`pqc` kodu 231, ücret alınmaz; bkz.
 [Anahtar bütünlüğü kuralları](/architecture/post-quantum-security#key-integrity)).
 SDK 0.9.0'da `ensurePqcRegistered`, ağ v3.2.3'ü uyguladıktan sonra kanıtı kendisi
 ekler; `signProofOfPossession` / `verifyProofOfPossession` ise elle oluşturulan
-kayıtlar için dışa aktarılır; 0.8.x oluşturucuları kanıtsız kaydeder, buna izin
-verilir.
+kayıtlar için dışa aktarılır; 0.8.x oluşturucuları kanıtsız kaydeder, mainnet buna
+izin verir, test ağı ise ilk kayıt için reddeder.
 
 ### Hangi imza baytı biçimi? {#sign-bytes-versions}
 
@@ -438,9 +444,12 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0`, PQC uzantısı olmayan işlem gövdesi, `A` ise `AuthInfo` baytlarıdır.
 `qorechain-vladi` ve `qorechain-diana` ikisi de **v2**'yi doğrular. Geçiş,
 mainnet'te `v3.2.0`, testnet'te ise `v3.1.98` (ardından `v3.2.0`) yükseltme adı
-altında kaydedildi; bu nedenle bir istemci **her iki** ad için de
-`GET /cosmos/upgrade/v1beta1/applied_plan/{name}` adresini sorgulamalı ve
-yüksekliklerden biri sıfırın üzerindeyse v2'yi kullanmalıdır. SDK bunu sizin
+altında kaydedildi. Bir istemci önce
+`GET /qorechain/pqc/v1/protocol_features` adresindeki `pqc-sign-bytes-v2`
+protokol özelliğini okur. Yalnızca bu rota okunamadığında **her iki** ad için de
+`GET /cosmos/upgrade/v1beta1/applied_plan/{name}` adresini sorgular ve
+yüksekliklerden biri sıfırın üzerindeyse v2'yi kullanır (SDK 0.13.0 ve sonrası
+bu şekilde çalışır). SDK bunu sizin
 yerinize yapar: her hibrit oluşturucu `signBytesVersion` alır (varsayılan
 `"auto"`, ya da `"v1"` / `"v2"`) ve bu iki zincirde `"auto"` ağın REST URL'sine
 (`rest`) ihtiyaç duyar: tahmin etmek yerine hata fırlatır. Üst düzey yollar,

@@ -12,7 +12,7 @@ sidebar_position: 9
 このページは、リリース v3.2.8 のフィールド、コスト、制限のリファレンスで、実例を載せています。すべての方向が存在するわけではありません。[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。概念、ライフサイクル、以前の挙動は[クロス VM 相互運用性](/developer-guide/cross-vm-interoperability)に、SDK のウォークスルーは [Cross-VM ガイド](/sdk/guides/cross-vm)にあります。
 
 :::note v3.2.8 が稼働している場所
-**`qorechain-vladi`** メインネットは 2026 年 11 月 26 日から **v3.2.9** で稼働しています(ガバナンス提案 18、高さ 4,420,000)。**`qorechain-diana`** テストネットは 2026 年 11 月 24 日から **v3.2.10** で稼働しています(高さ 10,654,800)。どちらもここで説明する v3.2.8 のルールを備えています(テストネットは 11 月 12 日から、メインネットは 11 月 18 日から v3.2.8 を稼働しました)。テストネットでは、EVM から SVM への呼び出しは v3.2.10 以降に存在します([EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照)。メインネットではクロス VM 呼び出しは一切行えません。以下の例と確認は、それぞれに記載したリリースのテストネットで実行したものです。
+**`qorechain-vladi`** メインネットは 2026 年 12 月 9 日から **v3.2.10** で稼働しています(緊急ガバナンス提案 21、高さ 4,653,500)。**`qorechain-diana`** テストネットは 2026 年 12 月 8 日から **v3.3.0** で稼働しています(高さ 11,529,500)。どちらもここで説明する v3.2.8 のルールを備えています(テストネットは 11 月 12 日から、メインネットは 11 月 18 日から v3.2.8 を稼働しました)。テストネットでは、EVM から SVM への呼び出しは v3.2.10 以降に存在します([EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照)。メインネットではクロス VM 呼び出しは一切行えません。以下の例と確認は、それぞれに記載したリリースのテストネットで実行したものです。
 :::
 
 :::caution 呼び出しメッセージは今すぐ使えるか
@@ -59,9 +59,9 @@ curl -s https://api-testnet.qore.host/cosmos/circuit/v1/disable_list
 | 20 バイトアドレスを持つアカウント（テストネット） | SVM | 可。資金を伴わない、アカウント自身のメッセージとして | このページでは扱いません |
 | QoreChain Native コントラクトが自分自身として `MsgCrossVMCall` をディスパッチ | EVM | 可（`async` が false、デフォルト） | 可 |
 | QoreChain Native コントラクトが自分自身として `MsgCrossVMCall` をディスパッチ | QoreChain Native | 拒否（自分のレーン） | 拒否（自分のレーン） |
-| QoreChain Native コントラクト | SVM | 不可 | 不可 |
-| `0x0901` を通じて到達された QoreChain Native コントラクト | EVM | 拒否 | 拒否 |
-| SVM プログラム | EVM、QoreChain Native | 不可 | 不可 |
+| QoreChain Native コントラクト | SVM | テストネットでは v3.3.0 から可。そのコントラクトのために導出されたアドレスとして署名 | このページでは扱っていません |
+| `0x0901` を通じて到達された QoreChain Native コントラクト | EVM | テストネットでは v3.3.0 から可 | このページでは扱っていません |
+| SVM プログラム | EVM、QoreChain Native | ガバナンスの一覧にあるプログラムのみ(テストネット、v3.3.0 から)。2026 年 12 月 11 日時点で一覧にあるものはなし | このページでは扱っていません |
 
 この表は `MsgCrossVMCall` を対象としています。EVM のコントラクトとアカウントは、代わりに EVM トランザクション内で `0x0901` ブリッジプリコンパイルを通じて呼び出します。[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照してください。メインネットではクロス VM 呼び出しは一切行えません。
 
@@ -141,7 +141,7 @@ curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params
 | `max_message_size` | `65536` | ペイロードの最大バイト数。 |
 | `max_queue_size` | `1000` | 同時にキューに入れられる最大の呼び出し数。 |
 | `queue_timeout_blocks` | `100` | 未実行の呼び出しがタイムアウトするまでのブロック数。 |
-| `bridge_allowed_targets` | テストネットでは `cosmwasm:qor1...` のエントリが 5 件と `svm:` のエントリが 1 件（System プログラム）(2026 年 11 月 29 日。ガバナンスによって変わるため、ライブで読み取ってください)、メインネットでは空 | `0x0901` ブリッジが呼び出せる QoreChain Native コントラクトと SVM プログラム。空ならブリッジは閉じたままです。 |
+| `bridge_allowed_targets` | テストネットでは `cosmwasm:qor1...` のエントリが 8 件と `svm:` のエントリが 1 件（System プログラム）(2026 年 12 月 11 日。ガバナンスによって変わるため、ライブで読み取ってください)、メインネットでは空 | `0x0901` ブリッジが呼び出せる QoreChain Native コントラクトと SVM プログラム。空ならブリッジは閉じたままです。 |
 | `bridge_target_pins` | 固定された QoreChain Native ターゲットの場合: `target`、`code_id`、`history_len` | ブリッジが呼び出すために、固定されたターゲットが引き続き実行していなければならないコード。SVM プログラムの固定については [EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm) を参照してください。 |
 | `max_pending_per_sender` | `100` | 1 人の送信者が保持できるキュー内の呼び出し数。 |
 | `max_cosmos_tx_gas` | `"50000000"` | 1 つの Native トランザクションが宣言できる最大ガス。 |
@@ -357,7 +357,7 @@ QoreChain Native コントラクトは、自身を送信者として、チェー
 - EVM はそのコントラクトを、32 バイトのアドレスの**末尾 20 バイト**として認識します。EVM コントラクトが、`msg.sender` が通常のアカウントであることに依存しないようにしてください。
 - v3.2.8 からは、呼び出しの結果、その呼び出し元が開始時より多くのネイティブ QOR を保有することになる場合、呼び出しは失敗します（課金されます）。この方向を想定した EVM コントラクトは、`msg.sender` にネイティブ QOR を支払うのではなく、ERC-20 トークン、または呼び出しで指定された 20 バイトのアカウントに支払うべきです。
 - 自分自身として動作するコントラクトは、EVM ウィンドウによる制限を受けません。アカウントからの authz 付与のもとでディスパッチされた呼び出しは制限を受けます。下記を参照してください。
-- `0x0901` を通じて到達された QoreChain Native コントラクトは、EVM を呼び戻せません。ブリッジの下位では、authz の `MsgExec` が他のアカウントのために `MsgCrossVMCall` を運ぶことはできません。
+- テストネットの v3.3.0 以降、`0x0901` を通じて到達された QoreChain Native コントラクトは、EVM に呼び戻せます。ブリッジの下位では、authz の `MsgExec` が他のアカウントのために `MsgCrossVMCall` を運ぶことはできません。
 
 両方のモードが以前にテストネットで実行されています（同期は高さ 9,795,779、非同期は高さ 9,795,783）。このメッセージをディスパッチするコントラクト側の Rust コードは、このページのために実行していません。
 

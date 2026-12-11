@@ -12,8 +12,8 @@ sidebar_position: 1
 | Câmp | Valoare |
 | --- | --- |
 | Presetare de rețea | `mainnet` |
-| Chain id | `qorechain-vladi` (live din 7 iunie 2026) |
-| Versiune lanț | v3.2.9 (de la înălțimea 4,420,000, 26 noiembrie 2026, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie, v3.2.5 la înălțimea 3,906,833 pe 29 octombrie, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie). SDK 0.14.0 este clientul pentru v3.2.8; SDK 0.12.0 este clientul pentru v3.2.5 și funcționează pe v3.2.6 și v3.2.7 (formatul de semnare nu s-a schimbat); 0.10.0 a fost clientul pentru v3.2.4 |
+| Chain id | `qorechain-vladi` (lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026) |
+| Versiune lanț | v3.2.10 (de la înălțimea 4,653,500, 9 decembrie 2026, propunerea de guvernanță 21; v3.2.9 a fost aplicată la înălțimea 4,420,000 pe 26 noiembrie 2026, propunerea 18; v3.2.8 a fost aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie, v3.2.5 la înălțimea 3,906,833 pe 29 octombrie, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie). SDK 0.14.0 a adăugat suportul de client pentru v3.2.8 (versiunea curentă este 0.15.0, Go și Java 0.15.1); SDK 0.12.0 este clientul pentru v3.2.5 și funcționează pe v3.2.6 și v3.2.7 (formatul de semnare nu s-a schimbat); 0.10.0 a fost clientul pentru v3.2.4 |
 | ID lanț EVM | `9801` |
 | Token afișat | `QOR` |
 | Denominare de bază | `uqor` |
@@ -27,7 +27,7 @@ sidebar_position: 1
 | --- | --- |
 | Presetare de rețea | `testnet` |
 | Chain id | `qorechain-diana` (live) |
-| Versiune lanț | v3.2.10 (de la înălțimea 10,654,800, 24 noiembrie 2026, aplicată prin propunerea de guvernanță 43; doar testnet, mainnet-ul rulează v3.2.9). v3.2.9 a fost aplicată la înălțimea 10,424,000 pe 20 noiembrie 2026 (propunerea 39; mainnet-ul a aplicat v3.2.9 pe 26 noiembrie 2026). v3.2.8 a fost aplicată la înălțimea 9,929,500 pe 12 noiembrie 2026 (mainnet-ul a aplicat v3.2.8 pe 18 noiembrie 2026). v3.2.7 a fost aplicată la înălțimea 9,594,600 pe 6 noiembrie; v3.2.6 a fost aplicată la înălțimea 8,970,638 pe 27 octombrie; v3.2.5 a fost aplicată la înălțimea 8,890,800 pe 26 octombrie, iar v3.2.4 la înălțimea 8,337,253 pe 19 octombrie) |
+| Versiune lanț | v3.3.0 (de la înălțimea 11,529,500, 8 decembrie 2026, propunerea accelerată 73 a testnet-ului; doar testnet, mainnet-ul rulează v3.2.10). v3.2.10 a fost aplicată la înălțimea 10,654,800 pe 24 noiembrie 2026 (propunerea 43; mainnet-ul a aplicat v3.2.10 pe 9 decembrie 2026). v3.2.9 a fost aplicată la înălțimea 10,424,000 pe 20 noiembrie 2026 (propunerea 39; mainnet-ul a aplicat v3.2.9 pe 26 noiembrie 2026). v3.2.8 a fost aplicată la înălțimea 9,929,500 pe 12 noiembrie 2026 (mainnet-ul a aplicat v3.2.8 pe 18 noiembrie 2026). v3.2.7 a fost aplicată la înălțimea 9,594,600 pe 6 noiembrie; v3.2.6 a fost aplicată la înălțimea 8,970,638 pe 27 octombrie; v3.2.5 a fost aplicată la înălțimea 8,890,800 pe 26 octombrie, iar v3.2.4 la înălțimea 8,337,253 pe 19 octombrie) |
 | ID lanț EVM | `9800` |
 | Token afișat | `QOR` |
 | Denominare de bază | `uqor` |

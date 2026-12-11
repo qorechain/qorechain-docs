@@ -36,8 +36,8 @@ refuzată.
 
 Cheia publică ML-DSA-87 trebuie înregistrată pentru cont cu
 `MsgRegisterPQCKeyV2` înainte ca tranzacțiile hibride să se verifice (vezi
-[Înregistrare](#registration)). În schimb, o tranzacție poate include cheia
-publică în extensie (câmpul 3) pentru a o înregistra la prima utilizare.
+[Înregistrare](#registration)). Includerea cheii publice în extensie
+(câmpul 3) nu o înregistrează. Lanțul nu înregistrează o cheie la prima utilizare.
 
 ## Extensia {#extension}
 
@@ -71,8 +71,10 @@ O rețea verifică exact o singură formă la o înălțime dată. Ambele rețel
 verifică `v2` de la upgrade-urile lor `v3.1.98` / `v3.2.0` (mainnet: `v3.2.0` la
 înălțimea 2,981,742); orice altă rețea verifică `v2` de la genesis. `v1` este
 necesară doar pentru a reproduce semnăturile făcute înainte de aceste înălțimi.
-Un client poate întreba un nod ce formă verifică, citind
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}`.
+Un client citește
+mai întâi funcția de protocol `pqc-sign-bytes-v2` la
+`/qorechain/pqc/v1/protocol_features`. Doar când ruta aceea nu poate fi citită
+revine la `/cosmos/upgrade/v1beta1/applied_plan/{name}` pentru `v3.2.0` și `v3.1.98`.
 
 Semnătura ML-DSA-87 este `ML-DSA.Sign(sk, signBytes, ctx = "")`. Rețeaua
 acceptă atât varianta deterministă, cât și cea hedged; QoreSign semnează

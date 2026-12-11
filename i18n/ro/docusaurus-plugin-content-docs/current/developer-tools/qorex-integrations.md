@@ -315,7 +315,7 @@ Din aceste pachete (`QorexIntegrationError.code`): `QOREX_NOT_INSTALLED`, `QOREX
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Explorer | `https://explore.qore.network` | la fel, cu testnet selectat |
 
-Prefix Bech32 `qor` (validatori `qorvaloper`), coin type 118, denom `uqor` cu 6 zecimale pe lane-ul nativ și QOR cu 18 zecimale pe EVM. Pentru utilizare reală, utilizatorii au nevoie de extensia QoreX (0.3.x); testele au nevoie doar de mock. Pentru transmiteri reale din mock, contul are nevoie de QOR de testnet de la [Faucet](/dashboard/faucet) (necesită autentificare); folosiți propria mnemonică, niciodată fraza de test publică.
+Prefix Bech32 `qor` (validatori `qorvaloper`), coin type 118, denom `uqor` cu 6 zecimale pe lane-ul nativ și QOR cu 18 zecimale pe EVM. Pentru utilizare reală, utilizatorii au nevoie de extensia QoreX (0.4.x); testele au nevoie doar de mock. Pentru transmiteri reale din mock, contul are nevoie de QOR de testnet de la [Faucet](/dashboard/faucet) (necesită autentificare); folosiți propria mnemonică, niciodată fraza de test publică.
 
 ## Note de securitate {#security}
 

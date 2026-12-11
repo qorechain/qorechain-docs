@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QoreChain è costruita con la **crittografia post-quantistica (PQC) sin dal genesis** — non aggiunta successivamente come aggiornamento. Il modulo `x/pqc` fornisce firme digitali basate su reticoli e incapsulamento di chiavi come primitive crittografiche principali, con un framework di agilità degli algoritmi controllato dalla governance per una resilienza a lungo termine.
 
-La baseline PQC completa — **Dilithium-5 (firme) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — è ora completa ed è il valore predefinito della rete. Sulle reti in produzione (v3.2.x), le firme ibride sono **richieste per impostazione predefinita** sul percorso delle transazioni cosmos: `hybrid_signature_mode = required` e `allow_classical_fallback = false`. Ogni transazione del percorso cosmos deve recare una firma Dilithium-5 accanto alla sua firma classica secp256k1; le transazioni solo classiche da un account PQC vengono rifiutate e il percorso di downgrade classico è chiuso. Un account è protetto in modo post-quantistico solo dopo aver registrato la propria chiave ML-DSA-87; la prima registrazione è firmata solo con la chiave classica (il bootstrap documentato), quindi registrala prima che l'account detenga fondi significativi. La mainnet esegue la v3.2.9 dal 26 novembre 2026 e la testnet la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre (i valori qui sotto sono stati letti sulla testnet il 27 ottobre e sulla mainnet il 4 novembre 2026, sulla v3.2.6); ciò che le release v3.2.2 e v3.2.3 hanno aggiunto alle regole post-quantistiche (integrità delle chiavi, prova di possesso facoltativa, finestre EVM con ambito, consenso EIP-7702) è descritto in [Regole di integrità delle chiavi](#key-integrity), [Prova di possesso](#proof-of-possession) e [Delegazioni EIP-7702](#eip-7702).
+La baseline PQC completa — **Dilithium-5 (firme) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — è ora completa ed è il valore predefinito della rete. Sulle reti in produzione, le firme ibride sono **richieste per impostazione predefinita** sul percorso delle transazioni cosmos: `hybrid_signature_mode = required` e `allow_classical_fallback = false`. Ogni transazione del percorso cosmos deve recare una firma Dilithium-5 accanto alla sua firma classica secp256k1; le transazioni solo classiche da un account PQC vengono rifiutate e il percorso di downgrade classico è chiuso. Un account è protetto in modo post-quantistico solo dopo aver registrato la propria chiave ML-DSA-87; la prima registrazione è firmata solo con la chiave classica (il bootstrap documentato), quindi registrala prima che l'account detenga fondi significativi. La mainnet esegue la v3.2.10 dal 9 dicembre 2026 e la testnet la v3.3.0 dall'8 dicembre 2026 (i valori qui sotto sono stati letti sulla testnet il 27 ottobre e sulla mainnet il 4 novembre 2026, sulla v3.2.6); ciò che le release v3.2.2 e v3.2.3 hanno aggiunto alle regole post-quantistiche (integrità delle chiavi, prova di possesso, finestre EVM con ambito, consenso EIP-7702) è descritto in [Regole di integrità delle chiavi](#key-integrity), [Prova di possesso](#proof-of-possession) e [Delegazioni EIP-7702](#eip-7702).
 
 ## Principi di progettazione
 
@@ -51,12 +51,12 @@ Queste stesse primitive — ML-DSA (FIPS-204), ML-KEM (FIPS-203) e SHAKE-256 (FI
 
 ## Registrazione delle chiavi {#key-registration}
 
-Gli account registrano le chiavi PQC esplicitamente tramite `MsgRegisterPQCKey` (legacy, predefinito Dilithium-5) o `MsgRegisterPQCKeyV2` (consapevole dell'algoritmo); la chain non registra mai una chiave di propria iniziativa, e il flusso CLI è `qorechaind tx pqc gen-key <name>` seguito da `qorechaind tx pqc register-key <public_key_hex> hybrid --from <key>` (vedi [Prima transazione](/getting-started/first-transaction#register-pqc-key)). Ogni messaggio include:
+Gli account registrano le chiavi PQC esplicitamente tramite `MsgRegisterPQCKey` (legacy, predefinito Dilithium-5) o `MsgRegisterPQCKeyV2` (consapevole dell'algoritmo); la chain non registra mai una chiave di propria iniziativa, e il flusso CLI è `qorechaind tx pqc gen-key <name>` seguito da `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, dove `<name>` è la chiave locale creata con `gen-key` o `recover-key`. Il vecchio comando `register-key` (`MsgRegisterPQCKey`) non può portare una prova di possesso, e la testnet lo rifiuta per una prima registrazione. Gli account già registrati non devono fare nulla (vedi [Prima transazione](/getting-started/first-transaction#register-pqc-key)). Ogni messaggio include:
 
 * **Sender**: L'indirizzo dell'account che registra la chiave.
 * **PublicKey**: I byte della chiave pubblica PQC.
 * **AlgorithmID**: L'identificatore dell'algoritmo PQC (solo v2).
-* **ProofOfPossession**: Firma facoltativa della nuova chiave (solo v2, dalla v3.2.3); vedi [Prova di possesso](#proof-of-possession).
+* **ProofOfPossession**: Firma della nuova chiave (solo v2, dalla v3.2.3), richiesta sulla testnet per una prima registrazione e opzionale sulla mainnet; vedi [Prova di possesso](#proof-of-possession).
 * **KeyType**: Uno tra `hybrid` o `pqc_only` (un terzo valore, `classical_only`, esiste ancora nello schema ma è rifiutato dalla v3.2.3):
 
 | Tipo di chiave   | Descrizione                                                                                                                                                                                                                           |
@@ -83,9 +83,9 @@ La v3.2.2 ha aggiunto un controllo correlato: una registrazione convalida la `ec
 
 Anche i nodi filtrano questi casi nel mempool, così una transazione che può solo fallire non viene ritrasmessa e non costa alcuna commissione.
 
-### Prova di possesso (facoltativa) {#proof-of-possession}
+### Prova di possesso {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` ha un campo facoltativo `proof_of_possession`. Quando è presente, la chain la verifica; quando è assente, la registrazione procede come prima (la prova **non è richiesta**). La prova è una firma della chiave da registrare su
+`MsgRegisterPQCKeyV2` ha un campo `proof_of_possession`, e una prova presente viene verificata. **La testnet la richiede per una prima registrazione** e ne rifiuta una che ne sia priva (`ErrInvalidProofOfPossession`, codice 231 nel modulo `pqc`, nessuna commissione). Sulla mainnet è opzionale: una registrazione senza di essa viene accettata. La prova è una firma della chiave da registrare su
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>
@@ -131,7 +131,7 @@ Per produrre una transazione cosmos conforme, la firma classica secp256k1 viene 
 
 * `qorechaind tx pqc gen-key <name>` — genera una chiave Dilithium-5.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — allega la cofirma Dilithium-5 a una transazione costruita con `--generate-only`.
-* La firma ibrida del QoreChain SDK — `buildHybridTx`. La chiave dell'account deve essere già registrata con `MsgRegisterPQCKey`.
+* La firma ibrida del QoreChain SDK — `buildHybridTx`. La chiave dell'account deve essere già registrata con `MsgRegisterPQCKeyV2`.
 * [QoreX](/qorex/overview), che fa entrambe le cose per te.
 
 *Una transazione firmata con secp256k1 (ECDSA) più ML-DSA-87 (Dilithium-5), verificata dall'ante handler nella modalità di applicazione a livello di chain.*
@@ -230,7 +230,7 @@ active --> migrating --> deprecated --> disabled
 
 ### Migrazione a doppia firma
 
-Quando un algoritmo viene deprecato, inizia un **periodo di migrazione** (predefinito: 1.000.000 blocchi — circa 36 giorni con l'attuale tempo di blocco della mainnet di ≈3,1 s). Durante questo periodo:
+Quando un algoritmo viene deprecato, inizia un **periodo di migrazione** (predefinito: 1.000.000 blocchi — circa 55 giorni con il tempo di blocco della mainnet di circa 4,8 s, misurato l'11 dicembre 2026). Durante questo periodo:
 
 1. Gli account con chiavi che utilizzano l'algoritmo deprecato devono migrare al sostitutivo.
 2. La migrazione richiede doppie firme (`MsgMigratePQCKey`): una dalla vecchia chiave e una dalla nuova chiave, a dimostrazione del possesso di entrambe.
@@ -256,7 +256,7 @@ L'aggiunta di un algoritmo richiede una release software che lo implementi dietr
 
 ## Hash SHAKE-256
 
-A partire dalla v3.1.73, **SHAKE-256** (funzione a output estendibile SHA-3) è l'**hash applicativo predefinito** in tutta QoreChain — fornito dal package `qorehash` — completando la baseline crittografica accanto alle firme Dilithium-5 e all'incapsulamento di chiavi ML-KEM-1024. Il modulo `x/pqc` fornisce utilità SHAKE-256 in puro Go:
+A partire dalla v3.1.73, **SHAKE-256** (funzione a output estendibile SHA-3) è l'hash predefinito per i commitment che QoreChain stessa produce e verifica (radici di stato e di transizione, commitment dei prelievi e della disponibilità dei dati, identificatori cross-VM e SVM), fornito dal package `qorehash`. L'hashing degli alberi di blocchi, transazioni e stato dei framework sottostanti, e il keccak256 EVM, sono invariati. SHAKE-256 completa la baseline crittografica accanto alle firme Dilithium-5 e all'incapsulamento di chiavi ML-KEM-1024. Il modulo `x/pqc` fornisce utilità SHAKE-256 in puro Go:
 
 | Funzione                           | Descrizione                            | Output               |
 | ---------------------------------- | -------------------------------------- | -------------------- |
@@ -265,9 +265,9 @@ A partire dalla v3.1.73, **SHAKE-256** (funzione a output estendibile SHA-3) è 
 | `SHAKE256ConcatHash(left, right)`  | Hash di input concatenati              | 32 byte              |
 | `SHAKE256DomainHash(domain, data)` | Hash separato per dominio              | 32 byte              |
 
-Queste utilità supportano l'hash applicativo predefinito e vengono utilizzate per:
+Queste utilità supportano tale valore predefinito e vengono utilizzate per:
 
-* Hashing dei nodi dell'albero Merkle
+* Radici Merkle costruite dai moduli di QoreChain
 * Hash commitment nelle attestazioni cross-layer
 * Separazione per dominio per diversi contesti di hash (ad es. `"leaf:"` vs `"node:"`)
 

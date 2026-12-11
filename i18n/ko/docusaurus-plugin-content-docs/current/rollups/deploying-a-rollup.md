@@ -10,11 +10,11 @@ sidebar_position: 3
 애플리케이션 전용 롤업은 세 가지 방법으로 설정할 수 있습니다. **대시보드**(요청 양식이며 온체인 트랜잭션이 아닙니다)를 통하거나, 체인 **CLI**(`qorechaind`, 온체인 트랜잭션에 대한 완전한 제어권 제공)를 통하거나, **TypeScript RDK**(`@qorechain/rdk`와 `create-qorechain-rollup` 스캐폴더)를 사용하는 것입니다. TypeScript RDK는 구성, 읽기를 지원하며, 포스트 퀀텀 키를 제공하면 하이브리드 서명 트랜잭션도 지원합니다([RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits) 참고). 이 페이지는 세 가지 방법 모두와 함께 오퍼레이터 라이프사이클 및 배치 명령도 다룹니다.
 
 :::caution 초기 단계 기능
-메인넷에는 아직 롤업이 생성된 적이 없습니다(`GET /qorechain/rdk/v1/rollups`가 2026년 11월 12일에 빈 목록을 반환했습니다). 테스트넷은 2026년 10월 30일에 마지막으로 확인했을 때 롤업이 없었습니다. 아래 명령어는 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 체인 버전 **v3.2.10**, 2026년 11월 24일부터. 이곳에는 v3.2.4가 2026년 10월 19일에, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.8이 11월 12일 높이 9,929,500에서, v3.2.9가 11월 20일 높이 10,424,000에서, v3.2.10이 11월 24일 높이 10,654,800에서 적용되었습니다)을 사용합니다. 메인넷(**`qorechain-vladi`**, EVM 체인 ID **9801**, 2026년 6월 7일부터 운영 중)은 2026년 11월 26일부터 체인 버전 **v3.2.9**로 운영됩니다(거버넌스 제안 18에 따라 높이 4,420,000에서 적용. v3.2.8은 2026년 11월 18일 높이 4,273,000에서 제안 17로 적용. v3.2.7은 2026년 11월 12일 높이 4,164,600에서 제안 16으로 적용. v3.2.6은 2026년 11월 4일 높이 4,020,000에서 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 제안 13으로 적용되었습니다). 따라서 v3.2.5가 롤업에서 바꾸는 내용은 "v3.2.5부터"로 표시되며 두 네트워크 모두에 적용됩니다(요약 표는 [롤업 개요](/rollups/overview#v325)에 있습니다). 이전 릴리스는 몇 가지 세부 사항에서 다르며, 이 페이지는 이를 "v3.2.4부터"로 표시합니다. 테스트넷은 자체 모듈 파라미터를 가진 스테이징 네트워크입니다(예를 들어 기본 챌린지 윈도우는 메인넷의 604,800초에 대해 3,600초이고, 롤업은 최대 100개에 대해 200개입니다). 대상 네트워크에서 `GET /qorechain/rdk/v1/params`를 읽으세요. 모든 배포는 먼저 테스트넷에서 검증하세요.
+메인넷에는 아직 롤업이 생성된 적이 없습니다. 테스트넷에는 확정된 배치를 가진 SNARK 롤업을 포함해 롤업이 있습니다(2026년 12월 11일 확인). 아래 명령어는 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 체인 버전 **v3.3.0**, 2026년 12월 8일부터. 이곳에는 v3.2.4가 2026년 10월 19일에, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.8이 11월 12일 높이 9,929,500에서, v3.2.9가 11월 20일 높이 10,424,000에서, v3.2.10이 11월 24일 높이 10,654,800에서, v3.3.0이 12월 8일 높이 11,529,500에서 적용되었습니다)을 사용합니다. 메인넷(**`qorechain-vladi`**, EVM 체인 ID **9801**, 2026년 6월 7일에 처음 출시, 현재 체인의 첫 블록은 2026년 6월 29일)은 2026년 12월 9일부터 체인 버전 **v3.2.10**으로 운영됩니다(긴급 거버넌스 제안 21에 따라 높이 4,653,500에서 적용. v3.2.9는 2026년 11월 26일 높이 4,420,000에서 제안 18로 적용. v3.2.8은 2026년 11월 18일 높이 4,273,000에서 제안 17로 적용. v3.2.7은 2026년 11월 12일 높이 4,164,600에서 제안 16으로 적용. v3.2.6은 2026년 11월 4일 높이 4,020,000에서 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 제안 13으로 적용되었습니다). 따라서 v3.2.5가 롤업에서 바꾸는 내용은 "v3.2.5부터"로 표시되며 두 네트워크 모두에 적용됩니다(요약 표는 [롤업 개요](/rollups/overview#v325)에 있습니다). v3.2.8의 변경 사항은 [v3.2.8의 RDK](/rollups/rdk-v328)에 있습니다. 이전 릴리스는 몇 가지 세부 사항에서 다르며, 이 페이지는 이를 "v3.2.4부터"로 표시합니다. 테스트넷은 자체 모듈 파라미터를 가진 스테이징 네트워크입니다(예를 들어 기본 챌린지 윈도우는 메인넷의 604,800초에 대해 3,600초이고, 롤업은 최대 100개에 대해 200개입니다). 대상 네트워크에서 `GET /qorechain/rdk/v1/params`를 읽으세요. 모든 배포는 먼저 테스트넷에서 검증하세요.
 :::
 
 :::note 수수료와 서명
-네트워크는 최소 가스 가격 `0.1uqor`를 강제하므로 단순한 `--fees 500uqor`는 거부되며, 모든 네이티브 레인 트랜잭션에는 하이브리드 포스트 퀀텀 공동 서명이 필요합니다. 따라서 이 페이지의 CLI 예시는 `--generate-only`로 트랜잭션을 만든 뒤 `qorechaind tx pqc cosign`으로 공동 서명하며, 이 명령이 서명과 브로드캐스트를 수행합니다 (키는 `qorechaind tx pqc gen-key`로 한 번 생성하고, `qorechaind tx pqc register-key`로 온체인에 한 번 등록하거나, 이를 대신 처리해 주는 QoreX 또는 SDK를 사용하세요). 수수료는 서명되지 않은 파일이 생성될 때 고정되므로 가스 한도와 수수료를 함께 설정하세요. 수수료는 가스 한도 × 0.1 uqor 이상이어야 합니다. 아래의 가스 한도는 참고용이므로, 의존하기 전에 시뮬레이션하세요. [첫 트랜잭션](/getting-started/first-transaction)과 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)을 참고하세요.
+네트워크는 최소 가스 가격 `0.1uqor`를 강제하므로 단순한 `--fees 500uqor`는 거부되며, 모든 네이티브 레인 트랜잭션에는 하이브리드 포스트 퀀텀 공동 서명이 필요합니다. 따라서 이 페이지의 CLI 예시는 `--generate-only`로 트랜잭션을 만든 뒤 `qorechaind tx pqc cosign`으로 공동 서명하며, 이 명령이 서명과 브로드캐스트를 수행합니다 (키는 `qorechaind tx pqc gen-key`로 한 번 생성하고, `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`로 온체인에 한 번 등록하거나(`<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키), 이를 대신 처리해 주는 QoreX 또는 SDK를 사용하세요). 수수료는 서명되지 않은 파일이 생성될 때 고정되므로 가스 한도와 수수료를 함께 설정하세요. 수수료는 가스 한도 × 0.1 uqor 이상이어야 합니다. 아래의 가스 한도는 참고용이므로, 의존하기 전에 시뮬레이션하세요. [첫 트랜잭션](/getting-started/first-transaction)과 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)을 참고하세요.
 :::
 
 ---
@@ -65,7 +65,7 @@ qorechaind query rdk config
 
 ## CLI를 통한 배포
 
-CLI는 롤업을 온체인에 직접 생성합니다. `create-rollup`은 세 개의 위치 인자 — 롤업 ID, 프로필, 스테이크 금액(`uqor` 단위) — 와 선택적 `--vm` 플래그를 받습니다.
+CLI는 롤업을 온체인에 직접 생성합니다. `create-rollup`은 세 개의 위치 인자(롤업 ID, 프로필, `uqor` 단위의 스테이크 금액)와 선택적 플래그(아래 참조)를 받습니다. v3.2.8부터 새 `nft` 또는 `custom` 롤업은 `--execution-vm qledger-v1 --sequencing based`를 설정해야 합니다.
 
 :::tip
 체인 버전 **v3.1.74**부터 `create-rollup`은 **선택한 프로필의 프리셋을 자동으로 적용**합니다 — 정산 모드, 시퀀서, DA, 가스 모델, VM이 모두 프리셋에서 가져와집니다. 더 이상 이를 수동으로 설정할 필요가 없습니다 (이전에는 메시지가 소버린 구성을 하드코딩했습니다). `--vm` 플래그는 이제 **기본값이 비어 있음**으로 바뀌었으므로, 명시적으로 재정의하지 않는 한 프로필의 VM이 적용됩니다.
@@ -94,13 +94,28 @@ qorechaind tx pqc cosign create-rollup.json \
   --from mykey --pqc-key mypqckey --chain-id qorechain-diana
 ```
 
-**아직 메인넷에서는 `defi`(ZK) 롤업을 생성하지 마세요.** 체인은 생성을 받아들이고 스테이크를 에스크로에 예치합니다. 검증 키 메시지는 체인 v3.2.7부터(2026년 11월 12일) 메인넷에서 활성화되어 있고 테스트넷에서도 받아들여졌지만, RDK 0.8.0에는 이를 위한 빌더가 없고 어느 네트워크에서도 ZK 롤업을 시험해 본 적이 없습니다. 당분간은 `nft`나 `custom` 같은 `optimistic` 프로필을 선택하세요 ([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
+옵티미스틱 롤업의 **예시**(v3.2.8 이상):
+
+```bash
+qorechaind tx rdk create-rollup my-nft-rollup nft 10000000000 \
+  --execution-vm qledger-v1 --sequencing based \
+  --from mykey \
+  --chain-id qorechain-diana \
+  --gas 600000 --fees 60000uqor \
+  --generate-only > create-rollup.json
+```
+
+**ZK 정산(`defi`)은 프로덕션 준비가 되어 있지 않습니다.** 체인은 생성을 받아들이고 스테이크를 에스크로에 예치합니다. SNARK 배치는 테스트넷에서 확정된 적이 있지만 메인넷에는 ZK 롤업이 없으며, 스타터 템플릿의 데모 회로는 체인의 증명 검사를 통과하지 못합니다. [ZK / STARK & 출금](/rollups/zk-stark-withdrawals)을 참고하세요.
 
 **플래그:**
 
 | 플래그 | 기본값 | 설명 |
 | ---- | ------- | ----------- |
-| `--vm` | *(비어 있음 — 프로필의 VM 사용)* | 롤업 VM 유형을 재정의합니다: `evm`, `cosmwasm`, `svm`, 또는 `custom`. 프리셋의 VM을 적용하려면 설정하지 않은 채로 두세요. (RDK 클라이언트에서 Wasm 런타임은 **`native`** VM 유형 — QoreChain Native — 이며, `cosmwasm`은 레거시 별칭으로 유지됩니다. `cosmwasm`은 이 체인 레벨 플래그가 받는 온와이어 값입니다.) |
+| `--vm` | *(비어 있음: 프로필의 VM 사용)* | 롤업 VM 유형을 재정의합니다: `evm`, `cosmwasm`, `svm`, 또는 `custom`. 프리셋의 VM을 적용하려면 설정하지 않은 채로 두세요. (RDK 클라이언트에서 Wasm 런타임은 **`native`** VM 유형(QoreChain Native)이며, `cosmwasm`은 레거시 별칭으로 유지됩니다. `cosmwasm`은 이 체인 레벨 플래그가 받는 온와이어 값입니다.) |
+| `--sequencing` | *(비어 있음)* | `based`는 롤업의 트랜잭션 순서를 QoreChain에 포함된 순서로 정합니다(`defi`, `gaming`, `enterprise`, 그리고 `qledger-v1`을 쓰면 `nft`와 `custom`도) |
+| `--execution-vm` | *(비어 있음)* | `qledger-v1`: 새 `nft` 또는 `custom` 롤업에 필수이며 `--sequencing based`와 함께 사용 |
+| `--privacy` | *(비어 있음)* | `encapsulated`: Groth16 키를 가진 비공개 `defi` 롤업 |
+| `--verification-key-file` | *(비어 있음)* | ZK 프로필: 생성 시 검증 키를 등록 |
 
 :::note VM 레이블은 메타데이터입니다
 `--vm`은 롤업이 사용하는 런타임을 기록합니다. 호스트 체인은 롤업을 정산할 뿐 그 컨트랙트를 실행하지 않습니다. 호스트 체인에서는 일반 계정이 두 네트워크 어느 쪽에서도 QoreChain Native 코드를 업로드할 수 없으며, SVM 레인은 메인넷에서 닫혀 있습니다(테스트넷에서는 열려 있습니다). 이는 오프체인 롤업의 정산에는 영향을 주지 않지만, 해당 호스트 체인 레인에 배포할 수 있는 것을 제한합니다.
@@ -122,12 +137,12 @@ qorechaind query rdk list-rollups
 
 ## TypeScript RDK로 배포하기 (`@qorechain/rdk`) {#deploy-with-the-typescript-rdk-qorechainrdk}
 
-Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 두 개의 공개 npm 패키지로 제공됩니다. 어느 네트워크에도 아직 롤업이 없으므로, 이 키트의 어떤 트랜잭션 경로도 라이브 롤업에서 실행된 적이 없습니다. 트랜잭션 전송에 의존하기 전에 [RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits)을 읽어 보세요.
+Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 두 개의 공개 npm 패키지로 제공됩니다. 테스트넷에는 롤업이 있지만, 이 페이지를 위해 키트의 모든 트랜잭션 경로를 롤업에서 실행해 보지는 않았습니다. 트랜잭션 전송에 의존하기 전에 [RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits)을 읽어 보세요.
 
-* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.0`) — TypeScript SDK: 프리셋 프로필을 갖춘 구성 빌더, 롤업 및 정산-배치 라이프사이클을 위한 트랜잭션 헬퍼, 네이티브 DA, 타입이 지정된 읽기 클라이언트, ML-DSA-87 서명이 있는 정산 영수증, QCAI Rollup Copilot, 크로스 VM 콜데이터 헬퍼, 워치타워. `@qorechain/sdk` `^0.10.0`(0.7.0부터이며, 0.6.x는 `^0.9.0`을 사용했습니다)과 `@qorechain/evm` `^0.8.0`에 의존합니다.
-* **`create-qorechain-rollup`** (`v0.9.0`) — 프로필별로 실행 가능한 스타터 템플릿(`multivm-rollup` 템플릿 포함)을 하나씩 클론하는 스캐폴더.
+* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.1`) — TypeScript SDK: 프리셋 프로필을 갖춘 구성 빌더, 롤업 및 정산-배치 라이프사이클을 위한 트랜잭션 헬퍼, 네이티브 DA, 타입이 지정된 읽기 클라이언트, ML-DSA-87 서명이 있는 정산 영수증, QCAI Rollup Copilot, 크로스 VM 콜데이터 헬퍼, 워치타워. `@qorechain/sdk` `^0.10.0`(0.7.0부터이며, 0.6.x는 `^0.9.0`을 사용했습니다)과 `@qorechain/evm` `^0.8.0`에 의존합니다.
+* **`create-qorechain-rollup`** (`v0.9.1`) — 프로필별로 실행 가능한 스타터 템플릿(`multivm-rollup` 템플릿 포함)을 하나씩 클론하는 스캐폴더.
 
-이들은 npm에 게시되어 있습니다. 이 저장소는 또한 게시된 오퍼레이터 CLI인 **`@qorechain/rdk-cli`**(`qorollup`, `v0.9.0`)도 제공하며, `doctor`, `create`, `status`, `watch`, `params`, `suggest`, 라이프사이클(`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw`, `faucet` 명령과 `receipt`, `advise`, `watchtower` 명령을 포함합니다. 0.7.1부터 이 CLI의 트랜잭션 명령은 하이브리드로 서명합니다(아래 제한 사항 참고).
+이들은 npm에 게시되어 있습니다. 이 저장소는 또한 게시된 오퍼레이터 CLI인 **`@qorechain/rdk-cli`**(`qorollup`, `v0.9.1`)도 제공하며, `doctor`, `create`, `status`, `watch`, `params`, `suggest`, 라이프사이클(`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw`, `faucet` 명령과 `receipt`, `advise`, `watchtower` 명령을 포함합니다. 0.7.1부터 이 CLI의 트랜잭션 명령은 하이브리드로 서명합니다(아래 제한 사항 참고).
 
 릴리스별 주요 사항:
 
@@ -141,13 +156,14 @@ Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 �
 * **v0.7.0 (2026년 10월 27일의 GitHub 릴리스)**: 다섯 개 언어 모두에서 체인 v3.2.5에 대비한 릴리스이며(두 네트워크 모두 이를 실행하며 v3.2.6과 v3.2.7도 실행합니다. 메인넷은 v3.2.5를 2026년 10월 29일에, v3.2.6을 11월 4일에, v3.2.7을 11월 12일에 적용했고, 테스트넷은 v3.2.5를 10월 26일에, v3.2.6을 10월 27일에 적용했고, 이후 두 네트워크 모두 이후 릴리스로 옮겼습니다), 출금과 데이터 가용성 블롭의 해시 방식을 수정합니다. 0.6.x 기본값으로 만든 출금 증명은 체인에서 한 번도 검증되지 않았으며, 0.7.0은 체인과 정확히 같은 트리를 만듭니다. `@qorechain/sdk` `^0.10.0`으로 옮겨 가고, 템플릿은 `@qorechain/rdk` `^0.7.0`을 고정합니다. 자세한 내용은 아래에 있습니다.
 * **v0.7.1 (2026년 10월 30일의 GitHub 릴리스)**: `qorollup` 오퍼레이터 CLI를 위한 핫픽스로, 이제 이 CLI의 트랜잭션 명령이 두 네트워크가 요구하는 대로 하이브리드로 서명합니다.
 * **v0.8.0 (2026년 10월 30일의 GitHub 릴리스)**: Python, Go, Rust, Java 클라이언트도 하이브리드로 서명하므로, 모든 RDK 클라이언트가 메인넷과 테스트넷에서 트랜잭션을 보낼 수 있습니다. Java 21이 필요합니다.
-* **v0.9.0 (2026년 11월 12일의 GitHub 릴리스, 현재 버전)**: 체인 v3.2.8을 지원합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행합니다): 롤업 데이터 게시, 기반 시퀀싱, qledger-v1 옵티미스틱 롤업과 사기 증명, 비공개 롤업, 정규 ZK 입력. STARK 정산은 일시 중지되어 있습니다. [GitHub의 릴리스 노트](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)를 참고하세요. 새 계정은 다른 무엇보다 먼저 자체 트랜잭션으로 포스트 퀀텀 키를 등록해야 하며, RDK 클라이언트 0.9.0은 이 등록을 대신 수행합니다.
+* **v0.9.1 (2026년 11월 25일의 GitHub 릴리스, 현재 버전)**: 수정 릴리스입니다. 래퍼(authz 또는 group)를 통해 게시된 `qledger-v1` 항목을 다시 읽어 오므로, 감시자가 해당 항목을 소비한 배치를 검사하고 이의를 제기할 수 있습니다.
+* **v0.9.0 (2026년 11월 12일의 GitHub 릴리스)**: 체인 v3.2.8을 지원합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행합니다): 롤업 데이터 게시, 기반 시퀀싱, qledger-v1 옵티미스틱 롤업과 사기 증명, 비공개 롤업, 정규 ZK 입력. STARK 정산은 일시 중지되어 있습니다. [GitHub의 릴리스 노트](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)를 참고하세요. 새 계정은 다른 무엇보다 먼저 자체 트랜잭션으로 포스트 퀀텀 키를 등록해야 하며, RDK 클라이언트 0.9.0은 이 등록을 대신 수행합니다.
 
-**게시된 버전(2026년 11월 12일 모든 레지스트리에서 확인).** npm `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`: **0.9.0**(`latest`). PyPI `qorechain-rdk`: 0.9.0. crates.io `qorechain-rdk`: 0.9.0. Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.0(이전 버전도 계속 제공됩니다). Go 모듈 `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.0`(모듈 프록시의 `@latest`는 새 태그보다 늦을 수 있으므로 `@v0.9.0`을 명시적으로 고정하세요). GitHub 릴리스는 [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)입니다.
+**게시된 버전(2026년 12월 11일 모든 레지스트리에서 확인).** npm `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`: **0.9.1**(`latest`). PyPI `qorechain-rdk`: 0.9.1. crates.io `qorechain-rdk`: 0.9.1. Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.1(이전 버전도 계속 제공됩니다). Go 모듈 `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.1`(모듈 프록시의 `@latest`는 새 태그보다 늦을 수 있으므로 버전을 명시적으로 고정하세요). GitHub 릴리스는 [v0.9.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1)입니다.
 
 #### RDK 0.8.0: 변경 사항과 제한 사항 {#rdk-050-limits}
 
-이 섹션은 게시된 0.8.0 패키지가 하는 일(그에 앞서 0.7.1, 0.7.0, 0.6.2, 0.6.1, 0.6.0이 바꾼 것 포함)을 패키지 내용과 GitHub 릴리스 노트를 기준으로 확인하여 기술하고, 여전히 할 수 없는 일을 설명합니다. 이 항목들 중 어느 것도 체인의 동작이 아닙니다. "라이브에서 검증되지 않음"이라고 적힌 곳은 어느 네트워크에도 롤업이 없으므로 코드와 오프라인에서만 확인된 경로입니다.
+이 섹션은 게시된 0.8.0 패키지가 하는 일(그에 앞서 0.7.1, 0.7.0, 0.6.2, 0.6.1, 0.6.0이 바꾼 것 포함)을 패키지 내용과 GitHub 릴리스 노트를 기준으로 확인하여 기술하고, 여전히 할 수 없는 일을 설명합니다. 이 항목들 중 어느 것도 체인의 동작이 아닙니다. "라이브에서 검증되지 않음"이라고 적힌 곳은 작성 당시 코드와 오프라인에서만 확인된 경로입니다. 현재 릴리스는 0.9.1입니다.
 
 **0.8.0과 0.7.1의 변경 사항**(전체 목록은 [0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0) 및 [0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1) 릴리스 노트에 있습니다). 두 네트워크 모두 네이티브 레인 트랜잭션에 하이브리드(ML-DSA-87 + secp256k1) 서명을 요구합니다.
 
@@ -158,9 +174,9 @@ Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 �
 * **0.8.0: Java 21이 필요합니다**(이전에는 17). 의존하는 QoreChain Java SDK가 이를 요구하기 때문입니다.
 * **0.8.0: 새 의존성.** PyPI의 `qorechain-sdk` 0.10.x, Go 모듈 `github.com/qorechain/qorechain-sdk/packages/go` `v0.10.0`, crates.io의 `qorechain-sdk` 0.10(Rust는 `cosmrs` 0.22로 이동), Maven의 `io.github.qorechain:qorechain-sdk` `[0.10.0,0.11)`. 템플릿은 `@qorechain/rdk` `^0.8.0`을 고정합니다.
 * **0.8.0: Go `RdkTxClient.Sign`은 `([]byte, error)`를 반환합니다.** 하이브리드 서명은 실패할 수 있기 때문입니다. 이전의 단일 반환값을 사용하던 Go 코드는 호환되지 않습니다.
-* **라이브에서 검증되지 않음.** 어느 네트워크에도 롤업이 없으므로, 어떤 클라이언트의 하이브리드 트랜잭션도 라이브 롤업을 통해 전송된 적이 없습니다.
+* 0.8.0 시점에는 **라이브에서 검증되지 않았습니다**. 당시 어느 네트워크에도 롤업이 없었습니다.
 
-**0.7.0의 변경 사항**(별도 표기가 없으면 다섯 개 언어 모두 해당. 전체 목록은 [릴리스 노트](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.0)에 있습니다). 체인 v3.2.5에 속하는 동작에는 해당 네트워크가 표시됩니다: **두 네트워크 모두 v3.2.5 이상을 실행합니다(현재 메인넷은 v3.2.9, 테스트넷은 v3.2.10을 실행)**.
+**0.7.0의 변경 사항**(별도 표기가 없으면 다섯 개 언어 모두 해당. 전체 목록은 [릴리스 노트](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.0)에 있습니다). 체인 v3.2.5에 속하는 동작에는 해당 네트워크가 표시됩니다: **두 네트워크 모두 v3.2.5 이상을 실행합니다(현재 메인넷은 v3.2.10, 테스트넷은 v3.3.0을 실행)**.
 
 * **출금 증명이 체인에서 검증됩니다.** 머클 및 출금 헬퍼는 기본적으로 SHA-256을 사용하고 각 리프를 다시 해시했는데, 체인은 노드를 SHAKE-256으로 해시하고 리프를 출금 자체로부터 만들기 때문에, 0.6.x 기본값으로 만든 증명은 한 번도 검증되지 않았습니다. `withdrawalsTree`는 이제 배치의 출금 루트와 모든 증명을 체인과 정확히 같은 방식으로 만듭니다(리프 위치는 출금 인덱스입니다). 첫 번째 형식의 리프를 쓰거나, 체인 ID도 명시하는 두 번째 형식의 리프를 쓰며, 후자는 체인이 v3.2.5부터의 배치에 사용합니다(두 네트워크 모두). `withdrawalLeafV1`과 `withdrawalLeafV2`는 리프 하나를 만들고, `assembleWithdrawalProof`는 기본적으로 체인의 트리를 만들며, 범용 머클 헬퍼는 기본값이 SHAKE-256입니다. SHA-256 기본값에 의존하던 코드에는 호환성을 깨는 변경입니다(유지하려면 `hash`를 명시적으로 전달하세요). 새 바이트 형식은 체인 자체의 코드가 만든 벡터로 테스트되었으며, 그 벡터의 모든 출금 증명은 체인의 검증기가 수락합니다. [리프 및 노드 인코딩](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)을 참고하세요.
 * **`qorollup withdraw`는 지급하기 전에 확인합니다.** 배치의 출금을 입력으로 받고(`qorollup withdraw --file withdrawal.json [--dry-run]`), 배치 고유의 바인딩으로 증명을 만들며, 결과가 배치의 온체인 `withdrawals_root`와 같지 않으면 수수료를 내기 전에 거부합니다.
@@ -180,7 +196,7 @@ Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 �
 **0.6.1의 변경 사항**(별도 표기가 없으면 다섯 개 언어 모두 해당. 전체 목록은 [릴리스 노트](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.6.1)에 있습니다):
 
 * **영수증 검증이 모든 필드를 비교합니다.** `verifySettlementReceipt`는 이제 영수증이 명시한 모든 앵커 필드가 체인의 앵커와 같아야 하며(불일치 시 해당 필드 이름이 표시됩니다), `batchStateRoot`가 체인의 배치 루트와 같아야 하고, 알 수 없는 `version`이나 `ML-DSA-87`이 아닌 `algorithm`을 가진 영수증은 체인에서 아무것도 읽기 전에 거부합니다. 결과에는 체인에서 일치한 `anchor`가 담기며, 유효한 경우 체인 상태로부터 재구성한 `verifiedReceipt`가 담깁니다. `qorollup receipt verify --json`은 체인에서 읽은 그 영수증을 `receipt`로 반환합니다. [정산 영수증](/rollups/settlement-receipts#what-060-verifies)을 참고하세요.
-* **네이티브 데이터 가용성: `dataHash`를 비워 두세요.** 모든 롤업 프로필은 `native` 데이터 가용성을 사용하며, 이 경우 체인은 일치하는 블롭이 온체인에 저장되어 있을 때만 비어 있지 않은 `data_hash`를 받아들이는데, 어떤 트랜잭션도 블롭을 저장할 수 없습니다([데이터 가용성](/rollups/data-availability) 참고). 여섯 개의 스타터 템플릿은 0.6.0 이하에서 배치에 데이터 해시를 넣었고, 그래서 수수료가 지불된 뒤 체인이 모든 템플릿 배치를 거부했습니다. 이제는 비워 둡니다. `SubmitBatchInput.dataHash`는 TypeScript에서 선택 사항이며(생략하면 빈 값을 뜻합니다), `dataHashError`(`data_hash_error`, `DataHashError`, `Rules.dataHashError`)가 이 규칙을 노출하고, `RdkTxClient.submitBatch`는 롤업을 읽을 수 있을 때(REST 엔드포인트가 있는 하이브리드 클라이언트) 그런 배치를 브로드캐스트하기 전에 거부합니다.
+* **네이티브 데이터 가용성: `dataHash`를 비워 두세요**(v3.2.8 이전의 규칙). 모든 롤업 프로필은 `native` 데이터 가용성을 사용하며, 이 경우 체인은 일치하는 블롭이 온체인에 저장되어 있을 때만 비어 있지 않은 `data_hash`를 받아들이는데, 어떤 트랜잭션도 블롭을 저장할 수 없습니다([데이터 가용성](/rollups/data-availability) 참고). 여섯 개의 스타터 템플릿은 0.6.0 이하에서 배치에 데이터 해시를 넣었고, 그래서 수수료가 지불된 뒤 체인이 모든 템플릿 배치를 거부했습니다. 이제는 비워 둡니다. `SubmitBatchInput.dataHash`는 TypeScript에서 선택 사항이며(생략하면 빈 값을 뜻합니다), `dataHashError`(`data_hash_error`, `DataHashError`, `Rules.dataHashError`)가 이 규칙을 노출하고, `RdkTxClient.submitBatch`는 롤업을 읽을 수 있을 때(REST 엔드포인트가 있는 하이브리드 클라이언트) 그런 배치를 브로드캐스트하기 전에 거부합니다.
 * **옵티미스틱 템플릿이 정규 상태 루트를 게시합니다.** 체인은 옵티미스틱 배치를 정규 전환 루트, 즉 배치의 이전 상태 루트, 데이터 해시, 트랜잭션 수에 대한 SHAKE-256 커밋먼트로 판단합니다(RDK의 `batchTransitionRoot`이며, `transitionRootVersionFor`가 연결된 네트워크가 적용하는 바인딩을 고릅니다). `custom`, `multivm`, `nft` 템플릿은 고정된 플레이스홀더 루트를 제출했는데, 이는 체인이 확인하는 정규 루트와 일치하지 않습니다. 이제는 정규 루트를 게시하며 플레이스홀더 증명을 더 이상 보내지 않습니다. `nft` 템플릿의 `challenge.ts`는 체인에서 배치를 읽고 루트가 명백히 틀린 배치에만 이의를 제기합니다. 공식을 직접 구현하지 말고 `batchTransitionRoot`를 사용해 바인딩이 제출 대상 네트워크와 일치하도록 하세요. 체인 자체의 검사는 모든 클라이언트에 동일하므로, 상태 루트가 정규 루트가 아닌 옵티미스틱 배치는 어느 클라이언트가 보냈든 성공적으로 이의 제기를 당할 수 있습니다.
 * **새 헬퍼.** `fraudProof`, `transitionRootVersionForBatch`, `SUPPORTED_RECEIPT_VERSIONS`와 함께 쓰는 `receiptSchemaError`, `RestClient.getProtocolFeatures` / `isProtocolFeatureEnabled`(해당 경로가 없는 체인은 "활성화되지 않음"으로 읽힙니다), 그리고 `getAppliedPlanHeight`. `@qorechain/rdk`는 이제 `@noble/hashes`에 직접 의존합니다(전환 루트를 위한 SHAKE-256이며, 이미 `@qorechain/sdk`를 통해 설치되어 있었습니다). 템플릿은 `@qorechain/rdk` `^0.6.1`을 고정합니다.
 
@@ -197,18 +213,18 @@ Rollup Development Kit는 CLI와 동일한 온체인 `x/rdk` 모듈을 위한 �
 * **Python, Go, Rust, Java.** 위의 읽기 측 수정 사항(단수형 PQC 경로, `latest_batch`, 앵커 서명 바이트 v2, 챌린지 윈도우 규칙, ID 및 출금 검사)은 나머지 네 언어의 게시된 패키지에도 포함되어 있습니다.
 * **호환성을 깨는 변경.** `encodeCrossVmCalldata`는 `targetVm`을 받으며, `CROSS_VM_DEFAULT_SIGNATURE`가 변경되었습니다. `RollupHealth`와 `BatchDeadline`은 이전의 초 단위 마감 시각 대신 `challengeWindow`를 담습니다.
 
-**0.8.0에 남아 있는 제한 사항:**
+**0.8.0에 대해 기록한 제한 사항(현재 릴리스에 맞게 갱신):**
 
-* **ZK 정산은 어느 네트워크에서도 시험된 적이 없습니다.** `defi` 프로필, `defi-rollup` 템플릿, 그리고 `zk` 정산으로 생성된 모든 롤업이 영향을 받습니다. 검증 키 메시지는 체인 v3.2.7부터(2026년 11월 12일) 메인넷에서, 2026년 11월 6일부터 테스트넷에서 활성화되어 있지만, ZK 롤업은 생성된 적이 없고 RDK 0.8.0에는 이 메시지를 위한 빌더가 없습니다. 당분간은 `optimistic` 정산을 사용하세요 ([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
-* **`defi` 템플릿의 데모 회로는 검증될 수 없습니다.** 이 회로는 `snarkjs` 곱셈 회로인 반면, 체인은 세 개의 공개 입력(이전 상태 루트, 새 상태 루트, 데이터 해시)을 가진 BLS12-381 위의 Groth16을 검사합니다. 키 등록이 가능해지더라도 데모 회로의 증명은 통과하지 못하므로, 회로를 직접 만든 상태 전환 회로로 교체하세요.
+* **ZK 정산은 프로덕션 준비가 되어 있지 않습니다.** SNARK 배치는 테스트넷에서 확정된 적이 있고, 메인넷에는 ZK 롤업이 없으며, v3.2.8부터 STARK는 거부됩니다. RDK 0.9.1에는 검증 키를 위한 빌더(`setVerificationKey`)가 있습니다.
+* **`defi` 템플릿의 데모 회로는 검증될 수 없습니다.** 이 회로는 `snarkjs` 곱셈 회로인 반면, 체인은 이 회로가 노출하지 않는 공개 입력에 대해 BLS12-381 위의 Groth16을 검사합니다([Groth16 입력](/rollups/rdk-v328#groth16) 참조). 회로를 직접 만든 상태 전환 회로로 교체하세요.
 * **0.7.0에서 수정됨: 출금 머클 헬퍼.** 0.6.2 이하에서는 헬퍼가 기본적으로 SHA-256을 사용했고 기본값으로 만든 증명은 체인에서 한 번도 검증되지 않았습니다. 0.7.0의 `withdrawalsTree` / `assembleWithdrawalProof`를 사용하세요 ([리프 및 노드 인코딩](/rollups/zk-stark-withdrawals#leaf-and-node-encoding) 참고).
 
 * **하이브리드 서명에는 사용자의 포스트 퀀텀 키가 필요합니다.** 모든 클라이언트(TypeScript, 0.7.1부터의 `qorollup` CLI, 0.8.0부터의 Python, Go, Rust, Java)는 포스트 퀀텀 키페어가 있을 때만 하이브리드로 서명하며, 없으면 트랜잭션이 클래식 방식으로만 서명되어 두 네트워크 모두 이를 거부합니다. 그 이전 릴리스는 클래식 방식으로만 서명하므로, 0.7.1 이전의 CLI와 0.8.0 이전의 Python, Go, Rust, Java 클라이언트는 네트워크가 수락하는 트랜잭션을 보낼 수 없습니다. Python 메시지 빌더에는 `anchor_signature`나 `validator_set_hash` 필드가 없으므로(0.8.0 소스에서 확인했으며, 나머지 세 언어는 확인하지 않았습니다), Python에서 앵커링된 배치를 보내려면 체인 CLI(`--generate-only` 후 `qorechaind tx pqc cosign`)로 빌드 및 서명하거나 `pqcKeypair`와 함께 TypeScript 클라이언트를 사용하세요.
-* **롤업의 하이브리드 생성은 라이브에서 실행된 적이 없습니다.** 어느 네트워크에도 롤업이 없기 때문입니다. 앵커링된 배치, 출금, 영수증 전체 흐름도 마찬가지입니다.
+* **이 페이지를 위해 실행하지 않았습니다.** TypeScript 키트의 생성, 앵커, 출금, 영수증 경로는 이 페이지를 위해 라이브 롤업에서 실행하지 않았습니다. RDK 팀이 테스트넷에서 v3.2.8 흐름을 실행한 결과는 [v3.2.8의 RDK](/rollups/rdk-v328#worked-flow)에 있습니다.
 * **앵커링에는 생성자가 필요합니다.** 배치는 생성자의 서명이 트랜잭션에 포함된 경우에만 같은 트랜잭션에서 앵커링됩니다. 시퀀서가 다른 주소라면, 생성자가 v2 바이트에 대역 외에서 서명하고 시퀀서가 그 결과를 전송해야 합니다.
 * **`0x…0901`의 크로스 VM 프리컴파일은 메인넷에서 활성화되지 않았으므로**, 컨트랙트에서의 호출은 그곳에서 아무 일도 하지 않습니다. 테스트넷에서는 허용 목록과 함께 활성화되어 있으며, 2026년 11월 7일에 `eth_call`로 호출을 테스트했습니다([멀티 VM](/rollups/multi-vm) 참고).
 * **챌린지 윈도우 길이.** 이 키트는 노드가 보고하는 경우에만 롤업 자체의 윈도우를 읽습니다(패키지 문서는 이를 v3.2.4 이상으로 설명하며, 두 네트워크 모두 이를 실행합니다). 그렇지 않으면 모듈의 기본 윈도우를 사용하므로, 자체 윈도우를 구성한 롤업에는 `challengeWindowSecs`를 전달하세요. 이전 헬퍼 `challengeWindowDeadline`과 `isChallengeWindowClosed`는 여전히 내보내지며 여전히 초 단위를 받으므로, 블록 높이를 넘기지 마세요.
-* **데이터 가용성.** 어떤 트랜잭션도 블롭을 게시하지 않으므로, `native` 또는 `both` 롤업의 배치는 `dataHash`를 비워 두어야 합니다([데이터 가용성](/rollups/data-availability) 참고). `buildDaBlob`은 0.6.2 이하에서 SHA-256으로 해시했으며, 0.7.0부터 그 커밋먼트는 체인의 SHAKE-256입니다.
+* **데이터 가용성.** v3.2.8부터 데이터는 `MsgPostRollupData`로 게시합니다(RDK 0.9.0 이상). `dataHash`가 무엇을 지정할 수 있는지는 [데이터 가용성](/rollups/data-availability)을 참고하세요. `buildDaBlob`은 0.6.2 이하에서 SHA-256으로 해시했으며, 0.7.0부터 그 커밋먼트는 체인의 SHAKE-256입니다.
 
 **0.8.0 이전 버전.** 0.7.0 이하는 네트워크가 수락하는 `qorollup` 트랜잭션을 보낼 수 없고(0.7.1에서 수정됨), 0.8.0 이전의 Python, Go, Rust, Java 클라이언트는 어떤 트랜잭션도 보낼 수 없었습니다. 0.6.2 이하는 체인에서 한 번도 검증되지 않는 출금 증명을 만들고 `buildDaBlob`을 SHA-256으로 해시하므로, 0.8.0을 사용하세요. 0.6.1 이하는 npm에서 설치한 `qorollup` CLI가 아무것도 출력하지 않고 코드 0으로 종료하는 상태였습니다(0.6.2에서 수정됨). 0.6.0은 영수증 검증에서 0.6.1보다 적은 필드를 비교하고 체인이 거부하는 배치를 제출하는 템플릿을 제공합니다(네이티브 DA 롤업에 데이터 해시를, 옵티미스틱 롤업에 플레이스홀더 상태 루트를 넣습니다). 0.5.0 이하는 정산 영수증, 워치타워, 크로스 VM 콜데이터에 사용해서는 안 됩니다. 0.5.0은 네트워크가 제공하지 않는 경로에서 생성자의 키를 조회했고(그래서 모든 정상 영수증에서 영수증 검증이 실패 폐쇄로 처리되었습니다), v1 앵커 메시지만 재구성했으며, 블록 높이를 타임스탬프로 읽었고(모든 배치 경과 시간과 챌린지 마감 시각이 틀렸으며, 워치타워는 모든 배치에 대해 마감 알림을 즉시 발생시켰습니다), 체인이 제공하지 않는 latest-batch 경로를 호출했고, 처음 50개의 배치만 읽었으며, 프리컴파일이 디코딩하지 않는 함수를 인코딩했고, 클래식 방식으로만 서명하는 템플릿을 제공했습니다. 0.4.x의 트랜잭션 클라이언트에는 하이브리드 서명이 없었습니다.
 
@@ -224,17 +240,17 @@ pip install qorechain-rdk
 cargo add qorechain-rdk
 
 # Go (pin the version)
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.0
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 
 # Java (Maven / Gradle)
-# io.github.qorechain:qorechain-rdk:0.9.0 (needs Java 21)
+# io.github.qorechain:qorechain-rdk:0.9.1 (needs Java 21)
 ```
 
 ```python
 import qorrdk
 ```
 
-현재 게시된 버전은 모두 **0.9.0**입니다(2026년 11월 12일 확인): Python `qorechain-rdk`(PyPI, `qorrdk`로 임포트), Go 모듈 `github.com/qorechain/qorechain-rdk/packages/go`(`v0.9.0`), Rust `qorechain-rdk`(crates.io), Java `io.github.qorechain:qorechain-rdk`(Maven Central, 0.8.0부터 **Java 21 이상**). 이 클라이언트들은 체인 상태를 읽으며, 0.8.0부터는 포스트 퀀텀 키페어를 주면 하이브리드로 서명한 트랜잭션을 보냅니다([RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits) 참고).
+현재 게시된 버전은 모두 **0.9.1**입니다(2026년 12월 11일 확인): Python `qorechain-rdk`(PyPI, `qorrdk`로 임포트), Go 모듈 `github.com/qorechain/qorechain-rdk/packages/go`(`v0.9.1`), Rust `qorechain-rdk`(crates.io), Java `io.github.qorechain:qorechain-rdk`(Maven Central, 0.8.0부터 **Java 21 이상**). 이 클라이언트들은 체인 상태를 읽으며, 0.8.0부터는 포스트 퀀텀 키페어를 주면 하이브리드로 서명한 트랜잭션을 보냅니다([RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits) 참고).
 
 :::note
 TypeScript RDK와 그 템플릿은 기본적으로 **`qorechain-diana`** 테스트넷을 대상으로 하며, 프리셋은 별도 설정 없이 라이브 공개 엔드포인트에 도달합니다. 버전을 고정하고 메인넷 이전에 테스트넷에서 검증하세요.
@@ -259,7 +275,7 @@ npx create-qorechain-rollup my-rollup --template defi-rollup --network testnet -
 스캐폴더는 문서화된 스테이크 및 생성-소각 비용과 롤업을 생성하고 상태를 읽기 위한 다음 단계를 출력합니다.
 
 :::caution 스캐폴딩된 스크립트가 할 수 있는 것
-`create-qorechain-rollup` 0.9.0의 템플릿은 `@qorechain/rdk` `^0.9.0`에 의존합니다. 이들의 `create` 및 `submit-batch` 스크립트는 `src/signer.ts`의 `connectOperator()`를 통해 연결하며, 이 함수는 `QORE_MNEMONIC`(또는 `QORE_OPERATOR_PRIVATE_KEY_HEX`로 서명하는 경우 `QORE_PQC_SEED_HEX`)에서 포스트 퀀텀 키를 확인하고, 체인과 대조하여 검사한 뒤, 하이브리드로 서명합니다. 둘 다 설정되어 있지 않으면 스크립트가 경고를 출력하고 클래식 방식으로만 서명하며, 두 네트워크 모두 이를 거부합니다. 템플릿을 통해 라이브 네트워크에서 롤업이 생성된 적은 없으므로, 이 경로는 라이브에서 검증되지 않았습니다. 스타터의 `submit-batch` 스크립트는 참고용 흐름일 뿐입니다. 0.6.1부터는 `dataHash`를 비워 두고(체인은 네이티브 DA 롤업의 데이터 해시를 거부합니다), 옵티미스틱 템플릿은 플레이스홀더 대신 정규 상태 루트를 게시합니다. 나머지에는 여전히 예시용 값을 사용하며, 라이브 네트워크에서 배치를 확정하는 것을 기대해서는 안 됩니다. `defi-rollup` 템플릿(ZK)은 0.7.0부터 배치를 전송하기 전에 멈추는데, 체인이 이를 거부하기 때문입니다([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
+`create-qorechain-rollup` 0.9.x의 템플릿은 `@qorechain/rdk` `^0.9.0`에 의존합니다. 이들의 `create` 및 `submit-batch` 스크립트는 `src/signer.ts`의 `connectOperator()`를 통해 연결하며, 이 함수는 `QORE_MNEMONIC`(또는 `QORE_OPERATOR_PRIVATE_KEY_HEX`로 서명하는 경우 `QORE_PQC_SEED_HEX`)에서 포스트 퀀텀 키를 확인하고, 체인과 대조하여 검사한 뒤, 하이브리드로 서명합니다. 둘 다 설정되어 있지 않으면 스크립트가 경고를 출력하고 클래식 방식으로만 서명하며, 두 네트워크 모두 이를 거부합니다. 이 페이지를 위해 이 경로를 라이브 네트워크에서 실행하지는 않았습니다. 스타터의 `submit-batch` 스크립트는 참고용 흐름일 뿐입니다. 0.6.1부터는 `dataHash`를 비워 두고(체인은 네이티브 DA 롤업의 데이터 해시를 거부합니다), 옵티미스틱 템플릿은 플레이스홀더 대신 정규 상태 루트를 게시합니다. 나머지에는 여전히 예시용 값을 사용하며, 라이브 네트워크에서 배치를 확정하는 것을 기대해서는 안 됩니다. `defi-rollup` 템플릿(ZK)은 0.7.0부터 배치를 전송하기 전에 멈추는데, 체인이 이를 거부하기 때문입니다([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
 :::
 
 ### 코드로 롤업 구성 빌드하기
@@ -306,7 +322,7 @@ console.log(rollup.status, rollup.settlementMode, rollup.daBackend, rollup.vmTyp
 
 ## 라이프사이클 관리
 
-롤업은 `pending`, `active`, `paused`, `stopped` 상태를 거쳐 이동하며, 새 롤업은 즉시 `active`로 시작합니다. 롤업을 일시 중지, 재개 또는 중단할 수 있는 것은 생성자뿐입니다 (체인 버전 v3.2.0부터 강제됨). 아래 각 명령은 생성과 동일한 2단계 패턴을 따릅니다. 서명되지 않은 트랜잭션을 생성한 다음 공동 서명합니다.
+롤업은 `pending`, `active`, `paused`, `stopped` 상태를 거쳐 이동하며, 새 롤업은 즉시 `active`로 시작합니다. 롤업을 일시 중지, 재개 또는 중단할 수 있는 것은 생성자뿐입니다 (체인 버전 v3.2.0부터 강제됨). based 롤업은 거버넌스만 일시 중지, 재개, 중단할 수 있습니다. 아래 각 명령은 생성과 동일한 2단계 패턴을 따릅니다. 서명되지 않은 트랜잭션을 생성한 다음 공동 서명합니다.
 
 ### 일시 중지
 
@@ -361,10 +377,10 @@ qorechaind tx pqc cosign stop.json --from mykey --pqc-key mypqckey --chain-id qo
 
 ### 누가 어떤 순서로 제출할 수 있는가
 
-* **롤업에 구성된 시퀀서 주소만 — 구성된 주소가 없으면(모든 프리셋의 경우) 생성자가 — 배치를 제출할 수 있습니다.** 베이스드 및 공유 시퀀싱은 아직 제안자 세트나 로스터를 허용하지 않습니다. 현재는 레이블일 뿐이며 생성자가 제출합니다.
+* **누가 제출하는지는 롤업에 따라 다릅니다.** `qledger-v1` 롤업(새 `nft` 및 `custom` 롤업)에서는 제출자 본드(1,000 QOR)를 보유한 모든 계정이 제출할 수 있고, based `zk` Groth16 롤업에서는 모든 계정이 제출할 수 있습니다. 그 외에는 구성된 시퀀서 주소만, 구성된 주소가 없으면 생성자만 제출할 수 있습니다. [Based 시퀀싱](/rollups/rdk-v328#based-sequencing)을 참고하세요.
 * 배치는 체인을 이룹니다. 첫 번째 배치의 인덱스는 `0`이며, 이후 배치는 다음 인덱스를 사용하고 이전 배치의 상태 루트를 `prev_state_root`로 담아야 합니다.
-* `native` 또는 `both` 롤업에서 데이터 해시를 담은 배치는 일치하는 블롭이 이미 저장되어 있지 않으면 거부됩니다 ([데이터 가용성](/rollups/data-availability) 참고). 데이터 해시가 없는 배치는 검사하지 않습니다.
-* `zk` 롤업은 증명을 첨부해야 하며, 그 증명이 검증을 통과해야 합니다. 아직 ZK 배치는 수락될 수 없습니다 ([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
+* based 롤업에서는 배치가 `--inbox-end`를 설정하며, `--data-hash`는 인박스 범위 해시입니다(`qorechaind query rdk inbox`). based가 아닌 네이티브 DA 롤업에서는 데이터 해시가 보존 중인 게시물의 SHA-256이어야 합니다([데이터 가용성](/rollups/data-availability) 참고). 이러한 롤업에서 데이터 해시가 없는 배치는 검사하지 않습니다.
+* `zk` 롤업은 등록된 키에 대해 검증되는 SNARK 증명을 첨부해야 합니다. v3.2.8부터 STARK 배치는 거부됩니다([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고).
 * **체인 v3.2.5부터(두 네트워크 모두):** 배치의 `withdrawals_root`는 비어 있거나 정확히 32바이트여야 하며, 롤업은 대기 중인 옵티미스틱 배치를 최대 4,096개(RDK의 `MAX_PENDING_OPTIMISTIC_BATCHES`)까지 보유합니다. 또한 배치는 인덱스 순서로 확정되므로, 뒤의 배치는 아직 `submitted` 또는 `challenged` 상태인 앞의 배치를 기다립니다. RDK는 모든 제출 전에 루트의 길이를 검사합니다. v3.2.5 이전에는 이 세 규칙 모두 적용되지 않았습니다.
 
 ### 배치 제출 {#submit-a-batch}
@@ -385,7 +401,8 @@ qorechaind tx pqc cosign batch.json --from mykey --pqc-key mypqckey --chain-id q
 | ---- | ----------- |
 | `--prev-state-root` | 배치가 시작되는 16진수 상태 루트 (인덱스 `0` 이후의 모든 배치에 필요) |
 | `--tx-count` | 배치에 포함된 롤업 트랜잭션 수 |
-| `--data-hash` | DA 블롭으로 게시된 배치 데이터의 16진수 해시 (일치하는 블롭이 온체인에 저장된 경우가 아니면 비워 두세요. v3.2.8부터 블롭은 `MsgPostRollupData`로 게시합니다. [데이터 가용성](/rollups/data-availability) 참고) |
+| `--data-hash` | 배치 데이터의 16진수 해시: based 롤업에서는 인박스 범위 해시, 그 외 네이티브 DA 롤업에서는 보존 중인 게시물의 SHA-256, 그 외에는 비워 둠([데이터 가용성](/rollups/data-availability) 참고) |
+| `--inbox-end` | based 롤업(v3.2.8 이상): 배치가 소비하는 마지막 인박스 시퀀스 |
 | `--withdrawals-root` | 배치의 L2 → L1 출금에 대한 16진수 머클 루트 ([ZK / STARK & 출금](/rollups/zk-stark-withdrawals) 참고) |
 | `--anchor-signature` | v2 앵커 서명 바이트에 대한 롤업 **생성자**의 16진수 ML-DSA-87 서명 (v3.2.2부터). 이후 배치는 같은 트랜잭션에서 `x/multilayer`에 앵커링되며, 앵커가 거부되면 배치도 거부됩니다 |
 | `--validator-set-hash` | 앵커에 담기며 서명에 포함되는 16진수 검증인 세트 커밋먼트 |
@@ -397,7 +414,7 @@ qorechaind query rdk anchor-sign-bytes [layer-id] [batch-index] [state-root-hex]
   --chain-id qorechain-diana --tx-count 120
 ```
 
-`layer-id`는 롤업의 레이어 ID입니다(RDK로 생성된 롤업의 경우 롤업 ID). TypeScript에서는 `@qorechain/rdk` 0.6.0 이상의 `RdkTxClient.submitBatch`가 클라이언트가 하이브리드로 서명하고 롤업의 생성자일 때 앵커에 대신 서명하며, `anchorSignBytesForBatch`는 생성자에게 대역 외에서 서명할 바이트를 제공합니다([RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits) 참고). `zk` 롤업의 ZK `--proof`에는 현재 CLI 플래그가 없으며, resolve-challenge 메시지는 CLI 명령이 아닙니다. 클라이언트를 사용하세요. 앵커가 증명하는 것과 증명하지 않는 것은 [정산 영수증](/rollups/settlement-receipts)을 참고하세요. 어느 네트워크에도 아직 롤업, 레이어, 앵커가 존재하지 않습니다.
+`layer-id`는 롤업의 레이어 ID입니다(RDK로 생성된 롤업의 경우 롤업 ID). TypeScript에서는 `@qorechain/rdk` 0.6.0 이상의 `RdkTxClient.submitBatch`가 클라이언트가 하이브리드로 서명하고 롤업의 생성자일 때 앵커에 대신 서명하며, `anchorSignBytesForBatch`는 생성자에게 대역 외에서 서명할 바이트를 제공합니다([RDK 0.8.0: 변경 사항과 제한 사항](#rdk-050-limits) 참고). `zk` 롤업의 ZK `--proof`에는 현재 CLI 플래그가 없으며, resolve-challenge 메시지는 CLI 명령이 아닙니다. 클라이언트를 사용하세요. 앵커가 증명하는 것과 증명하지 않는 것은 [정산 영수증](/rollups/settlement-receipts)을 참고하세요. 메인넷에는 롤업이나 앵커가 없으며, 테스트넷에는 둘 다 있습니다.
 
 ### 배치에 이의 제기 (옵티미스틱 롤업) {#challenge-a-batch-optimistic-rollups}
 

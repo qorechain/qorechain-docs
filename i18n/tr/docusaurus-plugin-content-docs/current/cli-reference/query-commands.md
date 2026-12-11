@@ -14,7 +14,7 @@ qorechaind query <module> <command> [args] [flags]
 ```
 
 :::note
-Sorgular, `--node` parametresinin işaret ettiği düğüme karşı çalışır. Canlı veriler için bir **`qorechain-vladi`** ana ağ RPC uç noktası (örneğin `--node https://rpc.qore.host:443`) veya test için bir **`qorechain-diana`** test ağı uç noktası (`--node https://rpc-testnet.qore.host:443`) kullanın. Varsayılan `tcp://localhost:26657` kendi çalıştırdığınız bir düğümü hedefler. Ana ağ, 26 Kasım 2026'dan beri düğüm sürümü v3.2.9'u çalıştırır (4.420.000 yüksekliğinde yönetişim önerisi 18 ile uygulandı; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); test ağı, 20 Kasım'dan itibaren v3.2.9'un ve 12 Kasım'dan itibaren v3.2.8'in ardından 24 Kasım 2026'dan beri v3.2.10'u çalıştırır (v3.2.4 19 Ekim 2026'dan, v3.2.5 26 Ekim'den, v3.2.6 27 Ekim'den, v3.2.7 6 Kasım'dan beri). v3.2.4 sürümü birkaç yol ve komut ekler (aşağıda **v3.2.4** olarak işaretlenmiştir): bunlar her iki ağda da çalışır; daha eski bir sürümde olan bir düğüm bunlara `Not Implemented` ile yanıt verir. v3.2.6 sürümü iki komut ekler (**v3.2.6** olarak işaretlenmiştir, her iki ağda). Bu sayfadaki komutlar, `https://rpc.qore.host:443` adresine karşı çalıştırılan v3.2.3 sürüm ikili dosyasına karşı denetlenmiştir; v3.2.4 yolları 23 Ekim 2026'da REST üzerinden, v3.2.6 komutları ise v3.2.6 kaynağına karşı denetlenmiştir; karşılık gelen REST yolları her iki ağda da denetlenmiştir (ana ağda 4 Kasım 2026'da).
+Sorgular, `--node` parametresinin işaret ettiği düğüme karşı çalışır. Canlı veriler için bir **`qorechain-vladi`** ana ağ RPC uç noktası (örneğin `--node https://rpc.qore.host:443`) veya test için bir **`qorechain-diana`** test ağı uç noktası (`--node https://rpc-testnet.qore.host:443`) kullanın. Varsayılan `tcp://localhost:26657` kendi çalıştırdığınız bir düğümü hedefler. Ana ağ, 9 Aralık 2026'dan beri düğüm sürümü v3.2.10'u çalıştırır (21 numaralı hızlandırılmış yönetişim önerisiyle 4.653.500 yüksekliğinde uygulandı; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); test ağı, 24 Kasım'dan itibaren v3.2.10'un, 20 Kasım'dan itibaren v3.2.9'un ve 12 Kasım'dan itibaren v3.2.8'in ardından 8 Aralık 2026'dan beri v3.3.0'ı çalıştırır (v3.2.4 19 Ekim 2026'dan, v3.2.5 26 Ekim'den, v3.2.6 27 Ekim'den, v3.2.7 6 Kasım'dan beri). v3.2.4 sürümü birkaç yol ve komut ekler (aşağıda **v3.2.4** olarak işaretlenmiştir): bunlar her iki ağda da çalışır; daha eski bir sürümde olan bir düğüm bunlara `Not Implemented` ile yanıt verir. v3.2.6 sürümü iki komut ekler (**v3.2.6** olarak işaretlenmiştir, her iki ağda). Bu sayfadaki komutlar, `https://rpc.qore.host:443` adresine karşı çalıştırılan v3.2.3 sürüm ikili dosyasına karşı denetlenmiştir; v3.2.4 yolları 23 Ekim 2026'da REST üzerinden, v3.2.6 komutları ise v3.2.6 kaynağına karşı denetlenmiştir; karşılık gelen REST yolları her iki ağda da denetlenmiştir (ana ağda 4 Kasım 2026'da).
 :::
 
 Ortak bayraklar her `query` alt komutu için geçerlidir:
@@ -169,7 +169,7 @@ qorechaind query reputation params
 qorechaind query qca config
 ```
 
-Validator başına itibar veya havuz sınıflandırma sorguları yoktur.
+CLI'da validator başına itibar sorgusu yoktur; `GET /qorechain/reputation/v1/validator/{address}` kullanın. Havuz sınıflandırma sorgusu yoktur.
 
 `query reputation params` (REST `GET /qorechain/reputation/v1/params`) v3.2.6'dan beri her iki ağda yanıt verir (ana ağda 4 Kasım 2026'da kontrol edildi: `200`, `alpha` 0.3, `beta` 0.35, `gamma` 0.2, `delta` 0.15, `lambda` 1000 ve `min_score` 0.1). v3.2.6'dan eski bir düğüm `Not Implemented` yanıtını verir.
 
@@ -324,7 +324,7 @@ qorechaind query amm quote-exact-in <pool_id> <denom_in> <amount_in>
 qorechaind query amm quote-exact-out <pool_id> <denom_out> <amount_out>
 ```
 
-Bu yazının hazırlandığı sırada her iki ağda da hiçbir havuz yoktur. Test ağında üç Fest test tokeni, bir havuzun ikinci birimi olarak kullanılabilir (bkz. [Test ağı test tokenleri](/api-reference/rest-grpc-endpoints#fest-tokens)).
+Ana ağda havuz yoktur; test ağında havuzlar vardır (11 Aralık 2026'da 7). Test ağında üç Fest test tokeni, bir havuzun ikinci birimi olarak kullanılabilir (bkz. [Test ağı test tokenleri](/api-reference/rest-grpc-endpoints#fest-tokens)).
 
 ---
 
@@ -351,7 +351,7 @@ qorechaind query upgrade applied <upgrade_name>
 qorechaind query upgrade module-versions
 ```
 
-`query upgrade applied <name>`, bir yükseltmenin ne zaman yürürlüğe girdiğini okumanın yoludur: ana ağda `v3.2.2` 3,556,788 yüksekliğinde, `v3.2.3` 3,662,051 yüksekliğinde, `v3.2.4` 3,742,566 yüksekliğinde, `v3.2.5` 3,906,833 yüksekliğinde ve `v3.2.6` 4,020,000 yüksekliğinde ve `v3.2.7` 4,164,600 yüksekliğinde ve `v3.2.8` 4,273,000 yüksekliğinde ve `v3.2.9` 4,420,000 yüksekliğinde uygulandı; test ağında `v3.2.2` 6,905,034'te, `v3.2.3` 8,003,746'da, `v3.2.4` 8,337,253'te, `v3.2.5` 8,890,800'de ve `v3.2.6` 8,970,638'de, `v3.2.7` 9,594,600'de, `v3.2.8` 9,929,500'de, `v3.2.9` 10,424,000'de ve `v3.2.10` 10,654,800'de uygulandı (`0` uygulanmadı demektir). Ana ağ devre kesici listesi (`disabled-list`) şu anda authz `MsgGrant` mesajını, vesting hesabı oluşturma mesajlarını, QoreChain Native store ve instantiate'i, AMM havuzunu duraklatma ve sürdürmeyi, cross-VM çağrısını, multilayer katman durumu güncellemesini, PQC algoritmasını kullanımdan kaldırma ve devre dışı bırakmayı ve PRISM uzlaşma yönetişim mesajlarını içerir; test ağınınki ise yalnızca QoreChain Native `MsgStoreCode` mesajını içerir (her iki liste de 29 Kasım 2026'da okundu; instantiate'e test ağı yönetişimi izin verdi).
+`query upgrade applied <name>`, bir yükseltmenin ne zaman yürürlüğe girdiğini okumanın yoludur: ana ağda `v3.2.2` 3,556,788 yüksekliğinde, `v3.2.3` 3,662,051 yüksekliğinde, `v3.2.4` 3,742,566 yüksekliğinde, `v3.2.5` 3,906,833 yüksekliğinde ve `v3.2.6` 4,020,000 yüksekliğinde ve `v3.2.7` 4,164,600 yüksekliğinde ve `v3.2.8` 4,273,000 yüksekliğinde ve `v3.2.9` 4,420,000 yüksekliğinde ve `v3.2.10` 4,653,500 yüksekliğinde uygulandı; test ağında `v3.2.2` 6,905,034'te, `v3.2.3` 8,003,746'da, `v3.2.4` 8,337,253'te, `v3.2.5` 8,890,800'de ve `v3.2.6` 8,970,638'de, `v3.2.7` 9,594,600'de, `v3.2.8` 9,929,500'de, `v3.2.9` 10,424,000'de, `v3.2.10` 10,654,800'de ve `v3.3.0` 11,529,500'de uygulandı (`0` uygulanmadı demektir). Ana ağ devre kesici listesi (`disabled-list`) şu anda authz `MsgGrant` mesajını, vesting hesabı oluşturma mesajlarını, QoreChain Native store ve instantiate'i, AMM havuzunu duraklatma ve sürdürmeyi, cross-VM çağrısını, multilayer katman durumu güncellemesini, PQC algoritmasını kullanımdan kaldırma ve devre dışı bırakmayı ve PRISM uzlaşma yönetişim mesajlarını içerir; test ağınınki ise yalnızca QoreChain Native `MsgStoreCode` mesajını içerir (her iki liste de 29 Kasım 2026'da okundu; instantiate'e test ağı yönetişimi izin verdi).
 
 ---
 
@@ -370,10 +370,10 @@ qorechaind query wasm contract <contract_address>
 qorechaind query wasm contract-state smart <contract_address> '<json_query>'
 ```
 
-`query erc20 token-pairs` ana ağda boştur; test ağında üç Fest test tokenini (fUSD, fETH, fBTC) ve bir IBC tokenini listeler. Bank birimleri `erc20:` artı EIP-55 sözleşme adresidir ve büyük/küçük harfe duyarlıdır; bkz. [Test ağı Fest test tokenleri](/developer-guide/evm-development#fest-tokens). Test ağında `query wasm params`, `code_upload_access` için `Nobody` ve `instantiate_default_permission` için `Everybody` gösterir; ana ağda ikisi de `Nobody`'dir (bkz. [QoreChain Native Geliştirme](/developer-guide/cosmwasm-development)).
+`query erc20 token-pairs` ana ağda boştur; test ağında üç Fest test tokenini (fUSD, fETH, fBTC) ve diğer ERC-20 ile IBC tokenlerini listeler (11 Aralık 2026'da 15 çift). Fest tokenlerinin bank birimleri `erc20:` artı EIP-55 sözleşme adresidir ve büyük/küçük harfe duyarlıdır; bkz. [Test ağı Fest test tokenleri](/developer-guide/evm-development#fest-tokens). Test ağında `query wasm params`, `code_upload_access` için `Nobody` ve `instantiate_default_permission` için `Everybody` gösterir; ana ağda ikisi de `Nobody`'dir (bkz. [QoreChain Native Geliştirme](/developer-guide/cosmwasm-development)).
 
 ---
 
 ## CLI'ı Olmayan Modüller
 
-`xqore`, `babylon` ve `fairblock` modüllerinin işlem veya sorgu komutları yoktur. Şu anda CLI üzerinden ya da herhangi bir genel API aracılığıyla kullanılamazlar.
+`xqore` modülünün yalnızca sorgu komutları vardır (`position`, `totals`, `params`). `babylon` ve `fairblock` modüllerinin CLI komutu yoktur. Üçünün de işlem komutu yoktur.

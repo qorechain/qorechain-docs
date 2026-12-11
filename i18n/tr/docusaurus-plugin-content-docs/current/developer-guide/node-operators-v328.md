@@ -8,7 +8,7 @@ sidebar_position: 11
 # Düğüm Operatörleri: v3.2.8 Kontrol Listesi
 
 :::note Ağlar daha yeni sürümler çalıştırıyor
-Ana ağ `qorechain-vladi` 26 Kasım 2026'dan beri **v3.2.9** çalıştırır (yükseklik 4,420,000, yönetişim önerisi 18); test ağı `qorechain-diana` ise 24 Kasım 2026'dan beri **v3.2.10** çalıştırır (yükseklik 10,654,800). Şimdi katılan bir düğüm [manifestin](#manifest) adlandırdığı sürümü kurar: ana ağda v3.2.9, test ağında v3.2.10. Bu sayfadaki ayarlar v3.2.8 ile getirilmiştir.
+Ana ağ `qorechain-vladi` 9 Aralık 2026'dan beri **v3.2.10** çalıştırır (yükseklik 4,653,500, 21 numaralı hızlandırılmış yönetişim önerisi); test ağı `qorechain-diana` ise 8 Aralık 2026'dan beri **v3.3.0** çalıştırır (yükseklik 11,529,500, 73 numaralı hızlandırılmış test ağı önerisi). Şimdi katılan bir düğüm [manifestin](#manifest) adlandırdığı sürümü kurar: ana ağda v3.2.10, test ağında v3.3.0. Bu sayfadaki ayarlar v3.2.8 ile getirilmiştir.
 :::
 
 **v3.2.8** sürümü `qorechain-diana` test ağına 12 Kasım 2026'da (yükseklik 9,929,500), `qorechain-vladi` ana ağına ise 18 Kasım 2026'da (yükseklik 4,273,000, yönetişim önerisi 17) ulaştı. Ana ağ 12 Kasım 2026'dan beri v3.2.7 çalıştırıyordu (yükseklik 4,164,600, yönetişim önerisi 16). Bu sayfadaki her şey bir ana ağ düğümü için de geçerlidir; örnekler, aksi belirtilmedikçe test ağı uç noktalarını kullanır.
@@ -32,10 +32,12 @@ Tek tek dosyaları değil, **klasörün tamamını** kopyalayın. Bir Dockerfile
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
+
+Daha yeni bir sürümü devreye almadan önce, hazırlanmış bir kopyayı düğümün kullanıcısı olarak `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` ile denetleyebilirsiniz (v3.2.9 ve sonrası). `qorechaind` dosyasını ve `lib/` klasörünün tamamını değiştirin; düğümün durumu korunur.
 
 Yükleyiciyi kopyaladığınız klasöre yönlendirin (zaten kullandığınız `LD_LIBRARY_PATH` veya `ld.so.conf.d` girdisi) ve yeniden başlatın. Yukarıdaki komutlar bir kalıptır; kendi kurulumunuzun yollarını kullanın.
 
@@ -114,21 +116,22 @@ Manifest, hangi ikili dosyanın kurulacağı konusunda gerçeğin kaynağıdır:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-29 Kasım 2026'da okunduğunda iki manifest şunları adlandırıyordu:
+11 Aralık 2026'da okunduğunda iki manifest şunları adlandırıyordu:
 
 | Alan | Test ağı (`/testnet/latest.json`) | Ana ağ (`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` ve `minCompatible` | `3.2.10` | `3.2.9` |
-| `upgradeHeight` | `10654800` | `4420000` |
-| Paket | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
-| Bayt cinsinden boyut | 111,890,694 | 111,751,202 |
-| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+| `version` | `3.3.0` | `3.2.10` |
+| `minCompatible` | `3.3.0` | `3.2.9` |
+| `upgradeHeight` | `11529500` | `4653500` |
+| Paket | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
+| Bayt cinsinden boyut | 109,289,458 | 111,889,348 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
 
 Asıl kaynak canlı manifesttir. `binary.url` değerine güvenmeden önce `version` değerini `minCompatible` ile karşılaştırın ve arşivi aynı dosyadaki `sha256` ile doğrulayın.
 
 ## 8. Hâlâ v3.2.7 üzerinde olan bir düğümü yükseltin {#upgrade-from-v327}
 
-v3.2.8 yükseltme yüksekliği her iki ağda da geçti (test ağı 9,929,500; ana ağ 4,273,000); bu yüzden hâlâ v3.2.7 üzerinde olan bir düğüm o yükseklikte `UPGRADE "v3.2.8" NEEDED` ile durur. Durumu korunur. Manifest artık daha yeni bir sürüm adlandırır; bu yüzden bu kadar geride olan bir düğümün v3.2.8'den sonra geçmesi gereken başka yükseltme yükseklikleri vardır: test ağında 10,424,000'de v3.2.9 ve 10,654,800'de v3.2.10; ana ağda 4,420,000'de v3.2.9 (bkz. [Yükseltmeler](/developer-guide/running-a-node#upgrades)). v3.2.8 yüksekliği için adımlar şunlardır:
+v3.2.8 yükseltme yüksekliği her iki ağda da geçti (test ağı 9,929,500; ana ağ 4,273,000); bu yüzden hâlâ v3.2.7 üzerinde olan bir düğüm o yükseklikte `UPGRADE "v3.2.8" NEEDED` ile durur. Durumu korunur. Manifest artık daha yeni bir sürüm adlandırır; bu yüzden bu kadar geride olan bir düğümün v3.2.8'den sonra geçmesi gereken başka yükseltme yükseklikleri vardır: test ağında 10,424,000'de v3.2.9, 10,654,800'de v3.2.10 ve 11,529,500'de v3.3.0; ana ağda 4,420,000'de v3.2.9 ve 4,653,500'de v3.2.10 (bkz. [Yükseltmeler](/developer-guide/running-a-node#upgrades)). v3.2.8 yüksekliği için adımlar şunlardır:
 
 1. v3.2.8 arşivini edinin ve SHA-256 değerini doğrulayın (ana ağ paketi `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi: 107,091,599 bayt, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Düğümü durdurun.
@@ -142,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Yeni bir düğümün bu adımlara ihtiyacı yoktur: kendi ağının manifestinin adlandırdığı sürümle başlar (ana ağda v3.2.9, test ağında v3.2.10); durum eşitleme ve eşler için bkz. [Test Ağına Bağlanma](/getting-started/connecting-to-testnet), yükseltme geçmişi için [Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades).
+Yeni bir düğümün bu adımlara ihtiyacı yoktur: kendi ağının manifestinin adlandırdığı sürümle başlar (ana ağda v3.2.10, test ağında v3.3.0); durum eşitleme ve eşler için bkz. [Test Ağına Bağlanma](/getting-started/connecting-to-testnet), yükseltme geçmişi için [Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades).
 
 ## Sınırlar ve hatalar
 

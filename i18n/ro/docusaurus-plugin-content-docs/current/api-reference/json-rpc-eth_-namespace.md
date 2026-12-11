@@ -17,7 +17,7 @@ QoreChain implementează o interfață JSON-RPC compatibilă cu EVM, astfel înc
 | WebSocket | `ws://localhost:8546`   |
 
 :::note
-Interfața JSON-RPC EVM este servită de mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, hex `0x2649`, versiunea de nod **v3.2.9** din 26 noiembrie 2026, la înălțimea 4.420.000, propunerea de guvernanță 18, activ din 7 iunie 2026) și de testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, hex `0x2648`, versiunea de nod **v3.2.10** din 24 noiembrie 2026, la înălțimea 10.654.800; v3.2.9 a rulat acolo din 20 noiembrie 2026, la înălțimea 10.424.000, iar v3.2.8 din 12 noiembrie 2026, la înălțimea 9.929.500). Începând cu v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` și `eth_feeHistory` răspund mai fiabil, inclusiv pentru blocurile care conțin o tranzacție EVM eșuată. Adresele locale de mai sus se aplică unui nod pe care îl rulezi tu însuți. Endpoint-urile HTTP publice sunt `https://evm.qore.host` (mainnet) și `https://evm-testnet.qore.host` (testnet), listate în [Rețele](/appendix/networks#public-endpoints). Singurul WebSocket EVM public este cel al testnet-ului (`wss://evm-ws-testnet.qore.host`); nu există un WebSocket EVM public pentru mainnet.
+Interfața JSON-RPC EVM este servită de mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, hex `0x2649`, versiunea de nod **v3.2.10** din 9 decembrie 2026, de la înălțimea 4.653.500, propunerea de guvernanță expedited 21; lansat prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026) și de testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, hex `0x2648`, versiunea de nod **v3.3.0** din 8 decembrie 2026, de la înălțimea 11.529.500; v3.2.10 a rulat acolo din 24 noiembrie 2026, de la înălțimea 10.654.800, v3.2.9 a rulat acolo din 20 noiembrie 2026, de la înălțimea 10.424.000, iar v3.2.8 din 12 noiembrie 2026, de la înălțimea 9.929.500). Începând cu v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` și `eth_feeHistory` răspund mai fiabil, inclusiv pentru blocurile care conțin o tranzacție EVM eșuată. Adresele locale de mai sus se aplică unui nod pe care îl rulezi tu însuți. Endpoint-urile HTTP publice sunt `https://evm.qore.host` (mainnet) și `https://evm-testnet.qore.host` (testnet), listate în [Rețele](/appendix/networks#public-endpoints). Singurul WebSocket EVM public este cel al testnet-ului (`wss://evm-ws-testnet.qore.host`); nu există un WebSocket EVM public pentru mainnet.
 :::
 
 ## Spații de nume acceptate
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## Limite pe endpoint-urile publice {#public-limits}
 
 :::note
-- `eth_getLogs` acceptă cel mult **10.000 de blocuri** între `fromBlock` și `toBlock`. Un interval mai larg returnează `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Interoghează în ferestre de cel mult 10.000 de blocuri. Setarea separată `filter-cap` limitează numărul de jurnale returnate.
-- `txpool_status` funcționează pe endpoint-urile publice. `txpool_content` și `txpool_inspect` sunt dezactivate atât pe endpoint-ul public de mainnet, cât și pe cel de testnet (funcționează pe un nod pe care îl rulezi tu însuți, cu `txpool` în lista sa `api`).
+- `eth_getLogs` acceptă cel mult **10.000 de blocuri** între `fromBlock` și `toBlock`. Un interval mai larg returnează `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Interoghează în ferestre de cel mult 10.000 de blocuri. Setarea separată `logs-cap` limitează numărul de jurnale returnate.
+- `txpool_status` funcționează pe endpoint-urile publice. `txpool_content` și `txpool_inspect` sunt dezactivate atât pe endpoint-ul public de mainnet, cât și pe cel de testnet (pe nodul tău, adaugă `txpool` în lista `api` și setează `txpool-content-enabled = true` sub `[json-rpc]`).
 - Metodele `debug_*` și `eth_signTransaction` nu sunt disponibile.
 - `eth_subscribe` necesită o conexiune WebSocket. Prin HTTP returnează `-32601 notifications not supported`. Vezi [Evenimente WebSocket](/api-reference/websocket-events).
 - Starea de la înălțimi vechi este eliminată (pruned) pe endpoint-urile publice, astfel că `eth_call` pe un bloc istoric îndepărtat poate eșua cu o eroare de versiune de stare.
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - Chain ID-ul este returnat ca șir hex. Convertește-l în zecimal pentru configurarea portofelului — `0x2649` este **9801** (mainnet), `0x2648` este **9800** (testnet).
 - Stabilirea prețului gas-ului urmează modelul EIP-1559. Folosește `eth_feeHistory` pentru estimarea taxei de bază și a taxei prioritare.
 - Etichete de bloc acceptate: `"latest"`, `"earliest"`, `"pending"` sau un număr de bloc în hex.
-- Limitări ale filtrului: `eth_getLogs` este plafonat la `filter-cap` rezultate per interogare (implicit 10.000), iar endpoint-urile publice resping intervalele mai late de 10.000 de blocuri. Folosește intervale de blocuri mai înguste pentru seturi mari de date.
+- Limitări ale filtrului: `eth_getLogs` este plafonat la `logs-cap` rezultate per interogare (implicit 10.000), iar endpoint-urile publice resping intervalele mai late de 10.000 de blocuri. Folosește intervale de blocuri mai înguste pentru seturi mari de date.
 
 :::

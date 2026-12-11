@@ -57,8 +57,7 @@ Exporturile deliberate, suportate, ale `@qorechain/sdk`:
   `abstractaccount` (`permissionSchema`) și interogările de ancore de stare
   `Anchor`/`Anchors` din modulul `multilayer`. Pe endpoint-urile publice,
   unele funcții REST tipizate apelează rute pe care gateway-ul nu le servește:
-  `getAiStats`, `getFeeEstimate`, `getXqorePosition`, `getInflationRate` și
-  `getReputation`. `getBurnStats`, `getAllBalances`, `getBridgeChains`,
+  `getFeeEstimate` și `getReputation`. `getBurnStats`, `getAllBalances`, `getBridgeChains`,
   `getPermissionSchema` și (începând cu 0.9.0, care a corectat calea sa `accounts`
   la plural în ruta servită, la singular,
   `/qorechain/pqc/v1/account/{address}`) `getPqcAccount` funcționează.
@@ -152,10 +151,10 @@ program-id.
 
 | Limbaj | Documentație generată | Instalare |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstring-uri pe API-ul public | `pip install qorechain-sdk` la `0.14.0` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (tag `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; import `qorechain`) |
-| Java | Javadoc pe Maven Central | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstring-uri pe API-ul public | `pip install qorechain-sdk` la `0.15.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (tag `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; import `qorechain`) |
+| Java | Javadoc pe Maven Central | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Fiecare pachet oglindește aceeași suprafață (preseturi de rețea, utilitare
 denom/adrese, derivare HD — inclusiv conturi unificate eth-native — primitive

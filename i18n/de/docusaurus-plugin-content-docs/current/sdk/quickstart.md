@@ -114,7 +114,7 @@ explizit: Es gibt keine automatische Registrierung bei der ersten Transaktion. E
 Transaktion, die nur klassisch signiert ist, wird von den Live-Netzwerken abgelehnt;
 geben Sie dem Transaktions-Client daher das ML-DSA-87-Schlüsselpaar des Kontos, und er
 signiert jede Transaktion hybrid. Die beiden folgenden Schritte erfordern
-**SDK 0.9.0 oder neuer** (0.14.0 ist aktuell) und ein finanziertes Konto:
+**SDK 0.9.0 oder neuer** (0.15.0 ist aktuell) und ein finanziertes Konto:
 
 ```bash
 npm i @qorechain/sdk
@@ -130,7 +130,7 @@ besitzt (eine zweite Registrierung wird abgelehnt, **nachdem die Gebühr abgebuc
 wurde**). Die Registrierung ist die eine klassisch signierte Transaktion, die die Chain
 von einem Konto ohne Schlüssel akzeptiert, daher sendet der Hybrid-Client sie von selbst
 klassisch. Sobald das Netzwerk v3.2.3 angewendet hat (beide Netzwerke haben es), hängt der
-Helfer außerdem den optionalen Besitznachweis an. Die Chain lehnt schwache, entartete oder
+Helfer außerdem den Besitznachweis an (im Mainnet optional; das Testnet lehnt eine erstmalige Registrierung ohne ihn ab). Die Chain lehnt schwache, entartete oder
 wiederverwendete Schlüssel ab; ein Schlüssel aus `derivePqcCanonical` ist in Ordnung.
 
 ```ts

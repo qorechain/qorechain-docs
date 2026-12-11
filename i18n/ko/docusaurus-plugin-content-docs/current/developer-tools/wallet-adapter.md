@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # 지갑 어댑터 (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter`는 `signDirect`를 제공하는 Cosmos 지갑(Keplr, Leap, Cosmostation)에 QoreChain을 추가하고, 체인이 요구하는 트랜잭션을 구성합니다. 네이티브 레인 트랜잭션은 계정의 기존 secp256k1 서명과 함께 ML-DSA-87(FIPS 204) 서명을 담아야 하는데, 일반 지갑은 ML-DSA-87 서명을 만들 수 없습니다. 어댑터가 이 서명을 만들어 트랜잭션 본문에 넣은 다음, 수정되지 않은 지갑에 일반 서명을 요청합니다. dApp 및 지갑 개발자, 그리고 JavaScript에서 통합 QoreChain 지갑, EVM 인가 윈도우 메시지, 연결된 키(authenticator) 메시지가 필요한 도구 제작자를 위한 패키지입니다. 현재 버전은 0.6.0입니다(2026년 11월 12일).
+`@qorechain/wallet-adapter`는 `signDirect`를 제공하는 Cosmos 지갑(Keplr, Leap, Cosmostation)에 QoreChain을 추가하고, 체인이 요구하는 트랜잭션을 구성합니다. 네이티브 레인 트랜잭션은 계정의 기존 secp256k1 서명과 함께 ML-DSA-87(FIPS 204) 서명을 담아야 하는데, 일반 지갑은 ML-DSA-87 서명을 만들 수 없습니다. 어댑터가 이 서명을 만들어 트랜잭션 본문에 넣은 다음, 수정되지 않은 지갑에 일반 서명을 요청합니다. dApp 및 지갑 개발자, 그리고 JavaScript에서 통합 QoreChain 지갑, EVM 인가 윈도우 메시지, 연결된 키(authenticator) 메시지가 필요한 도구 제작자를 위한 패키지입니다. 현재 버전은 0.6.1입니다(2026년 12월 9일).
 
 dApp에서 사용자의 QoreX 지갑으로 트랜잭션을 보내기만 하면 된다면, 가장 빠른 방법은 이 패키지의 [`qorexSignAndBroadcast`](#qorex)나 [개발자 패키지](/developer-tools/overview#group-qorex) 색인에 나열된 QoreX 패키지입니다. 지갑을 직접 만들면서 다섯 개 언어의 전체 서명 라이브러리가 필요하다면 먼저 [QoreSign](/qoresign/overview)을 읽으세요.
 
@@ -167,7 +167,7 @@ if (!status.live) {
 
 ## 0.6.0의 변경 사항 {#whats-new-060}
 
-0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(현재 두 네트워크 모두 이후 릴리스, 즉 메인넷은 v3.2.9, 테스트넷은 v3.2.10을 실행하며, wallet-adapter 0.6.0은 이를 기준으로 작성되지 않았습니다).
+0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(현재 두 네트워크 모두 이후 릴리스, 즉 메인넷은 v3.2.10, 테스트넷은 v3.3.0을 실행하며, wallet-adapter 0.6.x는 이를 기준으로 작성되지 않았습니다).
 
 **호환성을 깨는 변경.**
 
@@ -234,9 +234,9 @@ const msgs = linkAuthenticatorMsgs({
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (2026년 11월 12일 게시) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (2026년 12월 9일 게시. 0.6.0은 11월 12일) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-소스: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (공개, 태그 `v0.6.0`, Apache-2.0). PyPI, crates.io, Maven Central, Go 프록시에는 게시되지 않았습니다. 관련 문서: [개발자 패키지](/developer-tools/overview), [QoreSign](/qoresign/overview), [포스트 퀀텀 서명](/developer-guide/post-quantum-signing), [거래소 통합](/developer-guide/exchange-integration).
+소스: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (공개, 태그 `v0.6.1`, Apache-2.0). PyPI, crates.io, Maven Central, Go 프록시에는 게시되지 않았습니다. 관련 문서: [개발자 패키지](/developer-tools/overview), [QoreSign](/qoresign/overview), [포스트 퀀텀 서명](/developer-guide/post-quantum-signing), [거래소 통합](/developer-guide/exchange-integration).
 
 ## 제한 사항 및 알려진 문제 {#limits}
 

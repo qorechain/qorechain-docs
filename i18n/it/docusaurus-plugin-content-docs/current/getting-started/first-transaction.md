@@ -10,7 +10,7 @@ sidebar_position: 5
 Questa guida illustra l'invio di token QOR, l'interrogazione delle transazioni e l'interazione con QoreChain attraverso le sue interfacce native, EVM e SVM.
 
 :::note
-I comandi seguenti utilizzano la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è attiva dal 7 giugno 2026 ed esegue la release v3.2.9 dal 26 novembre 2026 (la testnet esegue la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre) — sostituisci il chain ID e gli endpoint della mainnet riportati nella pagina **Connessione alla mainnet** quando esegui transazioni sulla mainnet.
+I comandi seguenti utilizzano la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è stata lanciata per la prima volta il 7 giugno 2026 (primo blocco della chain attuale il 29 giugno 2026) ed esegue la release v3.2.10 dal 9 dicembre 2026 (la testnet esegue la v3.3.0 dall'8 dicembre 2026). Sostituisci il chain ID e gli endpoint della mainnet riportati nella pagina **Connessione alla mainnet** quando esegui transazioni sulla mainnet.
 :::
 
 ## Verifica del saldo
@@ -48,22 +48,17 @@ Una chiave post-quantistica viene **registrata esplicitamente**, una volta per a
 # generate the ML-DSA-87 key (stored under ~/.qorechaind/pqc/mypqc.dilithium, mode 0600, not encrypted)
 qorechaind tx pqc gen-key mypqc
 
-# register the printed public key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
-  --chain-id qorechain-diana --gas 600000 --fees 90000uqor
-```
-
-Dalla v3.2.3 la chain accetta inoltre una **prova di possesso** opzionale con la registrazione, e rifiuta chiavi deboli, degeneri o già utilizzate. Per allegarne una, registra con `register-key-v2` e indica il nome della tua chiave locale:
-
-```bash
+# register the printed public key for your account, with a proof of possession
 qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --from mykey --pqc-key mypqc \
   --chain-id qorechain-diana --gas 600000 --fees 90000uqor
 ```
 
+`--pqc-key` indica la chiave locale creata con `gen-key` o `recover-key`, e la CLI la usa per allegare una **prova di possesso**. Questo comando funziona su entrambe le reti (dalla v3.2.3). La testnet rifiuta una prima registrazione senza la prova (codice `pqc` 231, nessuna fee). Il comando legacy `tx pqc register-key` non può trasportare una prova, quindi la testnet lo rifiuta per una prima registrazione. Un account che ha già una chiave registrata non deve fare nulla. Dalla v3.2.3 la chain rifiuta inoltre chiavi deboli, degeneri o già utilizzate.
+
 Conserva il backup del file della chiave PQC con la stessa cura della tua frase di recupero; può essere derivato di nuovo dalla frase con `qorechaind tx pqc recover-key`. [QoreX](/qorex/overview) e l'SDK QoreChain eseguono la registrazione della chiave per te. Vedi [Configurazione del wallet](/getting-started/wallet-setup) per il flusso ibrido completo.
 
 :::caution I trasferimenti Cosmos richiedono una firma PQC ibrida
-Sulla lane Cosmos l'impostazione di rete è `hybrid_signature_mode = required` (le reti live eseguono la linea v3.2). Una transazione solo classica viene **rifiutata**. Per produrre la firma ibrida al di fuori della CLI, la libreria open-source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`) e l'SDK QoreChain fanno l'equivalente nel codice.
+Sulla lane Cosmos l'impostazione di rete è `hybrid_signature_mode = required` (su entrambe le reti). Una transazione solo classica viene **rifiutata**. Per produrre la firma ibrida al di fuori della CLI, la libreria open-source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`) e l'SDK QoreChain fanno l'equivalente nel codice.
 :::
 
 Dopo che la transazione cofirmata è stata accettata, la CLI restituisce un hash della transazione.
@@ -223,7 +218,7 @@ Tutto il resto della lane EVM è invariato: continui a firmare con MetaMask, eth
 | `max-txs` | Quante transazioni EVM ammette | 1 – 1,000 |
 | `max-value` | Uscita totale che ammette, in uqor: valore trasferito **più** la commissione massima che ogni transazione potrebbe pagare (limite di gas × tetto della commissione), arrotondato per eccesso | maggiore di 0 |
 
-* 17,280 blocchi sono circa 15 ore sulla mainnet (circa 3,1 s per blocco) e circa 6 ore sulla testnet (circa 1,3 s per blocco).
+* 17.280 blocchi sono circa 23 ore sulla mainnet (circa 4,8 s per blocco) e circa 7 ore sulla testnet (circa 1,5 s per blocco).
 * Una transazione ammessa che poi fallisce consuma comunque il suo slot e il suo budget di valore.
 * L'apertura di una nuova finestra **sostituisce** la precedente; il consumo riparte da zero.
 * La CLI accetta `max-value` in `uqor` o `qor` (`1000qor` = 1,000,000,000 uqor).
@@ -234,7 +229,7 @@ Tutto il resto della lane EVM è invariato: continui a firmare con MetaMask, eth
 **Passo 2 — apri una finestra.** L'apertura di una finestra è una transazione della lane Cosmos, quindi viene prodotta senza firma e poi cofirmata:
 
 ```bash
-# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 6.4 hours on mainnet)
+# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 9.6 hours on mainnet)
 qorechaind tx pqc open-evm-window 7200 20 1000qor --from mykey \
   --chain-id qorechain-diana --gas 400000 --fees 60000uqor --generate-only > window.json
 

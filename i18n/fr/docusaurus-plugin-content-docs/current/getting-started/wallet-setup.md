@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain prend en charge plusieurs types de portefeuilles dans ses environnements d'exécution natif, EVM et SVM. Choisissez le portefeuille adapté à votre cas d'usage.
 
 :::note
-Les valeurs ci-dessous couvrent à la fois le mainnet **`qorechain-vladi`** (ID de chaîne EVM **9801**, actif depuis le 7 juin 2026, version v3.2.9 depuis le 26 novembre 2026) et le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre). Les points de terminaison publics des deux réseaux sont répertoriés dans [Réseaux](/appendix/networks#public-endpoints).
+Les valeurs ci-dessous couvrent à la fois le mainnet **`qorechain-vladi`** (ID de chaîne EVM **9801**, lancé pour la première fois le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026 ; version v3.2.10 depuis le 9 décembre 2026) et le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version v3.3.0 depuis le 8 décembre 2026). Les points de terminaison publics des deux réseaux sont répertoriés dans [Réseaux](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recommandé) {#qorex}
@@ -138,7 +138,7 @@ Le point de terminaison SVM public du mainnet est **en lecture seule**. Pour les
 
 ## Portefeuilles compatibles PQC (requis sur la voie Cosmos)
 
-QoreChain exige une cryptographie post-quantique (PQC) hybride sur la voie de transaction cosmos. Sur les réseaux en production (v3.2.x), la valeur par défaut du réseau est `hybrid_signature_mode = required` avec `allow_classical_fallback = false` — ainsi **chaque transaction sur la voie cosmos doit porter une signature ML-DSA-87 (Dilithium-5) en plus de la signature secp256k1 (ECDSA) standard**. Les transactions cosmos purement classiques provenant d'un compte PQC sont rejetées.
+QoreChain exige une cryptographie post-quantique (PQC) hybride sur la voie de transaction cosmos. Sur les réseaux en production, la valeur par défaut du réseau est `hybrid_signature_mode = required` avec `allow_classical_fallback = false` — ainsi **chaque transaction sur la voie cosmos doit porter une signature ML-DSA-87 (Dilithium-5) en plus de la signature secp256k1 (ECDSA) standard**. Les transactions cosmos purement classiques provenant d'un compte PQC sont rejetées.
 
 :::caution Les transactions Cosmos nécessitent l'extension PQC hybride
 L'envoi d'une transaction purement classique sur la voie cosmos sera rejeté. Vous devez joindre la signature Dilithium-5 en tant qu'extension de transaction `PQCHybridSignature`. Les outils CosmJS / Keplr standard ne produisent pas cette extension par eux-mêmes — utilisez la commande CLI `qorechaind tx pqc cosign`, la signature hybride du SDK QoreChain (voir ci-dessous), ou, pour la construire vous-même en code, la bibliothèque open source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`). Les seules exemptions sont les gentxs de genèse, les transactions d'enregistrement/migration de clé PQC, et un unjail depuis un compte opérateur qui n'a aucune clé enregistrée.
@@ -163,12 +163,12 @@ La commande prend un nom de clé et stocke la clé sous `~/.qorechaind/pqc/<name
 Une clé post-quantique est **enregistrée explicitement**, une seule fois par compte, au moyen d'une transaction d'enregistrement de clé. Cette unique transaction (ainsi que la migration de clé) peut être signée de manière classique afin qu'un tout nouveau compte puisse s'amorcer ; ensuite, chaque transaction de la voie Cosmos doit porter la signature hybride.
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-Depuis la v3.2.3, vous pouvez joindre une preuve de possession facultative en enregistrant avec `qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...` ; la chaîne refuse aussi les clés faibles, dégénérées ou déjà utilisées. Sauvegardez le fichier de clé PQC aussi soigneusement que votre phrase mnémotechnique. (Une clé peut être re-dérivée à partir de la phrase mnémotechnique avec `qorechaind tx pqc recover-key`, et remplacée avec `tx pqc rotate-key`.) QoreX et le SDK QoreChain enregistrent la clé pour vous. Consultez [Première transaction](/getting-started/first-transaction#register-pqc-key) pour un envoi signé complet.
+`--pqc-key` désigne la clé locale issue de `gen-key` ou `recover-key`, et le CLI s'en sert pour joindre une preuve de possession. Cette commande fonctionne sur les deux réseaux (à partir de la v3.2.3). Le testnet refuse un premier enregistrement sans la preuve (code `pqc` 231, sans frais) ; l'ancienne commande `tx pqc register-key`, qui ne peut pas en porter, ne peut donc pas y effectuer un premier enregistrement. Un compte qui a déjà une clé enregistrée n'a rien à faire. La chaîne refuse aussi les clés faibles, dégénérées ou déjà utilisées. Sauvegardez le fichier de clé PQC aussi soigneusement que votre phrase mnémotechnique. (Une clé peut être re-dérivée à partir de la phrase mnémotechnique avec `qorechaind tx pqc recover-key`, et remplacée avec `tx pqc rotate-key`.) QoreX et le SDK QoreChain enregistrent la clé pour vous. Consultez [Première transaction](/getting-started/first-transaction#register-pqc-key) pour un envoi signé complet.
 
 ### Signature hybride avec le SDK
 

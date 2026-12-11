@@ -209,9 +209,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -311,7 +312,7 @@ const ok = pqcVerify(keypair.publicKey, message, signature);
 전달됩니다.
 
 :::caution Native 경로에서는 하이브리드 서명이 필수입니다
-체인 버전 **v3.2.0**(메인넷은 v3.2.9, 테스트넷은 v3.2.10 실행 중) 이후, 네트워크
+체인 버전 **v3.2.0**(메인넷은 v3.2.10, 테스트넷은 v3.3.0 실행 중) 이후, 네트워크
 기본값은 `hybrid_signature_mode = required`이며
 `allow_classical_fallback = false`입니다. `buildHybridTx` /
 `signAndBroadcastHybrid`(`rest` 전달)를 통한 하이브리드 서명 —
@@ -410,15 +411,21 @@ const result = await signAndBroadcastHybrid({
 하이브리드 트랜잭션이 PQC 검증을 통과하려면, 서명자의 PQC 공개키가
 `MsgRegisterPQCKeyV2`(클래식 서명, 하이브리드 면제)로 **등록**되어 있어야
 합니다. SDK의 `ensurePqcRegistered` / `buildRegisterPqcKeyMsg`,
-`qorechaind tx pqc register-key`, 또는 QoreChain 지갑이 이를 수행합니다.
+`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(`<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키이며, 이 명령은 v3.2.3부터
+동작합니다), 또는 QoreChain 지갑이 이를 수행합니다. 기존 `tx pqc register-key`
+명령은 레거시이고 소유 증명을 담을 수 없으므로, 테스트넷은 이 명령을 통한 첫
+등록을 거부합니다.
 `includePqcPublicKey: true`는 확장에 키를 포함시킬 뿐이며 키를 등록하지
 **않습니다**. 체인은 첫 사용 시 키를 자동으로 등록하지 않습니다. v3.2.3부터
-체인은 약하거나 퇴화한 키, 재사용된 키를 거부하며 선택적 소유 증명을
-받아들입니다([키 무결성 규칙](/architecture/post-quantum-security#key-integrity)
-참고). SDK 0.9.0에서 `ensurePqcRegistered`는 네트워크가 v3.2.3을 적용한 뒤에는
+체인은 약하거나 퇴화한 키, 재사용된 키를 거부하며 소유 증명을
+받아들입니다. 소유 증명은 메인넷에서는 선택 사항이고, 테스트넷에서는 첫 등록에
+필수입니다(`pqc` 코드 231, 수수료는 부과되지 않음.
+[키 무결성 규칙](/architecture/post-quantum-security#key-integrity) 참고). SDK 0.9.0에서 `ensurePqcRegistered`는 네트워크가 v3.2.3을 적용한 뒤에는
 증명을 자동으로 첨부하며, 직접 구성하는 등록을 위해
 `signProofOfPossession` / `verifyProofOfPossession`이 내보내집니다. 0.8.x
-빌더는 증명 없이 등록하며, 이는 허용됩니다.
+빌더는 증명 없이 등록하며, 메인넷은 이를 허용하지만 테스트넷은 첫 등록에서
+거부합니다.
 
 ### 어떤 서명 바이트 형식인가? {#sign-bytes-versions}
 
@@ -433,9 +440,11 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0`은 PQC 확장을 제외한 트랜잭션 본문이고 `A`는 `AuthInfo` 바이트입니다.
 `qorechain-vladi`와 `qorechain-diana`는 둘 다 **v2**를 검증합니다. 전환은
 메인넷에서는 업그레이드 이름 `v3.2.0`으로, 테스트넷에서는 `v3.1.98`(이후
-`v3.2.0`)로 기록되었으므로, 클라이언트는 **두** 이름 모두에 대해
+`v3.2.0`)로 기록되었으므로, 클라이언트는 먼저
+`GET /qorechain/pqc/v1/protocol_features`의 `pqc-sign-bytes-v2` 프로토콜 기능을
+읽습니다. 이 경로를 읽을 수 없는 경우에만 **두** 이름 모두에 대해
 `GET /cosmos/upgrade/v1beta1/applied_plan/{name}`을 조회하고 어느 한쪽의
-높이가 0보다 크면 v2를 사용해야 합니다. SDK가 이를 대신 처리합니다. 모든
+높이가 0보다 크면 v2를 사용합니다(SDK 0.13.0 이상이 이렇게 동작합니다). SDK가 이를 대신 처리합니다. 모든
 하이브리드 빌더는 `signBytesVersion`(기본값 `"auto"`, 또는 `"v1"` / `"v2"`)을
 받으며, 이 두 체인에서 `"auto"`는 네트워크의 REST URL(`rest`)이 필요합니다.
 추측하는 대신 예외를 발생시킵니다. 고수준 경로는 체인이 `pqc` 코드 21로

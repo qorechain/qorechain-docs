@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore`는 터미널에서 QoreChain을 읽습니다. 코드를 작성하지 않고도 트랜잭션을 조회하고, 포스트 퀀텀 서명이 검증되는지 확인하고, 계정이나 검증자 집합을 읽고, 트랜잭션을 시뮬레이션하고, 미서명 전송을 준비하려는 개발자, 운영자, 스크립트를 위한 도구입니다. 모든 명령은 [QoreChain MCP 서버](/developer-tools/mcp)의 도구 하나를 실행하며, `--json`은 해당 도구가 반환하는 JSON을 그대로 출력하므로 스크립트와 AI 에이전트가 같은 데이터를 봅니다.
 
-서명이나 브로드캐스트는 전혀 이루어지지 않으며, CLI는 키를 보관하지 않습니다. 버전 **0.1.0**, 2026년 10월 27일 게시, Apache-2.0, Node.js 20 이상입니다.
+서명이나 브로드캐스트는 전혀 이루어지지 않으며, CLI는 키를 보관하지 않습니다. 버전 **0.1.1**, 2026년 11월 15일 게시(0.1.0은 2026년 10월 27일), Apache-2.0, Node.js 20 이상입니다.
 
 ## 혁신 {#innovations}
 
@@ -149,7 +149,7 @@ qore simulate transfer.json | jq '{ok, gas_used, suggested_gas_limit, refusal}'
 
 | 레지스트리 | 패키지 | 버전 | 설치 | 비고 |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 이상 |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 이상 |
 
 소스: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), 폴더 `packages/cli` (공개, Apache-2.0, 2026년 10월 27일 확인). CLI의 Python 또는 Rust 빌드는 없으며, 서버 자체는 PyPI에도 [`qorechain-mcp`](/developer-tools/mcp#where-published)로 게시되어 있습니다.
 
@@ -162,7 +162,7 @@ qore simulate transfer.json | jq '{ok, gas_used, suggested_gas_limit, refusal}'
 * **출력 제한.** 블록당 트랜잭션 해시 최대 100개, 트랜잭션당 메시지 최대 50개, 계정당 잔액 최대 100개, 호출당 검증자 최대 200개. 각 요청에는 기본 10초 타임아웃, 4 MiB 응답 제한이 있고 재시도는 없습니다.
 * **비밀 정보는 거부됩니다.** 복구 문구나 개인 키 단독 입력처럼 보이는 입력은 `INVALID_INPUT`으로 거부됩니다. 명령줄에 넣지 마세요. 셸 기록에 남습니다.
 * **EVM 포스트 퀀텀 프리컴파일** `0x...0A01`과 `0x...0A02`는 테스트넷에서만 활성화되어 있습니다.
-* **첫 번째 릴리스.** 0.1.0: 이후 버전에서 명령 이름과 옵션이 바뀔 수 있습니다. 스크립트에는 `--json`과 종료 코드를 사용하고 버전을 고정하세요.
+* **초기 버전.** 0.1.x: 이후 버전에서 명령 이름과 옵션이 바뀔 수 있습니다. 스크립트에는 `--json`과 종료 코드를 사용하고 버전을 고정하세요.
 
 ## 관련 페이지 {#related}
 

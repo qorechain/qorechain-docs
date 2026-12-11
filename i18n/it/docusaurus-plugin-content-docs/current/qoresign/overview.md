@@ -201,7 +201,7 @@ Riferimento API: in un clone del repository, esegui `pnpm -C packages/ts docs` (
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Sign-bytes verificati | v2 | v2 |
 
-- **Corsia Native:** per impostazione predefinita la rete richiede la firma ML-DSA-87. Esenti: la registrazione della chiave ML-DSA-87 di un account e uno unjail da parte di un account senza chiave. L'account deve avere la propria chiave registrata (`MsgRegisterPQCKeyV2`) prima che le transazioni ibride risultino valide; i wallet QoreChain la registrano alla creazione dell'account.
+- **Corsia Native:** per impostazione predefinita la rete richiede la firma ML-DSA-87. Esenti: la registrazione della chiave ML-DSA-87 di un account e uno unjail da parte di un account senza chiave. L'account deve avere la propria chiave registrata (`MsgRegisterPQCKeyV2`) prima che le transazioni ibride risultino valide; i wallet QoreChain la registrano con la prima transazione dell'account.
 - **Corsia EVM:** un account con una chiave ML-DSA-87 registrata apre una finestra di autorizzazione limitata (altezza di scadenza, numero massimo di transazioni, valore massimo, contratti consentiti facoltativi) con una transazione ibrida firmata sulla corsia Native. Fuori da una finestra attiva la rete rifiuta le transazioni EVM dell'account. Le letture e la stima del gas non richiedono alcuna finestra.
 - **Commissioni:** denom `uqor` (6 decimali), prezzo minimo del gas 0,1 uqor per gas.
 - **Valori di registrazione Keplr:** prefisso bech32 `qor`, coin type `118`.

@@ -112,7 +112,7 @@ must be **registered on-chain first**. Registration is explicit: there is no
 auto-registration on the first transaction. A transaction signed classically only
 is refused by the live networks, so give the transaction client the account's
 ML-DSA-87 keypair and it signs every transaction hybrid. The two steps below need
-**SDK 0.9.0 or later** (0.14.0 is current) and a funded account:
+**SDK 0.9.0 or later** (0.15.0 is current) and a funded account:
 
 ```bash
 npm i @qorechain/sdk
@@ -127,8 +127,8 @@ transaction when the key is already registered, and it throws
 key (a second registration is refused **after the fee is taken**). Registration is
 the one classical-signed transaction the chain accepts from an account without a
 key, so the hybrid client sends it classically by itself. Once the network has
-applied v3.2.3 (both networks have), the helper also attaches the optional proof of
-possession. The chain refuses weak, degenerate or reused keys; a key from
+applied v3.2.3 (both networks have), the helper also attaches the proof of
+possession (optional on mainnet; the testnet refuses a first registration without it). The chain refuses weak, degenerate or reused keys; a key from
 `derivePqcCanonical` is fine.
 
 ```ts

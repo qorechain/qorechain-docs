@@ -65,7 +65,7 @@ QoreX **saklayıcısızdır (non-custodial)**: anahtarlarınız yalnızca kendi 
 
 **Güvenlik** ekranı, ML-DSA-87 anahtarınızın canlı zincir üstü durumunu gösterir: **"İlk transferinizle kaydolur"** → **"Zincir üstünde kayıtlı ✓"**. Algoritma **ML-DSA-87**'dir (deterministik, secp256k1 ile hibrit).
 
-Web siteleri QoreX'ten ML-DSA-87 anahtarınızı kaydetmesini, taşımasını veya döndürmesini isteyemez. Kayıt, ilk transferinizle kendiliğinden gerçekleşir ve sizden hiçbir şey gerektirmez - v3.2.3'ten beri zincir, kayıtla birlikte isteğe bağlı bir *sahiplik kanıtı* da kabul eder; QoreX bunu güncel mağaza sürümlerinde görünmez şekilde halleder. Ayrıca [anahtarı döndürebilir](#pqc-rotation) veya artık imzalayamayan bir kaydı [onarabilirsiniz](#pqc-repair). Alttaki mekanizma için bkz. [Anahtar rotasyonu](/developer-guide/post-quantum-signing#key-rotation).
+Web siteleri QoreX'ten ML-DSA-87 anahtarınızı kaydetmesini, taşımasını veya döndürmesini isteyemez. Kayıt, ilk transferinizle kendiliğinden gerçekleşir ve sizden hiçbir şey gerektirmez - v3.2.3'ten beri zincir, kayıtla birlikte bir *sahiplik kanıtı* da kabul eder (ana ağda isteğe bağlıdır; test ağı bu kanıt olmadan yapılan ilk kaydı reddeder); QoreX bunu güncel mağaza sürümlerinde görünmez şekilde halleder. Ayrıca [anahtarı döndürebilir](#pqc-rotation) veya artık imzalayamayan bir kaydı [onarabilirsiniz](#pqc-repair). Alttaki mekanizma için bkz. [Anahtar rotasyonu](/developer-guide/post-quantum-signing#key-rotation).
 
 ### Artık imzalayamayan bir anahtarı onarma {#pqc-repair}
 
@@ -170,11 +170,11 @@ Ardından şunları seçersiniz:
 
 | Alan | Anlamı | Sınır |
 |---|---|---|
-| **Ne kadar süre (blok, en fazla 17280)** | pencerenin ne kadar açık kalacağı | 17.280 bloğa kadar (mainnet'te yaklaşık 15 saat) |
+| **Ne kadar süre (blok, en fazla 17280)** | pencerenin ne kadar açık kalacağı | 17.280 bloğa kadar (güncel blok süresiyle mainnet'te yaklaşık 23 saat) |
 | **Kaç işlem (en fazla 1000)** | kaç EVM işlemine izin verdiği | 1.000'e kadar |
 | **Harcama sınırı, QOR** | dışarı çıkmasına izin verdiği en yüksek QOR | **bu hesaptan çıkan tüm QOR'u, artı her azami ücreti** sayar; token'lar sayılmaz |
 
-Bu ekranda belirli sözleşmeleri adlandıramazsınız; belirli sözleşmelerle sınırlı pencereler QoreX tarafından tek bir işlem için açılır (aşağıda). Varsayılanlar 300 blok (mainnet'te yaklaşık 16 dakika), 5 işlem ve 1 QOR'dur. Pencereyi açmak normal bir ağ ücretine mal olur ve olağan hibrit imzayla (secp256k1 ve ML-DSA-87) imzalanır; yeni bir pencere, zaten açık olan pencerenin **yerini alır**. Açmak hesabınızın nonce değerini de ilerletir; bu yüzden pencereyi **önce** açın, sonra MetaMask'ten gönderin - daha önce hazırlanmış bir işlem "nonce too low" ile reddedilir. **Pencereyi kapat** yalnızca bir pencere canlıyken sunulur.
+Bu ekranda belirli sözleşmeleri adlandıramazsınız; belirli sözleşmelerle sınırlı pencereler QoreX tarafından tek bir işlem için açılır (aşağıda). Varsayılanlar 300 blok (güncel blok süresiyle mainnet'te yaklaşık 24 dakika), 5 işlem ve 1 QOR'dur. Pencereyi açmak normal bir ağ ücretine mal olur ve olağan hibrit imzayla (secp256k1 ve ML-DSA-87) imzalanır; yeni bir pencere, zaten açık olan pencerenin **yerini alır**. Açmak hesabınızın nonce değerini de ilerletir; bu yüzden pencereyi **önce** açın, sonra MetaMask'ten gönderin - daha önce hazırlanmış bir işlem "nonce too low" ile reddedilir. **Pencereyi kapat** yalnızca bir pencere canlıyken sunulur.
 
 **Açık bir pencere neyi kabul ettiğini tam olarak söyler:** *Kabul eder: yalnızca QOR transferleri*, *Kabul eder: herhangi bir sözleşme (tokenler sınıra sayılmaz)* veya *Kabul eder: yalnızca \{targets\}*. Son durumda QoreX, **listelenen bir sözleşmenin yine de hesap adına hareket edebileceğini**, elinde tuttuğu veya onlara onaylanan token'ları taşımak dahil, ve QOR sınırının bunu kapsamadığını ekler.
 

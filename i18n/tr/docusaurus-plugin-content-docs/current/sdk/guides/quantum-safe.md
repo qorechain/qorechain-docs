@@ -79,8 +79,9 @@ Kayıt klasik olarak imzalanır ve hibrit gereksiniminden muaftır; böylece yen
 hesap ilk anahtarını önyükleyebilir; v3.2.3'ten beri bu muafiyet yalnızca anahtarı
 olmayan bir hesabı kapsar (zaten bir anahtarı olan bir hesap, bir kayıt veya geçişi
 hibrit imzalamalıdır ve zincir zayıf, dejenere veya yeniden kullanılmış anahtarları
-reddeder). Ağ v3.2.3'ü uyguladıktan sonra yardımcı, isteğe bağlı **sahiplik
-kanıtını** (proof of possession) yeni anahtarla imzalar ve ekler (zincir kimliğini
+reddeder). Ağ v3.2.3'ü uyguladıktan sonra yardımcı, **sahiplik
+kanıtını** (proof of possession; mainnet'te isteğe bağlıdır, testnet kanıtsız ilk
+kaydı reddeder) yeni anahtarla imzalar ve ekler (zincir kimliğini
 `chainId`'den veya düğümden okur ve v3.2.3'ü uygulamamış bir ağda alanı boş bırakır,
 çünkü eski bir düğüm onu reddeder). Bir CosmJS imzalayıcısı, yani coin-type-118
 hesabı (`deriveNativeAccount`) üzerinden imzalar; birleşik eth-native hesap için

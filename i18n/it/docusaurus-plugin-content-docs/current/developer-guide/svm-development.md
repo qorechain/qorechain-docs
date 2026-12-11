@@ -10,7 +10,7 @@ sidebar_position: 4
 QoreChain include un ambiente di esecuzione **Solana Virtual Machine (SVM)**, che consente agli sviluppatori di distribuire ed eseguire programmi SBF/BPF utilizzando gli strumenti Solana con cui hanno già familiarità. Il modulo SVM espone un'interfaccia JSON-RPC compatibile con Solana sulla **porta 8899**, che `qorechaind start` avvia automaticamente (vedi [JSON-RPC Server](#json-rpc-server) qui sotto).
 
 :::note
-I comandi seguenti utilizzano la mainnet **`qorechain-vladi`** (attiva dal 7 giugno 2026), che esegue la release del nodo **v3.2.9** dal 26 novembre 2026 (proposta di governance 18, altezza 4.420.000; la v3.2.8 dal 18 novembre 2026; la v3.2.7 dal 12 novembre 2026; la v3.2.6 dal 4 novembre 2026; la v3.2.5 dal 29 ottobre 2026, la v3.2.4 dal 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.2.10 (dal 24 novembre 2026; la v3.2.9 dal 20 novembre, la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026). **Le transazioni SVM sono aperte sulla testnet** (proposta di governance 37) e **spente sulla mainnet**, quindi i comandi `tx svm` di questa pagina possono andare a buon fine solo sulla testnet; per il percorso completo sulla testnet vedi [SVM sulla Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
+I comandi seguenti utilizzano la mainnet **`qorechain-vladi`** (lanciata per la prima volta il 7 giugno 2026; primo blocco della chain attuale il 29 giugno 2026), che esegue la release del nodo **v3.2.10** dal 9 dicembre 2026 (proposta di governance accelerata 21, altezza 4.653.500; la v3.2.9 dal 26 novembre 2026, proposta di governance 18, altezza 4.420.000; la v3.2.8 dal 18 novembre 2026; la v3.2.7 dal 12 novembre 2026; la v3.2.6 dal 4 novembre 2026; la v3.2.5 dal 29 ottobre 2026, la v3.2.4 dal 23 ottobre 2026). Sostituisci con `--chain-id qorechain-diana` per la testnet, che esegue la v3.3.0 (dall'8 dicembre 2026; la v3.2.10 dal 24 novembre, la v3.2.9 dal 20 novembre, la v3.2.8 dal 12 novembre, la v3.2.4 dal 19 ottobre 2026). **Le transazioni SVM sono aperte sulla testnet** (proposta di governance 37) e **spente sulla mainnet**, quindi i comandi `tx svm` di questa pagina possono andare a buon fine solo sulla testnet; per il percorso completo sulla testnet vedi [SVM sulla Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
@@ -85,6 +85,8 @@ I valori predefiniti sono `enable = true` e `address = "127.0.0.1:8899"`, quindi
 | `getVersion`                        | Informazioni sulla versione del runtime SVM        |
 | `getHealth`                         | Controllo dello stato dell'endpoint SVM         |
 | `getGenesisHash`                    | Hash di genesi del cluster (dalla v3.2.7: testnet dal 6 novembre 2026, mainnet dal 12 novembre 2026; base58) |
+
+Dalla v3.2.9 il server implementa anche l'insieme più ampio dei metodi Solana; vedi [JSON-RPC compatibile con Solana](/api-reference/json-rpc-solana-compatible).
 
 **Identità del cluster (v3.2.7).** I wallet che seguono il Wallet Standard hanno bisogno di un'identità del cluster stabile. Dalla release v3.2.7 (testnet dal 6 novembre 2026, mainnet dal 12 novembre 2026) il nodo serve l'hash di genesi del cluster e il suo chain id del Wallet Standard. Sulla testnet il 7 novembre 2026, `GET /qorechain/svm/v1/cluster_info` ha risposto con `chain_id` `qorechain-diana`, un `genesis_hash`, un `caip2_chain_id` (`solana:` seguito dai primi 32 caratteri dell'hash di genesi) e `execution_enabled` `false`, e `getGenesisHash` su `https://svm-testnet.qore.host` ha restituito lo stesso hash di genesi. L'hash è derivato dal chain id, non da un vero cluster Solana. A quella data l'esecuzione SVM era disattivata su entrambe le reti; oggi è aperta sulla testnet e disattivata sulla mainnet. La route in sé serve solo a identificare il cluster. Il 12 novembre 2026 la stessa route sulla mainnet ha risposto `200` con `chain_id` `qorechain-vladi`, un proprio hash di genesi e `execution_enabled` `false`.
 
@@ -206,7 +208,7 @@ Il modulo SVM utilizza un **modello di storage basato sulla rent** per prevenire
 | Moltiplicatore di esenzione dalla rent  | `2.0`      |
 | Frequenza di riscossione       | Ogni epoch |
 
-* Gli account con un saldo **superiore** a `2 * (data_size * 3480 / seconds_per_year)` in lamport sono **esenti dalla rent** e non vengono mai addebitati.
+* Gli account che detengono almeno `(data_size + 128) * 3480 * 2` lamport sono **esenti dalla rent** (128 byte sono l'header dell'account) e non vengono mai addebitati.
 * Gli account **al di sotto** della soglia di esenzione dalla rent vengono addebitati a ogni epoch. Se il saldo raggiunge lo zero, l'account viene eliminato.
 
 :::info
@@ -246,12 +248,12 @@ I programmi che superano il compute budget vengono interrotti e la transazione v
 
 ## Interoperabilità Cross-VM
 
-I programmi SVM non effettuano chiamate verso l'EVM o i contratti QoreChain Native. Le chiamate nell'altra direzione, **verso** un programma SVM, esistono solo sulla testnet:
+I programmi SVM chiamano l'EVM o i contratti QoreChain Native solo se la governance li elenca (testnet, dalla v3.3.0); l'11 dicembre 2026 nessuno era elencato. Le chiamate nell'altra direzione, **verso** un programma SVM, esistono solo sulla testnet:
 
 * un contratto o un account EVM, tramite la precompile del bridge `0x0901`, verso un programma presente nell'allowlist della governance (vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm));
 * un account QoreChain Native con indirizzo di 20 byte, con `MsgCrossVMCall`.
 
-Un contratto QoreChain Native non può chiamare l'SVM. Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM e la lane SVM è spenta. Vedi [Chi può chiamare cosa](/developer-guide/cross-vm-interoperability#who-can-call-what) per la tabella completa e le regole.
+Dalla v3.3.0 un contratto QoreChain Native può anche chiamare l'SVM con `MsgCrossVMCall` (testnet). Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM e la lane SVM è spenta. Vedi [Chi può chiamare cosa](/developer-guide/cross-vm-interoperability#who-can-call-what) per la tabella completa e le regole.
 
 ---
 

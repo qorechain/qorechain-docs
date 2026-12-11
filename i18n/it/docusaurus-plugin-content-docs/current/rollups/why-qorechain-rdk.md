@@ -18,8 +18,7 @@ che agli strumenti:
 - un runtime **a tripla VM** con chiamate cross-VM in [alcune direzioni](/developer-guide/cross-vm-interoperability#who-can-call-what) (solo testnet; nessuna sulla mainnet).
 
 :::caution Fase iniziale: leggi la colonna Stato
-Nessun rollup è ancora stato creato su nessuna delle due reti (verificato il 27
-ottobre 2026). La tabella qui sotto indica cosa funziona oggi; ciò che i client
+Nessun rollup è stato creato sulla mainnet; la testnet ha rollup (verificato l'11 dicembre 2026). La tabella qui sotto indica cosa funziona oggi; ciò che i client
 0.6.x pubblicati hanno cambiato e i limiti che restano sono raccolti in [RDK 0.8.0: modifiche e limiti](/rollups/deploying-a-rollup#rdk-050-limits). Se ti serve solo un generico rollup optimistic/zk,
 qualunque kit va bene; le funzionalità descritte qui sono ciò
 che l'RDK aggiunge in più, in TypeScript, Python, Go, Rust e Java.
@@ -27,7 +26,7 @@ che l'RDK aggiunge in più, in TypeScript, Python, Go, Rust e Java.
 
 | Funzionalità | Stato | Su cosa si basa |
 | --- | --- | --- |
-| **Ricevute di regolamento** | 🟡 Fase iniziale | Gli ancoraggi sono firmati con ML-DSA-87, lo schema post-quantistico della Main Chain; non esiste ancora nessun ancoraggio, quindi il verificatore attuale (che verifica rispetto alla chain) non è mai stato eseguito su un ancoraggio reale |
+| **Ricevute di regolamento** | 🟡 Fase iniziale | Gli ancoraggi sono firmati con ML-DSA-87, lo schema post-quantistico della Main Chain; esistono ancoraggi sulla testnet ma nessuno sulla mainnet; il verificatore attuale non è stato eseguito su di essi per questa pagina |
 | **QCAI Rollup Copilot** | 🟡 Non ancora disponibile sugli endpoint pubblici | Servizi consultivi di AI/RL on-chain che gli endpoint pubblici oggi non espongono |
 | **Chiamate cross-VM multi-VM** | 🟡 Non utilizzabile sulla mainnet | Un precompile cross-VM che non è attivato sulla mainnet, attivo con una allowlist sulla testnet (l'encoder dalla 0.6.0 corrisponde al layout della chain), e il caricamento di QoreChain Native è chiuso |
 
@@ -37,8 +36,8 @@ che l'RDK aggiunge in più, in TypeScript, Python, Go, Rust e Java.
 
 > 🟡 **Progetto costruito sul layer di base post-quantistico di QoreChain.** Gli
 > ancoraggi di regolamento sono firmati con ML-DSA-87 (Dilithium-5, FIPS-204),
-> lo stesso schema usato dalla Main Chain. Fase iniziale: non esiste ancora
-> nessun ancoraggio su nessuna delle due reti.
+> lo stesso schema usato dalla Main Chain. Fase iniziale: sulla mainnet non esiste
+> alcun ancoraggio.
 
 Quando il creatore del tuo rollup ancora un batch di regolamento, l'ancoraggio
 è firmato con una chiave post-quantistica registrata on-chain. L'RDK può
@@ -59,8 +58,8 @@ console.log(result.valid);
 `verifySettlementReceipt` verifica rispetto alla chain e si rifiuta di dire
 `valid` senza un `client`. Nella 0.5.0 il suo controllo sulla chain non riusciva a
 completarsi sulle reti live (falliva in modo chiuso invece di segnalare come
-valida una ricevuta genuina); la 0.6.0 ha risolto il problema e la 0.6.1 (e ogni release successiva) confronta ogni campo della ricevuta, ma non esiste ancora
-alcun ancoraggio, quindi nessuna delle due è stata eseguita su uno reale. Vedi
+valida una ricevuta genuina); la 0.6.0 ha risolto il problema e la 0.6.1 (e ogni release successiva) confronta ogni campo della ricevuta; nessuna
+delle due è stata eseguita su un ancoraggio live per questa pagina. Vedi
 [Ricevute di regolamento](/rollups/settlement-receipts) per ciò che
 una ricevuta dimostra e ciò che non dimostra e per i limiti esatti.
 

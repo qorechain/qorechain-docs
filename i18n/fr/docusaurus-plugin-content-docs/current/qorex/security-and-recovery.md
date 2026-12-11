@@ -66,7 +66,7 @@ Faire les deux est l'option la plus sûre - la phrase vous couvre si vous change
 
 L'écran **Sécurité** affiche l'état on-chain en direct de votre clé ML-DSA-87 : **« S'enregistre à votre premier transfert »** → **« Enregistrée on-chain ✓ »**. L'algorithme est **ML-DSA-87** (déterministe, hybride avec secp256k1).
 
-Les sites web ne peuvent pas demander à QoreX d'enregistrer, de migrer ou de changer votre clé ML-DSA-87. L'enregistrement se fait de lui-même avec votre premier transfert et ne vous demande rien - depuis la v3.2.3, la chaîne accepte aussi une *preuve de possession* facultative avec l'enregistrement, que les versions actuelles des stores gèrent de manière invisible. Vous pouvez aussi [changer la clé](#pqc-rotation) vous-même, ou [réparer](#pqc-repair) un enregistrement qui ne permet plus de signer. Voir [Rotation de clé](/developer-guide/post-quantum-signing#key-rotation) pour le mécanisme sous-jacent.
+Les sites web ne peuvent pas demander à QoreX d'enregistrer, de migrer ou de changer votre clé ML-DSA-87. L'enregistrement se fait de lui-même avec votre premier transfert et ne vous demande rien - depuis la v3.2.3, la chaîne accepte aussi une *preuve de possession* avec l'enregistrement (facultative sur le mainnet ; le testnet refuse un premier enregistrement sans elle), que les versions actuelles des stores gèrent de manière invisible. Vous pouvez aussi [changer la clé](#pqc-rotation) vous-même, ou [réparer](#pqc-repair) un enregistrement qui ne permet plus de signer. Voir [Rotation de clé](/developer-guide/post-quantum-signing#key-rotation) pour le mécanisme sous-jacent.
 
 ### Réparer une clé qui ne permet plus de signer {#pqc-repair}
 
@@ -171,11 +171,11 @@ Ensuite, vous choisissez :
 
 | Champ | Signification | Limite |
 |---|---|---|
-| **Durée (blocs, max 17280)** | combien de temps la fenêtre reste ouverte | jusqu'à 17 280 blocs (environ 15 heures sur le mainnet) |
+| **Durée (blocs, max 17280)** | combien de temps la fenêtre reste ouverte | jusqu'à 17 280 blocs (environ 23 heures sur le mainnet au temps de bloc actuel) |
 | **Nombre de transactions (max 1000)** | combien de transactions EVM elle admet | jusqu'à 1 000 |
 | **Plafond de dépense, QOR** | le maximum de QOR qu'elle laisse sortir | compte **tous les QOR qui quittent ce compte, plus les frais maximaux de chaque transaction** ; les jetons ne sont pas comptés |
 
-Sur cet écran, vous ne pouvez pas désigner de contrats particuliers ; les fenêtres limitées à des contrats précis sont ouvertes par QoreX pour une seule transaction (ci-dessous). Les valeurs par défaut sont de 300 blocs (environ 16 minutes sur le mainnet), 5 transactions et 1 QOR. L'ouverture coûte des frais de réseau normaux et est signée avec la signature hybride habituelle (secp256k1 et ML-DSA-87), et une nouvelle fenêtre **remplace** toute fenêtre déjà ouverte. L'ouvrir fait aussi avancer le nonce de votre compte ; ouvrez donc la fenêtre **d'abord**, puis envoyez depuis MetaMask - une transaction préparée plus tôt sera refusée avec « nonce too low ». **Fermer la fenêtre** n'est proposé que tant qu'une fenêtre est active.
+Sur cet écran, vous ne pouvez pas désigner de contrats particuliers ; les fenêtres limitées à des contrats précis sont ouvertes par QoreX pour une seule transaction (ci-dessous). Les valeurs par défaut sont de 300 blocs (environ 24 minutes sur le mainnet au temps de bloc actuel), 5 transactions et 1 QOR. L'ouverture coûte des frais de réseau normaux et est signée avec la signature hybride habituelle (secp256k1 et ML-DSA-87), et une nouvelle fenêtre **remplace** toute fenêtre déjà ouverte. L'ouvrir fait aussi avancer le nonce de votre compte ; ouvrez donc la fenêtre **d'abord**, puis envoyez depuis MetaMask - une transaction préparée plus tôt sera refusée avec « nonce too low ». **Fermer la fenêtre** n'est proposé que tant qu'une fenêtre est active.
 
 **Une fenêtre ouverte indique exactement ce qu'elle admet :** *Admits: QOR transfers only* (uniquement les transferts de QOR), *Admits: any contract (tokens are not counted against the cap)* (n'importe quel contrat, les jetons ne sont pas comptés dans le plafond) ou *Admits: only \{targets\}* (uniquement les cibles indiquées). Dans ce dernier cas, QoreX ajoute qu'**un contrat listé peut toujours agir pour le compte**, y compris en déplaçant des jetons qu'il détient ou pour lesquels il a été approuvé, et que la limite en QOR ne couvre pas cela.
 

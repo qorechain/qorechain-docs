@@ -10,7 +10,7 @@ sidebar_position: 7
 Una transacción de Ethereum lleva una firma secp256k1 y nada más, así que no puede llevar la firma post-cuántica (ML-DSA-87) que QoreChain exige a todas las demás transacciones. La **ventana de autorización EVM** cierra esa brecha. La cuenta abre primero una ventana acotada con un mensaje QoreChain Native que **sí** está firmado con su clave post-cuántica, y el carril EVM admite entonces las transacciones normales de la cuenta hechas con MetaMask, ethers.js, Hardhat o Foundry solo mientras la ventana las cubra. Esta página es la referencia completa de cómo se comporta una ventana en la versión **v3.2.8**.
 
 :::note Dónde se ejecuta v3.2.8
-La mainnet **`qorechain-vladi`** ejecuta **v3.2.9** desde el 26 de noviembre de 2026 (propuesta de gobernanza 18, altura 4,420,000); la testnet **`qorechain-diana`** ejecuta **v3.2.10** desde el 24 de noviembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas, al igual que las listas de la consulta marcadas como "v3.2.9". Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
+La mainnet **`qorechain-vladi`** ejecuta **v3.2.10** desde el 9 de diciembre de 2026 (propuesta de gobernanza acelerada 21, altura 4,653,500); la testnet **`qorechain-diana`** ejecuta **v3.3.0** desde el 8 de diciembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas, al igual que las listas de la consulta marcadas como "v3.2.9". Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
 :::
 
 ## Por qué importa {#why}
@@ -244,7 +244,7 @@ El SDK nunca abre una ventana por ti. Una ventana autoriza gasto, así que el pa
 
 | Campo (flag de la CLI) | Límite | Significado |
 | ---------------- | ----- | ------- |
-| `blocks` (primer argumento) | 1 a 17,280 | La ventana no admite nada después de la altura de apertura más `blocks`. Es un número de bloques, no una duración: unas 5 horas en la testnet y unas 15 horas en mainnet con los tiempos de bloque actuales |
+| `blocks` (primer argumento) | 1 a 17,280 | La ventana no admite nada después de la altura de apertura más `blocks`. Es un número de bloques, no una duración: unas 7 horas en la testnet y unas 23 horas en mainnet con los tiempos de bloque actuales |
 | `max_txs` (segundo argumento) | 1 a 1,000 | Cuántas transacciones EVM admite |
 | `max_value` (tercer argumento) | positivo | Total de uqor que la ventana deja salir de la cuenta: el valor transferido **más** la comisión máxima (límite de gas por tope de comisión) de cada transacción admitida |
 | `native_only` (`--native-only`) | true o false | Admite solo transferencias simples de QOR: sin calldata, sin creación de contratos, sin destinatario que lleve código, sin autorización EIP-7702 |
@@ -321,7 +321,7 @@ La testnet respondió el 12 de noviembre de 2026 con `tx_max_gas` **30000000** y
 
 | Límite | Valor | Significado |
 | ----- | ----- | ------- |
-| `tx_max_gas` | 30,000,000 | El máximo de gas que una transacción EVM puede pedir; por encima, la transacción se rechaza antes de ejecutarse. Las ejecuciones EVM iniciadas por un mismo mensaje Native comparten el mismo presupuesto |
+| `tx_max_gas` | 30,000,000 en la mainnet; 16,777,216 en la testnet desde v3.3.0 | El máximo de gas que una transacción EVM puede pedir; por encima, la transacción se rechaza antes de ejecutarse. Las ejecuciones EVM iniciadas por un mismo mensaje Native comparten el mismo presupuesto |
 | `precompile_input_max_bytes` | 16,384 | La mayor entrada que acepta un precompilado con estado protegido |
 | Ventana `blocks` | 17,280 | Ventana más larga |
 | Ventana `max_txs` | 1,000 | Máximo de transacciones en una ventana |

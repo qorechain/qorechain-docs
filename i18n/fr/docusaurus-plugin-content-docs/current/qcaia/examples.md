@@ -21,7 +21,7 @@ Ces réponses sont **illustratives** — de courtes paraphrases en langage clair
 
 **QCAIA répond :**
 
-> Le pont de QoreChain est conçu pour déplacer des actifs entre QoreChain et d'autres réseaux, en combinant les transferts QCB avec IBC. Il n'est pas encore en service : toutes les configurations de chaîne sont encore en attente et aucun canal IBC vers une contrepartie prévue n'est ouvert (le mainnet n'en a aucun ; le testnet dispose d'un unique canal de test). Pour la conception complète, consultez la documentation du pont.
+> Le pont de QoreChain est conçu pour déplacer des actifs entre QoreChain et d'autres réseaux, en combinant les transferts QCB avec IBC. Il n'est pas encore en service : toutes les configurations de chaîne sont encore en attente et le mainnet n'a aucun canal IBC (le testnet dispose de canaux de test vers d'autres réseaux de test). Pour la conception complète, consultez la documentation du pont.
 
 _En savoir plus : [Architecture du pont](/architecture/bridge-architecture)._
 

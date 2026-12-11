@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Wallet adapter (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` adds QoreChain to Cosmos wallets that expose `signDirect` (Keplr, Leap, Cosmostation) and builds the transactions the chain requires: a native-lane transaction must carry an ML-DSA-87 (FIPS 204) signature next to the account's classical secp256k1 signature, and a stock wallet cannot make the ML-DSA-87 one. The adapter makes it, places it in the transaction body, and then asks the unchanged wallet for an ordinary signature. It is for dApp and wallet developers, and for tool builders who need unified QoreChain wallets, EVM authorization window messages or linked-key (authenticator) messages in JavaScript. The current version is 0.6.0 (12 November 2026).
+`@qorechain/wallet-adapter` adds QoreChain to Cosmos wallets that expose `signDirect` (Keplr, Leap, Cosmostation) and builds the transactions the chain requires: a native-lane transaction must carry an ML-DSA-87 (FIPS 204) signature next to the account's classical secp256k1 signature, and a stock wallet cannot make the ML-DSA-87 one. The adapter makes it, places it in the transaction body, and then asks the unchanged wallet for an ordinary signature. It is for dApp and wallet developers, and for tool builders who need unified QoreChain wallets, EVM authorization window messages or linked-key (authenticator) messages in JavaScript. The current version is 0.6.1 (9 December 2026).
 
 If you only need a dApp to send a transaction from a user's QoreX wallet, the shortest path is [`qorexSignAndBroadcast`](#qorex) in this package, or the QoreX packages listed in the [Developer packages](/developer-tools/overview#group-qorex) index. If you are writing a wallet and want a full signing library in five languages, read [QoreSign](/qoresign/overview) first.
 
@@ -167,7 +167,7 @@ Order matters: open the window, then read the EVM nonce, then sign the EVM trans
 
 ## What 0.6.0 changes {#whats-new-060}
 
-0.6.0 (12 November 2026) adds support for chain v3.2.8 (the testnet runs it since 12 November 2026, mainnet since 18 November 2026). The new rules apply on a network once it runs v3.2.8, which both networks now do (both run later releases today, mainnet v3.2.9 and the testnet v3.2.10, which wallet-adapter 0.6.0 was not written against).
+0.6.0 (12 November 2026) adds support for chain v3.2.8 (the testnet runs it since 12 November 2026, mainnet since 18 November 2026). The new rules apply on a network once it runs v3.2.8, which both networks now do (both run later releases today, mainnet v3.2.10 and the testnet v3.3.0, which wallet-adapter 0.6.x was not written against).
 
 **Breaking changes.**
 
@@ -234,9 +234,9 @@ const msgs = linkAuthenticatorMsgs({
 
 | Registry | Package | Version | Link |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (published 12 November 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (published 9 December 2026; 0.6.0 on 12 November) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Source: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (public, tag `v0.6.0`, Apache-2.0). It is not published on PyPI, crates.io, Maven Central or the Go proxy. Related: [Developer packages](/developer-tools/overview), [QoreSign](/qoresign/overview), [Post-Quantum Signing](/developer-guide/post-quantum-signing), [Exchange integration](/developer-guide/exchange-integration).
+Source: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (public, tag `v0.6.1`, Apache-2.0). It is not published on PyPI, crates.io, Maven Central or the Go proxy. Related: [Developer packages](/developer-tools/overview), [QoreSign](/qoresign/overview), [Post-Quantum Signing](/developer-guide/post-quantum-signing), [Exchange integration](/developer-guide/exchange-integration).
 
 ## Limits and known issues {#limits}
 

@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## 関連項目
 
 - ブリッジ機能とバリデーター機能のライセンスは、[ブリッジアーキテクチャ](/architecture/bridge-architecture) で説明されている機能を支えています。
-- ライトノードライセンスは **ダッシュボード**（Tools → Light Node）で購入し、バリデーター付与は Validator Program（Tools → Validator Application）を通じて受け取ります。
+- ライトノードライセンスは **ダッシュボード**（Nodes & Validators → Light Node）で購入し、バリデーター付与は Validator Program（Nodes & Validators → Validator Application）を通じて受け取ります。
 - ライトノードは [登録とライセンス](/light-node/registration-and-licensing) の過程でライセンスを取得します。
 - ライセンスの購入と管理は [Tools Hub](/dashboard/tools-hub) から行います。

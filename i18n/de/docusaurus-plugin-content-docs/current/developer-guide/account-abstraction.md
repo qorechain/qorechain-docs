@@ -14,7 +14,7 @@ Das Abstract-Account-Modul ist zum Zeitpunkt der Erstellung **auf dem Mainnet `q
 :::
 
 :::note
-Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), das die Node-Version **v3.2.9** ausführt (angewendet bei Höhe 4.420.000 am 26. November 2026, Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet, Vorschlag 14, und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026). Ersetzen Sie für das Testnet, das v3.2.10 ausführt (seit dem 24. November 2026; v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026), `--chain-id qorechain-diana`.
+Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (erstmals gestartet am 7. Juni 2026; erster Block der aktuellen Chain am 29. Juni 2026), das die Node-Version **v3.2.10** ausführt (angewendet bei Höhe 4.653.500 am 9. Dezember 2026, beschleunigter Governance-Vorschlag 21; v3.2.9 wurde bei Höhe 4.420.000 am 26. November 2026 angewendet, Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet, Vorschlag 14, und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026). Ersetzen Sie für das Testnet, das v3.3.0 ausführt (seit dem 8. Dezember 2026; v3.2.10 ab dem 24. November, v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026), `--chain-id qorechain-diana`.
 :::
 
 :::caution Jede Cosmos-Lane-Transaktion benötigt die hybride Post-Quantum-Mitsignatur
@@ -285,12 +285,12 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Einen Schlüssel in v3.2.8 verknüpfen: durchgespieltes Beispiel {#link-example-v328}
 
-Dieser Abschnitt führt eine vollständige Verknüpfung im **Testnet `qorechain-diana`** durch, das seit dem 24. November 2026 mit v3.2.10 läuft (die Anleitung stammt von v3.2.8, das das Testnet ab dem 12. November ausführte). Das Mainnet läuft mit v3.2.9 (seit dem 26. November 2026; v3.2.8 ab dem 18. November), aber sein Abstract-Account-Modul war bei der letzten Prüfung (27. Oktober 2026) abgeschaltet, daher galt nichts davon dort bei dieser Prüfung. Kurz gesagt: Der Schlüssel, den Sie verknüpfen, muss einen kurzen Text signieren, um zu zeigen, dass er der Verknüpfung zustimmt, ein Schlüssel, der Wert bewegen kann, braucht eine Ausgabenregel auf dem Konto, und wenn ein verknüpfter Schlüssel später ausgibt, wird eine fehlgeschlagene Ausgabe innerhalb einer erfolgreichen Transaktion gemeldet.
+Dieser Abschnitt führt eine vollständige Verknüpfung im **Testnet `qorechain-diana`** durch, das seit dem 8. Dezember 2026 mit v3.3.0 läuft (die Anleitung stammt von v3.2.8, das das Testnet ab dem 12. November ausführte). Das Mainnet läuft mit v3.2.10 (seit dem 9. Dezember 2026), aber sein Abstract-Account-Modul war bei der letzten Prüfung (11. Dezember 2026) abgeschaltet, daher galt nichts davon dort bei dieser Prüfung. Kurz gesagt: Der Schlüssel, den Sie verknüpfen, muss einen kurzen Text signieren, um zu zeigen, dass er der Verknüpfung zustimmt, ein Schlüssel, der Wert bewegen kann, braucht eine Ausgabenregel auf dem Konto, und wenn ein verknüpfter Schlüssel später ausgibt, wird eine fehlgeschlagene Ausgabe innerhalb einer erfolgreichen Transaktion gemeldet.
 
 Warum das wichtig ist: Ab v3.2.8 wirkt der Inhaber des Schlüssels an der Verknüpfung mit, sodass ein Schlüssel nur von jemandem verknüpft werden kann, der ihn tatsächlich hält, und ein Schlüssel, der Wert bewegen kann, immer durch ein Limit auf dem Konto begrenzt ist.
 
 :::note Was Sie heute ausführen können
-Der Verknüpfungstext und die drei Signaturverfahren unten funktionieren wie gezeigt mit einfachem `node:crypto` und `@noble`. Die veröffentlichten Pakete (SDK 0.13.0 und wallet-adapter 0.5.0) können den Nachweis noch nicht in `MsgRegisterAuthenticator` einfügen: Ihre Funktionen `registerAuthenticator` und `registerEthAuthenticatorMsg` bauen die Nachricht ohne das Nachweisfeld, was das v3.2.8-Testnet ablehnt. Ein späteres SDK- und wallet-adapter-Release ergänzt Helfer, die den Verknüpfungstext bauen, das Wallet um die Signatur bitten und den Nachweis anhängen; verwenden Sie bis dahin die Kommandozeile (Schritt 3) oder die rohe Nachricht. `qorechaind` meint hier die Linux-Knoten-CLI; es gibt keine paketierte macOS-Binärdatei.
+Der Verknüpfungstext und die drei Signaturverfahren unten funktionieren wie gezeigt mit einfachem `node:crypto` und `@noble`. SDK 0.14.0 und wallet-adapter 0.6.0 und neuer hängen den Nachweis an `MsgRegisterAuthenticator` an; SDK 0.13.0, wallet-adapter 0.5.0 und frühere Releases tun das nicht und werden abgelehnt. `qorechaind` meint hier die Linux-Knoten-CLI; es gibt keine paketierte macOS-Binärdatei.
 :::
 
 ### 1. Der Verknüpfungstext und wie jedes Verfahren ihn signiert {#link-text}
@@ -485,7 +485,7 @@ qorechaind query abstractaccount account <address>
 qorechaind query abstractaccount accounts --page-limit 10
 ```
 
-Auf dem Mainnet ist die Kontoliste leer. Das Testnet listet einige Konten auf (vier am 27. Oktober 2026), von denen einige erstellt wurden, bevor das Enabled-Flag auf jedem Pfad durchgesetzt wurde.
+Auf dem Mainnet ist die Kontoliste leer. Das Testnet listet viele Konten auf (280 am 11. Dezember 2026), von denen einige erstellt wurden, bevor das Enabled-Flag auf jedem Pfad durchgesetzt wurde.
 
 ### JSON-RPC
 

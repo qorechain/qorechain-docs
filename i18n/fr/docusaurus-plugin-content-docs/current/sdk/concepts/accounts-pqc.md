@@ -219,9 +219,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -322,7 +323,7 @@ transaction.
 
 :::caution La signature hybride est obligatoire sur le chemin Native
 Depuis la version **v3.2.0** de la chaîne (le mainnet
-exécute la v3.2.9 et le testnet la v3.2.10), la valeur par défaut du réseau est
+exécute la v3.2.10 et le testnet la v3.3.0), la valeur par défaut du réseau est
 `hybrid_signature_mode = required` avec `allow_classical_fallback = false`. La
 signature hybride via `buildHybridTx` / `signAndBroadcastHybrid` (passez
 `rest`), ou `signHybridEth` / `EthNativeSigner` pour les comptes unifiés
@@ -425,16 +426,23 @@ PQC du signataire doit être **enregistrée** avec `MsgRegisterPQCKeyV2` (signé
 classiquement, exemptée de la règle hybride pour un compte qui n'a pas encore de
 clé). Les fonctions
 `ensurePqcRegistered` / `buildRegisterPqcKeyMsg` du SDK, `qorechaind tx pqc
-register-key` ou un wallet QoreChain s'en chargent. `includePqcPublicKey: true`
+register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(`<name>` est la clé locale issue de `gen-key` ou `recover-key` ; la commande
+fonctionne à partir de la v3.2.3) ou un wallet QoreChain s'en chargent. L'ancienne
+commande `tx pqc register-key` est héritée et ne peut pas porter de preuve de
+possession ; le testnet refuse donc un premier enregistrement avec elle.
+`includePqcPublicKey: true`
 ne fait qu'intégrer la clé dans l'extension ; cela ne l'enregistre **pas**, et
 la chaîne n'enregistre pas de clé à la première utilisation. Depuis la v3.2.3, la
 chaîne refuse les clés faibles, dégénérées et réutilisées, et accepte une preuve
-de possession facultative (voir
+de possession, facultative sur le mainnet et exigée par le testnet pour un premier
+enregistrement (code `pqc` 231, sans frais ; voir
 [Règles d'intégrité des clés](/architecture/post-quantum-security#key-integrity)).
 Dans le SDK 0.9.0, `ensurePqcRegistered` joint la preuve de lui-même une fois
 que le réseau a appliqué la v3.2.3, et `signProofOfPossession` /
 `verifyProofOfPossession` sont exportées pour les enregistrements construits à la
-main ; les constructeurs 0.8.x enregistrent sans preuve, ce qui est autorisé.
+main ; les constructeurs 0.8.x enregistrent sans preuve, ce que le mainnet autorise
+et que le testnet refuse pour un premier enregistrement.
 
 ### Quelle forme d'octets de signature ? {#sign-bytes-versions}
 
@@ -449,10 +457,13 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0` est le corps de la transaction sans l'extension PQC et `A` les octets
 `AuthInfo`. `qorechain-vladi` et `qorechain-diana` vérifient tous deux la
 forme **v2**. Le basculement a été enregistré sous le nom de mise à niveau
-`v3.2.0` sur le mainnet et sous `v3.1.98` (puis `v3.2.0`) sur le testnet : un
-client doit donc interroger
+`v3.2.0` sur le mainnet et sous `v3.1.98` (puis `v3.2.0`) sur le testnet. Un
+client lit d'abord la fonctionnalité de protocole `pqc-sign-bytes-v2` à
+`GET /qorechain/pqc/v1/protocol_features`. C'est seulement lorsque cette route ne
+peut pas être lue qu'il interroge
 `GET /cosmos/upgrade/v1beta1/applied_plan/{name}` pour **les deux** noms et
-utiliser la forme v2 si l'une des hauteurs est supérieure à zéro. Le SDK le
+utilise la forme v2 si l'une des hauteurs est supérieure à zéro (le SDK 0.13.0 et
+les versions ultérieures fonctionnent ainsi). Le SDK le
 fait pour vous : chaque constructeur hybride accepte `signBytesVersion`
 (`"auto"` par défaut, ou `"v1"` / `"v2"`), et `"auto"` exige l'URL REST du
 réseau (`rest`) sur ces deux chaînes : il lève une erreur plutôt que de

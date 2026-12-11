@@ -7,10 +7,12 @@ sidebar_position: 1
 
 # Mecanismul de consens
 
-QoreChain implementează **Triple-Pool Composite Proof-of-Stake (CPoS)**, un mecanism de consens care clasifică validatorii în trei grupuri specializate și folosește o selecție ponderată cu reputație pentru a echilibra securitatea, descentralizarea și performanța. CPoS este implementat în modulul `x/qca` și operează deasupra **QoreChain Consensus Engine**.
+Modulul `x/qca` definește **Triple-Pool Composite Proof-of-Stake (CPoS)**, un design care clasifică validatorii în trei grupuri specializate și folosește o selecție ponderată cu reputație pentru a echilibra securitatea, descentralizarea și performanța, deasupra **QoreChain Consensus Engine**. Producerea blocurilor folosește astăzi proof of stake standard, ponderat după stake.
 
-:::note Stare curentă (mainnet verificat la 23 octombrie 2026 pe v3.2.4; mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, iar testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie)
-Logica Triple-Pool CPoS descrisă în această pagină — clasificarea grupurilor, selecția propunătorului ponderată pe grupuri, curba de bondare a recompenselor, slashing-ul progresiv și numărarea voturilor QDRW — este implementată în modulul `x/qca`, iar parametrii săi sunt on-chain, dar **nu este încă conectată la producerea blocurilor, la recompense, la slashing sau la numărarea voturilor de guvernanță**. Astăzi rotația propunătorilor este rotația standard a validatorilor ponderată după stake, slashing-ul urmează parametrii standard `x/slashing` (fereastră de downtime de 10,000 de blocuri, validator închis („jailed”) sub 5 % semnat, slash de 1 % pentru downtime și de 5 % pentru dublă semnare, închisoare de 10 minute), iar propunerile sunt numărate pe baza stake-ului bondat (cvorum 33.4 %, prag 50 %, veto 33.4 %). Designul de mai jos descrie direcția în care evoluează modulul. Nicio versiune până la v3.2.7 pe mainnet nu schimbă acest lucru, iar parametrii de staking, slashing și guvernanță ai testnet-ului corespund cu cei ai mainnet-ului (verificat la 27 octombrie 2026, în afară de perioadele de votare mai scurte); regulile care **sunt** aplicate astăzi sunt listate în [Regulile de admitere a validatorilor și de staking în vigoare](#admission).
+**Semnarea blocurilor:** validatorii de pe mainnet semnează doar cu Ed25519, care nu este post-cuantic. Pe testnet, începând cu blocul 11.572.700 (9 decembrie 2026), fiecare semnătură de validator trebuie să poarte o semnătură ML-DSA-65 alături de Ed25519.
+
+:::note Stare curentă (mainnet verificat la 23 octombrie 2026 pe v3.2.4; mainnet-ul rulează v3.2.10 din 9 decembrie 2026, iar testnet-ul rulează v3.3.0 din 8 decembrie 2026)
+Logica Triple-Pool CPoS descrisă în această pagină — clasificarea grupurilor, selecția propunătorului ponderată pe grupuri, curba de bondare a recompenselor, slashing-ul progresiv și numărarea voturilor QDRW — este implementată în modulul `x/qca`, iar parametrii săi sunt on-chain, dar **nu este încă conectată la producerea blocurilor, la recompense, la slashing sau la numărarea voturilor de guvernanță**. Astăzi rotația propunătorilor este rotația standard a validatorilor ponderată după stake, slashing-ul urmează parametrii standard `x/slashing` (fereastră de downtime de 10,000 de blocuri, validator închis („jailed”) sub 5 % semnat, slash de 1 % pentru downtime și de 5 % pentru dublă semnare, închisoare de 10 minute), iar propunerile sunt numărate pe baza stake-ului bondat (cvorum 33.4 %, prag 50 %, veto 33.4 %). Designul de mai jos descrie direcția în care evoluează modulul. Nicio versiune până la v3.2.10 pe mainnet nu schimbă acest lucru, iar parametrii de staking, slashing și guvernanță ai testnet-ului corespund cu cei ai mainnet-ului (verificat la 27 octombrie 2026, în afară de perioadele de votare mai scurte); regulile care **sunt** aplicate astăzi sunt listate în [Regulile de admitere a validatorilor și de staking în vigoare](#admission).
 :::
 
 Stratul de optimizare prin învățare prin întărire, conceput pentru a regla parametrii de consens în timpul execuției, poartă marca **PRISM** (Policy-driven Reinforcement-learning for Intelligent State Machines). Consultați [PRISM Consensus Engine](/architecture/prism-consensus-engine) pentru detalii.
@@ -80,7 +82,7 @@ Selecția propunătorului de bloc urmează un proces determinist în două etape
 O valoare aleatorie deterministă selectează care grup propune blocul următor:
 
 ```
-seed = SHA256(lastBlockHash || height || "pool")
+seed = SHAKE256(lastBlockHash || height || "pool")
 randVal = uint64(seed[:8]) / MaxUint64    // uniform in [0, 1)
 ```
 
@@ -196,8 +198,8 @@ Un validator cu 2 infracțiuni anterioare (una cu 50,000 de blocuri în urmă, u
    * Infracțiunea 1: `0.5^(50000 / 100000) = 0.5^0.5 = 0.707`
    * Infracțiunea 2: `0.5^(150000 / 100000) = 0.5^1.5 = 0.354`
    * `effective_count = 0.707 + 0.354 = 1.061`
-2. **Escaladare**: `1.5^1.061 = 1.516`
-3. **Penalizare**: `0.01 * 1.516 * 2.0 = 0.0303` (3.03%)
+2. **Escaladare**: `1.5^1.061 = 1.537`
+3. **Penalizare**: `0.01 * 1.537 * 2.0 = 0.0307` (3.07%)
 
 Comparați aceasta cu un infractor pentru prima dată: `0.01 * 1.5^0 * 2.0 = 0.02` (2.0%).
 
@@ -205,7 +207,7 @@ Comparați aceasta cu un infractor pentru prima dată: `0.01 * 1.5^0 * 2.0 = 0.0
 
 ## Guvernanță QDRW
 
-Guvernanța QoreChain folosește **Quadratic Delegation with Reputation Weighting (QDRW)** pentru a preveni captura plutocratică, recompensând totodată participanții pe termen lung ai rețelei.
+Guvernanța QoreChain folosește **Quadratic Delegation with Reputation Weighting (QDRW)**, concepută pentru a reduce ponderea stake-urilor mari, recompensând totodată participanții pe termen lung ai rețelei.
 
 ### Formula puterii de vot
 
@@ -230,17 +232,17 @@ ReputationMultiplier(r) = 0.5 + 1.5 * sigmoid(6 * (r - 0.5))
 
 | Scor de reputație | Multiplicator |
 | ---------------- | ---------- |
-| 0.0              | 0.50       |
-| 0.1              | 0.52       |
-| 0.2              | 0.58       |
-| 0.3              | 0.71       |
-| 0.4              | 0.93       |
+| 0.0              | 0.57       |
+| 0.1              | 0.62       |
+| 0.2              | 0.71       |
+| 0.3              | 0.85       |
+| 0.4              | 1.03       |
 | 0.5              | 1.25       |
-| 0.6              | 1.57       |
-| 0.7              | 1.79       |
-| 0.8              | 1.92       |
-| 0.9              | 1.98       |
-| 1.0              | 2.00       |
+| 0.6              | 1.47       |
+| 0.7              | 1.65       |
+| 0.8              | 1.79       |
+| 0.9              | 1.88       |
+| 1.0              | 1.93       |
 
 ### Scalare pătratică
 

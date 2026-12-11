@@ -7,10 +7,12 @@ sidebar_position: 1
 
 # Mecanismo de Consenso
 
-QoreChain implementa **Triple-Pool Composite Proof-of-Stake (CPoS)**, un mecanismo de consenso que clasifica a los validadores en tres pools especializados y utiliza una selección ponderada por reputación para equilibrar seguridad, descentralización y rendimiento. CPoS está implementado en el módulo `x/qca` y opera sobre el **QoreChain Consensus Engine**.
+El módulo `x/qca` define **Triple-Pool Composite Proof-of-Stake (CPoS)**, un diseño que clasifica a los validadores en tres pools especializados y utiliza una selección ponderada por reputación para equilibrar seguridad, descentralización y rendimiento, sobre el **QoreChain Consensus Engine**. La producción de bloques usa hoy proof of stake estándar ponderado por stake.
 
-:::note Estado actual (mainnet comprobada el 23 de octubre de 2026 con v3.2.4; la mainnet ejecuta v3.2.9 desde el 26 de noviembre de 2026 y la testnet ejecuta v3.2.10 desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre)
-La lógica de Triple-Pool CPoS descrita en esta página — clasificación de pools, selección de proponente ponderada por pool, curva de vinculación de recompensas, slashing progresivo y conteo QDRW — está implementada en el módulo `x/qca` y sus parámetros están on-chain, pero **todavía no está conectada a la producción de bloques, las recompensas, el slashing ni el conteo de gobernanza**. Hoy la rotación de proponentes es la rotación estándar de validadores ponderada por stake, el slashing sigue los parámetros estándar de `x/slashing` (ventana de downtime de 10,000 bloques, jail por debajo del 5 % de bloques firmados, slash del 1 % por downtime y del 5 % por double-sign, jail de 10 minutos) y las propuestas se cuentan sobre el stake vinculado (quórum 33.4 %, umbral 50 %, veto 33.4 %). El diseño que sigue describe hacia dónde evoluciona el módulo. Ninguna versión hasta v3.2.7 en la mainnet cambia esto, y los parámetros de staking, slashing y gobernanza de la testnet coinciden con los de la mainnet (comprobado el 27 de octubre de 2026, salvo por periodos de votación de gobernanza más cortos); las reglas que **sí** se aplican hoy figuran en [Reglas de admisión de validadores y de staking en vigor](#admission).
+**Firma de bloques:** los validadores de la mainnet firman solo con Ed25519, que no es poscuántico. En la testnet, desde el bloque 11,572,700 (9 de diciembre de 2026), cada firma de validador debe llevar una firma ML-DSA-65 junto con Ed25519.
+
+:::note Estado actual (mainnet comprobada el 23 de octubre de 2026 con v3.2.4; la mainnet ejecuta v3.2.10 desde el 9 de diciembre de 2026 y la testnet ejecuta v3.3.0 desde el 8 de diciembre de 2026)
+La lógica de Triple-Pool CPoS descrita en esta página — clasificación de pools, selección de proponente ponderada por pool, curva de vinculación de recompensas, slashing progresivo y conteo QDRW — está implementada en el módulo `x/qca` y sus parámetros están on-chain, pero **todavía no está conectada a la producción de bloques, las recompensas, el slashing ni el conteo de gobernanza**. Hoy la rotación de proponentes es la rotación estándar de validadores ponderada por stake, el slashing sigue los parámetros estándar de `x/slashing` (ventana de downtime de 10,000 bloques, jail por debajo del 5 % de bloques firmados, slash del 1 % por downtime y del 5 % por double-sign, jail de 10 minutos) y las propuestas se cuentan sobre el stake vinculado (quórum 33.4 %, umbral 50 %, veto 33.4 %). El diseño que sigue describe hacia dónde evoluciona el módulo. Ninguna versión hasta v3.2.10 en la mainnet cambia esto, y los parámetros de staking, slashing y gobernanza de la testnet coinciden con los de la mainnet (comprobado el 27 de octubre de 2026, salvo por periodos de votación de gobernanza más cortos); las reglas que **sí** se aplican hoy figuran en [Reglas de admisión de validadores y de staking en vigor](#admission).
 :::
 
 La capa de optimización por aprendizaje por refuerzo diseñada para ajustar los parámetros de consenso en tiempo de ejecución se denomina **PRISM** (Policy-driven Reinforcement-learning for Intelligent State Machines). Consulta el [Motor de Consenso PRISM](/architecture/prism-consensus-engine) para más detalles.
@@ -80,7 +82,7 @@ La selección del proponente de bloque sigue un proceso determinista de dos etap
 Un valor aleatorio determinista selecciona qué pool propone el siguiente bloque:
 
 ```
-seed = SHA256(lastBlockHash || height || "pool")
+seed = SHAKE256(lastBlockHash || height || "pool")
 randVal = uint64(seed[:8]) / MaxUint64    // uniform in [0, 1)
 ```
 
@@ -196,8 +198,8 @@ Un validador con 2 infracciones previas (una de hace 50,000 bloques, otra de hac
    * Infracción 1: `0.5^(50000 / 100000) = 0.5^0.5 = 0.707`
    * Infracción 2: `0.5^(150000 / 100000) = 0.5^1.5 = 0.354`
    * `effective_count = 0.707 + 0.354 = 1.061`
-2. **Escalado**: `1.5^1.061 = 1.516`
-3. **Penalización**: `0.01 * 1.516 * 2.0 = 0.0303` (3.03%)
+2. **Escalado**: `1.5^1.061 = 1.537`
+3. **Penalización**: `0.01 * 1.537 * 2.0 = 0.0307` (3.07%)
 
 Compáralo con un infractor primerizo: `0.01 * 1.5^0 * 2.0 = 0.02` (2.0%).
 
@@ -205,7 +207,7 @@ Compáralo con un infractor primerizo: `0.01 * 1.5^0 * 2.0 = 0.02` (2.0%).
 
 ## Gobernanza QDRW
 
-La gobernanza de QoreChain utiliza **Quadratic Delegation with Reputation Weighting (QDRW)** para prevenir la captura plutocrática a la vez que recompensa a los participantes de la red a largo plazo.
+La gobernanza de QoreChain utiliza **Quadratic Delegation with Reputation Weighting (QDRW)**, diseñado para reducir el peso de los stakes grandes a la vez que recompensa a los participantes de la red a largo plazo.
 
 ### Fórmula de Poder de Voto
 
@@ -230,17 +232,17 @@ ReputationMultiplier(r) = 0.5 + 1.5 * sigmoid(6 * (r - 0.5))
 
 | Puntuación de Reputación | Multiplicador |
 | ---------------- | ---------- |
-| 0.0              | 0.50       |
-| 0.1              | 0.52       |
-| 0.2              | 0.58       |
-| 0.3              | 0.71       |
-| 0.4              | 0.93       |
+| 0.0              | 0.57       |
+| 0.1              | 0.62       |
+| 0.2              | 0.71       |
+| 0.3              | 0.85       |
+| 0.4              | 1.03       |
 | 0.5              | 1.25       |
-| 0.6              | 1.57       |
-| 0.7              | 1.79       |
-| 0.8              | 1.92       |
-| 0.9              | 1.98       |
-| 1.0              | 2.00       |
+| 0.6              | 1.47       |
+| 0.7              | 1.65       |
+| 0.8              | 1.79       |
+| 0.9              | 1.88       |
+| 1.0              | 1.93       |
 
 ### Escalado Cuadrático
 

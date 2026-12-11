@@ -10,7 +10,7 @@ sidebar_position: 1
 Bu kılavuz QOR token'ını, token gönderme ve alma işlemlerini, bakiye sorgulamayı ve QoreChain üzerindeki ücret dağıtım modelini ele alır.
 
 :::note
-Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM chain ID **9800**) kullanır. Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) 7 Haziran 2026'dan beri canlıdır ve 26 Kasım 2026'dan beri **v3.2.9** sürümünü çalıştırır (v3.2.8, 18 Kasım'dan, v3.2.7, 12 Kasım'dan, v3.2.6, 4 Kasım'dan, v3.2.5, 29 Ekim'den, v3.2.4, 23 Ekim'den); testnet 24 Kasım 2026'dan beri **v3.2.10** çalıştırır, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6 idi). Mainnet üzerinde işlem yaparken **Mainnet'e Bağlanma** sayfasındaki mainnet chain ID ve endpoint'lerini kullanın.
+Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM chain ID **9800**) kullanır. Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve 9 Aralık 2026'dan beri **v3.2.10** sürümünü çalıştırır (v3.2.9, 26 Kasım'dan, v3.2.8, 18 Kasım'dan, v3.2.7, 12 Kasım'dan, v3.2.6, 4 Kasım'dan, v3.2.5, 29 Ekim'den, v3.2.4, 23 Ekim'den); testnet 8 Aralık 2026'dan beri **v3.3.0** çalıştırır, 24 Kasım'dan itibaren çalışan v3.2.10'un ve 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6). Mainnet üzerinde işlem yaparken **Mainnet'e Bağlanma** sayfasındaki mainnet chain ID ve endpoint'lerini kullanın.
 :::
 
 :::caution `tx pqc cosign` ile imzalayın
@@ -94,18 +94,20 @@ QoreChain üzerindeki işlem ücretleri, ağ teşviklerini uyumlu hale getirmek 
 | **Stake Edenler** | %10 | Tüm delegatörlere orantılı olarak dağıtılır                        |
 | **Hafif Node'lar**| %3  | Hafif node ödülleri (aşağıdaki nota bakın)                          |
 
-Bu pay, ücret toplayıcıya (fee collector) giren her şeye uygulanır; ücret toplayıcı, işlem ücretlerini ve her epoch'ta basılan staking emisyonunu tutar. Hafif node payı, hafif node ödül havuzuna birikir; kayıt açıktır ve lisansa bağlıdır; 27 Ekim 2026'da her ağda bir hafif node kaydedildi (bkz. [Hafif Node](/light-node/overview#reward-program-status)). v3.2.0 yükseltmesinden bu yana staker payı normal bir staking ödülü olarak ödenir (bkz. [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+Bu pay, ücret toplayıcıya (fee collector) giren her şeye uygulanır; ücret toplayıcı, işlem ücretlerini ve her epoch'ta basılan staking emisyonunu tutar. Hafif node payı, hafif node ödül havuzuna birikir; kayıt açıktır ve lisansa bağlıdır; 11 Aralık 2026'da her ağda dört hafif node kayıtlıydı, bunların üçü mainnet'te etkindi (bkz. [Hafif Node](/light-node/overview#reward-program-status)). v3.2.0 yükseltmesinden bu yana staker payı normal bir staking ödülü olarak ödenir (bkz. [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+
+Tablo mainnet bölüşümünü gösterir. Testnet şu anda farklı paylar kullanır: %40 doğrulayıcılar, %10 yakılır, %20 hazine, %12 stake edenler, %3 hafif node'lar ve %15 geliştiriciler (11 Aralık 2026'da `/qorechain/burn/v1/params` adresinden okundu).
 
 ## Yakma Kanalları
 
-QoreChain'in yakma modülü 12 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti ve başarısız işlem kanallarında yakma kaydedilmiştir; diğerleri tanımlıdır ancak hiçbir şey kaydetmemiştir. v3.2.4'ten itibaren (test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri) isteğe bağlı zaman kilitli staking modülü için on üçüncü bir kaynak olan `staking_tier_penalty` vardır.
+QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti, başarısız işlem ve erken stake kilidi açma cezası (`staking_tier_penalty`) kaynaklarında yakma kaydedilmiştir; diğerleri hiçbir şey kaydetmemiştir (11 Aralık 2026'da kontrol edildi). İki kaynak sonraki sürümlerle geldi: v3.2.4 ile `staking_tier_penalty` ve v3.2.8 ile `rollup_slash`.
 
 | Kanal              | Açıklama                                                                         |
 | ------------------ | -------------------------------------------------------------------------------- |
 | `gas_fee`          | Tüm gas ücretlerinin %30'u yakılır                                                |
 | `contract_create`  | Sözleşme oluşturma başına sabit 100 QOR ücret yakılır (devre dışı: QoreChain Native yüklemesi kapalı) |
 | `ai_service`       | AI servis ücretlerinin %50'si yakılır (devre dışı: AI servis ücretleri canlı değil) |
-| `bridge_fee`       | Köprü ücretlerinin %100'ü yakılır (devre dışı: köprü canlı değil)                 |
+| `bridge_fee`       | Yakma modülüne gönderilen köprü ücretleri (devre dışı: köprü canlı değil; QCB rotaları her çekim ücretinin %20'sinin yakılmasını belirler) |
 | `treasury_buyback` | Hazineden periyodik geri alım ve yakma                                            |
 | `failed_tx`        | Başarısız işlemlerin gas'ının %10'u; zincir tarafından v3.2.2'den itibaren uygulanır |
 | `xqore_penalty`    | Yakma yoluyla yönlendirilen xQORE erken çıkış cezaları (xQORE canlı değil)        |
@@ -113,7 +115,9 @@ QoreChain'in yakma modülü 12 yakma kaynağı tanımlar. Bunlardan herhangi bir
 | `tge`              | Ayrılmış; TGE yakması genesis'ten önce gerçekleşti ve bu kanal hiçbir şey kaydetmez |
 | `rollup_create`    | Rollup oluşturma stake'inin %1'i yakılır                                          |
 | `milestone`        | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz hiçbiri tetiklenmedi) |
-| `amm`              | AMM protokol ücretleri için ayrılmış (kayıtlı bir şey yok)                        |
+| `amm`              | AMM protokol ücretleri için ayrılmış (mainnet'te kayıtlı bir şey yok)             |
+| `staking_tier_penalty` | Bir zaman kilidi erken sonlandırıldığında yakılan ceza (v3.2.4)             |
+| `rollup_slash`     | Kesilen (slash) bir rollup gönderici teminatının yakılan yarısı (v3.2.8)          |
 
 Yakma modülünün CLI sorgusu yoktur; kaynak başına kümülatif yakmayı REST üzerinden okuyun:
 

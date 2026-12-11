@@ -67,7 +67,7 @@ Extensia 0.4.x adaugă [blocarea automată](#unlock), o [verificare înaintea fi
 
 De la 0.2.6, extensia a primit și: [mai multe portofele cu o singură parolă](#wallets), un [cont în stil Ethereum pe care îl adaugi manual](#coin60), [Revendică și restachează](#stake), o listă **Retrageri din staking în curs**, [adăugarea unui token prin contract](#custom-tokens), [Primește pe orice rețea](#receive), [Site-uri conectate cu Revocă](#connected-sites), [fereastra de acces EVM](#evm-window), [`signAndBroadcast` pentru dApp-uri](#sign-and-broadcast) și ecrane de aprobare care arată fiecare mesaj, comision și expirare.
 
-**Suprafața de permisiuni nu s-a schimbat din versiunea 0.1.3.** Vezi [Ce permisiuni cere QoreX](#permissions).
+**Din versiunea 0.4.5, build-urile Chrome și Firefox declară și `nativeMessaging`.** Vezi [Ce permisiuni cere QoreX](#permissions).
 
 :::note
 Pe Safari, aprobările se deschid într-o filă de browser, nu într-o fereastră popup. Extensia este împachetată cu wrapper-ul Apple pentru extensii web Safari, pornind de la aceeași bază de cod. Unealta **Agenți AI** din modul dezvoltator nu este disponibilă în Safari.

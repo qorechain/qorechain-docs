@@ -11,23 +11,23 @@ QoreChain은 세 가지 가상 머신, 즉 EVM, QoreChain Native(CosmWasm 런타
 
 ## 누가 무엇을 호출할 수 있는가 {#who-can-call-what}
 
-**메인넷 `qorechain-vladi`(릴리스 v3.2.9):** 크로스 VM 호출을 할 수 없습니다. `MsgCrossVMCall`은 서킷 브레이커로 꺼져 있고, CrossVM 브리지 프리컴파일은 활성화되어 있지 않으며, 브리지 허용 목록은 비어 있고 SVM 레인은 닫혀 있습니다(2026년 11월 29일 확인).
+**메인넷 `qorechain-vladi`(릴리스 v3.2.10):** 크로스 VM 호출을 할 수 없습니다. `MsgCrossVMCall`은 서킷 브레이커로 꺼져 있고, CrossVM 브리지 프리컴파일은 활성화되어 있지 않으며, 브리지 허용 목록은 비어 있고 SVM 레인은 닫혀 있습니다(2026년 12월 11일 확인).
 
-**테스트넷 `qorechain-diana`(릴리스 v3.2.10):**
+**테스트넷 `qorechain-diana`(릴리스 v3.3.0, 2026년 12월 8일부터):** v3.3.0에서 추가된 방향은 별도로 표시했습니다. 이는 2026년 12월 11일의 릴리스 규칙과 라이브 기능 스위치를 읽어 확인한 것이며, 이 페이지를 위해 해당 방향으로 보낸 트랜잭션은 없습니다.
 
 | 호출자 | QoreChain Native로 | EVM으로 | SVM으로 |
 | ------ | ------------------- | ------ | ------ |
 | EVM 컨트랙트 | 가능, 프리컴파일 `0x0901`을 통해, 허용 목록의 컨트랙트 | 같은 레인 | 가능, `0x0901`을 통해, 허용 목록의 프로그램 |
 | EVM 계정 | 가능, `0x0901`을 통해, 허용 목록의 컨트랙트 | 같은 레인 | 가능, `0x0901`을 통해, 허용 목록의 프로그램, EVM 윈도우**와** SVM 윈도우 필요 |
 | Native 계정(20바이트 주소) | 가능, `MsgCrossVMCall` 사용 | 가능, `MsgCrossVMCall` 사용 | 가능, `MsgCrossVMCall` 사용 |
-| QoreChain Native 컨트랙트 | 같은 레인 | 가능, `MsgCrossVMCall` 사용 | **불가** |
-| SVM 프로그램 | **불가** | **불가** | 같은 레인 |
+| QoreChain Native 컨트랙트 | 같은 레인 | 가능, `MsgCrossVMCall` 사용 | 가능, `MsgCrossVMCall` 사용(v3.3.0부터) |
+| SVM 프로그램 | 거버넌스에 등록된 프로그램만(v3.3.0부터). **등록된 프로그램 없음** | QoreChain Native와 동일 | 같은 레인 |
 
 * **거버넌스 허용 목록은 프리컴파일에 적용됩니다.** EVM 레인이 `0x0901`을 통해 도달할 수 있는 범위를 제한합니다. 자신의 `MsgCrossVMCall`에 서명하는 계정은 그 목록의 제한을 받지 않습니다.
-* **QoreChain Native 컨트랙트는 SVM을 호출할 수 없습니다.** 20바이트 계정만 가능하며, 컨트랙트 주소는 32바이트입니다.
-* **SVM 프로그램은 다른 두 레인을 호출하지 않으며**, 브리지에는 SVM으로 가는 큐 경로가 없습니다.
+* **QoreChain Native 컨트랙트는 v3.3.0부터 SVM을 호출할 수 있습니다.** SVM 쪽에서는 해당 컨트랙트를 위해 파생된 주소로 서명하며, 그 외의 것으로는 서명하지 않습니다.
+* **SVM 프로그램은 거버넌스가 `svm_outbound_programs`에 등록한 경우에만 다른 두 레인을 호출합니다.** 2026년 12월 11일에는 목록이 비어 있었으므로 어떤 SVM 프로그램도 호출할 수 없었습니다. 브리지에는 SVM으로 가는 큐 경로가 없습니다.
 * **SVM으로의 네이티브 호출**은 계정 자신의 메시지여야 합니다. 다른 계정이 authz 권한 부여를 통해 보내면 거부됩니다. 자금을 실을 수 없으며, SVM 레인이나 그 메시지가 서킷 브레이커로 꺼져 있는 동안에는 거부됩니다. 2026년 11월 23일 테스트넷에서 확인: Memo 프로그램 호출(트랜잭션 `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, 높이 10,632,139, 코드 0).
-* **`0x0901`을 통해 도달한 QoreChain Native 컨트랙트는 EVM을 다시 호출할 수 없습니다.** 호출자 자신의 레인으로 향하는 호출은 거부됩니다.
+* **재진입.** 테스트넷에서는 v3.3.0부터 `0x0901`을 통해 도달한 QoreChain Native 컨트랙트가 EVM을 다시 호출할 수 있습니다. 그 릴리스 이전에는 한 호출 체인에서 EVM에 한 번만 진입할 수 있었습니다. 호출자 자신의 레인으로 향하는 호출은 거부됩니다.
 
 ---
 
@@ -52,7 +52,7 @@ QoreChain은 세 가지 가상 머신, 즉 EVM, QoreChain Native(CosmWasm 런타
 동기 경로는 주소 `0x0000000000000000000000000000000000000901`의 EVM **프리컴파일**을 사용합니다. Solidity 컨트랙트가 QoreChain Native 컨트랙트를 호출하고 동일한 트랜잭션 내에서 응답을 받을 수 있도록 설계되었습니다.
 
 :::warning 메인넷에서는 활성화되지 않음, 테스트넷에서는 허용 목록과 함께 활성
-CrossVM 브리지 프리컴파일은 `qorechain-vladi`에서 <strong>활성화되어 있지 않습니다</strong>. 그곳에서 `0x…0901` 호출은 성공하고 빈 데이터를 반환합니다. `qorechain-diana`에서는 `active_static_precompiles` 목록에 포함되어 있습니다. 이 프리컴파일은 `STATICCALL`을 거부하고, 중첩 호출의 가스를 호출 프레임의 가스에서 차감하며, EVM revert가 반대편 변경도 되돌리도록 저널에 기록합니다. 또한 허용 목록에 있는 대상에만 도달하며 크로스 VM 서킷 브레이커를 따릅니다. 거버넌스 제안으로 활성 목록에 추가된 곳에서만 동작하며, 현재는 테스트넷뿐입니다. v3.2.9를 실행하는 메인넷에서는 프리컴파일과 크로스 VM 호출이 계속 꺼져 있습니다. 아래 예시는 노드가 디코딩하는 형식이며, 테스트넷에서는 허용 목록 범위 안에서 호출할 수 있습니다(다음 섹션). [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status)를 참고하세요.
+CrossVM 브리지 프리컴파일은 `qorechain-vladi`에서 <strong>활성화되어 있지 않습니다</strong>. 그곳에서 `0x…0901` 호출은 성공하고 빈 데이터를 반환합니다. `qorechain-diana`에서는 `active_static_precompiles` 목록에 포함되어 있습니다. 이 프리컴파일은 `STATICCALL`을 거부하고, 중첩 호출의 가스를 호출 프레임의 가스에서 차감하며, EVM revert가 반대편 변경도 되돌리도록 저널에 기록합니다. 또한 허용 목록에 있는 대상에만 도달하며 크로스 VM 서킷 브레이커를 따릅니다. 거버넌스 제안으로 활성 목록에 추가된 곳에서만 동작하며, 현재는 테스트넷뿐입니다. v3.2.10를 실행하는 메인넷에서는 프리컴파일과 크로스 VM 호출이 계속 꺼져 있습니다. 아래 예시는 노드가 디코딩하는 형식이며, 테스트넷에서는 허용 목록 범위 안에서 호출할 수 있습니다(다음 섹션). [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status)를 참고하세요.
 :::
 
 ### Solidity 예시
@@ -87,13 +87,13 @@ contract CrossVMCaller {
 }
 ```
 
-이것은 노드가 디코딩하는 레이아웃이며 `@qorechain/rdk` 인코더가 만드는 레이아웃과 같고, 위의 컨트랙트는 [Multi-VM](/rollups/multi-vm)의 스타터와 일치합니다. 프리컴파일을 통해서는 자금을 첨부할 수 없습니다(`MsgCrossVMCall` 메시지 경로는 `--funds`를 받습니다). 메인넷에서는 프리컴파일이 활성화되어 있지 않으므로 이 샘플은 현재 아무것도 할 수 없습니다. 테스트넷에서는 다음에 설명하는 허용 목록 범위 안에서 동작합니다. 샘플 컨트랙트 자체는 이 페이지를 위해 배포하지 않았으며, 아래 호출은 `eth_call`로 직접 수행했습니다.
+이것은 노드가 디코딩하는 레이아웃이며 `@qorechain/rdk` 인코더가 만드는 레이아웃과 같고, 위의 컨트랙트는 [Multi-VM](/rollups/multi-vm)의 스타터와 일치합니다. v3.3.0 전까지는 프리컴파일을 통해 자금을 첨부할 수 없습니다. 테스트넷에서는 v3.3.0부터 QoreChain Native 대상 호출과 함께 보낸 QOR가 그 호출의 자금이 됩니다(uqor 정수 단위만 가능)(`MsgCrossVMCall` 메시지 경로는 `--funds`를 받습니다). 메인넷에서는 프리컴파일이 활성화되어 있지 않으므로 이 샘플은 현재 아무것도 할 수 없습니다. 테스트넷에서는 다음에 설명하는 허용 목록 범위 안에서 동작합니다. 샘플 컨트랙트 자체는 이 페이지를 위해 배포하지 않았으며, 아래 호출은 `eth_call`로 직접 수행했습니다.
 
 프리컴파일이 활성화된 곳에서는 QoreChain Native 컨트랙트를 즉시 실행하고 결과를 반환합니다. (`@qorechain/rdk` 헬퍼 `encodeCrossVmCalldata`(0.6.0부터 제공)가 calldata를 만듭니다. [Multi-VM](/rollups/multi-vm) 참조.) 가스 비용: **기본 50,000 + 입력 바이트당 4 + 실행 비용**.
 
 ### 테스트넷 허용 목록 {#testnet-allowlist}
 
-`qorechain-diana`에서 프리컴파일은 테스트넷 거버넌스가 관리하는 브리지 허용 목록의 대상에만 도달합니다. `GET /qorechain/crossvm/v1/params`는 이를 `bridge_allowed_targets`에 나열합니다. QoreChain Native 컨트랙트는 `cosmwasm:qor1...`로, SVM 프로그램은 `svm:<program>`으로 표시됩니다. 목록은 거버넌스 제안에 따라 변경되므로 실시간으로 읽으세요. 2026년 11월 29일에는 QoreChain Native 컨트랙트 다섯 개와 SVM 프로그램 하나인 System 프로그램(`svm:11111111111111111111111111111111`)이 있었습니다.
+`qorechain-diana`에서 프리컴파일은 테스트넷 거버넌스가 관리하는 브리지 허용 목록의 대상에만 도달합니다. `GET /qorechain/crossvm/v1/params`는 이를 `bridge_allowed_targets`에 나열합니다. QoreChain Native 컨트랙트는 `cosmwasm:qor1...`로, SVM 프로그램은 `svm:<program>`으로 표시됩니다. 목록은 거버넌스 제안에 따라 변경되므로 실시간으로 읽으세요. 2026년 12월 11일에는 QoreChain Native 컨트랙트 여덟 개와 SVM 프로그램 하나인 System 프로그램(`svm:11111111111111111111111111111111`)이 있었습니다.
 
 2026년 11월 7일에 `executeCrossVMCall(1, target, 0x7b7d)`로 `0x…0901`에 보낸 읽기 전용 `eth_call` 요청 두 건은 두 가지 결과를 보여 줍니다.
 
@@ -204,8 +204,8 @@ v3.2.3부터 실패한 큐 호출은 전체가 롤백됩니다. 해당 `Failed` 
 | 이벤트              | 속성                                                          | 설명                           |
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender` | 새 크로스 VM 메시지 제출됨        |
-| `crossvm_response` | `message_id`, `status`, `result`                                    | 메시지 실행됨(성공 또는 실패) |
-| `crossvm_timeout`  | `message_id`, `source_vm`, `target_vm`                              | 메시지가 실행 없이 만료됨     |
+| `crossvm_response` | `message_id`, `status`, 그리고 호출 실패 시 `error`              | 메시지 실행됨(성공 또는 실패) |
+| `crossvm_timeout`  | `message_id`                                                        | 메시지가 실행 없이 만료됨     |
 
 WebSocket을 통해 이벤트를 구독하세요:
 
@@ -258,7 +258,7 @@ curl -X POST http://localhost:8545 \
   "payload": "...",
   "status": "executed",
   "result": "0x...",
-  "submitted_height": 12345,
+  "created_height": 12345,
   "executed_height": 12346
 }
 ```

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Prezentare generală a arhitecturii
 
-QoreChain este un nod blockchain modular compus din trei procese principale — nodul de chain, sidecar-ul AI și indexerul de blocuri — susținute de o bază de date Postgres și monitorizate prin Prometheus și Grafana. Mainnet-ul (`qorechain-vladi`, EVM chain ID **9801**) rulează live din 7 iunie 2026 pe versiunea **v3.2.9** (aplicată la înălțimea 4.420.000, pe 26 noiembrie 2026; v3.2.8 fusese aplicată la înălțimea 4.273.000, pe 18 noiembrie), alături de un testnet paralel (`qorechain-diana`, EVM chain ID **9800**, pe v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie, cu o versiune înaintea mainnet-ului). Chain-ul este construit pe Cosmos SDK v0.53. Diagrama de mai jos arată dispunerea componentelor la nivel înalt.
+QoreChain este un nod blockchain modular compus din trei procese principale — nodul de chain, sidecar-ul AI și indexerul de blocuri — susținute de o bază de date Postgres și monitorizate prin Prometheus și Grafana. Mainnet-ul (`qorechain-vladi`, EVM chain ID **9801**) lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026, rulează versiunea **v3.2.10** (aplicată la înălțimea 4.653.500, pe 9 decembrie 2026), alături de un testnet paralel (`qorechain-diana`, EVM chain ID **9800**, pe v3.3.0 din 8 decembrie 2026). Chain-ul este construit pe Cosmos SDK v0.53. Diagrama de mai jos arată dispunerea componentelor la nivel înalt.
 
 Ciclul de viață al tranzacției de mai jos rezumă modul în care o tranzacție trimisă traversează nodul — de la lanțul de decoratori AnteHandler (verificări de securitate și taxe) până la execuția în VM și decontarea on-chain:
 
@@ -47,7 +47,7 @@ flowchart LR
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
 │  │  ┌──────┐   ┌───────┐   ┌───────────┐                    │           │
 │  │  │x/burn│   │x/xqore│   │x/inflation│                    │           │
-│  │  │12 src│   │lock/  │   │capped     │                    │           │
+│  │  │14 src│   │lock/  │   │capped     │                    │           │
 │  │  │37/30/│   │unlock │   │emission   │                    │           │
 │  │  │20/10/│   │PvP    │   │emission   │                    │           │
 │  │  │3     │   │       │   │590M cap   │                    │           │
@@ -60,8 +60,8 @@ flowchart LR
 │  │  │37 QCB    │  │BTC re-   │  │ account   │  │abstract. │ │           │
 │  │  │configs   │  │staking   │  │session key│  │multi-tok │ │           │
 │  │  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────┘ │           │
-│  │  QCB Bridge     Babylon IBC   ERC-4337-like   ibc/USDC    │           │
-│  │  PQC-signed     BTC finality  social recov.   ibc/ATOM    │           │
+│  │  QCB Bridge     Babylon IBC   ERC-4337-like   QOR only    │           │
+│  │  PQC-signed     BTC finality  social recov.   accepted    │           │
 │  │  36 ext chains  checkpoint    spending rules  fee convert  │           │
 │  │  ┌──────────┐                                              │           │
 │  │  │x/fair    │  Lane config (not enforced): PQC|MEV|AI|... │           │
@@ -162,13 +162,13 @@ QoreChain înregistrează **48 de module la genesis, dintre care 20 sunt specifi
 
 **Mașini virtuale**
 
-* `x/vm` — Rutare și gestionare a ciclului de viață al VM-urilor
+* `x/vm` — Modulul EVM (din framework-ul EVM)
 * `x/svm` — Runtime SVM: deployment/execuție BPF, colectare de rent, RPC compatibil Solana
 * `x/crossvm` — Comunicare cross-VM prin precompile-ul punții (din EVM) și `MsgCrossVMCall`; nu există toate direcțiile și astăzi nu se poate face niciun apel cross-VM pe mainnet (vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **Tokenomics și lichiditate**
 
-* `x/burn` — 12 surse de burn (13 din v3.2.4), distribuție a taxelor în EndBlocker (împărțire 37/30/20/10/3)
+* `x/burn` — 14 surse de burn, distribuție a taxelor în EndBlocker (împărțire 37/30/20/10/3)
 * `x/xqore` — Design de staking cu bonus de guvernanță: lock/unlock, penalități de ieșire graduale, rebase PvP (doar contabilitate; tranzacțiile de lock și unlock nu sunt încă conectate pe rețelele live)
 * `x/inflation` — Emisiune plafonată: o sumă fixă emisă la fiecare epocă până la atingerea unui plafon cumulativ strict (590.000.000 QOR)
 * `x/amm` — Lichiditate on-chain / automated market maker
@@ -183,8 +183,13 @@ QoreChain înregistrează **48 de module la genesis, dintre care 20 sunt specifi
 
 * `x/abstractaccount` — Conturi inteligente: multisig, recuperare socială, chei de sesiune, reguli de cheltuire (oprit pe mainnet, `enabled = false`; activat pe testnet)
 * `x/fairblock` — Protecție MEV: framework de mempool criptat prin IBE cu prag (dezactivat pe ambele rețele)
-* `x/gasabstraction` — Design de plată de gas cu token multiplu: conversie taxe ibc/USDC, ibc/ATOM (nu este încă acceptat niciun token de taxă IBC, deci taxele se plătesc în QOR)
+* `x/gasabstraction` — Design de plată de gas cu token multiplu (lista de tokenuri acceptate conține doar `uqor`, deci taxele se plătesc în QOR)
 * `x/license` — Licențiere chain
+
+**Noduri light și staking**
+
+* `x/lightnode`: înregistrarea nodurilor light, heartbeat-uri și cota de recompensă de 3%
+* `x/stakingtier`: staking opțional blocat în timp (adăugat de un upgrade ulterior, v3.2.4; nu este unul dintre modulele de geneză)
 
 **Rollup-uri**
 
@@ -196,7 +201,7 @@ Fiecare tranzacție trece printr-un lanț de decoratori înainte de execuție; o
 
 **Lane-ul Cosmos** (în ordine): `RejectMessages` (fără `MsgEthereumTx` pe acest lane) → `AuthzLimiter` (fără mesaje EVM sau de creare a vesting-ului în interiorul authz și, din v3.2.3, fără mesaje de management al cheilor post-cuantice) → `SetUpContext` → gărzi pentru mempool și adâncimea multisig → decoratori QoreChain Native pentru gazul de simulare, contorul de tranzacții, registrul de gaz și contracte → `CircuitBreaker` → verificarea opțiunii de extensie → `ValidateBasic` → `TxTimeout` → `Memo` → poarta de licență a validatorului (`MsgCreateValidator`) → `PQCVerify` → `PQCHybridVerify` → `PQCReplayGuard` → `AIAnomaly` (include limita de rată per expeditor) → `FairBlock` → `SVMComputeBudget` → `SVMDeductFee` → `MinGasPrice` → `ConsumeTxSize` → `GasAbstraction` → `DeductFee` → `SetPubKey` → `ValidateSigCount` → `SigGasConsume` → `SigVerify` → `IncrementSequence` → contorul tranzacțiilor de burn → verificarea relay-ului IBC redundant → urmărirea gazului solicitat.
 
-**Lane-ul EVM** (tranzacții care poartă opțiunea de extensie Ethereum): `CircuitBreaker` → decoratorul mono EVM (verificări de semnătură, nonce, taxe și sold) → `EVMWindowDecorator` (cheie post-cuantică înregistrată și o fereastră de autorizare activă; vezi [Fereastra de autorizare EVM](/getting-started/first-transaction#evm-window)).
+**Lane-ul EVM** (tranzacții care poartă opțiunea de extensie Ethereum): `CircuitBreaker` → protecția anti-replay → decoratorul mono EVM (verificări de semnătură, nonce, taxe și sold) → `EVMWindowDecorator` (cheie post-cuantică înregistrată și o fereastră de autorizare activă; vezi [Fereastra de autorizare EVM](/getting-started/first-transaction#evm-window)) → anomalie AI și limită de rată → contorul de burn al tranzacțiilor.
 
 Decoratorii cheie de pe lane-ul Cosmos:
 

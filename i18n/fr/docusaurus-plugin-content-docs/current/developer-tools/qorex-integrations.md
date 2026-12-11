@@ -315,7 +315,7 @@ Pour ces paquets (`QorexIntegrationError.code`) : `QOREX_NOT_INSTALLED`, `QOREX_
 | JSON-RPC EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Explorateur | `https://explore.qore.network` | identique, avec le testnet sélectionné |
 
-Préfixe Bech32 `qor` (validateurs `qorvaloper`), coin type 118, dénomination `uqor` avec 6 décimales sur la voie native et QOR avec 18 décimales sur EVM. Les utilisateurs ont besoin de l'extension QoreX (0.3.x) pour un usage réel ; les tests n'ont besoin que du mock. Pour de vraies diffusions depuis le mock, le compte a besoin de QOR de testnet depuis le [Faucet](/dashboard/faucet) (connexion requise) ; utilisez votre propre phrase mnémonique, jamais la phrase de test publique.
+Préfixe Bech32 `qor` (validateurs `qorvaloper`), coin type 118, dénomination `uqor` avec 6 décimales sur la voie native et QOR avec 18 décimales sur EVM. Les utilisateurs ont besoin de l'extension QoreX (0.4.x) pour un usage réel ; les tests n'ont besoin que du mock. Pour de vraies diffusions depuis le mock, le compte a besoin de QOR de testnet depuis le [Faucet](/dashboard/faucet) (connexion requise) ; utilisez votre propre phrase mnémonique, jamais la phrase de test publique.
 
 ## Notes de sécurité {#security}
 

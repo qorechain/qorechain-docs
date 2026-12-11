@@ -19,9 +19,9 @@ npx create-qorechain-dapp my-dapp
 npx create-qorechain-dapp my-dapp --template evm-solidity --yes --no-install
 ```
 
-> Pubblicato su npm come `create-qorechain-dapp` (`0.14.0`, che porta anche le correzioni ai template della 0.13.1). I file
-> `package.json` generati dipendono da `@qorechain/sdk` `^0.14.0` (i template EVM da
-> `@qorechain/evm` `^0.14.0`). La versione 0.8.0 dello scaffolder scriveva intervalli `^0.3.0`,
+> Pubblicato su npm come `create-qorechain-dapp` (`0.15.0`). I file
+> `package.json` generati dipendono da `@qorechain/sdk` `^0.15.0` (i template EVM da
+> `@qorechain/evm` `^0.15.0`). La versione 0.8.0 dello scaffolder scriveva intervalli `^0.3.0`,
 > che npm risolve in una release 0.3 incapace di firmare per le reti attive; se
 > hai generato lo scaffolding con la 0.8.0, esegui `npm i @qorechain/sdk@latest`.
 

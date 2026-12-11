@@ -39,7 +39,7 @@ Alles in diesem Abschnitt ist das vorgeschlagene Design, und alles davon setzt C
 3. Ein Light Client akzeptiert einen Checkpoint, der von mehr als zwei Dritteln der Stimmkraft des Sets signiert wurde, das sein letzter vertrauenswürdiger Checkpoint benannt hat.
 4. Zwei verschiedene Checkpoints für eine Epoche, jeder mit Quorum, sind Fehlverhalten; der Nachweis benennt die Doppelsignierer.
 
-Der Konsens pro Block bliebe unverändert. Höhen innerhalb einer Epoche bleiben bis zum nächsten Checkpoint klassisch; ein Client, der die Post-Quanten-Garantie braucht, nutzt Checkpoint-Höhen und nimmt bis zu eine Epoche Latenz in Kauf.
+Das Checkpoint-Design lässt den Konsens pro Block unverändert. In diesem Design sind Höhen innerhalb einer Epoche erst ab dem nächsten Checkpoint abgedeckt; ein Client, der die Post-Quanten-Garantie braucht, nutzt Checkpoint-Höhen und nimmt bis zu eine Epoche Latenz in Kauf.
 
 **Formate** (alle Ganzzahlen Big-Endian, Versionsbyte `0x01`):
 
@@ -208,11 +208,11 @@ Quelle: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Einschränkungen und bekannte Probleme {#limits}
 
-- **Es macht weder QoreChain noch einen IBC-Kanal, eine Bridge oder einen Relayer zu einer Post-Quanten-Lösung.** Die Konsensschlüssel der Validatoren sind heute nicht Post-Quanten, und kein Upgrade, das dies ändert, ist geplant.
+- **Es macht weder QoreChain noch einen IBC-Kanal, eine Bridge oder einen Relayer zu einer Post-Quanten-Lösung.** Die Validatorsignaturen im Mainnet sind heute nicht Post-Quanten. Das Paket liest oder prüft die ML-DSA-65-Blocksignaturen des Testnets nicht.
 - **Es kann keinem Live-Netzwerk folgen.** `fetchCheckpoint` scheitert immer mit `REQUIRES_CHAIN_SUPPORT`. Es arbeitet mit simulierten Validatorsets und den gemeinsamen Vektoren.
 - **Die Spezifikation ist ein Entwurf, offen für Review.** Nichts darin ist eine Verpflichtung.
 - **Entwurfsnotizen ohne Code:** der IBC-Client-Typ (Abschnitt 14) und die Verifizierer für EVM und Solana (Abschnitt 15).
-- **Höhen innerhalb einer Epoche bleiben klassisch.** Auch mit Checkpoints würde die Post-Quanten-Verifikation bei Checkpoint-Höhen gelten.
+- **Höhen innerhalb einer Epoche werden nicht von einem Checkpoint abgedeckt.** In diesem Design gilt die Checkpoint-Verifikation bei Checkpoint-Höhen.
 - **Was als Post-Quanten-Route bezeichnet werden darf.** Eine Route darf als Post-Quanten-Route bezeichnet werden, wenn beide Enden in beide Richtungen den Post-Quanten-signierten Zustand des jeweils anderen Endes verifizieren, ohne klassischen Schritt: kein klassischer Light Client an einem der Enden, kein paarungsbasierter SNARK-Wrapper, kein klassisches Attestor-Komitee. Post-Quanten-Kontosignaturen allein machen eine Route nicht zu einer Post-Quanten-Route. QoreChain-Konten signieren mit ML-DSA-87 und secp256k1; beschreiben Sie das als "Post-Quanten-Kontosignaturen", nicht als Post-Quanten-Route.
 - **Vertrauenswurzeln sind subjektiv.** Das Protokoll kann einen Client nicht schützen, der mit einer falschen beginnt.
 - **Vor 1.0.** Minor-Versionen können die API ändern.

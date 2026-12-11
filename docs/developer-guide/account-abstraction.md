@@ -14,7 +14,7 @@ The abstract-account module is **switched off on the `qorechain-vladi` mainnet**
 :::
 
 :::note
-The commands below use the **`qorechain-vladi`** mainnet (live since 7 June 2026), which runs node release **v3.2.9** (applied at height 4,420,000 on 26 November 2026, governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.2.10 (since 24 November 2026; v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
+The commands below use the **`qorechain-vladi`** mainnet (first launched 7 June 2026; first block of the current chain 29 June 2026), which runs node release **v3.2.10** (applied at height 4,653,500 on 9 December 2026, expedited governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Substitute `--chain-id qorechain-diana` for the testnet, which runs v3.3.0 (since 8 December 2026; v3.2.10 from 24 November, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.4 since 19 October 2026).
 :::
 
 :::caution Every Cosmos-lane transaction needs the hybrid post-quantum cosign
@@ -285,12 +285,12 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Linking a key in v3.2.8: worked example {#link-example-v328}
 
-This section walks through one complete link on the **`qorechain-diana` testnet**, which runs v3.2.10 since 24 November 2026 (the walkthrough dates from v3.2.8, which the testnet ran from 12 November). The mainnet runs v3.2.9 (since 26 November 2026; v3.2.8 from 18 November), but its abstract-account module was switched off when last checked (27 October 2026), so none of this applied there at that check. In short: the key you link has to sign a short text to show it agrees to be linked, a key that can move value needs a spending rule on the account, and when a linked key later spends, a failed spend is reported inside a successful transaction.
+This section walks through one complete link on the **`qorechain-diana` testnet**, which runs v3.3.0 since 8 December 2026 (the walkthrough dates from v3.2.8, which the testnet ran from 12 November). The mainnet runs v3.2.10 (since 9 December 2026), but its abstract-account module was switched off when last checked (11 December 2026), so none of this applied there at that check. In short: the key you link has to sign a short text to show it agrees to be linked, a key that can move value needs a spending rule on the account, and when a linked key later spends, a failed spend is reported inside a successful transaction.
 
 Why it matters: from v3.2.8 the holder of the key takes part in the link, so a key can only be linked by someone who actually holds it, and a key that can move value is always bounded by a limit on the account.
 
 :::note What you can run today
-The link text and the three signing schemes below work with plain `node:crypto` and `@noble` as shown. The published packages (SDK 0.13.0 and wallet-adapter 0.5.0) cannot yet put the proof into `MsgRegisterAuthenticator`: their `registerAuthenticator` and `registerEthAuthenticatorMsg` build the message without the proof field, which the v3.2.8 testnet refuses. A later SDK and wallet-adapter release adds helpers that build the link text, ask the wallet to sign it and attach the proof; until then use the command line (step 3) or the raw message. `qorechaind` here means the Linux node CLI; there is no packaged macOS binary.
+The link text and the three signing schemes below work with plain `node:crypto` and `@noble` as shown. SDK 0.14.0 and wallet-adapter 0.6.0 and later attach the proof to `MsgRegisterAuthenticator`; SDK 0.13.0, wallet-adapter 0.5.0 and earlier releases do not and are refused. `qorechaind` here means the Linux node CLI; there is no packaged macOS binary.
 :::
 
 ### 1. The link text and how each scheme signs it {#link-text}
@@ -485,7 +485,7 @@ qorechaind query abstractaccount account <address>
 qorechaind query abstractaccount accounts --page-limit 10
 ```
 
-On mainnet the account list is empty. The testnet lists a few accounts (four on 27 October 2026), some created before the enabled flag was enforced on every path.
+On mainnet the account list is empty. The testnet lists many accounts (280 on 11 December 2026), some created before the enabled flag was enforced on every path.
 
 ### JSON-RPC
 

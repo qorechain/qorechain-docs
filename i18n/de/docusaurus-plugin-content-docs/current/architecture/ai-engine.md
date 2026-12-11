@@ -21,7 +21,7 @@ Die QCAI-Engine (QoreChain AI) arbeitet über drei Schichten hinweg:
 
 Die Konsensebene wird separat in der [PRISM Consensus Engine](/architecture/prism-consensus-engine) dokumentiert. Diese Seite behandelt die Netzwerk- und Anwendungsebene.
 
-:::note Was in den Live-Netzwerken durchgesetzt wird (geprüft am 23. Oktober 2026, Mainnet und Testnet liefen damals beide mit v3.2.4; das Testnet ist am 27. Oktober 2026 auf v3.2.6, am 6. November 2026 auf v3.2.7 und am 12. November 2026 auf v3.2.8 weitergezogen; das Mainnet am 4. November 2026 auf v3.2.6, am 12. November 2026 auf v3.2.7 am 18. November 2026 auf v3.2.8 und am 26. November 2026 auf v3.2.9; das Testnet ist am 20. November 2026 auf v3.2.9 und am 24. November 2026 auf v3.2.10 weitergezogen)
+:::note Was in den Live-Netzwerken durchgesetzt wird (geprüft am 23. Oktober 2026, Mainnet und Testnet liefen damals beide mit v3.2.4; das Testnet ist am 27. Oktober 2026 auf v3.2.6, am 6. November 2026 auf v3.2.7 und am 12. November 2026 auf v3.2.8 weitergezogen; das Mainnet am 4. November 2026 auf v3.2.6, am 12. November 2026 auf v3.2.7, am 18. November 2026 auf v3.2.8 und am 26. November 2026 auf v3.2.9; das Testnet ist am 20. November 2026 auf v3.2.9 und am 24. November 2026 auf v3.2.10 weitergezogen; das Mainnet ist am 9. Dezember 2026 auf v3.2.10 und das Testnet am 8. Dezember 2026 auf v3.3.0 weitergezogen)
 Zwei Teile von `x/ai` wirken heute auf Transaktionen, sowohl auf der Cosmos-Lane als auch auf der EVM-Lane:
 
 * Ein **Ratenlimit pro Sender**. Das aktuell gültige Limit beträgt **600 Transaktionen pro Minute und Sender** (`max_tx_per_minute`; die EVM-Lane hat ein eigenes optionales Limit, das nicht gesetzt ist, daher gilt derselbe Wert). Die „Minute" wird über ein festes Fenster von Blöcken gezählt, nicht in Echtzeit, weil die Blockhöhe die einzige Uhr ist, die alle Validatoren teilen. Bei einem Sender am Limit werden weitere Transaktionen abgelehnt, bis ältere das Fenster verlassen. Das Limit wird auf der Cosmos-Lane seit v3.2.0 und auf beiden Lanes seit v3.2.2 durchgesetzt.
@@ -177,10 +177,10 @@ Zwei vorkompilierte Verträge stellen EVM-Smart-Contracts On-Chain-KI-Funktionen
 | `aiAnomalyCheck` | `0x0B02` | Gibt ein boolesches Anomalie-Flag und einen Konfidenzscore für eine Transaktion zurück |
 
 :::warning Noch nicht aktiv
-Diese beiden Precompiles sind im Mainnet (`qorechain-vladi`) und im Testnet (`qorechain-diana`) **nicht aktiv** (geprüft am 27. Oktober 2026); ein Aufruf liefert leere Daten. (Drei weitere QoreChain-Precompiles, das PQC-Paar und die PRISM-Parameter, sind nur im Testnet aktiv: Am 4. November 2026 war die Liste `active_static_precompiles` des Mainnets weiterhin leer, und ein Aufruf der Adresse der PRISM-Parameter lieferte leere Daten.) Sie werden erst aktiviert, nachdem sie einen schreibgeschützten Scoring-Pfad mit Festkommaarithmetik erhalten haben. Siehe [EVM-Precompiles: Netzwerkstatus](/developer-guide/evm-precompiles#network-status).
+Diese beiden Precompiles sind im Mainnet (`qorechain-vladi`) und im Testnet (`qorechain-diana`) **nicht aktiv** (geprüft am 27. Oktober 2026); ein Aufruf liefert leere Daten. (Vier weitere QoreChain-Precompiles, die Cross-VM-Bridge, das PQC-Paar und die PRISM-Parameter, sind nur im Testnet aktiv; die Liste `active_static_precompiles` des Mainnets war am 11. Dezember 2026 weiterhin leer.) Sie werden erst aktiviert, nachdem sie einen schreibgeschützten Scoring-Pfad mit Festkommaarithmetik erhalten haben. Siehe [EVM-Precompiles: Netzwerkstatus](/developer-guide/evm-precompiles#network-status).
 :::
 
-**Wichtig**: EVM-Precompiles verwenden **ausschließlich die deterministische heuristische Engine**. Sie rufen niemals das Sidecar auf und stellen so sicher, dass die gesamte EVM-Ausführung vollständig deterministisch und reproduzierbar bleibt. Seit v3.2.3 analysiert der Anomaly-Check-Precompile eine Transaktion, ohne State zu schreiben; die übrige Härtung der Precompiles in dieser Version (die CrossVM-Bridge lehnt `STATICCALL` ab, rechnet ihren verschachtelten Aufruf auf das Gas des aufrufenden Frames an und erreicht nur QoreChain Native-Ziele auf der Allowlist) greift, sobald der CrossVM-Precompile aktiviert wird. Stand 27. Oktober 2026 ist die Liste `active_static_precompiles` im Mainnet leer; im Testnet enthält sie drei Einträge (PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` und PRISM Consensus Params `0x…0C01`), von denen keiner ein KI-Precompile ist.
+**Wichtig**: EVM-Precompiles verwenden **ausschließlich die deterministische heuristische Engine**. Sie rufen niemals das Sidecar auf und stellen so sicher, dass die gesamte EVM-Ausführung vollständig deterministisch und reproduzierbar bleibt. Seit v3.2.3 analysiert der Anomaly-Check-Precompile eine Transaktion, ohne State zu schreiben; die übrige Härtung der Precompiles in dieser Version (die CrossVM-Bridge lehnt `STATICCALL` ab, rechnet ihren verschachtelten Aufruf auf das Gas des aufrufenden Frames an und erreicht nur Ziele auf der Allowlist) greift überall dort, wo der CrossVM-Precompile aktiv ist. Stand 11. Dezember 2026 ist die Liste `active_static_precompiles` im Mainnet leer; im Testnet enthält sie vier Einträge (CrossVM-Bridge `0x…0901`, PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` und PRISM Consensus Params `0x…0C01`), von denen keiner ein KI-Precompile ist.
 
 ## TEE-Attestierung
 
@@ -202,7 +202,7 @@ Das KI-Modul definiert Schnittstellen für die Attestierung einer **Trusted Exec
 3. **Attestierungsbericht erstellen** — Die Enklave erstellt einen Attestierungsbericht, der den Modell-Hash, den Eingabe-Hash und den Ausgabe-Hash bindet.
 4. **Attestierung On-Chain verifizieren** — Validatoren verifizieren die Attestierung On-Chain, bevor sie Inferenzergebnisse akzeptieren.
 
-Die TEE-Attestierung befindet sich derzeit im Stadium der Schnittstellenspezifikation. Die Implementierung ist für eine zukünftige Version geplant.
+Die TEE-Attestierung befindet sich derzeit im Stadium der Schnittstellenspezifikation; sie ist nicht implementiert.
 
 ## Föderiertes Lernen
 
@@ -225,11 +225,11 @@ Pending --> Training --> Aggregating --> Complete
 
 Jede Runde wird mit minimaler/maximaler Teilnehmerzahl, Timeout, Lernrate, Gradient-Clipping-Norm und einem optionalen Rauschmultiplikator für Differential Privacy konfiguriert. Alle Gradienteneinreichungen werden mit PQC-Signaturen (Dilithium-5) signiert.
 
-Das föderierte Lernen befindet sich derzeit im Stadium der Schnittstellenspezifikation. Die Implementierung ist für eine zukünftige Version geplant.
+Das föderierte Lernen befindet sich derzeit im Stadium der Schnittstellenspezifikation; es ist nicht implementiert.
 
 ## Abfragen
 
-`qorechaind query ai config` und `qorechaind query ai stats` (gRPC) sind die Abfragen des Moduls. Das Modul hat derzeit keine REST-Routen: Die `/ai/v1/...`-Routen für Gebührenschätzung, Betrugsuntersuchungen, Netzwerkempfehlungen und Circuit Breaker werden weder im Mainnet noch im Testnet bereitgestellt.
+`qorechaind query ai config` und `qorechaind query ai stats` (gRPC) sind die Abfragen des Moduls. Über REST stellen beide Netzwerke `/qorechain/ai/v1/config`, `/qorechain/ai/v1/stats` und `/qorechain/ai/v1/flagged/{tx_hash}` bereit. Die `/ai/v1/...`-Routen für Gebührenschätzung, Betrugsuntersuchungen, Netzwerkempfehlungen und Circuit Breaker werden weder im Mainnet noch im Testnet bereitgestellt.
 
 ## Verwandte Themen
 

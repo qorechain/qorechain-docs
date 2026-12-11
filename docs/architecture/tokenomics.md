@@ -23,7 +23,7 @@ QoreChain's economic model is centered on the native **QOR** token and has a **f
 | **Bech32 prefix**     | `qor` (accounts: `qor1...`, validators: `qorvaloper...`) |
 
 :::note
-The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), live since 7 June 2026, on release **v3.2.9** since 26 November 2026 (height 4,420,000, governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Signing, addresses, decimals, memos and fees did not change in v3.2.6 or v3.2.7. The **`qorechain-diana`** testnet (EVM chain ID **9800**, release **v3.2.10** since 24 November 2026, after v3.2.9 from 20 November) has its own emission and supply history (testnet supply is far above mainnet's and its emission is already past the cap), so use the mainnet figures. Amounts that move with every block are marked with the date they were read (23 October 2026).
+The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), first launched 7 June 2026 (first block of the current chain: 29 June 2026), on release **v3.2.10** since 9 December 2026 (height 4,653,500, governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Signing, addresses, decimals, memos and fees did not change in v3.2.6 or v3.2.7. The **`qorechain-diana`** testnet (EVM chain ID **9800**, release **v3.3.0** since 8 December 2026) has its own emission and supply history (testnet supply is far above mainnet's and its emission is already past the cap), so use the mainnet figures. Amounts that move with every block are marked with the date they were read (23 October 2026).
 :::
 
 ---
@@ -41,7 +41,7 @@ QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,0
 | --- | --- |
 | Emission mode | `fixed` (since v3.1.94, height 2,122,074 — 26 August 2026) |
 | Emission per epoch | **86,000 QOR** (16,239 QOR until governance proposal 10; the first 86,000 QOR epoch starts at block 3,672,000) |
-| Epoch length | 43,200 blocks (about 37.7 hours at the current ≈3.1 s block time) |
+| Epoch length | 43,200 blocks (about 57.5 hours at a block time of about 4.8 s, measured 11 December 2026) |
 | Cumulative cap (`max_total_emission`) | **590,000,000 QOR** (114,285,714 QOR until proposal 10) |
 | Minted so far (23 October 2026, epoch 86) | 105,420,896.21 QOR (17.87 % of the cap) |
 | Remaining under the cap | 484,579,103.79 QOR (about 5,635 epochs at 86,000 QOR per epoch; the last one is partial) |
@@ -56,7 +56,7 @@ QoreChain does not expose a live staking-return figure; treat any quoted percent
 
 ## x/burn — Multi-Channel Burn Engine
 
-The `x/burn` module defines **12 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet only `gas_fee` (31,626,314.61 QOR as of 23 October 2026) and, since v3.2.2, `failed_tx` (0.1355 QOR) have recorded burns; the others are defined but have recorded none. From v3.2.4 there is a thirteenth source, `staking_tier_penalty`, which records the penalty burned when a time-locked delegation is unlocked early (live on the testnet since 19 October 2026 and on mainnet since 23 October 2026; no early unlock has been recorded on mainnet yet; see [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking)).
+The `x/burn` module defines **14 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet only `gas_fee`, `failed_tx` (since v3.2.2) and `staking_tier_penalty` have recorded burns (read 11 December 2026: about 32,193,998 QOR, 0.57 QOR and 588.05 QOR); the others have recorded none. `staking_tier_penalty` records the penalty burned when a time-locked delegation is unlocked early (since v3.2.4; see [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` was added in v3.2.8 and has recorded burns on the testnet only.
 
 ### Burn Channels
 
@@ -65,7 +65,7 @@ The `x/burn` module defines **12 burn sources** on mainnet today. Every burned t
 | 1  | `gas_fee`          | Transaction fees           | 30% of all gas fees are burned                |
 | 2  | `contract_create`  | Smart contract deployment  | Flat 100 QOR fee burned per contract creation |
 | 3  | `ai_service`       | AI module usage fees       | 50% of AI service fees burned                 |
-| 4  | `bridge_fee`       | Cross-chain bridge fees    | 100% of bridge fees burned                    |
+| 4  | `bridge_fee`       | Cross-chain bridge fees    | 20% of each QCB withdrawal fee burned; no bridge fee has been charged |
 | 5  | `treasury_buyback` | Treasury operations        | Periodic buyback-and-burn from treasury       |
 | 6  | `failed_tx`        | Failed transaction gas     | 10% of gas from failed transactions burned (applied by the chain since v3.2.2) |
 | 7  | `xqore_penalty`    | xQORE early exit penalties | Penalty amounts routed through burn           |
@@ -73,7 +73,9 @@ The `x/burn` module defines **12 burn sources** on mainnet today. Every burned t
 | 9  | `tge`              | Token generation event     | The 80,000,000 QOR TGE burn happened before genesis (genesis supply is 4,420,000,000 QOR); this channel is reserved and records 0 |
 | 10 | `rollup_create`    | Rollup deployment          | 1% of rollup creation stake burned            |
 | 11 | `milestone`        | Transaction-count milestones | Scheduled burns at fixed cumulative transaction counts (none triggered yet) |
-| 12 | `amm`              | AMM                        | Reserved for AMM protocol fees (none recorded) |
+| 12 | `amm`              | AMM                        | Reserved for AMM protocol fees (none recorded on mainnet) |
+| 13 | `staking_tier_penalty` | Early unlock of a time-locked delegation | Penalty burned (since v3.2.4) |
+| 14 | `rollup_slash`     | Rollup submitter bonds     | Burned share of a slashed bond (since v3.2.8) |
 
 The `contract_create`, `ai_service`, `bridge_fee` and `auto_buyback` channels are inactive today: QoreChain Native upload is closed, AI service fees and the bridge are not live.
 
@@ -114,13 +116,15 @@ The split applies to everything in the fee collector, which holds both transacti
 | `gas_burn_rate`        | 0.30                       | Fraction of gas fees burned (30%)        |
 | `contract_create_fee`  | 100,000,000 uqor (100 QOR) | Flat burn fee for contract creation      |
 | `ai_service_burn_rate` | 0.50                       | Fraction of AI service fees burned (50%) |
-| `bridge_burn_rate`     | 1.00                       | Fraction of bridge fees burned (100%)    |
+| `bridge_burn_rate`     | 1.00                       | Legacy bridge fee burn fraction (100%); QCB routes burn 20% of a withdrawal fee |
 | `failed_tx_burn_rate`  | 0.10                       | Fraction of failed TX gas burned (10%)   |
 | `validator_share`      | 0.37                       | Share of the fee collector to validators |
 | `treasury_share`       | 0.20                       | Share to the treasury                    |
 | `staker_share`         | 0.10                       | Share to stakers                         |
 | `light_node_share`     | 0.03                       | Share to light nodes                     |
 | `enabled`              | true                       | Module activation flag                   |
+
+These are the mainnet values. The testnet currently uses different shares; read `/qorechain/burn/v1/params`.
 
 Each burn event is recorded on-chain with its source, amount, block height, and associated transaction hash. Aggregate statistics are queryable per channel and in total.
 
@@ -137,12 +141,12 @@ Two amounts accumulated on mainnet before the v3.2.0 upgrade (25 September 2026,
 
 **Corrected remainder of the stranded share.** At the v3.2.3 upgrade (height 3,662,051, 20 October 2026) the chain recomputed the stranded-share record, which then stood at 3,807,496.785528 QOR (`reserved` in `GET /qorechain/burn/v1/stranded_rewards`, alongside `released`, 6,693,045.921330 QOR). Governance proposal 12 released that remainder, 3,807,496.785528 QOR, to the foundation: it passed (voting ended 21 October 2026 at 20:01 UTC) with all voting bonded stake in favour. The record can be checked at `GET /qorechain/burn/v1/stranded_rewards` and the proposal at `GET /cosmos/gov/v1/proposals/12`.
 
-**The light-node pool now.** From the v3.2.0 upgrade, light-node rewards are paid only from what accrued since the previous distribution run, bounded per node. Since v3.2.3 the bound is **2,000 QOR per node per 30 days** (`max_reward_per_month_per_node`), prorated by block time and the node's uptime; the per-block value (`max_reward_per_block_per_node`, 1,713 uqor) is still reported but no longer the rule. Whatever is not earned stays in the pool's reserve, which only a governance vote can release. After proposal 8 the reserve accrues again: on 27 October 2026 the mainnet pool's `reserved` (in `GET /qorechain/lightnode/v1/reward_pool`) was about 13,380.9 QOR, with 0.06 QOR outstanding and nothing payable; one light node was registered on each network that day. Registration is open and licence-gated (see [Light Node](/light-node/overview#reward-program-status)). A release before the upgrade snapshot, above the recorded amount, or to an invalid destination is refused.
+**The light-node pool now.** From the v3.2.0 upgrade, light-node rewards are paid only from what accrued since the previous distribution run, bounded per node. Since v3.2.3 the bound is **2,000 QOR per node per 30 days** (`max_reward_per_month_per_node`), prorated by block time and the node's uptime; the per-block value (`max_reward_per_block_per_node`, 1,713 uqor) is still reported but no longer the rule. Whatever is not earned stays in the pool's reserve, which only a governance vote can release. After proposal 8 the reserve accrues again: on 27 October 2026 the mainnet pool's `reserved` (in `GET /qorechain/lightnode/v1/reward_pool`) was about 13,380.9 QOR, with 0.06 QOR outstanding and nothing payable; one light node was registered on each network that day. On 11 December 2026 `reserved` was about 10,326 QOR and four light nodes were registered on each network. Registration is open and licence-gated (see [Light Node](/light-node/overview#reward-program-status)). A release before the upgrade snapshot, above the recorded amount, or to an invalid destination is refused.
 
 ## x/xqore — Locked Staking and Governance Amplification {#x-xqore}
 
 :::warning Not live yet
-The xQORE module's accounting exists and it is enabled in genesis, but it is **not usable yet** on mainnet (`qorechain-vladi`) or testnet (`qorechain-diana`). The node has no transaction, query, CLI or RPC entry point for it, so `tx xqore lock` / `unlock`, `query xqore ...`, the xQORE REST routes and `qor_getXQOREPosition` do not work, and nobody holds xQORE. It is planned for a future chain release, which will also change how exit penalties are redistributed so that unlocking stays cheap however many holders there are. The release will be named here when it ships.
+The xQORE module's accounting exists and it is enabled in genesis, but it is **not usable yet** on mainnet (`qorechain-vladi`) or testnet (`qorechain-diana`). There is no lock or unlock transaction, so nobody holds xQORE. Read-only queries exist and return zero (`/qorechain/xqore/v1/params`, `/totals` and `/position/{address}`; the testnet also serves `qor_getXQOREPosition`). Lock and unlock are not implemented.
 :::
 
 The `x/xqore` module introduces **xQORE**, a non-transferable locked-staking derivative. Users lock QOR to mint xQORE at a 1:1 ratio. xQORE holders receive amplified governance power and a share of redistributed exit penalties.
@@ -191,7 +195,7 @@ The `x/inflation` module mints the per-epoch emission (86,000 QOR since proposal
 
 ### Epoch Mechanics
 
-* **Epoch length**: 43,200 blocks (about 37.7 hours at ≈3.1 s per block).
+* **Epoch length**: 43,200 blocks (about 57.5 hours at about 4.8 s per block).
 * At each epoch boundary the module mints the epoch emission (or the remainder up to the cap), updates the epoch record and stops minting once `total_minted` reaches the cap.
 * Since v3.2.3 the emission year is derived from the epoch length rather than a fixed block count.
 
@@ -211,7 +215,7 @@ Read live on 23 October 2026 from `GET /qorechain/inflation/v1/params`:
 The module's parameters and epoch record are exposed over REST on mainnet since v3.2.3 (`/qorechain/inflation/v1/params` and `/qorechain/inflation/v1/epoch_info`); they can also be read from chain state with the RPC `abci_query` raw store interface (store `inflation`, keys `inflation/params` and `inflation/epoch`).
 
 :::note v3.2.4 and the testnet's emission
-The `qorechain-diana` testnet is tuned for testing and differs from mainnet (read 27 October 2026): it is in `target_apy` mode with `target_apy_bps` `1667`, `fixed_epoch_emission` is still 16,239 QOR, and `max_total_emission` is 3,950,390,341,362,112,750 uqor, which equals the amount already minted there (`remaining_emission` is `0` at `/qorechain/inflation/v1/epoch_info`), so the testnet mints nothing more. Mainnet uses the values above. The v3.2.4 release adds the third emission mode, `target_apy`, with a `target_apy_bps` parameter: on the testnet since 19 October 2026 and on mainnet since 23 October 2026 (governance proposal 13). On mainnet the parameter is `0` and does not drive emission. Switching mainnet to that mode is a separate governance vote and has not been proposed; until one passes, mainnet stays in `fixed` mode at 86,000 QOR per epoch.
+The `qorechain-diana` testnet is tuned for testing and differs from mainnet (read 27 October 2026): it is in `target_apy` mode with `target_apy_bps` `1667` (`2000` on 11 December 2026), `fixed_epoch_emission` is still 16,239 QOR, and `max_total_emission` is 3,950,390,341,362,112,750 uqor, which equals the amount already minted there (`remaining_emission` is `0` at `/qorechain/inflation/v1/epoch_info`), so the testnet mints nothing more. Mainnet uses the values above. The v3.2.4 release adds the third emission mode, `target_apy`, with a `target_apy_bps` parameter: on the testnet since 19 October 2026 and on mainnet since 23 October 2026 (governance proposal 13). On mainnet the parameter is `0` and does not drive emission. Switching mainnet to that mode is a separate governance vote and has not been proposed; until one passes, mainnet stays in `fixed` mode at 86,000 QOR per epoch.
 :::
 
 ---

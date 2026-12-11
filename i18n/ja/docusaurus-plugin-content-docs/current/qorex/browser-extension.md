@@ -67,7 +67,7 @@ QoreX の **ブラウザ拡張機能** は、デスクトップ向けの QoreCha
 
 0.2.6 以降、拡張機能には次の機能も追加されました: [1つのパスワードで複数のウォレット](#wallets)、[手動で追加するイーサリアム形式のアカウント](#coin60)、[受け取って再ステーク](#stake)、**アンステーク処理中**の一覧、[コントラクトによるトークンの追加](#custom-tokens)、[任意のネットワークでの受け取り](#receive)、[取り消し可能な接続済みサイト](#connected-sites)、[EVM アクセスウィンドウ](#evm-window)、[dApp 向けの `signAndBroadcast`](#sign-and-broadcast)、そしてすべてのメッセージ・手数料・有効期限を表示する承認画面。
 
-**権限に関する要求内容は 0.1.3 以降変更されていません。** [QoreX が要求する権限とその理由](#permissions)を参照してください。
+<strong>0.4.5 以降、Chrome 版と Firefox 版のビルドは `nativeMessaging` も宣言します。</strong>[QoreX が要求する権限とその理由](#permissions)を参照してください。
 
 :::note
 Safari では、承認はポップアップウィンドウではなくブラウザタブで開きます。拡張機能は同じコードベースから、Apple の Safari web-extension ラッパーでパッケージ化されています。開発者モードの **AI エージェント**ツールは Safari では利用できません。

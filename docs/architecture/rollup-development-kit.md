@@ -10,7 +10,7 @@ sidebar_position: 12
 The `x/rdk` module provides a comprehensive Rollup Development Kit (RDK) that allows developers to deploy application-specific rollups on QoreChain. It supports four settlement paradigms, multiple sequencer modes, pluggable data availability backends, and AI-assisted configuration optimization.
 
 :::caution Early-stage capability
-The module is deployed on mainnet (chain version **v3.2.9** since 26 November 2026) and testnet (**v3.2.10** since 24 November 2026, after v3.2.9 from 20 November), but **no rollup has been created on either network yet** (checked 30 October 2026 on both and again on mainnet on 4 November 2026: `GET /qorechain/rdk/v1/rollups` returns an empty list). Several capabilities described below are not usable end to end today; the status is stated where each is described. For the developer-facing how-to, see [Rollups Overview](/rollups/overview).
+The module is deployed on mainnet (chain version **v3.2.10** since 9 December 2026) and testnet (**v3.3.0** since 8 December 2026). **No rollup exists on mainnet** (checked 11 December 2026). The testnet has rollups; `GET /qorechain/rdk/v1/rollups` lists them. Several capabilities described below are not usable end to end today; the status is stated where each is described. For the developer-facing how-to, see [Rollups Overview](/rollups/overview).
 :::
 
 ---
@@ -23,8 +23,8 @@ QoreChain RDK supports four distinct settlement modes — **optimistic**, **zk**
 
 Optimistic rollups assume transactions are valid by default and rely on fraud proofs for dispute resolution.
 
-* **Proof system**: Interactive fraud proofs
-* **Challenge window**: 604,800 seconds (default, 7 days). **Before v3.2.4:** the chain converts this to blocks at a fixed 6 seconds per block, **100,800 blocks**, so the real elapsed time depends on actual block time (about 3.7 days at mainnet's current ≈3.1 s blocks); plan in blocks, not days. **From v3.2.4:** for a batch submitted from the upgrade height on, the window is measured in seconds of block time (a full 7 days). A batch submitted earlier keeps the block-count rule. The testnet applied v3.2.4 at height 8,337,253 (19 October 2026); mainnet applied it at height 3,742,566 (23 October 2026, governance proposal 13). The testnet's configured default is shorter, 3,600 seconds (1 hour), so a testnet rollup finalises faster than the 7 days described here.
+* **Proof system**: Fraud proofs, decided on chain by re-executing the batch (`qledger-v1`, required for new optimistic rollups since v3.2.8; see [Rollups in v3.2.8](/rollups/rdk-v328#qledger-v1))
+* **Challenge window**: 604,800 seconds (default, 7 days). **Before v3.2.4:** the chain converts this to blocks at a fixed 6 seconds per block, **100,800 blocks**, so the real elapsed time depends on actual block time (about 5.6 days at mainnet's block time of about 4.8 s); plan in blocks, not days. **From v3.2.4:** for a batch submitted from the upgrade height on, the window is measured in seconds of block time (a full 7 days). A batch submitted earlier keeps the block-count rule. The testnet applied v3.2.4 at height 8,337,253 (19 October 2026); mainnet applied it at height 3,742,566 (23 October 2026, governance proposal 13). The testnet's configured default is shorter, 3,600 seconds (1 hour), so a testnet rollup finalises faster than the 7 days described here.
 * **Challenge bond**: 1,000 QOR (1,000,000,000 uqor) — required to submit a fraud proof challenge (`nft` and `custom` presets; the `defi`, `gaming` and `enterprise` presets set no bond because they have no challenge window)
 * **Finality**: Delayed until the challenge window expires with no valid challenge
 * **Auto-finalization**: The `EndBlocker` automatically finalizes batches once the challenge window has passed without dispute. A challenged batch is never auto-finalised: it must be resolved first, by any account (from v3.2.5, on mainnet since 29 October 2026 and on the testnet since 26 October; before v3.2.5 only the rollup creator could) (see [Deploying a Rollup](/rollups/deploying-a-rollup#challenge-a-batch-optimistic-rollups)).
@@ -40,11 +40,11 @@ Submitted → [fraud proof submitted] → Challenged → Rejected
 
 ZK rollups provide cryptographic validity proofs that guarantee state transition correctness.
 
-* **Proof system**: SNARK (Groth16 over BLS12-381) or STARK (transparent, no trusted setup)
+* **Proof system**: SNARK (Groth16 over BLS12-381). STARK settlement is refused on both networks since v3.2.8
 * **Finality**: Instant on proof verification — no challenge window required
 * **Max proof size**: 1 MB (1,048,576 bytes)
 * **Recursion depth**: Configurable proof aggregation depth (default: 1)
-* **Maturity**: SNARK batches are verified on-chain (Groth16 over BLS12-381) against a verifying key stored with the rollup. **ZK settlement has not been run end to end on either network:** until v3.2.6 the chain had no way to register a verification key for a rollup, so every ZK batch was refused after its fee was paid. Release v3.2.7 (testnet since 6 November 2026, mainnet since 12 November 2026) adds the registration messages `MsgSetVerificationKey` and, later, `MsgUpdateVerificationKey`, and a ZK batch for a rollup without a key is refused before the fee is paid. The protocol feature `rdk-zk-verification-key` is enabled on the testnet (checked 7 November 2026) and is among the switches that turned on at mainnet height 4,164,600 (12 November 2026). No rollup exists on either network yet, so no key registration or ZK batch has been run end to end for this page, and `@qorechain/rdk` 0.8.0 has no builder for the key messages (it only reads `hasVerificationKey`). STARK verification is experimental: it is opt-in and checks a demonstration circuit, not your rollup's own state transition. Treat ZK settlement as not production-ready.
+* **Maturity**: SNARK batches are verified on chain against the rollup's verification key (registered with `MsgSetVerificationKey`, since v3.2.7; `@qorechain/rdk` 0.9.1 has the builder). They have been finalized on the testnet; no ZK rollup exists on mainnet. STARK settlement is refused on both networks since v3.2.8, because the chain verifies only a demonstration STARK statement. Treat ZK settlement as not production ready.
 
 **Batch lifecycle**:
 
@@ -84,11 +84,11 @@ Sovereign rollups operate with independent consensus and self-sequence their tra
 | Settlement Mode | Fraud Proofs |     SNARK |     STARK |     None |
 | --------------- | -----------: | --------: | --------: | -------: |
 | **Optimistic**  |     Required |        -- |        -- |       -- |
-| **ZK**          |           -- | Supported | Supported |       -- |
+| **ZK**          |           -- | Supported |   Refused |       -- |
 | **Based**       |           -- |        -- |        -- | Required |
 | **Sovereign**   |           -- |        -- |        -- | Required |
 
-STARK verification is experimental and ZK settlement is not production-ready; see the [ZK Settlement](#zk-zero-knowledge-settlement) maturity note above.
+STARK settlement is refused on both networks since v3.2.8 and ZK settlement is not production ready; see the [ZK Settlement](#zk-zero-knowledge-settlement) maturity note above.
 
 ---
 
@@ -100,7 +100,7 @@ The RDK ships **five preset profiles** that provide turnkey rollup configuration
 | ---------------- | ------------------------ | --------- | --------------- | ------------ | ------- | --------------- |
 | **`defi`**       | zk (SNARK)               | dedicated | native          | EIP-1559     | EVM     | Trading, lending, and AMM-style applications |
 | **`gaming`**     | based                    | based     | native          | flat         | custom  | High-throughput, low-latency game state and in-game economies |
-| **`nft`**        | optimistic (fraud)       | dedicated | native (Celestia DA planned) | standard | QoreChain Native | NFT minting, marketplaces, and digital collectibles |
+| **`nft`**        | optimistic (fraud)       | dedicated | native (Celestia DA not implemented) | standard | QoreChain Native | NFT minting, marketplaces, and digital collectibles |
 | **`enterprise`** | based                    | based     | native          | subsidized   | EVM     | Permissioned and consortium deployments with sponsored fees |
 | **`custom`**     | fully parameterized      | fully parameterized | fully parameterized | fully parameterized | fully parameterized | Every field is user-defined |
 
@@ -113,7 +113,7 @@ The `custom` profile leaves every field for you to set. The exact values bundled
 The sequencer determines who orders transactions within a rollup block.
 
 :::note What is enforced today
-On-chain, a batch may be submitted only by the rollup's configured sequencer address or, when none is set (every preset), by its creator. The `shared` and `based` modes are recorded in the rollup configuration, but QoreChain does not yet admit a shared sequencer roster or L1 proposers as batch submitters; those modes describe the intended design.
+A batch is submitted by the rollup's sequencer (or, when none is set, its creator). Since v3.2.8 a based rollup with a SNARK key accepts batches from any account, and a `qledger-v1` optimistic rollup from any account with a submitter bond (see [Based sequencing](/rollups/rdk-v328#based-sequencing)). The `shared` mode is recorded in the rollup configuration, but QoreChain does not admit a shared sequencer roster; it describes the intended design.
 :::
 
 ### Dedicated Sequencer
@@ -137,7 +137,7 @@ A set of sequencers collectively order transactions.
 
 QoreChain L1 proposers sequence rollup transactions.
 
-* **Status**: a label today — L1 proposers are not admitted as batch submitters yet (see the note above)
+* **Status**: live since v3.2.8. The chain orders a rollup's transactions by their inclusion, and each batch consumes that inbox in order (see the note above)
 * **Inclusion delay**: Configurable blocks before forced inclusion (default: 10)
 * **Priority fee share**: Configurable percentage of priority fees paid to L1 proposers
 * **Trust**: Inherits QoreChain's validator set security and censorship resistance
@@ -151,14 +151,14 @@ QoreChain L1 proposers sequence rollup transactions.
 
 On-chain KV-store blob storage within QoreChain itself.
 
-:::caution No public way to post a blob yet
-The module defines blob storage, retention and pruning, but there is no transaction message for posting a blob in the current releases. A batch that names a data hash on a `native` or `both` rollup is refused because no matching blob can be stored. See [Data Availability](/rollups/data-availability). On native data availability a batch must therefore leave `data_hash` empty; the RDK client (0.8.0) does so, and the chain refuses a batch that claims one.
+:::note Posting data
+Since v3.2.8 data is posted with `MsgPostRollupData` (`tx rdk post-data`). The chain keeps a SHA-256 commitment in the rollup's inbox, and the data stays in the transaction. Posting is limited per message and per block and charged per byte. See [Data Availability](/rollups/data-availability) and [Rollups in v3.2.8](/rollups/rdk-v328#posting-data).
 :::
 
 | Parameter            | Value                                                                                               |
 | -------------------- | --------------------------------------------------------------------------------------------------- |
 | **Max blob size**    | 2 MB (2,097,152 bytes)                                                                              |
-| **Retention period** | 432,000 blocks (about 16 days at mainnet's current ≈3.1 s blocks; the figure moves with block time) |
+| **Retention period** | 432,000 blocks (about 24 days at mainnet's block time of about 4.8 s; the figure moves with block time) |
 | **Auto-pruning**     | Expired blobs are pruned in the `EndBlocker` — data is removed but commitment metadata is retained  |
 | **Commitment**       | SHAKE-256 (32-byte) hash of the blob data                                                           |
 
@@ -168,7 +168,7 @@ IBC-based data availability using Celestia's dedicated DA layer.
 
 * **Status**: Stubbed in the current release — returns an error if selected as the sole backend
 * **Namespace support**: Rollup-specific namespaces are supported in the blob schema
-* **Planned**: Full IBC integration with Celestia's blob submission and verification
+* **Not implemented**: IBC integration with Celestia's blob submission and verification
 
 ### Both (Redundant)
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Batch accepted as canonical                       |
 | **Rejected**   | Batch invalidated by successful challenge         |
 
-RDK 0.6.1 and later behaviour (0.8.0 is current): for an optimistic rollup the client builds a batch whose state root is the chain's canonical transition root (`batchTransitionRoot` in the RDK), not a free-form value of your own.
+RDK 0.6.1 and later behaviour (0.9.1 is current): for an optimistic rollup the client builds a batch whose state root is the chain's canonical transition root (`batchTransitionRoot` in the RDK), not a free-form value of your own.
 
 ### Auto-Finalization Rules
 
@@ -241,6 +241,11 @@ Auto-finalization is executed in the `EndBlocker` for optimistic and based rollu
 | `max_da_blob_size`          |           2,097,152 bytes (2 MB) | Maximum data availability blob size              |
 | `blob_retention_blocks`     |                   432,000 blocks | Blocks before DA blobs are pruned                |
 | `max_batches_per_block`     |                               10 | Maximum settlement batches processed per block   |
+| `max_posted_data_bytes`     |                    131,072 bytes | Maximum data in one post (v3.2.8)                |
+| `max_posted_data_bytes_per_block` |              524,288 bytes | Posted data per block, all rollups (v3.2.8)      |
+| `posted_data_fee_per_byte`  |                          10 uqor | Fee per posted byte (v3.2.8)                     |
+| `posted_data_retention_blocks` |                648,000 blocks | Retention of posted data commitments (v3.2.8)    |
+| `min_submitter_bond`        |  1,000,000,000 uqor (1,000 QOR)  | Submitter bond on a `qledger-v1` rollup (v3.2.8) |
 
 ---
 
@@ -250,7 +255,7 @@ The RDK module integrates with `x/multilayer` for cross-layer state management:
 
 ### Layer Registration {#layer-registration}
 
-When a rollup is created, the module registers a layer for it through `RegisterSidechain`, so on-chain the layer type is **`sidechain`**, it starts in the `proposed` status, it counts against the multilayer sidechain limit (`max_sidechains`, default **10**) and it locks the creator's `min_sidechain_stake` (1,000 QOR). The registration includes:
+When a rollup is created, the module registers a layer for it through `RegisterSidechain`, so on-chain the layer type is **`sidechain`**, it starts in the `proposed` status, it counts against the multilayer sidechain limit (`max_sidechains`, **10** on mainnet and **64** on testnet) and it locks the creator's `min_sidechain_stake` (1,000 QOR). The registration includes:
 
 * Layer ID (matches rollup ID)
 * Target block time and max transactions per block
@@ -264,7 +269,7 @@ Registration is **non-fatal**: if it fails (insufficient balance or limit reache
 A settlement batch can be anchored to `x/multilayer`, which records the layer ID, layer height (the batch index), state root, validator-set hash and transaction count under a post-quantum signature by the rollup creator.
 
 * **Since v3.2.2 (live on mainnet and testnet):** `MsgSubmitBatch` has two optional fields. `anchor_signature` is the creator's ML-DSA-87 signature over the **v2 anchor sign bytes** of the batch (see [Reading Anchors](/architecture/multilayer-architecture#reading-anchors)); when it is present the batch is anchored in `x/multilayer` in the **same transaction**, and a refused anchor refuses the batch. `validator_set_hash` is the rollup's validator-set commitment carried in the anchor and covered by the signature. On the CLI: `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id> --tx-count <n>` prints the bytes to sign (`<layer-id>` is the rollup's layer id, which equals the rollup id for rollups created through the RDK), and `tx rdk submit-batch ... --anchor-signature <hex> --validator-set-hash <hex>` submits them.
-* **Without the signature** the batch settles unanchored, exactly as before. A client that does not send the field produces unanchored batches, so check that the toolkit you use supports it: the TypeScript `@qorechain/rdk` 0.6.0 signs the anchor when its client signs hybrid and is the rollup's creator (and otherwise submits unanchored), while the Python, Go, Rust and Java clients (which sign hybrid from 0.8.0) do not build the field (checked for Python). No rollup, layer or anchor exists on either network yet, so no anchor has been written and that path is untested live.
+* **Without the signature** the batch settles unanchored, exactly as before. A client that does not send the field produces unanchored batches, so check that the toolkit you use supports it: the TypeScript `@qorechain/rdk` 0.6.0 signs the anchor when its client signs hybrid and is the rollup's creator (and otherwise submits unanchored), while the Python, Go, Rust and Java clients (which sign hybrid from 0.8.0) do not build the field (checked for Python). No rollup, layer or anchor exists on mainnet (checked 11 December 2026); the testnet has them, but this path was not tested for this page.
 
 See [Settlement Receipts](/rollups/settlement-receipts) for what an anchor does and does not prove.
 

@@ -12,7 +12,7 @@ El carril SVM es la parte de QoreChain compatible con Solana: despliegas program
 Esta página explica cómo leer el estado del carril, cómo funcionan los programas, las cuentas y la renta, cómo registra una clave poscuántica una cartera SVM, qué significan los límites de custodia y qué ejemplos pueden ejecutarse hoy.
 
 :::note Primero la testnet, y el carril está abierto allí desde la propuesta 37
-v3.2.8 llegó a la testnet **`qorechain-diana`** el 12 de noviembre de 2026 y a la mainnet **`qorechain-vladi`** el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000). Hoy la testnet ejecuta v3.2.10 y la mainnet v3.2.9. **El carril está desactivado en la mainnet** (`GET /qorechain/svm/v1/params` allí mostraba `enabled` `false`, comprobado el 29 de noviembre de 2026). La actualización cerró el carril en la testnet (las escrituras SVM fallaban, `MsgRegisterSVMPQCKey` se rechazaba). **La propuesta de gobernanza 37 se aprobó y lo abrió en `qorechain-diana`**: puso `enabled: true`, dejó los demás parámetros como estaban y levantó la pausa del disyuntor (circuit breaker) sobre `MsgExecuteProgram` y sobre las llamadas entre VM. Al comprobarlo el 12 de noviembre de 2026 tras la votación, `GET /qorechain/svm/v1/params` mostraba `enabled: true` y la lista del disyuntor contenía solo `/cosmwasm.wasm.v1.MsgStoreCode`. Lee siempre el estado en vivo primero (sección siguiente) y no lo des por supuesto.
+v3.2.8 llegó a la testnet **`qorechain-diana`** el 12 de noviembre de 2026 y a la mainnet **`qorechain-vladi`** el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000). Hoy la testnet ejecuta v3.3.0 y la mainnet v3.2.10. **El carril está desactivado en la mainnet** (`GET /qorechain/svm/v1/params` allí mostraba `enabled` `false`, comprobado el 29 de noviembre de 2026). La actualización cerró el carril en la testnet (las escrituras SVM fallaban, `MsgRegisterSVMPQCKey` se rechazaba). **La propuesta de gobernanza 37 se aprobó y lo abrió en `qorechain-diana`**: puso `enabled: true`, dejó los demás parámetros como estaban y levantó la pausa del disyuntor (circuit breaker) sobre `MsgExecuteProgram` y sobre las llamadas entre VM. Al comprobarlo el 12 de noviembre de 2026 tras la votación, `GET /qorechain/svm/v1/params` mostraba `enabled: true` y la lista del disyuntor contenía solo `/cosmwasm.wasm.v1.MsgStoreCode`. Lee siempre el estado en vivo primero (sección siguiente) y no lo des por supuesto.
 :::
 
 ## Por qué importa {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-Un ayudante tipado para estos parámetros (y un constructor seguro para una propuesta de parámetros) forma parte del borrador del SDK para v3.2.8, que todavía no está publicado. Una versión posterior del SDK lo añadirá; hasta entonces usa la línea de comandos o la ruta REST.
+El SDK 0.15.0 incluye ayudantes para estos parámetros y para una propuesta de parámetros: `fetchSvmUpdateParams` y `validateSvmUpdateParams` en TypeScript.
 
 ### Identidad del clúster {#cluster-info}
 
@@ -213,7 +213,7 @@ El compositor de Python es `msg.svm.register_svm_pqc_key(sender=, ...)` y el de 
 
 ## Límites de custodia {#custody}
 
-Cada lamport que tiene un programa, una dirección derivada de programa o una cuenta de datos está respaldado por uqor que el módulo SVM guarda en un único fondo, llamado custodia. Tres parámetros gobernados lo acotan. Los tres están en uqor; 1 QOR son 1,000,000 uqor. La gobernanza los cambia con una propuesta de parámetros, y una propuesta debe enviar los doce campos porque sustituye el conjunto en su totalidad.
+Cada lamport que tiene un programa, una dirección derivada de programa o una cuenta de datos está respaldado por uqor que el módulo SVM guarda en un único fondo, llamado custodia. Tres parámetros gobernados lo acotan. Los tres están en uqor; 1 QOR son 1,000,000 uqor. La gobernanza los cambia con una propuesta de parámetros, y una propuesta debe enviar todos los campos que muestra la respuesta de params en vivo (doce en la mainnet, más en la testnet desde v3.3.0) porque sustituye el conjunto en su totalidad.
 
 | Parámetro | Valor en vivo | En términos sencillos |
 | --------- | ------------- | --------------------- |
@@ -272,7 +272,7 @@ No ejecutado (UNTESTED): despliegue de programa, ejecución de programa y creaci
 
 ## Mainnet {#mainnet}
 
-La mainnet ejecuta v3.2.9 (desde el 26 de noviembre de 2026) con el carril SVM desactivado, y su endpoint SVM público es de solo lectura. No construyas contra el carril en la mainnet; planifica solo contra la testnet.
+La mainnet ejecuta v3.2.10 (desde el 9 de diciembre de 2026) con el carril SVM desactivado, y su endpoint SVM público es de solo lectura. No construyas contra el carril en la mainnet; planifica solo contra la testnet.
 
 ## Véase también {#see-also}
 

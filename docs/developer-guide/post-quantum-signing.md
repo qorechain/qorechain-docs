@@ -75,7 +75,7 @@ Every account registers its ML-DSA-87 public key **once, explicitly**. There is 
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-Set `--gas` explicitly: the 2,592-byte public key can exceed the default 200,000 gas (mainnet registrations have used roughly 220,000 to 310,000; a registration with a proof of possession carries one more 4,627-byte signature, about 46,000 gas more), and the fee must be at least gas × 0.1 uqor, so `--gas 600000` needs `--fees 60000uqor` or more. The legacy form `qorechaind tx pqc register-key <pubkey-hex> hybrid` is equivalent for Dilithium-5. From then on, build each Cosmos-lane transaction with `--generate-only` and sign it with `qorechaind tx pqc cosign`. The key file is the account's post-quantum signing key: anyone who can read it can co-sign for the account together with the classical key, so back it up like the mnemonic (it can be re-derived from the mnemonic, see below).
+Set `--gas` explicitly: the 2,592-byte public key can exceed the default 200,000 gas (mainnet registrations have used roughly 220,000 to 310,000; a registration with a proof of possession carries one more 4,627-byte signature, about 46,000 gas more), and the fee must be at least gas × 0.1 uqor, so `--gas 600000` needs `--fees 60000uqor` or more. The legacy command `qorechaind tx pqc register-key` cannot carry a proof of possession, so the testnet refuses it for a first registration; use `register-key-v2` with `--pqc-key` on both networks (it works from v3.2.3). Accounts that are already registered do nothing. From then on, build each Cosmos-lane transaction with `--generate-only` and sign it with `qorechaind tx pqc cosign`. The key file is the account's post-quantum signing key: anyone who can read it can co-sign for the account together with the classical key, so back it up like the mnemonic (it can be re-derived from the mnemonic, see below).
 
 A registered key is also the first of two requirements for sending EVM transactions; the second is an open [EVM authorisation window](/developer-guide/evm-development#evm-window).
 
@@ -97,15 +97,15 @@ Since the v3.2.3 upgrade (applied on mainnet at height 3,662,051 on 20 October 2
 | A key that gives no post-quantum protection (a degenerate key that nobody needs a secret for) is refused, on registration, rotation and migration alike | code 230 |
 | A key the account has used before cannot be registered again or rotated back to (the account remembers retired keys) | code 232 |
 | The classical key in the registration must be the signer's own compressed secp256k1 key (since v3.2.2) | code 45 |
-| An optional proof of possession, if present, must verify | code 231 |
+| A proof of possession, if present, must verify (the testnet also requires one for a first registration) | code 231 |
 | An account that already holds a key must hybrid-sign any further key message (register, migrate); only the repair of a record that holds no usable key may be classical | code 234 |
 | Deprecating or disabling an algorithm cannot leave the chain without an active signature algorithm | code 233 |
 
 Further, since v3.2.3, none of the key messages (`MsgRegisterPQCKey`, `MsgRegisterPQCKeyV2`, `MsgRotatePQCKey`, `MsgMigratePQCKey`) can be sent on an account's behalf through `authz`; a transaction can carry at most **one** hybrid signature extension; and an account that has **no** registered key can no longer attach a hybrid extension that has nothing to verify against (only a registration may pass, exactly as with no extension at all).
 
-### Proof of possession (optional) {#proof-of-possession}
+### Proof of possession {#proof-of-possession}
 
-A registration may also prove that the registrant holds the new key's secret. The key signs `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (the algorithm id is `1` for ML-DSA-87; the public key is lower-case hex) and the signature goes in the `proof_of_possession` field of `MsgRegisterPQCKeyV2`. With the CLI, `register-key-v2 ... --pqc-key <name>` builds and attaches it. With the TypeScript SDK 0.9.0, `ensurePqcRegistered` attaches the proof by itself once the network has applied v3.2.3 (and `signProofOfPossession` / `verifyProofOfPossession` build and check one by hand); `@qorechain/chain-bridge` 0.2.3 does the same when given `cosmosRest`. `@qorechain/wallet-adapter` (0.4.0) and SDK releases before 0.9.0 do not attach one, so a registration made through them carries none, which the chain still accepts. The chain verifies the proof **when it is present** and refuses the registration if it does not verify (code 231); a registration without a proof is still accepted on mainnet. Because the message names the chain, the algorithm, the account and the key, a proof made for one of them proves nothing for another.
+A registration can prove that the registrant holds the new key's secret. The key signs `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (the algorithm id is `1` for ML-DSA-87; the public key is lower-case hex) and the signature goes in the `proof_of_possession` field of `MsgRegisterPQCKeyV2`. With the CLI, `register-key-v2 ... --pqc-key <name>` builds and attaches it. With the TypeScript SDK 0.9.0 and later, `ensurePqcRegistered` attaches the proof by itself once the network has applied v3.2.3 (and `signProofOfPossession` / `verifyProofOfPossession` build and check one by hand); `@qorechain/chain-bridge` 0.2.3 does the same when given `cosmosRest`. `@qorechain/wallet-adapter` (0.6.1) and SDK releases before 0.9.0 do not attach one, so a registration made through them carries none unless you add it. The chain verifies the proof **when it is present** and refuses the registration if it does not verify (code 231); on mainnet a registration without a proof is accepted, while the testnet refuses a first registration without one (code 231, no fee). Because the message names the chain, the algorithm, the account and the key, a proof made for one of them proves nothing for another.
 
 **Possession flag and bridge validators (v3.2.4).** The account record reports whether the account's current key was proven: `possession_proven`, in `GET /qorechain/pqc/v1/account/{address}`. It is `true` when the key was registered with a verified proof of possession, or installed by a rotation (the new key signs the rotation, which proves it); it stays `false` for an account that registered without a proof. The flag changes nothing about who may send or receive. Registering a **bridge validator** additionally requires a proof of possession of the validator's post-quantum key (`proof_of_possession` on the registration; the key signs `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>`, with the CLI `--pqc-key`), and no two bridge validators may register the same key. The cross-chain bridge itself is not in production. Both changes are live on the testnet since 19 October 2026 and on mainnet since 23 October 2026 (v3.2.4, applied at height 3,742,566 by governance proposal 13).
 
@@ -120,7 +120,7 @@ A registration may also prove that the registrant holds the new key's secret. Th
 | 60, 61 | EIP-7702 delegation: no post-quantum consent for this delegation / invalid delegation request |
 | 62, 63 | A delegated account has no window covering the action / an Ethereum transaction executes only on the EVM lane |
 | 230 | Weak key or `classical_only` registration |
-| 231 | Proof of possession does not verify |
+| 231 | Proof of possession does not verify (on the testnet, also a first registration without one) |
 | 232 | Key was used by this account before |
 | 233 | No active signature algorithm would remain |
 | 234 | Key maintenance from a keyed account needs the hybrid signature |
@@ -278,7 +278,7 @@ The classical secp256k1 signature is computed over the standard sign bytes (whic
 There are three ways to produce this hybrid signature:
 
 * **The CLI** — `qorechaind tx pqc cosign` attaches the Dilithium-5 cosignature to a transaction and broadcasts it (after `qorechaind tx pqc gen-key`, and registering the key). It is part of the release binary only. See [Transaction Commands](/cli-reference/transaction-commands).
-* **The QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (pass `rest` so the sign-bytes form is resolved) do the equivalent in TypeScript, Python, Go, Rust and Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 and later; 0.13.0 is the current release) signs every transaction hybrid. Register your key first (see above). See [SDK Accounts & PQC signing](/sdk/concepts/accounts-pqc).
+* **The QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (pass `rest` so the sign-bytes form is resolved) do the equivalent in TypeScript, Python, Go, Rust and Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 and later; 0.15.0 is the current release) signs every transaction hybrid. Register your key first (see above). See [SDK Accounts & PQC signing](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` directly** — use `hybridSignBytes` to frame the sign bytes and `mldsa.sign` to produce the Dilithium-5 signature, when you are building tooling outside the SDK in one of the six supported languages.
 
 ## Optimizing on-chain footprint

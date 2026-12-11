@@ -12,7 +12,7 @@ La lane SVM è la parte di QoreChain compatibile con Solana: si distribuiscono p
 Questa pagina spiega come leggere lo stato della lane, come funzionano programmi, account e rent, come un wallet SVM registra una chiave post-quantistica, cosa significano i limiti di custodia e quali esempi si possono eseguire oggi.
 
 :::note Prima la testnet, e la lane è aperta lì dalla proposta 37
-La v3.2.8 è arrivata sulla testnet **`qorechain-diana`** il 12 novembre 2026 e sulla mainnet **`qorechain-vladi`** il 18 novembre 2026 (proposta di governance 17, altezza 4.273.000). Oggi la testnet esegue la v3.2.10 e la mainnet la v3.2.9. **La lane è spenta sulla mainnet** (`GET /qorechain/svm/v1/params` lì mostrava `enabled` `false`, verificato il 29 novembre 2026). L'upgrade ha chiuso la lane sulla testnet (le scritture SVM fallivano, `MsgRegisterSVMPQCKey` veniva rifiutato). **La proposta di governance 37 è passata e l'ha aperta su `qorechain-diana`**: ha impostato `enabled: true`, ha lasciato invariati gli altri parametri e ha tolto la pausa del circuit breaker su `MsgExecuteProgram` e sulle chiamate cross-VM. Al controllo del 12 novembre 2026 dopo il voto, `GET /qorechain/svm/v1/params` mostrava `enabled: true` e l'elenco del circuit breaker conteneva solo `/cosmwasm.wasm.v1.MsgStoreCode`. Leggi sempre prima lo stato attuale (sezione successiva) e non darlo per scontato.
+La v3.2.8 è arrivata sulla testnet **`qorechain-diana`** il 12 novembre 2026 e sulla mainnet **`qorechain-vladi`** il 18 novembre 2026 (proposta di governance 17, altezza 4.273.000). Oggi la testnet esegue la v3.3.0 e la mainnet la v3.2.10. **La lane è spenta sulla mainnet** (`GET /qorechain/svm/v1/params` lì mostrava `enabled` `false`, verificato il 29 novembre 2026). L'upgrade ha chiuso la lane sulla testnet (le scritture SVM fallivano, `MsgRegisterSVMPQCKey` veniva rifiutato). **La proposta di governance 37 è passata e l'ha aperta su `qorechain-diana`**: ha impostato `enabled: true`, ha lasciato invariati gli altri parametri e ha tolto la pausa del circuit breaker su `MsgExecuteProgram` e sulle chiamate cross-VM. Al controllo del 12 novembre 2026 dopo il voto, `GET /qorechain/svm/v1/params` mostrava `enabled: true` e l'elenco del circuit breaker conteneva solo `/cosmwasm.wasm.v1.MsgStoreCode`. Leggi sempre prima lo stato attuale (sezione successiva) e non darlo per scontato.
 :::
 
 ## Perché è importante {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-Un helper tipizzato per questi parametri (e un builder sicuro per una proposta di parametri) fa parte della bozza dell'SDK per la v3.2.8, che non è ancora pubblicata. Una release SDK successiva lo aggiunge; nel frattempo usa la riga di comando o la route REST.
+L'SDK 0.15.0 include helper per questi parametri e per una proposta di parametri: `fetchSvmUpdateParams` e `validateSvmUpdateParams` in TypeScript.
 
 ### Identità del cluster {#cluster-info}
 
@@ -213,7 +213,7 @@ Il composer Python è `msg.svm.register_svm_pqc_key(sender=, ...)` e quello Go �
 
 ## Limiti di custodia {#custody}
 
-Ogni lamport detenuto da un programma, da un indirizzo derivato da programma o da un account di dati è garantito da uqor che il modulo SVM tiene in un unico pool, chiamato custodia. Tre parametri governati lo limitano. Tutti e tre sono in uqor; 1 QOR sono 1.000.000 uqor. La governance li modifica con una proposta di parametri, e una proposta deve inviare tutti e dodici i campi perché sostituisce l'insieme nel suo complesso.
+Ogni lamport detenuto da un programma, da un indirizzo derivato da programma o da un account di dati è garantito da uqor che il modulo SVM tiene in un unico pool, chiamato custodia. Tre parametri governati lo limitano. Tutti e tre sono in uqor; 1 QOR sono 1.000.000 uqor. La governance li modifica con una proposta di parametri, e una proposta deve inviare ogni campo mostrato dalla risposta dei parametri attivi (dodici sulla mainnet, di più sulla testnet dalla v3.3.0) perché sostituisce l'insieme nel suo complesso.
 
 | Parametro | Valore live | In parole semplici |
 | --------- | ----------- | ------------------ |
@@ -272,7 +272,7 @@ Non eseguiti (non ancora testato sulla rete live): deploy di programmi, esecuzio
 
 ## Mainnet {#mainnet}
 
-La mainnet esegue la v3.2.9 (dal 26 novembre 2026) con la lane SVM spenta, e il suo endpoint SVM pubblico è in sola lettura. Non costruire sulla lane sulla mainnet; pianifica solo rispetto alla testnet.
+La mainnet esegue la v3.2.10 (dal 9 dicembre 2026) con la lane SVM spenta, e il suo endpoint SVM pubblico è in sola lettura. Non costruire sulla lane sulla mainnet; pianifica solo rispetto alla testnet.
 
 ## Vedi anche {#see-also}
 

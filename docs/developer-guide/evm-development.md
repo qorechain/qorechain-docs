@@ -7,10 +7,10 @@ sidebar_position: 2
 
 # EVM Development
 
-QoreChain runs a fully EVM-compatible execution environment on the QoreChain EVM Engine, allowing you to deploy and interact with Solidity smart contracts using familiar tooling. The EVM module exposes a JSON-RPC interface on **port 8545** (WebSocket on **8546**) that supports standard Ethereum development workflows.
+QoreChain runs an EVM-compatible execution environment on the QoreChain EVM Engine, allowing you to deploy and interact with Solidity smart contracts using familiar tooling. The EVM module exposes a JSON-RPC interface on **port 8545** (WebSocket on **8546**) that supports standard Ethereum development workflows.
 
 :::note
-The examples below target the **`qorechain-vladi`** mainnet (EVM chain ID **9801**), live since 7 June 2026, which runs node release **v3.2.9** (applied by governance proposal 18 at height 4,420,000 on 26 November 2026; v3.2.8 had been applied by proposal 17 at height 4,273,000 on 18 November 2026; v3.2.7 had been applied by proposal 16 at height 4,164,600 on 12 November 2026; v3.2.6 had been applied by proposal 15 at height 4,020,000 on 4 November 2026; v3.2.5 had been applied at height 3,906,833 on 29 October 2026 and v3.2.4 had been applied at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). The **`qorechain-diana`** testnet has run **v3.2.10** since 24 November 2026 (height 10,654,800), so it is one release ahead of mainnet (v3.2.4 since height 8,337,253 on 19 October 2026, v3.2.5 at height 8,890,800 on 26 October, v3.2.6 at height 8,970,638 on 27 October, v3.2.7 at height 9,594,600 on 6 November, v3.2.8 at height 9,929,500 on 12 November, v3.2.9 at height 10,424,000 on 20 November, v3.2.10 at height 10,654,800 on 24 November); use EVM chain ID **9800** there. Where this page describes something that differs between the networks (the testnet precompiles, the Fest test tokens), it says so. The code samples use `http://localhost:8545` for a node you run yourself; the public mainnet endpoint is `https://evm.qore.host` and the testnet endpoint is `https://evm-testnet.qore.host`.
+The examples below target the **`qorechain-vladi`** mainnet (EVM chain ID **9801**; first launched 7 June 2026; first block of the current chain 29 June 2026), which runs node release **v3.2.10** (applied by expedited governance proposal 21 at height 4,653,500 on 9 December 2026; v3.2.9 had been applied by proposal 18 at height 4,420,000 on 26 November 2026; v3.2.8 had been applied by proposal 17 at height 4,273,000 on 18 November 2026; v3.2.7 had been applied by proposal 16 at height 4,164,600 on 12 November 2026; v3.2.6 had been applied by proposal 15 at height 4,020,000 on 4 November 2026; v3.2.5 had been applied at height 3,906,833 on 29 October 2026 and v3.2.4 had been applied at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026). The **`qorechain-diana`** testnet has run **v3.3.0** since 8 December 2026 (height 11,529,500, expedited testnet proposal 73), so it is ahead of mainnet (v3.2.4 since height 8,337,253 on 19 October 2026, v3.2.5 at height 8,890,800 on 26 October, v3.2.6 at height 8,970,638 on 27 October, v3.2.7 at height 9,594,600 on 6 November, v3.2.8 at height 9,929,500 on 12 November, v3.2.9 at height 10,424,000 on 20 November, v3.2.10 at height 10,654,800 on 24 November, v3.3.0 at height 11,529,500 on 8 December); use EVM chain ID **9800** there. Where this page describes something that differs between the networks (the testnet precompiles, the Fest test tokens), it says so. The code samples use `http://localhost:8545` for a node you run yourself; the public mainnet endpoint is `https://evm.qore.host` and the testnet endpoint is `https://evm-testnet.qore.host`.
 :::
 
 :::caution An EVM transaction needs a registered PQC key and an open authorisation window
@@ -149,7 +149,7 @@ QoreChain uses an **EIP-1559 dynamic base fee** model for EVM transactions:
 
 ### Gas limits {#gas-limits}
 
-From release v3.2.8 (both networks, mainnet since 18 November 2026) a single EVM transaction may set a gas limit of at most **30,000,000**, and the EVM runs started by one Cosmos message (a cross-VM call, an ERC-20 conversion, the transfer of an incoming IBC packet) share that same budget. A transaction above the limit is refused before it runs. Read the values in force from `GET /qorechain/pqc/v1/evm_limits` (gRPC `EVMLimitsQuery/EVMLimits`) and clamp the gas your tooling sends, in particular gas that a dApp passes to your wallet unchecked. A Cosmos transaction has its own limit of 50,000,000 gas. Plain transfers (21,000 gas) and ordinary token calls are far below both.
+From release v3.2.8 (both networks, mainnet since 18 November 2026) a single EVM transaction may set a gas limit of at most **30,000,000** on mainnet and **16,777,216** on the testnet (from v3.3.0), and the EVM runs started by one Cosmos message (a cross-VM call, an ERC-20 conversion, the transfer of an incoming IBC packet) share that same budget. A transaction above the limit is refused before it runs. Read the values in force from `GET /qorechain/pqc/v1/evm_limits` (gRPC `EVMLimitsQuery/EVMLimits`) and clamp the gas your tooling sends, in particular gas that a dApp passes to your wallet unchecked. A Cosmos transaction has its own limit of 50,000,000 gas. Plain transfers (21,000 gas) and ordinary token calls are far below both.
 
 ### Denomination Bridge
 
@@ -183,7 +183,7 @@ qorechaind tx erc20 convert-coin 1000000uqor --from mykey --gas 400000 --fees 40
 qorechaind tx erc20 convert-erc20 <contract-addr> 1000000000000000000 --from mykey --gas 400000 --fees 40000uqor
 ```
 
-These are Cosmos-lane transactions: on the live networks they also need the hybrid post-quantum cosign (build with `--generate-only`, then `qorechaind tx pqc cosign`; see [Post-Quantum Signing](/developer-guide/post-quantum-signing)). The plain `convert-erc20` command above is refused on node release v3.2.6 because the CLI writes a `0x` sender; see [Converting between the two forms](#fest-convert) for the working form. Token pairs are registered under a permissioned policy (governance registers them). None exist on mainnet at the time of writing; the testnet has the Fest test tokens in [the next section](#fest-tokens).
+These are Cosmos-lane transactions: on the live networks they also need the hybrid post-quantum cosign (build with `--generate-only`, then `qorechaind tx pqc cosign`; see [Post-Quantum Signing](/developer-guide/post-quantum-signing)). From v3.2.7 `convert-erc20` writes the sender in `qor1` form (earlier releases wrote `0x`, which the chain refused); see [Converting between the two forms](#fest-convert). Token pairs are registered under a permissioned policy (governance registers them). None exist on mainnet at the time of writing; the testnet has the Fest test tokens in [the next section](#fest-tokens).
 
 ## Fest test tokens and ERC20 conversion {#fest-tokens}
 
@@ -293,7 +293,7 @@ A post-quantum signature cannot travel *with* an Ethereum transaction (wallets s
 | `max-txs`   | 1 – 1,000          | How many EVM transactions it admits |
 | `max-value` | above 0, in `uqor` | Total outflow it admits: transferred value **plus** the maximum fee each transaction could pay (gas limit × max fee per gas), converted to `uqor` and rounded up |
 
-Whichever bound runs out first closes the window. The three bounds are required; opening a window replaces an existing one; a transaction that is admitted and then fails still uses its slot and its value budget; contract deployments count like any other transaction. `blocks` is a block count, not a duration: 17,280 blocks is about 15 hours on mainnet (about 3.1 s per block) and about 6 hours on the testnet (about 1.3 s per block on 27 October 2026; the testnet block time varies).
+Whichever bound runs out first closes the window. The three bounds are required; opening a window replaces an existing one; a transaction that is admitted and then fails still uses its slot and its value budget; contract deployments count like any other transaction. `blocks` is a block count, not a duration: 17,280 blocks is about 23 hours on mainnet (about 4.8 s per block) and about 7 hours on the testnet (about 1.5 s per block, measured 11 December 2026; block times vary).
 
 **The value bound counts native QOR only.** A token transfer, an approval or any other contract call carries value zero, so it is not counted against `max-value` (only its maximum fee is). The window's **scope** (mainnet v3.2.3 and later) narrows which recipients it admits, but it does not cap token amounts:
 
@@ -308,7 +308,7 @@ A window opened without a scope behaves exactly as before. A transaction outside
 
 **Steps** (the full walkthrough is in [Your First Transaction](/getting-started/first-transaction#evm-window)):
 
-1. Register your ML-DSA-87 key once (`tx pqc register-key-v2` or `register-key`, with `--gas 600000 --fees 60000uqor`; this one transaction is exempt from the hybrid requirement, so a new account can bootstrap). See [Post-Quantum Signing](/developer-guide/post-quantum-signing#pqc-key-registration).
+1. Register your ML-DSA-87 key once (`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, with `--gas 600000 --fees 60000uqor`; this one transaction is exempt from the hybrid requirement, so a new account can bootstrap). See [Post-Quantum Signing](/developer-guide/post-quantum-signing#pqc-key-registration).
 2. Open a window. It is a Cosmos-lane transaction, so produce it unsigned and cosign it with your ML-DSA key (`max-value` accepts `uqor` or `qor`; `1000qor` is 1,000 QOR):
 
    ```bash
@@ -365,7 +365,7 @@ An EIP-7702 delegation of your account (a type-4 transaction) takes effect only 
 | code 27 | The window is expired or exhausted (the message shows which bound), or the transaction is outside the window's scope |
 | code 28 | Invalid window bounds when opening one, or no registered key at that point |
 
-With the TypeScript SDK (0.8.2 and later): `openEvmWindowMsg`, `closeEvmWindowMsg`, `fetchEvmWindow({ rest, address })` and `classifyEvmWindowRejection(err)` (`"no-pqc-key" | "no-window" | "exhausted" | "invalid"`). SDK 0.9.0 and later (0.13.0 is the current release) add the scope options (`nativeOnly`, `allowedTargets`) to `openEvmWindowMsg` and the EIP-7702 consent builders (`authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `fetchEvmDelegationConsent`); releases before 0.9.0 build only the unscoped window, so use `qorechaind` for the rest (see the [SDK EVM guide](/sdk/guides/evm#evm-window-scope)).
+With the TypeScript SDK (0.8.2 and later): `openEvmWindowMsg`, `closeEvmWindowMsg`, `fetchEvmWindow({ rest, address })` and `classifyEvmWindowRejection(err)` (`"no-pqc-key" | "no-window" | "exhausted" | "invalid"`). SDK 0.9.0 and later (0.15.0 is the current release) add the scope options (`nativeOnly`, `allowedTargets`) to `openEvmWindowMsg` and the EIP-7702 consent builders (`authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `fetchEvmDelegationConsent`); releases before 0.9.0 build only the unscoped window, so use `qorechaind` for the rest (see the [SDK EVM guide](/sdk/guides/evm#evm-window-scope)).
 
 ---
 

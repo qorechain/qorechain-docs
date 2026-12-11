@@ -21,7 +21,7 @@ Die folgenden Befehle verwenden `qorechaind`. Hängen Sie die üblichen Transakt
 :::
 
 :::caution Im Mainnet noch keine Pools vorhanden
-Das AMM-Modul ist im Mainnet und im Testnet live (das Mainnet auf v3.2.9 seit dem 26. November 2026; das Testnet auf v3.2.10 seit dem 24. November 2026, nach v3.2.9 ab dem 20. November). **Im Mainnet wurde noch kein Pool erstellt** (geprüft am 30. Oktober 2026 und erneut am 4. November 2026: `GET /qorechain/amm/v1/pools` liefert dort eine leere Liste). Das Testnet hat einen Pool (ID 1, `uqor` gegen einen Fest-Testtoken; nur Testnet, ohne Wert). Die Denoms in den folgenden Beispielen (`uusdc`, `uusdt`) sind illustrativ: Solche Assets existieren heute auf den Netzwerken nicht. Solange kein Pool existiert, schlägt jeder Swap- oder Add-Liquidity-Befehl mit einem Pool-nicht-gefunden-Fehler fehl.
+Das AMM-Modul ist im Mainnet und im Testnet live (das Mainnet auf v3.2.10 seit dem 9. Dezember 2026; das Testnet auf v3.3.0 seit dem 8. Dezember 2026). **Im Mainnet wurde noch kein Pool erstellt** (geprüft am 30. Oktober 2026 und erneut am 4. November 2026: `GET /qorechain/amm/v1/pools` liefert dort eine leere Liste). Am 11. Dezember 2026 hatte das Mainnet immer noch keinen. Das Testnet hat Pools, darunter Pools gegen die Fest-Testtoken (nur Testnet, ohne Wert); die aktuelle Liste fragen Sie mit `GET /qorechain/amm/v1/pools` ab. Die Denoms in den folgenden Beispielen (`uusdc`, `uusdt`) sind illustrativ: Solche Assets existieren heute auf den Netzwerken nicht. Solange kein Pool existiert, schlägt jeder Swap- oder Add-Liquidity-Befehl mit einem Pool-nicht-gefunden-Fehler fehl.
 :::
 
 ## Modulparameter {#parameters}
@@ -171,7 +171,7 @@ Ein Angebot für einen nicht existierenden Pool wird mit einem Pool-nicht-gefund
 
 ### Testnet-Fest-Token {#fest-tokens}
 
-Die Testnet-Governance hat drei ERC-20-Testverträge registriert, **fUSD** (6 Dezimalstellen), **fETH** (18) und **fBTC** (8), sodass sie als Bank-Coins mit den Groß-/Kleinschreibung beachtenden Denominationen `erc20:<EIP-55 contract address>` existieren (aufgelistet auf der Seite [Faucet](/dashboard/faucet#fest-tokens)). Inhaber erhalten den Bank-Coin mit `MsgConvertERC20` (der Absender muss eine bech32-Adresse `qor1...` sein) und können mit dem üblichen Befehl `create-pool` und der Pool-Erstellungsgebühr von 100 QOR einen Pool gegen `uqor` erstellen. Es sind reine Testnet-Testtoken ohne Wert, und für sie existiert noch kein Pool (geprüft am 27. Oktober 2026). Das Mainnet hat solche Token nicht.
+Die Testnet-Governance hat drei ERC-20-Testverträge registriert, **fUSD** (6 Dezimalstellen), **fETH** (18) und **fBTC** (8), sodass sie als Bank-Coins mit den Groß-/Kleinschreibung beachtenden Denominationen `erc20:<EIP-55 contract address>` existieren (aufgelistet auf der Seite [Faucet](/dashboard/faucet#fest-tokens)). Inhaber erhalten den Bank-Coin mit `MsgConvertERC20` (der Absender muss eine bech32-Adresse `qor1...` sein) und können mit dem üblichen Befehl `create-pool` und der Pool-Erstellungsgebühr von 100 QOR einen Pool gegen `uqor` erstellen. Es sind reine Testnet-Testtoken ohne Wert, das Testnet hat Pools, die sie verwenden (geprüft am 11. Dezember 2026). Das Mainnet hat solche Token nicht.
 
 ## Einen Pool pausieren und fortsetzen
 

@@ -10,9 +10,9 @@ sidebar_position: 1
 Il **Rollup Development Kit (RDK)** di QoreChain è un insieme di librerie client (TypeScript, Python, Go, Rust e Java), uno strumento a riga di comando per gli operatori e template di partenza per costruire rollup specifici per applicazione che si regolano (settle) su QoreChain tramite il modulo on-chain `x/rdk`. Con esso configurate un rollup, costruite e firmate le sue transazioni, leggete il suo stato, seguite le sue finestre di contestazione, emettete e verificate ricevute di settlement e assemblate chiamate cross-VM e prove di prelievo. Ogni rollup è un ambiente di esecuzione indipendente con il proprio block time, la propria macchina virtuale, il proprio modello di commissioni e il proprio sequencing, pur ereditando la sicurezza, la crittografia post-quantistica e la disponibilità dei dati di QoreChain. Questa pagina è rivolta agli sviluppatori che vogliono lanciare o gestire un rollup e a chi deve decidere se l'RDK è adatto alla propria applicazione.
 
 :::caution Funzionalità in fase iniziale
-L'RDK è distribuito su entrambe le reti, ma **su nessuna delle due è stato ancora creato alcun rollup** (verificato il 27 ottobre 2026), quindi i flussi descritti in questa sezione non sono stati messi alla prova da terze parti. **Il settlement ZK (il profilo `defi`, il template `defi-rollup` e ogni rollup `zk`) non è stato provato su nessuna delle due reti:** i messaggi per la verifying key sono abilitati sulla mainnet dalla chain v3.2.7 (12 novembre 2026) e sulla testnet dal 6 novembre 2026 (vedi [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)), ma non è stato creato alcun rollup ZK. Usate il settlement `optimistic` finché un rollup ZK non è stato eseguito end to end.
+L'RDK è distribuito su entrambe le reti. **Nessun rollup è stato creato sulla mainnet.** La testnet ha rollup: l'11 dicembre 2026 ne erano elencati 30, di cui 27 attivi, inclusi rollup SNARK con batch finalizzati. **Il settlement ZK (il profilo `defi`, il template `defi-rollup` e ogni rollup `zk`) non è pronto per la produzione:** le chiavi e i batch STARK sono rifiutati dalla v3.2.8, e il circuito dimostrativo del template non supera il controllo della prova della chain (consultate [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)). Il settlement `optimistic` (`qledger-v1`) è la scelta più sperimentata.
 
-La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**, attiva dal 7 giugno 2026) esegue la versione di chain **v3.2.9** (la proposta di governance 18 l'ha applicata all'altezza 4.420.000 il 26 novembre 2026; la v3.2.8 era stata applicata all'altezza 4.273.000 il 18 novembre 2026 dalla proposta 17; la v3.2.7 era stata applicata all'altezza 4.164.600 il 12 novembre 2026 dalla proposta 16; la v3.2.6 era stata applicata all'altezza 4.020.000 il 4 novembre 2026 dalla proposta 15; la v3.2.5 era stata applicata all'altezza 3.906.833 il 29 ottobre 2026 dalla proposta 14, e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026, proposta 13); la testnet (**`qorechain-diana`**, chain ID EVM **9800**) esegue la **v3.2.10** dal 24 novembre 2026 (altezza 10.654.800; la v3.2.9 l'ha raggiunta il 20 novembre, altezza 10.424.000, e la v3.2.8 il 12 novembre, altezza 9.929.500; la v3.2.4 l'ha raggiunta il 19 ottobre 2026, la v3.2.5 il 26 ottobre, la v3.2.6 il 27 ottobre, la v3.2.7 il 6 novembre). Ciò che la v3.2.5 cambia per i rollup è elencato in [comportamento della chain v3.2.5](#v325); si applica su entrambe le reti. Dove il comportamento è cambiato tra la v3.2.3 e la v3.2.4, questa sezione indica quale release si applica. Validate ogni deployment prima sulla testnet e leggete le note di stato di ciascuna pagina: diverse funzionalità (verifica ZK, disponibilità dei dati Celestia, QCAI Copilot, chiamate cross-VM, ricevute di settlement) oggi non sono utilizzabili end to end.
+La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**; lanciata per la prima volta il 7 giugno 2026; primo blocco della chain attuale il 29 giugno 2026) esegue la versione di chain **v3.2.10** (la proposta di governance accelerata 21 l'ha applicata all'altezza 4.653.500 il 9 dicembre 2026; la v3.2.9 era stata applicata all'altezza 4.420.000 il 26 novembre 2026 dalla proposta 18; la v3.2.8 all'altezza 4.273.000 il 18 novembre 2026 dalla proposta 17; la v3.2.7 all'altezza 4.164.600 il 12 novembre 2026 dalla proposta 16; la v3.2.6 all'altezza 4.020.000 il 4 novembre 2026 dalla proposta 15; la v3.2.5 all'altezza 3.906.833 il 29 ottobre 2026 dalla proposta 14, e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026, proposta 13); la testnet (**`qorechain-diana`**, chain ID EVM **9800**) esegue la **v3.3.0** dall'8 dicembre 2026 (altezza 11.529.500; la v3.2.10 l'ha raggiunta il 24 novembre, altezza 10.654.800, la v3.2.9 il 20 novembre e la v3.2.8 il 12 novembre; la v3.2.4 l'ha raggiunta il 19 ottobre 2026, la v3.2.5 il 26 ottobre, la v3.2.6 il 27 ottobre, la v3.2.7 il 6 novembre). Ciò che la v3.2.5 cambia per i rollup è elencato in [comportamento della chain v3.2.5](#v325), e ciò che cambia la v3.2.8 in [RDK sulla v3.2.8](/rollups/rdk-v328); entrambi si applicano su entrambe le reti. Dove il comportamento è cambiato tra la v3.2.3 e la v3.2.4, questa sezione indica quale release si applica. Validate ogni deployment prima sulla testnet e leggete le note di stato di ciascuna pagina: diverse funzionalità (settlement ZK, disponibilità dei dati Celestia, QCAI Copilot, chiamate cross-VM sulla mainnet, ricevute di settlement) oggi non sono pronte per la produzione o non sono utilizzabili end to end.
 :::
 
 ## Innovazioni {#innovations}
@@ -28,7 +28,7 @@ La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**, attiva dal 7 giugno 20
 
 ## Come usarlo {#how-to-use}
 
-Le letture non richiedono alcuna chiave né fondi. Gli snippet seguenti leggono i parametri live del modulo `rdk` e l'elenco dei rollup sulla testnet pubblica (`qorechain-diana`) e sono stati eseguiti il 27 ottobre 2026 dai pacchetti pubblicati (queste esecuzioni hanno usato la 0.7.0; la versione corrente è la 0.9.0; la 0.8.0 ha aggiunto la firma ibrida ai client Python, Go, Rust e Java e lascia invariate le chiamate di lettura mostrate qui, ma gli snippet non sono stati rieseguiti con essa). Ciascuno ha stampato i parametri della testnet (massimo 200 rollup, stake minimo 10.000 QOR, aliquota di burn alla creazione 0,01, finestra di contestazione predefinita 3.600 secondi, dimensione massima del blob DA 2.097.152 byte, conservazione dei blob 432.000 blocchi, massimo 10 batch per blocco) e `0 rollups`.
+Le letture non richiedono alcuna chiave né fondi. Gli snippet seguenti leggono i parametri live del modulo `rdk` e l'elenco dei rollup sulla testnet pubblica (`qorechain-diana`) e sono stati eseguiti il 27 ottobre 2026 dai pacchetti pubblicati (queste esecuzioni hanno usato la 0.7.0; la versione corrente è la 0.9.1; la 0.8.0 ha aggiunto la firma ibrida ai client Python, Go, Rust e Java e lascia invariate le chiamate di lettura mostrate qui, ma gli snippet non sono stati rieseguiti con essa). Ciascuno ha stampato i parametri della testnet (massimo 200 rollup, stake minimo 10.000 QOR, aliquota di burn alla creazione 0,01, finestra di contestazione predefinita 3.600 secondi, dimensione massima del blob DA 2.097.152 byte, conservazione dei blob 432.000 blocchi, massimo 10 batch per blocco) e `0 rollups`.
 
 ### TypeScript (testato)
 
@@ -76,7 +76,7 @@ Python 3.10 o successivo. `qorechain-rdk` dipende da `qorechain-pqc`, che richia
 ### Go (testato)
 
 ```bash
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.0
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 ```
 
 ```go
@@ -138,7 +138,7 @@ La libreria è `qorechain_rdk`. Testato con Rust 1.95, compilato rispetto a crat
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.qorechain:qorechain-rdk:0.9.0")
+implementation("io.github.qorechain:qorechain-rdk:0.9.1")
 ```
 
 ```java
@@ -191,8 +191,8 @@ I template sono `defi-rollup`, `gaming-rollup`, `nft-rollup`, `enterprise-rollup
 
 | Rete | Chain id | Chain ID EVM | Endpoint REST | Versione della chain |
 | ---- | -------- | ------------ | ------------- | -------------------- |
-| Mainnet | `qorechain-vladi` | 9801 | `https://api.qore.host` | v3.2.9 |
-| Testnet | `qorechain-diana` | 9800 | `https://api-testnet.qore.host` | v3.2.10 |
+| Mainnet | `qorechain-vladi` | 9801 | `https://api.qore.host` | v3.2.10 |
+| Testnet | `qorechain-diana` | 9800 | `https://api-testnet.qore.host` | v3.3.0 |
 
 Entrambe le reti servono le query RDK (`/qorechain/rdk/v1/...`) tramite REST, gRPC e CLI, quindi letture come `rdk.params()` funzionano su entrambe. La testnet è una rete di staging con parametri propri: la finestra di contestazione predefinita è di 3.600 secondi sulla testnet e di 604.800 sulla mainnet, sulla testnet possono esistere al massimo 200 rollup e sulla mainnet 100, e il modulo multilayer consente 64 layer sidechain sulla testnet e 10 sulla mainnet (verificato il 27 ottobre 2026). Leggete `GET /qorechain/rdk/v1/params` sulla rete di destinazione.
 
@@ -211,7 +211,7 @@ Leggere lo stato non richiede nulla di tutto ciò. Potete anche richiedere un ro
 
 ### Comportamento della chain v3.2.5: attivo su entrambe le reti {#v325}
 
-La chain v3.2.5 è attiva sulla mainnet (applicata all'altezza 3.906.833 il 29 ottobre 2026, proposta di governance 14) e sulla testnet (dal 26 ottobre 2026). La mainnet esegue la v3.2.9 e la testnet la v3.2.10, ed entrambe la includono. L'RDK 0.7.0 e successive supportano entrambe. Queste regole si applicano su entrambe le reti; sulla mainnet non è ancora stato creato alcun rollup (`GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto il 4 novembre 2026), quindi le regole seguenti sono quelle della release e non sono ancora state messe alla prova da un rollup live sulla mainnet. Per uno sviluppatore di rollup:
+La chain v3.2.5 è attiva sulla mainnet (applicata all'altezza 3.906.833 il 29 ottobre 2026, proposta di governance 14) e sulla testnet (dal 26 ottobre 2026). La mainnet esegue la v3.2.10 e la testnet la v3.3.0, ed entrambe la includono. L'RDK 0.7.0 e successive supportano entrambe. Queste regole si applicano su entrambe le reti; sulla mainnet non è ancora stato creato alcun rollup (`GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto il 4 novembre 2026), quindi le regole seguenti sono quelle della release e non sono ancora state messe alla prova da un rollup live sulla mainnet. Per uno sviluppatore di rollup:
 
 | Comportamento | Entrambe le reti (v3.2.5 e successive) |
 | --------- | -------------------------------- |
@@ -230,53 +230,53 @@ La chain v3.2.6 è attiva su entrambe le reti (sulla mainnet dal 4 novembre 2026
 
 La testnet ha eseguito la chain v3.2.7 dal 6 novembre 2026 (altezza 9.594.600, applicata dalla governance) ed è passata alla v3.2.8 il 12 novembre. La mainnet ha applicato la v3.2.7 il 12 novembre 2026 (altezza 4.164.600, proposta di governance 16) ed è passata alla v3.2.8 il 18 novembre. I controlli seguenti sono stati fatti sulla testnet il 7 novembre 2026; non sono stati ripetuti sulla mainnet, dove sono noti solo gli interruttori della release. Per i rollup:
 
-* **Messaggi per la verification key ZK.** La testnet ha accettato `MsgSetVerificationKey` e `MsgUpdateVerificationKey` (una transazione simulata con un messaggio vuoto ha superato la risoluzione del tipo di messaggio ed è fallita sul campo indirizzo vuoto; la mainnet rispondeva "unable to resolve type URL" per lo stesso messaggio il 7 novembre, prima di applicare la v3.2.7). I messaggi per la verification key sono abilitati sulla mainnet dal 12 novembre 2026. Le note di release dicono che un batch ZK senza una chiave registrata viene rifiutato prima che la fee sia pagata. Sulla testnet non esiste alcun rollup (`GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto), e `GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto anche sulla mainnet il 12 novembre 2026, quindi nessuna chiave è stata registrata e nessun batch ZK verificato. La RDK 0.8.0 non ha un builder per questi messaggi.
-* **Precompile cross-VM `0x...0901`.** Attivo sulla testnet con una allowlist della governance (il 29 novembre 2026 cinque contratti QoreChain Native e un programma SVM, il programma System; cambia con la governance, vedi [Allowlist della testnet](/developer-guide/cross-vm-interoperability#testnet-allowlist)). Il 7 novembre 2026 una `eth_call` in sola lettura ha raggiunto un contratto nella allowlist ed è stata rifiutata per qualsiasi altro target (dettagli in [Multi-VM](/rollups/multi-vm#tested-testnet)). Sulla mainnet il precompile e le chiamate cross-VM restano disattivati, anche sulla v3.2.9 (il messaggio di chiamata cross-VM è in pausa, verificato il 29 novembre 2026).
+* **Messaggi per la verification key ZK.** La testnet ha accettato `MsgSetVerificationKey` e `MsgUpdateVerificationKey` (una transazione simulata con un messaggio vuoto ha superato la risoluzione del tipo di messaggio ed è fallita sul campo indirizzo vuoto; la mainnet rispondeva "unable to resolve type URL" per lo stesso messaggio il 7 novembre, prima di applicare la v3.2.7). I messaggi per la verification key sono abilitati sulla mainnet dal 12 novembre 2026. Le note di release dicono che un batch ZK senza una chiave registrata viene rifiutato prima che la fee sia pagata. In quel momento sulla testnet non esisteva alcun rollup (`GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto), e `GET /qorechain/rdk/v1/rollups` ha restituito un elenco vuoto anche sulla mainnet il 12 novembre 2026, quindi nessuna chiave è stata registrata e nessun batch ZK verificato. La RDK 0.8.0 non ha un builder per questi messaggi.
+* **Precompile cross-VM `0x...0901`.** Attivo sulla testnet con una allowlist della governance (l'11 dicembre 2026 otto contratti QoreChain Native e un programma SVM, il programma System; cambia con la governance, vedi [Allowlist della testnet](/developer-guide/cross-vm-interoperability#testnet-allowlist)). Il 7 novembre 2026 una `eth_call` in sola lettura ha raggiunto un contratto nella allowlist ed è stata rifiutata per qualsiasi altro target (dettagli in [Multi-VM](/rollups/multi-vm#tested-testnet)). Sulla mainnet il precompile e le chiamate cross-VM restano disattivati, anche sulla v3.2.10 (il messaggio di chiamata cross-VM è in pausa, verificato l'11 dicembre 2026).
 
 ### Cosa esiste oggi {#what-exists-today}
 
 | | Stato |
 |---|---|
-| Rollup registrati (mainnet e testnet) | Nessuno |
+| Rollup registrati | Mainnet: nessuno. Testnet: 30 elencati, 27 attivi (11 dicembre 2026) |
 | Modulo `x/rdk` e i suoi parametri | Distribuito su entrambe le reti; leggeteli con `qorechaind query rdk config` |
 | Query RDK | Disponibili su entrambe le reti tramite CLI, gRPC e REST (`/qorechain/rdk/v1/...`), quindi le letture basate su REST, come `rdk.params()` in TypeScript, funzionano sulla mainnet |
-| Ancore di settlement scritte dall'RDK | Nessuna. Dalla v3.2.2 un batch può portare un `anchor_signature` e viene allora ancorato in `x/multilayer` nella stessa transazione; senza di esso il batch si regola senza ancora. Non esistono ancora rollup, layer o ancore. L'RDK TypeScript (dalla 0.6.0 in poi) invia il campo quando il suo client firma in modalità ibrida ed è il creatore del rollup (non testato live); i client Python, Go, Rust e Java firmano in modalità ibrida dalla 0.8.0 ma non lo inviano (verificato per Python) |
-| Layer rollup registrati in `x/multilayer` | Nessuno |
-| Settlement ZK | I messaggi per la verifying key sono abilitati sulla mainnet (v3.2.7, 12 novembre 2026) e accettati sulla testnet; nessun rollup ZK provato finora su nessuna delle due |
-| Prelievi | Pagati da un registro di escrow per singolo rollup dalla v3.2.3 (consultate [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)); nessuno è stato effettuato, perché non esiste alcun rollup |
+| Ancore di settlement | Mainnet: nessuna. La testnet ha layer ancorati (11 dicembre 2026). Dalla v3.2.2 un batch può portare un `anchor_signature` e viene allora ancorato in `x/multilayer` nella stessa transazione; senza di esso il batch si regola senza ancora. L'RDK TypeScript (dalla 0.6.0 in poi) invia il campo quando il suo client firma in modalità ibrida ed è il creatore del rollup; i client Python, Go, Rust e Java firmano in modalità ibrida dalla 0.8.0 ma non lo inviano (verificato per Python) |
+| Layer rollup registrati in `x/multilayer` | Mainnet: nessuno. Testnet: sì |
+| Settlement ZK | Sulla testnet sono stati finalizzati batch SNARK; nessun rollup ZK sulla mainnet. STARK è rifiutato dalla v3.2.8. Non pronto per la produzione |
+| Prelievi | Pagati da un registro di escrow per singolo rollup dalla v3.2.3 (consultate [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)); nessuno è stato effettuato sulla mainnet, perché lì non esiste alcun rollup |
 
 Per il riferimento a livello di modulo più tecnico (parametri del modulo, dettagli interni del ciclo di vita, integrazione del burn e ancoraggio multilayer) consultate la pagina **[Rollup Development Kit](/architecture/rollup-development-kit)** nella sezione Architecture. Questa sezione Rollups è la guida pratica rivolta agli sviluppatori.
 
 ## Dove è pubblicato {#where-published}
 
-Versioni verificate sui registry il 12 novembre 2026. Tutti i pacchetti sono Apache-2.0.
+Versioni verificate sui registry l'11 dicembre 2026. Tutti i pacchetti sono Apache-2.0.
 
-L'RDK 0.9.0 (12 novembre 2026) supporta la chain v3.2.8 (sulla testnet dal 12 novembre 2026, sulla mainnet dal 18 novembre 2026): pubblicazione dei dati del rollup, sequencing based, rollup ottimistici qledger-v1 con fraud proof, rollup privati, input ZK canonici; il settlement STARK è in pausa. Vedi le [note di release su GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0).
+L'RDK 0.9.0 (12 novembre 2026) supporta la chain v3.2.8 (sulla testnet dal 12 novembre 2026, sulla mainnet dal 18 novembre 2026): pubblicazione dei dati del rollup, sequencing based, rollup ottimistici qledger-v1 con fraud proof, rollup privati, input ZK canonici; il settlement STARK è in pausa. Vedi le [note di release su GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). L'RDK 0.9.1 (25 novembre 2026) è una release di correzione: le voci `qledger-v1` pubblicate tramite un wrapper (authz o group) vengono rilette; vedi le sue [note di release](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1).
 
 | Registry | Pacchetto | Versione attuale | Link |
 | -------- | --------- | ---------------- | ---- |
-| npm | `@qorechain/rdk` (client TypeScript) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
-| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
-| npm | `create-qorechain-rollup` (scaffolder) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
-| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.9.0 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
-| crates.io | `qorechain-rdk` (libreria `qorechain_rdk`) | 0.9.0 | [crates.io](https://crates.io/crates/qorechain-rdk) |
-| Proxy dei moduli Go | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.0 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
-| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
+| npm | `@qorechain/rdk` (client TypeScript) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
+| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
+| npm | `create-qorechain-rollup` (scaffolder) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
+| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.9.1 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
+| crates.io | `qorechain-rdk` (libreria `qorechain_rdk`) | 0.9.1 | [crates.io](https://crates.io/crates/qorechain-rdk) |
+| Proxy dei moduli Go | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.1 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
+| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
 
-Maven Central serve la 0.7.0, la 0.7.1, la 0.8.0 e la 0.9.0 oltre alle versioni precedenti, e `@latest` del proxy Go può restare indietro rispetto a un nuovo tag, quindi fissate la versione Go. Il sorgente è pubblico su [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), le note di rilascio sono su [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (e [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)) e la documentazione propria del kit è su [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). Il pacchetto TypeScript dipende da `@qorechain/sdk` `^0.10.0` (dalla 0.7.0; la 0.6.x usava `^0.9.0`; i pacchetti Python, Go, Rust e Java usano il corrispondente QoreChain SDK 0.10.x dalla 0.8.0) e `@qorechain/evm` `^0.8.0`, e il pacchetto Python da `qorechain-pqc` 0.2.x. La logica del modulo `x/rdk` della chain non fa parte del kit pubblico.
+Maven Central serve la 0.7.0, la 0.7.1, la 0.8.0, la 0.9.0 e la 0.9.1 oltre alle versioni precedenti, e `@latest` del proxy Go può restare indietro rispetto a un nuovo tag, quindi fissate la versione Go. Il sorgente è pubblico su [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), le note di rilascio sono su [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (e [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)) e la documentazione propria del kit è su [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). Il pacchetto TypeScript dipende da `@qorechain/sdk` `^0.10.0` (dalla 0.7.0; la 0.6.x usava `^0.9.0`; i pacchetti Python, Go, Rust e Java usano il corrispondente QoreChain SDK 0.10.x dalla 0.8.0) e `@qorechain/evm` `^0.8.0`, e il pacchetto Python da `qorechain-pqc` 0.2.x. La logica del modulo `x/rdk` della chain non fa parte del kit pubblico.
 
 ## Limiti e problemi noti {#limits}
 
-* **Il settlement ZK non è stato provato su nessuna delle due reti.** Ciò riguarda il profilo `defi`, il template `defi-rollup` e ogni rollup creato con settlement `zk`. I messaggi per la verifying key sono abilitati sulla mainnet dalla chain v3.2.7 (12 novembre 2026) e sulla testnet dal 6 novembre 2026, ma non è stato creato alcun rollup ZK, la RDK 0.8.0 non ha un builder per i messaggi e un batch ZK senza una chiave registrata viene rifiutato. Per ora usate il settlement `optimistic` (consultate [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
-* **Su nessuna delle due reti è stato creato alcun rollup.** I percorsi di creazione, batch, contestazione, ricevuta e prelievo sono coperti da unit test e vettori condivisi, ma non sono stati messi alla prova on-chain.
-* **La firma ibrida richiede la vostra chiave post-quantistica.** Dall'RDK 0.8.0 tutti e cinque i client firmano in modalità ibrida quando ricevono una coppia di chiavi post-quantistiche, e i comandi di transazione di `qorollup` (`create`, `pause`, `resume`, `stop`, `withdraw`) lo fanno dalla 0.7.1; senza una chiave, o con versioni precedenti, una transazione è solo classica e entrambe le reti la rifiutano. Nessuna transazione ibrida di alcun client è stata inviata attraverso un rollup live. I batch ancorati sono inviati solo dal client TypeScript.
+* **Il settlement ZK non è pronto per la produzione.** Ciò riguarda il profilo `defi`, il template `defi-rollup` e ogni rollup creato con settlement `zk`. Sulla testnet sono stati finalizzati batch SNARK, sulla mainnet non esiste alcun rollup ZK, STARK è rifiutato dalla v3.2.8, e un batch ZK senza una chiave registrata viene rifiutato. L'RDK 0.9.1 ha un builder per la verification key (`setVerificationKey`). Il settlement `optimistic` è la scelta più sperimentata (consultate [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
+* **Sulla mainnet non esiste alcun rollup.** La testnet ha rollup; questa pagina non ha messo alla prova ogni percorso client su di essi.
+* **La firma ibrida richiede la vostra chiave post-quantistica.** Dall'RDK 0.8.0 tutti e cinque i client firmano in modalità ibrida quando ricevono una coppia di chiavi post-quantistiche, e i comandi di transazione di `qorollup` (`create`, `pause`, `resume`, `stop`, `withdraw`) lo fanno dalla 0.7.1; senza una chiave, o con versioni precedenti, una transazione è solo classica e entrambe le reti la rifiutano. Per questa pagina non è stata inviata alcuna transazione rollup. I batch ancorati sono inviati solo dal client TypeScript.
 * **(a) La CLI `qorollup` non stampava nulla se installata da npm nella 0.6.1 e precedenti.** Questo è **corretto nella 0.6.2**: dopo `npm i -g @qorechain/rdk-cli`, `qorollup ...` funziona e `qorollup --version` stampa 0.6.2.
 * **(b) Gli helper Merkle per i prelievi usavano SHA-256 per default nella 0.6.2 e precedenti, mentre la chain usa SHAKE-256.** Una prova costruita con quei valori predefiniti non è mai stata verificata on-chain. **Corretto nella 0.7.0:** `withdrawalsTree` costruisce l'albero esatto della chain ed è stato verificato rispetto al verificatore della chain stessa (consultate [Codifica di foglie e nodi](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)). Aggiornate; il codice che si affidava ai valori predefiniti SHA-256 ora deve passare `hash` esplicitamente.
-* **(c) `buildDaBlob` calcolava l'hash con SHA-256 nella 0.6.2 e precedenti, mentre l'impegno sul blob della chain è SHAKE-256.** **Corretto nella 0.7.0**, dove il suo impegno è quello della chain. Non ha mai avuto alcun effetto pratico, perché nessuna transazione pubblica un blob; lasciate `dataHash` vuoto con disponibilità dei dati `native` e `both` (consultate [Data Availability](/rollups/data-availability)).
-* **(d) Il circuito dimostrativo del template `defi` non può verificare.** È un moltiplicatore `snarkjs`, e la chain controlla Groth16 su BLS12-381 con la state root precedente, la state root e l'hash dei dati come input pubblici, che quel circuito non espone. Anche dopo la distribuzione della registrazione delle chiavi, serve un circuito proprio.
+* **(c) `buildDaBlob` calcolava l'hash con SHA-256 nella 0.6.2 e precedenti, mentre l'impegno sul blob della chain è SHAKE-256.** **Corretto nella 0.7.0**, dove il suo impegno è quello della chain. Per ciò che `dataHash` può indicare dalla v3.2.8, consultate [Data Availability](/rollups/data-availability).
+* **(d) Il circuito dimostrativo del template `defi` non può verificare.** È un moltiplicatore `snarkjs`, e la chain controlla Groth16 su BLS12-381 rispetto a input pubblici che quel circuito non espone, quindi serve un circuito proprio.
 * **Qualsiasi account può risolvere una contestazione (v3.2.5 e successive, entrambe le reti).** La chain verifica da sé la fraud proof; prima della v3.2.5 solo il creatore del rollup poteva inviare la risoluzione (consultate [comportamento della chain v3.2.5](#v325) e [Optimistic](#optimistic)).
-* **Non utilizzabili sulle reti live:** la disponibilità dei dati Celestia (non implementata), il [QCAI Rollup Copilot](/rollups/qcai-copilot) (i suoi servizi consultivi non sono sugli endpoint pubblici della mainnet), le chiamate cross-VM sulla mainnet (il precompile in `0x...0901` non è attivo sulla mainnet; sulla testnet è attivo con una allowlist, testato con `eth_call` il 7 novembre 2026), i sequencer condivisi e based (la chain ammette solo il sequencer configurato o, quando non ne è impostato nessuno, il creatore) e `suggest-profile` (restituisce `defi` come fallback fisso).
-* **Note sulle versioni.** Usate la 0.9.0 per tutto (la 0.7.0 e precedenti non possono inviare transazioni `qorollup` che le reti accettino, e prima della 0.8.0 i client Python, Go, Rust e Java non possono inviare alcuna transazione): la 0.6.2 e precedenti costruiscono prove di prelievo che non vengono mai verificate on-chain, e la 0.6.1 e precedenti non stampano nulla da `qorollup` se installate da npm. La 0.5.0 e precedenti non vanno usate per ricevute, Watchtower o calldata cross-VM. L'elenco completo di ciò che ogni release ha modificato è in [RDK 0.8.0: modifiche e limiti](/rollups/deploying-a-rollup#rdk-050-limits).
+* **Non utilizzabili sulle reti live:** la disponibilità dei dati Celestia (non implementata), il [QCAI Rollup Copilot](/rollups/qcai-copilot) (i suoi servizi consultivi non sono sugli endpoint pubblici della mainnet), le chiamate cross-VM sulla mainnet (il precompile in `0x...0901` non è attivo sulla mainnet; sulla testnet è attivo con una allowlist, testato con `eth_call` il 7 novembre 2026), i set di sequencer condivisi (la chain non ha un elenco di sequencer condivisi) e `suggest-profile` (restituisce `defi` come fallback fisso).
+* **Note sulle versioni.** Usate la 0.9.1 per tutto (la 0.7.0 e precedenti non possono inviare transazioni `qorollup` che le reti accettino, e prima della 0.8.0 i client Python, Go, Rust e Java non possono inviare alcuna transazione): la 0.6.2 e precedenti costruiscono prove di prelievo che non vengono mai verificate on-chain, e la 0.6.1 e precedenti non stampano nulla da `qorollup` se installate da npm. La 0.5.0 e precedenti non vanno usate per ricevute, Watchtower o calldata cross-VM. L'elenco completo di ciò che ogni release ha modificato è in [RDK 0.8.0: modifiche e limiti](/rollups/deploying-a-rollup#rdk-050-limits).
 
 ---
 
@@ -301,7 +301,7 @@ Al di là delle funzionalità di base comuni a qualsiasi kit per rollup, l'RDK i
 
 | Capacità | Cosa fa |
 | -------- | ------- |
-| **[Ricevute di settlement](/rollups/settlement-receipts)** | Impacchettano un'ancora di settlement in una ricevuta portabile che porta una firma post-quantistica (ML-DSA-87 / Dilithium-5). Fase iniziale: non esistono ancora ancore, quindi nulla è stato verificato rispetto a un'ancora reale; una ricevuta è un'affermazione che deve essere verificata rispetto allo stato della chain, cosa che fa, campo per campo, il verificatore della 0.7.0. |
+| **[Ricevute di settlement](/rollups/settlement-receipts)** | Impacchettano un'ancora di settlement in una ricevuta portabile che porta una firma post-quantistica (ML-DSA-87 / Dilithium-5). Fase iniziale: esistono ancore sulla testnet ma nessuna sulla mainnet; una ricevuta è un'affermazione che deve essere verificata rispetto allo stato della chain, cosa che fa, campo per campo, il verificatore della 0.7.0. |
 | **[QCAI Rollup Copilot](/rollups/qcai-copilot)** | Un assistente consultivo di sola lettura per un singolo rollup (stima delle commissioni, raccomandazioni, indagini sulle frodi). I servizi consultivi che legge non sono ancora esposti sugli endpoint pubblici. |
 | **[Chiamate cross-VM multi-VM](/rollups/multi-vm)** | Strumenti per codificare una chiamata da EVM a QoreChain Native attraverso il precompile cross-VM (`0x...0901`). Il precompile non è attivo sulla mainnet (una chiamata non produce alcun effetto lì) ed è attivo sulla testnet con una allowlist (testato con `eth_call` il 7 novembre 2026); l'encoder dalla 0.6.0 corrisponde al layout che la chain decodifica. |
 | **[Watchtower](/rollups/watchtower)** | Un framework di auto-challenger per rollup optimistic che segnala nuovi batch e scadenze della finestra di contestazione, e contesta i batch non validi rispetto al vostro predicato di validità. Legge tramite REST, che entrambe le reti servono; dalla 0.6.0 giudica la finestra di ciascun batch come fa la chain (le release successive lo mantengono). |
@@ -330,19 +330,19 @@ flowchart TD
 I rollup optimistic assumono per default che i batch inviati siano validi e si affidano alle **prove di frode (fraud proof)** per la risoluzione delle contestazioni.
 
 * **Sistema di prova**: `fraud` (prove di frode interattive).
-* **Sequencer**: `dedicated` o `shared`.
+* **Sequencer**: i nuovi rollup optimistic (v3.2.8 e successive) eseguono `qledger-v1` e devono essere `based`; i rollup creati in precedenza mantengono `dedicated` o `shared`.
 * **Finalità**: ritardata fino alla scadenza di una finestra di contestazione configurabile senza contestazioni riuscite.
 * **Contestazioni**: chiunque può contestare un batch inviato entro la finestra depositando una cauzione e una fraud proof. Una contestazione congela il batch; dalla v3.2.5 (entrambe le reti) può poi risolverla qualsiasi account, mentre prima della v3.2.5 poteva farlo solo il creatore del rollup. La chain verifica da sé la prova: una frode accertata respinge il batch e remunera chi ha contestato, una contestazione respinta riporta il batch allo stato `submitted`. Dalla v3.2.5 una frode accertata respinge anche ogni batch successivo non finalizzato, che il sequencer reinvia dall'ultima root valida con gli stessi indici (consultate [comportamento della chain v3.2.5](#v325)). Consultate [Deploying a Rollup](/rollups/deploying-a-rollup#challenge-a-batch-optimistic-rollups).
-* **Durata della finestra**: la finestra predefinita è di 604.800 "secondi" sulla mainnet (il `default_challenge_window` del modulo; il valore predefinito della testnet è di 3.600 secondi, letto il 27 ottobre 2026, e un rollup può impostare il proprio). **Prima della v3.2.4 (sulla mainnet, prima dell'altezza 3.742.566)** la chain la converte in blocchi a un valore fisso di 6 secondi per blocco, ovvero **100.800 blocchi**, quindi il tempo realmente trascorso segue il block time effettivo (circa 3,7 giorni con gli attuali blocchi della mainnet da ≈3,1 s); pianificate in blocchi, non in giorni. **Dalla v3.2.4**, un batch inviato dall'altezza dell'upgrade in poi ottiene una finestra misurata in secondi di block time (7 giorni pieni); i batch precedenti mantengono la regola del conteggio in blocchi. L'altezza dell'upgrade è 8.337.253 sulla testnet (dal 19 ottobre 2026) e 3.742.566 sulla mainnet (23 ottobre 2026).
+* **Durata della finestra**: la finestra predefinita è di 604.800 "secondi" sulla mainnet (il `default_challenge_window` del modulo; il valore predefinito della testnet è di 3.600 secondi, letto il 27 ottobre 2026, e un rollup può impostare il proprio). **Prima della v3.2.4 (sulla mainnet, prima dell'altezza 3.742.566)** la chain la converte in blocchi a un valore fisso di 6 secondi per blocco, ovvero **100.800 blocchi**, quindi il tempo realmente trascorso segue il block time effettivo (circa 5,6 giorni con gli attuali blocchi della mainnet da ≈4,8 s); pianificate in blocchi, non in giorni. **Dalla v3.2.4**, un batch inviato dall'altezza dell'upgrade in poi ottiene una finestra misurata in secondi di block time (7 giorni pieni); i batch precedenti mantengono la regola del conteggio in blocchi. L'altezza dell'upgrade è 8.337.253 sulla testnet (dal 19 ottobre 2026) e 3.742.566 sulla mainnet (23 ottobre 2026).
 
 #### ZK (Zero-Knowledge) {#zk}
 
 I rollup ZK allegano una prova di validità crittografica a ogni batch, dimostrando la correttezza della transizione di stato senza dover rieseguire le transazioni.
 
-* **Sistema di prova**: `snark` (prove succinte) o `stark` (prove trasparenti, senza trusted setup).
+* **Sistema di prova**: `snark` (prove succinte). `stark` è definito ma le sue chiavi e i suoi batch sono rifiutati dalla v3.2.8.
 * **Sequencer**: `dedicated` o `shared`.
 * **Finalità**: al momento della verifica della prova valida, senza finestra di contestazione.
-* **Maturità**: **il settlement ZK non è stato provato su nessuna delle due reti.** I batch SNARK sono pensati per essere verificati on-chain (Groth16 su BLS12-381) rispetto a una verifying key memorizzata insieme al rollup; i messaggi per la verifying key sono abilitati sulla mainnet dalla chain v3.2.7 (12 novembre 2026) e sulla testnet dal 6 novembre 2026, senza che sia stato provato alcun rollup ZK. La verifica STARK è sperimentale: è opt-in e controlla un circuito dimostrativo, non la transizione di stato del vostro rollup. Consultate **[ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)**.
+* **Maturità**: i batch SNARK vengono verificati on-chain (Groth16 su BLS12-381) rispetto a una verifying key memorizzata insieme al rollup (messaggi abilitati sulla mainnet dalla chain v3.2.7). Sono stati finalizzati sulla testnet; sulla mainnet non esiste alcun rollup ZK. Considerate il settlement ZK non pronto per la produzione. Consultate **[ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)**.
 
 #### Based {#based}
 
@@ -352,7 +352,7 @@ I rollup based delegano il sequencing delle transazioni ai proposer di QoreChain
 * **Sequencer**: `based` (obbligatorio, imposto dalla validazione on-chain).
 * **Finalità**: segue la conferma della chain ospitante.
 * **Compromesso**: modello operativo più semplice, poiché i validatori di QoreChain gestiscono il sequencing, al costo del controllo di latenza di un sequencer dedicato.
-* **Stato oggi**: `based` è registrato nella configurazione del rollup, ma QoreChain non ammette ancora i proposer L1 come sottoscrittori dei batch; è il creatore del rollup a inviarli (consultate [Modalità sequencer](#sequencer-modes)).
+* **Stato oggi**: dalla v3.2.8 il sequencing based è attivo su entrambe le reti: la chain ordina i post del rollup e ogni batch li consuma in ordine. Chi può inviare i batch dipende dal rollup (vedi [Sequencing based](/rollups/rdk-v328#based-sequencing)); su un rollup con settlement `based` invia solo il sequencer del rollup.
 
 #### Sovereign {#sovereign}
 
@@ -370,7 +370,7 @@ La modalità di settlement vincola quali sistemi di prova sono validi. Questi ab
 | Modalità di settlement | `fraud` | `snark` | `stark` | `none` |
 | ---------------------- | :-----: | :-----: | :-----: | :----: |
 | **optimistic**  | Obbligatorio | - | - | - |
-| **zk**          | - | Supportato | Supportato | - |
+| **zk**          | - | Supportato | Rifiutato dalla v3.2.8 | - |
 | **based**       | - | - | - | Obbligatorio |
 | **sovereign**   | - | - | - | Obbligatorio |
 
@@ -382,10 +382,10 @@ Il sequencer determina chi ordina le transazioni all'interno di un blocco del ro
 | -------- | ------------- | ---- |
 | **`dedicated`** | Un singolo indirizzo operatore designato | Latenza minima; richiede fiducia nell'operatore per la liveness e l'ordinamento equo |
 | **`shared`** | Un insieme condiviso di sequencer | Ordinamento distribuito tra l'insieme; overhead di coordinamento leggermente maggiore |
-| **`based`** | I proposer L1 di QoreChain | Eredita la sicurezza dei validatori della chain ospitante e la resistenza alla censura; obbligatorio per il settlement `based` |
+| **`based`** | Ordine di inclusione su QoreChain | Dalla v3.2.8 la chain conserva in ordine ogni post nell'inbox del rollup; obbligatorio per il settlement `based` e per `qledger-v1` |
 
 :::note Cosa viene imposto oggi
-On-chain, un batch può essere inviato solo dall'indirizzo sequencer configurato del rollup oppure, quando non ne è impostato nessuno (è il caso di ogni preset), dal suo creatore. Le modalità `shared` e `based` sono registrate nella configurazione del rollup, ma QoreChain non ammette ancora un elenco di sequencer condivisi né i proposer L1 come sottoscrittori dei batch; queste modalità descrivono il design previsto.
+Chi può inviare un batch dipende dal rollup. Su un rollup `qledger-v1` qualsiasi account che detenga un bond di submitter (1,000 QOR) può inviare; su un rollup `zk` Groth16 based può farlo qualsiasi account; negli altri casi il sequencer configurato o, quando non ne è impostato nessuno, il creatore. Vedi [Sequencing based](/rollups/rdk-v328#based-sequencing). La chain non ammette un elenco di sequencer condivisi, quindi `shared` è registrato solo nella configurazione.
 :::
 
 ### Scegliere un paradigma
@@ -393,7 +393,7 @@ On-chain, un batch può essere inviato solo dall'indirizzo sequencer configurato
 | Se volete... | Considerate |
 | ------------ | ----------- |
 | La configurazione operativa più semplice, con i validatori di QoreChain che sequenziano | **based** |
-| Finalità rapida con garanzie crittografiche (non ancora utilizzabile) | **zk** (`snark` / `stark`) |
+| Finalità rapida con garanzie crittografiche (non pronto per la produzione) | **zk** (`snark`) |
 | Un modello ben consolidato con risoluzione economica delle contestazioni | **optimistic** (`fraud`) |
 | Piena indipendenza con un proprio consensus, ancorato per la verificabilità | **sovereign** |
 

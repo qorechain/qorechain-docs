@@ -10,7 +10,7 @@ sidebar_position: 5
 이 가이드에서는 QOR 토큰 전송, 트랜잭션 조회, 그리고 QoreChain의 네이티브, EVM, SVM 인터페이스를 통한 상호작용 방법을 다룹니다.
 
 :::note
-아래 명령어는 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**)을 기준으로 합니다. 메인넷(**`qorechain-vladi`**, EVM 체인 ID **9801**)은 2026년 6월 7일부터 운영 중이며 2026년 11월 26일부터 릴리스 v3.2.9를 실행합니다(테스트넷은 2026년 11월 24일부터 v3.2.10을 실행해 왔으며, 그 전에는 11월 20일부터 v3.2.9였습니다) — 메인넷에서 트랜잭션을 수행할 때는 **메인넷 연결하기** 페이지에 나온 메인넷 체인 ID와 엔드포인트로 교체하세요.
+아래 명령어는 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**)을 기준으로 합니다. 메인넷(**`qorechain-vladi`**, EVM 체인 ID **9801**)은 2026년 6월 7일에 처음 출시되었으며(현재 체인의 첫 블록은 2026년 6월 29일), 2026년 12월 9일부터 릴리스 v3.2.10을 실행합니다(테스트넷은 2026년 12월 8일부터 v3.3.0을 실행해 왔습니다). 메인넷에서 트랜잭션을 수행할 때는 **메인넷 연결하기** 페이지에 나온 메인넷 체인 ID와 엔드포인트로 교체하세요.
 :::
 
 ## 잔액 확인하기
@@ -48,22 +48,17 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorecha
 # generate the ML-DSA-87 key (stored under ~/.qorechaind/pqc/mypqc.dilithium, mode 0600, not encrypted)
 qorechaind tx pqc gen-key mypqc
 
-# register the printed public key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
-  --chain-id qorechain-diana --gas 600000 --fees 90000uqor
-```
-
-v3.2.3부터 체인은 등록 시 선택적인 **소유 증명(proof of possession)**도 받으며, 약한 키, 퇴화(degenerate) 키, 이미 사용된 키는 거부합니다. 소유 증명을 첨부하려면 `register-key-v2`로 등록하고 로컬 키 이름을 지정하세요.
-
-```bash
+# register the printed public key for your account, with a proof of possession
 qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --from mykey --pqc-key mypqc \
   --chain-id qorechain-diana --gas 600000 --fees 90000uqor
 ```
 
+`--pqc-key`는 `gen-key` 또는 `recover-key`로 만든 로컬 키의 이름이며, CLI는 이를 사용해 <strong>소유 증명(proof of possession)</strong>을 첨부합니다. 이 명령은 두 네트워크 모두에서 동작합니다(v3.2.3부터). 테스트넷은 증명이 없는 첫 등록을 거부합니다(`pqc` 코드 231, 수수료 없음). 기존 `tx pqc register-key` 명령은 증명을 담을 수 없으므로, 테스트넷은 이 명령을 통한 첫 등록을 거부합니다. 이미 등록된 키가 있는 계정은 할 일이 없습니다. v3.2.3부터 체인은 약한 키, 퇴화(degenerate) 키, 이미 사용된 키도 거부합니다.
+
 PQC 키 파일은 복구 문구만큼 신중하게 백업하세요. 이 키는 `qorechaind tx pqc recover-key`로 복구 문구에서 다시 도출할 수 있습니다. [QoreX](/qorex/overview)와 QoreChain SDK는 키 등록을 대신 처리해 줍니다. 전체 하이브리드 흐름은 [지갑 설정](/getting-started/wallet-setup)을 참고하세요.
 
 :::caution Cosmos 전송에는 하이브리드 PQC 서명이 필요합니다
-Cosmos 레인에서는 네트워크 설정이 `hybrid_signature_mode = required`입니다(라이브 네트워크는 v3.2 라인을 실행합니다). 클래식 서명만 있는 트랜잭션은 **거부됩니다**. CLI 없이 코드로 하이브리드 서명을 생성하려면 오픈소스 [**qorechain-pqc**](/developer-guide/post-quantum-signing) 라이브러리(`hybridSignBytes`)와 QoreChain SDK가 동일한 기능을 제공합니다.
+Cosmos 레인에서는 네트워크 설정이 `hybrid_signature_mode = required`입니다(두 네트워크 모두). 클래식 서명만 있는 트랜잭션은 **거부됩니다**. CLI 없이 코드로 하이브리드 서명을 생성하려면 오픈소스 [**qorechain-pqc**](/developer-guide/post-quantum-signing) 라이브러리(`hybridSignBytes`)와 QoreChain SDK가 동일한 기능을 제공합니다.
 :::
 
 공동 서명된 트랜잭션이 수락되면 CLI가 트랜잭션 해시를 반환합니다.
@@ -223,7 +218,7 @@ EVM 레인의 나머지 부분은 달라지지 않았습니다. MetaMask, ethers
 | `max-txs` | 윈도우가 받아들이는 EVM 트랜잭션 수 | 1 – 1,000 |
 | `max-value` | 윈도우가 받아들이는 총 유출량(uqor 단위): 전송 금액 **더하기** 각 트랜잭션이 지불할 수 있는 최대 수수료(가스 한도 × 수수료 상한), 올림 처리 | 0 초과 |
 
-* 17,280 블록은 메인넷에서 약 15시간(블록당 약 3.1초), 테스트넷에서 약 6시간(블록당 약 1.3초)입니다.
+* 17,280 블록은 메인넷에서 약 23시간(블록당 약 4.8초), 테스트넷에서 약 7시간(블록당 약 1.5초)입니다.
 * 받아들여진 뒤 실패한 트랜잭션도 슬롯과 금액 예산을 소모합니다.
 * 새 윈도우를 열면 이전 윈도우를 **대체**하며, 소비량은 0부터 다시 시작합니다.
 * CLI는 `max-value`를 `uqor` 또는 `qor` 단위로 받습니다(`1000qor` = 1,000,000,000 uqor).
@@ -234,7 +229,7 @@ EVM 레인의 나머지 부분은 달라지지 않았습니다. MetaMask, ethers
 **2단계 — 윈도우 열기.** 윈도우 열기는 Cosmos 레인 트랜잭션이므로, 서명 없이 먼저 만든 다음 공동 서명합니다.
 
 ```bash
-# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 6.4 hours on mainnet)
+# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 9.6 hours on mainnet)
 qorechaind tx pqc open-evm-window 7200 20 1000qor --from mykey \
   --chain-id qorechain-diana --gas 400000 --fees 60000uqor --generate-only > window.json
 

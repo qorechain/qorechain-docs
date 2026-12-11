@@ -7,10 +7,12 @@ sidebar_position: 1
 
 # Konsensüs Mekanizması
 
-QoreChain, doğrulayıcıları üç uzmanlaşmış havuza ayıran ve güvenlik, merkeziyetsizlik ile performansı dengelemek için itibar ağırlıklı seçim kullanan bir konsensüs mekanizması olan **Üçlü Havuz Bileşik Hisse Kanıtı'nı (Triple-Pool Composite Proof-of-Stake, CPoS)** uygular. CPoS, `x/qca` modülünde uygulanır ve **QoreChain Konsensüs Motoru** üzerinde çalışır.
+`x/qca` modülü, **Üçlü Havuz Bileşik Hisse Kanıtı'nı (Triple-Pool Composite Proof-of-Stake, CPoS)** tanımlar; bu, doğrulayıcıları üç uzmanlaşmış havuza ayıran ve güvenlik, merkeziyetsizlik ile performansı dengelemek için itibar ağırlıklı seçim kullanan, **QoreChain Konsensüs Motoru** üzerinde çalışan bir tasarımdır. Bugün blok üretimi standart stake ağırlıklı hisse kanıtını kullanır.
 
-:::note Güncel durum (ana ağ 23 Ekim 2026'da v3.2.4 üzerinde kontrol edildi; ana ağ 26 Kasım 2026'dan beri v3.2.9 çalıştırıyor ve test ağı, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 çalıştırıyor)
-Bu sayfada açıklanan Üçlü Havuz CPoS mantığı — havuz sınıflandırması, havuz ağırlıklı öneren seçimi, ödül bağlanma eğrisi, aşamalı kesme ve QDRW sayımı — `x/qca` modülünde uygulanmıştır ve parametreleri zincir üzerindedir, ancak **henüz blok üretimine, ödüllere, kesmeye veya yönetişim sayımına bağlanmamıştır**. Bugün öneren rotasyonu standart hisse ağırlıklı doğrulayıcı rotasyonudur, kesme standart `x/slashing` parametrelerini izler (kesinti penceresi 10,000 blok, imzalanan oran %5'in altına düştüğünde hapis, %1 kesinti kesmesi ve %5 çift imza kesmesi, 10 dakikalık hapis) ve öneriler bağlanmış hisse üzerinden sayılır (yeter sayı %33.4, eşik %50, veto %33.4). Aşağıdaki tasarım, modülün nereye doğru ilerlediğini açıklar. Ana ağda v3.2.7'ye kadar hiçbir sürüm bunu değiştirmemiştir ve test ağının staking, kesme ve yönetişim parametreleri ana ağınkilerle aynıdır (27 Ekim 2026'da kontrol edildi, daha kısa yönetişim oylama süreleri hariç); bugün uygulanan **kurallar** [Yürürlükteki doğrulayıcı kabul ve staking kuralları](#admission) bölümünde listelenmiştir.
+**Blok imzalama:** ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar; bu kuantum sonrası değildir. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren her doğrulayıcı imzası Ed25519'un yanında bir ML-DSA-65 imzası taşımalıdır.
+
+:::note Güncel durum (ana ağ 23 Ekim 2026'da v3.2.4 üzerinde kontrol edildi; ana ağ 9 Aralık 2026'dan beri v3.2.10, test ağı ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
+Bu sayfada açıklanan Üçlü Havuz CPoS mantığı — havuz sınıflandırması, havuz ağırlıklı öneren seçimi, ödül bağlanma eğrisi, aşamalı kesme ve QDRW sayımı — `x/qca` modülünde uygulanmıştır ve parametreleri zincir üzerindedir, ancak **henüz blok üretimine, ödüllere, kesmeye veya yönetişim sayımına bağlanmamıştır**. Bugün öneren rotasyonu standart hisse ağırlıklı doğrulayıcı rotasyonudur, kesme standart `x/slashing` parametrelerini izler (kesinti penceresi 10,000 blok, imzalanan oran %5'in altına düştüğünde hapis, %1 kesinti kesmesi ve %5 çift imza kesmesi, 10 dakikalık hapis) ve öneriler bağlanmış hisse üzerinden sayılır (yeter sayı %33.4, eşik %50, veto %33.4). Aşağıdaki tasarım, modülün nereye doğru ilerlediğini açıklar. Ana ağda v3.2.10'a kadar hiçbir sürüm bunu değiştirmemiştir ve test ağının staking, kesme ve yönetişim parametreleri ana ağınkilerle aynıdır (27 Ekim 2026'da kontrol edildi, daha kısa yönetişim oylama süreleri hariç); bugün uygulanan **kurallar** [Yürürlükteki doğrulayıcı kabul ve staking kuralları](#admission) bölümünde listelenmiştir.
 :::
 
 Konsensüs parametrelerini çalışma zamanında ayarlamak üzere tasarlanan pekiştirmeli öğrenme optimizasyon katmanı **PRISM** (Policy-driven Reinforcement-learning for Intelligent State Machines) markasıyla anılır. Ayrıntılar için [PRISM Konsensüs Motoru](/architecture/prism-consensus-engine) sayfasına bakın.
@@ -80,7 +82,7 @@ Blok önereni seçimi, iki aşamalı deterministik bir süreci izler.
 Deterministik bir rastgele değer, sonraki bloğu hangi havuzun önereceğini seçer:
 
 ```
-seed = SHA256(lastBlockHash || height || "pool")
+seed = SHAKE256(lastBlockHash || height || "pool")
 randVal = uint64(seed[:8]) / MaxUint64    // uniform in [0, 1)
 ```
 
@@ -196,8 +198,8 @@ Ceza, bir doğrulayıcının ne kadar geçmiş ihlal biriktirdiğine bakılmaks�
    * İhlal 1: `0.5^(50000 / 100000) = 0.5^0.5 = 0.707`
    * İhlal 2: `0.5^(150000 / 100000) = 0.5^1.5 = 0.354`
    * `effective_count = 0.707 + 0.354 = 1.061`
-2. **Artış**: `1.5^1.061 = 1.516`
-3. **Ceza**: `0.01 * 1.516 * 2.0 = 0.0303` (%3.03)
+2. **Artış**: `1.5^1.061 = 1.537`
+3. **Ceza**: `0.01 * 1.537 * 2.0 = 0.0307` (%3.07)
 
 Bunu ilk kez ihlal eden biriyle karşılaştırın: `0.01 * 1.5^0 * 2.0 = 0.02` (%2.0).
 
@@ -205,7 +207,7 @@ Bunu ilk kez ihlal eden biriyle karşılaştırın: `0.01 * 1.5^0 * 2.0 = 0.02` 
 
 ## QDRW Yönetişimi
 
-QoreChain yönetişimi, plütokratik ele geçirmeyi önlerken uzun vadeli ağ katılımcılarını ödüllendirmek için **İtibar Ağırlıklı Kuadratik Delegasyon'u (Quadratic Delegation with Reputation Weighting, QDRW)** kullanır.
+QoreChain yönetişimi, büyük stake'lerin ağırlığını azaltırken uzun vadeli ağ katılımcılarını ödüllendirmek üzere tasarlanmış **İtibar Ağırlıklı Kuadratik Delegasyon'u (Quadratic Delegation with Reputation Weighting, QDRW)** kullanır.
 
 ### Oy Gücü Formülü
 
@@ -230,17 +232,17 @@ ReputationMultiplier(r) = 0.5 + 1.5 * sigmoid(6 * (r - 0.5))
 
 | İtibar Puanı     | Çarpan     |
 | ---------------- | ---------- |
-| 0.0              | 0.50       |
-| 0.1              | 0.52       |
-| 0.2              | 0.58       |
-| 0.3              | 0.71       |
-| 0.4              | 0.93       |
+| 0.0              | 0.57       |
+| 0.1              | 0.62       |
+| 0.2              | 0.71       |
+| 0.3              | 0.85       |
+| 0.4              | 1.03       |
 | 0.5              | 1.25       |
-| 0.6              | 1.57       |
-| 0.7              | 1.79       |
-| 0.8              | 1.92       |
-| 0.9              | 1.98       |
-| 1.0              | 2.00       |
+| 0.6              | 1.47       |
+| 0.7              | 1.65       |
+| 0.8              | 1.79       |
+| 0.9              | 1.88       |
+| 1.0              | 1.93       |
 
 ### Kuadratik Ölçeklendirme
 

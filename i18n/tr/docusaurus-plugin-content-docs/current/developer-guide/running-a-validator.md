@@ -10,7 +10,7 @@ sidebar_position: 9
 Bu kılavuz, QoreChain ağında bir doğrulayıcı (validator) oluşturmayı, havuz sınıflandırma tasarımını anlamayı, bir PQC anahtarı (hibrit ML-DSA-87 imzaları, FIPS 204) kaydetmeyi ve düğümünüzü izlemeyi kapsar.
 
 :::note
-Bu kılavuz **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**) hedefler; 7 Haziran 2026'dan beri canlı olup **v3.2.9** düğüm sürümünü çalıştırır (yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı; ondan önce v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı). Bir doğrulayıcının v3.2.9 ikili dosyasını çalıştırması gerekir (ana ağ manifestosunun `version` ve `minCompatible` değerlerinin ikisi de 3.2.9'dur, 29 Kasım 2026'da okundu); hâlâ v3.2.8 üzerinde olan bir düğüm 4.420.000 yüksekliğinde durdu ve v3.2.9 paketine ihtiyaç duyar (bkz. [Düğüm Çalıştırma: Yükseltmeler](/developer-guide/running-a-node#upgrades)). **`qorechain-diana`** test ağı (EVM zincir kimliği **9800**) 24 Kasım 2026'dan beri v3.2.10 çalıştırır (v3.2.9 20 Kasım'dan, v3.2.8 12 Kasım'dan itibaren; manifestosunun `version` ve `minCompatible` değerlerinin ikisi de 3.2.10'dur, bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades) içindeki testnet notu) ve canlıya geçmeden önce kurulumunuzu prova etmek için önerilir. Hedef ağınız için uygun `--chain-id` değerini kullanın. Blok süreleri farklıdır: ana ağda yaklaşık 3,1 sn (27 Ekim 2026'da son 1.000 blok 52 dakika 21 saniye sürdü), test ağında yaklaşık 1,3 sn; ikisi de değişir, bu nedenle blok sayılarını her ağ için ayrı ayrı süreye çevirin.
+Bu kılavuz **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**) hedefler; ilk olarak 7 Haziran 2026'da başlatılmış (mevcut zincirin ilk bloğu 29 Haziran 2026) olup **v3.2.10** düğüm sürümünü çalıştırır (21 numaralı hızlandırılmış yönetişim önerisiyle 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı; ondan önce v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde, v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı). Bir doğrulayıcının v3.2.10 ikili dosyasını çalıştırması gerekir (ana ağ manifestosunun `version` değeri 3.2.10 ve `minCompatible` değeri 3.2.9'dur, 11 Aralık 2026'da okundu); hâlâ v3.2.9 üzerinde olan bir düğüm 4.653.500 yüksekliğinde durdu ve v3.2.10 paketine ihtiyaç duyar (bkz. [Düğüm Çalıştırma: Yükseltmeler](/developer-guide/running-a-node#upgrades)). **`qorechain-diana`** test ağı (EVM zincir kimliği **9800**) 8 Aralık 2026'dan beri v3.3.0 çalıştırır (v3.2.10 24 Kasım'dan, v3.2.9 20 Kasım'dan, v3.2.8 12 Kasım'dan itibaren; manifestosunun `version` ve `minCompatible` değerlerinin ikisi de 3.3.0'dır, bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node#upgrades) içindeki testnet notu) ve canlıya geçmeden önce kurulumunuzu prova etmek için önerilir. Hedef ağınız için uygun `--chain-id` değerini kullanın. Blok süreleri farklıdır: ana ağda yaklaşık 4,8 sn, test ağında yaklaşık 1,5 sn (11 Aralık 2026'da ölçüldü); ikisi de değişir, bu nedenle blok sayılarını her ağ için ayrı ayrı süreye çevirin.
 :::
 
 :::caution Kaynak derlemesi değil, yayın (release) ikili dosyasını kullanın
@@ -35,7 +35,7 @@ Blok üretimi standart, stake ağırlıklı doğrulayıcı rotasyonunu kullanır
 
 ## Ağa Katılma {#joining}
 
-**Katılmanın varsayılan yolu olarak state sync kullanın.** Blokları yeniden oynatmak yerine, genesis'ten itibaren her bloğu yeniden oynatmak yerine, eşlerden yakın tarihli bir uygulama durumunu getirir. Anlık görüntü (snapshot) indirmesi yalnızca bir yedektir: ana ağ manifestindeki anlık görüntü hâlâ 21 Ağustos 2026 arşividir (yükseklik 1.966.629, yaklaşık 27 GB); birkaç yükseltmeden öncedir ve ardından yaklaşık iki aylık bloğu yeniden oynatır, test ağı ise hiç anlık görüntü yayımlamaz.
+**Katılmanın varsayılan yolu olarak state sync kullanın.** Blokları yeniden oynatmak yerine, genesis'ten itibaren her bloğu yeniden oynatmak yerine, eşlerden yakın tarihli bir uygulama durumunu getirir. Anlık görüntü (snapshot) indirmesi yalnızca bir yedektir: ana ağ manifestindeki anlık görüntü hâlâ 21 Ağustos 2026 arşividir (yükseklik 1.966.629, yaklaşık 27 GB); birkaç yükseltmeden öncedir ve ardından yaklaşık iki aylık bloğu yeniden oynatır, test ağı ise hiç anlık görüntü yayımlamaz. Test ağında `[statesync]` ayrıca `trust_pq_hash` gerektirir; bkz. [Bir Düğüm Çalıştırma: state sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Manifestin belirttiği yayın sürümü `qorechaind` dosyasını kurun (bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node#fetch-the-manifest)), `qorechaind init <moniker> --chain-id qorechain-vladi` komutunu çalıştırın, ardından orada anlatıldığı gibi manifestin genesis, peers ve seeds değerlerini yerine koyun ve `app.toml` içinde `minimum-gas-prices = "0.1uqor"` ayarlayın.
 2. Güven noktasını manifestten alın ve `config.toml` içindeki `[statesync]` bölümünü yazın:
@@ -109,7 +109,7 @@ Disk kullanımı nasıl katıldığınıza bağlıdır. `pruning = "custom"` (ke
 
 ## Ağ Nasıl Yönetiliyor {#network-organisation}
 
-27 Ekim 2026'da ağın, birkaç ülkede ve birden fazla barındırma sağlayıcısında 8 aktif doğrulayıcısı vardır. Herkese açık uç noktalar (`rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`) bir uç ağın (edge network) arkasındaki özel, doğrulayıcı olmayan düğümler tarafından sunulur, asla doğrulayıcılar tarafından değil ve doğrulayıcıların IP adresleri DNS'te yayımlanmaz. Oy gücü bonded stake'i izler: minimum öz-bağlamayla başlayan yeni bir doğrulayıcı gücün küçük bir payıyla başlar ve delegasyonlar geldikçe büyür.
+27 Ekim 2026'da ağın 8 aktif doğrulayıcısı vardır. Herkese açık uç noktalar (`rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`) bir uç ağın (edge network) arkasındaki özel, doğrulayıcı olmayan düğümler tarafından sunulur, asla doğrulayıcılar tarafından değil ve doğrulayıcıların IP adresleri DNS'te yayımlanmaz. Oy gücü bonded stake'i izler: minimum öz-bağlamayla başlayan yeni bir doğrulayıcı gücün küçük bir payıyla başlar ve delegasyonlar geldikçe büyür.
 
 ---
 
@@ -153,6 +153,8 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
+**Blok imzaları.** Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren bir doğrulayıcı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır.
+
 Ağ ücret tabanı **gas birimi başına 0,1 uqor**'dur; dolayısıyla 600.000 gas limiti en az 60.000 uqor gerektirir.
 
 | `validator.json` alanı         | Açıklama                                              |
@@ -179,7 +181,7 @@ qorechaind query staking validator $(qorechaind keys show mykey --bech val -a)
 Aşağıdaki havuz sınıflandırması `x/qca` tasarımıdır. Parametreleri zincir üzerindedir (`qorechaind query qca config`), ancak blok önerenler henüz havuza göre seçilmez ve havuzlar ödülleri veya slashing'i henüz değiştirmez.
 :::
 
-QoreChain'in `x/qca` (Quantum Consensus Allocation) modülü bir **üç havuzlu sınıflandırma sistemi** tanımlar. Her **1.000 blokta bir** (ana ağın 3,1 sn'lik bloklarında yaklaşık 52 dakika), doğrulayıcıların itibarlarına ve stake'lerine göre üç havuzdan birine yeniden sınıflandırılması amaçlanır:
+QoreChain'in `x/qca` (Quantum Consensus Allocation) modülü bir **üç havuzlu sınıflandırma sistemi** tanımlar. Her **1.000 blokta bir** (ana ağın 4,8 sn'lik bloklarında yaklaşık 80 dakika), doğrulayıcıların itibarlarına ve stake'lerine göre üç havuzdan birine yeniden sınıflandırılması amaçlanır:
 
 | Havuz                                 | Kriter                                              | Blok Tahsisi |
 | -------------------------------------- | ---------------------------------------------------- | ------------ |
@@ -253,7 +255,7 @@ qorechaind query slashing params
 
 | Parametre | Değer |
 | --- | --- |
-| İmzalanan blok penceresi | 10.000 blok (ana ağda blok başına 3,1 sn ile yaklaşık 8,7 saat; test ağında daha kısa) |
+| İmzalanan blok penceresi | 10.000 blok (ana ağda blok başına 4,8 sn ile yaklaşık 13 saat; test ağında daha kısa) |
 | Pencere başına gereken minimum imza | %5 (`min_signed_per_window` = 0.05): bir doğrulayıcı, son 10.000 bloğun **%5'inden azını** imzaladığında, yani %95'ten fazlasını kaçırdığında hapse atılır |
 | Çevrimdışı kalma hapis süresi | 600 saniye (10 dakika) |
 | Çevrimdışı kalma slashing oranı | Stake'in %1'i |
@@ -285,7 +287,7 @@ penalty = base_rate * escalation^effective_count * severity
 
 2. **Ceza üstel olarak artar.** Ceza, yukarıdaki formüle göre etkin sayaca bağlı olarak artar; bu nedenle tekrar eden ihlaller çok daha büyük cezalarla karşılaşır.
 
-3. **Etkin sayaç zamanla azalır.** Etkin sayaç, 100.000 bloklık bir yarı ömürle azalır (ana ağın 3,1 sn'lik bloklarında yaklaşık 3,6 gün), bu da doğrulayıcıların iyi davranış süresinin ardından toparlanmasına imkân tanır.
+3. **Etkin sayaç zamanla azalır.** Etkin sayaç, 100.000 bloklık bir yarı ömürle azalır (ana ağın 4,8 sn'lik bloklarında yaklaşık 5,5 gün), bu da doğrulayıcıların iyi davranış süresinin ardından toparlanmasına imkân tanır.
 
 4. **Tekil olaylar ile tekrarlayan ihlaller.** Kazara oluşan tek bir çevrimdışı kalma olayı küçük bir cezayla sonuçlanırken, tekrarlayan ihlaller üstel olarak artan sonuçlar doğurur.
 
@@ -308,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` bir **sahiplik kanıtı** (proof of possession) ekler: anahtar `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` değerini imzalar ve zincir bunu doğrular; böylece hiç kimse özel yarısına sahip olmadığı bir açık anahtarı kaydedemez. v3.2.3'te isteğe bağlıdır ve önerilir. v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri) hesap kaydı ayrıca bir kanıtın doğrulanıp doğrulanmadığını da bildirir (`possession_proven`, `GET /qorechain/pqc/v1/account/{address}` içinde).
+`--pqc-key mypqc` bir **sahiplik kanıtı** (proof of possession) ekler: anahtar `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` değerini imzalar ve zincir bunu doğrular; böylece hiç kimse özel yarısına sahip olmadığı bir açık anahtarı kaydedemez. Ana ağda isteğe bağlıdır ve önerilir. Test ağı bunu ilk kayıt için zorunlu kılar ve kanıtsız olanı reddeder (`pqc` kodu 231, ücret alınmaz). Zaten kayıtlı hesaplar hiçbir şey yapmaz. v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri) hesap kaydı ayrıca bir kanıtın doğrulanıp doğrulanmadığını da bildirir (`possession_proven`, `GET /qorechain/pqc/v1/account/{address}` içinde).
 
 :::note v3.2.3'ün anahtar kaydında değiştirdikleri
 * Kayıtlı anahtarı **olmayan** bir hesap yalnızca kaydın kendisini gönderebilir: hibrit imza uzantısı taşıyan diğer tüm işlemler reddedilir. Önce kaydolun, ardından diğer her şeyi `tx pqc cosign` ile imzalayın.
@@ -323,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | Hex kodlamasında 2592 bayt uzunluğunda ML-DSA-87 açık anahtarı |
 | `hybrid`       | Anahtar türü (hybrid = hem klasik hem PQC)                |
 
-(`qorechaind tx pqc register-key <pubkey-hex> hybrid`, Dilithium-5 için eşdeğer eski biçimdir.)
+(`qorechaind tx pqc register-key` eski komuttur. Sahiplik kanıtı taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder.)
 
 :::caution `--gas` değerini açıkça belirtin
 ML-DSA-87 açık anahtarı 2.592 bayt uzunluğundadır ve bunu zincir üzerine yazmak varsayılan 200.000 gas limitini aşabilir (ana ağdaki kayıtlar 220.000 ile 350.000 arasında gas kullanmıştır). `--gas 600000` (veya daha yüksek) belirtilmeden işlem, belirsiz bir `out of gas` hatasıyla başarısız olabilir. Ücret en az gas limitinin 0,1 uqor ile çarpımı kadar olmalıdır; dolayısıyla `--gas 600000` için `--fees 60000uqor` veya daha fazlası gerekir.
@@ -354,7 +356,8 @@ Uç noktayı, `config.toml` dosyasındaki `[instrumentation]` bölümünde `prom
 ### İtibar Parametrelerini Sorgulama
 
 ```bash
-# Formula weights only (there is no per-validator score query)
+# Formula weights only. The CLI has no per-validator score query;
+# use GET /qorechain/reputation/v1/validator/{address}
 qorechaind query reputation params
 ```
 
@@ -438,7 +441,7 @@ Ağ ücret tabanı gas birimi başına 0,1 uqor'dur. Kayıtlı PQC anahtarı **o
 ## Bağlı Ağları Doğrulama {#connected-networks}
 
 :::caution Henüz etkin bir bağlı ağ yok
-Köprü modülü ana ağda ve test ağında dağıtılmıştır, ancak **hiçbir köprü rotası etkin değildir**: 37 zincir yapılandırmasının tamamı `pending` durumundadır, kayıtlı köprü doğrulayıcısı yoktur, hiçbir köprü işlemi hiç oluşturulmamıştır ve ana ağda hiçbir IBC kanalı açık değildir (test ağında bir transfer kanalı vardır, ancak bu bir köprü rotası değildir). Aşağıdaki çerçeve tasarımı anlatır; bugün bağlı bir ağda doğrulanacak bir şey yoktur.
+Köprü modülü ana ağda ve test ağında dağıtılmıştır, ancak **hiçbir köprü rotası etkin değildir**: 37 zincir yapılandırmasının tamamı `pending` durumundadır, ana ağda köprü doğrulayıcısı yoktur (test ağında kayıtlı üç tane vardır), hiçbir köprü işlemi hiç oluşturulmamıştır ve ana ağda hiçbir IBC kanalı açık değildir (test ağında on transfer kanalı vardır, bunlar köprü rotası değildir). Aşağıdaki çerçeve tasarımı anlatır; bugün bağlı bir ağda doğrulanacak bir şey yoktur.
 :::
 
 Tasarım (**v3.1.80** zincir sürümünden beri), bir QoreChain doğrulayıcısının [köprü](/architecture/bridge-architecture) aracılığıyla bağlanan ağların doğrulanmasına da yardımcı olmasına olanak tanır. Bu, **lisansa bağlı ve isteğe bağlı (opt-in)** bir işlevdir:

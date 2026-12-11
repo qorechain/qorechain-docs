@@ -67,7 +67,7 @@ QoreX **브라우저 확장 프로그램**은 데스크톱용 QoreChain 지갑�
 
 0.2.6 이후 확장 프로그램에는 다음도 추가되었습니다. [하나의 비밀번호로 여러 지갑](#wallets), [직접 추가하는 Ethereum 방식 계정](#coin60), [Claim & restake](#stake)(청구 후 재스테이킹), **언스테이킹 진행 중** 목록, [컨트랙트로 토큰 추가](#custom-tokens), [모든 네트워크에서 받기](#receive), [취소 기능이 있는 연결된 사이트](#connected-sites), [EVM 접근 창](#evm-window), [dApp용 `signAndBroadcast`](#sign-and-broadcast), 그리고 모든 메시지, 수수료, 만료 시점을 보여주는 승인 화면.
 
-**권한 범위는 0.1.3 이후 변경되지 않았습니다.** [QoreX가 요청하는 권한](#permissions)을 참고하세요.
+**0.4.5부터 Chrome 및 Firefox 빌드는 `nativeMessaging`도 선언합니다.** [QoreX가 요청하는 권한](#permissions)을 참고하세요.
 
 :::note
 Safari에서는 승인 화면이 팝업 창이 아니라 브라우저 탭에서 열립니다. 확장 프로그램이 동일한 코드베이스에서 Apple의 Safari 웹 확장 래퍼로 패키징되기 때문입니다. 개발자 모드의 **AI 에이전트** 도구는 Safari에서 사용할 수 없습니다.

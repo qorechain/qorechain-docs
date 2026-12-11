@@ -103,7 +103,7 @@ node sign.mjs
 
 ## 4. テストネットで送信する（任意） {#send-on-testnet}
 
-ご自身のテストネットアカウントを使用してください（スクリプトにメインネットのニーモニックは決して使わないでください）。アカウントにはテストネットの QOR と登録済みの ML-DSA-87 鍵が必要です。QoreChain ウォレットはアカウント作成時にこの鍵を登録します。QoreSign での登録方法は [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) に示されています。
+ご自身のテストネットアカウントを使用してください（スクリプトにメインネットのニーモニックは決して使わないでください）。アカウントにはテストネットの QOR と登録済みの ML-DSA-87 鍵が必要です。QoreChain ウォレットはアカウントの最初のトランザクションでこの鍵を登録します。QoreSign での登録方法は [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) に示されています。
 
 ```js
 import { simulateTx, submitWithSignBytesFallback } from "@qorechain/qoresign/network";

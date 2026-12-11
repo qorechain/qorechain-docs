@@ -50,7 +50,8 @@ zincir üzerinde çalışır.
 `{ typeUrl,
 value }` oluşturmaz veya kendiniz bir payload kodlamazsınız.
 İstemcinin göndericisi, bağlı `TxClient`'in adresidir; `sourceVm` varsayılan
-olarak `"evm"` olur.
+olarak `"evm"`, hedef EVM olduğunda ise `"cosmwasm"` olur (SDK
+0.15.0; daha önceki sürümlerde bir EVM hedefi için bunu kendiniz ayarlayın).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

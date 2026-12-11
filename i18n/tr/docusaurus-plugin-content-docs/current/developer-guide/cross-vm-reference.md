@@ -12,7 +12,7 @@ VM'ler arası bir çağrı, bir sanal makinedeki kodun başka bir makinedeki sö
 Bu sayfa, v3.2.8 sürümü için alan, maliyet ve limit başvurusudur ve çalışan örnekler içerir. Her yön mevcut değildir: bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what). Kavramlar, yaşam döngüsü ve eski davranış [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) sayfasındadır; SDK adım adım anlatımı [VM'ler Arası rehberinde](/sdk/guides/cross-vm) yer alır.
 
 :::note v3.2.8 nerede çalışır
-**`qorechain-vladi`** ana ağı 26 Kasım 2026'dan beri **v3.2.9** çalıştırır (yönetişim önerisi 18, yükseklik 4.420.000); **`qorechain-diana`** test ağı 24 Kasım 2026'dan beri **v3.2.10** çalıştırır (yükseklik 10.654.800). Burada anlatılan v3.2.8 kuralları her ikisinde de geçerlidir (test ağı v3.2.8'i 12 Kasım'dan, ana ağ 18 Kasım'dan itibaren çalıştırdı). Test ağında EVM'den SVM'ye çağrılar v3.2.10'dan beri vardır (bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm)). Ana ağda hiçbir VM'ler arası çağrı yapılamaz. Aşağıdaki örnekler ve denetimler, yanlarında belirtilen sürümlerde test ağında çalıştırıldı.
+**`qorechain-vladi`** ana ağı 9 Aralık 2026'dan beri **v3.2.10** çalıştırır (21 numaralı hızlandırılmış yönetişim önerisi, yükseklik 4.653.500); **`qorechain-diana`** test ağı 8 Aralık 2026'dan beri **v3.3.0** çalıştırır (yükseklik 11.529.500). Burada anlatılan v3.2.8 kuralları her ikisinde de geçerlidir (test ağı v3.2.8'i 12 Kasım'dan, ana ağ 18 Kasım'dan itibaren çalıştırdı). Test ağında EVM'den SVM'ye çağrılar v3.2.10'dan beri vardır (bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm)). Ana ağda hiçbir VM'ler arası çağrı yapılamaz. Aşağıdaki örnekler ve denetimler, yanlarında belirtilen sürümlerde test ağında çalıştırıldı.
 :::
 
 :::caution Çağrı mesajı şu anda kullanılabilir mi?
@@ -59,9 +59,9 @@ Kuyruklanan bir mesaj `pending`, ardından `executed`, `failed` veya `timed_out`
 | 20 baytlık adresi olan hesap (test ağı) | SVM | Evet, hesabın kendi mesajı olarak, fonsuz | Bu sayfada ele alınmıyor |
 | QoreChain Native sözleşmesi, `MsgCrossVMCall` mesajını kendi adına gönderir | EVM | Evet (`async` false, varsayılan) | Evet |
 | QoreChain Native sözleşmesi, `MsgCrossVMCall` mesajını kendi adına gönderir | QoreChain Native | Reddedilir (kendi şeridiniz) | Reddedilir (kendi şeridiniz) |
-| QoreChain Native sözleşmesi | SVM | Mümkün değil | Mümkün değil |
-| `0x0901` üzerinden ulaşılan QoreChain Native sözleşmesi | EVM | Reddedilir | Reddedilir |
-| SVM programı | EVM, QoreChain Native | Mümkün değil | Mümkün değil |
+| QoreChain Native sözleşmesi | SVM | Test ağında v3.3.0'dan itibaren evet, sözleşme için türetilen bir adres olarak imza atar | Bu sayfada ele alınmadı |
+| `0x0901` üzerinden ulaşılan QoreChain Native sözleşmesi | EVM | Test ağında v3.3.0'dan itibaren evet | Bu sayfada ele alınmadı |
+| SVM programı | EVM, QoreChain Native | Yalnızca yönetişimin listelediği programlar (test ağı, v3.3.0'dan itibaren); 11 Aralık 2026'da hiçbiri listelenmemişti | Bu sayfada ele alınmadı |
 
 Tablo `MsgCrossVMCall` mesajını kapsar. EVM sözleşmeleri ve hesapları ise EVM işleminin içinde `0x0901` köprü precompile'ı üzerinden çağrı yapar: bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what). Ana ağda hiçbir VM'ler arası çağrı yapılamaz.
 
@@ -141,7 +141,7 @@ curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params
 | `max_message_size` | `65536` | Bayt cinsinden en büyük yük. |
 | `max_queue_size` | `1000` | Aynı anda kuyruklanabilecek en fazla çağrı. |
 | `queue_timeout_blocks` | `100` | Çalışmayan bir çağrının zaman aşımına uğramasından önceki blok sayısı. |
-| `bridge_allowed_targets` | test ağında beş `cosmwasm:qor1...` girdisi ve bir `svm:` girdisi (System programı) (29 Kasım 2026; yönetişimle değişir, bu yüzden canlı okuyun), ana ağda boş | `0x0901` köprüsünün çağırabileceği QoreChain Native sözleşmeleri ve SVM programları. Boş olması köprüyü kapalı tutar. |
+| `bridge_allowed_targets` | test ağında sekiz `cosmwasm:qor1...` girdisi ve bir `svm:` girdisi (System programı) (11 Aralık 2026; yönetişimle değişir, bu yüzden canlı okuyun), ana ağda boş | `0x0901` köprüsünün çağırabileceği QoreChain Native sözleşmeleri ve SVM programları. Boş olması köprüyü kapalı tutar. |
 | `bridge_target_pins` | sabitlenmiş bir QoreChain Native hedefi için: `target`, `code_id`, `history_len` | Köprünün çağırabilmesi için sabitlenmiş bir hedefin hâlâ çalıştırması gereken kod. SVM program sabitlemeleri için bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Bir göndericinin tutabileceği kuyruklanmış çağrılar. |
 | `max_cosmos_tx_gas` | `"50000000"` | Bir Native işleminin bildirebileceği en fazla gaz. |
@@ -357,7 +357,7 @@ Buna güvenmeden önce bilmeniz gerekenler:
 - EVM sözleşmeyi, 32 baytlık adresinin **son 20 baytı** olarak görür. EVM sözleşmesinin `msg.sender` değerinin normal bir hesap olmasına bağlı olmadığından emin olun.
 - v3.2.8'den itibaren, çağıranı başladığından daha fazla yerel QOR ile bırakacak bir çağrı başarısız olur (ve ücretlendirilir). Bu yön için tasarlanan EVM sözleşmeleri, `msg.sender` adresine yerel QOR değil, bir ERC-20 token'ı veya çağrıda adı verilen 20 baytlık bir hesabı ödemelidir.
 - Kendi adına hareket eden bir sözleşme bir EVM penceresiyle sınırlanmaz. Bir hesaptan alınan authz yetkisi altında gönderilen çağrı ise sınırlanır; aşağıya bakın.
-- `0x0901` üzerinden ulaşılan bir QoreChain Native sözleşmesi EVM'yi geri çağıramaz. Köprünün altında bir authz `MsgExec`, başka bir hesap için bir `MsgCrossVMCall` taşıyamaz.
+- Test ağında v3.3.0'dan itibaren, `0x0901` üzerinden ulaşılan bir QoreChain Native sözleşmesi EVM'yi geri çağırabilir. Köprünün altında bir authz `MsgExec`, başka bir hesap için bir `MsgCrossVMCall` taşıyamaz.
 
 Her iki mod da daha önce test ağında çalıştırıldı (senkron 9.795.779 yüksekliğinde, asenkron 9.795.783 yüksekliğinde). Bu mesajı gönderen sözleşme tarafı Rust kodu bu sayfa için çalıştırılmadı.
 

@@ -141,10 +141,10 @@ Yalnızca belirli bir modülden gelen olayları almak için olay türüne göre 
 
 ## Modül Olayları Referansı
 
-Olaylar standart consensus-engine olayları olarak yayınlanır. Olay türü ve niteliğine göre filtrelenmiş bir `tm.event='Tx'` sorgusuyla abone olun (örneğin `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Blok düzeyindeki olaylar (aşağıdaki PRISM olayları gibi, blok sonu mantığı tarafından yayınlananlar) `Tx` ile değil, `tm.event='NewBlock'` ile iletilir. Aşağıdaki adlar ve nitelikler zincir sürümü v3.2.6'ya aittir (mainnet 4 Kasım 2026'dan, testnet 27 Ekim 2026'dan beri); v3.2.7 (testnet 6 Kasım 2026'dan, mainnet 12 Kasım 2026'dan beri) `pqc_evm_window_used` olayını ekler; mainnet, 18 Kasım'dan itibaren çalışan v3.2.8'in ardından 26 Kasım 2026'dan beri v3.2.9 çalıştırır; v3.2.4'te eklenen olaylar işaretlenmiştir. v3.2.6 bir olay ekledi, `rl_action_proposed`; bu olay PRISM olaylarıyla birlikte listelenmiştir.
+Olaylar standart consensus-engine olayları olarak yayınlanır. Olay türü ve niteliğine göre filtrelenmiş bir `tm.event='Tx'` sorgusuyla abone olun (örneğin `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Blok düzeyindeki olaylar (aşağıdaki PRISM olayları gibi, blok sonu mantığı tarafından yayınlananlar) `Tx` ile değil, `tm.event='NewBlock'` ile iletilir. Aşağıdaki adlar ve nitelikler zincir sürümü v3.2.6'ya aittir (mainnet 4 Kasım 2026'dan, testnet 27 Ekim 2026'dan beri); v3.2.7 (testnet 6 Kasım 2026'dan, mainnet 12 Kasım 2026'dan beri) `pqc_evm_window_used` olayını ekler; mainnet, 26 Kasım'dan itibaren çalışan v3.2.9 ve 18 Kasım'dan itibaren çalışan v3.2.8'in ardından 9 Aralık 2026'dan beri v3.2.10 çalıştırır; v3.2.4'te eklenen olaylar işaretlenmiştir. v3.2.6 bir olay ekledi, `rl_action_proposed`; bu olay PRISM olaylarıyla birlikte listelenmiştir.
 
 :::note Gerçekte hangi olayları göreceksiniz
-Bu modüllerin çoğu herkese açık ağlarda boştadır: köprü canlı değildir, henüz kayıtlı bir multilayer katmanı veya rollup yoktur ve xQORE kullanılamaz. Bu modüllerin olayları tanımlıdır ancak etkinlik olana kadar tetiklenmez. PRISM gözlem ve ödül olayları (`rl_observation_collected`, `rl_reward_computed`) her iki ağda da yaklaşık her 10 blokta bir yayınlanır; v3.2.6'dan itibaren ajan attığı her adımda ayrıca `rl_action_proposed` yayınlar (mainnet'te ajan 4 Kasım 2026 itibarıyla hiç adım atmamıştı).
+Bu modüllerin çoğu herkese açık ağlarda boştadır: köprü canlı değildir, mainnet'te multilayer katmanı veya rollup yoktur (testnet'te ikisi de vardır) ve xQORE kullanılamaz. Bu modüllerin olayları tanımlıdır ancak etkinlik olana kadar tetiklenmez. PRISM gözlem ve ödül olayları (`rl_observation_collected`, `rl_reward_computed`) her iki ağda da yaklaşık her 10 blokta bir yayınlanır; v3.2.6'dan itibaren ajan attığı her adımda ayrıca `rl_action_proposed` yayınlar (mainnet'te ajan 4 Kasım 2026 itibarıyla hiç adım atmamıştı).
 :::
 
 ### PQC Modülü
@@ -180,7 +180,7 @@ PQC anahtarları bir kayıt işlemiyle açıkça kaydedilir; otomatik bir kayıt
 | Olay Türü          | Anahtar Nitelikler                                                          | Açıklama                                              |
 | ------------------ | --------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender`         | Bir cross-VM çağrısı başlatıldığında yayınlanır       |
-| `crossvm_response` | `message_id`, `status`                                                      | Bir cross-VM çağrısı tamamlandığında yayınlanır       |
+| `crossvm_response` | `message_id`, `status` ve başarısız bir çağrıda `error`                     | Bir cross-VM çağrısı tamamlandığında yayınlanır       |
 | `crossvm_timeout`  | `message_id`                                                                | Bir cross-VM mesajı sıra zaman aşımını aştığında yayınlanır |
 
 ### Multilayer Modülü
@@ -328,6 +328,6 @@ ws.onmessage = (event) => {
 
 ## Notlar
 
-- **Bağlantı limitleri**: Kendi işlettiğiniz bir düğümde, varsayılan maksimum WebSocket bağlantı sayısı sınırsızdır (`max-open-connections = 0`). Üretim dağıtımları için `app.toml` içinde bir limit belirleyin. Herkese açık uç noktalar kendi limitlerini uygular.
+- **Bağlantı limitleri**: Kendi işlettiğiniz bir düğüm, EVM WebSocket bağlantılarını varsayılan olarak sınırlar (`app.toml` içindeki `ws-max-connections`, 1000; sıfır veya eksik bir değer de 1000 anlamına gelir). Herkese açık uç noktalar kendi limitlerini uygular.
 - **Olay arabelleği**: RPC WebSocket'i, abonelik başına sınırlı sayıda olayı arabelleğe alır (kendi barındırdığınız bir düğümde varsayılan 200). İstemci geride kalırsa, eski olaylar düşürülür.
 - **Yeniden bağlanma**: İstemciler, düğüm yeniden başlatmaları veya yükseltmeleri sırasında WebSocket bağlantılarının kesintiye uğrayabileceğini göz önünde bulundurarak üstel geri çekilmeli otomatik yeniden bağlanma uygulamalıdır.

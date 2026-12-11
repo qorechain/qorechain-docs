@@ -23,7 +23,8 @@ tarafındaki karşılığıdır.
 **devre dışıdır**: `GET /qorechain/abstractaccount/v1/config` yanıtı
 `"enabled": false` döndürür. Zincir v3.2.0'dan itibaren bu bayrak her yolda
 uygulanır (soyut hesap oluşturma, bir kimlik doğrulayıcı bağlama ve hem
-`MsgExecuteEVM` hem de `MsgExecuteCosmos`) ve zincir bunları `abstract account module is disabled` (kod 9) hatasıyla reddeder. Hiçbir işlem bunu açamaz.
+`MsgExecuteEVM` hem de `MsgExecuteCosmos`) ve zincir bunları `abstract account module is disabled` (kod 9) hatasıyla reddeder. Sıradan bir hesap bunu açamaz: modül yapılandırması yalnızca bir yönetişim
+önerisiyle (`MsgUpdateConfig`) değişir.
 `qorechain-diana` testnet'inde aynı rota 27 Ekim 2026'da
 `"enabled": true` döndürdü; bu nedenle aşağıdaki akışlar orada denenebilir. Modül
 orada etkinleştirilene kadar mainnet için bağlı anahtar ya da yetkilendirilmiş
@@ -68,31 +69,33 @@ Mesaj tür URL'leri `/qorechain.abstractaccount.v1.MsgExecuteEVM`,
 Bir anahtarı bağlamak **sahip imzalıdır** (kanonik hesap tarafından yapılan
 normal bir hibrit işlem): `MsgRegisterAuthenticator`, anahtarı (şema + ham
 pubkey baytları), verilen `permissions` yetkilerini ve bir `expiryUnix` oturum
-son tarihini belirtir. Harcama limitleri, `MsgUpdateSpendingRules` aracılığıyla
-bir `SpendingRule` ile eklenir:
+son tarihini belirtir ve bağlanan anahtarın [sahiplik kanıtını](#link-v328) taşır.
+Harcama limitleri, `MsgUpdateSpendingRules` aracılığıyla bir `SpendingRule` ile
+eklenir. `linkAuthenticatorMsgs` (SDK 0.14.0 veya sonrası) iki mesajı gönderilecek
+sırayla oluşturur:
 
 ```ts
-import { msg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
 
-// The Phantom wallet in the browser:
-const phantomPubkey = window.solana.publicKey.toBytes(); // 32-byte ed25519
-
-// 1) Link the key: least privilege ("send" only) + a session expiry.
-const register = msg.abstractaccount.registerAuthenticator({
-  owner: canonicalAccount,          // the PQC-required account ("qor1…")
-  accountAddress: canonicalAccount, // the account the key may act for
-  scheme: "ed25519",                // Phantom keys are ed25519
-  pubkey: phantomPubkey,
-  permissions: ["send"],            // e.g. "send", "evm", "svm" — never "all" for a hot key
-  expiryUnix: String(Math.floor(Date.now() / 1000) + 7 * 24 * 3600), // 7 days
-  label: "phantom",
+// 1) The Phantom key signs the link message (Phantom signMessage).
+const proof = await signAuthenticatorLinkPhantom({
+  chainId: "qorechain-diana",
+  account: canonicalAccount, // the PQC-required account ("qor1…")
+  wallet: window.solana,
 });
 
-// 2) Bound what it can move: per-tx and daily limits, uqor only.
-const limits = msg.abstractaccount.updateSpendingRules({
+// 2) Build the spending rule and the link, in the order to send them.
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  accountAddress: canonicalAccount,
-  rules: [
+  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
+  scheme: proof.scheme,         // "ed25519" for Phantom
+  pubkey: proof.pubkey,
+  possessionProof: proof.possessionProof,
+  permissions: ["send"],        // e.g. "send", "evm", "svm"; never "all" for a hot key
+  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600, // 7 days
+  label: "phantom",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
     {
       id: "phantom-hot",
       perTxLimit: "1000000",    // ≤ 1 QOR per spend
@@ -103,18 +106,19 @@ const limits = msg.abstractaccount.updateSpendingRules({
   ],
 });
 
-// Broadcast BOTH owner-signed (hybrid) — e.g. via the hybrid tx path:
-// await signAndBroadcastHybrid({ ..., messages: [register, limits] });
+// Sign `msgs` in ONE owner-signed hybrid transaction, for example with
+// client.connectTx(ownerSigner, { pqcKeypair }) and tx.signAndBroadcast(msgs, "auto").
 ```
 
 :::caution Bir kural, yalnızca var olduğunda bir anahtarı sınırlar
-Zincir limiti şu sırayla çözümler: kimlik doğrulayıcının kendi kuralı, ayarlıysa
-ve `enabled` ise; aksi halde hesaptaki ilk `enabled` kural; aksi halde
-**hiçbiri ve bu durumda hiçbir limit yoktur**. `enabled: false` ile saklanan bir
-kural, sıfır limit değil, limitsizlik anlamına gelir. `MsgRegisterAuthenticator`
-herhangi bir kural taşımaz; bu nedenle yalnızca bu mesajla bağlanan bir anahtar
-sadece hesap düzeyindeki bir kuralla sınırlanır. Bir kuralı
-`MsgUpdateSpendingRules` ile bilinçli olarak ayarlayın ve yalnızca anahtarın
+Zincir, ayarlıysa ve `enabled` ise kimlik doğrulayıcının kendi kuralını; aksi
+halde hesaptaki ilk `enabled` kuralı kullanır. `enabled: false` ile saklanan bir
+kural, sıfır limit değil, limitsizlik anlamına gelir. Zincir v3.2.8'den beri
+`send`, `evm`, `deploy`, `svm` veya `all` iznine sahip bir anahtarın her denom'u
+sınırlayan bir kuralı olmalıdır: bu kural olmadan bağlanamaz ve daha önce
+bağlanmış bir anahtar işlem yapmaya çalıştığında reddedilir.
+`MsgRegisterAuthenticator` herhangi bir kural taşımaz; bu yüzden hesap kuralını
+`MsgUpdateSpendingRules` ile ayarlayın ve yalnızca anahtarın
 ihtiyaç duyduğu yetkileri kaydedin. Bir limit, bağlı bir anahtarın verebileceği
 zararı sınırlar; anahtarın iptal edilmesinin yerini tutmaz. Harcama kuralları yalnızca
 authenticator'ları ve oturum anahtarlarını bağlar, sahibin kendi anahtarını değil
@@ -132,38 +136,14 @@ yukarıdaki kayıt, bir **sahiplik kanıtı** taşımadıkça reddedilir: bağla
 zinciri, hesabı, şemayı ve anahtarı adlandıran düz metin bir mesajı imzalar.
 `send`, `evm`, `deploy`, `svm` veya `all` iznine sahip bir anahtar için ayrıca
 hesabın ilk etkin harcama kuralının her denom'u sınırlaması gerekir. SDK 0.14.0'da
-ikisi için de yardımcılar vardır; `linkAuthenticatorMsgs`, harcama kuralını ve
-bağlantıyı, sahibin imzaladığı tek bir işlemde gönderilecek sırayla oluşturur. Bu kod
-parçası 0.14.0 kaynağını izler ve çalıştırılmadı:
+ikisi için de yardımcılar vardır: yukarıdaki örnek, bağlantı mesajını Phantom ile
+imzalar (`signAuthenticatorLinkPhantom`) ve `linkAuthenticatorMsgs`, harcama kuralını
+ve bağlantıyı sahibin imzaladığı tek bir işlem için oluşturur. Bu sayfadaki bağlama
+örnekleri SDK 0.15.0'a karşı tür denetiminden geçer ve bir ağa gönderilmedi.
 
-```ts
-import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
-
-// The key being linked signs the link message (Phantom signMessage here).
-const proof = await signAuthenticatorLinkPhantom({
-  chainId: "qorechain-diana",
-  account: canonicalAccount,
-  wallet: window.solana,
-});
-
-const msgs = linkAuthenticatorMsgs({
-  owner: canonicalAccount,
-  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
-  scheme: proof.scheme,
-  pubkey: proof.pubkey,
-  possessionProof: proof.possessionProof,
-  permissions: ["send"],
-  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600,
-  label: "phantom",
-  // Replaces the account's rules wholesale: pass every rule to keep.
-  spendingRules: [{ id: "phantom-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] }],
-});
-// Sign msgs in one owner-signed hybrid transaction.
-```
-
-Aynı dosyada diğer anahtar türleri için `signAuthenticatorLinkEd25519`,
+SDK'da diğer anahtar türleri için `signAuthenticatorLinkEd25519`,
 `signAuthenticatorLinkSecp256k1`, `signAuthenticatorLinkEip191` ve
-`signAuthenticatorLinkMetaMask` vardır; kayıt oluşturucuları boş bir kanıtı reddeder.
+`signAuthenticatorLinkMetaMask` da vardır; kayıt oluşturucuları boş bir kanıtı reddeder.
 v3.2.8'in altındaki bir ağda kanıt isteğe bağlı kalır.
 
 v3.2.8'den itibaren yetkilendirilmiş ve başarısız olan bir `MsgExecuteEVM` veya
@@ -260,7 +240,7 @@ kullanan)
 
 ## MetaMask'ten harcama (EVM şeridi)
 
-Bir MetaMask anahtarı, `registerEthAuthenticatorMsg` ile **20 baytlık ETH
+Bir MetaMask anahtarı **20 baytlık ETH
 adresi** (şema `secp256k1`) üzerinden bağlanır ve aynı türden bir özet
 üzerindeki 65 baytlık EIP-191 `personal_sign` imzasıyla harcamaları
 yetkilendirir.
@@ -268,21 +248,36 @@ yetkilendirir.
 **1) Sahip, MetaMask adresini bağlar** (sahip imzalı, hibrit):
 
 ```ts
-import { registerEthAuthenticatorMsg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkMetaMask } from "@qorechain/sdk";
 
 const [ethAddress] = await window.ethereum.request({
   method: "eth_requestAccounts",
   params: [],
 });
 
-const register = registerEthAuthenticatorMsg({
+// The MetaMask key signs the link message (EIP-191 personal_sign).
+const proof = await signAuthenticatorLinkMetaMask({
+  chainId: "qorechain-diana",
+  account: canonicalAccount,
+  provider: window.ethereum,
+  address: ethAddress,          // 0x-hex 20-byte address = the authenticator pubkey
+});
+
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  ethAddress,                 // 0x-hex 20-byte address = the authenticator pubkey
-  permissions: ["evm"],       // EVM lane only
+  chainId: "qorechain-diana",
+  scheme: proof.scheme,         // "secp256k1"
+  pubkey: proof.pubkey,         // the 20 address bytes
+  possessionProof: proof.possessionProof,
+  permissions: ["evm"],         // EVM lane only
   expiryUnix: Math.floor(Date.now() / 1000) + 24 * 3600, // 24 h session
   label: "metamask",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
+    { id: "metamask-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] },
+  ],
 });
-// broadcast owner-signed (hybrid), like any other message
+// broadcast `msgs` owner-signed (hybrid) in one transaction
 ```
 
 **2) MetaMask bir EVM transferini yetkilendirir** — `buildMetaMaskExecuteEvm`

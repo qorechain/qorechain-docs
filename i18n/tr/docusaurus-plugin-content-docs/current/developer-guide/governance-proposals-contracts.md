@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-İlk yanıtta `code_id` değerinin sizin olduğunu ve `admin` alanının boş olduğunu, ikincisinde ise `cosmwasm:qor1...` hedefinizi ve sabitlemesini (`code_id`, `history_len` değeri `"1"`) görmelisiniz. 22 Kasım 2026'da listede dört hedef vardı (o zamandan beri değişti: 29 Kasım 2026'da beş `cosmwasm:` girdisi ve bir `svm:` girdisi içeriyordu, bu yüzden canlı okuyun); 22 Kasım'daki dördüncüsü `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8` adresindeki `qday-receipts` idi ve kod 865'e sabitlenmişti.
+İlk yanıtta `code_id` değerinin sizin olduğunu ve `admin` alanının boş olduğunu, ikincisinde ise `cosmwasm:qor1...` hedefinizi ve sabitlemesini (`code_id`, `history_len` değeri `"1"`) görmelisiniz. 22 Kasım 2026'da listede dört hedef vardı (o zamandan beri değişti: 11 Aralık 2026'da sekiz `cosmwasm:` girdisi ve bir `svm:` girdisi içeriyordu, bu yüzden canlı okuyun); 22 Kasım'daki dördüncüsü `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8` adresindeki `qday-receipts` idi ve kod 865'e sabitlenmişti.
 
 ## Adım 8: bir EVM sözleşmesinden çağırın {#call}
 

@@ -36,9 +36,9 @@ eine Transaktion ohne sie abgelehnt.
 
 Der ML-DSA-87-Public-Key muss mit `MsgRegisterPQCKeyV2` für das Konto registriert
 sein, bevor sich hybride Transaktionen verifizieren lassen (siehe
-[Registrierung](#registration)). Eine Transaktion kann den Public Key stattdessen
-in der Erweiterung (Feld 3) einbetten, um ihn bei der ersten Verwendung zu
-registrieren.
+[Registrierung](#registration)). Das Einbetten des Public Keys in der Erweiterung
+(Feld 3) registriert ihn nicht. Die Chain registriert keinen Schlüssel bei der
+ersten Verwendung.
 
 ## Die Erweiterung {#extension}
 
@@ -72,8 +72,10 @@ Ein Netzwerk prüft bei einer gegebenen Höhe genau eine Form. Beide öffentlich
 Netzwerke prüfen `v2` seit ihren Upgrades `v3.1.98` / `v3.2.0` (Mainnet: `v3.2.0`
 bei Höhe 2.981.742); jedes andere Netzwerk prüft `v2` ab Genesis. `v1` wird nur
 benötigt, um Signaturen zu reproduzieren, die vor diesen Höhen erstellt wurden.
-Ein Client kann einen Node fragen, welche Form er prüft, indem er
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}` liest.
+Ein Client liest zuerst das
+Protokollmerkmal `pqc-sign-bytes-v2` unter `/qorechain/pqc/v1/protocol_features`.
+Nur wenn diese Route nicht gelesen werden kann, greift er auf
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` für `v3.2.0` und `v3.1.98` zurück.
 
 Die ML-DSA-87-Signatur ist `ML-DSA.Sign(sk, signBytes, ctx = "")`. Das Netzwerk
 akzeptiert sowohl die deterministische als auch die „hedged“-Variante; QoreSign

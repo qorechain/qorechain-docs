@@ -10,7 +10,7 @@ sidebar_position: 1
 Ce guide couvre le jeton QOR, l'envoi et la réception de jetons, la consultation des soldes, ainsi que le modèle de répartition des frais sur QoreChain.
 
 :::note
-Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) est en production depuis le 7 juin 2026 et exécute la version **v3.2.9** depuis le 26 novembre 2026 (v3.2.8 depuis le 18 novembre, v3.2.7 depuis le 12 novembre, v3.2.6 depuis le 4 novembre, v3.2.5 depuis le 29 octobre, v3.2.4 à partir du 23 octobre) ; le testnet exécute la **v3.2.10** depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre (v3.2.8 depuis le 12 novembre, v3.2.7 depuis le 6 novembre, v3.2.6 depuis le 27 octobre). Remplacez le chain ID et les points de terminaison du mainnet indiqués sur la page **Connecting to Mainnet** lors de transactions sur le mainnet.
+Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) a été lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle le 29 juin 2026) et exécute la version **v3.2.10** depuis le 9 décembre 2026 (v3.2.9 depuis le 26 novembre, v3.2.8 depuis le 18 novembre, v3.2.7 depuis le 12 novembre, v3.2.6 depuis le 4 novembre, v3.2.5 depuis le 29 octobre, v3.2.4 à partir du 23 octobre) ; le testnet exécute la **v3.3.0** depuis le 8 décembre 2026, après la v3.2.10 du 24 novembre et la v3.2.9 du 20 novembre (v3.2.8 depuis le 12 novembre, v3.2.7 depuis le 6 novembre, v3.2.6 depuis le 27 octobre). Remplacez le chain ID et les points de terminaison du mainnet indiqués sur la page **Connecting to Mainnet** lors de transactions sur le mainnet.
 :::
 
 :::caution Signer avec `tx pqc cosign`
@@ -94,18 +94,20 @@ Les frais de transaction sur QoreChain sont répartis entre cinq destinations af
 | **Stakers**     | 10%   | Distribués proportionnellement à tous les délégants                    |
 | **Nœuds légers** | 3%    | Réservés aux récompenses des nœuds légers (voir la note ci-dessous)            |
 
-La répartition s'applique à tout ce qui entre dans le collecteur de frais, qui contient les frais de transaction et l'émission de staking frappée à chaque époque. La part des nœuds légers alimente le pool de récompenses des nœuds légers ; l'enregistrement est ouvert et soumis à licence ; le 27 octobre 2026, un nœud léger était enregistré sur chaque réseau (voir [Nœud léger](/light-node/overview#reward-program-status)). Depuis la mise à niveau v3.2.0, la part des stakers est versée comme une récompense de staking normale (voir [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+La répartition s'applique à tout ce qui entre dans le collecteur de frais, qui contient les frais de transaction et l'émission de staking frappée à chaque époque. La part des nœuds légers alimente le pool de récompenses des nœuds légers ; l'enregistrement est ouvert et soumis à licence ; le 11 décembre 2026, quatre nœuds légers étaient enregistrés sur chaque réseau, dont trois actifs sur le mainnet (voir [Nœud léger](/light-node/overview#reward-program-status)). Depuis la mise à niveau v3.2.0, la part des stakers est versée comme une récompense de staking normale (voir [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+
+Le tableau montre la répartition du mainnet. Le testnet utilise actuellement des parts différentes : 40 % validateurs, 10 % brûlés, 20 % trésorerie, 12 % stakers, 3 % nœuds légers et 15 % développeurs (lu le 11 décembre 2026 depuis `/qorechain/burn/v1/params`).
 
 ## Canaux de destruction
 
-Le module de destruction de QoreChain définit 12 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. Sur le mainnet, seuls les canaux des frais de gas et des transactions échouées ont enregistré des destructions jusqu'à présent ; les autres sont définis mais n'ont rien enregistré. À partir de la v3.2.4 (testnet depuis le 19 octobre 2026, mainnet depuis le 23 octobre 2026), il existe une treizième source, `staking_tier_penalty`, pour le module facultatif de staking à verrouillage temporel.
+Le module de destruction de QoreChain définit 14 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. Sur le mainnet, seules les sources des frais de gas, des transactions échouées et des pénalités de déverrouillage anticipé du staking (`staking_tier_penalty`) ont enregistré des destructions jusqu'à présent ; les autres n'ont rien enregistré (vérifié le 11 décembre 2026). Deux sources sont arrivées avec des versions ultérieures : `staking_tier_penalty` avec la v3.2.4 et `rollup_slash` avec la v3.2.8.
 
 | Canal              | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
 | `gas_fee`          | 30% de tous les frais de gas sont détruits                                                   |
 | `contract_create`  | Frais fixes de 100 QOR détruits à chaque création de contrat (inactif : le téléversement QoreChain Native est fermé) |
 | `ai_service`       | 50% des frais de service d'IA détruits (inactif : les frais de service d'IA ne sont pas en service)           |
-| `bridge_fee`       | 100% des frais de pont détruits (inactif : le pont n'est pas en service)                    |
+| `bridge_fee`       | Frais de pont envoyés au module de burn (inactif : le pont n'est pas en service ; les routes QCB prévoient de brûler 20 % de chaque frais de retrait)                    |
 | `treasury_buyback` | Rachat et destruction périodiques depuis la trésorerie                                      |
 | `failed_tx`        | 10 % du gas des transactions échouées ; appliqué par la chaîne depuis v3.2.2   |
 | `xqore_penalty`    | Pénalités de sortie anticipée xQORE acheminées vers la destruction (xQORE n'est pas en service)               |
@@ -113,7 +115,9 @@ Le module de destruction de QoreChain définit 12 sources de destruction. Les QO
 | `tge`              | Réservé ; la destruction du TGE a eu lieu avant la genèse et ce canal n'enregistre rien  |
 | `rollup_create`    | 1% du stake de création de rollup est détruit                                        |
 | `milestone`        | Destructions programmées à des nombres cumulés de transactions fixes (aucune déclenchée pour l'instant)      |
-| `amm`              | Réservé aux frais de protocole de l'AMM (aucun enregistré)                                   |
+| `amm`              | Réservé aux frais de protocole de l'AMM (aucun enregistré sur le mainnet)                    |
+| `staking_tier_penalty` | Pénalité brûlée lorsqu'un verrou temporel est terminé par anticipation (v3.2.4)          |
+| `rollup_slash`     | Moitié brûlée d'une caution de soumetteur de rollup sanctionnée (v3.2.8)                     |
 
 Le module de destruction n'a pas de requête CLI ; lisez la destruction cumulée par source via REST :
 

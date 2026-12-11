@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## İlgili
 
 - Köprü ve doğrulayıcı özellikleri için lisanslar, [Köprü Mimarisi](/architecture/bridge-architecture) sayfasında açıklanan yetenekleri destekler.
-- Hafif düğüm lisansları **Kontrol Paneli (Araçlar → Hafif Düğüm)** üzerinden satın alınır; doğrulayıcı hibeleri Validator Program aracılığıyla gelir (Araçlar → Doğrulayıcı Başvurusu).
+- Hafif düğüm lisansları **Kontrol Paneli (Nodes & Validators → Light Node)** üzerinden satın alınır; doğrulayıcı hibeleri Validator Program aracılığıyla gelir (Nodes & Validators → Validator Application).
 - Hafif düğümler, [Kayıt ve Lisanslama](/light-node/registration-and-licensing) sırasında bir lisans edinir.
 - Lisansları [Araçlar Merkezi](/dashboard/tools-hub) üzerinden satın alın ve yönetin.

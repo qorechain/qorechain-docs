@@ -12,8 +12,8 @@ sidebar_position: 1
 | Campo | Valore |
 | --- | --- |
 | Preset di rete | `mainnet` |
-| Chain id | `qorechain-vladi` (attiva dal 7 giugno 2026) |
-| Versione della chain | v3.2.9 (dall'altezza 4.420.000, 26 novembre 2026, proposta di governance 18; la v3.2.8 è stata applicata all'altezza 4.273.000 il 18 novembre 2026, proposta 17; la v3.2.7 è stata applicata all'altezza 4.164.600 il 12 novembre 2026, proposta 16; la v3.2.6 è stata applicata all'altezza 4.020.000 il 4 novembre, la v3.2.5 all'altezza 3.906.833 il 29 ottobre e la v3.2.4 all'altezza 3.742.566 il 23 ottobre). L'SDK 0.14.0 è il client per la v3.2.8; l'SDK 0.12.0 è il client per la v3.2.5 e funziona sulla v3.2.6 e sulla v3.2.7 (il formato di firma non è cambiato); la 0.10.0 era il client per la v3.2.4 |
+| Chain id | `qorechain-vladi` (lanciata per la prima volta il 7 giugno 2026; primo blocco della chain attuale il 29 giugno 2026) |
+| Versione della chain | v3.2.10 (dall'altezza 4.653.500, 9 dicembre 2026, proposta di governance 21; la v3.2.9 è stata applicata all'altezza 4.420.000 il 26 novembre 2026, proposta 18; la v3.2.8 è stata applicata all'altezza 4.273.000 il 18 novembre 2026, proposta 17; la v3.2.7 è stata applicata all'altezza 4.164.600 il 12 novembre 2026, proposta 16; la v3.2.6 è stata applicata all'altezza 4.020.000 il 4 novembre, la v3.2.5 all'altezza 3.906.833 il 29 ottobre e la v3.2.4 all'altezza 3.742.566 il 23 ottobre). L'SDK 0.14.0 ha aggiunto il supporto client per la v3.2.8 (la release attuale è la 0.15.0, Go e Java 0.15.1); l'SDK 0.12.0 è il client per la v3.2.5 e funziona sulla v3.2.6 e sulla v3.2.7 (il formato di firma non è cambiato); la 0.10.0 era il client per la v3.2.4 |
 | EVM chain ID | `9801` |
 | Token visualizzato | `QOR` |
 | Denominazione base | `uqor` |
@@ -27,7 +27,7 @@ sidebar_position: 1
 | --- | --- |
 | Preset di rete | `testnet` |
 | Chain id | `qorechain-diana` (attiva) |
-| Versione della chain | v3.2.10 (dall'altezza 10.654.800, 24 novembre 2026, applicata dalla proposta di governance 43; solo testnet, la mainnet esegue la v3.2.9). La v3.2.9 è stata applicata all'altezza 10.424.000 il 20 novembre 2026 (proposta 39; la mainnet ha applicato la v3.2.9 il 26 novembre 2026). La v3.2.8 è stata applicata all'altezza 9.929.500 il 12 novembre 2026 (la mainnet ha applicato la v3.2.8 il 18 novembre 2026). La v3.2.7 è stata applicata all'altezza 9.594.600 il 6 novembre; la v3.2.6 è stata applicata all'altezza 8.970.638 il 27 ottobre; la v3.2.5 è stata applicata all'altezza 8.890.800 il 26 ottobre e la v3.2.4 all'altezza 8.337.253 il 19 ottobre) |
+| Versione della chain | v3.3.0 (dall'altezza 11.529.500, 8 dicembre 2026, proposta accelerata 73 della testnet; solo testnet, la mainnet esegue la v3.2.10). La v3.2.10 è stata applicata all'altezza 10.654.800 il 24 novembre 2026 (proposta 43; la mainnet ha applicato la v3.2.10 il 9 dicembre 2026). La v3.2.9 è stata applicata all'altezza 10.424.000 il 20 novembre 2026 (proposta 39; la mainnet ha applicato la v3.2.9 il 26 novembre 2026). La v3.2.8 è stata applicata all'altezza 9.929.500 il 12 novembre 2026 (la mainnet ha applicato la v3.2.8 il 18 novembre 2026). La v3.2.7 è stata applicata all'altezza 9.594.600 il 6 novembre; la v3.2.6 è stata applicata all'altezza 8.970.638 il 27 ottobre; la v3.2.5 è stata applicata all'altezza 8.890.800 il 26 ottobre e la v3.2.4 all'altezza 8.337.253 il 19 ottobre) |
 | EVM chain ID | `9800` |
 | Token visualizzato | `QOR` |
 | Denominazione base | `uqor` |

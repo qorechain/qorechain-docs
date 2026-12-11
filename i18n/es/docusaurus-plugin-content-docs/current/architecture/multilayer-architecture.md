@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implementa una **arquitectura jerárquica de cadenas de 4 niveles** a través del módulo `x/multilayer`. La cadena principal actúa como la raíz de liquidación y de confianza, mientras que las capas subsidiarias (sidechains, paychains y rollups) gestionan cargas de trabajo especializadas con diferentes compromisos de rendimiento y seguridad.
 
 :::caution Capacidad en fase temprana
-El módulo está desplegado en la mainnet (versión de cadena **v3.2.9** desde el 26 de noviembre de 2026) y en la testnet (**v3.2.10** desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre), pero **todavía no existe ninguna capa ni ningún ancla en ninguna de las dos redes** (comprobado el 30 de octubre de 2026 en ambas y de nuevo en la mainnet el 4 de noviembre de 2026, en v3.2.6: `GET /qorechain/multilayer/v1/layers` devuelve una lista vacía). Todo lo que sigue describe el módulo tal como está construido; los parámetros son los valores vigentes. En la mainnet el mensaje `MsgUpdateLayerStatus` está actualmente desactivado por el interruptor de circuito (consulta [Parámetros de la cadena](/appendix/chain-parameters#circuit-breaker)); en la testnet no lo está.
+El módulo está desplegado en la mainnet (versión de cadena **v3.2.10** desde el 9 de diciembre de 2026) y en la testnet (**v3.3.0** desde el 8 de diciembre de 2026). **No existe ninguna capa ni ningún ancla en la mainnet** (comprobado el 11 de diciembre de 2026: `GET /qorechain/multilayer/v1/layers` devuelve allí una lista vacía). La testnet tiene capas y anclas; consulta la misma ruta para ver la lista actual. Todo lo que sigue describe el módulo tal como está construido; los parámetros son los valores vigentes. En la mainnet el mensaje `MsgUpdateLayerStatus` está actualmente desactivado por el interruptor de circuito (consulta [Parámetros de la cadena](/appendix/chain-parameters#circuit-breaker)); en la testnet no lo está.
 :::
 
 ---
@@ -21,7 +21,7 @@ La jerarquía de 4 niveles que se muestra a continuación presenta la cadena pri
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |   Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ La cadena principal es la raíz de confianza para todo el ecosistema de QoreChai
 | Propiedad           | Valor                                                                          |
 | ------------------- | ------------------------------------------------------------------------------ |
 | Consenso            | Consenso de QoreChain (ver [Mecanismo de Consenso](/architecture/consensus-mechanism) para lo que está conectado hoy) |
-| Seguridad           | Protegida con PQC mediante firmas Dilithium-5                                  |
+| Seguridad           | Firmas de cuenta poscuánticas (Dilithium-5); los validadores de la mainnet firman los bloques con Ed25519 |
 | Función             | Capa de liquidación, almacenamiento de anclas de estado, motor de enrutamiento QCAI, raíz de confianza |
-| Tiempo de bloque    | Depende de la red: unos 3,1 segundos en la mainnet y unos 1,3 segundos en la testnet (medido el 27 de octubre de 2026) |
+| Tiempo de bloque    | Depende de la red: unos 4,8 segundos en la mainnet y unos 1,5 segundos en la testnet (medido el 11 de diciembre de 2026) |
 
 Todas las capas subsidiarias anclan periódicamente sus raíces de estado a la cadena principal mediante Esquemas de Compromiso Jerárquico (HCS).
 
@@ -98,7 +98,7 @@ Los rollups son **cadenas específicas de aplicación** desplegadas mediante el 
 | Parámetro                | Valor                                       |
 | ------------------------ | ------------------------------------------- |
 | Modos de liquidación     | 4 (optimistic, zk, based, sovereign)        |
-| Rollups registrados máximos | 100 (`max_rollups`); pero solo pueden existir a la vez 10 capas de tipo sidechain (`max_sidechains`), por lo que como máximo 10 rollups pueden tener una capa anclable |
+| Rollups registrados máximos | 100 (`max_rollups`; testnet 200); las capas de tipo sidechain están limitadas por `max_sidechains` (10 en la mainnet, 64 en la testnet), que también limita cuántos rollups pueden tener una capa anclable |
 | Stake mínimo del creador | 10,000 QOR para el rollup, más 1,000 QOR de stake de registro de la capa (`min_sidechain_stake`) |
 | Tipo de capa             | Los rollups registrados a través del RDK usan el tipo de capa `sidechain` (el tipo de capa `rollup` está definido pero todavía no lo usa `x/rdk`) |
 | Dominios objetivo        | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ Cada ancla lleva una firma Dilithium-5 (ML-DSA-87) del creador de la capa. El me
 
 * **Antes de v3.2.2: v1** (`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`, sin prefijos de longitud ni id de cadena, por lo que una firma v1 es válida en todas las cadenas). La cadena no acepta un ancla v1 a partir de la altura de v3.2.2.
 
-Como el mensaje puede cambiar entre versiones, un cliente debe elegir la forma a partir de la altura del plan aplicado (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` significa no aplicado) en lugar de codificarla de forma fija. Para un lote del RDK la correspondencia es: `layer_id` = el id de capa del rollup, `layer_height` = el índice del lote, `state_root` = la raíz de estado del lote, `transaction_count` = el número de transacciones del lote y un `compressed_state_proof` vacío. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` imprime estos bytes sin conexión. Una firma demuestra que la clave registrada del creador firmó esos bytes; si el ancla existe es una cuestión que concierne a la cadena, por lo que un verificador debe leer el ancla desde un nodo en el que confíe. Todavía no existe ninguna capa ni ningún ancla en ninguna de las dos redes. Este es el primitivo on-chain detrás de los [recibos de liquidación](/rollups/settlement-receipts) del Rollup Development Kit.
+Como el mensaje puede cambiar entre versiones, un cliente debe elegir la forma a partir de la altura del plan aplicado (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` significa no aplicado) en lugar de codificarla de forma fija. Para un lote del RDK la correspondencia es: `layer_id` = el id de capa del rollup, `layer_height` = el índice del lote, `state_root` = la raíz de estado del lote, `transaction_count` = el número de transacciones del lote y un `compressed_state_proof` vacío. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` imprime estos bytes sin conexión. Una firma demuestra que la clave registrada del creador firmó esos bytes; si el ancla existe es una cuestión que concierne a la cadena, por lo que un verificador debe leer el ancla desde un nodo en el que confíe. No existe ninguna capa ni ningún ancla en la mainnet (comprobado el 11 de diciembre de 2026). Este es el primitivo on-chain detrás de los [recibos de liquidación](/rollups/settlement-receipts) del Rollup Development Kit.
 
 ---
 
@@ -263,7 +263,7 @@ Las transiciones de estado son aplicadas por el keeper. Las transiciones inváli
 
 | Parámetro                      | Tipo   | Por Defecto     | Descripción                                            |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------ |
-| `max_sidechains`               | uint64 | `10`            | Número máximo de sidechains activas                    |
+| `max_sidechains`               | uint64 | `10` (mainnet), `64` (testnet) | Número máximo de sidechains activas                    |
 | `max_paychains`                | uint64 | `50`            | Número máximo de paychains activas                     |
 | `min_anchor_interval`          | uint64 | `100`           | Bloques mínimos entre anclas de estado                 |
 | `max_anchor_interval`          | uint64 | `1,000`         | Bloques máximos entre anclas de estado (ancla forzada) |
@@ -274,4 +274,4 @@ Las transiciones de estado son aplicadas por el keeper. Las transiciones inváli
 | `routing_confidence_threshold` | string | `0.6`           | Confianza mínima para las decisiones de enrutamiento QCAI |
 | `cross_layer_fee_bundling`     | bool   | `true`          | Habilitar la Agrupación de Comisiones Entre Capas global |
 
-Estos son los valores que devuelve `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) en la mainnet y en la testnet el 23 de octubre de 2026. Desde v3.2.2 el `MsgUpdateParams` del módulo puede enrutarse, de modo que una propuesta de gobernanza puede cambiarlos.
+Estos son los valores que devuelve `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) en la mainnet y en la testnet el 23 de octubre de 2026; en la lectura del 11 de diciembre de 2026, `max_sidechains` de la testnet es 64. Desde v3.2.2 el `MsgUpdateParams` del módulo puede enrutarse, de modo que una propuesta de gobernanza puede cambiarlos.

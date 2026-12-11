@@ -11,23 +11,23 @@ QoreChain üç sanal makine çalıştırır: EVM, QoreChain Native (CosmWasm ça
 
 ## Kim neyi çağırabilir {#who-can-call-what}
 
-**Ana ağ `qorechain-vladi` (sürüm v3.2.9):** hiçbir VM'ler arası çağrı yapılamaz. `MsgCrossVMCall` devre kesici tarafından kapatılmıştır, CrossVM köprüsü precompile'ı etkin değildir, köprü izin listesi boştur ve SVM şeridi kapalıdır (29 Kasım 2026'da kontrol edildi).
+**Ana ağ `qorechain-vladi` (sürüm v3.2.10):** hiçbir VM'ler arası çağrı yapılamaz. `MsgCrossVMCall` devre kesici tarafından kapatılmıştır, CrossVM köprüsü precompile'ı etkin değildir, köprü izin listesi boştur ve SVM şeridi kapalıdır (11 Aralık 2026'da kontrol edildi).
 
-**Test ağı `qorechain-diana` (sürüm v3.2.10):**
+**Test ağı `qorechain-diana` (sürüm v3.3.0, 8 Aralık 2026'dan beri):** v3.3.0'ın eklediği yönler işaretlenmiştir. Bunlar 11 Aralık 2026'da sürüm kurallarından ve canlı özellik anahtarlarından okundu; bu sayfa için bu yönler üzerinden hiçbir işlem gönderilmedi.
 
 | Çağıran | QoreChain Native'a | EVM'ye | SVM'ye |
 | ------ | ------------------- | ------ | ------ |
 | EVM sözleşmesi | Evet, `0x0901` precompile'ı üzerinden, izin listesindeki sözleşmeler | Aynı şerit | Evet, `0x0901` üzerinden, izin listesindeki programlar |
 | EVM hesabı | Evet, `0x0901` üzerinden, izin listesindeki sözleşmeler | Aynı şerit | Evet, `0x0901` üzerinden, izin listesindeki programlar; bir EVM penceresi **ve** bir SVM penceresi ile |
 | Native hesap (20 baytlık adres) | Evet, `MsgCrossVMCall` ile | Evet, `MsgCrossVMCall` ile | Evet, `MsgCrossVMCall` ile |
-| QoreChain Native sözleşmesi | Aynı şerit | Evet, `MsgCrossVMCall` ile | **Hayır** |
-| SVM programı | **Hayır** | **Hayır** | Aynı şerit |
+| QoreChain Native sözleşmesi | Aynı şerit | Evet, `MsgCrossVMCall` ile | Evet, `MsgCrossVMCall` ile (v3.3.0'dan itibaren) |
+| SVM programı | Yalnızca yönetişimin listelediği programlar (v3.3.0'dan itibaren); **hiçbiri listelenmemiş** | QoreChain Native ile aynı | Aynı şerit |
 
 * **Yönetişim izin listesi precompile için geçerlidir.** EVM şeridinin `0x0901` üzerinden nelere ulaşabileceğini sınırlar. Kendi `MsgCrossVMCall` mesajını imzalayan bir hesap bu listeyle sınırlı değildir.
-* **Bir QoreChain Native sözleşmesi SVM'yi çağıramaz.** Bunu yalnızca 20 baytlık bir hesap yapabilir; bir sözleşme adresi ise 32 bayttır.
-* **SVM programları diğer iki şeride çağrı yapmaz** ve köprünün SVM'ye giden kuyruklu bir yolu yoktur.
+* **Bir QoreChain Native sözleşmesi v3.3.0'dan itibaren SVM'yi çağırabilir.** SVM tarafında o sözleşme için türetilen bir adres olarak imza atar ve başka hiçbir şey olarak atmaz.
+* **SVM programları diğer iki şeridi yalnızca yönetişim onları** `svm_outbound_programs` içinde listelerse **çağırır**. 11 Aralık 2026'da liste boştu, dolayısıyla hiçbir SVM programı çağıramıyordu. Köprünün SVM'ye giden kuyruklu bir yolu yoktur.
 * **SVM'ye yapılan native bir çağrı** hesabın kendi mesajı olmalıdır: başka bir hesap onu bir authz izni altında gönderdiğinde reddedilir. Fon taşıyamaz ve SVM şeridi veya mesajları devre kesici tarafından kapalıyken reddedilir. Test ağında 23 Kasım 2026'da görüldü: Memo programına yapılan bir çağrı (işlem `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, yükseklik 10.632.139, kod 0).
-* **`0x0901` üzerinden ulaşılan bir QoreChain Native sözleşmesi EVM'yi geri çağıramaz.** Çağıranın kendi şeridine yapılan bir çağrı reddedilir.
+* **Yeniden giriş.** Test ağında v3.3.0'dan itibaren, `0x0901` üzerinden ulaşılan bir QoreChain Native sözleşmesi EVM'yi geri çağırabilir; o sürümden önce bir çağrı zincirinde EVM'ye yalnızca bir kez girilebiliyordu. Çağıranın kendi şeridine yapılan bir çağrı reddedilir.
 
 ---
 
@@ -52,7 +52,7 @@ Aşağıdaki uç noktalar varsayılan olarak yerel bir düğüme yöneliktir. An
 Senkron yol, `0x0000000000000000000000000000000000000901` adresinde bir EVM **önderlenmiş işlevi** kullanır. Solidity sözleşmelerinin QoreChain Native sözleşmelerini çağırmasına ve aynı işlem içinde bir yanıt almasına olanak tanımak üzere tasarlanmıştır.
 
 :::warning Ana ağda etkin değil; test ağında izin listesiyle etkin
-CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde ise `active_static_precompiles` listesinde yer alır. Ön derleme bir `STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazından düşer ve bir EVM revert işlemi karşı tarafı da geri alsın diye bunu journal'a kaydeder, yalnızca izin listesindeki hedeflere ulaşır ve cross-VM circuit breaker kuralına uyar. Yalnızca bir yönetişim teklifinin onu etkin listeye eklediği yerde çalışır; bu da yalnızca testnet için geçerlidir. v3.2.9 çalıştıran mainnet'te ön derleme ve cross-VM çağrıları kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü yapıdır; testnet'te izin listesi sınırları içinde çağrılabilir (sonraki bölüm). Bkz. [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde ise `active_static_precompiles` listesinde yer alır. Ön derleme bir `STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazından düşer ve bir EVM revert işlemi karşı tarafı da geri alsın diye bunu journal'a kaydeder, yalnızca izin listesindeki hedeflere ulaşır ve cross-VM circuit breaker kuralına uyar. Yalnızca bir yönetişim teklifinin onu etkin listeye eklediği yerde çalışır; bu da yalnızca testnet için geçerlidir. v3.2.10 çalıştıran mainnet'te ön derleme ve cross-VM çağrıları kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü yapıdır; testnet'te izin listesi sınırları içinde çağrılabilir (sonraki bölüm). Bkz. [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Solidity Örneği
@@ -87,13 +87,13 @@ contract CrossVMCaller {
 }
 ```
 
-Bu, düğümün çözdüğü düzendir; `@qorechain/rdk` kodlayıcısının oluşturduğu düzenle aynıdır ve yukarıdaki sözleşme [Multi-VM](/rollups/multi-vm) sayfasındaki başlangıç şablonuyla eşleşir. Önderlenmiş işlev üzerinden fon eklenemez (`MsgCrossVMCall` mesaj yolu `--funds` alır). Önderlenmiş işlev ana ağda etkin olmadığı için örnek bugün orada bir şey yapamaz. Test ağında sonraki bölümde açıklanan izin listesi dahilinde çalışır; örnek sözleşmenin kendisi bu sayfa için dağıtılmadı, aşağıdaki çağrı doğrudan `eth_call` ile yapıldı.
+Bu, düğümün çözdüğü düzendir; `@qorechain/rdk` kodlayıcısının oluşturduğu düzenle aynıdır ve yukarıdaki sözleşme [Multi-VM](/rollups/multi-vm) sayfasındaki başlangıç şablonuyla eşleşir. v3.3.0'a kadar önderlenmiş işlev üzerinden fon eklenemez; test ağında v3.3.0'dan itibaren, bir QoreChain Native hedefine yapılan çağrıyla gönderilen QOR çağrının fonu olur (yalnızca tam uqor) (`MsgCrossVMCall` mesaj yolu `--funds` alır). Önderlenmiş işlev ana ağda etkin olmadığı için örnek bugün orada bir şey yapamaz. Test ağında sonraki bölümde açıklanan izin listesi dahilinde çalışır; örnek sözleşmenin kendisi bu sayfa için dağıtılmadı, aşağıdaki çağrı doğrudan `eth_call` ile yapıldı.
 
 Önderlenmiş işlevin etkin olduğu yerde, QoreChain Native sözleşmesini hemen yürütür ve sonucu döndürür. (`@qorechain/rdk`'nin 0.6.0'dan itibaren bulunan `encodeCrossVmCalldata` yardımcısı calldata'yı oluşturur; bkz. [Multi-VM](/rollups/multi-vm).) Gaz maliyeti: **50.000 taban + girdi baytı başına 4 + yürütme maliyeti**.
 
 ### Test ağı izin listesi {#testnet-allowlist}
 
-`qorechain-diana` üzerinde precompile yalnızca, test ağı yönetişiminin yürüttüğü köprü izin listesindeki hedeflere ulaşır. `GET /qorechain/crossvm/v1/params` bunları `bridge_allowed_targets` içinde listeler: QoreChain Native sözleşmeleri `cosmwasm:qor1...`, SVM programları ise `svm:<program>` biçiminde. Liste yönetişim önerileriyle değişir, bu yüzden canlı olarak okuyun. 29 Kasım 2026'da listede beş QoreChain Native sözleşmesi ve bir SVM programı, yani System programı (`svm:11111111111111111111111111111111`) vardı.
+`qorechain-diana` üzerinde precompile yalnızca, test ağı yönetişiminin yürüttüğü köprü izin listesindeki hedeflere ulaşır. `GET /qorechain/crossvm/v1/params` bunları `bridge_allowed_targets` içinde listeler: QoreChain Native sözleşmeleri `cosmwasm:qor1...`, SVM programları ise `svm:<program>` biçiminde. Liste yönetişim önerileriyle değişir, bu yüzden canlı olarak okuyun. 11 Aralık 2026'da listede sekiz QoreChain Native sözleşmesi ve bir SVM programı, yani System programı (`svm:11111111111111111111111111111111`) vardı.
 
 `executeCrossVMCall(1, target, 0x7b7d)` ile `0x…0901` adresine yapılan ve 7 Kasım 2026'da çalıştırılan iki salt okunur `eth_call` isteği iki sonucu gösterir:
 
@@ -204,8 +204,8 @@ v3.2.8 sürümünden itibaren (her iki ağda; ana ağda `MsgCrossVMCall` şimdil
 | Olay               | Öznitelikler                                                        | Açıklama                              |
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender` | Yeni VM'ler arası mesaj gönderildi    |
-| `crossvm_response` | `message_id`, `status`, `result`                                    | Mesaj yürütüldü (başarı veya başarısızlık) |
-| `crossvm_timeout`  | `message_id`, `source_vm`, `target_vm`                              | Mesaj yürütülmeden sona erdi          |
+| `crossvm_response` | `message_id`, `status` ve başarısız bir çağrıda `error`             | Mesaj yürütüldü (başarı veya başarısızlık) |
+| `crossvm_timeout`  | `message_id`                                                        | Mesaj yürütülmeden sona erdi          |
 
 WebSocket aracılığıyla olaylara abone olun:
 
@@ -258,7 +258,7 @@ curl -X POST http://localhost:8545 \
   "payload": "...",
   "status": "executed",
   "result": "0x...",
-  "submitted_height": 12345,
+  "created_height": 12345,
   "executed_height": 12346
 }
 ```

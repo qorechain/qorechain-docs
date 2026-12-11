@@ -9,8 +9,8 @@ sidebar_position: 10
 
 Modulul `x/fairblock` este designul QoreChain pentru apărarea împotriva atacurilor de tip Maximal Extractable Value (MEV), folosind criptare bazată pe identitate cu prag (threshold). Combinat cu un sistem de prioritizare a tranzacțiilor pe 5 benzi, este menit să formeze o arhitectură anti-MEV care protejează utilizatorii împotriva front-running-ului, a atacurilor sandwich și a altor forme de extragere de valoare din mempool.
 
-:::note Stare curentă (setări verificate la 20 octombrie 2026 pe v3.2.4; mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, iar testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie)
-FairBlock este **dezactivat atât pe mainnet, cât și pe testnet** (`enabled = false`), iar definițiile celor 5 benzi sunt doar configurație: benzile de spațiu în bloc nu sunt impuse de mempool-ul sau de gestionarul de propuneri aflate în funcțiune. Nodul nu expune niciun serviciu de tranzacții sau de interogări FairBlock, iar nicio versiune până la v3.2.8 nu schimbă nimic din toate acestea pe mainnet (rutele REST FairBlock răspund „not implemented” și pe testnet, verificat la 27 octombrie 2026). Această pagină descrie designul intenționat.
+:::note Stare curentă (setări verificate la 20 octombrie 2026 pe v3.2.4; mainnet-ul rulează v3.2.10 din 9 decembrie 2026, iar testnet-ul rulează v3.3.0 din 8 decembrie 2026)
+FairBlock este **dezactivat atât pe mainnet, cât și pe testnet** (`enabled = false`), iar definițiile celor 5 benzi sunt doar configurație: benzile de spațiu în bloc nu sunt impuse de mempool-ul sau de gestionarul de propuneri aflate în funcțiune. Nu există nicio tranzacție FairBlock; singura interogare este ruta de configurare (`GET /qorechain/fairblock/v1/config`, `enabled: false` pe ambele rețele, verificat la 11 decembrie 2026). Această pagină descrie designul intenționat.
 
 Ce fac în schimb rețelele live pentru swap-urile AMM este descris în [AMM și lichiditate on-chain](/architecture/amm#swap-rules): un plafon al impactului asupra prețului și o verificare a prețului la deschiderea blocului pentru swap-urile care nu stabilesc o limită de slippage. Acestea sunt reguli de protocol aplicate swap-ului, nu criptare a tranzacțiilor.
 :::
@@ -30,10 +30,10 @@ Aceste atacuri extrag valoare de la utilizatorii obișnuiți și subminează cor
 QoreChain abordează MEV prin **threshold Identity-Based Encryption (tIBE)**, o schemă criptografică în care:
 
 1. **Criptare**: Utilizatorii își criptează tranzacțiile înainte de difuzare. Tranzacțiile criptate sunt **opace** — propunătorii, validatorii și observatorii mempool-ului nu pot citi conținutul tranzacțiilor.
-2. **Includere**: Propunătorii includ tranzacțiile criptate în blocuri fără a le cunoaște conținutul. Deoarece datele sunt ilizibile, asimetria informațională este eliminată.
+2. **Includere**: Propunătorii includ tranzacțiile criptate în blocuri fără a le cunoaște conținutul. În această etapă, datele sunt ilizibile pentru ei.
 3. **Decriptare**: După ce o tranzacție este comisă într-un bloc, un număr-prag de validatori contribuie cu fragmente de decriptare. Odată atins pragul, tranzacția este decriptată și executată.
 
-Această abordare garantează că nicio parte nu poate decripta o tranzacție înainte ca aceasta să fie comisă ireversibil, eliminând vectorul de atac MEV chiar de la rădăcină.
+Abordarea are scopul de a limita front-running-ul prin ascunderea conținutului tranzacțiilor până la includere.
 
 ### Structura tranzacției criptate
 
@@ -63,7 +63,7 @@ Pe ambele rețele aflate în funcțiune (mainnet și testnet), modulul FairBlock
 
 * Gestionarul ante `FairBlockDecorator` este integrat în fluxul de procesare a tranzacțiilor, dar **transmite mai departe** toate tranzacțiile fără modificare.
 * Când `enabled` este `false` (valoarea implicită), decoratorul deleagă imediat către următorul gestionar din lanț.
-* Activarea completă tIBE este planificată pentru o versiune viitoare, în așteptarea unei ceremonii de chei a validatorilor pentru stabilirea parametrilor de criptare cu prag.
+* Activarea completă tIBE nu este implementată; ar necesita o ceremonie de chei a validatorilor pentru stabilirea parametrilor de criptare cu prag.
 
 ### Configurarea FairBlock
 
@@ -107,7 +107,7 @@ Tranzacții cu abstractizare de gaz și sponsorizate. Această bandă permite ex
 
 ### Starea implementării
 
-Configurarea benzilor este **doar la nivel de date** pe rețelele aflate în funcțiune. Definițiile benzilor (prioritate, alocare de spațiu în bloc) sunt înregistrate la inițializarea aplicației, dar reordonarea efectivă a mempool-ului prin `PrepareProposal` și `ProcessProposal` este o etapă viitoare. În prezent, toate tranzacțiile sunt procesate în ordine standard, indiferent de atribuirea benzii.
+Configurarea benzilor este **doar la nivel de date** pe rețelele aflate în funcțiune. Definițiile benzilor (prioritate, alocare de spațiu în bloc) sunt înregistrate la inițializarea aplicației, dar reordonarea mempool-ului prin `PrepareProposal` și `ProcessProposal` nu este implementată. În prezent, toate tranzacțiile sunt procesate în ordine standard, indiferent de atribuirea benzii.
 
 ## Efectul anti-MEV combinat (design)
 
@@ -115,4 +115,4 @@ Configurarea benzilor este **doar la nivel de date** pe rețelele aflate în fun
 2. **Stratul 2: Prioritizare (Benzi)** — Tranzacțiile criptate din banda MEV primesc 20% spațiu rezervat în bloc. Prioritatea 90 asigură includerea chiar și în timpul congestiei.
 3. **Stratul 3: Decriptare cu prag** — Numai după comiterea blocului validatorii dezvăluie fragmentele de decriptare. Cerința de prag împiedică orice validator individual să decripteze prematur.
 
-Rezultat intenționat: asimetria informațională este eliminată în fiecare etapă a ciclului de viață al tranzacției, de la difuzare la execuție, odată ce FairBlock este activat. Cerința de prag distribuie încrederea pe întregul set de validatori, ceea ce schemele de decriptare cu întârziere temporală sau de commit-reveal cu o singură parte nu fac.
+Rezultat intenționat, dacă FairBlock este activat: front-running-ul este limitat deoarece conținutul tranzacțiilor este ascuns până la includere. Cerința de prag distribuie încrederea pe întregul set de validatori, ceea ce schemele de decriptare cu întârziere temporală sau de commit-reveal cu o singură parte nu fac.

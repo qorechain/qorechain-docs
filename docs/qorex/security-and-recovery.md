@@ -66,7 +66,7 @@ Doing both is the safest option - the phrase covers you if you switch devices or
 
 The **Security** screen shows the live on-chain state of your ML-DSA-87 key: **"Registers with your first transfer"** → **"Registered on-chain ✓"**. The algorithm is **ML-DSA-87** (deterministic, hybrid with secp256k1).
 
-Websites cannot ask QoreX to register, migrate or rotate your ML-DSA-87 key. Registration happens by itself with your first transfer and needs nothing from you - since v3.2.3 the chain also accepts an optional *proof of possession* with the registration, which QoreX handles invisibly in current store builds. You can also [rotate the key](#pqc-rotation) yourself, or [repair](#pqc-repair) a record that can no longer sign. See [Key rotation](/developer-guide/post-quantum-signing#key-rotation) for the underlying mechanism.
+Websites cannot ask QoreX to register, migrate or rotate your ML-DSA-87 key. Registration happens by itself with your first transfer and needs nothing from you - since v3.2.3 the chain also accepts a *proof of possession* with the registration (optional on mainnet; the testnet refuses a first registration without it), which QoreX handles invisibly in current store builds. You can also [rotate the key](#pqc-rotation) yourself, or [repair](#pqc-repair) a record that can no longer sign. See [Key rotation](/developer-guide/post-quantum-signing#key-rotation) for the underlying mechanism.
 
 ### Repair a key that can no longer sign {#pqc-repair}
 
@@ -171,11 +171,11 @@ Then you choose:
 
 | Field | Meaning | Limit |
 |---|---|---|
-| **How long (blocks, max 17280)** | how long the window stays open | up to 17,280 blocks (about 15 hours on mainnet) |
+| **How long (blocks, max 17280)** | how long the window stays open | up to 17,280 blocks (about 23 hours on mainnet at the current block time) |
 | **How many transactions (max 1000)** | how many EVM transactions it admits | up to 1,000 |
 | **Spending cap, QOR** | the most QOR it lets leave | counts **all QOR leaving this account, plus each maximum fee**; tokens are not counted |
 
-On this screen you cannot name particular contracts; windows limited to specific contracts are opened by QoreX for a single transaction (below). The defaults are 300 blocks (about 16 minutes on mainnet), 5 transactions and 1 QOR. Opening costs a normal network fee and is signed with the usual hybrid signature (secp256k1 and ML-DSA-87), and a new window **replaces** any window that is already open. Opening it also advances your account's nonce, so open the window **first**, then send from MetaMask - a transaction prepared earlier will be refused with "nonce too low". **Close the window** is offered only while a window is live.
+On this screen you cannot name particular contracts; windows limited to specific contracts are opened by QoreX for a single transaction (below). The defaults are 300 blocks (about 24 minutes on mainnet at the current block time), 5 transactions and 1 QOR. Opening costs a normal network fee and is signed with the usual hybrid signature (secp256k1 and ML-DSA-87), and a new window **replaces** any window that is already open. Opening it also advances your account's nonce, so open the window **first**, then send from MetaMask - a transaction prepared earlier will be refused with "nonce too low". **Close the window** is offered only while a window is live.
 
 **An open window says exactly what it admits:** *Admits: QOR transfers only*, *Admits: any contract (tokens are not counted against the cap)*, or *Admits: only \{targets\}*. In the last case QoreX adds that **a listed contract can still act for the account**, including moving tokens it holds or approved to them, and that the QOR limit does not cover that.
 

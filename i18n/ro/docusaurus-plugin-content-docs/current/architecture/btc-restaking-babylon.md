@@ -10,7 +10,7 @@ sidebar_position: 11
 Modulul `x/babylon` este conceput să integreze QoreChain cu Babylon Protocol pentru a moșteni garanțiile de finalitate proof-of-work ale Bitcoin. Prin restaking BTC, QoreChain ar câștiga un strat secundar de finalitate susținut de hashrate-ul Bitcoin — fără a necesita vreo modificare a protocolului Bitcoin însuși.
 
 :::caution Etapa de proiectare
-Integrarea Babylon este specificată, dar tranzacțiile sale **nu sunt activate pe rețelele live**: modulul este dezactivat în configurația genesis (`enabled = false`), nu are serviciu de tranzacții, serviciu de interogări, CLI sau rute REST, iar niciun canal IBC către Babylon nu este deschis pe vreuna dintre rețele. Situația este neschimbată pe mainnet (v3.2.4) și testnet (v3.2.6) (verificat la 23 octombrie 2026 pe ambele și din nou la 27 octombrie 2026 pentru starea IBC a testnet-ului: nodul nu răspunde la nicio interogare `babylon`, singurul canal IBC de pe oricare dintre rețele este singurul canal de test al testnet-ului către un lanț cu ID-ul `provider`, iar metoda `qor_getBTCStakingPosition` nu este servită). Tot ce urmează descrie designul intenționat; numele mesajelor, căile REST și comenzile CLI nu sunt disponibile astăzi.
+Integrarea Babylon este specificată, dar tranzacțiile sale **nu sunt activate pe rețelele live**: modulul este dezactivat în configurația genesis (`enabled = false`), nicio tranzacție nu este activată și niciun canal IBC către Babylon nu este deschis pe vreuna dintre rețele (mainnet-ul nu are niciun canal IBC). Există o interogare read-only a pozițiilor (`GET /qorechain/babylon/v1/positions/{address}`), care returnează o listă goală; testnet-ul servește și `qor_getBTCStakingPosition` (verificat la 11 decembrie 2026, mainnet v3.2.10, testnet v3.3.0). Tot ce urmează descrie designul intenționat; numele mesajelor, căile REST și comenzile CLI nu sunt disponibile astăzi.
 :::
 
 ## Prezentare generală
@@ -95,7 +95,7 @@ Integrarea Babylon oferă o **garanție secundară de finalitate** care complete
 
 | Strat de finalitate | Sursă                     | Viteză        | Securitate                                |
 | -------------- | -------------------------- | ------------ | --------------------------------------- |
-| **Primar**    | Motorul de consens QoreChain | \~3 secunde  | Susținut de stake QOR + semnături PQC    |
+| **Primar**    | Motorul de consens QoreChain | Aproximativ 4,8 s pe mainnet, 1,5 s pe testnet | Susținut de stake QOR |
 | **Secundar**  | Babylon + Bitcoin          | \~60 de minute | Susținut de hashrate-ul cumulativ al Bitcoin |
 
 Stratul secundar este deosebit de valoros pentru:
@@ -127,7 +127,7 @@ Modulul emite următoarele evenimente on-chain:
 
 ## Endpoint-uri API (planificate)
 
-Niciunul dintre endpoint-urile sau comenzile din această secțiune nu este servit sau disponibil astăzi pe rețelele live.
+Căile REST și comenzile CLI din această secțiune nu sunt servite astăzi pe rețelele live. Singura citire live este `GET /qorechain/babylon/v1/positions/{address}` (listă goală), plus `qor_getBTCStakingPosition` pe testnet.
 
 ### REST
 

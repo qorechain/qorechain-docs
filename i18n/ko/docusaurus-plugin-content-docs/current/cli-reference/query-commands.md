@@ -14,7 +14,7 @@ qorechaind query <module> <command> [args] [flags]
 ```
 
 :::note
-쿼리는 `--node`가 가리키는 노드를 대상으로 실행됩니다. 실시간 데이터를 조회하려면 **`qorechain-vladi`** 메인넷 RPC 엔드포인트(예: `--node https://rpc.qore.host:443`)를 사용하고, 테스트용으로는 **`qorechain-diana`** 테스트넷 엔드포인트(`--node https://rpc-testnet.qore.host:443`)를 사용하세요. 기본값인 `tcp://localhost:26657`은 직접 운영하는 노드를 대상으로 합니다. 메인넷은 2026년 11월 26일부터 노드 릴리스 v3.2.9를 실행하며(거버넌스 제안 18에 따라 높이 4,420,000에서 적용. v3.2.8은 2026년 11월 18일 높이 4,273,000에서, v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다). 테스트넷은 2026년 11월 24일부터 v3.2.10을 실행하고 있으며, 그 전에는 11월 20일부터 v3.2.9, 11월 12일부터 v3.2.8이었습니다(v3.2.4는 2026년 10월 19일부터, v3.2.5는 10월 26일부터, v3.2.6은 10월 27일부터, v3.2.7은 11월 6일부터). v3.2.4 릴리스는 몇 가지 경로와 명령어를 추가하며(아래에 **v3.2.4**로 표시), 이는 두 네트워크 모두에서 동작하고, 이전 릴리스의 노드는 이에 `Not Implemented`로 응답합니다. v3.2.6 릴리스는 명령어 두 개를 추가합니다(**v3.2.6**으로 표시, 두 네트워크 모두). 이 페이지의 명령어는 `https://rpc.qore.host:443`을 대상으로 실행한 v3.2.3 릴리스 바이너리를 기준으로 확인했으며, v3.2.4 경로는 2026년 10월 23일에 REST로 확인했고 v3.2.6 명령어는 v3.2.6 소스를 기준으로 확인했습니다. 대응하는 REST 경로는 두 네트워크에서 확인했습니다(메인넷은 2026년 11월 4일).
+쿼리는 `--node`가 가리키는 노드를 대상으로 실행됩니다. 실시간 데이터를 조회하려면 **`qorechain-vladi`** 메인넷 RPC 엔드포인트(예: `--node https://rpc.qore.host:443`)를 사용하고, 테스트용으로는 **`qorechain-diana`** 테스트넷 엔드포인트(`--node https://rpc-testnet.qore.host:443`)를 사용하세요. 기본값인 `tcp://localhost:26657`은 직접 운영하는 노드를 대상으로 합니다. 메인넷은 2026년 12월 9일부터 노드 릴리스 v3.2.10을 실행하며(긴급 거버넌스 제안 21에 따라 높이 4,653,500에서 적용. v3.2.9는 2026년 11월 26일 높이 4,420,000에서, v3.2.8은 2026년 11월 18일 높이 4,273,000에서, v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다). 테스트넷은 2026년 12월 8일부터 v3.3.0을 실행하고 있으며, 그 전에는 11월 24일부터 v3.2.10, 11월 20일부터 v3.2.9, 11월 12일부터 v3.2.8이었습니다(v3.2.4는 2026년 10월 19일부터, v3.2.5는 10월 26일부터, v3.2.6은 10월 27일부터, v3.2.7은 11월 6일부터). v3.2.4 릴리스는 몇 가지 경로와 명령어를 추가하며(아래에 **v3.2.4**로 표시), 이는 두 네트워크 모두에서 동작하고, 이전 릴리스의 노드는 이에 `Not Implemented`로 응답합니다. v3.2.6 릴리스는 명령어 두 개를 추가합니다(**v3.2.6**으로 표시, 두 네트워크 모두). 이 페이지의 명령어는 `https://rpc.qore.host:443`을 대상으로 실행한 v3.2.3 릴리스 바이너리를 기준으로 확인했으며, v3.2.4 경로는 2026년 10월 23일에 REST로 확인했고 v3.2.6 명령어는 v3.2.6 소스를 기준으로 확인했습니다. 대응하는 REST 경로는 두 네트워크에서 확인했습니다(메인넷은 2026년 11월 4일).
 :::
 
 공통 플래그는 모든 `query` 하위 명령어에 적용됩니다.
@@ -169,7 +169,7 @@ qorechaind query reputation params
 qorechaind query qca config
 ```
 
-검증자별 평판 쿼리나 풀 분류 쿼리는 없습니다.
+CLI에는 검증자별 평판 쿼리가 없습니다. `GET /qorechain/reputation/v1/validator/{address}`를 사용하세요. 풀 분류 쿼리는 없습니다.
 
 `query reputation params`(REST `GET /qorechain/reputation/v1/params`)는 v3.2.6부터 두 네트워크 모두에서 응답합니다(2026년 11월 4일 메인넷에서 확인: `200`, `alpha` 0.3, `beta` 0.35, `gamma` 0.2, `delta` 0.15, `lambda` 1000, `min_score` 0.1). v3.2.6보다 오래된 노드는 `Not Implemented`로 응답합니다.
 
@@ -324,7 +324,7 @@ qorechaind query amm quote-exact-in <pool_id> <denom_in> <amount_in>
 qorechaind query amm quote-exact-out <pool_id> <denom_out> <amount_out>
 ```
 
-이 문서를 작성하는 시점에는 어느 네트워크에도 풀이 존재하지 않습니다. 테스트넷에서는 세 개의 페스트 테스트 토큰을 풀의 두 번째 denom으로 사용할 수 있습니다([테스트넷 테스트 토큰](/api-reference/rest-grpc-endpoints#fest-tokens) 참조).
+메인넷에는 풀이 없고, 테스트넷에는 풀이 있습니다(2026년 12월 11일 기준 7개). 테스트넷에서는 세 개의 페스트 테스트 토큰을 풀의 두 번째 denom으로 사용할 수 있습니다([테스트넷 테스트 토큰](/api-reference/rest-grpc-endpoints#fest-tokens) 참조).
 
 ---
 
@@ -351,7 +351,7 @@ qorechaind query upgrade applied <upgrade_name>
 qorechaind query upgrade module-versions
 ```
 
-`query upgrade applied <name>`은 업그레이드가 언제 적용되었는지 확인하는 방법입니다. 메인넷에서는 `v3.2.2`가 높이 3,556,788에, `v3.2.3`이 높이 3,662,051에, `v3.2.4`가 높이 3,742,566에, `v3.2.5`가 높이 3,906,833에, `v3.2.6`이 높이 4,020,000에, `v3.2.7`이 높이 4,164,600에, `v3.2.8`이 높이 4,273,000에, `v3.2.9`가 높이 4,420,000에 적용되었고, 테스트넷에서는 `v3.2.2`가 6,905,034에, `v3.2.3`이 8,003,746에, `v3.2.4`가 8,337,253에, `v3.2.5`가 8,890,800에, `v3.2.6`이 8,970,638에, `v3.2.7`이 9,594,600에, `v3.2.8`이 9,929,500에, `v3.2.9`가 10,424,000에, `v3.2.10`이 10,654,800에 적용되었습니다(`0`은 적용되지 않았음을 의미합니다). 메인넷의 서킷 브레이커 목록(`disabled-list`)에는 현재 authz `MsgGrant`, 베스팅 계정 생성 메시지, QoreChain Native 저장 및 인스턴스화, AMM 풀 일시 중지 및 재개, 크로스 VM 호출, 멀티레이어 레이어 상태 업데이트, PQC 알고리즘 사용 중단 및 비활성화, PRISM 합의 거버넌스 메시지가 들어 있으며, 테스트넷의 목록에는 QoreChain Native `MsgStoreCode` 메시지만 들어 있습니다(두 목록 모두 2026년 11월 29일 확인, 인스턴스화는 테스트넷 거버넌스가 허용했습니다).
+`query upgrade applied <name>`은 업그레이드가 언제 적용되었는지 확인하는 방법입니다. 메인넷에서는 `v3.2.2`가 높이 3,556,788에, `v3.2.3`이 높이 3,662,051에, `v3.2.4`가 높이 3,742,566에, `v3.2.5`가 높이 3,906,833에, `v3.2.6`이 높이 4,020,000에, `v3.2.7`이 높이 4,164,600에, `v3.2.8`이 높이 4,273,000에, `v3.2.9`가 높이 4,420,000에, `v3.2.10`이 높이 4,653,500에 적용되었고, 테스트넷에서는 `v3.2.2`가 6,905,034에, `v3.2.3`이 8,003,746에, `v3.2.4`가 8,337,253에, `v3.2.5`가 8,890,800에, `v3.2.6`이 8,970,638에, `v3.2.7`이 9,594,600에, `v3.2.8`이 9,929,500에, `v3.2.9`가 10,424,000에, `v3.2.10`이 10,654,800에, `v3.3.0`이 11,529,500에 적용되었습니다(`0`은 적용되지 않았음을 의미합니다). 메인넷의 서킷 브레이커 목록(`disabled-list`)에는 현재 authz `MsgGrant`, 베스팅 계정 생성 메시지, QoreChain Native 저장 및 인스턴스화, AMM 풀 일시 중지 및 재개, 크로스 VM 호출, 멀티레이어 레이어 상태 업데이트, PQC 알고리즘 사용 중단 및 비활성화, PRISM 합의 거버넌스 메시지가 들어 있으며, 테스트넷의 목록에는 QoreChain Native `MsgStoreCode` 메시지만 들어 있습니다(두 목록 모두 2026년 11월 29일 확인, 인스턴스화는 테스트넷 거버넌스가 허용했습니다).
 
 ---
 
@@ -370,10 +370,10 @@ qorechaind query wasm contract <contract_address>
 qorechaind query wasm contract-state smart <contract_address> '<json_query>'
 ```
 
-`query erc20 token-pairs`는 메인넷에서는 비어 있고, 테스트넷에서는 세 개의 페스트 테스트 토큰(fUSD, fETH, fBTC)과 하나의 IBC 토큰을 나열합니다. 이들의 뱅크 denom은 `erc20:`에 EIP-55 컨트랙트 주소를 붙인 형태이며 대소문자를 구분합니다. [테스트넷 페스트 테스트 토큰](/developer-guide/evm-development#fest-tokens)을 참조하세요. 테스트넷에서 `query wasm params`는 `code_upload_access`가 `Nobody`, `instantiate_default_permission`이 `Everybody`로 표시되고, 메인넷에서는 둘 다 `Nobody`입니다([QoreChain Native 개발](/developer-guide/cosmwasm-development) 참조).
+`query erc20 token-pairs`는 메인넷에서는 비어 있고, 테스트넷에서는 세 개의 페스트 테스트 토큰(fUSD, fETH, fBTC)에 더해 다른 ERC-20 및 IBC 토큰을 나열합니다(2026년 12월 11일 기준 15개 쌍). Fest 토큰의 뱅크 denom은 `erc20:`에 EIP-55 컨트랙트 주소를 붙인 형태이며 대소문자를 구분합니다. [테스트넷 페스트 테스트 토큰](/developer-guide/evm-development#fest-tokens)을 참조하세요. 테스트넷에서 `query wasm params`는 `code_upload_access`가 `Nobody`, `instantiate_default_permission`이 `Everybody`로 표시되고, 메인넷에서는 둘 다 `Nobody`입니다([QoreChain Native 개발](/developer-guide/cosmwasm-development) 참조).
 
 ---
 
 ## CLI가 없는 모듈
 
-`xqore`, `babylon`, `fairblock`에는 트랜잭션 또는 쿼리 명령이 없습니다. 현재 CLI나 어떤 공개 API에서도 사용할 수 없습니다.
+`xqore`에는 쿼리 명령만 있습니다(`position`, `totals`, `params`). `babylon`과 `fairblock`에는 CLI 명령이 없습니다. 세 가지 모두 트랜잭션 명령은 없습니다.

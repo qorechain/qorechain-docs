@@ -12,7 +12,7 @@ sidebar_position: 11
 このページでは、開発者が空のマシンから、テストネット上でプログラムをデプロイして呼び出すまでを説明します。新しい点、ツール、鍵の証明を手作業で作る方法、ウィンドウの開閉、デプロイ用鍵への入金、`solana` または `anchor` でのデプロイ、プログラムの呼び出し、結果の読み取り、そして実際のエラーテキストの表です。
 
 :::note テストネットのみ。2026 年 11 月 22 日に確認
-ここにあるすべては **`qorechain-diana`** テストネットで動作します。このテストネットは 2026 年 11 月 20 日に v3.2.9 を受け取り (ガバナンス提案 39、ブロック高 10,424,000)、2026 年 11 月 24 日から v3.2.10 を実行しています。Solana 互換 (SVM) レーンは、ガバナンス提案 37 以降、そこで開放されています。**これらはメインネットでは動作しません。** メインネットは 2026 年 11 月 26 日から v3.2.9 を実行していますが、`qorechain-vladi` では SVM レーンはオフで、クロス VM 呼び出しは停止されたまま、CosmWasm コントラクトのアップロードはガバナンスのみのままです。ビルドはテストネットに対してのみ行ってください。テスト QOR に価値はありません。使い捨ての鍵を使ってください。
+ここにあるすべては **`qorechain-diana`** テストネットで動作します。このテストネットは 2026 年 11 月 20 日に v3.2.9 を受け取り (ガバナンス提案 39、ブロック高 10,424,000)、2026 年 12 月 8 日から v3.3.0 を実行しています。Solana 互換 (SVM) レーンは、ガバナンス提案 37 以降、そこで開放されています。**これらはメインネットでは動作しません。** メインネットは 2026 年 12 月 9 日から v3.2.10 を実行していますが、`qorechain-vladi` では SVM レーンはオフで、クロス VM 呼び出しは停止されたまま、CosmWasm コントラクトのアップロードはガバナンスのみのままです。ビルドはテストネットに対してのみ行ってください。テスト QOR に価値はありません。使い捨ての鍵を使ってください。
 
 このページの読み取り呼び出し、手数料の見積もり、nonce ルート、鍵の証明の例は、2026 年 11 月 22 日にライブのテストネットに対して実行されました。完全なフロー (ウィンドウ、入金、デプロイ、呼び出し、アップグレード、クローズ) は、リリース前に、未改造の `solana-cli` 4.0.2 と `anchor-cli` 1.2.2 を使ってローカルのテストネットワークで実行されました。正確な内訳は[確認した内容](#tested)を参照してください。
 :::
@@ -48,7 +48,7 @@ Solana の手数料はリレーヤーに渡るため、リレーヤーが持ち�
 
 | 制限 | 意味 | 範囲 |
 | ----- | ------------- | ----- |
-| ブロック | ウィンドウはこのブロック数の後に失効します。テストネットでは 1 ブロックに約 1.4 秒かかる (2026 年 11 月 22 日に確認) ため、3,600 ブロックは約 85 分です | 1 から 17,280 |
+| ブロック | ウィンドウはこのブロック数の後に失効します。テストネットでは 1 ブロックに約 1.5 秒かかる (2026 年 12 月 11 日に計測) ため、3,600 ブロックは約 90 分です | 1 から 17,280 |
 | トランザクション | 受理された Solana トランザクションは、その後に失敗しても 1 つと数えられます | 1 から 1,000 |
 | 価値 | 受理されたトランザクションによって生じる、アカウントのネイティブ QOR の減少はすべて (手数料を含めて) カウントされます。価値を超えることになるトランザクションは拒否され、revert されます。価値は uqor または QOR で指定します。たとえば `25qor` | 0 より大きい値 |
 | プログラム (任意) | 受理されるトランザクションのすべての命令は、リストされたプログラムのいずれかを呼び出さなければなりません | 最大 16 |
@@ -77,8 +77,8 @@ Solana の手数料はリレーヤーに渡るため、リレーヤーが持ち�
 
 | 項目 | 値 (テストネット、2026 年 11 月 22 日) |
 | ---- | --------------------------------- |
-| 署名あたりの基本手数料 | 0.045 QOR (45,000 uqor、45,000,000 lamports)。これはチェーンの最低ガス価格であるガス 1 単位あたり 0.1 uqor での 450,000 ガスの価格で、`getFeeForMessage` が報告します |
-| 画面上の単位 | `solana` は金額を **SOL** と表示します。QoreChain では、1 uqor が 1,000 lamports で 1 QOR が 1,000,000 uqor なので、1 「SOL」は 1 QOR です。「0.045 SOL」は 0.045 QOR と読み替えてください |
+| 署名あたりの基本手数料 | v3.3.0 以降のテストネットでは 0.05 QOR (50,000 uqor、50,000,000 lamports)。これはチェーンの最低ガス価格であるガス 1 単位あたり 0.1 uqor での 500,000 ガスの価格で、`getFeeForMessage` が報告します |
+| 画面上の単位 | `solana` は金額を **SOL** と表示します。QoreChain では、1 uqor が 1,000 lamports で 1 QOR が 1,000,000 uqor なので、1 「SOL」は 1 QOR です。「0.05 SOL」は 0.05 QOR と読み替えてください |
 | 優先手数料 | トランザクションが基本手数料の賄う以上のガスを必要とする場合のみ。ComputeBudget の価格にユニット上限を掛けたものです |
 | デプロイ | 書き込みトランザクションごとに 1 回の基本手数料に加え、プログラムをクローズすると戻るレント |
 
@@ -89,7 +89,7 @@ Solana の手数料はリレーヤーに渡るため、リレーヤーが持ち�
 ```json
 {
   "code": -32002,
-  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 45000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
+  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 50000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
   "data": {
     "computeUnitPrice": 0,
     "computeUnitLimit": 0,
@@ -133,7 +133,7 @@ Solana の手数料はリレーヤーに渡るため、リレーヤーが持ち�
 | Nonce | Solana 鍵ごとのカウンターで、証明付きで開かれたウィンドウごとに増えます。次の証明は現在の値に署名しなければなりません |
 | キャリア | 1 つの Solana トランザクションをブロックに載せて運ぶ Native トランザクション |
 | リレーヤー | キャリアに署名して送るアカウント。Solana の手数料がこれを補填します |
-| ブロックハッシュ | Solana トランザクションが構築される基準となる最近のブロックハッシュ。150 スロット、ここでは約 3.5 分間有効です |
+| ブロックハッシュ | Solana トランザクションが構築される基準となる最近のブロックハッシュ。150 スロット、ここでは約 4 分間有効です |
 
 ## 始める前に {#prerequisites}
 
@@ -157,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**`qorechaind` について。** ウィンドウを開くのは、ML-DSA-87 署名が必要な Native メッセージで、コマンド `tx pqc open-svm-window` は v3.2.9 以降に含まれています。テストネットのリリースマニフェスト (`https://download.qore.host/testnet/latest.json`) に記載されたバンドルを使用してください。マニフェストはバージョン 3.2.10 を挙げています (2026 年 11 月 29 日に読み取り)。リリースバイナリは Linux 向けにビルドされており、パッケージ化された macOS バイナリはありません。ウィンドウ用の SDK ヘルパーはまだ公開されていません。それ以外のこのガイドの内容に、ノードは不要です。
+**`qorechaind` について。** ウィンドウを開くのは、ML-DSA-87 署名が必要な Native メッセージで、コマンド `tx pqc open-svm-window` は v3.2.9 以降に含まれています。テストネットのリリースマニフェスト (`https://download.qore.host/testnet/latest.json`) に記載されたバンドルを使用してください。マニフェストはバージョン 3.3.0 を挙げています (2026 年 12 月 11 日に読み取り)。リリースバイナリは Linux 向けにビルドされており、パッケージ化された macOS バイナリはありません。ウィンドウ用の SDK ヘルパーはまだ公開されていません。それ以外のこのガイドの内容に、ノードは不要です。
 
 テスト QOR を持つ QoreChain アカウント ([ファウセット](/dashboard/faucet)で入手) と、登録済みのポスト量子鍵も必要です。まだの場合は、先に[鍵の登録](/developer-guide/post-quantum-signing#pqc-key-registration)に従ってください。以下のコマンドでは、アカウント鍵を `mykey`、そのポスト量子鍵を `mykey-mldsa` と呼びます。
 
@@ -195,7 +195,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 `"enabled":true` と、ライブのテストネットの制限が表示されます。`max_program_size` は 10,485,760、`compute_budget_max` は 1,400,000、`lamports_per_byte` は 3,480、`max_cpi` は 4 です。`enabled` が `false` の場合、レーンは閉じており、以下のどれも動作しません。
 
-パブリックエンドポイントは websocket を提供しない (2026 年 11 月 22 日に websocket アップグレードは HTTP 405 を返しました) ため、トランザクションを確認するコマンド (`solana program deploy`、`write-buffer`) には `--use-rpc` を付け、ツールが通常の HTTP でポーリングするようにしてください。Anchor では、ダブルダッシュの後ろに付ければ受け付けられます。
+パブリックエンドポイントは websocket 接続を受け付ける (2026 年 12 月 11 日に確認) ため、`--use-rpc` は任意です。これを付けると、トランザクションを確認するコマンド (`solana program deploy`、`write-buffer`) は通常の HTTP でポーリングします。Anchor では、ダブルダッシュの後ろに付ければ受け付けられます。
 
 ### ステップ 2: Solana キーペアを 2 つ作る {#step-keys}
 
@@ -319,7 +319,7 @@ nonce が 1 の場合、メッセージは 133 バイトになり、末尾は `|
 
 ### ステップ 5: ウィンドウを開く {#step-open}
 
-トランザクションを構築し、次にポスト量子署名を追加します。この例では、3,600 ブロック (約 85 分)、最大 10 トランザクション、合計 10 QOR (価値と手数料)、System プログラム (転送) とローダー (デプロイ) に限定したウィンドウを開きます。
+トランザクションを構築し、次にポスト量子署名を追加します。この例では、3,600 ブロック (約 90 分)、最大 10 トランザクション、合計 10 QOR (価値と手数料)、System プログラム (転送) とローダー (デプロイ) に限定したウィンドウを開きます。
 
 ```bash
 export QNODE=https://rpc-testnet.qore.host:443
@@ -362,7 +362,7 @@ qsol transfer <DEPLOYER_PUBKEY> 5 --keypair ~/qore-svm/window.json --allow-unfun
 qsol balance <DEPLOYER_PUBKEY>
 ```
 
-1 行目は、ウィンドウ鍵から見たあなたのネイティブ残高を表示します (「SOL」とありますが、QOR と読み替えてください)。2 行目は 5 QOR を送ります。`--keypair` フラグは、このコマンドに限りウィンドウ鍵を署名者にし、`--allow-unfunded-recipient` は、デプロイ用鍵がまだ何も保有していないために必要です。3 行目は `5 SOL`、つまり 5 QOR を示すはずです。この転送でアカウントが支払うのは、合計 5.045 QOR です。5 QOR と、基本手数料 0.045 QOR で、ウィンドウのカウンター (`used_txs` が 1、`used_value` が 5,045,000) がそれを示します。
+1 行目は、ウィンドウ鍵から見たあなたのネイティブ残高を表示します (「SOL」とありますが、QOR と読み替えてください)。2 行目は 5 QOR を送ります。`--keypair` フラグは、このコマンドに限りウィンドウ鍵を署名者にし、`--allow-unfunded-recipient` は、デプロイ用鍵がまだ何も保有していないために必要です。3 行目は `5 SOL`、つまり 5 QOR を示すはずです。この転送でアカウントが支払うのは、合計 5.05 QOR です。5 QOR と、基本手数料 0.05 QOR で、ウィンドウのカウンター (`used_txs` が 1、`used_value` が 5,050,000) がそれを示します。
 
 パブリックゲートウェイを使わずに送信する場合は、[パブリックゲートウェイなしで送信する](#relay)を参照してください。
 
@@ -414,7 +414,7 @@ ls -l target/deploy
 qsol program deploy target/deploy/hello.so --program-id target/deploy/hello-keypair.json --use-rpc
 ```
 
-これは、約 20 個の小さなトランザクションでプログラムを書き込み、その後デプロイします。`solana` は最初にコストを見積もって残高を確認します。18,896 バイトのビルドでは、2026 年 11 月 22 日に、支出 0.133 QOR (レント) と手数料 1.035 QOR と表示されました。これは 0.045 QOR の 23 トランザクション分です。最後に `Program Id: <address>` が表示されます。確認します。
+これは、約 20 個の小さなトランザクションでプログラムを書き込み、その後デプロイします。`solana` は最初にコストを見積もって残高を確認します。18,896 バイトのビルドでは、2026 年 11 月 22 日に、支出 0.133 QOR (レント) と手数料 1.035 QOR と表示されました。これはその時点の手数料 0.045 QOR (v3.3.0 以降は 0.05 QOR) の 23 トランザクション分でした。最後に `Program Id: <address>` が表示されます。確認します。
 
 ```bash
 qsol program show <program id>
@@ -434,7 +434,7 @@ anchor deploy --provider.cluster https://svm-testnet.qore.host \
   --provider.wallet ~/qore-svm/deployer.json -- --use-rpc
 ```
 
-`anchor build` はテンプレートのプログラムをコンパイルし、`anchor deploy` はそれを `declare_id!` のプログラム ID にデプロイします。テンプレートのプログラムは約 130 KB で、0.045 QOR の約 130 回の書き込みトランザクションに相当するため、先にデプロイ用鍵に少なくとも 10 QOR を入金してください。リリース前の実行では、128 KB のプログラムのコストは約 6.8 QOR で、そのほとんどが書き込み手数料であり、レントはクローズ時に戻ってきます。コードを変更した後の 2 回目の `anchor deploy` は、プログラムをアップグレードします。Anchor はローカルアドレスに対しては IDL のアップロードを飛ばします。テストネットへの IDL のアップロードはテストされていません。
+`anchor build` はテンプレートのプログラムをコンパイルし、`anchor deploy` はそれを `declare_id!` のプログラム ID にデプロイします。テンプレートのプログラムは約 130 KB で、0.05 QOR の約 130 回の書き込みトランザクションに相当するため、先にデプロイ用鍵に少なくとも 10 QOR を入金してください。リリース前の実行では、128 KB のプログラムのコストは約 6.8 QOR で、そのほとんどが書き込み手数料であり、レントはクローズ時に戻ってきます。コードを変更した後の 2 回目の `anchor deploy` は、プログラムをアップグレードします。Anchor はローカルアドレスに対しては IDL のアップロードを飛ばします。テストネットへの IDL のアップロードはテストされていません。
 
 ### ステップ 9: プログラムを呼び出す {#step-call}
 
@@ -468,7 +468,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const signature = await conn.sendRawTransaction(tx.serialize()); // preflight runs on the gateway
   console.log("signature:", signature);
 
-  // The public endpoint serves no websocket, so poll instead of confirmTransaction.
+  // Poll for the status over plain HTTP.
   for (;;) {
     const { value } = await conn.getSignatureStatuses([signature]);
     if (value[0]) { console.log("status:", value[0].confirmationStatus, "err:", JSON.stringify(value[0].err)); break; }
@@ -485,7 +485,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 node call.cjs ~/qore-svm/deployer.json <program id> "hello"
 ```
 
-このスクリプトは、あなたのプログラム向けの命令を 1 つ構築し、デプロイ用鍵で署名して送信し、署名にステータスが付くまでポーリングして、プログラムのログを表示します。手数料支払者はデプロイ用鍵なので、ウィンドウは不要です。署名、`status: finalized err: null`、`fee (lamports): 45000000`、そして次のようなログが表示されます (形式はリリース前の実行のもので、メッセージはあなたのプログラム自身のものです)。
+このスクリプトは、あなたのプログラム向けの命令を 1 つ構築し、デプロイ用鍵で署名して送信し、署名にステータスが付くまでポーリングして、プログラムのログを表示します。手数料支払者はデプロイ用鍵なので、ウィンドウは不要です。署名、`status: finalized err: null`、`fee (lamports): 50000000`、そして次のようなログが表示されます (形式はリリース前の実行のもので、メッセージはあなたのプログラム自身のものです)。
 
 ```text
 Program <program id> invoke [1]
@@ -541,7 +541,7 @@ qorechaind tx pqc cosign window-close.json --from mykey --pqc-key mykey-mldsa \
 
 パブリックゲートウェイを使わずに Solana トランザクションを送信する方法は 2 つあります。
 
-**コマンドラインでの単一トランザクション。** QOR を保有し、登録済みのポスト量子鍵を持つ任意のネイティブアカウントが、あなたが署名した Solana トランザクションを運べます。まず Solana トランザクションを、たとえば web3.js で構築して署名し、base64 で出力します (`tx.serialize().toString("base64")`)。トランザクションは、使用するブロックハッシュから約 3.5 分間有効です。その後、次を実行します。
+**コマンドラインでの単一トランザクション。** QOR を保有し、登録済みのポスト量子鍵を持つ任意のネイティブアカウントが、あなたが署名した Solana トランザクションを運べます。まず Solana トランザクションを、たとえば web3.js で構築して署名し、base64 で出力します (`tx.serialize().toString("base64")`)。トランザクションは、使用するブロックハッシュから約 4 分間有効です。その後、次を実行します。
 
 ```bash
 qorechaind tx svm solana-tx <base64 transaction> --from mykey \
@@ -552,11 +552,11 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas` と `--fees` はドライランで決めます。まず `tx pqc cosign` を `--dry-run` 付きで実行し（ガスの見積もりを表示し、何も送信しません）、見積もりに30%を足した値を `<GAS>`、`<GAS>` に 0.1 uqor を掛けた額以上を `<FEES>` として使います。単純な送金はおよそ30万から40万ガス、デプロイやコードを含む提案ははるかに多く必要です。
 
-テストネットでの実測：この方法で中継した単純な送金は 327,570 ガスを使いました。`--gas 400000 --fees 40000uqor` を使ってください。300,000 ではガスが足りなくなります。支払者には、署名した Solana 手数料（45,000,000 lamports、0.045 QOR）も課金されます。
+テストネットでの実測：この方法で中継した単純な送金は 327,570 ガスを使いました。`--gas 400000 --fees 40000uqor` を使ってください。300,000 ではガスが足りなくなります。支払者には、署名した Solana 手数料（v3.3.0 以降のテストネットでは 50,000,000 lamports、0.05 QOR）も課金されます。
 
-`--from` のアカウントがリレーヤーです。キャリアに署名してそのガスを支払い、Solana の手数料支払者がそれを補填します。リレーヤーは Solana トランザクションに対する権限を得ません。キャリアの手数料は、Solana トランザクションが支払う額でカバーされなければなりません。署名 1 つにつき 45,000 uqor です。これは転送や呼び出しには実用的ですが、多数の書き込みトランザクションを伴うデプロイには向きません。このルートは、このページのためにライブのテストネットでは実行されていません。
+`--from` のアカウントがリレーヤーです。キャリアに署名してそのガスを支払い、Solana の手数料支払者がそれを補填します。リレーヤーは Solana トランザクションに対する権限を得ません。キャリアの手数料は、Solana トランザクションが支払う額でカバーされなければなりません。署名 1 つにつき 50,000 uqor です。これは転送や呼び出しには実用的ですが、多数の書き込みトランザクションを伴うデプロイには向きません。このルートは、このページのためにライブのテストネットでは実行されていません。
 
-**自分のゲートウェイ。** テストネットを追従し、現行リリース (v3.2.10) を実行するノードは、ポート 8899 で Solana JSON-RPC を提供し、`app.toml` の `[svm-rpc]` セクションにリレーヤーが指定されていれば中継します。`relayer-key` (ノードのキーリングにある入金済みアカウント。複数の場合はカンマ区切り)、`relayer-pqc-key` (ノードの `pqc` フォルダーにあるそれらの ML-DSA-87 鍵)、`relayer-keyring-backend` です。`relayer-key` が空だと、`sendTransaction` は拒否されます。`relayer-fee` は空のままにしてください。そうすればリレーヤーは、Solana トランザクションが支払う額から各キャリアの価格を決めるため、持ち出しになることはありません。リリースバンドルの `lib/` フォルダー全体をコピーしてください。この設定は、このページのためには実行されていません。ノード自体については、[ノードの実行](/developer-guide/running-a-node)を参照してください。
+**自分のゲートウェイ。** テストネットを追従し、現行リリース (v3.3.0) を実行するノードは、ポート 8899 で Solana JSON-RPC を提供し、`app.toml` の `[svm-rpc]` セクションにリレーヤーが指定されていれば中継します。`relayer-key` (ノードのキーリングにある入金済みアカウント。複数の場合はカンマ区切り)、`relayer-pqc-key` (ノードの `pqc` フォルダーにあるそれらの ML-DSA-87 鍵)、`relayer-keyring-backend` です。`relayer-key` が空だと、`sendTransaction` は拒否されます。`relayer-fee` は空のままにしてください。そうすればリレーヤーは、Solana トランザクションが支払う額から各キャリアの価格を決めるため、持ち出しになることはありません。リリースバンドルの `lib/` フォルダー全体をコピーしてください。この設定は、このページのためには実行されていません。ノード自体については、[ノードの実行](/developer-guide/running-a-node)を参照してください。
 
 ## 計画しておくべき制限 {#limits}
 
@@ -579,7 +579,6 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (live、`solana` から) | その鍵は何も保有していません。SOL は QOR と読み替えてください | ウィンドウを開いてその鍵に入金するか、ウィンドウを開いてウィンドウ鍵を署名者として使う |
 | シミュレーションの `InsufficientFundsForFee`、ログ `fee payer ... has no account: insufficient fee` (live) | 同じ原因を、シミュレーションから見たもの | 同じ対処 |
 | `invalid solana transaction: no signatures`、`truncated: need 2 bytes at 1` (コード `-32602`、live) | バイト列が署名済みの Solana トランザクションではありません | 完全に署名されたワイヤートランザクションを、base64 または base58 で送る |
-| websocket アップグレードでの HTTP 405 (live) | パブリックエンドポイントは websocket を提供しません | `solana program deploy` と `write-buffer` に `--use-rpc` を付ける。スクリプトでは `getSignatureStatuses` でポーリングする |
 | `-32002 ... insufficient priority fee ...` | トランザクションが支払う額がキャリアのコストより少ない | エラーの `data` から ComputeBudget の価格とユニット上限を設定する。[手数料](#fees)を参照 |
 | `-32002 ... SVM authorisation window exhausted` | ウィンドウのブロック、トランザクション、価値を使い切ったか、トランザクションが価値を超えることになる | ウィンドウを読み取り、より高い価値またはより多くのトランザクションで新しいものを開く |
 | `no open SVM authorisation window` (codespace `pqc`、コード 341) | その鍵に live のウィンドウがありません | 開く (ステップ 5) |
@@ -619,7 +618,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 ## メインネット {#mainnet}
 
-メインネットは 2026 年 11 月 26 日から v3.2.9 を実行していますが、これらはいずれもそこでは使用できません。SVM レーンはオフ、パブリックな SVM エンドポイントは読み取り専用、クロス VM 呼び出しは停止されたまま、コントラクトのアップロードはガバナンスのみです。メインネットに対してウィンドウを開いたり、デプロイしたり、Solana トランザクションを送ったりしないでください。計画はテストネットのみに対して立ててください。
+メインネットは 2026 年 12 月 9 日から v3.2.10 を実行していますが、これらはいずれもそこでは使用できません。SVM レーンはオフ、パブリックな SVM エンドポイントは読み取り専用、クロス VM 呼び出しは停止されたまま、コントラクトのアップロードはガバナンスのみです。メインネットに対してウィンドウを開いたり、デプロイしたり、Solana トランザクションを送ったりしないでください。計画はテストネットのみに対して立ててください。
 
 ## 関連ページ {#see-also}
 

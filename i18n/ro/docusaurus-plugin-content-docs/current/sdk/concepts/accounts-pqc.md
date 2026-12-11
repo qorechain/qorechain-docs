@@ -218,9 +218,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -323,7 +324,7 @@ timp ce câștigă protecție post-cuantică. Partea post-cuantică călătoreș
 o extensie `PQCHybridSignature` pe tranzacție.
 
 :::caution Semnarea hibridă este obligatorie pe calea Native
-Începând cu versiunea de chain **v3.2.0** (mainnet-ul rulează v3.2.9, iar testnet-ul v3.2.10), valoarea implicită a rețelei este `hybrid_signature_mode = required`,
+Începând cu versiunea de chain **v3.2.0** (mainnet-ul rulează v3.2.10, iar testnet-ul v3.3.0), valoarea implicită a rețelei este `hybrid_signature_mode = required`,
 cu `allow_classical_fallback = false`. Semnarea hibridă prin `buildHybridTx` /
 `signAndBroadcastHybrid` (transmite `rest`), sau `signHybridEth` /
 `EthNativeSigner` pentru conturile unificate eth-native, este **obligatorie**
@@ -424,16 +425,21 @@ semnatarului trebuie să fie **înregistrată** prin `MsgRegisterPQCKeyV2`
 (semnată clasic, scutită de regula hibridă pentru un cont care nu are încă nicio
 cheie). O fac
 `ensurePqcRegistered` / `buildRegisterPqcKeyMsg` din SDK,
-`qorechaind tx pqc register-key` sau un portofel QoreChain.
+`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(`<name>` este cheia locală din `gen-key` sau `recover-key`; comanda funcționează de la
+v3.2.3) sau un portofel QoreChain. Comanda mai veche `tx pqc register-key` este
+legacy și nu poate purta o dovadă de posesie, așa că testnet-ul refuză o primă
+înregistrare făcută cu ea.
 `includePqcPublicKey: true` doar încapsulează cheia în extensie; **nu** o
 înregistrează, iar chain-ul nu înregistrează o cheie la prima utilizare. Începând
 cu v3.2.3, chain-ul refuză cheile slabe, degenerate și refolosite și acceptă o
-dovadă de posesie opțională (vezi
+dovadă de posesie, care este opțională pe mainnet și cerută de
+testnet pentru o primă înregistrare (codul `pqc` 231, fără comision; vezi
 [Reguli de integritate a cheii](/architecture/post-quantum-security#key-integrity)). În SDK
 0.9.0, `ensurePqcRegistered` atașează singur dovada odată ce rețeaua a aplicat
 v3.2.3, iar `signProofOfPossession` / `verifyProofOfPossession` sunt exportate
 pentru înregistrările construite manual; constructorii 0.8.x înregistrează fără
-dovadă, ceea ce este permis.
+dovadă, ceea ce mainnet-ul permite, iar testnet-ul refuză pentru o primă înregistrare.
 
 ### Ce formă a sign-bytes? {#sign-bytes-versions}
 
@@ -448,9 +454,11 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0` este corpul tranzacției fără extensia PQC, iar `A` sunt bytes-ii
 `AuthInfo`. `qorechain-vladi` și `qorechain-diana` verifică ambele **v2**.
 Trecerea a fost înregistrată sub numele de upgrade `v3.2.0` pe mainnet și sub
-`v3.1.98` (apoi `v3.2.0`) pe testnet, deci un client trebuie să interogheze
-`GET /cosmos/upgrade/v1beta1/applied_plan/{name}` pentru **ambele** nume și să
-folosească v2 dacă oricare dintre height-uri este peste zero. SDK-ul face acest
+`v3.1.98` (apoi `v3.2.0`) pe testnet. Un client citește mai întâi funcția de protocol
+`pqc-sign-bytes-v2` la `GET /qorechain/pqc/v1/protocol_features`. Doar când ruta aceea nu
+poate fi citită întreabă `GET /cosmos/upgrade/v1beta1/applied_plan/{name}` pentru **ambele**
+nume și folosește v2 dacă oricare dintre height-uri este peste zero (SDK 0.13.0 și
+ulterior funcționează astfel). SDK-ul face acest
 lucru pentru tine: fiecare constructor hibrid primește `signBytesVersion`
 (`"auto"` implicit, sau `"v1"` / `"v2"`), iar `"auto"` are nevoie de URL-ul REST
 al rețelei (`rest`) pe aceste două chain-uri: aruncă o eroare în loc să

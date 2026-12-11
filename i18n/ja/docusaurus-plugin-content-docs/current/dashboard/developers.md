@@ -24,7 +24,7 @@ sidebar_position: 13
 
 ### SDKs {#sdks}
 
-**できること。** すべての QoreChain ライブラリを、製品ごとにまとめて一覧表示します。2026年10月30日のマニフェストには、TypeScript、Python、Go、Rust、Java、Kotlin、Swift、Solidity にまたがる60個のパッケージがあります。59個は安定版、1個は非推奨で、**Not published yet** と表示されるものはありません(以前そうだった npm 向けの QoreSeal は 0.1.0 として公開されています)。製品は、表示順に次のとおりです。QoreChain SDK(コア、React フック、EVM、SVM、dApp スターター、および Python、Rust、Go、Java への移植版。いずれもこのマニフェストでは 0.12.0。SDK は 2026年11月11日から 0.13.0)、QoreSign(Python 向けの QoreSign を含む)、QoreSeal(ML-KEM-1024 によるアカウント宛ての暗号化、テストネット。[QoreSeal](/developer-tools/qoreseal) を参照。TypeScript、Rust、Go、Python、Swift、Kotlin、Android 向け)、Asset Kit([Asset Kit](/developer-tools/asset-kit))、PQ ライトクライアント、カストディキット、QoreScan、RDK(ロールアップ開発キット、そのコマンドラインツール、ロールアップスターター、および Python、Rust、Go、Java への移植版)、PQC ライブラリ、ウォレットアダプター、チェーンブリッジ、Handles、QoreX 統合、そして MCP と `qore` CLI。
+**できること。** すべての QoreChain ライブラリを、製品ごとにまとめて一覧表示します。2026年10月30日のマニフェストには、TypeScript、Python、Go、Rust、Java、Kotlin、Swift、Solidity にまたがる60個のパッケージがあります。59個は安定版、1個は非推奨で、**Not published yet** と表示されるものはありません(以前そうだった npm 向けの QoreSeal は 0.1.0 として公開されています)。製品は、表示順に次のとおりです。QoreChain SDK(コア、React フック、EVM、SVM、dApp スターター、および Python、Rust、Go、Java への移植版。いずれもこのマニフェストでは 0.12.0。SDK は npm と PyPI で 0.15.0。2026年12月11日に確認)、QoreSign(Python 向けの QoreSign を含む)、QoreSeal(ML-KEM-1024 によるアカウント宛ての暗号化、テストネット。[QoreSeal](/developer-tools/qoreseal) を参照。TypeScript、Rust、Go、Python、Swift、Kotlin、Android 向け)、Asset Kit([Asset Kit](/developer-tools/asset-kit))、PQ ライトクライアント、カストディキット、QoreScan、RDK(ロールアップ開発キット、そのコマンドラインツール、ロールアップスターター、および Python、Rust、Go、Java への移植版)、PQC ライブラリ、ウォレットアダプター、チェーンブリッジ、Handles、QoreX 統合、そして MCP と `qore` CLI。
 
 **仕組み。** 各製品はカードになっています。製品が複数の言語で提供されている場合は、言語セレクター(ピル)で表示するパッケージを切り替えます。各パッケージには次の内容が表示されます。
 
@@ -153,7 +153,7 @@ sidebar_position: 13
 
 **できること。** QoreChain MCP サーバー(MCP クライアントが QoreChain のチェーンデータを読み取り、開発者ツールを使えるようにする Model Context Protocol サーバー)のステータスと、MCP クライアントでのセットアップ方法を示します。
 
-**仕組み。** タブを開くと、ページはパッケージレジストリにライブで問い合わせ、ステータス(**Published**)と現在のバージョン(`@qorechain/mcp`、本稿執筆時点では 0.1.0。PyPI にも `qorechain-mcp` として公開されています)を表示します。続いて、MCP クライアント向けのセットアップを、コピーできるブロックとして表示します。
+**仕組み。** タブを開くと、ページはパッケージレジストリにライブで問い合わせ、ステータス(**Published**)と現在のバージョン(`@qorechain/mcp`、本稿執筆時点では 0.1.1。PyPI にも `qorechain-mcp` として公開されています)を表示します。続いて、MCP クライアント向けのセットアップを、コピーできるブロックとして表示します。
 
 - **ローカル(stdio)、主な選択肢。** `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` を、MCP クライアントのサーバー設定に追加します。キーは不要です。
 - **セルフホスト(Streamable HTTP)。** `qorechain-mcp serve --port 8787` を実行し、クライアントを `http://localhost:8787/mcp` に向けます。
@@ -187,7 +187,7 @@ sidebar_position: 13
 | 署名ライブラリ | npm `@qorechain/qoresign`(`inspectTransaction` は 0.1.1 から)、PyPI の QoreSign for Python、ソース `github.com/qorechain/qoresign`、[QoreSign](/qoresign/overview) を参照 | 該当なし |
 | テストウォレットパッケージ | npm `@qorechain/qorex-wallet-mock`、ソース `github.com/qorechain/qorex-integrations` | テストネット |
 | パッケージ索引 | [開発者向けパッケージ](/developer-tools/overview) | 該当なし |
-| MCP サーバー | npm `@qorechain/mcp` 0.1.0 と `@qorechain/qore-cli` 0.1.0、PyPI `qorechain-mcp` 0.1.0。ガイド: [QoreChain MCP サーバー](/developer-tools/mcp) | デフォルトはテストネット |
+| MCP サーバー | npm `@qorechain/mcp` 0.1.1 と `@qorechain/qore-cli` 0.1.1、PyPI `qorechain-mcp` 0.1.1。ガイド: [QoreChain MCP サーバー](/developer-tools/mcp) | デフォルトはテストネット |
 
 パッケージのバージョンは変わります。最新のバージョンは **SDKs** タブまたは各レジストリで確認してください。
 

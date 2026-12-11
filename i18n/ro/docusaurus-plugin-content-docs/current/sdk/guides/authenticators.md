@@ -21,8 +21,9 @@ Modulul `x/abstractaccount` este **dezactivat** pe `qorechain-vladi` (mainnet):
 `GET /qorechain/abstractaccount/v1/config` returnează `"enabled": false`. Începând cu
 chain v3.2.0, acest indicator este aplicat pe fiecare cale (crearea unui cont abstract,
 conectarea unui autentificator și atât `MsgExecuteEVM`, cât și `MsgExecuteCosmos`), iar
-chain-ul le refuză cu `abstract account module is disabled` (cod 9). Nicio tranzacție
-nu îl poate activa. Pe testnet-ul `qorechain-diana`, aceeași rută a returnat
+chain-ul le refuză cu `abstract account module is disabled` (cod 9). Un cont obișnuit
+nu îl poate activa: configurația modulului se schimbă doar printr-o propunere de
+guvernanță (`MsgUpdateConfig`). Pe testnet-ul `qorechain-diana`, aceeași rută a returnat
 `"enabled": true` pe 27 octombrie 2026, deci fluxurile de mai jos pot fi încercate
 acolo. Nu construiți un flux cu cheie conectată sau cu cheltuieli delegate pentru
 mainnet până când modulul nu este activat acolo și verificați indicatorul pe rețeaua
@@ -67,31 +68,33 @@ URL-urile de tip ale mesajelor sunt `/qorechain.abstractaccount.v1.MsgExecuteEVM
 Conectarea unei chei este **semnată de proprietar** (o tranzacție hibridă
 normală a contului canonic): `MsgRegisterAuthenticator` specifică cheia
 (schemă + octeții bruți ai cheii publice), permisiunile acordate
-(`permissions`) și un termen de sesiune `expiryUnix`. Limitele de cheltuieli
-se atașează printr-un `SpendingRule` prin `MsgUpdateSpendingRules`:
+(`permissions`) și un termen de sesiune `expiryUnix` și poartă
+[dovada de posesie](#link-v328) a cheii legate. Limitele de cheltuieli se atașează printr-un
+`SpendingRule` prin `MsgUpdateSpendingRules`. `linkAuthenticatorMsgs` (SDK 0.14.0
+sau ulterior) construiește cele două mesaje în ordinea în care se trimit:
 
 ```ts
-import { msg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
 
-// The Phantom wallet in the browser:
-const phantomPubkey = window.solana.publicKey.toBytes(); // 32-byte ed25519
-
-// 1) Link the key: least privilege ("send" only) + a session expiry.
-const register = msg.abstractaccount.registerAuthenticator({
-  owner: canonicalAccount,          // the PQC-required account ("qor1…")
-  accountAddress: canonicalAccount, // the account the key may act for
-  scheme: "ed25519",                // Phantom keys are ed25519
-  pubkey: phantomPubkey,
-  permissions: ["send"],            // e.g. "send", "evm", "svm" — never "all" for a hot key
-  expiryUnix: String(Math.floor(Date.now() / 1000) + 7 * 24 * 3600), // 7 days
-  label: "phantom",
+// 1) The Phantom key signs the link message (Phantom signMessage).
+const proof = await signAuthenticatorLinkPhantom({
+  chainId: "qorechain-diana",
+  account: canonicalAccount, // the PQC-required account ("qor1…")
+  wallet: window.solana,
 });
 
-// 2) Bound what it can move: per-tx and daily limits, uqor only.
-const limits = msg.abstractaccount.updateSpendingRules({
+// 2) Build the spending rule and the link, in the order to send them.
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  accountAddress: canonicalAccount,
-  rules: [
+  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
+  scheme: proof.scheme,         // "ed25519" for Phantom
+  pubkey: proof.pubkey,
+  possessionProof: proof.possessionProof,
+  permissions: ["send"],        // e.g. "send", "evm", "svm"; never "all" for a hot key
+  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600, // 7 days
+  label: "phantom",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
     {
       id: "phantom-hot",
       perTxLimit: "1000000",    // ≤ 1 QOR per spend
@@ -102,19 +105,19 @@ const limits = msg.abstractaccount.updateSpendingRules({
   ],
 });
 
-// Broadcast BOTH owner-signed (hybrid) — e.g. via the hybrid tx path:
-// await signAndBroadcastHybrid({ ..., messages: [register, limits] });
+// Sign `msgs` in ONE owner-signed hybrid transaction, for example with
+// client.connectTx(ownerSigner, { pqcKeypair }) and tx.signAndBroadcast(msgs, "auto").
 ```
 
 :::caution O regulă limitează o cheie doar dacă există una
-Chain-ul rezolvă limita în această ordine: regula proprie a autentificatorului,
-dacă este setată și `enabled`; altfel prima regulă `enabled` de pe cont; altfel
-**niciuna, iar atunci nu există nicio limită**. O regulă stocată cu
+Chain-ul folosește regula proprie a autentificatorului,
+dacă este setată și `enabled`; altfel prima regulă `enabled` de pe cont. O regulă stocată cu
 `enabled: false` înseamnă lipsa limitei, nu o limită zero.
-`MsgRegisterAuthenticator` nu poartă nicio regulă, deci o cheie conectată doar
-prin acel mesaj este limitată numai de o regulă la nivel de cont. Setați o regulă
-în mod deliberat prin `MsgUpdateSpendingRules` și înregistrați doar permisiunile
-de care cheia are nevoie. O limită restrânge paguba pe care o poate face o cheie
+De la lanțul v3.2.8, o cheie cu `send`, `evm`, `deploy`, `svm`
+sau `all` trebuie să aibă o regulă care limitează fiecare denom: fără una nu poate fi legată,
+iar o cheie legată mai devreme este refuzată când încearcă să acționeze. `MsgRegisterAuthenticator`
+nu poartă nicio regulă, deci setați regula de cont prin `MsgUpdateSpendingRules` și înregistrați
+doar permisiunile de care cheia are nevoie. O limită restrânge paguba pe care o poate face o cheie
 conectată; nu înlocuiește revocarea cheii. Regulile de cheltuire leagă doar
 autentificatorii și cheile de sesiune, nu cheia proprie a proprietarului (pe banda
 EVM, cheia proprietarului este limitată de fereastra EVM).
@@ -131,36 +134,12 @@ De la lanțul v3.2.8 (testnet-ul din 12 noiembrie 2026, mainnet din 18 noiembrie
 care este legată semnează un mesaj în text simplu, care numește lanțul, contul, schema
 și cheia. O cheie cu `send`, `evm`, `deploy`, `svm` sau `all` cere, de asemenea, ca
 prima regulă de cheltuire activată a contului să limiteze fiecare denom. SDK 0.14.0 are
-helpere pentru ambele; `linkAuthenticatorMsgs` construiește regula de cheltuire și
-legarea în ordinea în care se trimit într-o singură tranzacție semnată de proprietar.
-Fragmentul urmează sursa 0.14.0 și nu a fost rulat:
+helpere pentru ambele: exemplul de mai sus semnează mesajul de legare cu Phantom
+(`signAuthenticatorLinkPhantom`), iar `linkAuthenticatorMsgs` construiește regula de cheltuire
+și legarea pentru o singură tranzacție semnată de proprietar. Exemplele de legare de pe această
+pagină trec verificarea de tipuri față de SDK 0.15.0 și nu au fost trimise către o rețea.
 
-```ts
-import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
-
-// The key being linked signs the link message (Phantom signMessage here).
-const proof = await signAuthenticatorLinkPhantom({
-  chainId: "qorechain-diana",
-  account: canonicalAccount,
-  wallet: window.solana,
-});
-
-const msgs = linkAuthenticatorMsgs({
-  owner: canonicalAccount,
-  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
-  scheme: proof.scheme,
-  pubkey: proof.pubkey,
-  possessionProof: proof.possessionProof,
-  permissions: ["send"],
-  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600,
-  label: "phantom",
-  // Replaces the account's rules wholesale: pass every rule to keep.
-  spendingRules: [{ id: "phantom-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] }],
-});
-// Sign msgs in one owner-signed hybrid transaction.
-```
-
-Același fișier are `signAuthenticatorLinkEd25519`, `signAuthenticatorLinkSecp256k1`,
+SDK-ul are și `signAuthenticatorLinkEd25519`, `signAuthenticatorLinkSecp256k1`,
 `signAuthenticatorLinkEip191` și `signAuthenticatorLinkMetaMask` pentru celelalte
 tipuri de chei, iar compozitoarele de înregistrare refuză o dovadă goală. Pe o rețea
 sub v3.2.8, dovada rămâne opțională.
@@ -260,28 +239,43 @@ Phantom), este exemplul
 ## Cheltuieli din MetaMask (banda EVM)
 
 O cheie MetaMask se conectează prin **adresa sa ETH de 20 de octeți** (schema
-`secp256k1`) cu `registerEthAuthenticatorMsg` și autorizează cheltuielile
+`secp256k1`) și autorizează cheltuielile
 printr-o semnătură `personal_sign` EIP-191 de 65 de octeți peste același tip
 de digest.
 
 **1) Proprietarul conectează adresa MetaMask** (semnat de proprietar, hibrid):
 
 ```ts
-import { registerEthAuthenticatorMsg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkMetaMask } from "@qorechain/sdk";
 
 const [ethAddress] = await window.ethereum.request({
   method: "eth_requestAccounts",
   params: [],
 });
 
-const register = registerEthAuthenticatorMsg({
+// The MetaMask key signs the link message (EIP-191 personal_sign).
+const proof = await signAuthenticatorLinkMetaMask({
+  chainId: "qorechain-diana",
+  account: canonicalAccount,
+  provider: window.ethereum,
+  address: ethAddress,          // 0x-hex 20-byte address = the authenticator pubkey
+});
+
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  ethAddress,                 // 0x-hex 20-byte address = the authenticator pubkey
-  permissions: ["evm"],       // EVM lane only
+  chainId: "qorechain-diana",
+  scheme: proof.scheme,         // "secp256k1"
+  pubkey: proof.pubkey,         // the 20 address bytes
+  possessionProof: proof.possessionProof,
+  permissions: ["evm"],         // EVM lane only
   expiryUnix: Math.floor(Date.now() / 1000) + 24 * 3600, // 24 h session
   label: "metamask",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
+    { id: "metamask-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] },
+  ],
 });
-// broadcast owner-signed (hybrid), like any other message
+// broadcast `msgs` owner-signed (hybrid) in one transaction
 ```
 
 **2) MetaMask autorizează un transfer EVM** — `buildMetaMaskExecuteEvm`

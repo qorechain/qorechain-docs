@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # ウォレットアダプター (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` は、`signDirect` を公開している Cosmos ウォレット（Keplr、Leap、Cosmostation）に QoreChain を追加し、チェーンが要求するトランザクションを構築します。ネイティブレーンのトランザクションには、アカウントの従来型 secp256k1 署名に加えて ML-DSA-87（FIPS 204）署名が必要ですが、標準のウォレットは ML-DSA-87 署名を作成できません。アダプターがそれを作成してトランザクションボディに配置し、その後、変更されていないウォレットに通常の署名を依頼します。dApp 開発者とウォレット開発者に加え、JavaScript で統合 QoreChain ウォレット、EVM 認可ウィンドウのメッセージ、またはリンクキー（オーセンティケーター）のメッセージを扱う必要があるツール開発者向けです。現在のバージョンは 0.6.0（2026年11月12日）です。
+`@qorechain/wallet-adapter` は、`signDirect` を公開している Cosmos ウォレット（Keplr、Leap、Cosmostation）に QoreChain を追加し、チェーンが要求するトランザクションを構築します。ネイティブレーンのトランザクションには、アカウントの従来型 secp256k1 署名に加えて ML-DSA-87（FIPS 204）署名が必要ですが、標準のウォレットは ML-DSA-87 署名を作成できません。アダプターがそれを作成してトランザクションボディに配置し、その後、変更されていないウォレットに通常の署名を依頼します。dApp 開発者とウォレット開発者に加え、JavaScript で統合 QoreChain ウォレット、EVM 認可ウィンドウのメッセージ、またはリンクキー（オーセンティケーター）のメッセージを扱う必要があるツール開発者向けです。現在のバージョンは 0.6.1（2026年12月9日）です。
 
 dApp からユーザーの QoreX ウォレットでトランザクションを送信するだけであれば、最短の方法はこのパッケージの [`qorexSignAndBroadcast`](#qorex)、または[開発者パッケージ](/developer-tools/overview#group-qorex)のインデックスに掲載されている QoreX パッケージです。ウォレットを開発していて、5 つの言語に対応した完全な署名ライブラリが必要な場合は、まず [QoreSign](/qoresign/overview) を読んでください。
 
@@ -167,7 +167,7 @@ if (!status.live) {
 
 ## 0.6.0 の変更点 {#whats-new-060}
 
-0.6.0（2026年11月12日）は、チェーン v3.2.8 のサポートを追加します（テストネットは 2026年11月12日から、メインネットは 2026年11月18日から v3.2.8 を実行しています）。新しいルールは、ネットワークが v3.2.8 を実行した時点から適用されます。現在は両方のネットワークが該当します(現在はどちらもより新しいリリースを実行しており、メインネットは v3.2.9、テストネットは v3.2.10 です。wallet-adapter 0.6.0 はこれらを想定して書かれていません)。
+0.6.0（2026年11月12日）は、チェーン v3.2.8 のサポートを追加します（テストネットは 2026年11月12日から、メインネットは 2026年11月18日から v3.2.8 を実行しています）。新しいルールは、ネットワークが v3.2.8 を実行した時点から適用されます。現在は両方のネットワークが該当します(現在はどちらもより新しいリリースを実行しており、メインネットは v3.2.10、テストネットは v3.3.0 です。wallet-adapter 0.6.x はこれらを想定して書かれていません)。
 
 **破壊的変更。**
 
@@ -234,9 +234,9 @@ const msgs = linkAuthenticatorMsgs({
 
 | レジストリ | パッケージ | バージョン | リンク |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0（2026年11月12日公開） | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1（2026年12月9日公開。0.6.0 は11月12日） | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-ソース: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter)（公開、タグ `v0.6.0`、Apache-2.0）。PyPI、crates.io、Maven Central、Go プロキシでは公開されていません。関連: [開発者パッケージ](/developer-tools/overview)、[QoreSign](/qoresign/overview)、[ポスト量子署名](/developer-guide/post-quantum-signing)、[取引所統合](/developer-guide/exchange-integration)。
+ソース: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter)（公開、タグ `v0.6.1`、Apache-2.0）。PyPI、crates.io、Maven Central、Go プロキシでは公開されていません。関連: [開発者パッケージ](/developer-tools/overview)、[QoreSign](/qoresign/overview)、[ポスト量子署名](/developer-guide/post-quantum-signing)、[取引所統合](/developer-guide/exchange-integration)。
 
 ## 制限と既知の問題 {#limits}
 

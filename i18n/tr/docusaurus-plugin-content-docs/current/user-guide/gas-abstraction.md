@@ -10,10 +10,10 @@ sidebar_position: 7
 Gas soyutlama, bir kullanıcının işlem ücretini QOR yerine kabul edilen yerel olmayan bir tokenla ödemesine olanak tanır. Ücret dönüştürme kodu zincirin bir parçasıdır, ancak **bugün hiçbir ağda yerel olmayan hiçbir token kabul edilmemektedir**; bu nedenle her ücret QOR ile ödenir. Bu sayfa nelerin canlı olduğunu, dönüştürmenin inşa edildiği şekliyle nasıl çalıştığını ve bunun yerine ne yapacağınızı açıklar.
 
 :::caution Henüz kullanılamıyor: her ücreti uqor ile ödeyin
-Ana ağda (**`qorechain-vladi`**) ve test ağında (**`qorechain-diana`**), ana ağ **v3.2.9** düğüm sürümünde (26 Kasım 2026'dan beri; 18 Kasım'dan itibaren v3.2.8, 12 Kasım'dan itibaren v3.2.7), test ağı ise **v3.2.10** sürümünde (24 Kasım 2026'dan beri; 20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, öncesinde v3.2.6; aşağıdaki kabul edilen token listesi en son mainnet'te 4 Kasım 2026'da, testnet'te 27 Ekim 2026'da yeniden okundu):
+Ana ağda (**`qorechain-vladi`**) ve test ağında (**`qorechain-diana`**), ana ağ **v3.2.10** düğüm sürümünde (9 Aralık 2026'dan beri; 26 Kasım'dan itibaren v3.2.9, 18 Kasım'dan itibaren v3.2.8, 12 Kasım'dan itibaren v3.2.7), test ağı ise **v3.3.0** sürümünde (8 Aralık 2026'dan beri; 24 Kasım'dan itibaren v3.2.10, 20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, öncesinde v3.2.6; aşağıdaki kabul edilen token listesi en son mainnet'te 4 Kasım 2026'da, testnet'te 27 Ekim 2026'da yeniden okundu):
 
 * Canlı kabul edilen token listesi **yalnızca `uqor`** içerir. Ücret dönüştürme v3.2.2 ile açıldı, ancak başka hiçbir şey listelenmemiştir, blok başına dönüştürme sınırı `0`'dır (dönüştürme kapalı) ve dönüştürme float'ında bakiye yoktur. Başka herhangi bir birimde ödenen bir ücret, simülasyonda olduğu gibi gerçek bir işlemde de "denom not accepted for fee payment" hatasıyla reddedilir.
-* Ana ağda IBC kanalı yoktur ve testnet'in tek test kanalı hiçbir `ibc/…` tokenını kabul edilen bir ücret tokenı yapmaz (liste yalnızca `uqor`'dur); bu nedenle `uqor`'dan başka ödeme yapılabilecek bir şey yoktur.
+* Ana ağda IBC kanalı yoktur ve testnet'in test kanalları hiçbir `ibc/…` tokenını kabul edilen bir ücret tokenı yapmaz (liste yalnızca `uqor`'dur); bu nedenle `uqor`'dan başka ödeme yapılabilecek bir şey yoktur.
 
 Her ücreti `uqor` ile ödeyin. Canlı bir ağda bir token kabul edildiğinde bu sayfa güncellenecektir.
 :::

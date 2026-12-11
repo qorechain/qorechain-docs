@@ -12,7 +12,7 @@ sidebar_position: 11
 Bu sayfa bir geliştiriciyi boş bir makineden test ağında dağıtılmış ve çağrılmış bir programa götürür: yeni olanlar, araçlar, anahtar kanıtını elle oluşturma, pencereyi açma ve kapatma, bir dağıtıcı anahtarı fonlama, `solana` veya `anchor` ile dağıtma, programı çağırma, sonucu okuma ve gerçek hata metinlerinin bir tablosu.
 
 :::note Yalnızca test ağı, 22 Kasım 2026'da kontrol edildi
-Buradaki her şey **`qorechain-diana`** test ağında çalışır. Test ağı v3.2.9'u 20 Kasım 2026'da aldı (yönetişim önerisi 39, yükseklik 10.424.000) ve 24 Kasım 2026'dan beri v3.2.10 çalıştırır. Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** ana ağ 26 Kasım 2026'dan beri v3.2.9 çalıştırır, ancak SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
+Buradaki her şey **`qorechain-diana`** test ağında çalışır. Test ağı v3.2.9'u 20 Kasım 2026'da aldı (yönetişim önerisi 39, yükseklik 10.424.000) ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır. Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** ana ağ 9 Aralık 2026'dan beri v3.2.10 çalıştırır, ancak SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
 
 Bu sayfadaki okuma çağrıları, ücret teklifi, nonce rotası ve anahtar kanıtı örneği 22 Kasım 2026'da canlı test ağına karşı çalıştırıldı. Tam akış (pencere, fonlama, dağıtım, çağrı, yükseltme, kapatma) yayından önce, değiştirilmemiş `solana-cli` 4.0.2 ve `anchor-cli` 1.2.2 ile yerel bir test ağında çalıştırıldı. Kesin ayrım için bkz. [Neler kontrol edildi](#tested).
 :::
@@ -48,7 +48,7 @@ Solana ücreti aktarıcıya gider; dolayısıyla aktarıcı hiçbir zaman zarar 
 
 | Sınır | Anlamı | Limit |
 | ----- | ------ | ----- |
-| Bloklar | Pencere bu kadar blok sonra sona erer. Test ağında bir blok yaklaşık 1,4 saniye sürer (22 Kasım 2026'da kontrol edildi); bu yüzden 3.600 blok yaklaşık 85 dakikadır | 1 ile 17.280 arası |
+| Bloklar | Pencere bu kadar blok sonra sona erer. Test ağında bir blok yaklaşık 1,5 saniye sürer (11 Aralık 2026'da ölçüldü); bu yüzden 3.600 blok yaklaşık 90 dakikadır | 1 ile 17.280 arası |
 | İşlemler | Kabul edilen her Solana işlemi, başarısız olsa bile bir sayılır | 1 ile 1.000 arası |
 | Değer | Kabul edilen işlemlerin neden olduğu, hesabın yerel QOR'undaki her azalma, ücretler dahil, sayılır. Değeri aşacak bir işlem reddedilir ve geri alınır. Değer uqor veya QOR olarak verilir, örneğin `25qor` | 0'dan büyük |
 | Programlar (isteğe bağlı) | Kabul edilen bir işlemin her talimatı listelenen programlardan birini çağırmalıdır | en fazla 16 |
@@ -77,8 +77,8 @@ Token tutan bir cüzdan için pencere açmadan önce bunları okuyun.
 
 | Öğe | Değer (test ağı, 22 Kasım 2026) |
 | --- | ------------------------------- |
-| İmza başına temel ücret | 0,045 QOR (45.000 uqor, 45.000.000 lamport). Zincirin gaz başına asgari 0,1 uqor gaz fiyatında 450.000 gazın fiyatıdır ve `getFeeForMessage` bunu bildirir |
-| Ekrandaki birimler | `solana` tutarları **SOL** olarak etiketler. QoreChain'de 1 "SOL", 1 QOR'dur, çünkü 1 uqor 1.000 lamport ve 1 QOR 1.000.000 uqor'dur. "0,045 SOL" ifadesini 0,045 QOR diye okuyun |
+| İmza başına temel ücret | Test ağında v3.3.0'dan itibaren 0,05 QOR (50.000 uqor, 50.000.000 lamport). Zincirin gaz başına asgari 0,1 uqor gaz fiyatında 500.000 gazın fiyatıdır ve `getFeeForMessage` bunu bildirir |
+| Ekrandaki birimler | `solana` tutarları **SOL** olarak etiketler. QoreChain'de 1 "SOL", 1 QOR'dur, çünkü 1 uqor 1.000 lamport ve 1 QOR 1.000.000 uqor'dur. "0,05 SOL" ifadesini 0,05 QOR diye okuyun |
 | Öncelik ücreti | Yalnızca işlem, temel ücretin karşıladığından fazla gaza ihtiyaç duyduğunda. ComputeBudget fiyatı çarpı birim limitidir |
 | Bir dağıtım | Yazma işlemi başına bir temel ücret, artı programı kapattığınızda geri gelen kira |
 
@@ -89,7 +89,7 @@ Bir işlem, taşıyıcısının maliyetinden az ödediğinde ağ geçidi onu `-3
 ```json
 {
   "code": -32002,
-  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 45000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
+  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 50000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
   "data": {
     "computeUnitPrice": 0,
     "computeUnitLimit": 0,
@@ -133,7 +133,7 @@ Bir program en fazla 10 MiB olabilir (canlı `max_program_size`). Programlar bir
 | Nonce | Solana anahtarı başına bir sayaç; bir kanıtla açılan her pencerede artar. Sonraki kanıtın güncel değeri imzalaması gerekir |
 | Taşıyıcı | Bir Solana işlemini bir bloktan geçiren Native işlem |
 | Aktarıcı | Taşıyıcıyı imzalayıp gönderen hesap. Solana ücreti ona geri ödenir |
-| Blockhash (blok özeti) | Bir Solana işleminin dayandığı yakın blok özeti. 150 slot, burada yaklaşık 3,5 dakika geçerlidir |
+| Blockhash (blok özeti) | Bir Solana işleminin dayandığı yakın blok özeti. 150 slot, burada yaklaşık 4 dakika geçerlidir |
 
 ## Başlamadan önce {#prerequisites}
 
@@ -157,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**`qorechaind` hakkında.** Pencere açmak, ML-DSA-87 imzanızı gerektiren bir Native mesajdır ve `tx pqc open-svm-window` komutu v3.2.9 ve sonrasının parçasıdır. Test ağı sürüm manifestosunda (`https://download.qore.host/testnet/latest.json`) adı geçen paketi alın; manifesto 3.2.10 sürümünü listeler (29 Kasım 2026'da okundu). Sürüm ikili dosyası Linux için derlenmiştir; paketlenmiş bir macOS ikili dosyası yoktur. Pencere için bir SDK yardımcısı henüz yayımlanmadı. Bu kılavuzdaki geri kalan her şey bir düğüm gerektirmez.
+**`qorechaind` hakkında.** Pencere açmak, ML-DSA-87 imzanızı gerektiren bir Native mesajdır ve `tx pqc open-svm-window` komutu v3.2.9 ve sonrasının parçasıdır. Test ağı sürüm manifestosunda (`https://download.qore.host/testnet/latest.json`) adı geçen paketi alın; manifesto 3.3.0 sürümünü listeler (11 Aralık 2026'da okundu). Sürüm ikili dosyası Linux için derlenmiştir; paketlenmiş bir macOS ikili dosyası yoktur. Pencere için bir SDK yardımcısı henüz yayımlanmadı. Bu kılavuzdaki geri kalan her şey bir düğüm gerektirmez.
 
 Ayrıca test QOR'u olan bir QoreChain hesabına ([musluktan](/dashboard/faucet) alın) ve kayıtlı bir kuantum sonrası anahtarına ihtiyacınız var. Bunu yapmadıysanız önce [Anahtarınızı kaydetme](/developer-guide/post-quantum-signing#pqc-key-registration) bölümünü izleyin. Aşağıdaki komutlar hesap anahtarına `mykey`, kuantum sonrası anahtarına `mykey-mldsa` der.
 
@@ -195,7 +195,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 `"enabled":true` değerini ve canlı test ağının limitlerini görmelisiniz: `max_program_size` 10.485.760, `compute_budget_max` 1.400.000, `lamports_per_byte` 3.480, `max_cpi` 4. `enabled` değeri `false` ise şerit kapalıdır ve aşağıdakilerin hiçbiri çalışamaz.
 
-Herkese açık uç nokta websocket sunmaz (22 Kasım 2026'da bir websocket yükseltmesi HTTP 405 yanıtı verdi); bu yüzden bir işlemi onaylayan komutlara (`solana program deploy`, `write-buffer`) `--use-rpc` verin ve aracın düz HTTP üzerinden yoklamasına izin verin. Anchor bunu çift tireden sonra kabul eder.
+Herkese açık uç noktalar websocket bağlantılarını kabul eder (11 Aralık 2026'da kontrol edildi), bu yüzden `--use-rpc` isteğe bağlıdır. Bununla, bir işlemi onaylayan komutlar (`solana program deploy`, `write-buffer`) düz HTTP üzerinden yoklama yapar. Anchor bunu çift tireden sonra kabul eder.
 
 ### Adım 2: İki Solana anahtar çifti oluşturun {#step-keys}
 
@@ -319,7 +319,7 @@ Betiği çalıştırmanız gerekmez: sonraki adımdaki komut anahtar çifti dosy
 
 ### Adım 5: Pencereyi açın {#step-open}
 
-İşlemi oluşturun, sonra kuantum sonrası imzayı ekleyin. Bu örnek 3.600 blokluk (yaklaşık 85 dakika), en fazla 10 işlemlik ve toplamda 10 QOR'luk (değer artı ücretler) bir pencere açar; System programı (transferler) ve yükleyici (dağıtımlar) ile sınırlıdır:
+İşlemi oluşturun, sonra kuantum sonrası imzayı ekleyin. Bu örnek 3.600 blokluk (yaklaşık 90 dakika), en fazla 10 işlemlik ve toplamda 10 QOR'luk (değer artı ücretler) bir pencere açar; System programı (transferler) ve yükleyici (dağıtımlar) ile sınırlıdır:
 
 ```bash
 export QNODE=https://rpc-testnet.qore.host:443
@@ -362,7 +362,7 @@ qsol transfer <DEPLOYER_PUBKEY> 5 --keypair ~/qore-svm/window.json --allow-unfun
 qsol balance <DEPLOYER_PUBKEY>
 ```
 
-İlk satır, pencere anahtarının gördüğü şekliyle yerel bakiyenizi gösterir ("SOL" olarak, QOR diye okuyun). İkincisi 5 QOR gönderir; `--keypair` bayrağı bu tek komut için pencere anahtarını imzalayan yapar ve `--allow-unfunded-recipient` gereklidir, çünkü dağıtıcı henüz hiçbir şey tutmuyor. Üçüncüsü `5 SOL`, yani 5 QOR göstermelidir. Transfer hesabınıza toplamda 5,045 QOR'a mal olur: 5 QOR artı 0,045 QOR temel ücret; pencere sayaçları (`used_txs` 1, `used_value` 5.045.000) bunu gösterir.
+İlk satır, pencere anahtarının gördüğü şekliyle yerel bakiyenizi gösterir ("SOL" olarak, QOR diye okuyun). İkincisi 5 QOR gönderir; `--keypair` bayrağı bu tek komut için pencere anahtarını imzalayan yapar ve `--allow-unfunded-recipient` gereklidir, çünkü dağıtıcı henüz hiçbir şey tutmuyor. Üçüncüsü `5 SOL`, yani 5 QOR göstermelidir. Transfer hesabınıza toplamda 5,05 QOR'a mal olur: 5 QOR artı 0,05 QOR temel ücret; pencere sayaçları (`used_txs` 1, `used_value` 5.050.000) bunu gösterir.
 
 Genel ağ geçidi olmadan göndermek için bkz. [Herkese açık ağ geçidi olmadan göndermek](#relay).
 
@@ -414,7 +414,7 @@ Bu, programı SBF için derler. `hello.so` (yaklaşık 19 KB) ve `hello-keypair.
 qsol program deploy target/deploy/hello.so --program-id target/deploy/hello-keypair.json --use-rpc
 ```
 
-Bu, programı yaklaşık 20 küçük işlemle yazar ve sonra dağıtır. `solana` önce maliyeti tahmin eder ve bakiyenizi kontrol eder: 18.896 baytlık derleme için 22 Kasım 2026'da 0,133 QOR harcama (kira) ve 1,035 QOR ücret yazdırdı; bu, 0,045 QOR'dan 23 işlemdir. `Program Id: <address>` ile bitmelisiniz. Kontrol edin:
+Bu, programı yaklaşık 20 küçük işlemle yazar ve sonra dağıtır. `solana` önce maliyeti tahmin eder ve bakiyenizi kontrol eder: 18.896 baytlık derleme için 22 Kasım 2026'da 0,133 QOR harcama (kira) ve 1,035 QOR ücret yazdırdı; bu, o tarihteki 0,045 QOR ücretle (v3.3.0'dan itibaren 0,05 QOR) 23 işlemdir. `Program Id: <address>` ile bitmelisiniz. Kontrol edin:
 
 ```bash
 qsol program show <program id>
@@ -434,7 +434,7 @@ anchor deploy --provider.cluster https://svm-testnet.qore.host \
   --provider.wallet ~/qore-svm/deployer.json -- --use-rpc
 ```
 
-`anchor build` şablon programı derler ve `anchor deploy` onu `declare_id!` içindeki program kimliğine dağıtır. Bir şablon program yaklaşık 130 KB'tır; bu, 0,045 QOR'dan yaklaşık 130 yazma işlemidir, bu yüzden önce dağıtıcıyı en az 10 QOR ile fonlayın. Yayın öncesi çalıştırmada 128 KB'lık bir program yaklaşık 6,8 QOR'a mal oldu; çoğu yazma ücretiydi ve kira kapatmada geri geldi. Kod değişikliğinden sonra ikinci bir `anchor deploy` programı yükseltir. Anchor, yerel bir adres için IDL yüklemesini atlar; test ağına IDL yüklemesi test edilmedi.
+`anchor build` şablon programı derler ve `anchor deploy` onu `declare_id!` içindeki program kimliğine dağıtır. Bir şablon program yaklaşık 130 KB'tır; bu, 0,05 QOR'dan yaklaşık 130 yazma işlemidir, bu yüzden önce dağıtıcıyı en az 10 QOR ile fonlayın. Yayın öncesi çalıştırmada 128 KB'lık bir program yaklaşık 6,8 QOR'a mal oldu; çoğu yazma ücretiydi ve kira kapatmada geri geldi. Kod değişikliğinden sonra ikinci bir `anchor deploy` programı yükseltir. Anchor, yerel bir adres için IDL yüklemesini atlar; test ağına IDL yüklemesi test edilmedi.
 
 ### Adım 9: Programı çağırın {#step-call}
 
@@ -468,7 +468,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const signature = await conn.sendRawTransaction(tx.serialize()); // preflight runs on the gateway
   console.log("signature:", signature);
 
-  // The public endpoint serves no websocket, so poll instead of confirmTransaction.
+  // Poll for the status over plain HTTP.
   for (;;) {
     const { value } = await conn.getSignatureStatuses([signature]);
     if (value[0]) { console.log("status:", value[0].confirmationStatus, "err:", JSON.stringify(value[0].err)); break; }
@@ -485,7 +485,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 node call.cjs ~/qore-svm/deployer.json <program id> "hello"
 ```
 
-Betik programınız için bir talimat oluşturur, dağıtıcı anahtarıyla imzalar, gönderir, imzanın bir durumu olana kadar yoklar ve programın günlüğünü yazdırır. Ücret ödeyen dağıtıcıdır; bu yüzden pencere gerekmez. Bir imza, `status: finalized err: null`, `fee (lamports): 45000000` ve şuna benzer günlükler görmelisiniz (biçim yayın öncesi çalıştırmadan; mesaj programınızın kendisine aittir):
+Betik programınız için bir talimat oluşturur, dağıtıcı anahtarıyla imzalar, gönderir, imzanın bir durumu olana kadar yoklar ve programın günlüğünü yazdırır. Ücret ödeyen dağıtıcıdır; bu yüzden pencere gerekmez. Bir imza, `status: finalized err: null`, `fee (lamports): 50000000` ve şuna benzer günlükler görmelisiniz (biçim yayın öncesi çalıştırmadan; mesaj programınızın kendisine aittir):
 
 ```text
 Program <program id> invoke [1]
@@ -541,7 +541,7 @@ Aynı anahtar için yeni bir pencere açmak üzere Adım 4'ü yeniden çalışt�
 
 Genel ağ geçidi olmadan bir Solana işlemi göndermenin iki yolu vardır.
 
-**Komut satırı üzerinden tek bir işlem.** QOR tutan ve kayıtlı bir kuantum sonrası anahtarı olan herhangi bir yerel hesap, imzaladığınız bir Solana işlemini taşıyabilir. Önce Solana işlemini, örneğin web3.js ile oluşturun ve imzalayın, sonra base64 olarak yazdırın (`tx.serialize().toString("base64")`). Bir işlem, kullandığı blok özetinden sonra yaklaşık 3,5 dakika geçerlidir. Sonra:
+**Komut satırı üzerinden tek bir işlem.** QOR tutan ve kayıtlı bir kuantum sonrası anahtarı olan herhangi bir yerel hesap, imzaladığınız bir Solana işlemini taşıyabilir. Önce Solana işlemini, örneğin web3.js ile oluşturun ve imzalayın, sonra base64 olarak yazdırın (`tx.serialize().toString("base64")`). Bir işlem, kullandığı blok özetinden sonra yaklaşık 4 dakika geçerlidir. Sonra:
 
 ```bash
 qorechaind tx svm solana-tx <base64 transaction> --from mykey \
@@ -552,11 +552,11 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas` ve `--fees` değerlerini bir deneme çalıştırmasıyla belirleyin: önce `tx pqc cosign` komutunu `--dry-run` ile çalıştırın (gaz tahmini yazdırır, hiçbir şey göndermez), sonra tahmini artı %30 değerini `<GAS>`, en az `<GAS>` çarpı 0,1 uqor tutarını `<FEES>` olarak kullanın. Basit bir transfer yaklaşık 300.000 ile 400.000 gaz tutar; bir deploy veya kod taşıyan bir öneri çok daha fazlasına ihtiyaç duyar.
 
-Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz kullandı, bu yüzden `--gas 400000 --fees 40000uqor` kullanın; 300.000 ile gaz biter. Ödeyene ayrıca imzaladığı Solana ücreti de yansıtılır (45.000.000 lamport, 0,045 QOR).
+Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz kullandı, bu yüzden `--gas 400000 --fees 40000uqor` kullanın; 300.000 ile gaz biter. Ödeyene ayrıca imzaladığı Solana ücreti de yansıtılır (50.000.000 lamport, 0,05 QOR, test ağında v3.3.0'dan itibaren).
 
-`--from` içindeki hesap aktarıcıdır. Taşıyıcıyı imzalar ve gazını öder; Solana ücret ödeyeni ona geri öder. Aktarıcı Solana işlemi üzerinde hiçbir yetki kazanmaz. Taşıyıcının ücreti, Solana işleminin ödediği tutarla karşılanmalıdır: bir imza için 45.000 uqor. Bu, bir transfer veya çağrı için pratiktir; çok sayıda yazma işleminden oluşan bir dağıtım için değil. Bu yol bu sayfa için canlı test ağında çalıştırılmadı.
+`--from` içindeki hesap aktarıcıdır. Taşıyıcıyı imzalar ve gazını öder; Solana ücret ödeyeni ona geri öder. Aktarıcı Solana işlemi üzerinde hiçbir yetki kazanmaz. Taşıyıcının ücreti, Solana işleminin ödediği tutarla karşılanmalıdır: bir imza için 50.000 uqor. Bu, bir transfer veya çağrı için pratiktir; çok sayıda yazma işleminden oluşan bir dağıtım için değil. Bu yol bu sayfa için canlı test ağında çalıştırılmadı.
 
-**Kendi ağ geçidiniz.** Test ağını izleyen ve güncel sürümünü (v3.2.10) çalıştıran bir düğüm, Solana JSON-RPC'yi 8899 portunda sunar ve `app.toml` dosyasındaki `[svm-rpc]` bölümü bir aktarıcı adlandırdığında aktarır: `relayer-key` (düğümün anahtar halkasındaki fonlu bir hesap, veya virgülle ayrılmış birkaçı), `relayer-pqc-key` (bunların düğümün `pqc` klasörü altındaki ML-DSA-87 anahtarları) ve `relayer-keyring-backend`. `relayer-key` boşken `sendTransaction` reddedilir. `relayer-fee` alanını boş bırakın: aktarıcı o zaman her taşıyıcıyı Solana işleminin ödediği tutardan fiyatlar ve hiçbir zaman zarar etmez. Sürüm paketinin `lib/` klasörünün tamamını kopyalayın. Bu kurulum bu sayfa için çalıştırılmadı; düğümün kendisi için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node).
+**Kendi ağ geçidiniz.** Test ağını izleyen ve güncel sürümünü (v3.3.0) çalıştıran bir düğüm, Solana JSON-RPC'yi 8899 portunda sunar ve `app.toml` dosyasındaki `[svm-rpc]` bölümü bir aktarıcı adlandırdığında aktarır: `relayer-key` (düğümün anahtar halkasındaki fonlu bir hesap, veya virgülle ayrılmış birkaçı), `relayer-pqc-key` (bunların düğümün `pqc` klasörü altındaki ML-DSA-87 anahtarları) ve `relayer-keyring-backend`. `relayer-key` boşken `sendTransaction` reddedilir. `relayer-fee` alanını boş bırakın: aktarıcı o zaman her taşıyıcıyı Solana işleminin ödediği tutardan fiyatlar ve hiçbir zaman zarar etmez. Sürüm paketinin `lib/` klasörünün tamamını kopyalayın. Bu kurulum bu sayfa için çalıştırılmadı; düğümün kendisi için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node).
 
 ## Planlanacak limitler {#limits}
 
@@ -579,7 +579,6 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (canlı, `solana` çıktısı) | Anahtar hiçbir şey tutmuyor. SOL'u QOR diye okuyun | Pencereyi açıp anahtarı fonlayın veya pencereyi açıp pencere anahtarını imzalayan olarak kullanın |
 | Simülasyon `InsufficientFundsForFee`, günlük `fee payer ... has no account: insufficient fee` (canlı) | Aynı neden, bir simülasyondan görülmüş hali | Aynı çözüm |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (kod `-32602`, canlı) | Baytlar imzalı bir Solana işlemi değil | Tam imzalı kablo işlemini, base64 veya base58 olarak gönderin |
-| Bir websocket yükseltmesinde HTTP 405 (canlı) | Herkese açık uç nokta websocket sunmaz | `solana program deploy` ve `write-buffer` komutlarına `--use-rpc` ekleyin; betiklerde `getSignatureStatuses` ile yoklayın |
 | `-32002 ... insufficient priority fee ...` | İşlem, taşıyıcısının maliyetinden az ödüyor | ComputeBudget fiyatını ve birim limitini hata `data` alanından ayarlayın; bkz. [Ücretler](#fees) |
 | `-32002 ... SVM authorisation window exhausted` | Pencerenin blokları, işlemleri veya değeri tükendi ya da işlem değeri aşacak | Pencereyi okuyun, daha yüksek değer veya daha fazla işlemle yenisini açın |
 | `no open SVM authorisation window` (codespace `pqc`, kod 341) | Anahtarın canlı penceresi yok | Bir tane açın (Adım 5) |
@@ -619,7 +618,7 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 
 ## Ana ağ {#mainnet}
 
-Ana ağ 26 Kasım 2026'dan beri v3.2.9 çalıştırır, ancak bunların hiçbiri orada kullanılamaz: SVM şeridi kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
+Ana ağ 9 Aralık 2026'dan beri v3.2.10 çalıştırır, ancak bunların hiçbiri orada kullanılamaz: SVM şeridi kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 

@@ -12,7 +12,7 @@ The SVM lane is the Solana-compatible part of QoreChain: you deploy compiled pro
 This page explains how to read the lane state, how programs, accounts and rent work, how an SVM wallet registers a post-quantum key, what the custody limits mean, and which examples can run today.
 
 :::note Testnet first, and the lane is open there since proposal 37
-v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and the **`qorechain-vladi`** mainnet on 18 November 2026 (governance proposal 17, height 4,273,000). Today the testnet runs v3.2.10 and mainnet v3.2.9. **The lane is off on mainnet** (`GET /qorechain/svm/v1/params` there showed `enabled` `false`, checked on 29 November 2026). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. Always read the live state first (next section) and do not assume it.
+v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and the **`qorechain-vladi`** mainnet on 18 November 2026 (governance proposal 17, height 4,273,000). Today the testnet runs v3.3.0 and mainnet v3.2.10. **The lane is off on mainnet** (`GET /qorechain/svm/v1/params` there showed `enabled` `false`, checked on 29 November 2026). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. Always read the live state first (next section) and do not assume it.
 :::
 
 ## Why it matters {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-A typed helper for these parameters (and a safe builder for a parameters proposal) is part of the SDK draft for v3.2.8, which is not published yet. A later SDK release adds this; use the command line or the REST route until then.
+SDK 0.15.0 includes helpers for these parameters and for a parameters proposal: `fetchSvmUpdateParams` and `validateSvmUpdateParams` in TypeScript.
 
 ### Cluster identity {#cluster-info}
 
@@ -213,7 +213,7 @@ The Python composer is `msg.svm.register_svm_pqc_key(sender=, ...)` and the Go o
 
 ## Custody limits {#custody}
 
-Every lamport held by a program, a program-derived address or a data account is backed by uqor that the SVM module holds in one pool, called custody. Three governed parameters bound it. All three are in uqor; 1 QOR is 1,000,000 uqor. Governance changes them with a parameters proposal, and a proposal must send all twelve fields because it replaces the set as a whole.
+Every lamport held by a program, a program-derived address or a data account is backed by uqor that the SVM module holds in one pool, called custody. Three governed parameters bound it. All three are in uqor; 1 QOR is 1,000,000 uqor. Governance changes them with a parameters proposal, and a proposal must send every field the live params answer shows (twelve on mainnet, more on the testnet from v3.3.0) because it replaces the set as a whole.
 
 | Parameter | Live value | In plain terms |
 | --------- | ---------- | -------------- |
@@ -272,7 +272,7 @@ Not run (not yet tested against the live network): program deploy, program execu
 
 ## Mainnet {#mainnet}
 
-Mainnet runs v3.2.9 (since 26 November 2026) with the SVM lane off, and its public SVM endpoint is read-only. Do not build against the lane on mainnet; plan against the testnet only.
+Mainnet runs v3.2.10 (since 9 December 2026) with the SVM lane off, and its public SVM endpoint is read-only. Do not build against the lane on mainnet; plan against the testnet only.
 
 ## See also {#see-also}
 

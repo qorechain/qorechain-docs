@@ -27,9 +27,9 @@ QoreChain は、単一のチェーン上に 3 つのファーストクラスな�
 
 アカウント、残高、トークンはランタイム間で共有され、チェーンにはクロスチェーン
 相互運用性のための IBC モジュールが含まれています（メインネットでは IBC チャネルは
-開かれていません。テストネットには、テスト用チェーンへの `transfer` チャネルが 1 本開かれています。2026年10月27日に確認）。
+開かれていません。テストネットには、テスト用チェーンへの `transfer` チャネルが 10 本開かれています。2026年12月11日に確認）。
 
-:::note 現在ライブネットワークで動作するもの（メインネットは v3.2.9、テストネットは v3.2.10）
+:::note 現在ライブネットワークで動作するもの（メインネットは v3.2.10、テストネットは v3.3.0）
 **動作するもの:** すべてのレーンでの読み取り、ハイブリッド署名されたネイティブトランザクション、統合
 アカウント、[認可ウィンドウ](/sdk/guides/evm#evm-window)内での EVM トランザクション、
 SVM の読み取り。
@@ -38,15 +38,15 @@ SVM の読み取り。
 **メインネットでは利用できないもの:** EVM プリコンパイル（そこではどれも有効ではありません）、SVM トランザクション、クロス VM 呼び出し、公開 EVM エンドポイントでの `qor_` JSON-RPC 名前空間、オーセンティケーター／抽象アカウントのフロー（そこではモジュールは停止中で、テストネットでは有効です）。
 **このほかの制限:** AI プリコンパイルの 2 つは両方のネットワークで無効です（テストネットでは PQC 検証、PQC 鍵ステータス、コンセンサスパラメータ、クロス VM ブリッジ `0x…0901` が有効で、ブリッジは許可リスト付きです）。QoreChain Native のアップロードとインスタンス化は通常のアカウントには開放されておらず（テストネットではインスタンス化は開放されていますが、アップロードは開放されていません）、xQORE とガスアブストラクションは利用できません。各ガイドでは、該当する箇所で改めて注意点を示しています。
 
-公開されている SDK（0.14.0、2026年11月12日）は、両ネットワークが検証する形式
+公開されている SDK（0.15.0。Go と Java は 0.15.1）は、両ネットワークが検証する形式
 （チェーンの状態から解決される v2 ハイブリッド sign-bytes）で署名します。署名形式、
-アドレス、小数桁数、メモ、手数料は v3.2.3、v3.2.4、v3.2.5、v3.2.6 のいずれでも変わっていません（メインネットは 2026年11月12日から v3.2.7 を実行し（高さ 4,164,600、ガバナンス提案 16。その前は 11月4日の v3.2.6）、2026年11月18日から v3.2.8 を実行し（高さ 4,273,000、ガバナンス提案 17）、2026年11月26日からは v3.2.9 を実行しており（高さ 4,420,000、ガバナンス提案 18）、
-テストネットは v3.2.6 を 10月27日に、v3.2.7 を 11月6日に、v3.2.8 を 11月12日に、v3.2.9 を 11月20日に適用し、2026年11月24日からは v3.2.10 を実行しています。SDK 0.14.0 には v3.2.8 の追加分のビルダーがあり、v3.2.8 の新しいルールは両方のネットワークに適用されます。v3.2.7 のメッセージは 2026年11月12日からメインネットにあります）。
+アドレス、小数桁数、メモ、手数料は v3.2.3、v3.2.4、v3.2.5、v3.2.6 のいずれでも変わっていません（メインネットは 2026年11月12日から v3.2.7 を実行し（高さ 4,164,600、ガバナンス提案 16。その前は 11月4日の v3.2.6）、2026年11月18日から v3.2.8 を実行し（高さ 4,273,000、ガバナンス提案 17）、2026年11月26日からは v3.2.9 を実行し（高さ 4,420,000、ガバナンス提案 18）、2026年12月9日からは v3.2.10 を実行しており（高さ 4,653,500、ガバナンス提案 21）、
+テストネットは v3.2.6 を 10月27日に、v3.2.7 を 11月6日に、v3.2.8 を 11月12日に、v3.2.9 を 11月20日に、v3.2.10 を 11月24日に適用し、2026年12月8日からは v3.3.0 を実行しています（高さ 11,529,500、緊急（expedited）テストネット提案 73）。SDK 0.14.0 には v3.2.8 の追加分のビルダーがあり、v3.2.8 の新しいルールは両方のネットワークに適用されます。v3.2.7 のメッセージは 2026年11月12日からメインネットにあります）。
 後続のポスト量子ルールに対するクライアント側（鍵登録時の所有証明、スコープ付き EVM ウィンドウ、
 EIP-7702 の同意メッセージ）と、v3.2.4 に対するクライアント側（ステーキングティア、
 オーセンティケーターのノンス、プロトコル機能スイッチ）と v3.2.5（ハイブリッドトランザクションの厳密なガス、ML-KEM 鍵レジストリ）に対応していますが、0.9.0 より前のバージョンは
 前者のグループに対応していません。[0.9.0 より前のバージョン](/sdk/install#before-090)、
-[0.12.0 の新機能](/sdk/install#whats-new-0120)、[0.13.0 の変更点](/sdk/install#whats-new-0130)、および[0.14.0 の変更点](/sdk/install#whats-new-0140)を参照してください。
+[0.12.0 の新機能](/sdk/install#whats-new-0120)、[0.13.0 の変更点](/sdk/install#whats-new-0130)、[0.14.0 の変更点](/sdk/install#whats-new-0140)、および[0.15.0 と 0.15.1 の変更点](/sdk/install#whats-new-0150)を参照してください。
 
 ウォレットとバックエンドの署名については、[QoreSign](/qoresign/overview)を参照してください。
 :::
@@ -117,15 +117,15 @@ SDK は、好みの言語で開発できるようにパッケージファミリ�
 
 | パッケージ | 言語 | インストール | ステータス |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 公開済み（npm、v0.14.0） |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk`（インポートは `qorsdk`） | 公開済み（PyPI、v0.14.0） |
-| `qorechain-sdk`（Go モジュール） | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 公開済み（Go proxy、タグ `packages/go/v0.14.0`） |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk`（インポートは `qorechain`） | 公開済み（crates.io、v0.14.0） |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.14.0` | 公開済み（Maven Central、v0.14.0。JDK 17 以降） |
-| `@qorechain/evm` | TypeScript（EVM アダプター） | `npm i @qorechain/evm viem` | 公開済み（npm、v0.14.0） |
-| `@qorechain/svm` | TypeScript（SVM アダプター） | `npm i @qorechain/svm @solana/web3.js` | 公開済み（npm、v0.14.0） |
-| `@qorechain/react` | TypeScript（React キット） | `npm i @qorechain/react` | 公開済み（npm、v0.14.0） |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 公開済み（npm、v0.14.0） |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 公開済み（npm、v0.15.0） |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk`（インポートは `qorsdk`） | 公開済み（PyPI、v0.15.0） |
+| `qorechain-sdk`（Go モジュール） | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 公開済み（Go proxy、タグ `packages/go/v0.15.1`） |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk`（インポートは `qorechain`） | 公開済み（crates.io、v0.15.0） |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | 公開済み（Maven Central、v0.15.1。JDK 17 以降） |
+| `@qorechain/evm` | TypeScript（EVM アダプター） | `npm i @qorechain/evm viem` | 公開済み（npm、v0.15.0） |
+| `@qorechain/svm` | TypeScript（SVM アダプター） | `npm i @qorechain/svm @solana/web3.js` | 公開済み（npm、v0.15.0） |
+| `@qorechain/react` | TypeScript（React キット） | `npm i @qorechain/react` | 公開済み（npm、v0.15.0） |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 公開済み（npm、v0.15.0） |
 
 > Python ディストリビューションは `qorechain-sdk` としてインストールされますが、
 > **インポート名は `qorsdk`** です。すべてのクライアントは各レジストリに公開
@@ -141,17 +141,17 @@ Python、Go、Rust、Java の各クライアントは、TypeScript との**完�
 ライフサイクル（自動ガス、エラーデコード、tx 追跡、ブロック／tx 検索）、
 ハイブリッドポスト量子トランザクション、そして WebSocket サブスクリプション
 です。これらのクライアントはすべて**公開済み**です。TypeScript は npm
-（`@qorechain/sdk` 0.14.0）、Python は PyPI（`qorechain-sdk` 0.14.0、インポート
-は `qorsdk`）、Go はモジュールプロキシ（タグ `packages/go/v0.14.0`）、Rust は
-crates.io（`qorechain-sdk` 0.14.0）、Java は Maven
-Central（`io.github.qorechain:qorechain-sdk` 0.14.0）に公開されています。
-EVM/SVM 実行アダプター（`@qorechain/evm`、`@qorechain/svm`、いずれも 0.14.0）、
-`@qorechain/react` キット（0.14.0）、および `create-qorechain-dapp`
-スキャフォールディング CLI（0.14.0。0.13.1 のテンプレート修正も含みます）は TypeScript 専用で、同様に npm に公開
+（`@qorechain/sdk` 0.15.0）、Python は PyPI（`qorechain-sdk` 0.15.0、インポート
+は `qorsdk`）、Go はモジュールプロキシ（タグ `packages/go/v0.15.1`）、Rust は
+crates.io（`qorechain-sdk` 0.15.0）、Java は Maven
+Central（`io.github.qorechain:qorechain-sdk` 0.15.1）に公開されています。
+EVM/SVM 実行アダプター（`@qorechain/evm`、`@qorechain/svm`、いずれも 0.15.0）、
+`@qorechain/react` キット（0.15.0）、および `create-qorechain-dapp`
+スキャフォールディング CLI（0.15.0）は TypeScript 専用で、同様に npm に公開
 されています。関連パッケージについては
 [インストール](/sdk/install#related-packages) を参照してください。
 
-## 0.6 から 0.14 の新機能 {#whats-new-in-06-07-08-09-and-010}
+## 0.6 から 0.15 の新機能 {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — 統合 eth ネイティブアカウント（チェーン v3.1.83）。** 1 つの
 `eth_secp256k1` 鍵が 1 つの 20 バイトのアイデンティティとなり、3 つすべての
@@ -250,6 +250,11 @@ npm 以外には 0.11.0 はなく、他の言語は 0.10.0 から 0.12.0 に移�
 
 **0.14.0 — チェーン v3.2.8 のクライアントサポート。** 鍵のリンクには所有証明が必要になり、価値を動かす鍵には支出ルールが必要になり（ヘルパーがその組を構築します）、ガバナンスのパラメーター更新にはすべてのフィールドが必要になり、失敗した認可済みの実行を読み取れるようになり、EVM ウィンドウにはリストが 3 つ追加されました。新しいルールは、ネットワークが v3.2.8 を実行した時点から適用されます。テストネットは 2026年11月12日から、メインネットは 2026年11月18日から実行しています。
 [0.14.0 の変更点](/sdk/install#whats-new-0140)を参照してください。
+
+**0.15.0 と 0.15.1: 修正とハードニング。** sign-bytes の形式と所有証明は、まずプロトコル機能
+スイッチから選択され、正準な PQC 導出はニーモニックを 1 つの形式で読み取って無効なものを
+拒否し、クロス VM 呼び出しはソース VM のデフォルトを正しく設定します。
+[0.15.0 と 0.15.1 の変更点](/sdk/install#whats-new-0150)を参照してください。
 
 ## 次に読むもの
 

@@ -10,10 +10,10 @@ sidebar_position: 7
 Gas abstraction lets a user pay a transaction fee in an accepted non-native token instead of QOR. The fee-conversion code is part of the chain, but **no non-native token is accepted on either network today**, so every fee is paid in QOR. This page explains what is live, how conversion works as built, and what you do instead.
 
 :::caution Not usable yet: pay every fee in uqor
-On mainnet (**`qorechain-vladi`**) and on the testnet (**`qorechain-diana`**), mainnet on node release **v3.2.9** (since 26 November 2026, v3.2.8 from 18 November, v3.2.7 from 12 November) and the testnet on **v3.2.10** (since 24 November 2026, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 before; the accepted-token list below was last re-read on mainnet on 4 November 2026 and on the testnet on 27 October 2026):
+On mainnet (**`qorechain-vladi`**) and on the testnet (**`qorechain-diana`**), mainnet on node release **v3.2.10** (since 9 December 2026, v3.2.9 from 26 November, v3.2.8 from 18 November, v3.2.7 from 12 November) and the testnet on **v3.3.0** (since 8 December 2026, v3.2.10 from 24 November, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 before; the accepted-token list below was last re-read on mainnet on 4 November 2026 and on the testnet on 27 October 2026):
 
 * The live accepted-token list contains **only `uqor`**. Fee conversion switched on with v3.2.2, but nothing else is listed, the per-block conversion cap is `0` (conversion off) and the conversion float holds no balance. A fee paid in any other denomination is refused with a "denom not accepted for fee payment" error, in simulation as well as in a real transaction.
-* No IBC channel exists on mainnet, and the testnet's single test channel does not make any `ibc/…` token an accepted fee token (the list is `uqor` only), so there is nothing but `uqor` to pay with.
+* No IBC channel exists on mainnet, and the testnet's test channels do not make any `ibc/…` token an accepted fee token (the list is `uqor` only), so there is nothing but `uqor` to pay with.
 
 Pay every fee in `uqor`. This page will be updated when a token is accepted on a live network.
 :::

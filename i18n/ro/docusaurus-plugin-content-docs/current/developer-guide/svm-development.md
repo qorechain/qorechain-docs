@@ -10,7 +10,7 @@ sidebar_position: 4
 QoreChain include un mediu de execuție **Solana Virtual Machine (SVM)**, care permite dezvoltatorilor să implementeze și să execute programe SBF/BPF folosind uneltele Solana cu care sunt deja obișnuiți. Modulul SVM expune o interfață JSON-RPC compatibilă cu Solana pe **portul 8899**, pe care `qorechaind start` o pornește automat (vezi [Server JSON-RPC](#json-rpc-server) mai jos).
 
 :::note
-Comenzile de mai jos folosesc rețeaua mainnet **`qorechain-vladi`** (live din 7 iunie 2026), care rulează versiunea de nod **v3.2.9** din 26 noiembrie 2026 (propunerea de guvernanță 18, înălțimea 4.420.000; v3.2.8 din 18 noiembrie 2026; v3.2.7 din 12 noiembrie 2026; v3.2.6 din 4 noiembrie 2026; v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.10 (din 24 noiembrie 2026; v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026). **Tranzacțiile SVM sunt deschise pe testnet** (propunerea de guvernanță 37) și **oprite pe mainnet**, așa că comenzile `tx svm` de pe această pagină pot reuși doar pe testnet; pentru parcursul complet pe testnet vezi [SVM pe testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
+Comenzile de mai jos folosesc rețeaua mainnet **`qorechain-vladi`** (lansată prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026), care rulează versiunea de nod **v3.2.10** din 9 decembrie 2026 (propunerea de guvernanță expedited 21, înălțimea 4.653.500; v3.2.9 din 26 noiembrie 2026, propunerea de guvernanță 18, înălțimea 4.420.000; v3.2.8 din 18 noiembrie 2026; v3.2.7 din 12 noiembrie 2026; v3.2.6 din 4 noiembrie 2026; v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.3.0 (din 8 decembrie 2026; v3.2.10 din 24 noiembrie, v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026). **Tranzacțiile SVM sunt deschise pe testnet** (propunerea de guvernanță 37) și **oprite pe mainnet**, așa că comenzile `tx svm` de pe această pagină pot reuși doar pe testnet; pentru parcursul complet pe testnet vezi [SVM pe testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
@@ -85,6 +85,8 @@ Valorile implicite sunt `enable = true` și `address = "127.0.0.1:8899"`, astfel
 | `getVersion`                        | Informații despre versiunea runtime-ului SVM        |
 | `getHealth`                         | Verificare de sănătate pentru endpoint-ul SVM         |
 | `getGenesisHash`                    | Genesis hash-ul clusterului (din v3.2.7: testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026; base58) |
+
+De la v3.2.9, serverul implementează și setul mai larg de metode Solana; vezi [JSON-RPC compatibil Solana](/api-reference/json-rpc-solana-compatible).
 
 **Identitatea clusterului (v3.2.7).** Wallet-urile care urmează Wallet Standard au nevoie de o identitate stabilă a clusterului. Începând cu versiunea v3.2.7 (testnet din 6 noiembrie 2026, mainnet din 12 noiembrie 2026), nodul servește genesis hash-ul clusterului și ID-ul său de lanț Wallet Standard. Pe testnet, pe 7 noiembrie 2026, `GET /qorechain/svm/v1/cluster_info` a răspuns cu `chain_id` `qorechain-diana`, un `genesis_hash`, un `caip2_chain_id` (`solana:` urmat de primele 32 de caractere ale genesis hash-ului) și `execution_enabled` `false`, iar `getGenesisHash` pe `https://svm-testnet.qore.host` a returnat același genesis hash. Hash-ul este derivat din chain id, nu dintr-un cluster Solana real. La acea dată, execuția SVM era oprită pe ambele rețele; astăzi este deschisă pe testnet și oprită pe mainnet. Ruta însăși doar identifică clusterul. Pe 12 noiembrie 2026, aceeași rută pe mainnet a răspuns cu `200`, cu `chain_id` `qorechain-vladi`, propriul genesis hash și `execution_enabled` `false`.
 
@@ -206,7 +208,7 @@ Modulul SVM folosește un **model de stocare bazat pe chirie** pentru a preveni 
 | Multiplicator de scutire de chirie  | `2.0`      |
 | Frecvența colectării       | La fiecare epocă |
 
-* Conturile cu un sold **peste** `2 * (data_size * 3480 / seconds_per_year)` lamporți sunt **scutite de chirie** și nu sunt taxate niciodată.
+* Conturile care dețin cel puțin `(data_size + 128) * 3480 * 2` lamporți sunt **scutite de chirie** (128 de octeți reprezintă antetul contului) și nu sunt taxate niciodată.
 * Conturile **sub** pragul de scutire de chirie sunt taxate cu chirie la fiecare epocă. Dacă soldul ajunge la zero, contul este eliminat.
 
 :::info
@@ -246,12 +248,12 @@ Programele care depășesc bugetul de calcul sunt oprite, iar tranzacția este a
 
 ## Interoperabilitate cross-VM
 
-Programele SVM nu fac apeluri către EVM sau către contractele QoreChain Native. Apelurile în cealaltă direcție, **către** un program SVM, există doar pe testnet:
+Programele SVM apelează EVM sau contractele QoreChain Native doar dacă guvernanța le enumeră (testnet, din v3.3.0); la 11 decembrie 2026 nu era enumerat niciunul. Apelurile în cealaltă direcție, **către** un program SVM, există doar pe testnet:
 
 * un contract sau un cont EVM, prin precompile-ul punții `0x0901`, către un program din lista de permisiuni a guvernanței (vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm));
 * un cont QoreChain Native cu adresă de 20 de octeți, cu `MsgCrossVMCall`.
 
-Un contract QoreChain Native nu poate apela în SVM. Pe mainnet nu se poate face niciun apel cross-VM, iar lane-ul SVM este oprit. Vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what) pentru tabelul complet și reguli.
+De la v3.3.0, un contract QoreChain Native poate apela și în SVM cu `MsgCrossVMCall` (testnet). Pe mainnet nu se poate face niciun apel cross-VM, iar lane-ul SVM este oprit. Vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what) pentru tabelul complet și reguli.
 
 ---
 

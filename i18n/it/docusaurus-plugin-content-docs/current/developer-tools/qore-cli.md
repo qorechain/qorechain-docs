@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` legge QoreChain dal terminale. È pensata per sviluppatori, operatori e script che vogliono cercare una transazione, controllare se la sua firma post-quantistica si verifica, leggere un account o l'insieme dei validatori, simulare una transazione o preparare un trasferimento non firmato, senza scrivere codice. Ogni comando esegue uno strumento del [server MCP di QoreChain](/developer-tools/mcp), e `--json` stampa esattamente il JSON restituito dallo strumento, così uno script e un agente AI vedono gli stessi dati.
 
-Nulla viene mai firmato o trasmesso, e la CLI non custodisce chiavi. Versione **0.1.0**, pubblicata il 27 ottobre 2026, Apache-2.0, Node.js 20 o successivo.
+Nulla viene mai firmato o trasmesso, e la CLI non custodisce chiavi. Versione **0.1.1**, pubblicata il 15 novembre 2026 (0.1.0 il 27 ottobre 2026), Apache-2.0, Node.js 20 o successivo.
 
 ## Innovazioni {#innovations}
 
@@ -149,7 +149,7 @@ Il 27 ottobre 2026 `@qorechain/qore-cli` 0.1.0 e `@qorechain/mcp` 0.1.0 sono sta
 
 | Registro | Pacchetto | Versione | Installazione | Note |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 o successivo |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 o successivo |
 
 Sorgenti: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), cartella `packages/cli` (pubblico, Apache-2.0, verificato il 27 ottobre 2026). Non esiste una build Python o Rust della CLI; il server stesso è disponibile anche su PyPI come [`qorechain-mcp`](/developer-tools/mcp#where-published).
 
@@ -162,7 +162,7 @@ Sorgenti: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qore
 - **Limiti di output.** Al massimo 100 hash di transazione per blocco, 50 messaggi per transazione, 100 saldi per account, 200 validatori per chiamata. Ogni richiesta ha un timeout predefinito di 10 secondi, un limite di risposta di 4 MiB e nessun nuovo tentativo.
 - **I segreti vengono rifiutati.** Un input che sembra una frase di recupero o una chiave privata nuda viene respinto con `INVALID_INPUT`. Non inserirne uno in una riga di comando: la cronologia della shell lo conserva.
 - **Le precompile EVM post-quantistiche** `0x...0A01` e `0x...0A02` sono attive solo sulla testnet.
-- **Prima release.** 0.1.0: i nomi dei comandi e le opzioni possono cambiare nelle versioni successive. Usa `--json` e i codici di uscita per gli script, e fissa la versione.
+- **Prime versioni.** 0.1.x: i nomi dei comandi e le opzioni possono cambiare nelle versioni successive. Usa `--json` e i codici di uscita per gli script, e fissa la versione.
 
 ## Pagine correlate {#related}
 

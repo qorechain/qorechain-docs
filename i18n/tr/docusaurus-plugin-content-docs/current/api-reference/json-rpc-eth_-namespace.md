@@ -17,7 +17,7 @@ QoreChain, EVM uyumlu bir JSON-RPC arayüzü uygular; böylece standart Ethereum
 | WebSocket | `ws://localhost:8546`   |
 
 :::note
-EVM JSON-RPC arayüzü, **`qorechain-vladi`** ana ağı (EVM zincir kimliği **9801**, onaltılık `0x2649`, düğüm sürümü **v3.2.9**, 4.420.000 numaralı yükseklikte 26 Kasım 2026'dan beri, yönetişim önerisi 18, 7 Haziran 2026'dan beri canlı) ve **`qorechain-diana`** test ağı (EVM zincir kimliği **9800**, onaltılık `0x2648`, düğüm sürümü **v3.2.10**, 10.654.800 numaralı yükseklikte 24 Kasım 2026'dan beri; orada v3.2.9, 10.424.000 numaralı yükseklikte 20 Kasım 2026'dan, v3.2.8 ise 9.929.500 numaralı yükseklikte 12 Kasım 2026'dan itibaren çalışıyordu) tarafından sunulur. v3.2.7'den itibaren (test ağında 6 Kasım 2026'dan, ana ağda 12 Kasım 2026'dan beri) `eth_getBlockByNumber`, `eth_getBlockReceipts` ve `eth_feeHistory`, başarısız bir EVM işlemi içeren bloklar için de daha güvenilir yanıt verir. Yukarıdaki yerel adresler kendi çalıştırdığınız bir düğüm için geçerlidir. Genel HTTP uç noktaları `https://evm.qore.host` (ana ağ) ve `https://evm-testnet.qore.host` (test ağı) olup [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir. Tek genel EVM WebSocket'i test ağınındır (`wss://evm-ws-testnet.qore.host`); genel bir ana ağ EVM WebSocket'i yoktur.
+EVM JSON-RPC arayüzü, **`qorechain-vladi`** ana ağı (EVM zincir kimliği **9801**, onaltılık `0x2649`, düğüm sürümü **v3.2.10**, 4.653.500 numaralı yükseklikte 9 Aralık 2026'dan beri, 21 numaralı hızlandırılmış yönetişim önerisi; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) ve **`qorechain-diana`** test ağı (EVM zincir kimliği **9800**, onaltılık `0x2648`, düğüm sürümü **v3.3.0**, 11.529.500 numaralı yükseklikte 8 Aralık 2026'dan beri; orada v3.2.10, 10.654.800 numaralı yükseklikte 24 Kasım 2026'dan, v3.2.9, 10.424.000 numaralı yükseklikte 20 Kasım 2026'dan, v3.2.8 ise 9.929.500 numaralı yükseklikte 12 Kasım 2026'dan itibaren çalışıyordu) tarafından sunulur. v3.2.7'den itibaren (test ağında 6 Kasım 2026'dan, ana ağda 12 Kasım 2026'dan beri) `eth_getBlockByNumber`, `eth_getBlockReceipts` ve `eth_feeHistory`, başarısız bir EVM işlemi içeren bloklar için de daha güvenilir yanıt verir. Yukarıdaki yerel adresler kendi çalıştırdığınız bir düğüm için geçerlidir. Genel HTTP uç noktaları `https://evm.qore.host` (ana ağ) ve `https://evm-testnet.qore.host` (test ağı) olup [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir. Tek genel EVM WebSocket'i test ağınındır (`wss://evm-ws-testnet.qore.host`); genel bir ana ağ EVM WebSocket'i yoktur.
 :::
 
 ## Desteklenen Ad Alanları
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## Genel uç noktalardaki sınırlar {#public-limits}
 
 :::note
-- `eth_getLogs`, `fromBlock` ile `toBlock` arasında en fazla **10.000 blok** kabul eder. Daha geniş bir aralık `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}` döndürür. Sorguları 10.000 blok veya daha küçük pencereler halinde yapın. Ayrı `filter-cap` ayarı, döndürülen günlük sayısını sınırlar.
-- `txpool_status`, genel uç noktalarda çalışır. `txpool_content` ve `txpool_inspect`, hem genel ana ağ hem de genel test ağı uç noktasında devre dışıdır (kendi çalıştırdığınız ve `api` listesinde `txpool` bulunan bir düğümde çalışırlar).
+- `eth_getLogs`, `fromBlock` ile `toBlock` arasında en fazla **10.000 blok** kabul eder. Daha geniş bir aralık `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}` döndürür. Sorguları 10.000 blok veya daha küçük pencereler halinde yapın. Ayrı `logs-cap` ayarı, döndürülen günlük sayısını sınırlar.
+- `txpool_status`, genel uç noktalarda çalışır. `txpool_content` ve `txpool_inspect`, hem genel ana ağ hem de genel test ağı uç noktasında devre dışıdır (kendi düğümünüzde `api` listesine `txpool` ekleyin ve `[json-rpc]` altında `txpool-content-enabled = true` ayarlayın).
 - `debug_*` yöntemleri ve `eth_signTransaction` kullanılamaz.
 - `eth_subscribe` bir WebSocket bağlantısı gerektirir. HTTP üzerinden `-32601 notifications not supported` döndürür. Bkz. [WebSocket Olayları](/api-reference/websocket-events).
 - Genel uç noktalarda eski yüksekliklerdeki durum budanmıştır (pruned); bu nedenle uzak bir geçmiş bloğa karşı `eth_call`, durum sürümü hatasıyla başarısız olabilir.
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - Zincir kimliği onaltılık bir dize olarak döndürülür. Cüzdan yapılandırması için ondalığa dönüştürün — `0x2649` = **9801** (ana ağ), `0x2648` = **9800** (test ağı).
 - Gaz fiyatlandırması EIP-1559 modelini izler. Baz ücret ve öncelik ücreti tahmini için `eth_feeHistory` kullanın.
 - Kabul edilen blok etiketleri: `"latest"`, `"earliest"`, `"pending"` veya onaltılık bir blok numarası.
-- Filtre sınırlamaları: `eth_getLogs`, sorgu başına `filter-cap` sonuçla sınırlıdır (varsayılan 10.000) ve genel uç noktalar 10.000 bloktan geniş aralıkları reddeder. Büyük veri kümeleri için daha dar blok aralıkları kullanın.
+- Filtre sınırlamaları: `eth_getLogs`, sorgu başına `logs-cap` sonuçla sınırlıdır (varsayılan 10.000) ve genel uç noktalar 10.000 bloktan geniş aralıkları reddeder. Büyük veri kümeleri için daha dar blok aralıkları kullanın.
 
 :::

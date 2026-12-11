@@ -40,7 +40,7 @@ QoreX saklamasızdır: QoreChain Association kaybolan bir cüzdanı kurtaramaz, 
 - **Param (uygulama).** Birikim hedefleri, bir para takvimi, kendinizin onayladığı ödeme hatırlatıcıları, harcama bölüşme, aylık özet, izlenen cüzdanlar ve uyarılar; hepsi telefonda saklanır. Bkz. [Param](/qorex/my-money).
 - **Geliştirici modu.** 17 araç ekleyen bir anahtar (varsayılan olarak kapalı): denetçiler, bir işlem simülatörü, sözleşme ve dağıtım incelemesi, rollup profilleri, çevrimdışı ve multisig imzalama ve yapay zeka ajanlarının sizin onayladığınız işlemler önerdiği bir yer. İçindeki hiçbir şey bir imzalama kuralını değiştirmez. Bkz. [Geliştirici modu](/qorex/developer-mode).
 - **Yalnızca testnet ağ özellikleri.** IBC üzerinden başka bir zincire gönderme, QoreChain Bridge ekranı ve QoreChain üzerinde Solana yalnızca testnet'te vardır. Bkz. [Testnet özellikleri](/qorex/testnet-features).
-- **Küçük ayak izi.** Eklenti tarayıcıdan tek bir API izni, `storage`, ister ve hiçbir analitik veya izleme kodu içermez. Anlık bildirim sunucuya yalnızca herkese açık adreslerinizi söyler ve bildirim yalnızca "QOR received" der.
+- **Küçük ayak izi.** Eklenti `storage` iznini, ayrıca (Chrome ve Firefox'ta) isteğe bağlı AI ajanları aracı için `nativeMessaging` iznini ister ve hiçbir analitik veya izleme kodu içermez. Anlık bildirim sunucuya yalnızca herkese açık adreslerinizi söyler ve bildirim yalnızca "QOR received" der.
 
 ## Nasıl kullanılır {#how-to-use}
 
@@ -255,7 +255,7 @@ Günlük kullanım için (aksi belirtilmedikçe uygulama ve eklenti, mainnet ve 
 - Her mesajı, ücreti, harcama limitlerini ve son kullanma süresini gösteren ve QoreX'in görüntüleyemediği şeyleri reddeden onay ekranları; dApp'ler için **`signAndBroadcast`**; İptal özellikli **Bağlı siteler** (eklenti); **EVM erişim penceresi** - bkz. [Güvenlik ve Kurtarma](/qorex/security-and-recovery) ve [Tarayıcı Eklentisi](/qorex/browser-extension).
 - Düzeltmeler: fonlanmış bir hesap "Hesaplarınız" listesinden anlık olarak kaybolabiliyordu (1.0.9); Android donanım Geri tuşu artık bir ekran geri gidiyor (1.1.1); kurtarma ifadesi Android 14 ve sonrasında erişilebilirlik hizmeti olmayan hizmetlerden gizleniyor (1.1.6).
 
-QoreX, 7 Haziran 2026'dan beri canlı olan ve 26 Kasım 2026'dan beri zincir **v3.2.9** sürümünü çalıştıran (v3.2.8, 18 Kasım 2026'dan; v3.2.7, 12 Kasım 2026'dan; v3.2.6, 4 Kasım 2026'dan; v3.2.5, 29 Ekim 2026'dan; v3.2.4, 23 Ekim 2026'dan) mainnet `qorechain-vladi` üzerinde çalışır. İmza biçimi, adresler, ondalık basamaklar ve memolar v3.2.8'e kadarki yükseltmelerde değişmedi. QoreX 1.2.4 / 0.4.3, v3.2.8 kuralları (EVM penceresi kapsamı, gas sınırları ve ağın gas fiyatı) için işleme ekledi, bu yüzden QoreX'i güncel tutun.
+QoreX, 9 Aralık 2026'dan beri zincir **v3.2.10** sürümünü çalıştıran (v3.2.9, 26 Kasım 2026'dan; v3.2.8, 18 Kasım 2026'dan; v3.2.7, 12 Kasım 2026'dan; v3.2.6, 4 Kasım 2026'dan; v3.2.5, 29 Ekim 2026'dan; v3.2.4, 23 Ekim 2026'dan) mainnet `qorechain-vladi` (ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) üzerinde çalışır. İmza biçimi, adresler, ondalık basamaklar ve memolar v3.2.8'e kadarki yükseltmelerde değişmedi. QoreX 1.2.4 / 0.4.3, v3.2.8 kuralları (EVM penceresi kapsamı, gas sınırları ve ağın gas fiyatı) için işleme ekledi, bu yüzden QoreX'i güncel tutun.
 
 ## Geliştiriciler için {#developers}
 

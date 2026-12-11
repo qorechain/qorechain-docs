@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-라이브 메인넷에 브로드캐스트하려면 `--chain-id qorechain-vladi`를, 테스트넷에는 `--chain-id qorechain-diana`를 설정하세요. 두 네트워크 모두 v3.2 라인을 실행합니다. 메인넷 노드 릴리스는 **v3.2.9**(2026년 11월 26일 거버넌스 제안 18에 의해 높이 4,420,000에서 적용됨. v3.2.8은 2026년 11월 18일 높이 4,273,000에서, v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용됨), 테스트넷은 **v3.2.10**(2026년 11월 24일 높이 10,654,800에서 적용됨. 그에 앞서 v3.2.9가 2026년 11월 20일 높이 10,424,000에서, v3.2.8이 2026년 11월 12일 높이 9,929,500에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.4가 10월 19일 높이 8,337,253에서 적용됨)입니다. 현재 릴리스는 [download.qore.host](https://download.qore.host)의 `latest.json`에서 확인하세요. `--chain-id`를 생략하면 클라이언트는 로컬 클라이언트 설정의 `chain-id`를 사용합니다.
+라이브 메인넷에 브로드캐스트하려면 `--chain-id qorechain-vladi`를, 테스트넷에는 `--chain-id qorechain-diana`를 설정하세요. 네트워크는 다음 릴리스를 실행합니다. 메인넷 노드 릴리스는 **v3.2.10**(2026년 12월 9일 긴급 거버넌스 제안 21에 의해 높이 4,653,500에서 적용됨. v3.2.9는 2026년 11월 26일 높이 4,420,000에서, v3.2.8은 2026년 11월 18일 높이 4,273,000에서, v3.2.7은 2026년 11월 12일 높이 4,164,600에서, v3.2.6은 2026년 11월 4일 높이 4,020,000에서, v3.2.5는 2026년 10월 29일 높이 3,906,833에서, v3.2.4는 2026년 10월 23일 높이 3,742,566에서, v3.2.3은 2026년 10월 20일 높이 3,662,051에서 적용됨), 테스트넷은 **v3.3.0**(2026년 12월 8일 높이 11,529,500에서 적용됨. 그에 앞서 v3.2.10이 2026년 11월 24일 높이 10,654,800에서, v3.2.9가 2026년 11월 20일 높이 10,424,000에서, v3.2.8이 2026년 11월 12일 높이 9,929,500에서, v3.2.7이 11월 6일 높이 9,594,600에서, v3.2.6이 10월 27일 높이 8,970,638에서, v3.2.5가 10월 26일 높이 8,890,800에서, v3.2.4가 10월 19일 높이 8,337,253에서 적용됨)입니다. 현재 릴리스는 [download.qore.host](https://download.qore.host)의 `latest.json`에서 확인하세요. `--chain-id`를 생략하면 클라이언트는 로컬 클라이언트 설정의 `chain-id`를 사용합니다.
 
 이 페이지의 명령어와 플래그는 v3.2.3 릴리스 바이너리에 v3.2.4 추가분을 더해 확인했습니다. v3.2.4부터만 존재하는 항목(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터)에는 그렇게 표시합니다. v3.2.6 소스는 새로운 `tx` 명령어를 추가하지 않습니다. 대신 테스트넷의 상태(테스트 토큰, 활성화된 추상 계정 모듈, 열린 QoreChain Native 인스턴스화)를 바꾸며, 아래 섹션에서 관련이 있는 곳에 언급합니다.
 :::
@@ -55,13 +55,13 @@ qorechaind tx <module> <command> [args] [flags]
 
 `hybrid_signature_mode`는 두 네트워크 모두에서 `required`입니다(`qorechaind query pqc hybrid-mode`). 모든 Cosmos 경로 트랜잭션은 secp256k1 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 하며, 일반적인 `tx bank send ... -y`는 거부됩니다(코드스페이스 `pqc`, 코드 20). 메인넷 v3.2.3 이후의 유일한 예외는 다음과 같습니다:
 
-- 아직 키가 없는 계정의 **첫 번째** PQC 키 등록(`register-key` 또는 `register-key-v2`). 새 계정이 부트스트랩할 수 있도록 하기 위한 것입니다.
+- 아직 키가 없는 계정의 **첫 번째** PQC 키 등록(`register-key-v2`. 레거시 `register-key`는 테스트넷에서 거부됨). 새 계정이 부트스트랩할 수 있도록 하기 위한 것입니다.
 - 사용 가능한 키가 없는 계정 레코드를 `register-key-v2`로 복구하는 경우
 - 등록된 PQC 키가 없는 계정의 `tx slashing unjail`
 
 이미 PQC 키가 있는 계정은 `register-key-v2`와 `migrate-key`를 **포함한** 모든 것에 하이브리드 서명을 해야 합니다(클래식 전용 시도는 코드 234로 거부됩니다). 키가 없는 계정은 하이브리드 서명도 첨부할 수 없습니다. 검증할 대상이 없으므로 먼저 등록합니다.
 
-따라서 첫 등록(키가 없는 계정의 `pqc register-key` / `pqc register-key-v2`)을 제외한 이 페이지의 모든 명령어는 두 단계로 실행합니다. 먼저 `--generate-only`로 트랜잭션을 만들고, 그다음 `tx pqc cosign`으로 서명하고 브로드캐스트합니다. `pqc rotate-key`는 자체적으로 공동 서명과 브로드캐스트를 수행하며, `pqc gen-key`와 `pqc recover-key`는 로컬에 키 파일만 생성합니다:
+따라서 첫 등록(키가 없는 계정의 `pqc register-key-v2` 또는 레거시 `pqc register-key`)을 제외한 이 페이지의 모든 명령어는 두 단계로 실행합니다. 먼저 `--generate-only`로 트랜잭션을 만들고, 그다음 `tx pqc cosign`으로 서명하고 브로드캐스트합니다. `pqc rotate-key`는 자체적으로 공동 서명과 브로드캐스트를 수행하며, `pqc gen-key`와 `pqc recover-key`는 로컬에 키 파일만 생성합니다:
 
 ```bash
 qorechaind tx bank send mykey qor1recipient... 1000000uqor \
@@ -233,10 +233,10 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-계정에 PQC 공개 키를 등록합니다(레거시 명령어: 알고리즘은 Dilithium-5). 첫 등록은 클래식 키만으로 서명하며, 이것이 부트스트랩 예외입니다. 이미 키가 있는 계정은 하이브리드 서명을 해야 합니다(`--generate-only` 후 `tx pqc cosign`).
+계정에 PQC 공개 키를 등록합니다(레거시 명령어: 알고리즘은 Dilithium-5). 레거시 명령어는 소유 증명을 담을 수 없으므로 테스트넷은 첫 등록에 이 명령어를 거부합니다(`pqc` 코드 231, 수수료 없음). 두 네트워크 모두에서 아래의 `register-key-v2`를 사용하세요. 첫 등록은 클래식 키만으로 서명하며, 이것이 부트스트랩 예외입니다. 이미 키가 있는 계정은 하이브리드 서명을 해야 합니다(`--generate-only` 후 `tx pqc cosign`).
 
 ```bash
-qorechaind tx pqc register-key <pubkey_hex> <key_type> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
+qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
 `key_type`은 `hybrid`(권장) 또는 `pqc_only`입니다. `classical_only`는 거부됩니다(코드 230). 포스트 양자 키를 등록하지 않으므로 계정이 다시는 서명할 수 없게 되기 때문입니다. 2,592바이트 공개 키 때문에 등록은 전송보다 비용이 많이 들며, 그래서 더 큰 가스 한도가 필요합니다.
@@ -252,9 +252,9 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
   --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
-`algorithm`은 `dilithium5`(또는 `1`) 또는 `mlkem1024`(또는 `2`)이고, `key_type`은 `hybrid` 또는 `pqc_only`입니다.
+`algorithm`은 `dilithium5`(또는 `1`)입니다. `mlkem1024`는 서명할 수 없으므로 체인은 이를 계정 키로 거부합니다(코드 10). ML-KEM 암호화 키는 `tx pqc register-kem-key`로 게시하세요. `key_type`은 `hybrid` 또는 `pqc_only`입니다.
 
-**소유 증명(선택 사항).** `--pqc-key <name>`(`gen-key` 또는 `recover-key`로 만든 키)을 지정하면 명령어가 소유 증명을 첨부합니다. 이는 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 대한 새 키 자신의 서명입니다. 체인은 증명이 있으면 이를 검증하고, 검증에 실패하면 등록을 거부합니다(코드 231). 증명 없는 등록도 여전히 허용됩니다. 증명에는 체인, 알고리즘, 계정, 키가 명시되어 있으므로 다른 계정이나 네트워크에 대해서는 아무것도 증명하지 못합니다. 트랜잭션에 4,627바이트 서명이 하나 추가되므로 가스 한도를 `600000`으로 유지하세요. 증명은 메시지의 `proof_of_possession` 필드로 전달됩니다. TypeScript SDK 0.9.0은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 자동으로 증명을 첨부합니다. 이전 SDK 릴리스와 `@qorechain/wallet-adapter`는 첨부하지 않으므로, 이를 통한 등록에는 증명이 포함되지 않습니다(여전히 허용됨).
+**소유 증명.** `--pqc-key <name>`(`gen-key` 또는 `recover-key`로 만든 키)을 지정하면 명령어가 소유 증명을 첨부합니다. 이는 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 대한 새 키 자신의 서명입니다. 체인은 증명이 있으면 이를 검증하고, 검증에 실패하면 등록을 거부합니다(코드 231). 메인넷에서는 증명 없는 등록이 허용되지만, 테스트넷은 증명이 없는 첫 등록을 거부합니다(코드 231, 수수료 없음). 이미 등록된 계정은 아무것도 할 필요가 없습니다. 증명에는 체인, 알고리즘, 계정, 키가 명시되어 있으므로 다른 계정이나 네트워크에 대해서는 아무것도 증명하지 못합니다. 트랜잭션에 4,627바이트 서명이 하나 추가되므로 가스 한도를 `600000`으로 유지하세요. 증명은 메시지의 `proof_of_possession` 필드로 전달됩니다. TypeScript SDK 0.9.0은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 자동으로 증명을 첨부합니다. 이전 SDK 릴리스와 `@qorechain/wallet-adapter`는 첨부하지 않으므로, 이를 통한 등록에는 증명이 포함되지 않습니다(직접 추가하지 않는 한).
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex
@@ -348,6 +348,8 @@ qorechaind tx pqc cosign w.json --from mykey --pqc-key mypqc --chain-id qorechai
 | `--native-only`     | 일반 QOR 전송만 허용: calldata 없음, 컨트랙트 생성 없음, 코드를 가진 수신자 없음, EIP-7702 승인 없음                       |
 | `--allowed-targets` | 지정한 수신자(콤마로 구분한 `0x` 주소)만 허용하며, 컨트랙트 생성은 거부됨                                                  |
 
+v3.2.8부터 `--validators`, `--staking-validators`, `--ibc-receivers`도 있습니다. [EVM 윈도우 레퍼런스](/developer-guide/evm-window-reference)를 참조하세요.
+
 ```bash
 qorechaind tx pqc open-evm-window 7200 20 1000qor --native-only --from mykey \
   --gas 400000 --fees 40000uqor --chain-id qorechain-vladi --generate-only > w.json
@@ -399,7 +401,7 @@ v3.2.3부터 노드가 누적할 수 있는 보상은 **월 단위**로 제한�
 
 ## bridge
 
-브리지는 프로덕션 단계가 아닙니다. 두 네트워크 모두에서 구성된 모든 체인이 `pending` 상태이며 등록된 브리지 검증인이 없습니다(`query bridge chains`, `query bridge validators`).
+브리지는 프로덕션 단계가 아닙니다. 두 네트워크 모두에서 구성된 모든 체인이 `pending` 상태이며, 메인넷에는 브리지 검증인이 없고 테스트넷에는 3명이 있습니다(`query bridge chains`, `query bridge validators`).
 
 ### withdraw
 
@@ -417,7 +419,7 @@ qorechaind tx bridge deposit <source_chain> <source_tx_hash> <asset> <amount> [f
 
 ### register-validator / attest
 
-브리지 검증인 메시지입니다. `register-validator <pqc_pubkey_hex> <supported_chains_csv>`는 검증인을 증명(attestation) 임무에 등록하고, `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]`는 증명을 제출합니다. 두 네트워크 모두 등록된 브리지 검증인이 없습니다. v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) 브리지 검증인 등록에 소유 증명과 다른 어떤 브리지 검증인도 사용하지 않는 키도 필요합니다.
+브리지 검증인 메시지입니다. `register-validator <pqc_pubkey_hex> <supported_chains_csv>`는 검증인을 증명(attestation) 임무에 등록하고, `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]`는 증명을 제출합니다. 메인넷에는 브리지 검증인이 없고, 테스트넷에는 3명이 있습니다(2026년 12월 11일). v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) 브리지 검증인 등록에 소유 증명과 다른 어떤 브리지 검증인도 사용하지 않는 키도 필요합니다.
 
 ### update-chain-config / set-verifier-bootstrap / update-circuit-breaker-limits
 
@@ -439,13 +441,13 @@ qorechaind tx bridge update-circuit-breaker-limits <chain_id> <max_single_transf
 qorechaind tx ibc-transfer transfer transfer <channel> <receiver> <amount> [flags]
 ```
 
-첫 번째 `transfer`는 하위 명령어이고 두 번째는 소스 포트입니다. 이 글을 쓰는 시점에 메인넷에는 열려 있는 IBC 채널이 없습니다. 테스트넷에는 열려 있는 transfer 채널이 하나(`channel-0`) 있으며, 2026년 10월 27일에 `query ibc channel channels`로 확인했습니다.
+첫 번째 `transfer`는 하위 명령어이고 두 번째는 소스 포트입니다. 이 글을 쓰는 시점에 메인넷에는 열려 있는 IBC 채널이 없습니다. 테스트넷에는 열려 있는 transfer 채널이 10개(`channel-0`부터 `channel-9`까지) 있으며, 2026년 12월 11일에 `query ibc channel channels`로 확인했습니다.
 
 ---
 
 ## amm
 
-네이티브 AMM 메시지입니다. 이 글을 쓰는 시점에 두 네트워크 모두 풀이 존재하지 않으므로, 이 명령어들은 아직 작용할 대상이 없습니다.
+네이티브 AMM 메시지입니다. 메인넷에는 풀이 없으므로 그곳에서는 이 명령어들이 작용할 대상이 없습니다. 테스트넷에는 풀이 있습니다(2026년 12월 11일 기준 7개).
 
 ```bash
 qorechaind tx amm create-pool <pool_type> <deposit_a> <deposit_b> [flags]     # pool_type: constant_product | stable_swap; deposits as coins, e.g. 1000000uqor
@@ -457,7 +459,7 @@ qorechaind tx amm swap-exact-out <pool_id> <denom_in> <token_out> <max_in> [flag
 
 v3.2.2부터 스왑은 풀의 두 디놈을 모두 명시해야 하고, `max_swap_impact_bps`가 강제되며, 프로토콜 수수료는 소각 모듈을 통해 처리됩니다.
 
-테스트넷에서는 풀이 `uqor`와 세 가지 Fest 테스트 토큰 중 하나를 짝지을 수 있습니다(가치 없음, 테스트넷 전용). 예치금과 스왑 금액에는 대소문자를 구분하는 뱅크 디놈 `erc20:<EIP-55 0x address>`를 사용하며, 예를 들면 `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json`입니다(이후 `tx pqc cosign`). EVM 쪽에 있는 토큰은 먼저 `MsgConvertERC20`으로 뱅크 코인으로 변환해야 하며, 이 메시지의 발신자는 `qor1` 주소입니다. 노드 릴리스 v3.2.6의 CLI 명령어 `qorechaind tx erc20 convert-erc20`는 발신자를 `0x` 주소로 기록하여 체인이 이를 거부하므로(`decoding bech32 failed`), 해당 메시지는 `qor1` 발신자로 직접 구성하십시오. 자세한 내용: [테스트넷 Fest 테스트 토큰](/developer-guide/evm-development#fest-tokens). 풀을 만들 때는 예치금에 더해 풀 생성 수수료가 듭니다(`query amm params`의 `pool_creation_fee`).
+테스트넷에서는 풀이 `uqor`와 세 가지 Fest 테스트 토큰 중 하나를 짝지을 수 있습니다(가치 없음, 테스트넷 전용). 예치금과 스왑 금액에는 대소문자를 구분하는 뱅크 디놈 `erc20:<EIP-55 0x address>`를 사용하며, 예를 들면 `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json`입니다(이후 `tx pqc cosign`). EVM 쪽에 있는 토큰은 먼저 `MsgConvertERC20`으로 뱅크 코인으로 변환해야 하며, 이 메시지의 발신자는 `qor1` 주소입니다. `qorechaind tx erc20 convert-erc20`는 발신자를 그 형식으로 기록합니다(v3.2.7 이전 릴리스는 `0x`를 기록했으며 체인이 이를 거부했습니다).
 
 ---
 
@@ -502,8 +504,9 @@ qorechaind tx stakingtier claim [flags]
 ## rdk
 
 ```bash
-qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [flags]
-qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [flags]
+qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [--sequencing based] [--execution-vm qledger-v1] [--privacy encapsulated] [--verification-key-file <file>] [flags]
+qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [--inbox-end <n>] [flags]
+qorechaind tx rdk post-data <rollup_id> <data-hex | @file> [flags]
 qorechaind tx rdk challenge-batch <rollup_id> <batch_index> --proof <hex> [flags]
 qorechaind tx rdk pause-rollup <rollup_id> <reason> [flags]
 qorechaind tx rdk resume-rollup <rollup_id> [flags]
@@ -511,11 +514,11 @@ qorechaind tx rdk stop-rollup <rollup_id> [flags]
 qorechaind tx rdk execute-withdrawal <rollup_id> <batch_index> <withdrawal_index> <recipient> <denom> <amount> --proof <hex,hex,...> [flags]
 ```
 
-`profile`은 `defi`, `gaming`, `nft`, `enterprise` 또는 `custom`이며, `stake_amount`는 uqor 단위입니다(현재 최소값은 `query rdk config`에 있습니다). 프로필 프리셋이 정산, 시퀀서, DA 및 가스 모델을 제공하며, 명령줄에서는 VM만 재정의할 수 있습니다. `finalize-batch` 명령어는 없습니다.
+`profile`은 `defi`, `gaming`, `nft`, `enterprise` 또는 `custom`이며, `stake_amount`는 uqor 단위입니다(현재 최소값은 `query rdk config`에 있습니다). 프로필 프리셋이 정산, 시퀀서, DA 및 가스 모델을 제공하며, `--vm`, `--sequencing`, `--execution-vm`, `--privacy`, `--verification-key-file`은 프리셋을 변경합니다. v3.2.8부터 새 옵티미스틱 롤업에는 `--sequencing based --execution-vm qledger-v1`이 필요합니다. `finalize-batch` 명령어는 없습니다.
 
-데이터 가용성이 `native`(또는 `both`)인 롤업에서는 `--data-hash`를 비워 두십시오. 어떤 트랜잭션도 데이터 가용성 블롭을 게시하지 않으며, 체인은 그런 롤업에 대해 데이터 해시를 주장하는 배치를 거부합니다(이 글을 쓰는 시점의 메인넷 릴리스인 노드 릴리스 v3.2.4의 동작입니다). 옵티미스틱 롤업의 경우 `@qorechain/rdk` 클라이언트(0.8.0)가 배치의 상태 루트를 체인의 표준 전환 루트(RDK의 `batchTransitionRoot`)로 설정합니다. [롤업](/rollups/overview)을 참조하십시오.
+v3.2.8부터 데이터는 `tx rdk post-data`로 게시합니다. based 롤업의 경우 `submit-batch`는 `--inbox-end`를 받으며, `--data-hash`는 인박스 범위 해시입니다(`query rdk inbox`). 옵티미스틱 롤업의 경우 `@qorechain/rdk` 클라이언트(0.8.0)가 배치의 상태 루트를 체인의 표준 전환 루트(RDK의 `batchTransitionRoot`)로 설정합니다. [롤업](/rollups/overview)을 참조하십시오.
 
-`--anchor-signature`는 **v2 앵커 서명 바이트**에 대한 롤업 생성자의 ML-DSA 서명이며, 이를 지정하면 배치가 멀티레이어 모듈에도 앵커링됩니다. 서명할 정확한 바이트는 `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`로 출력하세요. 값은 `submit-batch` 플래그와 일치해야 합니다. v3.2.3부터 모듈은 **롤업별 에스크로 원장**을 유지합니다. 출금은 해당 롤업의 원장이 보유한 금액에서만 지급되며, 디놈, 양수 금액, 증명 깊이, 형제 노드 크기가 검사됩니다. 롤업을 중지하면 원장에 남은 금액만 환불되고, 중지된 롤업은 더 이상 출금을 지급하지 않습니다. 이 글을 쓰는 시점에 두 네트워크 모두 롤업이 존재하지 않습니다.
+`--anchor-signature`는 **v2 앵커 서명 바이트**에 대한 롤업 생성자의 ML-DSA 서명이며, 이를 지정하면 배치가 멀티레이어 모듈에도 앵커링됩니다. 서명할 정확한 바이트는 `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`로 출력하세요. 값은 `submit-batch` 플래그와 일치해야 합니다. v3.2.3부터 모듈은 **롤업별 에스크로 원장**을 유지합니다. 출금은 해당 롤업의 원장이 보유한 금액에서만 지급되며, 디놈, 양수 금액, 증명 깊이, 형제 노드 크기가 검사됩니다. 롤업을 중지하면 원장에 남은 금액만 환불되고, 중지된 롤업은 더 이상 출금을 지급하지 않습니다. 메인넷에는 롤업이 없고, 테스트넷에는 2026년 12월 11일 기준 30개가 있었습니다.
 
 ---
 

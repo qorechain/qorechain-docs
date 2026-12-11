@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-1 つ目の回答では `code_id` があなたのもので `admin` が空であること、2 つ目の回答ではあなたの `cosmwasm:qor1...` のターゲットと、そのピン (`code_id`、`history_len` が `"1"`) が表示されます。2026 年 11 月 22 日には、リストに 4 つのターゲットがありました(その後変わっています。2026 年 11 月 29 日には `cosmwasm:` のエントリが 5 件と `svm:` のエントリが 1 件ありました。そのため、ライブで読み取ってください)。11 月 22 日時点の 4 番目は `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8` の `qday-receipts` で、コード 865 に固定されていました。
+1 つ目の回答では `code_id` があなたのもので `admin` が空であること、2 つ目の回答ではあなたの `cosmwasm:qor1...` のターゲットと、そのピン (`code_id`、`history_len` が `"1"`) が表示されます。2026 年 11 月 22 日には、リストに 4 つのターゲットがありました(その後変わっています。2026 年 12 月 11 日には `cosmwasm:` のエントリが 8 件と `svm:` のエントリが 1 件ありました。そのため、ライブで読み取ってください)。11 月 22 日時点の 4 番目は `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8` の `qday-receipts` で、コード 865 に固定されていました。
 
 ## ステップ 8: EVM コントラクトから呼び出す {#call}
 

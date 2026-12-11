@@ -34,9 +34,9 @@ muaf mesaj kümesi dışında, imzasız bir işlem reddedilir.
 | Kuantum sonrası | ML-DSA-87, algoritma kimliği `1` | açık anahtar 2592 bayt, imza 4627 bayt |
 
 Hibrit işlemler doğrulanmadan önce ML-DSA-87 açık anahtarı hesap için
-`MsgRegisterPQCKeyV2` ile kaydedilmelidir (bkz. [Kayıt](#registration)). Bir
-işlem bunun yerine açık anahtarı uzantıya (alan 3) gömerek ilk kullanımda
-kaydedebilir.
+`MsgRegisterPQCKeyV2` ile kaydedilmelidir (bkz. [Kayıt](#registration)). Açık
+anahtarı uzantıya (alan 3) gömmek onu kaydetmez. Zincir bir anahtarı ilk
+kullanımda kaydetmez.
 
 ## Uzantı {#extension}
 
@@ -70,10 +70,10 @@ Bir ağ, belirli bir yükseklikte tam olarak tek bir biçimi doğrular. Her iki
 herkese açık ağ da `v3.1.98` / `v3.2.0` yükseltmelerinden itibaren `v2`'yi
 doğrular (mainnet: `v3.2.0`, yükseklik 2,981,742); başka herhangi bir ağ `v2`'yi
 genesis'ten itibaren doğrular. `v1` yalnızca bu yüksekliklerden önce yapılmış
-imzaları yeniden üretmek için gereklidir. Bir istemci, hangi biçimi
-doğruladığını bir düğüme
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}` adresini okuyarak
-sorabilir.
+imzaları yeniden üretmek için gereklidir. Bir istemci önce
+`/qorechain/pqc/v1/protocol_features` adresindeki `pqc-sign-bytes-v2` protokol
+özelliğini okur. Yalnızca bu rota okunamadığında `v3.2.0` ve `v3.1.98` için
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` adresine geri döner.
 
 ML-DSA-87 imzası `ML-DSA.Sign(sk, signBytes, ctx = "")` işlemidir. Ağ hem
 deterministik hem de hedged (rastgeleleştirilmiş) varyantı kabul eder; QoreSign

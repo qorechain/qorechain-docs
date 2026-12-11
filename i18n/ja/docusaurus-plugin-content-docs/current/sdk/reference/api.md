@@ -48,8 +48,7 @@ pnpm --filter @qorechain/sdk docs:api
   `abstractaccount`（`permissionSchema`）を含む全モジュールの型付きクエリ
   クライアント、および`multilayer`の`Anchor`/`Anchors`ステートアンカー
   クエリ。公開エンドポイントでは、型付きRESTヘルパーの一部が、ゲートウェイが
-  提供していないルートを呼び出します。`getAiStats`、`getFeeEstimate`、
-  `getXqorePosition`、`getInflationRate`、`getReputation`。
+  提供していないルートを呼び出します。`getFeeEstimate` と `getReputation`。
   `getBurnStats`、`getAllBalances`、`getBridgeChains`、`getPermissionSchema`、
   および（0.9.0 以降。0.9.0 で複数形の`accounts`パスが、提供されている
   単数形の`/qorechain/pqc/v1/account/{address}`に修正されました）
@@ -133,9 +132,9 @@ pnpm --filter @qorechain/sdk docs:api
 
 | 言語 | 生成ドキュメント | インストール |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — 公開APIにdocstringを完備 | `pip install qorechain-sdk`（バージョン`0.14.0`、インポート名は`qorsdk`） |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go)（godoc） | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0`（タグ `packages/go/v0.14.0`） |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk)（rustdoc） | `cargo add qorechain-sdk`（0.14.0、インポート名は`qorechain`） |
-| Java | Maven Central のjavadoc | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — 公開APIにdocstringを完備 | `pip install qorechain-sdk`（バージョン`0.15.0`、インポート名は`qorsdk`） |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go)（godoc） | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1`（タグ `packages/go/v0.15.1`） |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk)（rustdoc） | `cargo add qorechain-sdk`（0.15.0、インポート名は`qorechain`） |
+| Java | Maven Central のjavadoc | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 各パッケージは同一のサーフェス（ネットワークプリセット、denom／アドレスユーティリティ、HD導出 — 統合ethネイティブアカウントを含む — PQCプリミティブとハイブリッド署名、型付きメッセージとクエリ、オーセンティケータレーン、REST + `qor_` JSON-RPC読み取りクライアント）を提供し、各言語ネイティブのドキュメントツールでレンダリングされるようソース内にインラインで文書化されています。TypeScriptのウォレットビルダー（`buildPhantom*` / `buildMetaMask*`）とブラウザウォレットアダプタはTypeScript専用です。

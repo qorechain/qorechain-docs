@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # نظرة عامة على البنية
 
-QoreChain هي عقدة بلوكتشين معيارية مكوّنة من ثلاث عمليات أساسية — عقدة السلسلة، والملحق الجانبي للذكاء الاصطناعي (AI sidecar)، ومُفهرس الكتل (block indexer) — مدعومة بقاعدة بيانات Postgres ومراقَبة عبر Prometheus وGrafana. الشبكة الرئيسية (`qorechain-vladi`، معرّف سلسلة EVM **9801**) نشطة منذ 7 يونيو 2026 على الإصدار **v3.2.9** (طُبّق عند الارتفاع 4,420,000 في 26 نوفمبر 2026؛ وكان v3.2.8 قد طُبّق عند الارتفاع 4,273,000 في 18 نوفمبر)، إلى جانب شبكة اختبار موازية (`qorechain-diana`، معرّف سلسلة EVM **9800**، وهي على v3.2.10 منذ 24 نوفمبر 2026، بعد v3.2.9 منذ 20 نوفمبر، أي بإصدار واحد قبل الشبكة الرئيسية). السلسلة مبنية على Cosmos SDK v0.53. يوضّح المخطط التالي التخطيط العام لمكوّنات النظام.
+QoreChain هي عقدة بلوكتشين معيارية مكوّنة من ثلاث عمليات أساسية — عقدة السلسلة، والملحق الجانبي للذكاء الاصطناعي (AI sidecar)، ومُفهرس الكتل (block indexer) — مدعومة بقاعدة بيانات Postgres ومراقَبة عبر Prometheus وGrafana. الشبكة الرئيسية (`qorechain-vladi`، معرّف سلسلة EVM **9801**)، التي أُطلقت أول مرة في 7 يونيو 2026 وأول كتلة في السلسلة الحالية في 29 يونيو 2026، تشغّل الإصدار **v3.2.10** (طُبّق عند الارتفاع 4,653,500 في 9 ديسمبر 2026)، إلى جانب شبكة اختبار موازية (`qorechain-diana`، معرّف سلسلة EVM **9800**، وهي على v3.3.0 منذ 8 ديسمبر 2026). السلسلة مبنية على Cosmos SDK v0.53. يوضّح المخطط التالي التخطيط العام لمكوّنات النظام.
 
 تلخّص دورة حياة المعاملة أدناه كيفية مرور معاملة مُرسَلة عبر العقدة — بدءًا من سلسلة مُزخرِفات AnteHandler (فحوصات الأمان والرسوم) وصولًا إلى تنفيذ الآلة الافتراضية (VM) والتسوية على السلسلة:
 
@@ -47,7 +47,7 @@ flowchart LR
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
 │  │  ┌──────┐   ┌───────┐   ┌───────────┐                    │           │
 │  │  │x/burn│   │x/xqore│   │x/inflation│                    │           │
-│  │  │12 src│   │lock/  │   │capped     │                    │           │
+│  │  │14 src│   │lock/  │   │capped     │                    │           │
 │  │  │37/30/│   │unlock │   │emission   │                    │           │
 │  │  │20/10/│   │PvP    │   │emission   │                    │           │
 │  │  │3     │   │       │   │590M cap   │                    │           │
@@ -60,8 +60,8 @@ flowchart LR
 │  │  │37 QCB    │  │BTC re-   │  │ account   │  │abstract. │ │           │
 │  │  │configs   │  │staking   │  │session key│  │multi-tok │ │           │
 │  │  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────┘ │           │
-│  │  QCB Bridge     Babylon IBC   ERC-4337-like   ibc/USDC    │           │
-│  │  PQC-signed     BTC finality  social recov.   ibc/ATOM    │           │
+│  │  QCB Bridge     Babylon IBC   ERC-4337-like   QOR only    │           │
+│  │  PQC-signed     BTC finality  social recov.   accepted    │           │
 │  │  36 ext chains  checkpoint    spending rules  fee convert  │           │
 │  │  ┌──────────┐                                              │           │
 │  │  │x/fair    │  Lane config (not enforced): PQC|MEV|AI|... │           │
@@ -162,13 +162,13 @@ flowchart LR
 
 **الآلات الافتراضية**
 
-* `x/vm` — توجيه الآلات الافتراضية وإدارة دورة حياتها
+* `x/vm` — وحدة EVM (من إطار عمل EVM)
 * `x/svm` — بيئة تشغيل SVM: نشر/تنفيذ BPF، تحصيل الإيجار، واجهة RPC متوافقة مع Solana
 * `x/crossvm` — التواصل بين الآلات الافتراضية عبر precompile الجسر (من EVM) و`MsgCrossVMCall`؛ ليست كل الاتجاهات موجودة، ولا يمكن اليوم إجراء أي استدعاء بين الآلات الافتراضية على الشبكة الرئيسية (انظر [من يستطيع استدعاء ماذا](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **اقتصاديات الرمز والسيولة**
 
-* `x/burn` — 12 مصدر حرق (burn) (13 اعتبارًا من v3.2.4)، توزيع رسوم EndBlocker (تقسيم 37/30/20/10/3)
+* `x/burn` — 14 مصدر حرق (burn)، توزيع رسوم EndBlocker (تقسيم 37/30/20/10/3)
 * `x/xqore` — تصميم تكديس (staking) معزَّز بالحوكمة: قفل/فك قفل، عقوبات خروج متدرّجة، إعادة موازنة PvP (محاسبة فقط؛ معاملات القفل وفك القفل غير مربوطة بعد على الشبكات الحيّة)
 * `x/inflation` — إصدار محدود السقف: يُسَكّ مبلغ ثابت في كل حقبة (epoch) حتى بلوغ سقف تراكمي صارم (590,000,000 QOR)
 * `x/amm` — سيولة على السلسلة / صانع سوق آلي (AMM)
@@ -183,8 +183,13 @@ flowchart LR
 
 * `x/abstractaccount` — حسابات ذكية: توقيع متعدد (multisig)، استعادة اجتماعية، مفاتيح جلسة، قواعد إنفاق (معطّلة على الشبكة الرئيسية، `enabled = false`؛ ومفعَّلة على شبكة الاختبار)
 * `x/fairblock` — حماية من MEV: إطار عمل لتشفير تجمّع المعاملات (mempool) باستخدام IBE العتبي (threshold IBE) (معطّل على الشبكتين)
-* `x/gasabstraction` — تصميم دفع الغاز بعملات متعددة: تحويل رسوم ibc/USDC، ibc/ATOM (لا يوجد رمز رسوم IBC مقبول بعد، لذا تُدفع الرسوم بـ QOR)
+* `x/gasabstraction` — تصميم دفع الغاز بعملات متعددة (قائمة الرموز المقبولة لا تحتوي إلا على `uqor`، لذا تُدفع الرسوم بـ QOR)
 * `x/license` — ترخيص السلسلة
+
+**العقد الخفيفة والتخزين (Staking)**
+
+* `x/lightnode`: تسجيل العقد الخفيفة ونبضات الحياة (heartbeats) وحصة المكافآت البالغة 3%
+* `x/stakingtier`: تخزين اختياري مقفل بمدة زمنية (أُضيف بترقية لاحقة، v3.2.4؛ وليس من وحدات genesis)
 
 **التجميعات (Rollups)**
 
@@ -196,7 +201,7 @@ flowchart LR
 
 **مسار Cosmos** (بالترتيب): `RejectMessages` (لا `MsgEthereumTx` على هذا المسار) → `AuthzLimiter` (لا رسائل EVM ولا رسائل إنشاء الاستحقاق التدريجي (vesting) داخل authz، ومنذ v3.2.3 لا رسائل إدارة المفاتيح المقاومة للحوسبة الكمومية) → `SetUpContext` → حواجز mempool وعمق التوقيع المتعدد → مُزخرِفات QoreChain Native الخاصة بغاز المحاكاة وعدّاد المعاملات وسجل الغاز والعقود → `CircuitBreaker` → فحص خيارات الامتداد → `ValidateBasic` → `TxTimeout` → `Memo` → بوابة ترخيص المدقّق (`MsgCreateValidator`) → `PQCVerify` → `PQCHybridVerify` → `PQCReplayGuard` → `AIAnomaly` (يتضمن حدّ المعدّل لكل مُرسِل) → `FairBlock` → `SVMComputeBudget` → `SVMDeductFee` → `MinGasPrice` → `ConsumeTxSize` → `GasAbstraction` → `DeductFee` → `SetPubKey` → `ValidateSigCount` → `SigGasConsume` → `SigVerify` → `IncrementSequence` → عدّاد معاملات الحرق → فحص الترحيل الزائد في IBC → تتبّع الغاز المطلوب.
 
-**مسار EVM** (المعاملات التي تحمل خيار امتداد Ethereum): `CircuitBreaker` → المُزخرِف الأحادي الخاص بـ EVM (فحوصات التوقيع وnonce والرسوم والرصيد) → `EVMWindowDecorator` (مفتاح مقاوم للحوسبة الكمومية مسجَّل ونافذة تفويض نشطة؛ راجع [نافذة تفويض EVM](/getting-started/first-transaction#evm-window)).
+**مسار EVM** (المعاملات التي تحمل خيار امتداد Ethereum): `CircuitBreaker` → حارس إعادة التشغيل (replay guard) → المُزخرِف الأحادي الخاص بـ EVM (فحوصات التوقيع وnonce والرسوم والرصيد) → `EVMWindowDecorator` (مفتاح مقاوم للحوسبة الكمومية مسجَّل ونافذة تفويض نشطة؛ راجع [نافذة تفويض EVM](/getting-started/first-transaction#evm-window)) → كشف شذوذ الذكاء الاصطناعي وتحديد المعدل → عدّاد معاملات الحرق.
 
 المُزخرِفات الرئيسية على مسار Cosmos:
 

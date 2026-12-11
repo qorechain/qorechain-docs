@@ -68,7 +68,7 @@ Kitul nu implementează nicio schemă de semnătură. Verificarea ML-DSA-87 și 
 - O tranzacție hibridă este un `TxRaw` obișnuit semnat de două ori de același cont. Semnătura ML-DSA-87 circulă în corpul tranzacției ca opțiune de extensie `/qorechain.pqc.v1.PQCHybridSignature` (`algorithm_id = 1`, o semnătură de 4,627 de octeți, opțional cheia publică de 2,592 de octeți). Semnătura secp256k1 este semnătura obișnuită `SIGN_MODE_DIRECT` peste corpul final, extensia inclusă.
 - Semnătura ML-DSA-87 acoperă sign-bytes care exclud extensia. Ambele rețele publice verifică sign-bytes v2 (un șir de domeniu, id-ul lanțului, apoi octeții corpului și ai auth info). Semnăturile FIPS 204 hedged și deterministe sunt ambele acceptate. Formatul normativ este [specificația de semnare hibridă QoreSign](/qoresign/spec/hybrid-signing-v1).
 - Ordinea operațiilor: codifică corpul și auth info (taxa și gas-ul fixate), calculează sign-bytes v2, semnează cu ML-DSA-87, adaugă extensia, semnează `SignDoc` cu secp256k1, transmite.
-- Înregistrarea cheii: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, cu o dovadă de posesie opțională și recomandată), semnat clasic de la contul fără cheie, o dată pentru fiecare adresă hot. QoreSign construiește întregul mesaj.
+- Înregistrarea cheii: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, cu o dovadă de posesie: testnet-ul o cere pentru o primă înregistrare și refuză una fără ea cu `pqc` code 231; pe mainnet este opțională și recomandată), semnat clasic de la contul fără cheie, o dată pentru fiecare adresă hot. QoreSign construiește întregul mesaj.
 - O tranzacție hibridă este cu aproximativ 4.7 KB mai mare decât una clasică și consumă mai mult gas, așa că simulează întotdeauna.
 
 ### Adrese {#addresses}
@@ -272,12 +272,12 @@ Ramifică logica după codespace și cod împreună și păstrează log-ul brut.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Versiunea nodului | v3.2.9 (aplicată pe 26 noiembrie 2026; v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie) | v3.2.10 (aplicată pe 24 noiembrie; v3.2.9 pe 20 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.7 pe 6 noiembrie, v3.2.6 pe 27 octombrie, v3.2.5 pe 26 octombrie) |
+| Versiunea nodului | v3.2.10 (aplicată pe 9 decembrie 2026; v3.2.9 pe 26 noiembrie, v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie) | v3.3.0 (aplicată pe 8 decembrie 2026; v3.2.10 pe 24 noiembrie, v3.2.9 pe 20 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.7 pe 6 noiembrie, v3.2.6 pe 27 octombrie, v3.2.5 pe 26 octombrie) |
 
 - Denominația este `uqor` (1 QOR = 10^6 uqor; pe traseul EVM 1 uqor = 10^12 wei). Prețul minim al gas-ului este 0.1 uqor, perioada de unbonding este de 21 de zile, iar limita memo este de 256 de caractere. Aceste valori au fost citite de pe ambele rețele la 27 octombrie 2026 (mainnet citit din nou la 4 noiembrie 2026: unbonding 1,814,400 secunde, preț minim al gas-ului 0.1 uqor, limită memo 256 de caractere) și pot fi schimbate prin guvernanță, așa că în producție citește-le din lanț.
 - Depunerile nu necesită chei și nici înregistrare. Trimiterea necesită o cheie ML-DSA-87 înregistrată pentru fiecare adresă hot.
 - Rulează propriile noduri complete pentru producție. Endpoint-urile publice au limită de rată și sunt destinate dezvoltării. Dacă un script primește `403 Forbidden`, setează un header `User-Agent` explicit. Vezi [rularea unui nod](/developer-guide/running-a-node) și [conectarea la mainnet](/getting-started/connecting-to-mainnet).
-- Testnet-ul primește fiecare versiune de nod înaintea mainnet-ului. Schimbă regulile de gas verificând upgrade-ul aplicat, nu după dată (ambele rețele au aplicat de la v3.2.5 până la v3.2.9; testnet-ul și v3.2.10).
+- Testnet-ul primește fiecare versiune de nod înaintea mainnet-ului. Schimbă regulile de gas verificând upgrade-ul aplicat, nu după dată (ambele rețele au aplicat de la v3.2.5 până la v3.2.10; testnet-ul și v3.3.0).
 - Tokenurile de test de pe testnet (denom-uri bank de forma `erc20:0x...`, un token IBC) nu există pe mainnet. Creditează `uqor` pe ambele rețele.
 - QOR de testnet vine din faucet-ul din dashboard-ul QoreChain și nu are valoare. Vezi [conectarea la testnet](/getting-started/connecting-to-testnet).
 

@@ -23,7 +23,7 @@ Das Modul `x/abstractaccount` ist auf `qorechain-vladi` (Mainnet) **deaktiviert*
 v3.2.0 wird dieses Flag auf jedem Pfad durchgesetzt (Erstellen eines Abstract
 Accounts, Verknüpfen eines Authenticators sowie `MsgExecuteEVM` /
 `MsgExecuteCosmos`), und die Chain weist sie mit `abstract account module is
-disabled` (Code 9) ab. Keine Transaktion kann es einschalten. Auf dem Testnet
+disabled` (Code 9) ab. Ein gewöhnliches Konto kann es nicht einschalten: Die Modulkonfiguration ändert sich nur durch einen Governance-Vorschlag (`MsgUpdateConfig`). Auf dem Testnet
 `qorechain-diana` lieferte dieselbe Route am 27. Oktober 2026 `"enabled": true`,
 sodass die folgenden Abläufe dort ausprobiert werden können. Bauen Sie für das
 Mainnet keinen Ablauf mit verknüpften Schlüsseln oder delegiertem Ausgeben, solange
@@ -70,31 +70,33 @@ Die Message-Typ-URLs sind `/qorechain.abstractaccount.v1.MsgExecuteEVM`,
 Das Verknüpfen eines Schlüssels ist **owner-signiert** (eine normale hybride
 Transaktion des kanonischen Kontos): `MsgRegisterAuthenticator` benennt den
 Schlüssel (Schema + rohe Pubkey-Bytes), die gewährten `permissions` und eine
-`expiryUnix`-Sitzungsfrist. Ausgabenlimits werden mit einer `SpendingRule` über
-`MsgUpdateSpendingRules` angehängt:
+`expiryUnix`-Sitzungsfrist und trägt den
+[Besitznachweis](#link-v328) des verknüpften Schlüssels. Ausgabenlimits werden mit einer
+`SpendingRule` über `MsgUpdateSpendingRules` angehängt. `linkAuthenticatorMsgs` (SDK 0.14.0
+oder neuer) baut die beiden Nachrichten in der Reihenfolge, in der sie zu senden sind:
 
 ```ts
-import { msg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
 
-// The Phantom wallet in the browser:
-const phantomPubkey = window.solana.publicKey.toBytes(); // 32-byte ed25519
-
-// 1) Link the key: least privilege ("send" only) + a session expiry.
-const register = msg.abstractaccount.registerAuthenticator({
-  owner: canonicalAccount,          // the PQC-required account ("qor1…")
-  accountAddress: canonicalAccount, // the account the key may act for
-  scheme: "ed25519",                // Phantom keys are ed25519
-  pubkey: phantomPubkey,
-  permissions: ["send"],            // e.g. "send", "evm", "svm" — never "all" for a hot key
-  expiryUnix: String(Math.floor(Date.now() / 1000) + 7 * 24 * 3600), // 7 days
-  label: "phantom",
+// 1) The Phantom key signs the link message (Phantom signMessage).
+const proof = await signAuthenticatorLinkPhantom({
+  chainId: "qorechain-diana",
+  account: canonicalAccount, // the PQC-required account ("qor1…")
+  wallet: window.solana,
 });
 
-// 2) Bound what it can move: per-tx and daily limits, uqor only.
-const limits = msg.abstractaccount.updateSpendingRules({
+// 2) Build the spending rule and the link, in the order to send them.
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  accountAddress: canonicalAccount,
-  rules: [
+  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
+  scheme: proof.scheme,         // "ed25519" for Phantom
+  pubkey: proof.pubkey,
+  possessionProof: proof.possessionProof,
+  permissions: ["send"],        // e.g. "send", "evm", "svm"; never "all" for a hot key
+  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600, // 7 days
+  label: "phantom",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
     {
       id: "phantom-hot",
       perTxLimit: "1000000",    // ≤ 1 QOR per spend
@@ -105,21 +107,21 @@ const limits = msg.abstractaccount.updateSpendingRules({
   ],
 });
 
-// Broadcast BOTH owner-signed (hybrid) — e.g. via the hybrid tx path:
-// await signAndBroadcastHybrid({ ..., messages: [register, limits] });
+// Sign `msgs` in ONE owner-signed hybrid transaction, for example with
+// client.connectTx(ownerSigner, { pqcKeypair }) and tx.signAndBroadcast(msgs, "auto").
 ```
 
 :::caution Eine Regel begrenzt einen Schlüssel nur, wenn eine existiert
-Die Chain ermittelt das Limit in dieser Reihenfolge: die eigene Regel des
-Authenticators, wenn sie gesetzt und `enabled` ist; andernfalls die erste
-`enabled`-Regel des Kontos; andernfalls **keine, und dann gibt es kein Limit**.
-Eine mit `enabled: false` gespeicherte Regel bedeutet kein Limit, nicht ein
-Limit von null. `MsgRegisterAuthenticator` trägt keine Regel, ein allein mit
-dieser Message verknüpfter Schlüssel ist also nur durch eine Regel auf
-Kontoebene begrenzt. Setzen Sie bewusst eine Regel mit
-`MsgUpdateSpendingRules` und registrieren Sie nur die Berechtigungen, die der
-Schlüssel braucht. Ein Limit begrenzt den Schaden, den ein verknüpfter
-Schlüssel anrichten kann; es ersetzt nicht den Widerruf des Schlüssels. Ausgaberegeln binden nur Authenticators und Session-Keys, nicht den eigenen Schlüssel des Eigentümers (auf der EVM-Lane wird der Schlüssel des Eigentümers durch das EVM-Fenster begrenzt).
+Die Chain verwendet die eigene Regel des Authenticators, wenn sie gesetzt und `enabled`
+ist; andernfalls die erste `enabled`-Regel des Kontos. Eine mit `enabled: false`
+gespeicherte Regel bedeutet kein Limit, nicht ein Limit von null. Seit Chain v3.2.8 muss
+ein Schlüssel mit `send`, `evm`, `deploy`, `svm` oder `all` eine Regel haben, die jede
+Denom begrenzt: Ohne eine solche kann er nicht verknüpft werden, und ein früher
+verknüpfter Schlüssel wird abgelehnt, wenn er zu handeln versucht.
+`MsgRegisterAuthenticator` trägt keine Regel, setzen Sie daher die Regel des Kontos mit
+`MsgUpdateSpendingRules` und registrieren Sie nur die Berechtigungen, die der Schlüssel
+braucht. Ein Limit begrenzt den Schaden, den ein verknüpfter Schlüssel anrichten kann;
+es ersetzt nicht den Widerruf des Schlüssels. Ausgaberegeln binden nur Authenticators und Session-Keys, nicht den eigenen Schlüssel des Eigentümers (auf der EVM-Lane wird der Schlüssel des Eigentümers durch das EVM-Fenster begrenzt).
 :::
 
 Um einen Schlüssel sofort zu deaktivieren, broadcastet der Eigentümer
@@ -133,36 +135,12 @@ wird die obige Registrierung abgelehnt, wenn sie keinen **Besitznachweis** träg
 verknüpfende Schlüssel signiert eine Klartextnachricht, die die Chain, das Konto, das Schema
 und den Schlüssel nennt. Ein Schlüssel mit `send`, `evm`, `deploy`, `svm` oder `all` braucht
 außerdem eine erste aktivierte Ausgabenregel des Kontos, die jede Denom begrenzt. SDK 0.14.0 hat Helfer
-für beides; `linkAuthenticatorMsgs` baut die Ausgabenregel und die Verknüpfung in der Reihenfolge,
-in der sie in einer vom Eigentümer signierten Transaktion gesendet werden. Dieses Snippet folgt dem Quellcode von 0.14.0
-und wurde nicht ausgeführt:
+für beides: Das obige Beispiel signiert die Verknüpfungsnachricht mit Phantom
+(`signAuthenticatorLinkPhantom`), und `linkAuthenticatorMsgs` baut die Ausgabenregel und
+die Verknüpfung für eine vom Eigentümer signierte Transaktion. Die Verknüpfungsbeispiele auf
+dieser Seite bestehen die Typprüfung gegen SDK 0.15.0 und wurden an kein Netzwerk gesendet.
 
-```ts
-import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
-
-// The key being linked signs the link message (Phantom signMessage here).
-const proof = await signAuthenticatorLinkPhantom({
-  chainId: "qorechain-diana",
-  account: canonicalAccount,
-  wallet: window.solana,
-});
-
-const msgs = linkAuthenticatorMsgs({
-  owner: canonicalAccount,
-  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
-  scheme: proof.scheme,
-  pubkey: proof.pubkey,
-  possessionProof: proof.possessionProof,
-  permissions: ["send"],
-  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600,
-  label: "phantom",
-  // Replaces the account's rules wholesale: pass every rule to keep.
-  spendingRules: [{ id: "phantom-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] }],
-});
-// Sign msgs in one owner-signed hybrid transaction.
-```
-
-Dieselbe Datei hat `signAuthenticatorLinkEd25519`, `signAuthenticatorLinkSecp256k1`,
+Das SDK hat außerdem `signAuthenticatorLinkEd25519`, `signAuthenticatorLinkSecp256k1`,
 `signAuthenticatorLinkEip191` und `signAuthenticatorLinkMetaMask` für die anderen Schlüsseltypen,
 und die Register-Composer lehnen einen leeren Nachweis ab. In einem Netzwerk unter v3.2.8 bleibt der
 Nachweis optional.
@@ -262,28 +240,43 @@ Stellvertreter für Phantom) ist das Beispiel
 ## Von MetaMask ausgeben (EVM-Lane)
 
 Ein MetaMask-Schlüssel wird über seine **20-Byte-ETH-Adresse** (Schema
-`secp256k1`) mit `registerEthAuthenticatorMsg` verknüpft und autorisiert
+`secp256k1`) verknüpft und autorisiert
 Ausgaben mit einer 65-Byte-EIP-191-`personal_sign`-Signatur über dieselbe Art
 von Digest.
 
 **1) Der Eigentümer verknüpft die MetaMask-Adresse** (owner-signiert, hybrid):
 
 ```ts
-import { registerEthAuthenticatorMsg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkMetaMask } from "@qorechain/sdk";
 
 const [ethAddress] = await window.ethereum.request({
   method: "eth_requestAccounts",
   params: [],
 });
 
-const register = registerEthAuthenticatorMsg({
+// The MetaMask key signs the link message (EIP-191 personal_sign).
+const proof = await signAuthenticatorLinkMetaMask({
+  chainId: "qorechain-diana",
+  account: canonicalAccount,
+  provider: window.ethereum,
+  address: ethAddress,          // 0x-hex 20-byte address = the authenticator pubkey
+});
+
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  ethAddress,                 // 0x-hex 20-byte address = the authenticator pubkey
-  permissions: ["evm"],       // EVM lane only
+  chainId: "qorechain-diana",
+  scheme: proof.scheme,         // "secp256k1"
+  pubkey: proof.pubkey,         // the 20 address bytes
+  possessionProof: proof.possessionProof,
+  permissions: ["evm"],         // EVM lane only
   expiryUnix: Math.floor(Date.now() / 1000) + 24 * 3600, // 24 h session
   label: "metamask",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
+    { id: "metamask-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] },
+  ],
 });
-// broadcast owner-signed (hybrid), like any other message
+// broadcast `msgs` owner-signed (hybrid) in one transaction
 ```
 
 **2) MetaMask autorisiert einen EVM-Transfer** — `buildMetaMaskExecuteEvm`

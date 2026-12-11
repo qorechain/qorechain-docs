@@ -16,7 +16,7 @@ qorechaind tx rdk create-rollup [rollup-id] [profile] [stake-amount]
 ```
 
 :::note
-아래의 프리셋별 값은 네트워크에 공개된 프로필 표를 그대로 반영하는, 배포된 **`@qorechain/rdk`** 프로필 기본값과 일치합니다. 아직 어느 네트워크에서도 롤업이 생성된 적이 없습니다. 신뢰할 수 있는 최종 구성은 `qorechaind query rdk config`(또는 `GET /qorechain/rdk/v1/params`를 읽는 `@qorechain/rdk`의 `rdk.params()`. 두 네트워크 모두에서 제공됨)로 라이브 모듈 파라미터를 조회하여 확인하고, 메인넷에 적용하기 전에 **`qorechain-diana`** 테스트넷에서 검증하세요.
+아래의 프리셋별 값은 네트워크에 공개된 프로필 표를 그대로 반영하는, 배포된 **`@qorechain/rdk`** 프로필 기본값과 일치합니다. 메인넷에는 아직 생성된 롤업이 없습니다. 테스트넷에는 확정된 배치를 가진 SNARK 롤업을 포함해 롤업이 있습니다(2026년 12월 11일 확인). 신뢰할 수 있는 최종 구성은 `qorechaind query rdk config`(또는 `GET /qorechain/rdk/v1/params`를 읽는 `@qorechain/rdk`의 `rdk.params()`. 두 네트워크 모두에서 제공됨)로 라이브 모듈 파라미터를 조회하여 확인하고, 메인넷에 적용하기 전에 **`qorechain-diana`** 테스트넷에서 검증하세요.
 :::
 
 ---
@@ -27,13 +27,13 @@ qorechaind tx rdk create-rollup [rollup-id] [profile] [stake-amount]
 
 | 프로필 | 정산 (증명) | 시퀀서 | DA | 가스 모델 | VM | 의도된 사용 사례 |
 | ------- | ------------------ | --------- | -- | --------- | -- | ----------------- |
-| **`defi`** | zk (SNARK); **아직 사용할 수 없음, 아래 참조** | dedicated | native | EIP-1559 | EVM | DeFi 및 AMM 스타일 애플리케이션 — 빠른 최종성(finality)과 예측 가능한 수수료가 중요한 대출 시장, DEX, 파생상품 |
+| **`defi`** | zk (SNARK); **프로덕션 준비 안 됨, 아래 참조** | dedicated | native | EIP-1559 | EVM | DeFi 및 AMM 스타일 애플리케이션 — 빠른 최종성(finality)과 예측 가능한 수수료가 중요한 대출 시장, DEX, 파생상품 |
 | **`gaming`** | based | based | native | flat | custom | 높은 처리량과 낮은 지연 시간이 필요한 게임 상태 및 인게임 경제 |
-| **`nft`** | optimistic (fraud) | dedicated | native (Celestia DA 도입 예정) | standard | QoreChain Native (`native`) | NFT 발행, 마켓플레이스, 디지털 수집품 |
+| **`nft`** | optimistic (fraud) | based | native (Celestia DA 도입 예정) | standard | QoreChain Native (`native`) | NFT 발행, 마켓플레이스, 디지털 수집품 |
 | **`enterprise`** | based | based | native | subsidized | EVM | 스폰서드(보조금 지원) 수수료를 사용하는 허가형(permissioned) 및 컨소시엄 배포 |
-| **`custom`** | 완전 파라미터화 (기본값: optimistic / fraud) | 완전 파라미터화 | 완전 파라미터화 | 완전 파라미터화 | 완전 파라미터화 (기본값: EVM) | 모든 필드를 사용자가 직접 정의 — 처음부터 시작하여 각 옵션을 직접 설정 |
+| **`custom`** | 완전 파라미터화 (기본값: optimistic / fraud) | 완전 파라미터화 (새 옵티미스틱 롤업: based) | 완전 파라미터화 | 완전 파라미터화 | 완전 파라미터화 (기본값: EVM) | 모든 필드를 사용자가 직접 정의 — 처음부터 시작하여 각 옵션을 직접 설정 |
 
-몇 가지 제약은 [정산 → 증명 매트릭스](/rollups/overview)에서 따라옵니다: `optimistic` 정산은 `fraud` 증명을 사용하고, `zk`는 `snark`(또는 `stark`)를 사용하며, `based`와 `sovereign`은 증명이 없습니다. `based` 정산은 항상 `based` 시퀀서 모드와 짝을 이룹니다. `nft` 프리셋은 현재 네이티브로 정산하며 **Celestia DA 도입이 예정**되어 있습니다.
+몇 가지 제약은 [정산 → 증명 매트릭스](/rollups/overview)에서 따라옵니다: `optimistic` 정산은 `fraud` 증명을 사용하고, `zk`는 `snark`를 사용하고(v3.2.8부터 STARK 키와 배치는 거부됨), `based`와 `sovereign`은 증명이 없습니다. `based` 정산은 항상 `based` 시퀀서 모드와 짝을 이룹니다. v3.2.8부터 새 `nft` 또는 `custom`(옵티미스틱) 롤업은 `--execution-vm qledger-v1 --sequencing based`로 생성해야 합니다. [v3.2.8의 RDK](/rollups/rdk-v328#qledger-v1)를 참고하세요. `nft` 프리셋은 현재 네이티브로 정산하며 **Celestia DA 도입이 예정**되어 있습니다.
 
 RDK v0.4.2부터 Wasm VM 옵션(QoreChain Native 컨트랙트를 실행하는 런타임)의 이름은 **`native`** — QoreChain Native 입니다. `cosmwasm`은 여전히 허용되는 레거시 별칭이며, 두 값 모두 와이어 상에서는 `cosmwasm`으로 매핑되므로 체인, 익스플로러, Dashboard는 변경되지 않습니다.
 
@@ -51,9 +51,9 @@ RDK v0.4.2부터 Wasm VM 옵션(QoreChain Native 컨트랙트를 실행하는 �
 
 프로필을 고르기 전에 알아 두면 좋은, 쉽게 오해하기 쉬운 세부 사항이 있습니다:
 
-* **`defi`는 어느 네트워크에서도 시험된 적이 없습니다.** 이 프로필은 ZK 증명으로 정산하는데, 이를 위해서는 롤업에 등록된 검증 키(verification key)가 필요합니다. 검증 키 메시지는 체인 v3.2.7부터(2026년 11월 12일) 메인넷에서, 2026년 11월 6일부터 테스트넷에서 활성화되어 있지만, ZK 롤업을 시험해 본 적은 없습니다. 템플릿의 데모 회로 또한 체인의 공개 입력에 대해 검증할 수 없으며, RDK 0.7.0부터 템플릿은 수수료가 낭비되지 않도록 배치를 보내기 전에 멈춥니다. 당분간은 `nft` 또는 `custom`(옵티미스틱 정산)을 선택하세요. [ZK / STARK 및 출금](/rollups/zk-stark-withdrawals)을 참조하세요.
-* **`nft`와 `custom`**은 1,000 QOR의 챌린지 본드와 v3.2.4 이전의 메인넷 기준 100,800 블록의 챌린지 윈도우로 옵티미스틱하게 정산합니다(기본값 604,800 "초"를 블록당 6초로 고정 환산한 값이며, 메인넷의 현재 ≈3.1초 블록에서는 약 3.7일입니다). v3.2.4부터 배치는 대신 블록 타임의 초 단위로 측정되는 윈도우를 갖습니다. 테스트넷은 높이 8,337,253(2026년 10월 19일)부터, 메인넷은 높이 3,742,566(2026년 10월 23일)부터입니다. 모듈의 기본 윈도우는 메인넷에서 604,800초, 테스트넷에서 3,600초이므로(2026년 10월 27일 확인), 대상 네트워크에서 `GET /qorechain/rdk/v1/params`를 확인하세요.
-* **`gaming`과 `enterprise`**는 `based` 시퀀싱을 사용하며, 현재는 롤업 생성자가 배치를 제출한다는 뜻입니다.
+* **`defi`는 프로덕션 준비가 되어 있지 않습니다.** 이 프로필은 ZK 증명으로 정산하는데, 이를 위해서는 롤업에 등록된 검증 키가 필요합니다(`MsgSetVerificationKey`, 체인 v3.2.7부터 메인넷에서 활성화). SNARK 배치는 테스트넷에서 확정된 적이 있지만 메인넷에는 ZK 롤업이 없습니다. 템플릿의 데모 회로는 체인의 증명 검사를 통과하지 못하며, RDK 0.7.0부터 템플릿은 수수료가 낭비되지 않도록 배치를 보내기 전에 멈춥니다. [ZK / STARK 및 출금](/rollups/zk-stark-withdrawals)을 참조하세요.
+* <strong>`nft`와 `custom`</strong>은 1,000 QOR의 챌린지 본드와 v3.2.4 이전의 메인넷 기준 100,800 블록의 챌린지 윈도우로 옵티미스틱하게 정산합니다(기본값 604,800 "초"를 블록당 6초로 고정 환산한 값이며, 메인넷의 현재 ≈4.8초 블록에서는 약 5.6일입니다). v3.2.4부터 배치는 대신 블록 타임의 초 단위로 측정되는 윈도우를 갖습니다. 테스트넷은 높이 8,337,253(2026년 10월 19일)부터, 메인넷은 높이 3,742,566(2026년 10월 23일)부터입니다. 모듈의 기본 윈도우는 메인넷에서 604,800초, 테스트넷에서 3,600초이므로(2026년 10월 27일 확인), 대상 네트워크에서 `GET /qorechain/rdk/v1/params`를 확인하세요.
+* <strong>`gaming`과 `enterprise`</strong>는 `based` 정산을 사용하며, 이 경우 롤업의 시퀀서(설정이 없으면 생성자)만 배치를 제출합니다.
 * **블록 시간과 트랜잭션 한도**(예: `defi` 500 ms, `gaming` 200 ms, `nft` 2,000 ms, `enterprise`와 `custom` 1,000 ms)는 온체인 레코드에 저장됩니다. 이는 해당 롤업 자체 체인을 설명하는 값이며 호스트 체인이 강제하지 않습니다.
 
 ---

@@ -56,8 +56,7 @@ pnpm --filter @qorechain/sdk docs:api
   وحدة، بما فيها `amm` و`license` و`abstractaccount`
   (‏`permissionSchema`)، واستعلامات مرساة الحالة `Anchor`/`Anchors` الخاصة بوحدة
   `multilayer`. على نقاط النهاية العامة تستدعي بعض دوال REST المنمّطة مسارات
-  لا تقدّمها البوابة: `getAiStats`، `getFeeEstimate`، `getXqorePosition`،
-  `getInflationRate` و`getReputation`.
+  لا تقدّمها البوابة: `getFeeEstimate` و`getReputation`.
   أما `getBurnStats` و`getAllBalances` و`getBridgeChains` و`getPermissionSchema` و(منذ
   0.9.0، الذي أصلح مسارها بصيغة الجمع `accounts` إلى المسار المُقدَّم بصيغة المفرد
   `/qorechain/pqc/v1/account/{address}`) `getPqcAccount` فتعمل.
@@ -149,10 +148,10 @@ pnpm --filter @qorechain/sdk docs:api
 
 | اللغة | التوثيق المولَّد | التثبيت |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — توثيق docstrings على واجهة الـ API العامة | `pip install qorechain-sdk` بالإصدار `0.14.0` (الاستيراد `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (‏godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (الوسم `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (‏rustdoc) | `cargo add qorechain-sdk` (0.14.0؛ الاستيراد `qorechain`) |
-| Java | توثيق javadoc على Maven Central | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/)، توثيق docstrings على واجهة الـ API العامة | `pip install qorechain-sdk` بالإصدار `0.15.0` (الاستيراد `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (‏godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (الوسم `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (‏rustdoc) | `cargo add qorechain-sdk` (0.15.0؛ الاستيراد `qorechain`) |
+| Java | توثيق javadoc على Maven Central | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 كل حزمة تعكس الواجهة نفسها (الإعدادات المسبقة للشبكات، وأدوات الفئات
 النقدية/العناوين، والاشتقاق الهرمي الحتمي HD — بما في ذلك الحسابات الموحّدة الأصيلة بنمط eth — وأساسيات

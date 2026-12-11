@@ -67,7 +67,7 @@ Uzantı 0.4.x şunları ekler: [otomatik kilit](#unlock), [her transferden önce
 
 0.2.6'dan bu yana uzantıya ayrıca şunlar eklendi: [tek parolayla birden fazla cüzdan](#wallets), [elle eklediğiniz Ethereum tarzı bir hesap](#coin60), [Talep et ve yeniden stake et](#stake), bir **Stake'ten çıkış sürüyor** listesi, [bir token'ı kontratıyla ekleme](#custom-tokens), [her ağda Al](#receive), [İptal özellikli bağlı siteler](#connected-sites), [EVM erişim penceresi](#evm-window), [dApp'ler için `signAndBroadcast`](#sign-and-broadcast) ve her mesajı, ücreti ve son kullanma süresini gösteren onay ekranları.
 
-**İzin yüzeyi 0.1.3'ten bu yana değişmedi.** Bkz. [QoreX hangi izinleri istiyor](#permissions).
+**0.4.5'ten itibaren Chrome ve Firefox derlemeleri ayrıca `nativeMessaging` iznini de beyan eder.** Bkz. [QoreX hangi izinleri istiyor](#permissions).
 
 :::note
 Safari'de onaylar açılır pencere yerine bir tarayıcı sekmesinde açılır. Uzantı, aynı kod tabanından Apple'ın Safari web uzantısı sarmalayıcısıyla paketlenir. Geliştirici modundaki **Yapay zeka ajanları** aracı Safari'de kullanılamaz.

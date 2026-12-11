@@ -71,7 +71,7 @@ cast call 0x0000000000000000000000000000000000000a02 "pqcKeyStatus(address)(bool
 | `0x…0805` | ガバナンス |
 | `0x…0806` | スラッシング |
 
-`0x…0803`（ベスティング）は上流で予約されているだけで**実装されていません**。そのアドレスには何もありません。QoreChain でのステーキング、委任、バリデーター操作はネイティブレーンのみです（[ステーキングとバリデーター](/dashboard/staking-and-validators)を参照）。そのため、ステーキングのプリコンパイルの上にステーキングのフローを構築しないでください。出典: パブリックコアリポジトリのタグ v3.2.6 にある `docs/EVM_PRECOMPILES.md`。
+`0x…0803`（ベスティング）は上流で予約されているだけで**実装されていません**。そのアドレスには何もありません。QoreChain でのステーキング、委任、バリデーター操作はネイティブレーンのみです（[ステーキングとバリデーター](/dashboard/staking-and-validators)を参照）。そのため、ステーキングのプリコンパイルの上にステーキングのフローを構築しないでください。出典: パブリックコアリポジトリのタグ v3.2.8 にある `docs/EVM_PRECOMPILES.md`。
 
 ---
 
@@ -300,13 +300,13 @@ contract ConsensusReader {
 **ガスコスト:** 一律1,500。加えて、呼び出しが行う状態読み取りが標準コストで加算されます。
 
 :::note 4 つの値の意味
-v3.2.6(両ネットワークがこれ以降のリリースを実行していますが、プリコンパイル自体が有効なのはテストネットのみ)以降、`rlConsensusParams` は固定のプレースホルダーではなく、`rlconsensus` モジュールが保持する値を返します。適用中のブロック時間ターゲット(ミリ秒)、適用中のガス価格下限、モジュールの `default_validator_set_size`、エージェントの現在のエポックです。2026年10月27日のテストネットでは `5000`、`100`、`100`、`1` を返しました(`GET /qorechain/rlconsensus/v1/applied_params` と同じ適用済みの値。[REST / gRPC エンドポイント](/api-reference/rest-grpc-endpoints#rlconsensus-module)を参照)。これらはモジュール自身の設定であり、**実測のブロック時間ではありません**(メインネットで約3.1秒、テストネットで約1.3秒)。また、テストネットではエージェントがシャドウモードで動作しているため、何も適用しません。メインネットでは、このアドレスは有効リストに入っていません。v3.2.6 のコードがバイナリに含まれている（`rl-params-precompile-live` が有効）にもかかわらず、2026年11月4日に `eth_call` を送ると空のデータ（`0x`）が返りました。v3.2.6より古いノードでは、同じ呼び出しが固定のプレースホルダーのデフォルト値を返します。
+v3.2.6(両ネットワークがこれ以降のリリースを実行していますが、プリコンパイル自体が有効なのはテストネットのみ)以降、`rlConsensusParams` は固定のプレースホルダーではなく、`rlconsensus` モジュールが保持する値を返します。適用中のブロック時間ターゲット(ミリ秒)、適用中のガス価格下限、モジュールの `default_validator_set_size`、エージェントの現在のエポックです。2026年10月27日のテストネットでは `5000`、`100`、`100`、`1` を返しました(`GET /qorechain/rlconsensus/v1/applied_params` と同じ適用済みの値。[REST / gRPC エンドポイント](/api-reference/rest-grpc-endpoints#rlconsensus-module)を参照)。これらはモジュール自身の設定であり、**実測のブロック時間ではありません**(メインネットで約4.8秒、テストネットで約1.5秒)。また、テストネットではエージェントがシャドウモードで動作しているため、何も適用しません。メインネットでは、このアドレスは有効リストに入っていません。v3.2.6 のコードがバイナリに含まれている（`rl-params-precompile-live` が有効）にもかかわらず、2026年11月4日に `eth_call` を送ると空のデータ（`0x`）が返りました。v3.2.6より古いノードでは、同じ呼び出しが固定のプレースホルダーのデフォルト値を返します。
 :::
 
 ### CrossVM Bridge — EVMからQoreChain Nativeを呼び出す
 
 :::warning
-CrossVMブリッジのプリコンパイルは、**メインネットでは有効化されておらず**、テストネットでは有効です(2026年11月7日に確認)。テストネットでは、そのv3.2.7 アップグレード後の 2026年11月7日に、これを経由した読み取り専用の `eth_call` を実行しました。許可リスト内のターゲットはコントラクトに到達し、リスト外のターゲットは `is not allowlisted` で拒否されます(詳細は[クロスVM相互運用性](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)を参照)。メインネットは 2026年11月26日から v3.2.9 を実行していますが、別途ガバナンスの決定があるまで、クロス VM 呼び出しとともにオフのままです。v3.2.3以降のバイナリには強化版が含まれており、その内容は次のとおりです。`STATICCALL` を拒否します。ネストした呼び出しを、呼び出しフレームの残りガスを上限とするガスメーターで実行してジャーナルに記録するため、呼び出し元コントラクトでのリバートはQoreChain Native側も取り消します。許可リストに載ったQoreChain Nativeターゲットにのみ到達します(EVMターゲットは拒否されます)。そしてクロスVMサーキットブレーカーを尊重します。ガバナンス提案でメインネットに有効化されるまで、そこにはEVMからQoreChain Nativeへの同期パスは存在しません。`MsgCrossVMCall` メッセージパス(これ自体も現在メインネットでは無効化されています)については、[クロスVM相互運用性](/developer-guide/cross-vm-interoperability)を参照してください。
+CrossVMブリッジのプリコンパイルは、**メインネットでは有効化されておらず**、テストネットでは有効です(2026年11月7日に確認)。テストネットでは、そのv3.2.7 アップグレード後の 2026年11月7日に、これを経由した読み取り専用の `eth_call` を実行しました。許可リスト内のターゲットはコントラクトに到達し、リスト外のターゲットは `is not allowlisted` で拒否されます(詳細は[クロスVM相互運用性](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)を参照)。メインネットは 2026年12月9日から v3.2.10 を実行していますが、別途ガバナンスの決定があるまで、クロス VM 呼び出しとともにオフのままです。v3.2.3以降のバイナリには強化版が含まれており、その内容は次のとおりです。`STATICCALL` を拒否します。ネストした呼び出しを、呼び出しフレームの残りガスを上限とするガスメーターで実行してジャーナルに記録するため、呼び出し元コントラクトでのリバートはQoreChain Native側も取り消します。許可リストに載ったQoreChain Nativeターゲットにのみ到達します(EVMターゲットは拒否されます)。そしてクロスVMサーキットブレーカーを尊重します。ガバナンス提案でメインネットに有効化されるまで、そこにはEVMからQoreChain Nativeへの同期パスは存在しません。`MsgCrossVMCall` メッセージパス(これ自体も現在メインネットでは無効化されています)については、[クロスVM相互運用性](/developer-guide/cross-vm-interoperability)を参照してください。
 :::
 
 ノードはcalldataを `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)`(4バイトのセレクター、続いてABIエンコードされた引数)としてデコードします。`targetVM` `1` は QoreChain Native コントラクトです。`targetVM` `2` は SVM プログラムで、テストネットでは v3.2.10 以降利用できます([EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照)。`0`(EVM)は拒否されます。このセクションの残りは QoreChain Native ターゲットを扱います。`@qorechain/rdk` のヘルパー `encodeCrossVmCalldata` は0.6.0からこのレイアウトでエンコードします(それ以前のリリースは別の関数をエンコードしていました)。また `isCrossVmPrecompileActive` は、ライブの `active_static_precompiles` リストを読み取ります。[マルチVM](/rollups/multi-vm)を参照してください。

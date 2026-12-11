@@ -103,7 +103,7 @@ node sign.mjs
 
 ## 4. الإرسال على الشبكة التجريبية (اختياري) {#send-on-testnet}
 
-استخدم حسابك التجريبي الخاص (ولا تضع أبدًا عبارة استرداد خاصة بالشبكة الرئيسية في السكربتات). يحتاج الحساب إلى QOR تجريبية ومفتاح ML-DSA-87 مسجَّل؛ تسجّله محافظ QoreChain عند إنشاء الحساب، ويوضح [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) كيفية تسجيله باستخدام QoreSign.
+استخدم حسابك التجريبي الخاص (ولا تضع أبدًا عبارة استرداد خاصة بالشبكة الرئيسية في السكربتات). يحتاج الحساب إلى QOR تجريبية ومفتاح ML-DSA-87 مسجَّل؛ تسجّله محافظ QoreChain مع أول معاملة للحساب، ويوضح [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) كيفية تسجيله باستخدام QoreSign.
 
 ```js
 import { simulateTx, submitWithSignBytesFallback } from "@qorechain/qoresign/network";

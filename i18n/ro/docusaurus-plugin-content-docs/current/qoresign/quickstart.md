@@ -111,7 +111,7 @@ node sign.mjs
 
 Folosiți propriul cont de testnet (niciodată o mnemonică de mainnet în scripturi).
 Contul are nevoie de QOR de testnet și de o cheie ML-DSA-87 înregistrată;
-portofelele QoreChain o înregistrează la crearea contului, iar
+portofelele QoreChain o înregistrează cu prima tranzacție a contului, iar
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)
 arată cum se înregistrează cu QoreSign.
 

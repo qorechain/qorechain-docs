@@ -10,11 +10,11 @@ sidebar_position: 3
 You can set up an application-specific rollup three ways: through the **Dashboard** (a request form, not an on-chain transaction), through the chain **CLI** (`qorechaind`, full control over the on-chain transaction), or with the **TypeScript RDK** (`@qorechain/rdk` plus the `create-qorechain-rollup` scaffolder), which covers configuration, reads and, when you give it a post-quantum key, hybrid-signed transactions (see [RDK 0.8.0: changes and limits](#rdk-050-limits)). This page covers all three, plus the operator lifecycle and batch commands.
 
 :::caution Early-stage capability
-No rollup has been created on mainnet (`GET /qorechain/rdk/v1/rollups` returned an empty list on 12 November 2026); the testnet was last checked on 30 October 2026, when it held none. The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**, chain version **v3.2.10** since 24 November 2026: v3.2.4 was applied there on 19 October 2026, v3.2.5 on 26 October at height 8,890,800, v3.2.6 on 27 October at height 8,970,638, v3.2.7 on 6 November at height 9,594,600 and v3.2.8 on 12 November at height 9,929,500, v3.2.9 on 20 November at height 10,424,000 and v3.2.10 on 24 November at height 10,654,800). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**, live since 7 June 2026) runs chain version **v3.2.9** since 26 November 2026 (applied at height 4,420,000 by governance proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026 by proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026 by proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026 by proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026 by proposal 14 and v3.2.4 at height 3,742,566 on 23 October 2026 by proposal 13), so what v3.2.5 changes for rollups is marked "from v3.2.5" and applies on both networks (a summary table is in the [Rollups Overview](/rollups/overview#v325)). Earlier releases differ in a few details, which this page marks "from v3.2.4". The testnet is a staging network with its own module parameters (for example a default challenge window of 3,600 seconds against 604,800 on mainnet, and 200 rollups at most against 100); read `GET /qorechain/rdk/v1/params` on the network you target. Validate every deployment on testnet first.
+No rollup has been created on mainnet. The testnet has rollups, including SNARK rollups with finalized batches (checked 11 December 2026). The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**, chain version **v3.3.0** since 8 December 2026: v3.2.4 was applied there on 19 October 2026, v3.2.5 on 26 October at height 8,890,800, v3.2.6 on 27 October at height 8,970,638, v3.2.7 on 6 November at height 9,594,600, v3.2.8 on 12 November at height 9,929,500, v3.2.9 on 20 November at height 10,424,000, v3.2.10 on 24 November at height 10,654,800 and v3.3.0 on 8 December at height 11,529,500). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**; first launched 7 June 2026; first block of the current chain 29 June 2026) runs chain version **v3.2.10** since 9 December 2026 (applied at height 4,653,500 by expedited governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026 by proposal 18; v3.2.8 at height 4,273,000 on 18 November 2026 by proposal 17; v3.2.7 at height 4,164,600 on 12 November 2026 by proposal 16; v3.2.6 at height 4,020,000 on 4 November 2026 by proposal 15; v3.2.5 at height 3,906,833 on 29 October 2026 by proposal 14 and v3.2.4 at height 3,742,566 on 23 October 2026 by proposal 13), so what v3.2.5 changes for rollups is marked "from v3.2.5" and applies on both networks (a summary table is in the [Rollups Overview](/rollups/overview#v325)), and the v3.2.8 changes are on [RDK on v3.2.8](/rollups/rdk-v328). Earlier releases differ in a few details, which this page marks "from v3.2.4". The testnet is a staging network with its own module parameters (for example a default challenge window of 3,600 seconds against 604,800 on mainnet, and 200 rollups at most against 100); read `GET /qorechain/rdk/v1/params` on the network you target. Validate every deployment on testnet first.
 :::
 
 :::note Fees and signing
-The network enforces a minimum gas price of `0.1uqor`, so a bare `--fees 500uqor` is refused, and every native-lane transaction needs the hybrid post-quantum co-signature. The CLI samples on this page therefore build the transaction with `--generate-only` and cosign it with `qorechaind tx pqc cosign`, which signs and broadcasts it (create the key once with `qorechaind tx pqc gen-key`, and register it on-chain once with `qorechaind tx pqc register-key`, or through QoreX or the SDK, which do it for you). The fee is fixed when the unsigned file is generated, so set the gas limit and the fee together: the fee must be at least the gas limit × 0.1 uqor. Gas limits below are indicative — simulate before you rely on them. See [First Transaction](/getting-started/first-transaction) and [Post-Quantum Signing](/developer-guide/post-quantum-signing).
+The network enforces a minimum gas price of `0.1uqor`, so a bare `--fees 500uqor` is refused, and every native-lane transaction needs the hybrid post-quantum co-signature. The CLI samples on this page therefore build the transaction with `--generate-only` and cosign it with `qorechaind tx pqc cosign`, which signs and broadcasts it (create the key once with `qorechaind tx pqc gen-key`, and register it on-chain once with `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, where `<name>` is the local key from `gen-key` or `recover-key`, or through QoreX or the SDK, which do it for you). The fee is fixed when the unsigned file is generated, so set the gas limit and the fee together: the fee must be at least the gas limit × 0.1 uqor. Gas limits below are indicative — simulate before you rely on them. See [First Transaction](/getting-started/first-transaction) and [Post-Quantum Signing](/developer-guide/post-quantum-signing).
 :::
 
 ---
@@ -65,7 +65,7 @@ The form's options (virtual machine, data-availability layer, gas token, sequenc
 
 ## Deploy via the CLI
 
-The CLI creates the rollup directly on-chain. `create-rollup` takes three positional arguments — the rollup ID, a profile, and the stake amount (in `uqor`) — plus an optional `--vm` flag.
+The CLI creates the rollup directly on-chain. `create-rollup` takes three positional arguments — the rollup ID, a profile, and the stake amount (in `uqor`) — plus optional flags (listed below). Since v3.2.8 a new `nft` or `custom` rollup must set `--execution-vm qledger-v1 --sequencing based`.
 
 :::tip
 Since chain version **v3.1.74**, `create-rollup` **applies the chosen profile's preset automatically** — settlement mode, sequencer, DA, gas model, and VM are all taken from the preset. You no longer need to set them by hand (previously the message hardcoded a sovereign configuration). The `--vm` flag now **defaults to empty**, so the profile's VM applies unless you explicitly override it.
@@ -94,13 +94,28 @@ qorechaind tx pqc cosign create-rollup.json \
   --from mykey --pqc-key mypqckey --chain-id qorechain-diana
 ```
 
-**Do not create a `defi` (ZK) rollup on mainnet yet.** The chain accepts the creation and escrows the stake. The verification-key messages are enabled on mainnet since chain v3.2.7 (12 November 2026) and were accepted on the testnet, but RDK 0.8.0 has no builder for them and no ZK rollup has been tried on either network. Choose an `optimistic` profile such as `nft` or `custom` for now (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
+**Example** for an optimistic rollup (v3.2.8 and later):
+
+```bash
+qorechaind tx rdk create-rollup my-nft-rollup nft 10000000000 \
+  --execution-vm qledger-v1 --sequencing based \
+  --from mykey \
+  --chain-id qorechain-diana \
+  --gas 600000 --fees 60000uqor \
+  --generate-only > create-rollup.json
+```
+
+**ZK settlement (`defi`) is not production ready.** The chain accepts the creation and escrows the stake. SNARK batches have been finalized on the testnet, no ZK rollup exists on mainnet, and the starter template's demo circuit does not pass the chain's proof check. See [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals).
 
 **Flags:**
 
 | Flag | Default | Description |
 | ---- | ------- | ----------- |
-| `--vm` | *(empty — use the profile's VM)* | Override the rollup VM type: `evm`, `cosmwasm`, `svm`, or `custom`. Leave unset to apply the preset's VM. (In the RDK clients the Wasm runtime is the **`native`** VM type — QoreChain Native — with `cosmwasm` kept as a legacy alias; `cosmwasm` is the on-wire value, which is what this chain-level flag takes.) |
+| `--vm` | *(empty: use the profile's VM)* | Override the rollup VM type: `evm`, `cosmwasm`, `svm`, or `custom`. Leave unset to apply the preset's VM. (In the RDK clients the Wasm runtime is the **`native`** VM type (QoreChain Native), with `cosmwasm` kept as a legacy alias; `cosmwasm` is the on-wire value, which is what this chain-level flag takes.) |
+| `--sequencing` | *(empty)* | `based` orders the rollup's transactions by their inclusion on QoreChain (`defi`, `gaming`, `enterprise`, and with `qledger-v1` also `nft` and `custom`) |
+| `--execution-vm` | *(empty)* | `qledger-v1`: required for a new `nft` or `custom` rollup, together with `--sequencing based` |
+| `--privacy` | *(empty)* | `encapsulated`: a private `defi` rollup with a Groth16 key |
+| `--verification-key-file` | *(empty)* | ZK profiles: register the verification key at creation |
 
 :::note The VM label is metadata
 `--vm` records which runtime your rollup uses. The host chain only settles the rollup; it does not execute its contracts. On the host chain, ordinary accounts cannot upload QoreChain Native code on either network, and the SVM lane is closed on mainnet (it is open on the testnet). This does not affect settlement of an off-chain rollup, but it limits what you can deploy onto those host-chain lanes.
@@ -122,12 +137,12 @@ qorechaind query rdk list-rollups
 
 ## Deploy with the TypeScript RDK (`@qorechain/rdk`) {#deploy-with-the-typescript-rdk-qorechainrdk}
 
-The Rollup Development Kit ships as two public npm packages for the same on-chain `x/rdk` module as the CLI. No rollup exists on either network yet, so no transaction path of the kit has been exercised on a live rollup; read [RDK 0.8.0: changes and limits](#rdk-050-limits) before you rely on it to send transactions:
+The Rollup Development Kit ships as two public npm packages for the same on-chain `x/rdk` module as the CLI. The testnet has rollups; this page did not exercise every transaction path of the kit against them. Read [RDK 0.8.0: changes and limits](#rdk-050-limits) before you rely on it to send transactions:
 
-* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.0`) — the TypeScript SDK: a config builder with preset profiles, transaction helpers for the rollup and settlement-batch lifecycles, native DA, typed read clients, settlement receipts with an ML-DSA-87 signature, the QCAI Rollup Copilot, cross-VM calldata helpers, and the watchtower. It depends on `@qorechain/sdk` `^0.10.0` (from 0.7.0; 0.6.x used `^0.9.0`) and `@qorechain/evm` `^0.8.0`.
-* **`create-qorechain-rollup`** (`v0.9.0`) — a scaffolder that clones one runnable starter template per profile (including the `multivm-rollup` template).
+* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.1`) — the TypeScript SDK: a config builder with preset profiles, transaction helpers for the rollup and settlement-batch lifecycles, native DA, typed read clients, settlement receipts with an ML-DSA-87 signature, the QCAI Rollup Copilot, cross-VM calldata helpers, and the watchtower. It depends on `@qorechain/sdk` `^0.10.0` (from 0.7.0; 0.6.x used `^0.9.0`) and `@qorechain/evm` `^0.8.0`.
+* **`create-qorechain-rollup`** (`v0.9.1`) — a scaffolder that clones one runnable starter template per profile (including the `multivm-rollup` template).
 
-These are published to npm. The repo also ships a published operator CLI, **`@qorechain/rdk-cli`** (`qorollup`, `v0.9.0`), with `doctor`, `create`, `status`, `watch`, `params`, `suggest`, lifecycle (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw`, and `faucet` commands, plus the `receipt`, `advise`, and `watchtower` commands. Since 0.7.1 its transaction commands sign hybrid (see the limits below).
+These are published to npm. The repo also ships a published operator CLI, **`@qorechain/rdk-cli`** (`qorollup`, `v0.9.1`), with `doctor`, `create`, `status`, `watch`, `params`, `suggest`, lifecycle (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw`, and `faucet` commands, plus the `receipt`, `advise`, and `watchtower` commands. Since 0.7.1 its transaction commands sign hybrid (see the limits below).
 
 Highlights by release:
 
@@ -141,13 +156,14 @@ Highlights by release:
 * **v0.7.0 (GitHub release of 27 October 2026)**: ready for chain v3.2.5 in all five languages (both networks run it, and v3.2.6 and v3.2.7 too: mainnet applied v3.2.5 on 29 October 2026, v3.2.6 on 4 November and v3.2.7 on 12 November, the testnet v3.2.5 on 26 October and v3.2.6 on 27 October; both networks have since moved to later releases), and it fixes how withdrawals and data-availability blobs are hashed: withdrawal proofs built with the 0.6.x defaults never verified on chain, and 0.7.0 builds the chain's exact tree. It moves to `@qorechain/sdk` `^0.10.0`, and the templates pin `@qorechain/rdk` `^0.7.0`. The details are below.
 * **v0.7.1 (GitHub release of 30 October 2026)**: a hotfix for the `qorollup` operator CLI, whose transaction commands now sign hybrid, as both networks require.
 * **v0.8.0 (GitHub release of 30 October 2026)**: the Python, Go, Rust and Java clients sign hybrid too, so every RDK client can send transactions on mainnet and the testnet. Java 21 is required.
-* **v0.9.0 (GitHub release of 12 November 2026; current)**: supports chain v3.2.8 (on the testnet from 12 November 2026, on mainnet from 18 November 2026): rollup data posting, based sequencing, qledger-v1 optimistic rollups with fraud proofs, private rollups, canonical ZK inputs; STARK settlement is paused. See the [release notes on GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). A new account must register its post-quantum key in a transaction of its own before anything else; the RDK clients 0.9.0 do that registration for you.
+* **v0.9.1 (GitHub release of 25 November 2026; current)**: a fix release: `qledger-v1` entries posted through a wrapper (authz or group) are read back, so a watcher can check and challenge the batch that consumed them.
+* **v0.9.0 (GitHub release of 12 November 2026)**: supports chain v3.2.8 (on the testnet from 12 November 2026, on mainnet from 18 November 2026): rollup data posting, based sequencing, qledger-v1 optimistic rollups with fraud proofs, private rollups, canonical ZK inputs; STARK settlement is paused. See the [release notes on GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). A new account must register its post-quantum key in a transaction of its own before anything else; the RDK clients 0.9.0 do that registration for you.
 
-**Published versions (checked on every registry on 12 November 2026).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` and `create-qorechain-rollup`: **0.9.0** (`latest`); PyPI `qorechain-rdk`: 0.9.0; crates.io `qorechain-rdk`: 0.9.0; Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.0 (earlier versions stay available); Go module `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.0` (the module proxy's `@latest` can lag a new tag, so pin `@v0.9.0` explicitly). The GitHub release is [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0).
+**Published versions (checked on 11 December 2026).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` and `create-qorechain-rollup`: **0.9.1** (`latest`); PyPI `qorechain-rdk`: 0.9.1; crates.io `qorechain-rdk`: 0.9.1; Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.1 (earlier versions stay available); Go module `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.1` (the module proxy's `@latest` can lag a new tag, so pin the version explicitly). The GitHub release is [v0.9.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1).
 
 #### RDK 0.8.0: changes and limits {#rdk-050-limits}
 
-This section states what the published 0.8.0 packages do (and what 0.7.1, 0.7.0, 0.6.2, 0.6.1 and 0.6.0 changed before them), checked against the package contents and the GitHub release notes, and what they still cannot do. None of these items is a chain behaviour. Where a statement says "untested live", no rollup exists on either network, so the path has only been checked against the code and offline.
+This section states what the published 0.8.0 packages do (and what 0.7.1, 0.7.0, 0.6.2, 0.6.1 and 0.6.0 changed before them), checked against the package contents and the GitHub release notes, and what they still cannot do. None of these items is a chain behaviour. Where a statement says "untested live", the path had only been checked against the code and offline when it was written. The current release is 0.9.1.
 
 **What 0.8.0 and 0.7.1 changed** (the [0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0) and [0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1) release notes have the full list). Both networks require a hybrid (ML-DSA-87 + secp256k1) signature on native-lane transactions.
 
@@ -158,9 +174,9 @@ This section states what the published 0.8.0 packages do (and what 0.7.1, 0.7.0,
 * **0.8.0: Java 21 is required** (it was 17), because the QoreChain Java SDK it depends on needs it.
 * **0.8.0: new dependencies.** `qorechain-sdk` 0.10.x on PyPI, the Go module `github.com/qorechain/qorechain-sdk/packages/go` `v0.10.0`, `qorechain-sdk` 0.10 on crates.io (Rust moves to `cosmrs` 0.22) and `io.github.qorechain:qorechain-sdk` `[0.10.0,0.11)` on Maven. The templates pin `@qorechain/rdk` `^0.8.0`.
 * **0.8.0: Go `RdkTxClient.Sign` returns `([]byte, error)`**, because hybrid signing can fail. This breaks Go code that used the old single return value.
-* **Untested live.** No rollup exists on either network, so no hybrid transaction from any client has been sent through a live rollup.
+* **Untested live** at the time of 0.8.0: no rollup existed on either network then.
 
-**What 0.7.0 changed** (all five languages, unless a line says otherwise; the [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.0) have the full list). Behaviour that belongs to chain v3.2.5 is labelled with its network: **both networks run v3.2.5 or later (today mainnet runs v3.2.9 and the testnet v3.2.10)**.
+**What 0.7.0 changed** (all five languages, unless a line says otherwise; the [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.0) have the full list). Behaviour that belongs to chain v3.2.5 is labelled with its network: **both networks run v3.2.5 or later (today mainnet runs v3.2.10 and the testnet v3.3.0)**.
 
 * **Withdrawal proofs verify on chain.** The Merkle and withdrawal helpers defaulted to SHA-256 and re-hashed each leaf, while the chain hashes nodes with SHAKE-256 and builds its leaves from the withdrawal itself, so a proof built with the 0.6.x defaults never verified. `withdrawalsTree` now builds a batch's withdrawals root and every proof exactly as the chain does (leaf position is the withdrawal index): with first-form leaves, or with second-form leaves that also name the chain id, which the chain uses for batches from v3.2.5 (both networks). `withdrawalLeafV1` and `withdrawalLeafV2` build one leaf, `assembleWithdrawalProof` builds the chain's tree by default, and the generic Merkle helpers default to SHAKE-256. This is breaking for code that relied on the SHA-256 defaults (pass `hash` explicitly to keep them). The new byte formats were tested against vectors produced by the chain's own code, and every withdrawal proof in those vectors is accepted by the chain's verifier. See [Leaf and node encoding](/rollups/zk-stark-withdrawals#leaf-and-node-encoding).
 * **`qorollup withdraw` checks before it pays.** It takes the batch's withdrawals (`qorollup withdraw --file withdrawal.json [--dry-run]`), builds the proof under the batch's own binding, and refuses before paying a fee when the result is not the batch's on-chain `withdrawals_root`.
@@ -180,7 +196,7 @@ This section states what the published 0.8.0 packages do (and what 0.7.1, 0.7.0,
 **What 0.6.1 changed** (all five languages, unless a line says otherwise; the [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.6.1) have the full list):
 
 * **Receipt verification compares every field.** `verifySettlementReceipt` now requires every anchor field the receipt states to equal the chain's anchor (a mismatch names the field), requires `batchStateRoot` to equal the chain's batch root, and refuses a receipt with an unknown `version` or an `algorithm` other than `ML-DSA-87` before anything is read from the chain. The result carries the chain's matched `anchor` and, when valid, a `verifiedReceipt` rebuilt from chain state; `qorollup receipt verify --json` returns that chain-read receipt as `receipt`. See [Settlement receipts](/rollups/settlement-receipts#what-060-verifies).
-* **Native data availability: leave `dataHash` empty.** Every rollup profile uses `native` data availability, where the chain accepts a non-empty `data_hash` only when a matching blob is stored on chain, and no transaction can store one (see [Data Availability](/rollups/data-availability)). The six starter templates put a data hash on their batches in 0.6.0 and earlier, so the chain refused every template batch after the fee was paid. They now leave it empty; `SubmitBatchInput.dataHash` is optional in TypeScript (omitted means empty), `dataHashError` (`data_hash_error`, `DataHashError`, `Rules.dataHashError`) exposes the rule, and `RdkTxClient.submitBatch` refuses such a batch before broadcasting when it can read the rollup (a hybrid client with a REST endpoint).
+* **Native data availability: leave `dataHash` empty** (the rule before v3.2.8). Every rollup profile uses `native` data availability, where the chain accepts a non-empty `data_hash` only when a matching blob is stored on chain, and no transaction can store one (see [Data Availability](/rollups/data-availability)). The six starter templates put a data hash on their batches in 0.6.0 and earlier, so the chain refused every template batch after the fee was paid. They now leave it empty; `SubmitBatchInput.dataHash` is optional in TypeScript (omitted means empty), `dataHashError` (`data_hash_error`, `DataHashError`, `Rules.dataHashError`) exposes the rule, and `RdkTxClient.submitBatch` refuses such a batch before broadcasting when it can read the rollup (a hybrid client with a REST endpoint).
 * **Optimistic templates publish the canonical state root.** The chain judges an optimistic batch by its canonical transition root, a SHAKE-256 commitment of the batch's previous state root, data hash and transaction count (`batchTransitionRoot` in the RDK, with `transitionRootVersionFor` choosing the binding the connected network applies). The `custom`, `multivm` and `nft` templates used to submit a fixed placeholder root, which does not match the canonical root the chain checks; they now publish the canonical root and no longer send a placeholder proof. The `nft` template's `challenge.ts` reads the batch from chain and challenges only a batch whose root is provably wrong. Do not hand-roll the formula: use `batchTransitionRoot` so the binding matches the network you submit to. The chain's own check is the same for every client, so an optimistic batch whose state root is not the canonical root can be challenged successfully, whichever client sent it.
 * **New helpers.** `fraudProof`, `transitionRootVersionForBatch`, `receiptSchemaError` with `SUPPORTED_RECEIPT_VERSIONS`, `RestClient.getProtocolFeatures` / `isProtocolFeatureEnabled` (a chain without the route reads as "not enabled") and `getAppliedPlanHeight`. `@qorechain/rdk` now depends on `@noble/hashes` directly (SHAKE-256 for the transition root; it was already installed through `@qorechain/sdk`). The templates pin `@qorechain/rdk` `^0.6.1`.
 
@@ -197,18 +213,18 @@ This section states what the published 0.8.0 packages do (and what 0.7.1, 0.7.0,
 * **Python, Go, Rust and Java.** The read-side fixes above (singular PQC route, `latest_batch`, anchor sign bytes v2, challenge-window rules, id and withdrawal checks) are in the published packages of the four other languages as well.
 * **Breaking changes.** `encodeCrossVmCalldata` takes `targetVm`, and `CROSS_VM_DEFAULT_SIGNATURE` changed. `RollupHealth` and `BatchDeadline` carry a `challengeWindow` instead of the old seconds-based deadline.
 
-**Limits that remain in 0.8.0:**
+**Limits noted for 0.8.0, updated for the current release:**
 
-* **ZK settlement has not been tried on either network.** The `defi` profile, the `defi-rollup` template and every rollup created with `zk` settlement are affected: the verification-key messages are enabled on mainnet since chain v3.2.7 (12 November 2026) and on the testnet since 6 November 2026, but no ZK rollup has been created and RDK 0.8.0 has no builder for the messages. Use `optimistic` settlement for now (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
-* **The `defi` template's demo circuit cannot verify.** It is a `snarkjs` multiplier circuit, while the chain checks Groth16 over BLS12-381 with three public inputs (the previous state root, the new state root and the data hash). Even once key registration exists, a proof from the demo circuit would not pass; replace the circuit with your own state-transition circuit.
+* **ZK settlement is not production ready.** SNARK batches have been finalized on the testnet, no ZK rollup exists on mainnet, and STARK is refused since v3.2.8. RDK 0.9.1 has a builder for the verification key (`setVerificationKey`).
+* **The `defi` template's demo circuit cannot verify.** It is a `snarkjs` multiplier circuit, while the chain checks Groth16 over BLS12-381 against public inputs it does not expose (see [Groth16 inputs](/rollups/rdk-v328#groth16)). Replace the circuit with your own state-transition circuit.
 * **Fixed in 0.7.0: withdrawal Merkle helpers.** In 0.6.2 and earlier the helpers defaulted to SHA-256 and a proof built with the defaults never verified on chain; use `withdrawalsTree` / `assembleWithdrawalProof` from 0.7.0 (see [Leaf and node encoding](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)).
 
 * **Hybrid signing needs your post-quantum key.** Every client (TypeScript, the `qorollup` CLI from 0.7.1, and Python, Go, Rust and Java from 0.8.0) signs hybrid only when it has a post-quantum keypair; without one a transaction is classical-only and both networks refuse it. Releases before those versions sign classical-only, so the CLI before 0.7.1 and the Python, Go, Rust and Java clients before 0.8.0 cannot send a transaction the networks accept. The Python message builders have no `anchor_signature` or `validator_set_hash` field (checked in the 0.8.0 source; not checked for the other three), so for an anchored batch from Python build and sign with the chain CLI (`--generate-only`, then `qorechaind tx pqc cosign`) or use the TypeScript client with a `pqcKeypair`.
-* **No hybrid creation of a rollup has been exercised live,** because no rollup exists on either network. The same holds for anchored batches, withdrawals and the whole receipt flow.
+* **Not run for this page.** The TypeScript kit's create, anchor, withdrawal and receipt paths were not run against a live rollup for this page. The RDK team's testnet run of the v3.2.8 flow is on [RDK on v3.2.8](/rollups/rdk-v328#worked-flow).
 * **Anchoring needs the creator.** A batch is anchored in the same transaction only if the creator's signature is in it. If the sequencer is another address, the creator has to sign the v2 bytes out of band and the sequencer sends the result.
 * **The cross-VM precompile at `0x…0901` is not active on mainnet**, so a call from a contract does nothing there. On the testnet it is active with an allowlist, and a call was tested with `eth_call` on 7 November 2026 (see [Multi-VM](/rollups/multi-vm)).
 * **Challenge-window length.** The kit reads a rollup's own window only when the node reports it (the package documents this as v3.2.4 and later, which both networks run). Otherwise it uses the module's default window; pass `challengeWindowSecs` for a rollup that configured its own. The older helpers `challengeWindowDeadline` and `isChallengeWindowClosed` are still exported and still take seconds, so do not feed them a block height.
-* **Data availability.** No transaction posts a blob, so a batch on a `native` or `both` rollup must leave `dataHash` empty (see [Data Availability](/rollups/data-availability)). `buildDaBlob` hashed with SHA-256 in 0.6.2 and earlier; from 0.7.0 its commitment is the chain's SHAKE-256.
+* **Data availability.** From v3.2.8 data is posted with `MsgPostRollupData` (RDK 0.9.0 and later); see [Data Availability](/rollups/data-availability) for what `dataHash` may name. `buildDaBlob` hashed with SHA-256 in 0.6.2 and earlier; from 0.7.0 its commitment is the chain's SHAKE-256.
 
 **Versions before 0.8.0.** 0.7.0 and earlier cannot send `qorollup` transactions the networks accept (fixed in 0.7.1), and before 0.8.0 the Python, Go, Rust and Java clients could not send any transaction. 0.6.2 and earlier build withdrawal proofs that never verify on chain and hash `buildDaBlob` with SHA-256; use 0.8.0. 0.6.1 and earlier installed the `qorollup` CLI from npm in a state where it printed nothing and exited 0 (fixed in 0.6.2). 0.6.0 compares fewer fields in receipt verification than 0.6.1 and ships templates that submit batches the chain refuses (a data hash on a native-DA rollup, a placeholder state root on the optimistic ones). 0.5.0 and earlier should not be used for settlement receipts, the watchtower or cross-VM calldata: 0.5.0 looked up the creator's key on a route the networks do not serve (so receipt verification failed closed on every genuine receipt), rebuilt only the v1 anchor message, read a block height as a timestamp (every batch age and challenge deadline was wrong, and the watchtower raised its deadline alert at once for every batch), called a latest-batch route the chain does not serve, read only the first 50 batches, encoded a function the precompile does not decode, and shipped templates that signed classical-only. 0.4.x had no hybrid signing in the transaction client.
 
@@ -224,17 +240,17 @@ pip install qorechain-rdk
 cargo add qorechain-rdk
 
 # Go (pin the version)
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.0
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 
 # Java (Maven / Gradle)
-# io.github.qorechain:qorechain-rdk:0.9.0 (needs Java 21)
+# io.github.qorechain:qorechain-rdk:0.9.1 (needs Java 21)
 ```
 
 ```python
 import qorrdk
 ```
 
-Current published versions, all **0.9.0** (checked 12 November 2026): Python `qorechain-rdk` (PyPI, import `qorrdk`), Go module `github.com/qorechain/qorechain-rdk/packages/go` (`v0.9.0`), Rust `qorechain-rdk` (crates.io) and Java `io.github.qorechain:qorechain-rdk` (Maven Central; **Java 21 or later** from 0.8.0). These clients read chain state and, from 0.8.0, send transactions signed hybrid when you give them a post-quantum keypair (see [RDK 0.8.0: changes and limits](#rdk-050-limits)).
+Current published versions, all **0.9.1** (checked 11 December 2026): Python `qorechain-rdk` (PyPI, import `qorrdk`), Go module `github.com/qorechain/qorechain-rdk/packages/go` (`v0.9.1`), Rust `qorechain-rdk` (crates.io) and Java `io.github.qorechain:qorechain-rdk` (Maven Central; **Java 21 or later** from 0.8.0). These clients read chain state and, from 0.8.0, send transactions signed hybrid when you give them a post-quantum keypair (see [RDK 0.8.0: changes and limits](#rdk-050-limits)).
 
 :::note
 The TypeScript RDK and its templates default to the **`qorechain-diana`** testnet, and the presets reach the live public endpoints out of the box. Pin versions and validate on testnet before mainnet.
@@ -259,7 +275,7 @@ npx create-qorechain-rollup my-rollup --template defi-rollup --network testnet -
 The scaffolder prints the documented stake and creation-burn cost and the next steps to create your rollup and read its status.
 
 :::caution What the scaffolded scripts can do
-The templates of `create-qorechain-rollup` 0.9.0 depend on `@qorechain/rdk` `^0.9.0`. Their `create` and `submit-batch` scripts connect through `connectOperator()` in `src/signer.ts`, which resolves your post-quantum key from `QORE_MNEMONIC` (or from `QORE_PQC_SEED_HEX` when you sign with `QORE_OPERATOR_PRIVATE_KEY_HEX`), checks it against the chain, and signs hybrid; with neither set the script warns and signs classical-only, which both networks refuse. No rollup has been created through a template on a live network, so this path is untested live. The starter's `submit-batch` script is a reference flow only: since 0.6.1 it leaves `dataHash` empty (the chain refuses a data hash on a native-DA rollup), and the optimistic templates publish the canonical state root instead of a placeholder; it still uses illustrative values for the rest, and it is not expected to finalise a batch on a live network. The `defi-rollup` template (ZK) stops before sending a batch from 0.7.0, because the chain would refuse it (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
+The templates of `create-qorechain-rollup` 0.9.x depend on `@qorechain/rdk` `^0.9.0`. Their `create` and `submit-batch` scripts connect through `connectOperator()` in `src/signer.ts`, which resolves your post-quantum key from `QORE_MNEMONIC` (or from `QORE_PQC_SEED_HEX` when you sign with `QORE_OPERATOR_PRIVATE_KEY_HEX`), checks it against the chain, and signs hybrid; with neither set the script warns and signs classical-only, which both networks refuse. This path was not run against a live network for this page. The starter's `submit-batch` script is a reference flow only: since 0.6.1 it leaves `dataHash` empty (the chain refuses a data hash on a native-DA rollup), and the optimistic templates publish the canonical state root instead of a placeholder; it still uses illustrative values for the rest, and it is not expected to finalise a batch on a live network. The `defi-rollup` template (ZK) stops before sending a batch from 0.7.0, because the chain would refuse it (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
 :::
 
 ### Build a rollup configuration from code
@@ -306,7 +322,7 @@ For batches, use `rdk.rest.getBatch(rollupId, index)` or `qorechaind query rdk b
 
 ## Lifecycle management
 
-A rollup moves through `pending`, `active`, `paused`, and `stopped` states; a new rollup starts `active` immediately. Only the creator can pause, resume or stop it (enforced since chain version v3.2.0). Each command below follows the same two-step pattern as creation: generate the unsigned transaction, then cosign it.
+A rollup moves through `pending`, `active`, `paused`, and `stopped` states; a new rollup starts `active` immediately. Only the creator can pause, resume or stop it (enforced since chain version v3.2.0); a based rollup is paused, resumed and stopped by governance only. Each command below follows the same two-step pattern as creation: generate the unsigned transaction, then cosign it.
 
 ### Pause
 
@@ -361,10 +377,10 @@ Rollup operators submit settlement batches, and challengers can dispute optimist
 
 ### Who can submit, and in what order
 
-* **Only the rollup's configured sequencer address — or, when none is configured (every preset), its creator — may submit batches.** Based and shared sequencing do not yet admit proposer sets or rosters: they are labels today, and the creator submits.
+* **Who submits depends on the rollup.** On a `qledger-v1` rollup (new `nft` and `custom` rollups) any account holding a submitter bond (1,000 QOR) may submit; on a based `zk` Groth16 rollup any account may; otherwise only the configured sequencer address or, when none is configured, the creator. See [Based sequencing](/rollups/rdk-v328#based-sequencing).
 * Batches form a chain: the first batch has index `0`; each later batch must use the next index and carry the previous batch's state root as `prev_state_root`.
-* A batch that carries a data hash on a `native` or `both` rollup is refused unless a matching blob is already stored (see [Data Availability](/rollups/data-availability)). A batch with no data hash is not checked.
-* A `zk` rollup must attach a proof, and the proof must verify; no ZK batch can be accepted yet (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
+* On a based rollup a batch sets `--inbox-end`, and `--data-hash` is the inbox range hash (`qorechaind query rdk inbox`). On a native-DA rollup that is not based, a data hash must be the SHA-256 of a retained post (see [Data Availability](/rollups/data-availability)). A batch with no data hash on such a rollup is not checked.
+* A `zk` rollup must attach a SNARK proof that verifies against its registered key; STARK batches are refused since v3.2.8 (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
 * **From chain v3.2.5 (both networks):** a batch's `withdrawals_root` must be empty or exactly 32 bytes, and a rollup holds at most 4,096 pending optimistic batches (`MAX_PENDING_OPTIMISTIC_BATCHES` in the RDK); batches also finalize in index order, so a later batch waits for an earlier one that is still `submitted` or `challenged`. The RDK checks the root's length before every submission. Before v3.2.5 none of these three rules applied.
 
 ### Submit a batch {#submit-a-batch}
@@ -385,7 +401,8 @@ qorechaind tx pqc cosign batch.json --from mykey --pqc-key mypqckey --chain-id q
 | ---- | ----------- |
 | `--prev-state-root` | Hex state root the batch starts from (required for every batch after index `0`) |
 | `--tx-count` | Number of rollup transactions in the batch |
-| `--data-hash` | Hex hash of the batch data posted as a DA blob (leave empty unless the matching blob is stored on chain; from v3.2.8 blobs are posted with `MsgPostRollupData`, see [Data Availability](/rollups/data-availability)) |
+| `--data-hash` | Hex hash of the batch data: the inbox range hash on a based rollup, the SHA-256 of a retained post on another native-DA rollup, otherwise empty (see [Data Availability](/rollups/data-availability)) |
+| `--inbox-end` | Based rollups (v3.2.8 and later): the last inbox sequence the batch consumes |
 | `--withdrawals-root` | Hex Merkle root of the batch's L2 → L1 withdrawals (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)) |
 | `--anchor-signature` | Hex ML-DSA-87 signature by the rollup **creator** over the v2 anchor sign bytes (since v3.2.2); the batch is then anchored in `x/multilayer` in the same transaction, and a refused anchor refuses the batch |
 | `--validator-set-hash` | Hex validator-set commitment carried in the anchor and covered by the signature |
@@ -397,7 +414,7 @@ qorechaind query rdk anchor-sign-bytes [layer-id] [batch-index] [state-root-hex]
   --chain-id qorechain-diana --tx-count 120
 ```
 
-`layer-id` is the rollup's layer id (the rollup id for rollups created by the RDK). From TypeScript, `RdkTxClient.submitBatch` in `@qorechain/rdk` 0.6.0 and later signs the anchor for you when the client signs hybrid and is the rollup's creator, and `anchorSignBytesForBatch` gives a creator the bytes to sign out of band (see [RDK 0.8.0: changes and limits](#rdk-050-limits)). The ZK `--proof` for a `zk` rollup has no CLI flag today, and the resolve-challenge message is not a CLI command: use a client. See [Settlement receipts](/rollups/settlement-receipts) for what an anchor does and does not prove. No rollup, layer or anchor exists on either network yet.
+`layer-id` is the rollup's layer id (the rollup id for rollups created by the RDK). From TypeScript, `RdkTxClient.submitBatch` in `@qorechain/rdk` 0.6.0 and later signs the anchor for you when the client signs hybrid and is the rollup's creator, and `anchorSignBytesForBatch` gives a creator the bytes to sign out of band (see [RDK 0.8.0: changes and limits](#rdk-050-limits)). The ZK `--proof` for a `zk` rollup has no CLI flag today, and the resolve-challenge message is not a CLI command: use a client. See [Settlement receipts](/rollups/settlement-receipts) for what an anchor does and does not prove. No rollup or anchor exists on mainnet; the testnet has both.
 
 ### Challenge a batch (optimistic rollups) {#challenge-a-batch-optimistic-rollups}
 

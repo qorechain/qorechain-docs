@@ -113,7 +113,7 @@ node sign.mjs
 
 Usa un tuo account testnet (mai una mnemonica mainnet negli script). L'account
 ha bisogno di QOR testnet e di una chiave ML-DSA-87 registrata; i wallet
-QoreChain la registrano alla creazione dell'account, e
+QoreChain la registrano con la prima transazione dell'account, e
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)
 mostra come registrarla con QoreSign.
 

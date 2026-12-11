@@ -12,7 +12,7 @@ La lane SVM est la partie de QoreChain compatible avec Solana : vous déployez d
 Cette page explique comment lire l'état de la lane, comment fonctionnent les programmes, les comptes et le loyer, comment un portefeuille SVM enregistre une clé post-quantique, ce que signifient les limites de garde, et quels exemples peuvent être exécutés aujourd'hui.
 
 :::note Testnet d'abord, et la lane y est ouverte depuis la proposition 37
-La v3.2.8 a atteint le testnet **`qorechain-diana`** le 12 novembre 2026 et le mainnet **`qorechain-vladi`** le 18 novembre 2026 (proposition de gouvernance 17, hauteur 4,273,000). Aujourd'hui, le testnet exécute la v3.2.10 et le mainnet la v3.2.9. **La lane est désactivée sur le mainnet** (`GET /qorechain/svm/v1/params` y indiquait `enabled` `false`, vérifié le 29 novembre 2026). La mise à niveau a fermé la lane sur le testnet (les écritures SVM échouaient, `MsgRegisterSVMPQCKey` était refusé). **La proposition de gouvernance 37 a été adoptée et l'a ouverte sur `qorechain-diana`** : elle a mis `enabled: true`, laissé les autres paramètres tels quels et levé la pause du coupe-circuit sur `MsgExecuteProgram` et sur les appels inter-VM. Lors de la vérification du 12 novembre 2026 après le vote, `GET /qorechain/svm/v1/params` montrait `enabled: true` et la liste du coupe-circuit ne contenait que `/cosmwasm.wasm.v1.MsgStoreCode`. Lisez toujours l'état en direct d'abord (section suivante) et ne le supposez pas.
+La v3.2.8 a atteint le testnet **`qorechain-diana`** le 12 novembre 2026 et le mainnet **`qorechain-vladi`** le 18 novembre 2026 (proposition de gouvernance 17, hauteur 4,273,000). Aujourd'hui, le testnet exécute la v3.3.0 et le mainnet la v3.2.10. **La lane est désactivée sur le mainnet** (`GET /qorechain/svm/v1/params` y indiquait `enabled` `false`, vérifié le 29 novembre 2026). La mise à niveau a fermé la lane sur le testnet (les écritures SVM échouaient, `MsgRegisterSVMPQCKey` était refusé). **La proposition de gouvernance 37 a été adoptée et l'a ouverte sur `qorechain-diana`** : elle a mis `enabled: true`, laissé les autres paramètres tels quels et levé la pause du coupe-circuit sur `MsgExecuteProgram` et sur les appels inter-VM. Lors de la vérification du 12 novembre 2026 après le vote, `GET /qorechain/svm/v1/params` montrait `enabled: true` et la liste du coupe-circuit ne contenait que `/cosmwasm.wasm.v1.MsgStoreCode`. Lisez toujours l'état en direct d'abord (section suivante) et ne le supposez pas.
 :::
 
 ## Pourquoi c'est important {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-Un assistant typé pour ces paramètres (et un constructeur sûr pour une proposition de paramètres) fait partie de la version brouillon du SDK pour la v3.2.8, qui n'est pas encore publiée. Une prochaine version du SDK l'ajoutera ; utilisez d'ici là la ligne de commande ou la route REST.
+Le SDK 0.15.0 comprend des assistants pour ces paramètres et pour une proposition de paramètres : `fetchSvmUpdateParams` et `validateSvmUpdateParams` en TypeScript.
 
 ### Identité du cluster {#cluster-info}
 
@@ -213,7 +213,7 @@ Le compositeur Python est `msg.svm.register_svm_pqc_key(sender=, ...)` et celui 
 
 ## Limites de garde {#custody}
 
-Chaque lamport détenu par un programme, une adresse dérivée d'un programme ou un compte de données est adossé à des uqor que le module SVM conserve dans un réservoir unique, appelé la garde. Trois paramètres gouvernés la bornent. Tous sont en uqor ; 1 QOR vaut 1 000 000 uqor. La gouvernance les modifie par une proposition de paramètres, et une proposition doit envoyer les douze champs, car elle remplace l'ensemble en bloc.
+Chaque lamport détenu par un programme, une adresse dérivée d'un programme ou un compte de données est adossé à des uqor que le module SVM conserve dans un réservoir unique, appelé la garde. Trois paramètres gouvernés la bornent. Tous sont en uqor ; 1 QOR vaut 1 000 000 uqor. La gouvernance les modifie par une proposition de paramètres, et une proposition doit envoyer tous les champs affichés par la réponse des paramètres en vigueur (douze sur le mainnet, davantage sur le testnet à partir de la v3.3.0), car elle remplace l'ensemble en bloc.
 
 | Paramètre | Valeur en direct | En termes simples |
 | --------- | ---------------- | ----------------- |
@@ -272,7 +272,7 @@ Non exécutés (pas encore testé sur le réseau réel) : déploiement de progra
 
 ## Mainnet {#mainnet}
 
-Le mainnet exécute la v3.2.9 (depuis le 26 novembre 2026) avec la lane SVM désactivée, et son point de terminaison SVM public est en lecture seule. Ne construisez rien sur la lane pour le mainnet ; planifiez uniquement par rapport au testnet.
+Le mainnet exécute la v3.2.10 (depuis le 9 décembre 2026) avec la lane SVM désactivée, et son point de terminaison SVM public est en lecture seule. Ne construisez rien sur la lane pour le mainnet ; planifiez uniquement par rapport au testnet.
 
 ## Voir aussi {#see-also}
 

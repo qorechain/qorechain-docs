@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain은 네이티브, EVM, SVM 실행 환경 전반에서 여러 지갑 유형을 지원합니다. 사용 목적에 맞는 지갑을 선택하세요.
 
 :::note
-아래 값들은 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 2026년 6월 7일부터 운영 중, 2026년 11월 26일부터 릴리스 v3.2.9)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 2026년 11월 24일부터 릴리스 v3.2.10, 그 전에는 11월 20일부터 v3.2.9)을 모두 다룹니다. 두 네트워크의 공개 엔드포인트는 [네트워크](/appendix/networks#public-endpoints) 문서에 정리되어 있습니다.
+아래 값들은 **`qorechain-vladi`** 메인넷(EVM 체인 ID **9801**, 2026년 6월 7일에 처음 출시, 현재 체인의 첫 블록은 2026년 6월 29일, 2026년 12월 9일부터 릴리스 v3.2.10)과 **`qorechain-diana`** 테스트넷(EVM 체인 ID **9800**, 2026년 12월 8일부터 릴리스 v3.3.0)을 모두 다룹니다. 두 네트워크의 공개 엔드포인트는 [네트워크](/appendix/networks#public-endpoints) 문서에 정리되어 있습니다.
 :::
 
 ## QoreX (권장) {#qorex}
@@ -138,7 +138,7 @@ console.log("Current slot:", slot);
 
 ## PQC 지원 지갑 (Cosmos 경로에서 필수)
 
-QoreChain은 cosmos 트랜잭션 경로에서 하이브리드 포스트 퀀텀 암호화(PQC)를 요구합니다. 현재 운영 중인 네트워크(v3.2.x)의 네트워크 기본값은 `hybrid_signature_mode = required`이며 `allow_classical_fallback = false`입니다 — 즉 **모든 cosmos 경로 트랜잭션은 표준 secp256k1(ECDSA) 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 합니다**. PQC 계정에서 보낸 클래식 전용 cosmos 트랜잭션은 거부됩니다.
+QoreChain은 cosmos 트랜잭션 경로에서 하이브리드 포스트 퀀텀 암호화(PQC)를 요구합니다. 현재 운영 중인 네트워크의 네트워크 기본값은 `hybrid_signature_mode = required`이며 `allow_classical_fallback = false`입니다 — 즉 **모든 cosmos 경로 트랜잭션은 표준 secp256k1(ECDSA) 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 합니다**. PQC 계정에서 보낸 클래식 전용 cosmos 트랜잭션은 거부됩니다.
 
 :::caution Cosmos 트랜잭션에는 하이브리드 PQC 확장이 필요합니다
 cosmos 경로에서 일반 클래식 트랜잭션을 보내면 거부됩니다. Dilithium-5 서명을 `PQCHybridSignature` 트랜잭션 확장으로 첨부해야 합니다. 표준 CosmJS / Keplr 툴링은 이 확장을 자체적으로 생성하지 않습니다 — `qorechaind tx pqc cosign` CLI 명령어, QoreChain SDK의 하이브리드 서명(아래 참고), 또는 직접 코드로 구현하려면 오픈소스 [**qorechain-pqc**](/developer-guide/post-quantum-signing) 라이브러리(`hybridSignBytes`)를 사용하세요. 유일한 예외는 제네시스 gentx, PQC 키 등록/마이그레이션 트랜잭션, 그리고 등록된 키가 없는 운영자 계정의 unjail입니다.
@@ -163,12 +163,12 @@ qorechaind tx pqc gen-key mypqc
 포스트 퀀텀 키는 계정당 한 번, 키 등록 트랜잭션으로 **명시적으로 등록**합니다. 이 트랜잭션(및 키 마이그레이션)은 완전히 새로운 계정이 부트스트랩할 수 있도록 클래식 방식으로 서명할 수 있으며, 그 이후에는 모든 Cosmos 레인 트랜잭션에 하이브리드 서명이 포함되어야 합니다.
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-v3.2.3부터는 `qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...`로 등록하여 선택적인 소유 증명을 첨부할 수 있으며, 체인은 약한 키, 퇴화(degenerate) 키, 이미 사용된 키도 거부합니다. PQC 키 파일을 니모닉만큼 신중하게 백업하세요. (키는 `qorechaind tx pqc recover-key`로 니모닉에서 다시 도출할 수 있으며, `tx pqc rotate-key`로 교체할 수 있습니다.) QoreX와 QoreChain SDK는 키를 대신 등록해 줍니다. 서명된 송금의 전체 예시는 [첫 번째 트랜잭션](/getting-started/first-transaction#register-pqc-key)을 참고하세요.
+`--pqc-key`는 `gen-key` 또는 `recover-key`로 만든 로컬 키의 이름이며, CLI는 이를 사용해 소유 증명을 첨부합니다. 이 명령은 두 네트워크 모두에서 동작합니다(v3.2.3부터). 테스트넷은 증명이 없는 첫 등록을 거부하므로(`pqc` 코드 231, 수수료 없음), 증명을 담을 수 없는 기존 `tx pqc register-key` 명령으로는 그곳에서 첫 등록을 할 수 없습니다. 이미 등록된 키가 있는 계정은 할 일이 없습니다. 체인은 약한 키, 퇴화(degenerate) 키, 이미 사용된 키도 거부합니다. PQC 키 파일을 니모닉만큼 신중하게 백업하세요. (키는 `qorechaind tx pqc recover-key`로 니모닉에서 다시 도출할 수 있으며, `tx pqc rotate-key`로 교체할 수 있습니다.) QoreX와 QoreChain SDK는 키를 대신 등록해 줍니다. 서명된 송금의 전체 예시는 [첫 번째 트랜잭션](/getting-started/first-transaction#register-pqc-key)을 참고하세요.
 
 ### SDK를 사용한 하이브리드 서명
 

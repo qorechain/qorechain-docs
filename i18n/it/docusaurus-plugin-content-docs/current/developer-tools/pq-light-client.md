@@ -39,7 +39,7 @@ Tutto in questa sezione è il design proposto, e tutto richiede un supporto dell
 3. Un light client accetta un checkpoint firmato da più di due terzi della potenza dell'insieme indicato dal suo ultimo checkpoint fidato.
 4. Due checkpoint diversi per la stessa epoca, ciascuno con un quorum, costituiscono un comportamento scorretto; la prova indica i firmatari doppi.
 
-Il consenso per blocco resterebbe invariato. Le altezze all'interno di un'epoca restano classiche fino al checkpoint successivo; un client che ha bisogno della garanzia post-quantistica usa le altezze dei checkpoint e accetta fino a un'epoca di latenza.
+Il design a checkpoint lascia invariato il consenso per blocco. In quel design, le altezze all'interno di un'epoca sono coperte solo a partire dal checkpoint successivo; un client che ha bisogno della garanzia post-quantistica usa le altezze dei checkpoint e accetta fino a un'epoca di latenza.
 
 **Formati** (tutti gli interi in big-endian, byte di versione `0x01`):
 
@@ -208,11 +208,11 @@ Sorgente: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qo
 
 ## Limiti e problemi noti {#limits}
 
-- **Non rende post-quantistica QoreChain, alcun canale IBC, bridge o relayer.** Le chiavi di consenso dei validator oggi non sono post-quantistiche, e non è in programma alcun aggiornamento per cambiarlo.
+- **Non rende post-quantistica QoreChain, alcun canale IBC, bridge o relayer.** Le firme dei validator della mainnet oggi non sono post-quantistiche. Il pacchetto non legge né verifica le firme dei blocchi ML-DSA-65 della testnet.
 - **Non può seguire una rete live.** `fetchCheckpoint` fallisce sempre con `REQUIRES_CHAIN_SUPPORT`. Funziona su insiemi di validator simulati e sui vettori condivisi.
 - **La specifica è una bozza, aperta alla revisione.** Nulla in essa è un impegno.
 - **Note di design senza codice:** il tipo di client IBC (sezione 14) e i verificatori EVM e Solana (sezione 15).
-- **Le altezze all'interno di un'epoca restano classiche.** Anche con i checkpoint, la verifica post-quantistica si applicherebbe alle altezze dei checkpoint.
+- **Le altezze all'interno di un'epoca non sono coperte da un checkpoint.** In questo design, la verifica dei checkpoint si applica alle altezze dei checkpoint.
 - **Cosa può essere chiamato route post-quantistica.** Una route può essere chiamata post-quantistica quando entrambe le estremità verificano lo stato firmato post-quantisticamente dell'altra, in entrambe le direzioni, senza alcun passaggio classico: nessun light client classico a nessuna delle due estremità, nessun wrapper SNARK basato su pairing, nessun comitato di attestatori classico. Le sole firme di account post-quantistiche non rendono post-quantistica una route. Gli account QoreChain firmano con ML-DSA-87 e secp256k1; descrivilo come "firme di account post-quantistiche", non come route post-quantistica.
 - **Le radici di fiducia sono soggettive.** Il protocollo non può proteggere un client che parte da una radice sbagliata.
 - **Pre-1.0.** Le versioni minori possono cambiare l'API.

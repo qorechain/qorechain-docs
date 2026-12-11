@@ -18,7 +18,7 @@ v3.2.8 a ajuns pe testnet-ul public `qorechain-diana` la 12 noiembrie 2026 și p
 :::note Ce unelte pot face asta astăzi
 
 * **Linia de comandă a nodului (`qorechaind`)**: fiecare mesaj de pe această pagină are o comandă. Este binarul de nod pentru Linux; nu există un binar macOS împachetat, deci pe un Mac rulează-l pe o gazdă Linux sau citește lanțul prin REST.
-* **Kitul RDK**: RDK 0.9.0 suportă v3.2.8. Este publicat pe toate registrele: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) și Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Note de versiune: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0.
+* **Kitul RDK**: RDK 0.9.0 suportă v3.2.8. Este publicat pe toate registrele: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) și Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Note de versiune: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. Versiunea curentă este 0.9.1 (25 noiembrie 2026), o versiune de corecții.
 * **Clienții RDK pentru Python, Go, Rust și Java**: versiunea 0.9.0 a fiecăruia suportă v3.2.8. Rularea cap-coadă de mai jos a folosit clientul TypeScript.
 
 :::

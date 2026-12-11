@@ -10,7 +10,7 @@ sidebar_position: 1
 Esta guía cubre el token QOR, cómo enviar y recibir tokens, consultar saldos y comprender el modelo de distribución de comisiones en QoreChain.
 
 :::note
-Los comandos siguientes utilizan la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) está activa desde el 7 de junio de 2026 y ejecuta la versión **v3.2.9** desde el 26 de noviembre de 2026 (v3.2.8 desde el 18 de noviembre, v3.2.7 desde el 12 de noviembre, v3.2.6 desde el 4 de noviembre, v3.2.5 desde el 29 de octubre, v3.2.4 desde el 23 de octubre); la testnet ejecuta **v3.2.10** desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre (v3.2.8 desde el 12 de noviembre, v3.2.7 desde el 6 de noviembre, v3.2.6 desde el 27 de octubre). Sustituye el chain ID y los endpoints de mainnet de la página **Conectarse a la Mainnet** cuando realices transacciones en mainnet.
+Los comandos siguientes utilizan la testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) se lanzó por primera vez el 7 de junio de 2026 (primer bloque de la cadena actual el 29 de junio de 2026) y ejecuta la versión **v3.2.10** desde el 9 de diciembre de 2026 (v3.2.9 desde el 26 de noviembre, v3.2.8 desde el 18 de noviembre, v3.2.7 desde el 12 de noviembre, v3.2.6 desde el 4 de noviembre, v3.2.5 desde el 29 de octubre, v3.2.4 desde el 23 de octubre); la testnet ejecuta **v3.3.0** desde el 8 de diciembre de 2026, después de v3.2.10 desde el 24 de noviembre y v3.2.9 desde el 20 de noviembre (v3.2.8 desde el 12 de noviembre, v3.2.7 desde el 6 de noviembre, v3.2.6 desde el 27 de octubre). Sustituye el chain ID y los endpoints de mainnet de la página **Conectarse a la Mainnet** cuando realices transacciones en mainnet.
 :::
 
 :::caution Firma con `tx pqc cosign`
@@ -94,18 +94,20 @@ Las comisiones de transacción en QoreChain se distribuyen entre cinco destinos 
 | **Stakers**     | 10%   | Distribuido proporcionalmente entre todos los delegadores                    |
 | **Nodos Ligeros** | 3%    | Recompensas de nodos ligeros (consulta la nota siguiente)            |
 
-El reparto se aplica a todo lo que entra en el fee collector, que contiene las comisiones de transacción y la emisión de staking acuñada en cada época. La cuota de nodos ligeros se acumula en el pool de recompensas de nodos ligeros; el registro está abierto y sujeto a licencia; el 27 de octubre de 2026 se registró un nodo ligero en cada red (consulta [Nodo Ligero](/light-node/overview#reward-program-status)). Desde la actualización v3.2.0, la cuota de los stakers se paga como una recompensa de staking normal (consulta [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+El reparto se aplica a todo lo que entra en el fee collector, que contiene las comisiones de transacción y la emisión de staking acuñada en cada época. La cuota de nodos ligeros se acumula en el pool de recompensas de nodos ligeros; el registro está abierto y sujeto a licencia; el 11 de diciembre de 2026 había cuatro nodos ligeros registrados en cada red, tres de ellos activos en la mainnet (consulta [Nodo Ligero](/light-node/overview#reward-program-status)). Desde la actualización v3.2.0, la cuota de los stakers se paga como una recompensa de staking normal (consulta [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+
+La tabla muestra el reparto de la mainnet. La testnet usa actualmente otras cuotas: 40% validadores, 10% quemado, 20% tesorería, 12% stakers, 3% nodos ligeros y 15% desarrolladores (leído el 11 de diciembre de 2026 de `/qorechain/burn/v1/params`).
 
 ## Canales de Quema
 
-El módulo de quema de QoreChain define 12 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo los canales de comisiones de gas y de transacciones fallidas han registrado quemas; los demás están definidos pero no han registrado nada. Desde v3.2.4 (testnet desde el 19 de octubre de 2026, mainnet desde el 23 de octubre de 2026) hay una decimotercera fuente, `staking_tier_penalty`, para el módulo opcional de staking con bloqueo temporal.
+El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo las fuentes de comisiones de gas, transacciones fallidas y penalizaciones por desbloqueo anticipado de staking (`staking_tier_penalty`) han registrado quemas; las demás no han registrado nada (comprobado el 11 de diciembre de 2026). Dos fuentes llegaron con versiones posteriores: `staking_tier_penalty` con v3.2.4 y `rollup_slash` con v3.2.8.
 
 | Canal              | Descripción                                                         |
 | -------------------- | ------------------------------------------------------------------- |
 | `gas_fee`          | Se quema el 30% de todas las comisiones de gas                                  |
 | `contract_create`  | Comisión fija de 100 QOR quemada por cada creación de contrato (inactivo: la subida de QoreChain Native está cerrada) |
 | `ai_service`       | Se quema el 50% de las comisiones de servicios de IA (inactivo: las comisiones de servicios de IA no están activas) |
-| `bridge_fee`       | Se quema el 100% de las comisiones del bridge (inactivo: el bridge no está activo) |
+| `bridge_fee`       | Comisiones del bridge enviadas al módulo de quema (inactivo: el bridge no está activo; las rutas QCB fijan que se queme el 20% de cada comisión de retiro) |
 | `treasury_buyback` | Recompra y quema periódica desde la tesorería                                  |
 | `failed_tx`        | 10% del gas de las transacciones fallidas; la cadena lo aplica desde v3.2.2         |
 | `xqore_penalty`    | Penalizaciones de salida anticipada de xQORE canalizadas mediante quema (xQORE no está activo) |
@@ -113,7 +115,9 @@ El módulo de quema de QoreChain define 12 fuentes de quema. El QOR quemado a tr
 | `tge`              | Reservado; la quema del TGE ocurrió antes del génesis y este canal no registra nada |
 | `rollup_create`    | Se quema el 1% del stake de creación del rollup                                |
 | `milestone`        | Quemas programadas en recuentos acumulados fijos de transacciones (todavía ninguna activada) |
-| `amm`              | Reservado para comisiones de protocolo del AMM (ninguna registrada)            |
+| `amm`              | Reservado para comisiones de protocolo del AMM (ninguna registrada en la mainnet)            |
+| `staking_tier_penalty` | Penalización quemada cuando un bloqueo temporal se termina antes de tiempo (v3.2.4) |
+| `rollup_slash`     | La mitad quemada de la fianza de remitente de un rollup sancionado (v3.2.8)       |
 
 El módulo de quema no tiene consulta por CLI; lee la quema acumulada por fuente desde REST:
 

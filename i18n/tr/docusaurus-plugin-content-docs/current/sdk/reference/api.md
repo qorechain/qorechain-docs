@@ -56,8 +56,7 @@ projesinden de yeniden üretebilirsiniz.
   (`permissionSchema`) ve `multilayer` `Anchor`/`Anchors` durum-çapa
   sorguları dahil olmak üzere her modül için tipli sorgu istemcileri.
   Genel uç noktalarda bazı tipli REST yardımcıları, ağ geçidinin sunmadığı
-  rotaları çağırır: `getAiStats`, `getFeeEstimate`, `getXqorePosition`,
-  `getInflationRate` ve `getReputation`.
+  rotaları çağırır: `getFeeEstimate` ve `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema` ve
   (çoğul `accounts` yolunu sunulan tekil
   `/qorechain/pqc/v1/account/{address}` rotasına düzelten 0.9.0'dan beri)
@@ -151,10 +150,10 @@ sabitleri.
 
 | Dil | Oluşturulan dokümanlar | Kurulum |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — herkese açık API üzerinde docstring'ler | `0.14.0` sürümünde `pip install qorechain-sdk` (`qorsdk` olarak içe aktarılır) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (etiket `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; `qorechain` olarak içe aktarılır) |
-| Java | Maven Central javadoc | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), herkese açık API üzerinde docstring'ler | `0.15.0` sürümünde `pip install qorechain-sdk` (`qorsdk` olarak içe aktarılır) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (etiket `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; `qorechain` olarak içe aktarılır) |
+| Java | Maven Central javadoc | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Her paket aynı yüzeyi yansıtır (ağ hazır ayarları, denom/adres yardımcıları,
 HD türetme — birleşik eth-native hesaplar dahil — PQC temel bileşenleri ve

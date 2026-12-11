@@ -14,7 +14,7 @@ Le module d'abstraction de compte est **désactivé sur le mainnet `qorechain-vl
 :::
 
 :::note
-Les commandes ci-dessous utilisent le mainnet **`qorechain-vladi`** (en production depuis le 7 juin 2026), qui exécute la version de nœud **v3.2.9** (appliquée à la hauteur 4 420 000 le 26 novembre 2026, proposition de gouvernance 18 ; la v3.2.8 a été appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition 17 ; la v3.2.7 a été appliquée à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). Remplacez par `--chain-id qorechain-diana` pour le testnet, qui exécute la v3.2.10 (depuis le 24 novembre 2026 ; v3.2.9 depuis le 20 novembre, v3.2.8 depuis le 12 novembre, v3.2.4 depuis le 19 octobre 2026).
+Les commandes ci-dessous utilisent le mainnet **`qorechain-vladi`** (premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026), qui exécute la version de nœud **v3.2.10** (appliquée à la hauteur 4 653 500 le 9 décembre 2026, proposition de gouvernance accélérée 21 ; la v3.2.9 a été appliquée à la hauteur 4 420 000 le 26 novembre 2026, proposition de gouvernance 18 ; la v3.2.8 a été appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition 17 ; la v3.2.7 a été appliquée à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). Remplacez par `--chain-id qorechain-diana` pour le testnet, qui exécute la v3.3.0 (depuis le 8 décembre 2026 ; v3.2.10 depuis le 24 novembre, v3.2.9 depuis le 20 novembre, v3.2.8 depuis le 12 novembre, v3.2.4 depuis le 19 octobre 2026).
 :::
 
 :::caution Toute transaction sur la voie Cosmos exige la co-signature post-quantique hybride
@@ -285,12 +285,12 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Lier une clé en v3.2.8 : exemple détaillé {#link-example-v328}
 
-Cette section décrit pas à pas un lien complet sur le testnet **`qorechain-diana`**, qui exécute la v3.2.10 depuis le 24 novembre 2026 (le pas à pas date de la v3.2.8, que le testnet a exécutée à partir du 12 novembre). Le mainnet exécute la v3.2.9 (depuis le 26 novembre 2026 ; la v3.2.8 à partir du 18 novembre), mais son module de compte abstrait était désactivé lors de la dernière vérification (27 octobre 2026) : rien de tout cela ne s'y appliquait donc à cette vérification. En bref : la clé que vous liez doit signer un court texte pour montrer qu'elle consent à être liée, une clé qui peut déplacer de la valeur a besoin d'une règle de dépense sur le compte, et lorsqu'une clé liée dépense ensuite, une dépense échouée est signalée à l'intérieur d'une transaction réussie.
+Cette section décrit pas à pas un lien complet sur le testnet **`qorechain-diana`**, qui exécute la v3.3.0 depuis le 8 décembre 2026 (le pas à pas date de la v3.2.8, que le testnet a exécutée à partir du 12 novembre). Le mainnet exécute la v3.2.10 (depuis le 9 décembre 2026), mais son module de compte abstrait était désactivé lors de la dernière vérification (11 décembre 2026) : rien de tout cela ne s'y appliquait donc à cette vérification. En bref : la clé que vous liez doit signer un court texte pour montrer qu'elle consent à être liée, une clé qui peut déplacer de la valeur a besoin d'une règle de dépense sur le compte, et lorsqu'une clé liée dépense ensuite, une dépense échouée est signalée à l'intérieur d'une transaction réussie.
 
 Pourquoi c'est important : à partir de la v3.2.8, le détenteur de la clé participe au lien ; une clé ne peut donc être liée que par quelqu'un qui la détient réellement, et une clé qui peut déplacer de la valeur est toujours bornée par une limite sur le compte.
 
 :::note Ce que vous pouvez exécuter aujourd'hui
-Le texte du lien et les trois schémas de signature ci-dessous fonctionnent avec `node:crypto` et `@noble` simples, comme indiqué. Les paquets publiés (SDK 0.13.0 et wallet-adapter 0.5.0) ne peuvent pas encore placer la preuve dans `MsgRegisterAuthenticator` : leurs `registerAuthenticator` et `registerEthAuthenticatorMsg` construisent le message sans le champ de preuve, ce que le testnet v3.2.8 refuse. Une prochaine version du SDK et de wallet-adapter ajoutera des assistants qui construisent le texte du lien, demandent au portefeuille de le signer et joignent la preuve ; d'ici là, utilisez la ligne de commande (étape 3) ou le message brut. `qorechaind` désigne ici la CLI de nœud Linux ; il n'existe pas de binaire macOS empaqueté.
+Le texte du lien et les trois schémas de signature ci-dessous fonctionnent avec `node:crypto` et `@noble` simples, comme indiqué. Le SDK 0.14.0 et le wallet-adapter 0.6.0 et ultérieurs joignent la preuve à `MsgRegisterAuthenticator` ; le SDK 0.13.0, le wallet-adapter 0.5.0 et les versions antérieures ne le font pas et sont refusés. `qorechaind` désigne ici la CLI de nœud Linux ; il n'existe pas de binaire macOS empaqueté.
 :::
 
 ### 1. Le texte du lien et la façon dont chaque schéma le signe {#link-text}
@@ -485,7 +485,7 @@ qorechaind query abstractaccount account <address>
 qorechaind query abstractaccount accounts --page-limit 10
 ```
 
-Sur le mainnet, la liste des comptes est vide. Le testnet liste quelques comptes (quatre le 27 octobre 2026), dont certains créés avant que le paramètre d'activation ne soit appliqué sur chaque chemin.
+Sur le mainnet, la liste des comptes est vide. Le testnet liste de nombreux comptes (280 au 11 décembre 2026), dont certains créés avant que le paramètre d'activation ne soit appliqué sur chaque chemin.
 
 ### JSON-RPC
 

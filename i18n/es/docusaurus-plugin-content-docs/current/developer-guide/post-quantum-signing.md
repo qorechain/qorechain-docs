@@ -75,7 +75,7 @@ Cada cuenta registra su clave pública ML-DSA-87 **una sola vez y de forma expl�
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-Fija `--gas` explícitamente: la clave pública de 2,592 bytes puede superar los 200,000 de gas predeterminados (los registros en mainnet han usado aproximadamente entre 220,000 y 310,000; un registro con prueba de posesión lleva una firma más de 4,627 bytes, unos 46,000 de gas adicionales), y la comisión debe ser como mínimo gas × 0.1 uqor, así que `--gas 600000` requiere `--fees 60000uqor` o más. La forma heredada `qorechaind tx pqc register-key <pubkey-hex> hybrid` es equivalente para Dilithium-5. A partir de ahí, construye cada transacción de la lane Cosmos con `--generate-only` y fírmala con `qorechaind tx pqc cosign`. El archivo de clave es la clave de firma poscuántica de la cuenta: quien pueda leerlo puede cofirmar por la cuenta junto con la clave clásica, así que respáldalo como el mnemónico (puede volver a derivarse del mnemónico, véase más abajo).
+Fija `--gas` explícitamente: la clave pública de 2,592 bytes puede superar los 200,000 de gas predeterminados (los registros en mainnet han usado aproximadamente entre 220,000 y 310,000; un registro con prueba de posesión lleva una firma más de 4,627 bytes, unos 46,000 de gas adicionales), y la comisión debe ser como mínimo gas × 0.1 uqor, así que `--gas 600000` requiere `--fees 60000uqor` o más. El comando heredado `qorechaind tx pqc register-key` no puede llevar una prueba de posesión, así que la testnet lo rechaza para un primer registro; usa `register-key-v2` con `--pqc-key` en ambas redes (funciona desde v3.2.3). Las cuentas que ya están registradas no hacen nada. A partir de ahí, construye cada transacción de la lane Cosmos con `--generate-only` y fírmala con `qorechaind tx pqc cosign`. El archivo de clave es la clave de firma poscuántica de la cuenta: quien pueda leerlo puede cofirmar por la cuenta junto con la clave clásica, así que respáldalo como el mnemónico (puede volver a derivarse del mnemónico, véase más abajo).
 
 Una clave registrada es además el primero de los dos requisitos para enviar transacciones EVM; el segundo es una [ventana de autorización EVM](/developer-guide/evm-development#evm-window) abierta.
 
@@ -97,15 +97,15 @@ Desde la actualización v3.2.3 (aplicada en la mainnet en la altura 3,662,051 el
 | Se rechaza una clave que no ofrece protección poscuántica (una clave degenerada para la que nadie necesita un secreto), tanto en el registro como en la rotación y la migración | código 230 |
 | Una clave que la cuenta ya ha usado antes no puede registrarse de nuevo ni se puede volver a ella mediante rotación (la cuenta recuerda las claves retiradas) | código 232 |
 | La clave clásica del registro debe ser la clave secp256k1 comprimida del propio firmante (desde v3.2.2) | código 45 |
-| Una prueba de posesión opcional, si está presente, debe verificarse | código 231 |
+| Una prueba de posesión, si está presente, debe verificarse (la testnet además exige una para un primer registro) | código 231 |
 | Una cuenta que ya tiene una clave debe firmar en modo híbrido cualquier otro mensaje de clave (registro, migración); solo la reparación de un registro que no contiene ninguna clave utilizable puede ser clásica | código 234 |
 | Deprecar o deshabilitar un algoritmo no puede dejar a la cadena sin un algoritmo de firma activo | código 233 |
 
 Además, desde v3.2.3, ninguno de los mensajes de clave (`MsgRegisterPQCKey`, `MsgRegisterPQCKeyV2`, `MsgRotatePQCKey`, `MsgMigratePQCKey`) puede enviarse en nombre de una cuenta a través de `authz`; una transacción puede llevar como máximo **una** extensión de firma híbrida; y una cuenta que **no** tiene ninguna clave registrada ya no puede adjuntar una extensión híbrida que no tenga nada contra lo que verificarse (solo puede pasar un registro, exactamente igual que sin ninguna extensión).
 
-### Prueba de posesión (opcional) {#proof-of-possession}
+### Prueba de posesión {#proof-of-possession}
 
-Un registro también puede demostrar que quien lo realiza posee el secreto de la nueva clave. La clave firma `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (el id de algoritmo es `1` para ML-DSA-87; la clave pública va en hex en minúsculas) y la firma se coloca en el campo `proof_of_possession` de `MsgRegisterPQCKeyV2`. Con la CLI, `register-key-v2 ... --pqc-key <name>` la construye y la adjunta. Con el SDK de TypeScript 0.9.0, `ensurePqcRegistered` adjunta la prueba por sí mismo una vez que la red ha aplicado v3.2.3 (y `signProofOfPossession` / `verifyProofOfPossession` construyen y comprueban una a mano); `@qorechain/chain-bridge` 0.2.3 hace lo mismo cuando se le proporciona `cosmosRest`. `@qorechain/wallet-adapter` (0.4.0) y las versiones del SDK anteriores a la 0.9.0 no adjuntan ninguna, por lo que un registro hecho con ellos no lleva ninguna, algo que la cadena sigue aceptando. La cadena verifica la prueba **cuando está presente** y rechaza el registro si no se verifica (código 231); un registro sin prueba se sigue aceptando en la mainnet. Como el mensaje nombra la cadena, el algoritmo, la cuenta y la clave, una prueba hecha para uno de ellos no demuestra nada para otro.
+Un registro puede demostrar que quien lo realiza posee el secreto de la nueva clave. La clave firma `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (el id de algoritmo es `1` para ML-DSA-87; la clave pública va en hex en minúsculas) y la firma se coloca en el campo `proof_of_possession` de `MsgRegisterPQCKeyV2`. Con la CLI, `register-key-v2 ... --pqc-key <name>` la construye y la adjunta. Con el SDK de TypeScript 0.9.0 y posteriores, `ensurePqcRegistered` adjunta la prueba por sí mismo una vez que la red ha aplicado v3.2.3 (y `signProofOfPossession` / `verifyProofOfPossession` construyen y comprueban una a mano); `@qorechain/chain-bridge` 0.2.3 hace lo mismo cuando se le proporciona `cosmosRest`. `@qorechain/wallet-adapter` (0.6.1) y las versiones del SDK anteriores a la 0.9.0 no adjuntan ninguna, por lo que un registro hecho con ellos no lleva ninguna a menos que la añada. La cadena verifica la prueba **cuando está presente** y rechaza el registro si no se verifica (código 231); en la mainnet se acepta un registro sin prueba, mientras que la testnet rechaza un primer registro sin ella (código 231, sin comisión). Como el mensaje nombra la cadena, el algoritmo, la cuenta y la clave, una prueba hecha para uno de ellos no demuestra nada para otro.
 
 **Indicador de posesión y validadores de bridge (v3.2.4).** El registro de la cuenta indica si la clave actual de la cuenta fue demostrada: `possession_proven`, en `GET /qorechain/pqc/v1/account/{address}`. Es `true` cuando la clave se registró con una prueba de posesión verificada, o la instaló una rotación (la nueva clave firma la rotación, lo que la demuestra); permanece `false` para una cuenta que se registró sin prueba. El indicador no cambia nada respecto a quién puede enviar o recibir. Registrar un **validador de bridge** exige además una prueba de posesión de la clave poscuántica del validador (`proof_of_possession` en el registro; la clave firma `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>`, con la CLI `--pqc-key`), y dos validadores de bridge no pueden registrar la misma clave. El propio bridge entre cadenas no está en producción. Ambos cambios están activos en la testnet desde el 19 de octubre de 2026 y en la mainnet desde el 23 de octubre de 2026 (v3.2.4, aplicada en la altura 3,742,566 por la propuesta de gobernanza 13).
 
@@ -120,7 +120,7 @@ Un registro también puede demostrar que quien lo realiza posee el secreto de la
 | 60, 61 | Delegación EIP-7702: no hay consentimiento poscuántico para esta delegación / solicitud de delegación no válida |
 | 62, 63 | Una cuenta delegada no tiene ninguna ventana que cubra la acción / una transacción de Ethereum se ejecuta solo en la lane EVM |
 | 230 | Clave débil o registro `classical_only` |
-| 231 | La prueba de posesión no se verifica |
+| 231 | La prueba de posesión no se verifica (en la testnet, también un primer registro sin ella) |
 | 232 | La clave ya fue usada por esta cuenta |
 | 233 | No quedaría ningún algoritmo de firma activo |
 | 234 | El mantenimiento de claves desde una cuenta con clave necesita la firma híbrida |
@@ -278,7 +278,7 @@ La firma clásica secp256k1 se calcula sobre los sign bytes estándar (que **exc
 Hay tres maneras de producir esta firma híbrida:
 
 * **La CLI** — `qorechaind tx pqc cosign` adjunta la cofirma Dilithium-5 a una transacción y la difunde (después de `qorechaind tx pqc gen-key` y de registrar la clave). Forma parte solo del binario de la release. Consulta [Comandos de transacción](/cli-reference/transaction-commands).
-* **El SDK de QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (pasa `rest` para que se resuelva la forma de los sign-bytes) hacen el equivalente en TypeScript, Python, Go, Rust y Java; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 y posteriores; la 0.13.0 es la versión actual) firma cada transacción de forma híbrida. Registra primero tu clave (véase arriba). Consulta [Cuentas del SDK y firma PQC](/sdk/concepts/accounts-pqc).
+* **El SDK de QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (pasa `rest` para que se resuelva la forma de los sign-bytes) hacen el equivalente en TypeScript, Python, Go, Rust y Java; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 y posteriores; la 0.15.0 es la versión actual) firma cada transacción de forma híbrida. Registra primero tu clave (véase arriba). Consulta [Cuentas del SDK y firma PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` directamente** — usa `hybridSignBytes` para enmarcar los sign bytes y `mldsa.sign` para producir la firma Dilithium-5, cuando construyas herramientas fuera del SDK en uno de los seis lenguajes soportados.
 
 ## Optimizar la huella on-chain

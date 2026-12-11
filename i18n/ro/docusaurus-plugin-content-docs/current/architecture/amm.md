@@ -21,7 +21,7 @@ Comenzile de mai jos folosesc `qorechaind`. Adăugați flag-urile uzuale de tran
 :::
 
 :::caution Nu există încă pool-uri pe mainnet
-Modulul AMM este activ pe mainnet și pe testnet (mainnet pe v3.2.9 din 26 noiembrie 2026; testnet-ul pe v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie). **Pe mainnet nu a fost creat încă niciun pool** (verificat pe 30 octombrie 2026 și din nou pe 4 noiembrie 2026: `GET /qorechain/amm/v1/pools` returnează acolo o listă goală). Testnet-ul are un pool (id 1, `uqor` contra unui token de test Fest; doar testnet, fără valoare). Denom-urile din exemplele de mai jos (`uusdc`, `uusdt`) sunt ilustrative: astăzi nu există astfel de active pe rețele. Până când există un pool, orice comandă de schimb sau de adăugare de lichiditate eșuează cu o eroare de tip pool negăsit.
+Modulul AMM este activ pe mainnet și pe testnet (mainnet pe v3.2.10 din 9 decembrie 2026; testnet-ul pe v3.3.0 din 8 decembrie 2026). **Pe mainnet nu a fost creat încă niciun pool** (verificat pe 30 octombrie 2026 și din nou pe 4 noiembrie 2026: `GET /qorechain/amm/v1/pools` returnează acolo o listă goală). Mainnet-ul tot nu avea niciunul la 11 decembrie 2026. Testnet-ul are pool-uri, inclusiv pool-uri contra tokenurilor de test Fest (doar testnet, fără valoare); interoghează `GET /qorechain/amm/v1/pools` pentru lista curentă. Denom-urile din exemplele de mai jos (`uusdc`, `uusdt`) sunt ilustrative: astăzi nu există astfel de active pe rețele. Până când există un pool, orice comandă de schimb sau de adăugare de lichiditate eșuează cu o eroare de tip pool negăsit.
 :::
 
 ## Parametrii modulului {#parameters}
@@ -171,7 +171,7 @@ O cotație față de un pool care nu există răspunde cu o eroare de tip pool n
 
 ### Tokenurile Fest de pe testnet {#fest-tokens}
 
-Guvernanța testnet-ului a înregistrat trei contracte ERC-20 de test, **fUSD** (6 zecimale), **fETH** (18) și **fBTC** (8), astfel încât să existe ca monede bank cu denominațiile sensibile la majuscule `erc20:<EIP-55 contract address>` (listate pe pagina [Faucet](/dashboard/faucet#fest-tokens)). Deținătorii obțin moneda bank cu `MsgConvertERC20` (expeditorul trebuie să fie o adresă bech32 `qor1...`) și pot crea un pool față de `uqor` cu comanda obișnuită `create-pool` și taxa de creare de 100 QOR. Sunt tokenuri de test doar pentru testnet, fără valoare, și încă nu există niciun pool pentru ele (verificat la 27 octombrie 2026). Mainnet-ul nu are astfel de tokenuri.
+Guvernanța testnet-ului a înregistrat trei contracte ERC-20 de test, **fUSD** (6 zecimale), **fETH** (18) și **fBTC** (8), astfel încât să existe ca monede bank cu denominațiile sensibile la majuscule `erc20:<EIP-55 contract address>` (listate pe pagina [Faucet](/dashboard/faucet#fest-tokens)). Deținătorii obțin moneda bank cu `MsgConvertERC20` (expeditorul trebuie să fie o adresă bech32 `qor1...`) și pot crea un pool față de `uqor` cu comanda obișnuită `create-pool` și taxa de creare de 100 QOR. Sunt tokenuri de test doar pentru testnet, fără valoare; testnet-ul are pool-uri care le folosesc (verificat la 11 decembrie 2026). Mainnet-ul nu are astfel de tokenuri.
 
 ## Suspendarea și reluarea unui pool
 

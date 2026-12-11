@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-يجب أن ترى `code_id` الخاص بك و`admin` فارغًا في الجواب الأول، وهدفك `cosmwasm:qor1...` مع تثبيته (`code_id`، و`history_len` بقيمة `"1"`) في الثاني. وفي 22 نوفمبر 2026 كانت القائمة تحوي أربعة أهداف (وقد تغيرت منذئذ: ففي 29 نوفمبر 2026 كانت تضم خمسة مدخلات `cosmwasm:` ومدخل `svm:` واحدًا، لذا اقرأها حيّة)؛ والرابع في 22 نوفمبر كان `qday-receipts` عند `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`، مثبَّتًا على الشيفرة 865.
+يجب أن ترى `code_id` الخاص بك و`admin` فارغًا في الجواب الأول، وهدفك `cosmwasm:qor1...` مع تثبيته (`code_id`، و`history_len` بقيمة `"1"`) في الثاني. وفي 22 نوفمبر 2026 كانت القائمة تحوي أربعة أهداف (وقد تغيرت منذئذ: ففي 11 ديسمبر 2026 كانت تضم ثمانية مدخلات `cosmwasm:` ومدخل `svm:` واحدًا، لذا اقرأها حيّة)؛ والرابع في 22 نوفمبر كان `qday-receipts` عند `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`، مثبَّتًا على الشيفرة 865.
 
 ## الخطوة 8: استدعِه من عقد EVM {#call}
 

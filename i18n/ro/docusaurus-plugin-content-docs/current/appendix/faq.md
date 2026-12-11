@@ -11,7 +11,7 @@ sidebar_position: 5
 
 ### Este mainnet-ul live?
 
-Da. Mainnet-ul QoreChain (lanțul `qorechain-vladi`, EVM chain ID 9801) este live din 7 iunie 2026 și rulează versiunea v3.2.9 (aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, prin propunerea de guvernanță 18; v3.2.8 fusese aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, prin propunerea 17); testnet-ul, `qorechain-diana`, rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (v3.2.10 la înălțimea 10.654.800; v3.2.9 la înălțimea 10.424.000). Vezi [Rețele](/appendix/networks) și [Conectarea la mainnet](/getting-started/connecting-to-mainnet).
+Da. Mainnet-ul QoreChain (lanțul `qorechain-vladi`, EVM chain ID 9801) este live (lansat public prima dată la 7 iunie 2026; lanțul a fost ulterior repornit, iar blocul 1 al lanțului actual este datat 29 iunie 2026). Rulează versiunea v3.2.10 (aplicată la înălțimea 4.653.500 pe 9 decembrie 2026 prin propunerea de guvernanță expedited 21; v3.2.9 fusese aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, prin propunerea 18). Testnet-ul, `qorechain-diana`, rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11.529.500; v3.2.10 din 24 noiembrie, la înălțimea 10.654.800). Vezi [Rețele](/appendix/networks) și [Conectarea la mainnet](/getting-started/connecting-to-mainnet).
 
 ### Care sunt chain ID-urile și EVM chain ID-urile?
 
@@ -19,7 +19,7 @@ Mainnet-ul este lanțul Cosmos `qorechain-vladi` cu EVM chain ID **9801** (hex `
 
 ### Cum sunt distribuite comisioanele de tranzacție?
 
-Comisioanele colectate sunt împărțite **37% validatorilor, 30% arse, 20% trezoreriei comunitare, 10% stakerilor și 3% nodurilor light**. Împărțirea se aplică întregii sume din colectorul de comisioane, care include și emisia epocii. Vezi [Tokenomics](/architecture/tokenomics#fee-distribution).
+Pe mainnet, comisioanele colectate sunt împărțite **37% validatorilor, 30% arse, 20% trezoreriei comunitare, 10% stakerilor și 3% nodurilor light**. Împărțirea se aplică întregii sume din colectorul de comisioane, care include și emisia epocii. Testnet-ul folosește în prezent alte cote (40 validatori, 10 ardere, 20 trezorerie, 12 stakeri, 3 noduri light, 15 dezvoltatori, citite la 11 decembrie 2026). Vezi [Tokenomics](/architecture/tokenomics#fee-distribution).
 
 ### Ce este PRISM?
 
@@ -27,7 +27,7 @@ PRISM este stratul de optimizare prin învățare prin întărire integrat în Q
 
 ### Este bridge-ul cross-chain live?
 
-Nu. Modulul de bridge este implementat, dar toate cele 37 de configurații de lanț sunt în așteptare, nu este înregistrat niciun validator de bridge și nu există niciun canal IBC pe mainnet (testnet-ul are un singur canal de transfer ICS-20 către un lanț de test, deschis pentru testarea IBC, și niciunul către contrapărțile planificate). Este conceput în jurul a 37 de configurații de lanț și până la 8 contrapărți IBC; tratați aceste ținte ca intenție de design. Vezi [Arhitectura bridge-ului](/architecture/bridge-architecture).
+Nu. Modulul de bridge este implementat, dar toate cele 37 de configurații de lanț sunt în așteptare și nu a fost creată nicio operațiune de bridge. Mainnet-ul nu are niciun validator de bridge și niciun canal IBC. Testnet-ul are trei validatori de bridge înregistrați pentru testare și zece canale de transfer ICS-20 deschise către rețele de test publice (verificat la 11 decembrie 2026). Bridge-ul este conceput în jurul a 37 de configurații de lanț și până la 8 contrapărți IBC; tratați aceste ținte ca intenție de design. Vezi [Arhitectura bridge-ului](/architecture/bridge-architecture).
 
 ### Cum conectez un portofel?
 
@@ -43,11 +43,13 @@ Tokenuri de test disponibile doar pe testnet (FestUSD, FestETH și FestBTC, cu 6
 
 ### Cum rulez un nod, un validator sau un nod light?
 
-Pentru un nod complet, vezi [Rularea unui nod](/developer-guide/running-a-node). Pentru un validator, vezi [Rularea unui validator](/developer-guide/running-a-validator). Pentru un nod light, vezi [Nod light](/light-node/overview); înregistrarea pentru programul de recompense al nodurilor light este deschisă și condiționată de licență, iar pe 27 octombrie 2026 a fost înregistrat câte un nod light pe fiecare rețea ([stare](/light-node/overview#reward-program-status)).
+Pentru un nod complet, vezi [Rularea unui nod](/developer-guide/running-a-node). Pentru un validator, vezi [Rularea unui validator](/developer-guide/running-a-validator). Pentru un nod light, vezi [Nod light](/light-node/overview); înregistrarea pentru programul de recompense al nodurilor light este deschisă și condiționată de licență, iar la 11 decembrie 2026 erau înregistrate patru noduri light pe fiecare rețea, dintre care trei active pe mainnet ([stare](/light-node/overview#reward-program-status)).
 
 ### Ce schemă de semnătură folosește QoreChain?
 
 QoreChain folosește o schemă hibridă post-cuantică care combină **secp256k1 (ECDSA)** clasic cu **ML-DSA-87 (Dilithium-5)** post-cuantic. Această schemă hibridă este obligatorie implicit pe calea de tranzacții Cosmos, cu modul de aplicare controlat prin guvernanță. Pe banda EVM semnătura rămâne secp256k1, iar un cont trebuie să dețină în plus o cheie ML-DSA înregistrată și o fereastră de autorizare deschisă (începând cu v3.2.0). Un cont este protejat post-cuantic abia după ce și-a înregistrat cheia ML-DSA-87; prima înregistrare este semnată doar cu cheia clasică (bootstrap-ul documentat), așa că înregistrați-o înainte ca contul să dețină fonduri semnificative. Vezi [Securitate post-cuantică](/architecture/post-quantum-security).
+
+Semnarea blocurilor este separată. Validatorii de pe mainnet semnează blocurile doar cu Ed25519. Pe testnet, începând cu blocul 11.572.700 (9 decembrie 2026), fiecare validator trebuie să semneze și cu ML-DSA-65, alături de Ed25519.
 
 ### De ce este refuzată tranzacția mea EVM cu „no open EVM authorisation window"?
 
@@ -55,11 +57,11 @@ QoreChain folosește o schemă hibridă post-cuantică care combină **secp256k1
 
 ### Câți validatori are mainnet-ul?
 
-Opt validatori bonded la 27 octombrie 2026, cu aproximativ 60,3 milioane de QOR bonded (setul activ poate cuprinde până la 100). Testnet-ul are patru. Citiți setul live la `GET /cosmos/staking/v1beta1/validators` pe `https://api.qore.host`.
+Opt validatori bonded la 11 decembrie 2026, cu aproximativ 68,3 milioane de QOR bonded (setul activ poate cuprinde până la 100). Testnet-ul are patru. Citiți setul live la `GET /cosmos/staking/v1beta1/validators` pe `https://api.qore.host`.
 
 ### Ce timp de bloc ar trebui să mă aștept?
 
-Aproximativ 3,1 secunde pe mainnet și aproximativ 1,3 secunde pe testnet (medii măsurate, 27 octombrie 2026). Timpul de bloc este stabilit de configurația nodurilor validatorilor.
+Aproximativ 4,8 secunde pe mainnet și aproximativ 1,5 secunde pe testnet (medii măsurate, 11 decembrie 2026). Timpul de bloc este stabilit de configurația nodurilor validatorilor.
 
 ### Este xQORE disponibil?
 

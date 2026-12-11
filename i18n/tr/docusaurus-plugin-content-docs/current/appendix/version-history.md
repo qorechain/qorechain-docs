@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Sürüm Geçmişi
 
-QoreChain için genel sürüm geçmişi. Ana ağ **`qorechain-vladi`** (EVM zincir kimliği **9801**, 7 Haziran 2026'dan beri canlı) **v3.2.9** sürümünü çalıştırır (yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı; önceki sürüm v3.2.8, yönetişim önerisi 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, yönetişim önerisi 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3 ise 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı). Test ağı **`qorechain-diana`** (EVM zincir kimliği **9800**) 24 Kasım 2026'dan beri **v3.2.10** çalıştırır (test ağı yönetişim önerisi 43 ile 10.654.800 yüksekliğinde uygulandı; bkz. [v3.2.10](#v3210)). Ondan önce test ağı 20 Kasım 2026'dan itibaren v3.2.9'u (10.424.000 yüksekliği; bkz. [v3.2.9](#v329)) ve 12 Kasım 2026'dan itibaren v3.2.8'i (9.929.500 yüksekliği; bkz. [v3.2.8](#v328)) çalıştırıyordu; v3.2.4 ona 8.337.253 yüksekliğinde (19 Ekim 2026), v3.2.5 8.890.800 yüksekliğinde (26 Ekim 2026), v3.2.6 8.970.638 yüksekliğinde (27 Ekim 2026) ve v3.2.7 9.594.600 yüksekliğinde (6 Kasım 2026, bkz. [v3.2.7](#v327)) ulaştı.
+QoreChain için genel sürüm geçmişi. Ana ağ **`qorechain-vladi`** (EVM zincir kimliği **9801**; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) **v3.2.10** sürümünü çalıştırır (21 numaralı hızlandırılmış yönetişim önerisiyle 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı; bkz. [v3.2.10](#v3210)). Önceki sürüm v3.2.9, yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde, v3.2.8, yönetişim önerisi 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, yönetişim önerisi 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3 ise 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı. Test ağı **`qorechain-diana`** (EVM zincir kimliği **9800**) 8 Aralık 2026'dan beri **v3.3.0** çalıştırır (73 numaralı hızlandırılmış test ağı yönetişim önerisi ile 11.529.500 yüksekliğinde uygulandı; bkz. [v3.3.0](#v330)). Ondan önce test ağı 24 Kasım 2026'dan itibaren v3.2.10'u (10.654.800 yüksekliği), 20 Kasım 2026'dan itibaren v3.2.9'u (10.424.000 yüksekliği; bkz. [v3.2.9](#v329)) ve 12 Kasım 2026'dan itibaren v3.2.8'i (9.929.500 yüksekliği; bkz. [v3.2.8](#v328)) çalıştırıyordu; v3.2.4 ona 8.337.253 yüksekliğinde (19 Ekim 2026), v3.2.5 8.890.800 yüksekliğinde (26 Ekim 2026), v3.2.6 8.970.638 yüksekliğinde (27 Ekim 2026) ve v3.2.7 9.594.600 yüksekliğinde (6 Kasım 2026, bkz. [v3.2.7](#v327)) ulaştı.
 
 :::note
 Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıtları, ana ağdan önce gelen test ağı yayın hattının tarihsel kaydı olarak saklanmaktadır. Yayın manifesti ([Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet)) etiketlemeden ayrı olarak yükseltilir ve bir etiketin gerisinde bir süre kalabilir — taze bir kurulumun gerçekte ne indirdiğini görmek için doğrudan kontrol edin.
@@ -15,7 +15,7 @@ Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıt
 
 ## Ana ağ yönetişim zaman çizelgesi {#governance-timeline}
 
-14 Ekim 2026'dan bu yana çalışan ana ağı değiştiren öneriler. 7'den 14'e kadar, 16 ve 17 numaralı öneriler hızlandırılmıştı (bir günlük oylama süresi); 15 ve 18 numaralı öneriler normal iki günlük oylama süresini kullandı. On ikisinin tamamı, oy kullanan tüm bonded stake'in lehte oyuyla kabul edildi. Tam liste `https://api.qore.host` üzerinde `GET /cosmos/gov/v1/proposals` adresindedir.
+14 Ekim 2026'dan bu yana çalışan zincirdeki ana ağ yönetişim önerileri. 7'den 14'e kadar, 16, 17, 19 ve 21 numaralı öneriler hızlandırılmıştı (bir günlük oylama süresi); 15, 18 ve 20 numaralı öneriler normal iki günlük oylama süresini kullandı. On dördü, oy kullanan tüm bonded stake'in lehte oyuyla kabul edildi; 20 numaralı öneri reddedildi. Tam liste `https://api.qore.host` üzerinde `GET /cosmos/gov/v1/proposals` adresindedir.
 
 | Öneri | Ne yapar | Oylama | Sonuç |
 | --- | --- | --- | --- |
@@ -31,21 +31,43 @@ Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıt
 | 16 | v3.2.7'ye (build 3) 4.164.600 yüksekliğinde koordineli yükseltme (düğümler o yüksekliğe kadar v3.2.6'da kaldı, orada durdu ve v3.2.7 ile yeniden başladı; işlem imzalama değişmez). İçeriği [v3.2.7](#v327) altında listelenir | 9 Kasım 2026 23:08 UTC ile 10 Kasım 2026 23:08 UTC arası | Kabul edildi; 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulandı |
 | 17 | v3.2.8'e (build 3) 4.273.000 yüksekliğinde koordineli yükseltme (düğümler o yüksekliğe kadar v3.2.7'de kaldı, orada durdu ve v3.2.8 ile yeniden başladı; işlem imzalama değişmez). İçeriği [v3.2.8](#v328) altında listelenir | 15 Kasım 2026 20:23 UTC ile 16 Kasım 2026 20:23 UTC arası | Kabul edildi; 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulandı |
 | 18 | v3.2.9'a 4.420.000 yüksekliğinde koordineli yükseltme. İçeriği [v3.2.9](#v329) altında listelenir | 24 Kasım 2026 18:15 UTC ile 26 Kasım 2026 18:15 UTC arası | Kabul edildi; 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı |
+| 19 | 500.000.000'luk bir blok gas sınırı belirler (öncesinde sınır sınırsızdı) | 5 Aralık 2026 21:53 UTC ile 6 Aralık 2026 21:53 UTC arası | Kabul edildi |
+| 20 | v3.2.10'a 4.652.000 yüksekliğinde koordineli yükseltme | 6 Aralık 2026 01:20 UTC ile 8 Aralık 2026 01:20 UTC arası | Reddedildi (hiç oy kullanılmadı) |
+| 21 | v3.2.10'a 4.653.500 yüksekliğinde koordineli yükseltme. İçeriği [v3.2.10](#v3210) altında listelenir | 8 Aralık 2026 09:45 UTC ile 9 Aralık 2026 09:45 UTC arası | Kabul edildi; 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı |
 
 Sürümlerin ne anlama geldiği için bkz. [Tokenomics](/architecture/tokenomics#stranded-and-reserve); nasıl oy verileceği için bkz. [Yönetişim](/user-guide/governance).
 
 ---
 
-## v3.2.10: EVM'den SVM'ye VM'ler Arası Çağrılar (yalnızca test ağı) {#v3210}
+## v3.3.0: Kuantum Sonrası Doğrulayıcı İmzaları (yalnızca test ağı) {#v330}
 
 :::note Yalnızca test ağı
-v3.2.10, `qorechain-diana` test ağında 24 Kasım 2026'dan beri çalışır. `qorechain-vladi` ana ağı v3.2.9 çalıştırır; orada VM'ler arası çağrılar ve SVM hattı kapalıdır.
+v3.3.0, `qorechain-diana` test ağında 8 Aralık 2026'dan beri çalışır. `qorechain-vladi` ana ağı v3.2.10 çalıştırır.
 :::
 
-Test ağı: 24 Kasım 2026'da 10.654.800 yüksekliğinde hızlandırılmış test ağı yönetişim önerisi 43 ile uygulandı (blok zamanı yaklaşık 07:32 UTC). Test ağı manifestosu (`https://download.qore.host/testnet/latest.json`, 29 Kasım 2026'da okundu) `version` ve `minCompatible` değerlerini 3.2.10, `upgradeHeight` değerini 10654800 olarak ayarlar; paket `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` dosyasıdır (111.890.694 bayt, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+Test ağı: 8 Aralık 2026'da 11.529.500 yüksekliğinde 73 numaralı hızlandırılmış test ağı yönetişim önerisi ile uygulandı (blok zamanı yaklaşık 22:33 UTC). Test ağı manifestosu (`https://download.qore.host/testnet/latest.json`, 11 Aralık 2026'da okundu) `version` ve `minCompatible` değerlerini 3.3.0, `upgradeHeight` değerini 11529500 olarak ayarlar; paket `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` dosyasıdır (109.289.458 bayt, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
+* **Doğrulayıcı imzaları.** 11.572.700 bloğundan (9 Aralık 2026, 15:56 UTC) itibaren her doğrulayıcı Ed25519'un yanında ML-DSA-65 ile imzalamak zorundadır. Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar.
+* **VM'ler arası çağrılar.** Bir QoreChain Native sözleşmesi SVM'ye çağrı yapabilir, `0x0901` üzerinden ulaşılan bir sözleşme EVM'ye geri çağrı yapabilir, bir QoreChain Native sözleşmesine yapılan köprü çağrısına QOR eklenebilir ve yönetişimin listelediği SVM programları diğer hatları çağırabilir (11 Aralık 2026'da hiçbiri listelenmemişti). Bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
+* **State sync.** State sync kullanan yeni bir düğüm ayrıca `trust_pq_hash` ayarlamalıdır. Bkz. [Testnet'e Bağlanma](/getting-started/connecting-to-testnet#trust-pq-hash).
+* **Anahtar kaydı.** Sahiplik kanıtı olmadan yapılan ilk kuantum sonrası anahtar kaydı reddedilir (`pqc` kodu 231, ücret alınmaz). `tx pqc register-key-v2` komutunu `--pqc-key` ile kullanın.
+* **Sınırlar ve ücretler.** İşlem başına EVM gas sınırı 16.777.216'dır (ana ağ: 30.000.000) ve SVM taban ücreti imza başına 0.05 QOR'dur (ana ağ: 0.045 QOR).
+
+---
+
+## v3.2.10: EVM'den SVM'ye VM'ler Arası Çağrılar (ana ağ ve test ağı) {#v3210}
+
+:::note Ana ağda ve test ağında canlı
+v3.2.10, `qorechain-diana` test ağına 24 Kasım 2026'da, `qorechain-vladi` ana ağına ise 9 Aralık 2026'da ulaştı. Ana ağda SVM hattı ve VM'ler arası çağrılar kapalı kalır, bu yüzden EVM'den SVM'ye yolu orada kullanılamaz.
+:::
+
+Ana ağ: 21 numaralı hızlandırılmış yönetişim önerisiyle 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı (blok zamanı yaklaşık 17:43 UTC). Aynı sürüm için 4.652.000 yüksekliğine yönelik daha önceki bir öneri (öneri 20) reddedildi. Ana ağ manifestosu (`https://download.qore.host/mainnet/latest.json`, 11 Aralık 2026'da okundu) `version` değerini 3.2.10, `minCompatible` değerini 3.2.9 ve `upgradeHeight` değerini 4653500 olarak ayarlar; paket `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` dosyasıdır (111.889.348 bayt, sha256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`). Düğüm operatörleri `qorechaind` dosyasını ve `lib/` klasörünün tamamını değiştirir; durum korunur. `qorechaind check-libs` hazırlanmış bir düğümü doğrular.
+
+Test ağı: 24 Kasım 2026'da 10.654.800 yüksekliğinde 43 numaralı hızlandırılmış test ağı yönetişim önerisi ile uygulandı (blok zamanı yaklaşık 07:32 UTC). 29 Kasım 2026'da okunan test ağı manifestosu `version` ve `minCompatible` değerlerini 3.2.10, `upgradeHeight` değerini 10654800 olarak ayarlıyordu; paket `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` idi (111.890.694 bayt, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+
+* **Sağlamlaştırma.** Yükseltme; kuantum sonrası anahtar kaydı ve doğrulaması, rollup çekimleri ve verileri, soyut hesap sınırları, gas soyutlama, EVM minimum gas fiyatı ve SVM hattına giden VM'ler arası yol için protokol sağlamlaştırmasını açar, IBC hız sınırı önerilerinin REST üzerinden gösterilme biçimini düzeltir ve düğüme yerel bir işlem denetim zaman aşımı ekler. Mevcut işlem türleri için gas değişmemiştir.
 * **EVM'den SVM'ye.** Bir EVM sözleşmesi veya hesabı, `0x0901` köprüsü üzerinden yönetişim izin listesindeki bir SVM programını aynı işlem içinde çağırabilir. Kodu olmayan bir hesabın hem bir EVM penceresine hem de köprü bütçesi olan bir SVM penceresine ihtiyacı vardır. Bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm).
-* **Kim neyi çağırabilir.** Üç sanal makine arasında var olan yönler [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what) sayfasında listelenmiştir. Bir QoreChain Native sözleşmesi SVM'yi çağıramaz ve SVM programları diğer iki hatta çağrı yapmaz.
+* **Kim neyi çağırabilir.** Üç sanal makine arasında var olan yönler [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability#who-can-call-what) sayfasında listelenmiştir. v3.2.10'da bir QoreChain Native sözleşmesi SVM'yi çağıramaz ve SVM programları diğer iki hatta çağrı yapmaz.
 
 ---
 
@@ -421,7 +443,7 @@ Tam düğümler **v3.1.83+** çalıştırmalıdır. v3.1.83 öncesi bir düğüm
 
 * **Çift secp256k1 (ECDSA) + ML-DSA-87 imzalar** — Her işlem, AnteHandler zincirinde doğrulanan hem klasik hem de kuantum-sonrası bir imza taşır
 * **3 zorunluluk modu** — Yapılandırılabilir hibrit imza zorunluluğu: kapalı (mod 0), izin verici (mod 1, PQC isteğe bağlı), zorunlu (mod 2, PQC gerekli)
-* **Anahtar kaydı** — İlk derlemeler ilk hibrit işlemde bir PQC ortak anahtarını otomatik olarak kaydediyordu; bu davranış kaldırıldı ve artık bir anahtar `MsgRegisterPQCKey` ile açıkça kaydedilir (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key))
+* **Anahtar kaydı** — İlk derlemeler ilk hibrit işlemde bir PQC ortak anahtarını otomatik olarak kaydediyordu; bu davranış kaldırıldı ve artık bir anahtar `MsgRegisterPQCKeyV2` ile açıkça kaydedilir (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key))
 * **SHAKE-256 özet temeli** — PQC ile ilgili tüm özetleme işlemleri, adres türetimi için SHAKE-256 (SHA-3 ailesi) kullanır
 * **TEE tanıklama arayüzleri** — PQC anahtar üretimi bütünlüğünü kanıtlamak için Güvenilir Yürütme Ortamı tanıklama desteği
 * **Algoritma çevikliği çerçevesi** — Gelecekteki PQC algoritmalarının bir zincir yükseltmesi olmadan yönetişim yoluyla eklenmesine izin veren eklenebilir algoritma kaydı

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # محوّل المحفظة (`@qorechain/wallet-adapter`)
 
-يضيف `@qorechain/wallet-adapter` شبكة QoreChain إلى محافظ Cosmos التي تتيح `signDirect` (Keplr وLeap وCosmostation)، ويبني المعاملات التي تشترطها السلسلة: يجب أن تحمل معاملة مسار Native توقيع ML-DSA-87 (FIPS 204) بجانب توقيع secp256k1 الكلاسيكي للحساب، ولا تستطيع المحفظة العادية إنتاج توقيع ML-DSA-87. يُنتجه المحوّل، ويضعه في جسم المعاملة، ثم يطلب من المحفظة غير المعدَّلة توقيعاً عادياً. وهو موجّه لمطوري تطبيقات dApp والمحافظ، ولبُناة الأدوات الذين يحتاجون إلى محافظ QoreChain موحّدة أو رسائل نافذة تفويض EVM أو رسائل المفاتيح المرتبطة (المصادِقات) في JavaScript. الإصدار الحالي هو 0.6.0 (12 نوفمبر 2026).
+يضيف `@qorechain/wallet-adapter` شبكة QoreChain إلى محافظ Cosmos التي تتيح `signDirect` (Keplr وLeap وCosmostation)، ويبني المعاملات التي تشترطها السلسلة: يجب أن تحمل معاملة مسار Native توقيع ML-DSA-87 (FIPS 204) بجانب توقيع secp256k1 الكلاسيكي للحساب، ولا تستطيع المحفظة العادية إنتاج توقيع ML-DSA-87. يُنتجه المحوّل، ويضعه في جسم المعاملة، ثم يطلب من المحفظة غير المعدَّلة توقيعاً عادياً. وهو موجّه لمطوري تطبيقات dApp والمحافظ، ولبُناة الأدوات الذين يحتاجون إلى محافظ QoreChain موحّدة أو رسائل نافذة تفويض EVM أو رسائل المفاتيح المرتبطة (المصادِقات) في JavaScript. الإصدار الحالي هو 0.6.1 (9 ديسمبر 2026).
 
 إذا كنت تحتاج فقط إلى أن يرسل تطبيق dApp معاملة من محفظة QoreX الخاصة بالمستخدم، فأقصر طريق هو [`qorexSignAndBroadcast`](#qorex) في هذه الحزمة، أو حزم QoreX المدرجة في فهرس [حزم المطورين](/developer-tools/overview#group-qorex). وإذا كنت تكتب محفظة وتريد مكتبة توقيع كاملة بخمس لغات، فاقرأ [QoreSign](/qoresign/overview) أولاً.
 
@@ -167,7 +167,7 @@ if (!status.live) {
 
 ## ما الذي يغيّره 0.6.0 {#whats-new-060}
 
-يضيف 0.6.0 (12 نوفمبر 2026) دعم سلسلة v3.2.8 (تعمل شبكة الاختبار بها منذ 12 نوفمبر 2026، والشبكة الرئيسية منذ 18 نوفمبر 2026). تسري القواعد الجديدة على الشبكة متى شغّلت v3.2.8، وهو ما تفعله الآن الشبكتان معًا (وتشغّل الاثنتان اليوم إصدارين أحدث، الشبكة الرئيسية v3.2.9 وشبكة الاختبار v3.2.10، ولم يُكتب wallet-adapter 0.6.0 مقابلهما).
+يضيف 0.6.0 (12 نوفمبر 2026) دعم سلسلة v3.2.8 (تعمل شبكة الاختبار بها منذ 12 نوفمبر 2026، والشبكة الرئيسية منذ 18 نوفمبر 2026). تسري القواعد الجديدة على الشبكة متى شغّلت v3.2.8، وهو ما تفعله الآن الشبكتان معًا (وتشغّل الاثنتان اليوم إصدارين أحدث، الشبكة الرئيسية v3.2.10 وشبكة الاختبار v3.3.0، ولم يُكتب wallet-adapter 0.6.x مقابلهما).
 
 **تغييرات كاسرة.**
 
@@ -234,9 +234,9 @@ const msgs = linkAuthenticatorMsgs({
 
 | السجل | الحزمة | الإصدار | الرابط |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (نُشر في 12 نوفمبر 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (نُشر في 9 ديسمبر 2026؛ و0.6.0 في 12 نوفمبر) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-المصدر: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (عام، الوسم `v0.6.0`، ترخيص Apache-2.0). لا تُنشر على PyPI ولا crates.io ولا Maven Central ولا وكيل Go. ذات صلة: [حزم المطورين](/developer-tools/overview)، [QoreSign](/qoresign/overview)، [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)، [تكامل البورصات](/developer-guide/exchange-integration).
+المصدر: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (عام، الوسم `v0.6.1`، ترخيص Apache-2.0). لا تُنشر على PyPI ولا crates.io ولا Maven Central ولا وكيل Go. ذات صلة: [حزم المطورين](/developer-tools/overview)، [QoreSign](/qoresign/overview)، [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)، [تكامل البورصات](/developer-guide/exchange-integration).
 
 ## الحدود والمشكلات المعروفة {#limits}
 

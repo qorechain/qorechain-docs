@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-첫 응답에서 `code_id`가 사용자의 것이고 `admin`이 비어 있어야 하며, 두 번째 응답에서 `cosmwasm:qor1...` 대상과 그 고정(`code_id`, `"1"`인 `history_len`)이 보여야 합니다. 2026년 11월 22일에 목록에는 대상이 네 개 있었고(이후 변경되었습니다. 2026년 11월 29일에는 `cosmwasm:` 항목 다섯 개와 `svm:` 항목 하나가 있었으므로 실시간으로 읽으세요), 11월 22일의 네 번째 대상은 `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`의 `qday-receipts`로, 코드 865에 고정되어 있었습니다.
+첫 응답에서 `code_id`가 사용자의 것이고 `admin`이 비어 있어야 하며, 두 번째 응답에서 `cosmwasm:qor1...` 대상과 그 고정(`code_id`, `"1"`인 `history_len`)이 보여야 합니다. 2026년 11월 22일에 목록에는 대상이 네 개 있었고(이후 변경되었습니다. 2026년 12월 11일에는 `cosmwasm:` 항목 여덟 개와 `svm:` 항목 하나가 있었으므로 실시간으로 읽으세요), 11월 22일의 네 번째 대상은 `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`의 `qday-receipts`로, 코드 865에 고정되어 있었습니다.
 
 ## 8단계: EVM 컨트랙트에서 호출 {#call}
 

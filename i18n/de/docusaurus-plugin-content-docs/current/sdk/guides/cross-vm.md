@@ -43,7 +43,8 @@ in `@qorechain/evm`.
 `createCrossVMClient` umschließt `MsgCrossVMCall` (Type-URL
 `/qorechain.crossvm.v1.MsgCrossVMCall`), sodass du niemals ein `{ typeUrl,
 value }` von Hand baust oder selbst einen Payload kodierst. Der Sender des Clients ist die Adresse des verbundenen
-`TxClient`; `sourceVm` ist standardmäßig `"evm"`.
+`TxClient`; `sourceVm` ist standardmäßig `"evm"`, oder `"cosmwasm"`, wenn das Ziel die EVM ist (SDK
+0.15.0; setze es bei früheren Releases für ein EVM-Ziel selbst).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

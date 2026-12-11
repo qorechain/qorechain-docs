@@ -68,7 +68,7 @@ Das Kit implementiert kein Signaturverfahren. Die Verifikation von ML-DSA-87 und
 - Eine hybride Transaktion ist ein gewöhnliches `TxRaw`, das vom selben Konto zweimal signiert wird. Die ML-DSA-87-Signatur reist im Body als Erweiterungsoption `/qorechain.pqc.v1.PQCHybridSignature` (`algorithm_id = 1`, eine Signatur von 4.627 Byte, optional der öffentliche Schlüssel von 2.592 Byte). Die secp256k1-Signatur ist die übliche `SIGN_MODE_DIRECT`-Signatur über den endgültigen Body, Erweiterung eingeschlossen.
 - Die ML-DSA-87-Signatur deckt Sign-Bytes ab, die die Erweiterung ausschließen. Beide öffentlichen Netzwerke verifizieren Sign-Bytes v2 (ein Domain-String, die Chain-ID, dann die Bytes von Body und Auth-Info). Hedged und deterministische FIPS-204-Signaturen werden beide akzeptiert. Das normative Format ist die [QoreSign-Spezifikation für hybrides Signieren](/qoresign/spec/hybrid-signing-v1).
 - Reihenfolge der Schritte: Body und Auth-Info kodieren (Gebühr und Gas festgelegt), die v2-Sign-Bytes berechnen, mit ML-DSA-87 signieren, die Erweiterung anhängen, das `SignDoc` mit secp256k1 signieren, senden.
-- Schlüsselregistrierung: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, mit einem optionalen und empfohlenen Besitznachweis), klassisch vom Konto ohne Schlüssel signiert, einmal pro Hot-Adresse. QoreSign baut die ganze Nachricht.
+- Schlüsselregistrierung: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, mit einem Besitznachweis: Das Testnet verlangt ihn für eine erstmalige Registrierung und lehnt eine ohne ihn mit dem `pqc`-Code 231 ab; im Mainnet ist er optional und empfohlen), klassisch vom Konto ohne Schlüssel signiert, einmal pro Hot-Adresse. QoreSign baut die ganze Nachricht.
 - Eine hybride Transaktion ist etwa 4,7 KB größer als eine klassische und verbraucht mehr Gas, simulieren Sie daher immer.
 
 ### Adressen {#addresses}
@@ -272,12 +272,12 @@ Verzweigen Sie auf Codespace und Code zusammen und bewahren Sie das Roh-Log auf.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Node-Release | v3.2.9 (angewendet am 26. November 2026; v3.2.8 am 18. November, v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober) | v3.2.10 (angewendet am 24. November; v3.2.9 am 20. November, v3.2.8 am 12. November, v3.2.7 am 6. November, v3.2.6 am 27. Oktober, v3.2.5 am 26. Oktober) |
+| Node-Release | v3.2.10 (angewendet am 9. Dezember 2026; v3.2.9 am 26. November, v3.2.8 am 18. November, v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober) | v3.3.0 (angewendet am 8. Dezember 2026; v3.2.10 am 24. November, v3.2.9 am 20. November, v3.2.8 am 12. November, v3.2.7 am 6. November, v3.2.6 am 27. Oktober, v3.2.5 am 26. Oktober) |
 
 - Die Denomination ist `uqor` (1 QOR = 10^6 uqor; auf der EVM-Lane 1 uqor = 10^12 wei). Der Mindest-Gaspreis beträgt 0,1 uqor, die Unbonding-Frist 21 Tage und das Memo-Limit 256 Zeichen. Diese Werte wurden am 27. Oktober 2026 aus beiden Netzwerken gelesen (das Mainnet am 4. November 2026 erneut gelesen: Unbonding 1.814.400 Sekunden, Mindest-Gaspreis 0,1 uqor, Memo-Limit 256 Zeichen) und können sich per Governance ändern, lesen Sie sie in der Produktion daher von der Chain.
 - Einzahlungen brauchen weder Schlüssel noch Registrierung. Zum Senden ist pro Hot-Adresse ein registrierter ML-DSA-87-Schlüssel nötig.
 - Betreiben Sie für die Produktion eigene Full Nodes. Die öffentlichen Endpunkte sind ratenbegrenzt und für die Entwicklung gedacht. Bekommt ein Skript `403 Forbidden`, setzen Sie einen expliziten `User-Agent`-Header. Siehe [Einen Node betreiben](/developer-guide/running-a-node) und [Mit dem Mainnet verbinden](/getting-started/connecting-to-mainnet).
-- Das Testnet erhält jedes Node-Release vor dem Mainnet. Schalten Sie die Gas-Regeln durch Prüfen des angewendeten Upgrades um, nicht nach Datum (beide Netzwerke haben v3.2.5 bis v3.2.9 angewendet; das Testnet auch v3.2.10).
+- Das Testnet erhält jedes Node-Release vor dem Mainnet. Schalten Sie die Gas-Regeln durch Prüfen des angewendeten Upgrades um, nicht nach Datum (beide Netzwerke haben v3.2.5 bis v3.2.10 angewendet; das Testnet auch v3.3.0).
 - Test-Token im Testnet (Bank-Denoms der Form `erc20:0x...`, ein IBC-Token) gibt es im Mainnet nicht. Schreiben Sie in beiden Netzwerken `uqor` gut.
 - Test-QOR im Testnet kommt vom Faucet des QoreChain-Dashboards und hat keinen Wert. Siehe [Mit dem Testnet verbinden](/getting-started/connecting-to-testnet).
 

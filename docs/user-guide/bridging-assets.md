@@ -10,11 +10,11 @@ sidebar_position: 5
 This guide describes how moving assets between QoreChain and other blockchain networks is designed to work. QoreChain's interoperability layer is built around **37 chain configurations** (36 external chains plus Injective, reached over IBC) and up to **8 IBC counterparties** for Cosmos-ecosystem chains.
 
 :::caution Not live on either network
-The bridge module is deployed on mainnet and testnet, but **no bridge route is active**: all 37 chain configurations are in `pending` status with no bridge contract set, no bridge validators are registered, no bridge operation has ever been created, and no IBC channel exists on mainnet (the testnet has a single ICS-20 test channel to a chain with ID `provider`, none to the counterparties named below). Everything below describes the intended design. Do not send assets expecting them to be bridged. See [Bridge Architecture](/architecture/bridge-architecture) for the current status table.
+The bridge module is deployed on mainnet and testnet, but **no bridge route is active**: all 37 chain configurations are in `pending` status with no bridge contract set, and no bridge operation has ever been created. Mainnet has no bridge validator and no IBC channel. The testnet has three bridge validators registered for testing and ten open ICS-20 channels to public test networks (see [IBC](#ibc-test-channel)). Everything below describes the intended design. Do not send assets expecting them to be bridged. See [Bridge Architecture](/architecture/bridge-architecture) for the current status table.
 :::
 
 :::note
-The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**, chain version **v3.2.10** since 24 November 2026, after v3.2.9 from 20 November). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) runs chain version **v3.2.9** (since 26 November 2026, height 4,420,000, governance proposal 18; v3.2.8 from 18 November, v3.2.7 from 12 November). Substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page once a route is activated. Status checked 27 October 2026: all 37 chain configurations are `pending` on both networks.
+The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**, chain version **v3.3.0** since 8 December 2026, after v3.2.10 from 24 November). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) runs chain version **v3.2.10** (since 9 December 2026, height 4,653,500, governance proposal 21; v3.2.9 from 26 November, v3.2.8 from 18 November). Substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page once a route is activated. Status checked 11 December 2026: all 37 chain configurations are `pending` on both networks.
 :::
 
 ---
@@ -25,7 +25,7 @@ QoreChain is designed to provide two bridging protocols:
 
 | Protocol                                 | Connections                    | Use Case                                                                 |
 | ---------------------------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| **IBC** (Inter-Blockchain Communication) | up to 8 channels (none open)   | Native interoperability with IBC-enabled chains                          |
+| **IBC** (Inter-Blockchain Communication) | up to 8 channels (none on mainnet) | Native interoperability with IBC-enabled chains                          |
 | **QCB** (QoreChain Bridge)               | 37 configurations (all pending) | Cross-chain transfers with non-IBC networks via PQC-secured attestations |
 
 A complete enumeration of every chain configuration lives on the **Bridge Architecture** page. This guide focuses on how a bridge transfer is designed to work.
@@ -34,30 +34,30 @@ A complete enumeration of every chain configuration lives on the **Bridge Archit
 
 ## IBC
 
-IBC is part of the design (Cosmos Hub, Osmosis, Noble, Celestia, Stride, Akash, Babylon, Injective), but **none of these counterparties is connected yet**: mainnet has no IBC channel or client, and the testnet has only a single ICS-20 test channel to a chain with ID `provider` (checked 27 October 2026), so there is nothing to transfer over for these chains. This page will list channels once they are opened.
+IBC is part of the design (Cosmos Hub, Osmosis, Noble, Celestia, Stride, Akash, Babylon, Injective). Mainnet has no IBC channel or client, so there is nothing to transfer over there. The testnet has ten open ICS-20 channels to public test networks: Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora and ixo (checked 11 December 2026).
 
 ### IBC additions in v3.2.6 {#ibc-testnet-v326}
 
-Three IBC features arrived with v3.2.6: on the testnet since 27 October 2026, on mainnet since 4 November 2026, where governance proposal 15 enabled them as protocol features (the mainnet list at `/qorechain/pqc/v1/protocol_features` shows `ibc-rate-limit`, `ibc-packet-forward` and `ibc-wasm-light-client` as enabled, and `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` answers `200` with an empty list; checked 4 November 2026). Enabled does not mean in use: mainnet still has no IBC client or channel, and the settings below are set later by separate governance votes.
+Three IBC features arrived with v3.2.6: on the testnet since 27 October 2026, on mainnet since 4 November 2026, where governance proposal 15 enabled them as protocol features (the mainnet list at `/qorechain/pqc/v1/protocol_features` shows `ibc-rate-limit`, `ibc-packet-forward` and `ibc-wasm-light-client` as enabled, and `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` answered `200` with an empty list when checked on 4 November 2026). Enabled does not mean in use: mainnet still has no IBC client or channel, and the settings below are set later by separate governance votes.
 
-* **IBC rate limit.** Governance can set a per-channel quota for IBC transfers (a whole percent of supply per window of hours). It is **not automatic**: no limits are set today, and an empty set means unlimited. A forwarded packet is charged on both channels and a refund returns the quota. This is separate from the bridge circuit breakers described under [Security Model](#security-model).
+* **IBC rate limit.** Governance can set a per-channel quota for IBC transfers (a whole percent of supply per window of hours). It is **not automatic**: an empty set means unlimited. Mainnet has no limits; the testnet limits QOR to 1% of supply per 24 hours on each of its channels. A forwarded packet is charged on both channels and a refund returns the quota. This is separate from the bridge circuit breakers described under [Security Model](#security-model).
 * **Packet forwarding.** A transfer arriving over IBC v1 can carry a memo of the form `{"forward":{"receiver":"...","port":"transfer","channel":"channel-N"}}` to be sent on to another chain, with refunds to the sender if a hop fails. There are no retries and a hop times out after 10 minutes by default. A token that converts to an ERC-20 on arrival cannot be forwarded.
 * **08-wasm light clients.** Storing, migrating and removing a wasm light-client binary are authority-only, and the allowed client types contain only the standard client until governance adds `08-wasm`.
 
-Read the limits with `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (`{"rate_limits":[]}` today on both networks).
+Read the limits with `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (on 11 December 2026 `{"rate_limits":[]}` on mainnet, and one `uqor` limit per channel on the testnet).
 
-**Which network has what (testnet checked 27 October 2026, mainnet 4 November 2026).**
+**Which network has what (checked 11 December 2026).**
 
-| | Mainnet `qorechain-vladi` (now v3.2.9) | Testnet `qorechain-diana` (now v3.2.10) |
+| | Mainnet `qorechain-vladi` (now v3.2.10) | Testnet `qorechain-diana` (now v3.3.0) |
 |---|---|---|
-| ICS-20 transfer (IBC v1) | Built in, but no channel is open | Built in, one channel open |
-| IBC rate limit | Enabled, no limits set (query answers `200`, empty list) | Available, no limits set |
+| ICS-20 transfer (IBC v1) | Built in, but no channel is open | Built in, ten channels open |
+| IBC rate limit | Enabled, no limits set (query answers `200`, empty list) | A 1% per 24 hours QOR limit on each channel |
 | Packet forwarding | Enabled as a protocol feature; no channel to forward over | Available (IBC v1 only) |
 | 08-wasm light clients | Enabled as a protocol feature; checksum list empty, no wasm client until governance allows `08-wasm` | Message set present, no wasm client can be created until governance allows `08-wasm` |
 
-### The test channel on the testnet {#ibc-test-channel}
+### The test channels on the testnet {#ibc-test-channel}
 
-The testnet has one open transfer channel, `channel-0` (port `transfer`, `connection-0`, version `ics20-1`, unordered). Its counterparty is the Cosmos Hub testnet (chain ID `provider`, channel `channel-600`). The testnet has seen one IBC denom, `uatom` arriving over `channel-0`; QoreChain also keeps an ERC-20 pair for it, owned by the module. Read the state with:
+The testnet has ten open transfer channels, `channel-0` to `channel-9` (port `transfer`, version `ics20-1`). The examples below use `channel-0`, whose counterparty is the Cosmos Hub testnet (chain ID `provider`, channel `channel-600`). Read the current channels and denoms with:
 
 ```bash
 curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels
@@ -72,7 +72,7 @@ qorechaind tx ibc-transfer transfer transfer channel-0 <receiver_on_the_hub_test
 qorechaind tx pqc cosign ibc.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
 ```
 
-This is a test channel between two test networks; the tokens have no value. Delivery of a packet needs a relayer running for the channel. You can run your own with [QORel](/qorel/overview); this manual does not promise a relayer service run by QoreChain, so a transfer can sit pending. Do not use the commands above on mainnet: there is no open channel there and the transaction would fail.
+These are channels between test networks; the tokens have no value. Delivery of a packet needs a relayer running for the channel. You can run your own with [QORel](/qorel/overview); this manual does not promise a relayer service run by QoreChain, so a transfer can sit pending. Do not use the commands above on mainnet: mainnet has no open channel and the transaction would fail.
 
 ---
 
@@ -152,7 +152,7 @@ The QoreChain Bridge is designed to be secured by multiple defense layers:
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **7-of-10 PQC Multisig**     | Every bridge operation requires attestations from at least 7 of 10 bridge validators, each using post-quantum cryptographic signatures.               |
 | **24-Hour Challenge Period** | Transfers above the large-transfer threshold (100,000 QOR) enter a 24-hour challenge window during which validators or watchers can flag fraudulent transactions. |
-| **Circuit Breakers**         | Designed for the QCB bridge: automated limiters halt bridge operations if abnormal volume or suspicious patterns are detected, and operations resume after manual review. They apply to the QCB bridge, not to IBC; the IBC rate limit (testnet only) is set by governance, is not automatic, and has no limits set today. |
+| **Circuit Breakers**         | Designed for the QCB bridge: automated limiters halt bridge operations if abnormal volume or suspicious patterns are detected, and operations resume after manual review. They apply to the QCB bridge, not to IBC; the IBC rate limit exists on both networks and is set by governance. Mainnet has no limits and no channel; the testnet limits QOR to 1% of supply per 24 hours on each channel. |
 
 ---
 

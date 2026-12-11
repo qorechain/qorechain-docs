@@ -39,7 +39,7 @@ Bu bölümdeki her şey önerilen tasarımdır ve hepsi, planlanmamış zincir d
 3. Bir hafif istemci, son güvenilen kontrol noktasının adlandırdığı kümenin gücünün üçte ikisinden fazlası tarafından imzalanmış bir kontrol noktasını kabul eder.
 4. Bir epoch için, her biri bir çoğunluğa sahip iki farklı kontrol noktası kötü davranıştır; kanıt çifte imza atanları adlandırır.
 
-Blok başına konsensüs değişmez. Bir epoch içindeki yükseklikler bir sonraki kontrol noktasına kadar klasik kalır; kuantum sonrası güvenceye ihtiyaç duyan bir istemci kontrol noktası yüksekliklerini kullanır ve bir epoch'a kadar gecikmeyi kabul eder.
+Kontrol noktası tasarımı blok başına konsensüsü değiştirmez. Bu tasarımda bir epoch içindeki yükseklikler yalnızca bir sonraki kontrol noktasından itibaren kapsanır; kuantum sonrası güvenceye ihtiyaç duyan bir istemci kontrol noktası yüksekliklerini kullanır ve bir epoch'a kadar gecikmeyi kabul eder.
 
 **Biçimler** (tüm tamsayılar big-endian, sürüm baytı `0x01`):
 
@@ -208,11 +208,11 @@ Kaynak: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
-- **QoreChain'i, herhangi bir IBC kanalını, köprüyü veya röleyi kuantum sonrası yapmaz.** Doğrulayıcı konsensüs anahtarları bugün kuantum sonrası değildir ve bunu değiştirecek bir yükseltme planlanmamıştır.
+- **QoreChain'i, herhangi bir IBC kanalını, köprüyü veya röleyi kuantum sonrası yapmaz.** Mainnet doğrulayıcı imzaları bugün kuantum sonrası değildir. Paket, testnet'in ML-DSA-65 blok imzalarını okumaz veya doğrulamaz.
 - **Canlı bir ağı izleyemez.** `fetchCheckpoint` her zaman `REQUIRES_CHAIN_SUPPORT` ile başarısız olur. Simüle edilmiş doğrulayıcı kümeleri ve paylaşılan vektörler üzerinde çalışır.
 - **Şartname, incelemeye açık bir taslaktır.** İçindeki hiçbir şey bir taahhüt değildir.
 - **Kodu olmayan tasarım notları:** IBC istemci türü (bölüm 14) ve EVM ile Solana doğrulayıcıları (bölüm 15).
-- **Bir epoch içindeki yükseklikler klasik kalır.** Kontrol noktalarıyla bile kuantum sonrası doğrulama kontrol noktası yüksekliklerinde geçerli olur.
+- **Bir epoch içindeki yükseklikler bir kontrol noktası tarafından kapsanmaz.** Bu tasarımda kontrol noktası doğrulaması kontrol noktası yüksekliklerinde geçerli olur.
 - **Hangi rotaya kuantum sonrası denebilir.** Bir rotaya, her iki uç da diğer ucun kuantum sonrası imzalanmış durumunu her iki yönde ve hiçbir klasik adım olmadan doğruluyorsa kuantum sonrası denebilir: hiçbir uçta klasik hafif istemci, eşleme (pairing) tabanlı SNARK sarmalayıcısı veya klasik tasdik komitesi yok. Tek başına kuantum sonrası hesap imzaları bir rotayı kuantum sonrası yapmaz. QoreChain hesapları ML-DSA-87 ve secp256k1 ile imzalar; bunu kuantum sonrası bir rota olarak değil, "kuantum sonrası hesap imzaları" olarak tanımlayın.
 - **Güven kökleri özneldir.** Protokol, yanlış bir kökten başlayan bir istemciyi koruyamaz.
 - **1.0 öncesi.** Minör sürümler API'yi değiştirebilir.

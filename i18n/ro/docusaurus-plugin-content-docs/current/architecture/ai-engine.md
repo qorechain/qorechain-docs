@@ -21,7 +21,7 @@ Motorul QCAI (QoreChain AI) operează pe trei straturi:
 
 Nivelul de consens este documentat separat în [Motorul de consens PRISM](/architecture/prism-consensus-engine). Această pagină acoperă nivelurile de rețea și de aplicație.
 
-:::note Ce este aplicat pe rețelele live (verificat la 23 octombrie 2026, când mainnet-ul și testnetul erau amândouă pe v3.2.4; testnetul a trecut la v3.2.6 pe 27 octombrie 2026, la v3.2.7 pe 6 noiembrie 2026 și la v3.2.8 pe 12 noiembrie 2026; mainnet-ul a trecut la v3.2.6 pe 4 noiembrie 2026, la v3.2.7 pe 12 noiembrie 2026, la v3.2.8 pe 18 noiembrie 2026 și la v3.2.9 pe 26 noiembrie 2026; testnetul a trecut la v3.2.9 pe 20 noiembrie 2026 și la v3.2.10 pe 24 noiembrie 2026)
+:::note Ce este aplicat pe rețelele live (verificat la 23 octombrie 2026, când mainnet-ul și testnetul erau amândouă pe v3.2.4; testnetul a trecut la v3.2.6 pe 27 octombrie 2026, la v3.2.7 pe 6 noiembrie 2026 și la v3.2.8 pe 12 noiembrie 2026; mainnet-ul a trecut la v3.2.6 pe 4 noiembrie 2026, la v3.2.7 pe 12 noiembrie 2026, la v3.2.8 pe 18 noiembrie 2026 și la v3.2.9 pe 26 noiembrie 2026; testnetul a trecut la v3.2.9 pe 20 noiembrie 2026 și la v3.2.10 pe 24 noiembrie 2026; mainnet-ul a trecut la v3.2.10 pe 9 decembrie 2026, iar testnetul la v3.3.0 pe 8 decembrie 2026)
 Două părți din `x/ai` acționează astăzi asupra tranzacțiilor, atât pe lane-ul Cosmos, cât și pe lane-ul EVM:
 
 * O **limită de rată per expeditor**. Limita live este de **600 de tranzacții pe minut per expeditor** (`max_tx_per_minute`; lane-ul EVM are propria limită opțională, care nu este setată, deci se aplică aceeași valoare). „Minutul” este numărat pe o fereastră fixă de blocuri, nu pe timpul real al ceasului, deoarece înălțimea blocului este singurul ceas pe care îl împărtășesc toți validatorii. Unui expeditor aflat la limită i se refuză tranzacțiile următoare până când cele mai vechi ies din fereastră. Limita este aplicată pe lane-ul Cosmos începând cu v3.2.0 și pe ambele lane-uri începând cu v3.2.2.
@@ -177,10 +177,10 @@ Două contracte precompilate expun capabilitățile AI on-chain către contracte
 | `aiAnomalyCheck` | `0x0B02` | Returnează un indicator boolean de anomalie și un scor de încredere pentru o tranzacție |
 
 :::warning Încă inactiv
-Aceste două precompilate **nu sunt active** pe mainnet (`qorechain-vladi`) și nici pe testnet (`qorechain-diana`), verificat la 27 octombrie 2026; un apel returnează date goale. (Alte trei precompilate QoreChain, perechea PQC și parametrii PRISM, sunt active doar pe testnet: pe 4 noiembrie 2026 lista `active_static_precompiles` a mainnet-ului era încă goală, iar un apel la adresa parametrilor PRISM a returnat date goale.) Vor fi activate abia după ce vor avea o cale de scorare read-only, în virgulă fixă. Vezi [Precompilate EVM: starea rețelelor](/developer-guide/evm-precompiles#network-status).
+Aceste două precompilate **nu sunt active** pe mainnet (`qorechain-vladi`) și nici pe testnet (`qorechain-diana`), verificat la 27 octombrie 2026; un apel returnează date goale. (Alte patru precompilate QoreChain, puntea cross-VM, perechea PQC și parametrii PRISM, sunt active doar pe testnet; lista `active_static_precompiles` a mainnet-ului era încă goală la 11 decembrie 2026.) Vor fi activate abia după ce vor avea o cale de scorare read-only, în virgulă fixă. Vezi [Precompilate EVM: starea rețelelor](/developer-guide/evm-precompiles#network-status).
 :::
 
-**Important**: Precompilatele EVM folosesc **doar motorul euristic determinist**. Ele nu apelează niciodată sidecar-ul, asigurând că întreaga execuție EVM rămâne complet deterministă și reproductibilă. Începând cu v3.2.3, precompilatul de verificare a anomaliilor analizează o tranzacție fără a scrie în stare; celelalte întăriri ale precompilatelor din acea versiune (puntea CrossVM care refuză `STATICCALL`, care măsoară apelul imbricat din gazul cadrului apelant și care atinge doar ținte QoreChain Native din lista de permise) se aplică odată ce precompilatul CrossVM este activat. La 27 octombrie 2026, lista `active_static_precompiles` este goală pe mainnet; pe testnet conține trei intrări (PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` și PRISM Consensus Params `0x…0C01`), niciuna dintre ele nefiind un precompilat AI.
+**Important**: Precompilatele EVM folosesc **doar motorul euristic determinist**. Ele nu apelează niciodată sidecar-ul, asigurând că întreaga execuție EVM rămâne complet deterministă și reproductibilă. Începând cu v3.2.3, precompilatul de verificare a anomaliilor analizează o tranzacție fără a scrie în stare; celelalte întăriri ale precompilatelor din acea versiune (puntea CrossVM care refuză `STATICCALL`, care măsoară apelul imbricat din gazul cadrului apelant și care atinge doar ținte din lista de permise) se aplică oriunde precompilatul CrossVM este activ. La 11 decembrie 2026, lista `active_static_precompiles` este goală pe mainnet; pe testnet conține patru intrări (puntea CrossVM `0x…0901`, PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` și PRISM Consensus Params `0x…0C01`), niciuna dintre ele nefiind un precompilat AI.
 
 ## Atestare TEE
 
@@ -202,7 +202,7 @@ Modulul AI definește interfețe pentru atestarea în **Mediu de Execuție de Î
 3. **Produce raportul de atestare** — Enclava produce un raport de atestare care leagă hash-ul modelului, hash-ul de intrare și hash-ul de ieșire.
 4. **Verifică atestarea on-chain** — Validatorii verifică atestarea on-chain înainte de a accepta rezultatele inferenței.
 
-Atestarea TEE se află în prezent în stadiul de specificație a interfeței. Implementarea este planificată pentru o versiune viitoare.
+Atestarea TEE se află în prezent în stadiul de specificație a interfeței; nu este implementată.
 
 ## Învățare federată
 
@@ -225,11 +225,11 @@ Pending --> Training --> Aggregating --> Complete
 
 Fiecare rundă este configurată cu participanți minimi/maximi, timeout, rată de învățare, normă de clipping a gradientului și un multiplicator opțional de zgomot pentru confidențialitate diferențială. Toate trimiterile de gradient sunt semnate cu semnături PQC (Dilithium-5).
 
-Învățarea federată se află în prezent în stadiul de specificație a interfeței. Implementarea este planificată pentru o versiune viitoare.
+Învățarea federată se află în prezent în stadiul de specificație a interfeței; nu este implementată.
 
 ## Interogări
 
-`qorechaind query ai config` și `qorechaind query ai stats` (gRPC) sunt interogările modulului. În prezent modulul nu are rute REST: rutele `/ai/v1/...` pentru estimarea taxelor, investigațiile de fraudă, recomandările de rețea și circuit breaker-e nu sunt servite pe mainnet sau testnet.
+`qorechaind query ai config` și `qorechaind query ai stats` (gRPC) sunt interogările modulului. Prin REST, ambele rețele servesc `/qorechain/ai/v1/config`, `/qorechain/ai/v1/stats` și `/qorechain/ai/v1/flagged/{tx_hash}`. Rutele `/ai/v1/...` pentru estimarea taxelor, investigațiile de fraudă, recomandările de rețea și circuit breaker-e nu sunt servite pe mainnet sau testnet.
 
 ## Conexe
 

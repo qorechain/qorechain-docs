@@ -10,7 +10,7 @@ sidebar_position: 4
 QoreChain, geliştiricilerin tanıdık Solana araçlarını kullanarak SBF/BPF programları dağıtmasına ve çalıştırmasına olanak tanıyan bir **Solana Virtual Machine (SVM)** yürütme ortamı içerir. SVM modülü, `qorechaind start` komutunun otomatik olarak başlattığı, **8899 portu** üzerinde Solana uyumlu bir JSON-RPC arayüzü sunar (aşağıdaki [JSON-RPC Sunucusu](#json-rpc-server) bölümüne bakın).
 
 :::note
-Aşağıdaki komutlar, 7 Haziran 2026'dan bu yana canlı olan ve 26 Kasım 2026'dan beri **v3.2.9** düğüm sürümünü çalıştıran (yönetişim önerisi 18, yükseklik 4.420.000; v3.2.8 18 Kasım 2026'dan beri; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını (mainnet) kullanır. v3.2.10 çalıştıran (24 Kasım 2026'dan beri; v3.2.9 20 Kasım'dan beri, v3.2.8 12 Kasım'dan beri, 19 Ekim 2026'dan beri v3.2.4) test ağı (testnet) için `--chain-id qorechain-diana` kullanın. **SVM işlemleri test ağında açıktır** (yönetişim önerisi 37) ve **ana ağda kapalıdır**; bu nedenle bu sayfadaki `tx svm` komutları yalnızca test ağında başarılı olabilir; test ağı için tam adım adım anlatım için bkz. [Test Ağında SVM (v3.2.9)](/developer-guide/svm-testnet-v329).
+Aşağıdaki komutlar, ilk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu 29 Haziran 2026) ve 9 Aralık 2026'dan beri **v3.2.10** düğüm sürümünü çalıştıran (21 numaralı hızlandırılmış yönetişim önerisi, yükseklik 4.653.500; v3.2.9 26 Kasım 2026'dan beri, yönetişim önerisi 18, yükseklik 4.420.000; v3.2.8 18 Kasım 2026'dan beri; v3.2.7 12 Kasım 2026'dan beri; v3.2.6 4 Kasım 2026'dan beri; v3.2.5 29 Ekim 2026'dan beri, v3.2.4 23 Ekim 2026'dan beri) **`qorechain-vladi`** ana ağını (mainnet) kullanır. v3.3.0 çalıştıran (8 Aralık 2026'dan beri; v3.2.10 24 Kasım'dan beri, v3.2.9 20 Kasım'dan beri, v3.2.8 12 Kasım'dan beri, 19 Ekim 2026'dan beri v3.2.4) test ağı (testnet) için `--chain-id qorechain-diana` kullanın. **SVM işlemleri test ağında açıktır** (yönetişim önerisi 37) ve **ana ağda kapalıdır**; bu nedenle bu sayfadaki `tx svm` komutları yalnızca test ağında başarılı olabilir; test ağı için tam adım adım anlatım için bkz. [Test Ağında SVM (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
@@ -85,6 +85,8 @@ Varsayılan değerler `enable = true` ve `address = "127.0.0.1:8899"` olduğunda
 | `getVersion`                         | SVM çalışma zamanı sürüm bilgisi                     |
 | `getHealth`                          | SVM uç noktası için sağlık kontrolü                  |
 | `getGenesisHash`                    | Kümenin genesis hash'i (v3.2.7'den beri: testnet'te 6 Kasım 2026'dan, mainnet'te 12 Kasım 2026'dan itibaren; base58) |
+
+v3.2.9'dan itibaren sunucu daha geniş Solana yöntem kümesini de uygular; bkz. [Solana uyumlu JSON-RPC](/api-reference/json-rpc-solana-compatible).
 
 **Küme kimliği (v3.2.7).** Wallet Standard'ı izleyen cüzdanlar kararlı bir küme kimliğine ihtiyaç duyar. v3.2.7 sürümünden itibaren (6 Kasım 2026'dan beri testnet'te, 12 Kasım 2026'dan beri mainnet'te) düğüm, kümenin genesis hash'ini ve Wallet Standard zincir kimliğini sunar. 7 Kasım 2026'da testnet'te `GET /qorechain/svm/v1/cluster_info`, `chain_id` `qorechain-diana`, bir `genesis_hash`, bir `caip2_chain_id` (`solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `execution_enabled` `false` ile yanıt verdi; `https://svm-testnet.qore.host` üzerindeki `getGenesisHash` aynı genesis hash'i döndürdü. Hash, gerçek bir Solana kümesinden değil, zincir kimliğinden türetilir. O tarihte SVM yürütmesi her iki ağda da kapalıydı; bugün test ağında açık, ana ağda kapalıdır. Rotanın kendisi yalnızca kümeyi tanımlar. 12 Kasım 2026'da aynı rota mainnet'te `chain_id` `qorechain-vladi`, kendi genesis hash'i ve `execution_enabled` `false` ile `200` yanıtı verdi.
 
@@ -206,7 +208,7 @@ SVM modülü, durum şişmesini (state bloat) önlemek için **kira tabanlı bir
 | Kira muafiyeti çarpanı       | `2.0`     |
 | Tahsilat sıklığı             | Her epoch |
 
-* Bakiyesi lamports cinsinden `2 * (data_size * 3480 / seconds_per_year)` değerinin **üzerinde** olan hesaplar **kiradan muaftır** ve asla ücretlendirilmez.
+* En az `(data_size + 128) * 3480 * 2` lamport tutan hesaplar **kiradan muaftır** (128 bayt hesap başlığıdır) ve asla ücretlendirilmez.
 * Kira muafiyeti eşiğinin **altındaki** hesaplardan her epoch'ta kira tahsil edilir. Bakiye sıfıra ulaşırsa hesap silinir.
 
 :::info
@@ -246,12 +248,12 @@ Hesaplama bütçesini aşan programlar durdurulur ve işlem geri alınır.
 
 ## VM'ler Arası Birlikte Çalışabilirlik
 
-SVM programları EVM'ye veya QoreChain Native sözleşmelerine çağrı yapmaz. Diğer yöndeki, yani bir SVM programının **içine** yapılan çağrılar yalnızca test ağında vardır:
+SVM programları EVM'ye veya QoreChain Native sözleşmelerine yalnızca yönetişim onları listelerse çağrı yapar (test ağı, v3.3.0'dan itibaren); 11 Aralık 2026'da hiçbiri listelenmemişti. Diğer yöndeki, yani bir SVM programının **içine** yapılan çağrılar yalnızca test ağında vardır:
 
 * bir EVM sözleşmesi veya hesabı, `0x0901` köprü precompile'ı üzerinden, yönetişim izin listesindeki bir programa (bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm));
 * 20 baytlık adresi olan bir QoreChain Native hesabı, `MsgCrossVMCall` ile.
 
-Bir QoreChain Native sözleşmesi SVM'yi çağıramaz. Ana ağda hiçbir VM'ler arası çağrı yapılamaz ve SVM hattı kapalıdır. Tam tablo ve kurallar için bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
+v3.3.0'dan itibaren bir QoreChain Native sözleşmesi `MsgCrossVMCall` ile SVM'yi de çağırabilir (test ağı). Ana ağda hiçbir VM'ler arası çağrı yapılamaz ve SVM hattı kapalıdır. Tam tablo ve kurallar için bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 ---
 

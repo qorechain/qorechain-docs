@@ -71,7 +71,7 @@ cast call 0x0000000000000000000000000000000000000a02 "pqcKeyStatus(address)(bool
 | `0x…0805` | 거버넌스 |
 | `0x…0806` | 슬래싱 |
 
-`0x…0803`(베스팅)은 업스트림에서 예약되어 있으며 **구현되어 있지 않습니다**. 해당 주소에는 아무것도 없습니다. QoreChain에서 스테이킹, 위임, 검증인 운영은 네이티브 레인 전용이므로([스테이킹과 검증인](/dashboard/staking-and-validators) 참조), 스테이킹 프리컴파일 위에 스테이킹 플로우를 구축하지 마세요. 출처: 공개 코어 저장소의 `docs/EVM_PRECOMPILES.md`, 태그 v3.2.6.
+`0x…0803`(베스팅)은 업스트림에서 예약되어 있으며 **구현되어 있지 않습니다**. 해당 주소에는 아무것도 없습니다. QoreChain에서 스테이킹, 위임, 검증인 운영은 네이티브 레인 전용이므로([스테이킹과 검증인](/dashboard/staking-and-validators) 참조), 스테이킹 프리컴파일 위에 스테이킹 플로우를 구축하지 마세요. 출처: 공개 코어 저장소의 `docs/EVM_PRECOMPILES.md`, 태그 v3.2.8.
 
 ---
 
@@ -300,13 +300,13 @@ contract ConsensusReader {
 **가스 비용:** 정액 1,500에, 호출이 수행하는 상태 읽기에 대한 표준 비용이 추가됩니다.
 
 :::note 네 가지 값의 의미
-v3.2.6부터(두 네트워크 모두 이 릴리스 또는 이후 릴리스를 실행하며, 프리컴파일 자체는 테스트넷에서만 활성화됨) `rlConsensusParams`는 고정된 플레이스홀더 대신 `rlconsensus` 모듈이 보유한 값을 반환합니다. 적용된 블록 시간 목표(밀리초), 적용된 가스 가격 하한, 모듈의 `default_validator_set_size`, 에이전트의 현재 에포크입니다. 2026년 10월 27일 테스트넷에서는 `5000`, `100`, `100`, `1`을 반환했습니다(`GET /qorechain/rlconsensus/v1/applied_params`와 같은 적용 값이며, [REST / gRPC 엔드포인트](/api-reference/rest-grpc-endpoints#rlconsensus-module) 참조). 이 값들은 모듈 자체의 설정이며 **측정된 블록 시간이 아닙니다**(메인넷에서 약 3.1초, 테스트넷에서 약 1.3초). 또한 테스트넷에서 에이전트는 섀도 모드로 실행되므로 아무것도 적용하지 않습니다. 메인넷에서는 이 주소가 활성 목록에 없습니다. v3.2.6 코드가 바이너리에 들어 있고(`rl-params-precompile-live`가 활성화됨) 2026년 11월 4일에 이 주소로 보낸 `eth_call`은 빈 데이터(`0x`)를 반환했습니다. v3.2.6보다 오래된 노드에서는 같은 호출이 고정된 플레이스홀더 기본값을 반환합니다.
+v3.2.6부터(두 네트워크 모두 이 릴리스 또는 이후 릴리스를 실행하며, 프리컴파일 자체는 테스트넷에서만 활성화됨) `rlConsensusParams`는 고정된 플레이스홀더 대신 `rlconsensus` 모듈이 보유한 값을 반환합니다. 적용된 블록 시간 목표(밀리초), 적용된 가스 가격 하한, 모듈의 `default_validator_set_size`, 에이전트의 현재 에포크입니다. 2026년 10월 27일 테스트넷에서는 `5000`, `100`, `100`, `1`을 반환했습니다(`GET /qorechain/rlconsensus/v1/applied_params`와 같은 적용 값이며, [REST / gRPC 엔드포인트](/api-reference/rest-grpc-endpoints#rlconsensus-module) 참조). 이 값들은 모듈 자체의 설정이며 **측정된 블록 시간이 아닙니다**(메인넷에서 약 4.8초, 테스트넷에서 약 1.5초). 또한 테스트넷에서 에이전트는 섀도 모드로 실행되므로 아무것도 적용하지 않습니다. 메인넷에서는 이 주소가 활성 목록에 없습니다. v3.2.6 코드가 바이너리에 들어 있고(`rl-params-precompile-live`가 활성화됨) 2026년 11월 4일에 이 주소로 보낸 `eth_call`은 빈 데이터(`0x`)를 반환했습니다. v3.2.6보다 오래된 노드에서는 같은 호출이 고정된 플레이스홀더 기본값을 반환합니다.
 :::
 
 ### CrossVM Bridge — EVM에서 QoreChain Native 호출
 
 :::warning
-CrossVM 브리지 프리컴파일은 **메인넷에서 활성화되어 있지 않으며** 테스트넷에서는 활성입니다(2026년 11월 7일 확인). 테스트넷에서는 테스트넷의 v3.2.7 업그레이드 후인 2026년 11월 7일에 이를 통한 읽기 전용 `eth_call`을 실행했습니다. 허용 목록에 있는 대상은 컨트랙트에 도달하고, 그 밖의 대상은 `is not allowlisted`로 거부됩니다([크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)에 상세 내용). 메인넷에서는 별도의 거버넌스 결정이 있기 전까지, 메인넷이 2026년 11월 26일부터 v3.2.9를 실행하는 지금도 크로스 VM 호출과 함께 꺼진 상태로 유지됩니다. v3.2.3부터 바이너리에는 강화된 버전이 들어 있으며, 이 버전은 `STATICCALL`을 거부하고, 중첩 호출을 호출 프레임에 남은 가스로 제한되는 가스 미터에서 실행하며 저널에 기록해 호출하는 컨트랙트의 되돌림이 QoreChain Native 쪽도 함께 취소하게 하고, 허용 목록에 있는 QoreChain Native 대상에만 접근하며(EVM 대상은 거부됨), 크로스 VM 서킷 브레이커를 준수합니다. 거버넌스 제안이 메인넷에서 이를 활성화하기 전까지는 그곳에 동기식 EVM-to-QoreChain Native 경로가 없습니다. `MsgCrossVMCall` 메시지 경로는 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참고하세요. 이 경로 자체도 현재 메인넷에서는 꺼져 있습니다.
+CrossVM 브리지 프리컴파일은 **메인넷에서 활성화되어 있지 않으며** 테스트넷에서는 활성입니다(2026년 11월 7일 확인). 테스트넷에서는 테스트넷의 v3.2.7 업그레이드 후인 2026년 11월 7일에 이를 통한 읽기 전용 `eth_call`을 실행했습니다. 허용 목록에 있는 대상은 컨트랙트에 도달하고, 그 밖의 대상은 `is not allowlisted`로 거부됩니다([크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability#synchronous-path-evm-to-qorechain-native)에 상세 내용). 메인넷에서는 별도의 거버넌스 결정이 있기 전까지, 메인넷이 2026년 12월 9일부터 v3.2.10를 실행하는 지금도 크로스 VM 호출과 함께 꺼진 상태로 유지됩니다. v3.2.3부터 바이너리에는 강화된 버전이 들어 있으며, 이 버전은 `STATICCALL`을 거부하고, 중첩 호출을 호출 프레임에 남은 가스로 제한되는 가스 미터에서 실행하며 저널에 기록해 호출하는 컨트랙트의 되돌림이 QoreChain Native 쪽도 함께 취소하게 하고, 허용 목록에 있는 QoreChain Native 대상에만 접근하며(EVM 대상은 거부됨), 크로스 VM 서킷 브레이커를 준수합니다. 거버넌스 제안이 메인넷에서 이를 활성화하기 전까지는 그곳에 동기식 EVM-to-QoreChain Native 경로가 없습니다. `MsgCrossVMCall` 메시지 경로는 [크로스 VM 상호운용성](/developer-guide/cross-vm-interoperability)을 참고하세요. 이 경로 자체도 현재 메인넷에서는 꺼져 있습니다.
 :::
 
 노드는 calldata를 `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)`로 디코딩합니다 (4바이트 셀렉터 다음에 ABI 인코딩된 인자). `targetVM` `1`은 QoreChain Native 컨트랙트입니다. `targetVM` `2`는 SVM 프로그램이며 v3.2.10부터 테스트넷에서 사용할 수 있습니다([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조). `0`(EVM)은 거부됩니다. 이 절의 나머지 부분은 QoreChain Native 대상을 다룹니다. `@qorechain/rdk` 헬퍼 `encodeCrossVmCalldata`는 0.6.0부터 이 레이아웃을 인코딩하며(이전 릴리스는 다른 함수를 인코딩했습니다), `isCrossVmPrecompileActive`는 실제 `active_static_precompiles` 목록을 읽습니다. [멀티 VM](/rollups/multi-vm)을 참조하세요.

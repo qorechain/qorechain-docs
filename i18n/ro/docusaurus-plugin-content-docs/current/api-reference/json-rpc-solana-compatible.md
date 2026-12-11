@@ -49,7 +49,7 @@ Serverul JSON-RPC este **pornit de `qorechaind start`** și este **activat impli
 | `getTokenAccountsByOwner`           | `owner`, filtru          | Returnează conturile de token ale unui proprietar                           |
 | `getTokenAccountsByDelegate`        | `delegate`, filtru       | Returnează conturile de token ale unui delegat                          |
 
-Acest tabel și verificările de mai jos sunt anterioare versiunii v3.2.9; pentru metodele de tranzacție de pe testnet, vezi [SVM pe testnet](/developer-guide/svm-testnet-v329). În acele verificări, metodele din afara acestei liste, precum `getEpochInfo`, au returnat `-32601 method not found` (verificat pe `https://svm.qore.host` și `https://svm-testnet.qore.host`, 23 octombrie 2026, iar `getEpochInfo` din nou pe testnet pe 7 noiembrie 2026). **Testnet, v3.2.7:** `getGenesisHash` primește răspuns (a returnat `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` pe 7 noiembrie 2026), iar `getVersion` raportează și `qorechain-chain-id`, `qorechain-cluster` (ID-ul de lanț Wallet Standard, `solana:` urmat de primele 32 de caractere ale genesis hash-ului) și `qorechain-genesis-hash`. Aceeași identitate este servită prin REST la `GET /qorechain/svm/v1/cluster_info` (vezi [Endpoint-uri REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Pe mainnet (v3.2.6), `getGenesisHash` răspunde în continuare `-32601`, iar `getVersion` are doar `solana-core` și `feature-set` (verificat pe 7 noiembrie 2026). Pe mainnet, lane-ul SVM rămâne oprit: acolo, această identitate permite unui wallet să recunoască clusterul, nu activează tranzacțiile. Începând cu v3.2.2, adresele base58 din interogările RPC și gRPC trebuie să fie canonice și cu lungime limitată; o adresă malformată este refuzată. `getTransaction` este acceptată, dar în prezent răspunde cu un înveliș fără câmpul `result`, așa că nu te baza pe ea. Slotul raportat de `getSlot` urmărește înălțimea blocului lanțului.
+Tabelul de mai sus nu este lista completă. Începând cu v3.2.9, serverul implementează setul mai larg de metode Solana, inclusiv `getEpochInfo`, `getTransaction`, `getSignatureStatuses`, `getBlock`, `getSupply`, `simulateTransaction` și `sendTransaction`, precum și abonamente WebSocket; pentru trimiterea de tranzacții pe testnet, vezi [SVM pe testnet](/developer-guide/svm-testnet-v329). Pe mainnet, lane-ul este închis, iar endpoint-ul public este doar pentru citire. `getGenesisHash` și `getVersion` returnează identitatea clusterului pe ambele rețele: `getVersion` raportează și `qorechain-chain-id`, `qorechain-cluster` (ID-ul de lanț Wallet Standard, `solana:` urmat de primele 32 de caractere ale genesis hash-ului) și `qorechain-genesis-hash`. Aceeași identitate este servită prin REST la `GET /qorechain/svm/v1/cluster_info` (vezi [Endpoint-uri REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Pe mainnet, această identitate permite unui wallet să recunoască clusterul; nu activează tranzacțiile. Începând cu v3.2.2, adresele base58 din interogările RPC și gRPC trebuie să fie canonice și cu lungime limitată; o adresă malformată este refuzată. Slotul raportat de `getSlot` urmărește înălțimea blocului lanțului.
 
 ---
 
@@ -166,7 +166,10 @@ curl -X POST http://localhost:8899 \
   "id": 3,
   "result": {
     "solana-core": "1.18.0-qorechain",
-    "feature-set": 0
+    "feature-set": 4067254875,
+    "qorechain-chain-id": "qorechain-vladi",
+    "qorechain-cluster": "solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi",
+    "qorechain-genesis-hash": "4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er"
   }
 }
 ```

@@ -10,7 +10,7 @@ sidebar_position: 4
 QoreChain enthält eine **Solana Virtual Machine (SVM)**-Ausführungsumgebung, die es Entwicklern ermöglicht, SBF/BPF-Programme mit vertrauten Solana-Tools bereitzustellen und auszuführen. Das SVM-Modul stellt eine Solana-kompatible JSON-RPC-Schnittstelle auf **Port 8899** bereit, die von `qorechaind start` automatisch gestartet wird (siehe [JSON-RPC-Server](#json-rpc-server) unten).
 
 :::note
-Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (live seit dem 7. Juni 2026), das das Node-Release **v3.2.9** seit dem 26. November 2026 ausführt (Governance-Vorschlag 18, Höhe 4.420.000; v3.2.8 seit dem 18. November 2026; v3.2.7 seit dem 12. November 2026; v3.2.6 seit dem 4. November 2026; v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Ersetzen Sie `--chain-id qorechain-diana` für das Testnet, das v3.2.10 ausführt (seit dem 24. November 2026; v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026). **SVM-Transaktionen sind im Testnet offen** (Governance-Vorschlag 37) und **im Mainnet aus**, daher können die `tx svm`-Befehle auf dieser Seite nur im Testnet gelingen; die vollständige Testnet-Anleitung finden Sie unter [SVM im Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
+Die folgenden Befehle verwenden das **`qorechain-vladi`**-Mainnet (erstmals gestartet am 7. Juni 2026; erster Block der aktuellen Chain am 29. Juni 2026), das das Node-Release **v3.2.10** seit dem 9. Dezember 2026 ausführt (beschleunigter Governance-Vorschlag 21, Höhe 4.653.500; v3.2.9 seit dem 26. November 2026, Governance-Vorschlag 18, Höhe 4.420.000; v3.2.8 seit dem 18. November 2026; v3.2.7 seit dem 12. November 2026; v3.2.6 seit dem 4. November 2026; v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Ersetzen Sie `--chain-id qorechain-diana` für das Testnet, das v3.3.0 ausführt (seit dem 8. Dezember 2026; v3.2.10 ab dem 24. November, v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.4 seit dem 19. Oktober 2026). **SVM-Transaktionen sind im Testnet offen** (Governance-Vorschlag 37) und **im Mainnet aus**, daher können die `tx svm`-Befehle auf dieser Seite nur im Testnet gelingen; die vollständige Testnet-Anleitung finden Sie unter [SVM im Testnet (v3.2.9)](/developer-guide/svm-testnet-v329).
 :::
 
 ---
@@ -85,6 +85,8 @@ Die Standardwerte sind `enable = true` und `address = "127.0.0.1:8899"`, sodass 
 | `getVersion`                        | Versionsinformationen der SVM-Laufzeit        |
 | `getHealth`                         | Health-Check für den SVM-Endpunkt         |
 | `getGenesisHash`                    | Genesis-Hash des Clusters (seit v3.2.7: Testnet ab 6. November 2026, Mainnet ab 12. November 2026; base58) |
+
+Ab v3.2.9 implementiert der Server außerdem den breiteren Solana-Methodensatz; siehe [JSON-RPC Solana-kompatibel](/api-reference/json-rpc-solana-compatible).
 
 **Cluster-Identität (v3.2.7).** Wallets, die dem Wallet Standard folgen, brauchen eine stabile Cluster-Identität. Ab Release v3.2.7 (Testnet seit dem 6. November 2026, Mainnet seit dem 12. November 2026) stellt der Node den Genesis-Hash des Clusters und seine Wallet-Standard-Chain-ID bereit. Im Testnet antwortete am 7. November 2026 `GET /qorechain/svm/v1/cluster_info` mit `chain_id` `qorechain-diana`, einem `genesis_hash`, einer `caip2_chain_id` (`solana:` gefolgt von den ersten 32 Zeichen des Genesis-Hashs) und `execution_enabled` `false`, und `getGenesisHash` auf `https://svm-testnet.qore.host` lieferte denselben Genesis-Hash. Der Hash wird aus der Chain-ID abgeleitet, nicht aus einem echten Solana-Cluster. Zu diesem Zeitpunkt war die SVM-Ausführung auf beiden Netzwerken aus; heute ist sie im Testnet offen und im Mainnet aus. Die Route selbst identifiziert nur den Cluster. Am 12. November 2026 antwortete dieselbe Route im Mainnet mit `200`, `chain_id` `qorechain-vladi`, einem eigenen Genesis-Hash und `execution_enabled` `false`.
 
@@ -206,7 +208,7 @@ Das SVM-Modul verwendet ein **mietbasiertes Speichermodell**, um Zustandsaufblä
 | Rent-Befreiungsmultiplikator  | `2.0`      |
 | Erhebungshäufigkeit       | Jede Epoche |
 
-* Accounts mit einem Guthaben **über** `2 * (data_size * 3480 / seconds_per_year)` Lamports sind **rent-befreit** und werden nie belastet.
+* Accounts, die mindestens `(data_size + 128) * 3480 * 2` Lamports halten, sind **rent-befreit** (128 Bytes sind der Account-Header) und werden nie belastet.
 * Accounts **unter** der Rent-Befreiungsschwelle werden jede Epoche mit Miete belastet. Erreicht das Guthaben null, wird das Account gelöscht.
 
 :::info
@@ -246,12 +248,12 @@ Programme, die das Compute-Budget überschreiten, werden angehalten, und die Tra
 
 ## Cross-VM-Interoperabilität
 
-SVM-Programme rufen weder die EVM noch QoreChain-Native-Contracts auf. Aufrufe in die andere Richtung, **in** ein SVM-Programm, gibt es nur im Testnet:
+SVM-Programme rufen die EVM oder QoreChain-Native-Contracts nur auf, wenn die Governance sie auflistet (Testnet, ab v3.3.0); am 11. Dezember 2026 war keines aufgelistet. Aufrufe in die andere Richtung, **in** ein SVM-Programm, gibt es nur im Testnet:
 
 * ein EVM-Contract oder -Konto über das Bridge-Precompile `0x0901` zu einem Programm auf der Allowlist der Governance (siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm));
 * ein QoreChain-Native-Konto mit 20-Byte-Adresse über `MsgCrossVMCall`.
 
-Ein QoreChain-Native-Contract kann nicht in die SVM aufrufen. Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden, und die SVM-Spur ist aus. Die vollständige Tabelle und die Regeln finden Sie unter [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what).
+Ab v3.3.0 kann ein QoreChain-Native-Contract mit `MsgCrossVMCall` auch in die SVM aufrufen (Testnet). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden, und die SVM-Spur ist aus. Die vollständige Tabelle und die Regeln finden Sie unter [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what).
 
 ---
 

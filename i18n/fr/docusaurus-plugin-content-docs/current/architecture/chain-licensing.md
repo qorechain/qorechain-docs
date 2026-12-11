@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## Voir aussi
 
 - Les licences pour les fonctionnalités de bridge et de validateur sous-tendent les capacités décrites dans [Architecture du bridge](/architecture/bridge-architecture).
-- Les licences de nœud léger s'achètent sur le **Dashboard (Outils → Light Node)** ; les octrois de validateur passent par le Validator Program (Outils → Validator Application).
+- Les licences de nœud léger s'achètent sur le **Dashboard (Nodes & Validators → Light Node)** ; les octrois de validateur passent par le Validator Program (Nodes & Validators → Validator Application).
 - Les nœuds légers obtiennent une licence lors de l'[Enregistrement et licences](/light-node/registration-and-licensing).
 - Achetez et gérez vos licences depuis le [Hub d'outils](/dashboard/tools-hub).

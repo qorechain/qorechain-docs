@@ -11,7 +11,7 @@ The **QoreChain Light Node** is a small client that follows a QoreChain network 
 
 Running and syncing a node needs no licence. Taking part in the reward share is a separate step: it needs a `lightnode_operator` licence, stake delegated to bonded validators, and an on-chain registration (see [How to access](#how-to-access)).
 
-The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.2.9` since 26 November 2026, after `v3.2.8` from 18 November; the testnet runs `v3.2.10` since 24 November 2026, after `v3.2.8` from 12 November and `v3.2.9` from 20 November; 3.1.14 works on `v3.2.8` on the testnet, where the heartbeat returns code 0, and was not re-checked on mainnet). Treat the two numbers as unrelated.
+The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.2.10` since 9 December 2026 and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0, and was not re-checked on later releases or on mainnet). Treat the two numbers as unrelated.
 
 ## Innovations {#innovations}
 
@@ -74,7 +74,7 @@ The chain RPC for `onboard` is `https://rpc.qore.host` (mainnet) or `https://rpc
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Chain | `qorechain-vladi` (chain `v3.2.9`) | `qorechain-diana` (chain `v3.2.10`) |
+| Chain | `qorechain-vladi` (chain `v3.2.10`) | `qorechain-diana` (chain `v3.3.0`) |
 | RPC for the node | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST for queries | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Light node release | 3.1.14 | 3.1.14 |
@@ -85,7 +85,7 @@ The chain RPC for `onboard` is `https://rpc.qore.host` (mainnet) or `https://rpc
 - An account whose recovery words you hold (your own words, Keplr, or a `qorechaind` key), preferably dedicated to the node. A custodial Dashboard wallet cannot run a node unless you export its seed.
 - An active `lightnode_operator` licence on that address (see below).
 - At least **1,000 QOR** delegated from that address to **bonded** validators, counted as a total.
-- QOR in the account for the **1 QOR** registration fee and transaction fees. A heartbeat costs 0.25 uqor per gas. From 3.1.13 the node sets each heartbeat's gas limit to what the previous heartbeat used plus 25%, so a heartbeat costs about 0.054 QOR (measured on the testnet: limit 216,000, used 165,774, fee 54,000 uqor). A heartbeat is due every 1,000 blocks, about 25 to 27 a day on mainnet, so the fees are about 1.4 QOR a day, roughly 40 QOR a month. Versions 3.1.12 and earlier use the full 300,000 gas ceiling and pay 0.075 QOR per heartbeat, about 1.9 to 2 QOR a day. The node warns in its log when the account's spendable balance covers fewer than 3 days of heartbeats. Keep spendable QOR on the operator account for them on top of the 1,000 QOR stake: a node that runs out stops heartbeating, goes inactive and loses uptime.
+- QOR in the account for the **1 QOR** registration fee and transaction fees. A heartbeat costs 0.25 uqor per gas. From 3.1.13 the node sets each heartbeat's gas limit to what the previous heartbeat used plus 25%, so a heartbeat costs about 0.054 QOR (measured on the testnet: limit 216,000, used 165,774, fee 54,000 uqor). A heartbeat is due every 1,000 blocks, about 18 a day on mainnet (block time about 4.8 s, measured 11 December 2026), so the fees are about 1 QOR a day, roughly 30 QOR a month. Versions 3.1.12 and earlier use the full 300,000 gas ceiling and pay 0.075 QOR per heartbeat, about 1.35 QOR a day. The node warns in its log when the account's spendable balance covers fewer than 3 days of heartbeats. Keep spendable QOR on the operator account for them on top of the 1,000 QOR stake: a node that runs out stops heartbeating, goes inactive and loses uptime.
 - A computer that stays on: the node must send a heartbeat every 1,000 blocks and keep at least 80% uptime to be paid.
 
 **Getting a licence.** On the Dashboard, open **Nodes & Validators** (the sidebar entry that used to be called **Tools**; the page still lives at `/tools`), choose the **Light Node** tab, and select the network in the header. The Dashboard needs sign-in.
@@ -98,7 +98,7 @@ You can also check a licence directly: `GET /qorechain/license/v1/check/<address
 ### Status of the reward program {#reward-program-status}
 
 :::note Registration is open
-Registration is open on mainnet (`qorechain-vladi`, chain v3.2.9) and on testnet (`qorechain-diana`, chain v3.2.10). On 4 November 2026 seven `lightnode_operator` licences had been granted on mainnet, one light node was registered on mainnet and two on the testnet (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` and `2`). Reward accounting has been live on both networks since the v3.2.0 upgrade. Uptime is counted **from the block your node is registered**, so running a node beforehand does not earn credit. Since chain v3.2.4 the per-node bound also starts at the node's own registration: the first settlement after registering credits only what accrued since then.
+Registration is open on mainnet (`qorechain-vladi`, chain v3.2.10) and on testnet (`qorechain-diana`, chain v3.3.0). On 4 November 2026 seven `lightnode_operator` licences had been granted on mainnet, one light node was registered on mainnet and two on the testnet (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` and `2`). On 11 December 2026 four light nodes were registered on each network. Reward accounting has been live on both networks since the v3.2.0 upgrade. Uptime is counted **from the block your node is registered**, so running a node beforehand does not earn credit. Since chain v3.2.4 the per-node bound also starts at the node's own registration: the first settlement after registering credits only what accrued since then.
 
 The release manifest (`https://download.qore.host/<net>/lightnode/latest.json`) carries the official signal in its `registration.open` field. For the live state query `GET /qorechain/license/v1/holders/lightnode_operator` and `GET /qorechain/lightnode/v1/stats` on `https://api.qore.host` (mainnet) or `https://api-testnet.qore.host` (testnet).
 :::

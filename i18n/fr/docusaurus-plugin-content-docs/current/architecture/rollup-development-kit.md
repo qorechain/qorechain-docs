@@ -10,7 +10,7 @@ sidebar_position: 12
 Le module `x/rdk` fournit un kit complet de développement de rollups (Rollup Development Kit, RDK) qui permet aux développeurs de déployer des rollups spécifiques à une application sur QoreChain. Il prend en charge quatre paradigmes de règlement, plusieurs modes de séquenceur, des backends de disponibilité des données enfichables et une optimisation de la configuration assistée par IA.
 
 :::caution Capacité à un stade précoce
-Le module est déployé sur le mainnet (version de chaîne **v3.2.9** depuis le 26 novembre 2026) et sur le testnet (**v3.2.10** depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre), mais **aucun rollup n'a encore été créé sur l'un ou l'autre réseau** (vérifié le 30 octobre 2026 sur les deux, puis de nouveau sur le mainnet le 4 novembre 2026 : `GET /qorechain/rdk/v1/rollups` renvoie une liste vide). Plusieurs capacités décrites ci-dessous ne sont pas utilisables de bout en bout aujourd'hui ; le statut est indiqué là où chacune est décrite. Pour le guide pratique destiné aux développeurs, voir [Présentation des rollups](/rollups/overview).
+Le module est déployé sur le mainnet (version de chaîne **v3.2.10** depuis le 9 décembre 2026) et sur le testnet (**v3.3.0** depuis le 8 décembre 2026). **Aucun rollup n'existe sur le mainnet** (vérifié le 11 décembre 2026). Le testnet a des rollups ; `GET /qorechain/rdk/v1/rollups` les liste. Plusieurs capacités décrites ci-dessous ne sont pas utilisables de bout en bout aujourd'hui ; le statut est indiqué là où chacune est décrite. Pour le guide pratique destiné aux développeurs, voir [Présentation des rollups](/rollups/overview).
 :::
 
 ---
@@ -23,8 +23,8 @@ Le RDK de QoreChain prend en charge quatre modes de règlement distincts — **o
 
 Les rollups optimistes supposent que les transactions sont valides par défaut et s'appuient sur des preuves de fraude pour la résolution des litiges.
 
-* **Système de preuve** : preuves de fraude interactives
-* **Fenêtre de contestation** : 604 800 secondes (par défaut, 7 jours). **Avant la v3.2.4 :** la chaîne la convertit en blocs à raison fixe de 6 secondes par bloc, soit **100 800 blocs** ; le temps réel écoulé dépend donc du temps de bloc effectif (environ 3,7 jours avec les blocs actuels du mainnet d'environ 3,1 s) ; planifiez en blocs, pas en jours. **À partir de la v3.2.4 :** pour un lot soumis à partir de la hauteur de la mise à niveau, la fenêtre est mesurée en secondes de temps de bloc (7 jours pleins). Un lot soumis plus tôt conserve la règle du nombre de blocs. Le testnet a appliqué la v3.2.4 à la hauteur 8 337 253 (19 octobre 2026) ; le mainnet l'a appliquée à la hauteur 3 742 566 (23 octobre 2026, proposition de gouvernance 13). La valeur par défaut configurée du testnet est plus courte, 3 600 secondes (1 heure) : un rollup du testnet se finalise donc plus vite que les 7 jours décrits ici.
+* **Système de preuve** : preuves de fraude, tranchées on-chain par réexécution du lot (`qledger-v1`, obligatoire pour les nouveaux rollups optimistic depuis la v3.2.8 ; voir [Les rollups en v3.2.8](/rollups/rdk-v328#qledger-v1))
+* **Fenêtre de contestation** : 604 800 secondes (par défaut, 7 jours). **Avant la v3.2.4 :** la chaîne la convertit en blocs à raison fixe de 6 secondes par bloc, soit **100 800 blocs** ; le temps réel écoulé dépend donc du temps de bloc effectif (environ 5,6 jours avec le temps de bloc du mainnet d'environ 4,8 s) ; planifiez en blocs, pas en jours. **À partir de la v3.2.4 :** pour un lot soumis à partir de la hauteur de la mise à niveau, la fenêtre est mesurée en secondes de temps de bloc (7 jours pleins). Un lot soumis plus tôt conserve la règle du nombre de blocs. Le testnet a appliqué la v3.2.4 à la hauteur 8 337 253 (19 octobre 2026) ; le mainnet l'a appliquée à la hauteur 3 742 566 (23 octobre 2026, proposition de gouvernance 13). La valeur par défaut configurée du testnet est plus courte, 3 600 secondes (1 heure) : un rollup du testnet se finalise donc plus vite que les 7 jours décrits ici.
 * **Caution de contestation** : 1 000 QOR (1 000 000 000 uqor) — requise pour soumettre une contestation par preuve de fraude (profils `nft` et `custom` ; les profils `defi`, `gaming` et `enterprise` ne définissent aucune caution car ils n'ont pas de fenêtre de contestation)
 * **Finalité** : différée jusqu'à l'expiration de la fenêtre de contestation sans contestation valide
 * **Finalisation automatique** : l'`EndBlocker` finalise automatiquement les lots une fois la fenêtre de contestation passée sans litige. Un lot contesté n'est jamais finalisé automatiquement : il doit d'abord être résolu, par n'importe quel compte (à partir de la v3.2.5, sur le mainnet depuis le 29 octobre 2026 et sur le testnet depuis le 26 octobre ; avant la v3.2.5, seul le créateur du rollup le pouvait) (voir [Déployer un rollup](/rollups/deploying-a-rollup#challenge-a-batch-optimistic-rollups)).
@@ -40,11 +40,11 @@ Submitted → [fraud proof submitted] → Challenged → Rejected
 
 Les rollups ZK fournissent des preuves de validité cryptographiques qui garantissent l'exactitude des transitions d'état.
 
-* **Système de preuve** : SNARK (Groth16 sur BLS12-381) ou STARK (transparent, sans configuration de confiance)
+* **Système de preuve** : SNARK (Groth16 sur BLS12-381). Le règlement STARK est refusé sur les deux réseaux depuis la v3.2.8
 * **Finalité** : instantanée à la vérification de la preuve — aucune fenêtre de contestation requise
 * **Taille de preuve maximale** : 1 Mo (1 048 576 octets)
 * **Profondeur de récursion** : profondeur d'agrégation de preuves configurable (par défaut : 1)
-* **Maturité** : les lots SNARK sont vérifiés on-chain (Groth16 sur BLS12-381) par rapport à une clé de vérification stockée avec le rollup. **Le règlement ZK n'a été exécuté de bout en bout sur aucun des deux réseaux :** jusqu'à la v3.2.6, la chaîne n'offrait aucun moyen d'enregistrer une clé de vérification pour un rollup, de sorte que chaque lot ZK était refusé une fois ses frais payés. La version v3.2.7 (testnet depuis le 6 novembre 2026, mainnet depuis le 12 novembre 2026) ajoute les messages d'enregistrement `MsgSetVerificationKey` puis `MsgUpdateVerificationKey`, et un lot ZK pour un rollup sans clé est refusé avant le paiement des frais. La fonctionnalité de protocole `rdk-zk-verification-key` est activée sur le testnet (vérifié le 7 novembre 2026) et fait partie des interrupteurs activés à la hauteur 4 164 600 du mainnet (12 novembre 2026). Aucun rollup n'existe encore sur l'un ou l'autre réseau ; aucun enregistrement de clé ni lot ZK n'a donc été exécuté de bout en bout pour cette page, et `@qorechain/rdk` 0.8.0 n'a pas de constructeur pour les messages de clé (il lit seulement `hasVerificationKey`). La vérification STARK est expérimentale : elle est optionnelle et vérifie un circuit de démonstration, et non la propre transition d'état de votre rollup. Considérez le règlement ZK comme non prêt pour la production.
+* **Maturité** : les lots SNARK sont vérifiés on-chain par rapport à la clé de vérification du rollup (enregistrée avec `MsgSetVerificationKey`, depuis la v3.2.7 ; `@qorechain/rdk` 0.9.1 fournit le constructeur). Ils ont été finalisés sur le testnet ; aucun rollup ZK n'existe sur le mainnet. Le règlement STARK est refusé sur les deux réseaux depuis la v3.2.8, car la chaîne ne vérifie qu'un énoncé STARK de démonstration. Considérez le règlement ZK comme non prêt pour la production.
 
 **Cycle de vie d'un lot** :
 
@@ -84,11 +84,11 @@ Les rollups souverains fonctionnent avec un consensus indépendant et séquencen
 | Mode de règlement | Preuves de fraude |     SNARK |     STARK |     Aucune |
 | --------------- | -----------: | --------: | --------: | -------: |
 | **Optimistic**  |     Requises |        -- |        -- |       -- |
-| **ZK**          |           -- | Prise en charge | Prise en charge |       -- |
+| **ZK**          |           -- | Prise en charge |   Refusé |       -- |
 | **Based**       |           -- |        -- |        -- | Requise |
 | **Sovereign**   |           -- |        -- |        -- | Requise |
 
-La vérification STARK est expérimentale et le règlement ZK n'est pas prêt pour la production ; voir la note de maturité sur le [règlement ZK](#zk-zero-knowledge-settlement) ci-dessus.
+Le règlement STARK est refusé sur les deux réseaux depuis la v3.2.8 et le règlement ZK n'est pas prêt pour la production ; voir la note de maturité sur le [règlement ZK](#zk-zero-knowledge-settlement) ci-dessus.
 
 ---
 
@@ -100,7 +100,7 @@ Le RDK est livré avec **cinq profils prédéfinis** qui fournissent des configu
 | ---------------- | ------------------------ | --------- | --------------- | ------------ | ------- | --------------- |
 | **`defi`**       | zk (SNARK)               | dedicated | native          | EIP-1559     | EVM     | Applications de trading, de prêt et de type AMM |
 | **`gaming`**     | based                    | based     | native          | flat         | custom  | État de jeu et économies en jeu à haut débit et faible latence |
-| **`nft`**        | optimistic (fraud)       | dedicated | native (Celestia DA prévu) | standard | QoreChain Native | Frappe de NFT, places de marché et objets de collection numériques |
+| **`nft`**        | optimistic (fraud)       | dedicated | native (Celestia DA non implémentée) | standard | QoreChain Native | Frappe de NFT, places de marché et objets de collection numériques |
 | **`enterprise`** | based                    | based     | native          | subsidized   | EVM     | Déploiements permissionnés et de consortium avec frais sponsorisés |
 | **`custom`**     | entièrement paramétrable      | entièrement paramétrable | entièrement paramétrable | entièrement paramétrable | entièrement paramétrable | Chaque champ est défini par l'utilisateur |
 
@@ -113,7 +113,7 @@ Le profil `custom` laisse chaque champ à votre discrétion. Les valeurs exactes
 Le séquenceur détermine qui ordonne les transactions au sein d'un bloc de rollup.
 
 :::note Ce qui est imposé aujourd'hui
-On-chain, un lot ne peut être soumis que par l'adresse de séquenceur configurée du rollup ou, lorsqu'aucune n'est définie (c'est le cas de tous les profils prédéfinis), par son créateur. Les modes `shared` et `based` sont enregistrés dans la configuration du rollup, mais QoreChain n'admet pas encore de liste de séquenceurs partagés ni de proposeurs L1 comme soumetteurs de lots ; ces modes décrivent la conception prévue.
+Un lot est soumis par le séquenceur du rollup (ou, lorsqu'aucun n'est défini, par son créateur). Depuis la v3.2.8, un rollup based doté d'une clé SNARK accepte les lots de n'importe quel compte, et un rollup optimistic `qledger-v1` ceux de n'importe quel compte disposant d'une caution de soumetteur (voir [Séquencement based](/rollups/rdk-v328#based-sequencing)). Le mode `shared` est enregistré dans la configuration du rollup, mais QoreChain n'admet pas de liste de séquenceurs partagés ; il décrit la conception prévue.
 :::
 
 ### Séquenceur dédié
@@ -137,7 +137,7 @@ Un ensemble de séquenceurs ordonne collectivement les transactions.
 
 Les proposeurs L1 de QoreChain séquencent les transactions du rollup.
 
-* **Statut** : une simple étiquette aujourd'hui — les proposeurs L1 ne sont pas encore admis comme soumetteurs de lots (voir la note ci-dessus)
+* **Statut** : en production depuis la v3.2.8. La chaîne ordonne les transactions d'un rollup selon leur inclusion, et chaque lot consomme cette boîte de réception dans l'ordre (voir la note ci-dessus)
 * **Délai d'inclusion** : nombre de blocs configurable avant l'inclusion forcée (par défaut : 10)
 * **Partage des frais de priorité** : pourcentage configurable des frais de priorité versés aux proposeurs L1
 * **Confiance** : hérite de la sécurité de l'ensemble des validateurs de QoreChain et de la résistance à la censure
@@ -151,14 +151,14 @@ Les proposeurs L1 de QoreChain séquencent les transactions du rollup.
 
 Stockage de blobs en KV-store on-chain au sein de QoreChain elle-même.
 
-:::caution Pas encore de moyen public de publier un blob
-Le module définit le stockage, la rétention et l'élagage des blobs, mais il n'existe aucun message de transaction pour publier un blob dans les versions actuelles. Un lot qui nomme un hachage de données sur un rollup `native` ou `both` est refusé, car aucun blob correspondant ne peut être stocké. Voir [Disponibilité des données](/rollups/data-availability). Sur la DA native, un lot doit donc laisser `data_hash` vide ; le client RDK (0.8.0) le fait, et la chaîne refuse un lot qui en revendique un.
+:::note Publication des données
+Depuis la v3.2.8, les données sont publiées avec `MsgPostRollupData` (`tx rdk post-data`). La chaîne conserve un engagement SHA-256 dans la boîte de réception du rollup, et les données restent dans la transaction. La publication est limitée par message et par bloc et facturée à l'octet. Voir [Disponibilité des données](/rollups/data-availability) et [Les rollups en v3.2.8](/rollups/rdk-v328#posting-data).
 :::
 
 | Paramètre            | Valeur                                                                                               |
 | -------------------- | --------------------------------------------------------------------------------------------------- |
 | **Taille de blob maximale**    | 2 Mo (2 097 152 octets)                                                                              |
-| **Période de rétention** | 432 000 blocs (environ 16 jours avec les blocs actuels du mainnet d'environ 3,1 s ; ce chiffre évolue avec le temps de bloc) |
+| **Période de rétention** | 432 000 blocs (environ 24 jours avec le temps de bloc du mainnet d'environ 4,8 s ; ce chiffre évolue avec le temps de bloc) |
 | **Élagage automatique**     | Les blobs expirés sont élagués dans l'`EndBlocker` — les données sont supprimées mais les métadonnées d'engagement sont conservées  |
 | **Engagement**       | Hachage SHAKE-256 (32 octets) des données du blob                                                   |
 
@@ -168,7 +168,7 @@ Disponibilité des données basée sur IBC utilisant la couche DA dédiée de Ce
 
 * **Statut** : factice dans la version actuelle — renvoie une erreur si sélectionnée comme unique backend
 * **Prise en charge des namespaces** : les namespaces spécifiques au rollup sont pris en charge dans le schéma de blob
-* **Prévu** : intégration IBC complète avec la soumission et la vérification de blobs de Celestia
+* **Non implémenté** : intégration IBC avec la soumission et la vérification de blobs de Celestia
 
 ### Les deux (redondant)
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Lot accepté comme canonique                       |
 | **Rejected**   | Lot invalidé par une contestation réussie         |
 
-Comportement de RDK 0.6.1 et ultérieur (la 0.8.0 est la version actuelle) : pour un rollup optimistic, le client construit un lot dont la racine d'état est la racine de transition canonique de la chaîne (`batchTransitionRoot` dans le RDK), et non une valeur libre de votre choix.
+Comportement de RDK 0.6.1 et ultérieur (la 0.9.1 est la version actuelle) : pour un rollup optimistic, le client construit un lot dont la racine d'état est la racine de transition canonique de la chaîne (`batchTransitionRoot` dans le RDK), et non une valeur libre de votre choix.
 
 ### Règles de finalisation automatique
 
@@ -241,6 +241,11 @@ La finalisation automatique est exécutée dans l'`EndBlocker` pour les rollups 
 | `max_da_blob_size`          |           2 097 152 octets (2 Mo) | Taille maximale de blob de disponibilité des données              |
 | `blob_retention_blocks`     |                   432 000 blocs | Blocs avant l'élagage des blobs DA                |
 | `max_batches_per_block`     |                               10 | Nombre maximal de lots de règlement traités par bloc   |
+| `max_posted_data_bytes`     |                    131,072 bytes | Données maximales par publication (v3.2.8)       |
+| `max_posted_data_bytes_per_block` |              524,288 bytes | Données publiées par bloc, tous rollups (v3.2.8) |
+| `posted_data_fee_per_byte`  |                          10 uqor | Frais par octet publié (v3.2.8)                  |
+| `posted_data_retention_blocks` |                648,000 blocks | Rétention des engagements de données publiées (v3.2.8) |
+| `min_submitter_bond`        |  1,000,000,000 uqor (1,000 QOR)  | Caution de soumetteur sur un rollup `qledger-v1` (v3.2.8) |
 
 ---
 
@@ -250,7 +255,7 @@ Le module RDK s'intègre à `x/multilayer` pour la gestion d'état inter-couches
 
 ### Enregistrement de couche {#layer-registration}
 
-Lorsqu'un rollup est créé, le module enregistre une couche pour celui-ci via `RegisterSidechain` ; ainsi, on-chain, le type de couche est **`sidechain`**, elle démarre au statut `proposed`, elle compte dans la limite de sidechains de multilayer (`max_sidechains`, par défaut **10**) et elle verrouille le `min_sidechain_stake` du créateur (1 000 QOR). L'enregistrement comprend :
+Lorsqu'un rollup est créé, le module enregistre une couche pour celui-ci via `RegisterSidechain` ; ainsi, on-chain, le type de couche est **`sidechain`**, elle démarre au statut `proposed`, elle compte dans la limite de sidechains de multilayer (`max_sidechains`, **10** sur le mainnet et **64** sur le testnet) et elle verrouille le `min_sidechain_stake` du créateur (1 000 QOR). L'enregistrement comprend :
 
 * L'ID de couche (correspond à l'ID du rollup)
 * Le temps de bloc cible et le nombre maximal de transactions par bloc
@@ -264,7 +269,7 @@ L'enregistrement est **non fatal** : s'il échoue (solde insuffisant ou limite a
 Un lot de règlement peut être ancré à `x/multilayer`, qui enregistre l'ID de couche, la hauteur de couche (l'index du lot), la racine d'état, le hachage de l'ensemble de validateurs et le nombre de transactions sous une signature post-quantique du créateur du rollup.
 
 * **Depuis la v3.2.2 (actif sur le mainnet et le testnet) :** `MsgSubmitBatch` possède deux champs optionnels. `anchor_signature` est la signature ML-DSA-87 du créateur sur les **octets de signature d'ancre v2** du lot (voir [Lecture des ancres](/architecture/multilayer-architecture#reading-anchors)) ; lorsqu'elle est présente, le lot est ancré dans `x/multilayer` dans la **même transaction**, et une ancre refusée refuse le lot. `validator_set_hash` est l'engagement de l'ensemble de validateurs du rollup, porté dans l'ancre et couvert par la signature. En CLI : `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id> --tx-count <n>` affiche les octets à signer (`<layer-id>` est l'ID de couche du rollup, qui est égal à l'ID du rollup pour les rollups créés via le RDK), et `tx rdk submit-batch ... --anchor-signature <hex> --validator-set-hash <hex>` les soumet.
-* **Sans la signature**, le lot est réglé sans ancrage, exactement comme avant. Un client qui n'envoie pas ce champ produit des lots non ancrés ; vérifiez donc que l'outil que vous utilisez le prend en charge : le `@qorechain/rdk` 0.6.0 en TypeScript signe l'ancre lorsque son client signe en hybride et est le créateur du rollup (sinon il soumet sans ancre), tandis que les clients Python, Go, Rust et Java (qui signent en hybride à partir de la 0.8.0) ne construisent pas ce champ (vérifié pour Python). Aucun rollup, aucune couche ni aucune ancre n'existe encore sur l'un ou l'autre réseau ; aucune ancre n'a donc été écrite et ce chemin n'a pas été testé en conditions réelles.
+* **Sans la signature**, le lot est réglé sans ancrage, exactement comme avant. Un client qui n'envoie pas ce champ produit des lots non ancrés ; vérifiez donc que l'outil que vous utilisez le prend en charge : le `@qorechain/rdk` 0.6.0 en TypeScript signe l'ancre lorsque son client signe en hybride et est le créateur du rollup (sinon il soumet sans ancre), tandis que les clients Python, Go, Rust et Java (qui signent en hybride à partir de la 0.8.0) ne construisent pas ce champ (vérifié pour Python). Aucun rollup, aucune couche ni aucune ancre n'existe sur le mainnet (vérifié le 11 décembre 2026) ; le testnet en a, mais ce chemin n'a pas été testé pour cette page.
 
 Voir [Reçus de règlement](/rollups/settlement-receipts) pour ce qu'un ancrage prouve et ne prouve pas.
 

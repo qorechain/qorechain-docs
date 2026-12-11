@@ -70,7 +70,7 @@ ardından `ML-DSA-87.KeyGen_internal(seed)`. Gizli veriler sıfırlanır ve asla
 - `SignBytesFramer`: bir zincirin kuralları (`check_body`, `frame`, `pack`).
 - `TxExtensionSigner`: relayer'ın çağırdığı şey. `PqExtensionSigner` bir ilkeli ve bir framer'ı birleştirir.
 
-Relayer bir işlemi şu sırayla oluşturur: gövdeyi hiçbir ortak imzalayıcı uzantısı olmadan kodlar (`B0`); son auth info'yu kodlar (`A`); ortak imzalayıcıdan eklenecek uzantı seçeneklerini ister; gövdeyi bunlarla yeniden kodlar; son gövdenin imza belgesi üzerinden klasik imzayı oluşturur. Crate'i Rust'tan kullanmak için:
+Relayer bir işlemi şu sırayla oluşturur: gövdeyi hiçbir ortak imzalayıcı uzantısı olmadan kodlar (`B0`); son auth info'yu kodlar (`A`); ortak imzalayıcıdan eklenecek uzantı seçeneklerini ister; gövdeyi bunlarla yeniden kodlar; son gövdenin imza belgesi üzerinden klasik imzayı oluşturur. Crate'i Rust'tan kullanmak için crates.io'dan ekleyin:
 
 ```toml
 [dependencies]

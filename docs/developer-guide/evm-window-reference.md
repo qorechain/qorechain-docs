@@ -10,7 +10,7 @@ sidebar_position: 7
 An Ethereum transaction carries one secp256k1 signature and nothing else, so it cannot carry the post-quantum (ML-DSA-87) signature that QoreChain asks of every other transaction. The **EVM authorisation window** closes that gap. The account first opens a bounded window with a QoreChain Native message that **is** signed with its post-quantum key, and the EVM lane then admits the account's ordinary MetaMask, ethers.js, Hardhat or Foundry transactions only while the window covers them. This page is the complete reference for how a window behaves in release **v3.2.8**.
 
 :::note Where v3.2.8 runs
-The **`qorechain-vladi`** mainnet runs **v3.2.9** since 26 November 2026 (governance proposal 18, height 4,420,000); the **`qorechain-diana`** testnet runs **v3.2.10** since 24 November 2026. The options and rules marked "v3.2.8" below apply on both, and so do the query lists marked "v3.2.9". A node below v3.2.8 refuses a window message that sets the new lists. The checks and test runs on this page were made on the testnet.
+The **`qorechain-vladi`** mainnet runs **v3.2.10** since 9 December 2026 (expedited governance proposal 21, height 4,653,500); the **`qorechain-diana`** testnet runs **v3.3.0** since 8 December 2026. The options and rules marked "v3.2.8" below apply on both, and so do the query lists marked "v3.2.9". A node below v3.2.8 refuses a window message that sets the new lists. The checks and test runs on this page were made on the testnet.
 :::
 
 ## Why it matters {#why}
@@ -244,7 +244,7 @@ The SDK never opens a window for you. A window authorises spending, so the step 
 
 | Field (CLI flag) | Limit | Meaning |
 | ---------------- | ----- | ------- |
-| `blocks` (first argument) | 1 to 17,280 | The window admits nothing after the opening height plus `blocks`. This is a block count, not a duration: about 5 hours on the testnet and about 15 hours on mainnet at today's block times |
+| `blocks` (first argument) | 1 to 17,280 | The window admits nothing after the opening height plus `blocks`. This is a block count, not a duration: about 7 hours on the testnet and about 23 hours on mainnet at today's block times |
 | `max_txs` (second argument) | 1 to 1,000 | How many EVM transactions it admits |
 | `max_value` (third argument) | positive | Total uqor the window lets out of the account: transferred value **plus** the maximum fee (gas limit times fee cap) of every admitted transaction |
 | `native_only` (`--native-only`) | true or false | Admit plain QOR transfers only: no calldata, no contract creation, no recipient that carries code, no EIP-7702 authorisation |
@@ -321,7 +321,7 @@ The testnet answered on 12 November 2026 with `tx_max_gas` **30000000** and `pre
 
 | Limit | Value | Meaning |
 | ----- | ----- | ------- |
-| `tx_max_gas` | 30,000,000 | The most gas one EVM transaction may ask for; above it the transaction is refused before it runs. The EVM runs started by one Native message share the same budget |
+| `tx_max_gas` | 30,000,000 on mainnet; 16,777,216 on the testnet from v3.3.0 | The most gas one EVM transaction may ask for; above it the transaction is refused before it runs. The EVM runs started by one Native message share the same budget |
 | `precompile_input_max_bytes` | 16,384 | The largest input a guarded stateful precompile accepts |
 | Window `blocks` | 17,280 | Longest window |
 | Window `max_txs` | 1,000 | Most transactions in one window |

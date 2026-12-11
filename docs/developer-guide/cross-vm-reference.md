@@ -12,7 +12,7 @@ A cross-VM call lets code on one virtual machine run a contract on another: an a
 This page is the field, cost and limit reference for release v3.2.8, with worked examples. Not every direction exists: see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what). The concepts, the lifecycle and the older behaviour are in [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability); the SDK walkthrough is in the [Cross-VM guide](/sdk/guides/cross-vm).
 
 :::note Where v3.2.8 runs
-The **`qorechain-vladi`** mainnet runs **v3.2.9** since 26 November 2026 (governance proposal 18, height 4,420,000); the **`qorechain-diana`** testnet runs **v3.2.10** since 24 November 2026 (height 10,654,800). Both carry the v3.2.8 rules described here (the testnet ran v3.2.8 from 12 November, mainnet from 18 November). On the testnet, calls from the EVM into the SVM exist since v3.2.10 (see [EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). On mainnet no cross-VM call can be made. The examples and the checks below were run on the testnet on the releases named next to them.
+The **`qorechain-vladi`** mainnet runs **v3.2.10** since 9 December 2026 (expedited governance proposal 21, height 4,653,500); the **`qorechain-diana`** testnet runs **v3.3.0** since 8 December 2026 (height 11,529,500). Both carry the v3.2.8 rules described here (the testnet ran v3.2.8 from 12 November, mainnet from 18 November). On the testnet, calls from the EVM into the SVM exist since v3.2.10 (see [EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). On mainnet no cross-VM call can be made. The examples and the checks below were run on the testnet on the releases named next to them.
 :::
 
 :::caution Is the call message available right now?
@@ -59,9 +59,9 @@ Which of the two modes a call may use depends on who dispatches it.
 | Account with a 20-byte address (testnet) | SVM | Yes, as the account's own message, without funds | Not covered on this page |
 | QoreChain Native contract, dispatching `MsgCrossVMCall` as itself | EVM | Yes (`async` false, the default) | Yes |
 | QoreChain Native contract, dispatching `MsgCrossVMCall` as itself | QoreChain Native | Refused (your own lane) | Refused (your own lane) |
-| QoreChain Native contract | SVM | Not possible | Not possible |
-| QoreChain Native contract that was reached through `0x0901` | EVM | Refused | Refused |
-| SVM program | EVM, QoreChain Native | Not possible | Not possible |
+| QoreChain Native contract | SVM | Yes on the testnet from v3.3.0, signing as an address derived for the contract | Not covered on this page |
+| QoreChain Native contract that was reached through `0x0901` | EVM | Yes on the testnet from v3.3.0 | Not covered on this page |
+| SVM program | EVM, QoreChain Native | Only programs listed by governance (testnet, from v3.3.0); none listed on 11 December 2026 | Not covered on this page |
 
 The table covers `MsgCrossVMCall`. EVM contracts and accounts call through the `0x0901` bridge precompile instead, inside the EVM transaction: see [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what). On mainnet no cross-VM call can be made.
 
@@ -141,7 +141,7 @@ Answered `200` on 12 November 2026 with these fields:
 | `max_message_size` | `65536` | Largest payload in bytes. |
 | `max_queue_size` | `1000` | Most calls queued at once. |
 | `queue_timeout_blocks` | `100` | Blocks before an unrun call times out. |
-| `bridge_allowed_targets` | five `cosmwasm:qor1...` entries and one `svm:` entry (the System program) on the testnet (29 November 2026; it changes with governance, so read it live), empty on mainnet | The QoreChain Native contracts and SVM programs the `0x0901` bridge may call. Empty keeps the bridge shut. |
+| `bridge_allowed_targets` | eight `cosmwasm:qor1...` entries and one `svm:` entry (the System program) on the testnet (11 December 2026; it changes with governance, so read it live), empty on mainnet | The QoreChain Native contracts and SVM programs the `0x0901` bridge may call. Empty keeps the bridge shut. |
 | `bridge_target_pins` | for a pinned QoreChain Native target: `target`, `code_id`, `history_len` | The code a pinned target must still run for the bridge to call it. For SVM program pins see [EVM to SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Queued calls one sender may hold. |
 | `max_cosmos_tx_gas` | `"50000000"` | Most gas one Native transaction may declare. |
@@ -357,7 +357,7 @@ Things to know before relying on it:
 - The EVM sees the contract as the **last 20 bytes** of its 32-byte address. Make sure the EVM contract does not depend on `msg.sender` being a normal account.
 - From v3.2.8 a call that would leave that caller holding more native QOR than it started with fails (and is charged). EVM contracts meant for this direction should pay an ERC-20 token, or a 20-byte account named in the call, not native QOR to `msg.sender`.
 - A contract acting as itself is not bounded by an EVM window. A call dispatched under an authz grant from an account is; see below.
-- A QoreChain Native contract that was reached through `0x0901` cannot call back into the EVM. Below the bridge, an authz `MsgExec` cannot carry a `MsgCrossVMCall` for another account.
+- From v3.3.0 on the testnet a QoreChain Native contract that was reached through `0x0901` can call back into the EVM. Below the bridge, an authz `MsgExec` cannot carry a `MsgCrossVMCall` for another account.
 
 Both modes were run on the testnet before (synchronous at height 9,795,779, asynchronous at height 9,795,783). The contract-side Rust code that dispatches this message was not run for this page.
 

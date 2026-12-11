@@ -75,7 +75,7 @@ Fiecare cont își înregistrează cheia publică ML-DSA-87 **o singură dată, 
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-Setează `--gas` explicit: cheia publică de 2.592 de octeți poate depăși gas-ul implicit de 200.000 (înregistrările de pe mainnet au folosit aproximativ 220.000 până la 310.000; o înregistrare cu dovadă de posesie poartă încă o semnătură de 4.627 de octeți, adică aproximativ 46.000 de gas în plus), iar taxa trebuie să fie cel puțin gas × 0.1 uqor, deci `--gas 600000` necesită `--fees 60000uqor` sau mai mult. Forma veche `qorechaind tx pqc register-key <pubkey-hex> hybrid` este echivalentă pentru Dilithium-5. De acum încolo, construiește fiecare tranzacție pe lane-ul Cosmos cu `--generate-only` și semn-o cu `qorechaind tx pqc cosign`. Fișierul cheii este cheia de semnare post-cuantică a contului: oricine îl poate citi poate cosemna pentru cont împreună cu cheia clasică, așa că fă-i backup ca mnemonicului (poate fi rederivat din mnemonic, vezi mai jos).
+Setează `--gas` explicit: cheia publică de 2.592 de octeți poate depăși gas-ul implicit de 200.000 (înregistrările de pe mainnet au folosit aproximativ 220.000 până la 310.000; o înregistrare cu dovadă de posesie poartă încă o semnătură de 4.627 de octeți, adică aproximativ 46.000 de gas în plus), iar taxa trebuie să fie cel puțin gas × 0.1 uqor, deci `--gas 600000` necesită `--fees 60000uqor` sau mai mult. Comanda veche `qorechaind tx pqc register-key` nu poate purta o dovadă de posesie, așa că testnet-ul o refuză pentru o primă înregistrare; folosește `register-key-v2` cu `--pqc-key` pe ambele rețele (funcționează din v3.2.3). Conturile deja înregistrate nu fac nimic. De acum încolo, construiește fiecare tranzacție pe lane-ul Cosmos cu `--generate-only` și semn-o cu `qorechaind tx pqc cosign`. Fișierul cheii este cheia de semnare post-cuantică a contului: oricine îl poate citi poate cosemna pentru cont împreună cu cheia clasică, așa că fă-i backup ca mnemonicului (poate fi rederivat din mnemonic, vezi mai jos).
 
 O cheie înregistrată este totodată prima dintre cele două cerințe pentru trimiterea tranzacțiilor EVM; a doua este o [fereastră de autorizare EVM](/developer-guide/evm-development#evm-window) deschisă.
 
@@ -97,15 +97,15 @@ De la upgrade-ul v3.2.3 (aplicat pe mainnet la înălțimea 3.662.051, pe 20 oct
 | O cheie care nu oferă nicio protecție post-cuantică (o cheie degenerată pentru care nimeni nu are nevoie de un secret) este refuzată, la fel la înregistrare, rotație și migrare | cod 230 |
 | O cheie pe care contul a folosit-o înainte nu poate fi înregistrată din nou și nici nu se poate reveni la ea printr-o rotație (contul ține minte cheile retrase) | cod 232 |
 | Cheia clasică din înregistrare trebuie să fie cheia secp256k1 comprimată a semnatarului însuși (începând cu v3.2.2) | cod 45 |
-| O dovadă de posesie opțională, dacă este prezentă, trebuie să se verifice | cod 231 |
+| O dovadă de posesie, dacă este prezentă, trebuie să se verifice (testnet-ul cere una și pentru o primă înregistrare) | cod 231 |
 | Un cont care deține deja o cheie trebuie să semneze hibrid orice mesaj de cheie ulterior (înregistrare, migrare); doar repararea unei înregistrări care nu conține nicio cheie utilizabilă poate fi clasică | cod 234 |
 | Depreciarea sau dezactivarea unui algoritm nu poate lăsa lanțul fără un algoritm de semnare activ | cod 233 |
 
 În plus, începând cu v3.2.3, niciunul dintre mesajele de cheie (`MsgRegisterPQCKey`, `MsgRegisterPQCKeyV2`, `MsgRotatePQCKey`, `MsgMigratePQCKey`) nu poate fi trimis în numele unui cont prin `authz`; o tranzacție poate purta cel mult **o** extensie de semnătură hibridă; iar un cont care **nu** are nicio cheie înregistrată nu mai poate atașa o extensie hibridă care nu are față de ce să fie verificată (doar o înregistrare poate trece, exact ca în cazul lipsei oricărei extensii).
 
-### Dovadă de posesie (opțională) {#proof-of-possession}
+### Dovadă de posesie {#proof-of-possession}
 
-O înregistrare poate dovedi, de asemenea, că cel care o face deține secretul noii chei. Cheia semnează `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (id-ul algoritmului este `1` pentru ML-DSA-87; cheia publică este în hex cu litere mici), iar semnătura se pune în câmpul `proof_of_possession` din `MsgRegisterPQCKeyV2`. În CLI, `register-key-v2 ... --pqc-key <name>` o construiește și o atașează. Cu SDK-ul TypeScript 0.9.0, `ensurePqcRegistered` atașează dovada singur după ce rețeaua a aplicat v3.2.3 (iar `signProofOfPossession` / `verifyProofOfPossession` construiesc și verifică una manual); `@qorechain/chain-bridge` 0.2.3 face același lucru când i se dă `cosmosRest`. `@qorechain/wallet-adapter` (0.4.0) și versiunile SDK anterioare lui 0.9.0 nu atașează una, deci o înregistrare făcută prin ele nu poartă niciuna, ceea ce lanțul acceptă în continuare. Lanțul verifică dovada **atunci când este prezentă** și refuză înregistrarea dacă aceasta nu se verifică (cod 231); o înregistrare fără dovadă este în continuare acceptată pe mainnet. Deoarece mesajul numește lanțul, algoritmul, contul și cheia, o dovadă făcută pentru unul dintre ele nu dovedește nimic pentru altul.
+O înregistrare poate dovedi că cel care o face deține secretul noii chei. Cheia semnează `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` (id-ul algoritmului este `1` pentru ML-DSA-87; cheia publică este în hex cu litere mici), iar semnătura se pune în câmpul `proof_of_possession` din `MsgRegisterPQCKeyV2`. În CLI, `register-key-v2 ... --pqc-key <name>` o construiește și o atașează. Cu SDK-ul TypeScript 0.9.0 și ulterior, `ensurePqcRegistered` atașează dovada singur după ce rețeaua a aplicat v3.2.3 (iar `signProofOfPossession` / `verifyProofOfPossession` construiesc și verifică una manual); `@qorechain/chain-bridge` 0.2.3 face același lucru când i se dă `cosmosRest`. `@qorechain/wallet-adapter` (0.6.1) și versiunile SDK anterioare lui 0.9.0 nu atașează una, deci o înregistrare făcută prin ele nu poartă niciuna decât dacă o adăugați. Lanțul verifică dovada **atunci când este prezentă** și refuză înregistrarea dacă aceasta nu se verifică (cod 231); pe mainnet o înregistrare fără dovadă este acceptată, în timp ce testnet-ul refuză o primă înregistrare fără dovadă (code 231, fără comision). Deoarece mesajul numește lanțul, algoritmul, contul și cheia, o dovadă făcută pentru unul dintre ele nu dovedește nimic pentru altul.
 
 **Flag de posesie și validatori de punte (v3.2.4).** Înregistrarea contului raportează dacă cheia curentă a contului a fost dovedită: `possession_proven`, în `GET /qorechain/pqc/v1/account/{address}`. Este `true` când cheia a fost înregistrată cu o dovadă de posesie verificată sau a fost instalată printr-o rotație (noua cheie semnează rotația, ceea ce o dovedește); rămâne `false` pentru un cont care s-a înregistrat fără dovadă. Flagul nu schimbă nimic privind cine poate trimite sau primi. Înregistrarea unui **validator de punte** cere în plus o dovadă de posesie a cheii post-cuantice a validatorului (`proof_of_possession` în înregistrare; cheia semnează `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>`, cu opțiunea CLI `--pqc-key`), iar doi validatori de punte nu pot înregistra aceeași cheie. Puntea cross-chain în sine nu este în producție. Ambele modificări sunt live pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026 (v3.2.4, aplicată la înălțimea 3.742.566 prin propunerea de guvernanță 13).
 
@@ -120,7 +120,7 @@ O înregistrare poate dovedi, de asemenea, că cel care o face deține secretul 
 | 60, 61 | Delegare EIP-7702: niciun consimțământ post-cuantic pentru această delegare / cerere de delegare invalidă |
 | 62, 63 | Un cont delegat nu are nicio fereastră care să acopere acțiunea / o tranzacție Ethereum se execută doar pe lane-ul EVM |
 | 230 | Cheie slabă sau înregistrare `classical_only` |
-| 231 | Dovada de posesie nu se verifică |
+| 231 | Dovada de posesie nu se verifică (pe testnet, și o primă înregistrare fără ea) |
 | 232 | Cheia a fost folosită înainte de acest cont |
 | 233 | Nu ar mai rămâne niciun algoritm de semnare activ |
 | 234 | Întreținerea cheii de la un cont care are cheie necesită semnătura hibridă |
@@ -278,7 +278,7 @@ Semnătura clasică secp256k1 este calculată peste sign bytes standard (care **
 Există trei moduri de a produce această semnătură hibridă:
 
 * **CLI-ul** — `qorechaind tx pqc cosign` atașează cosemnătura Dilithium-5 unei tranzacții și o difuzează (după `qorechaind tx pqc gen-key` și înregistrarea cheii). Face parte doar din binarul de release. Vezi [Comenzi de tranzacții](/cli-reference/transaction-commands).
-* **SDK-ul QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (transmite `rest` pentru ca forma sign-bytes să fie determinată) fac echivalentul în TypeScript, Python, Go, Rust și Java; în TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 și ulterior; 0.13.0 este versiunea curentă) semnează hibrid fiecare tranzacție; înregistrează mai întâi cheia (vezi mai sus). Vezi [Conturi SDK și semnare PQC](/sdk/concepts/accounts-pqc).
+* **SDK-ul QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (transmite `rest` pentru ca forma sign-bytes să fie determinată) fac echivalentul în TypeScript, Python, Go, Rust și Java; în TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 și ulterior; 0.15.0 este versiunea curentă) semnează hibrid fiecare tranzacție. Înregistrează mai întâi cheia (vezi mai sus). Vezi [Conturi SDK și semnare PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` direct** — folosește `hybridSignBytes` pentru a încadra sign bytes și `mldsa.sign` pentru a produce semnătura Dilithium-5, atunci când construiești instrumente în afara SDK-ului într-unul dintre cele șase limbaje suportate.
 
 ## Optimizarea amprentei on-chain

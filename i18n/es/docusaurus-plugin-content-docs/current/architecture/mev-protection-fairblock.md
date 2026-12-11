@@ -9,8 +9,8 @@ sidebar_position: 10
 
 El módulo `x/fairblock` es el diseño de QoreChain para defenderse de los ataques de Valor Máximo Extraíble (MEV) mediante cifrado por umbral basado en identidad. Combinado con un sistema de priorización de transacciones de 5 carriles, está pensado para formar una arquitectura anti-MEV que proteja a los usuarios contra el front-running, los ataques sándwich y otras formas de extracción de valor basadas en el mempool.
 
-:::note Estado actual (ajustes comprobados el 20 de octubre de 2026 con v3.2.4; la red principal ejecuta v3.2.9 desde el 26 de noviembre de 2026 y la red de pruebas ejecuta v3.2.10 desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre)
-FairBlock está **desactivado tanto en la red principal como en la red de pruebas** (`enabled = false`), y las definiciones de los 5 carriles son solo configuración: el mempool y el manejador de propuestas en producción no aplican los carriles de espacio de bloque. El nodo no sirve ningún servicio de transacciones ni de consultas de FairBlock, y ninguna versión hasta la v3.2.8 cambia nada de esto en la red principal (las rutas REST de FairBlock también responden «no implementado» en la red de pruebas, comprobado el 27 de octubre de 2026). Esta página describe el diseño previsto.
+:::note Estado actual (ajustes comprobados el 20 de octubre de 2026 con v3.2.4; la red principal ejecuta v3.2.10 desde el 9 de diciembre de 2026 y la red de pruebas ejecuta v3.3.0 desde el 8 de diciembre de 2026)
+FairBlock está **desactivado tanto en la red principal como en la red de pruebas** (`enabled = false`), y las definiciones de los 5 carriles son solo configuración: el mempool y el manejador de propuestas en producción no aplican los carriles de espacio de bloque. No existe ninguna transacción de FairBlock; la única consulta es la ruta de configuración (`GET /qorechain/fairblock/v1/config`, `enabled: false` en ambas redes, comprobado el 11 de diciembre de 2026). Esta página describe el diseño previsto.
 
 Lo que hacen en su lugar las redes en producción con los intercambios del AMM se describe en [AMM y liquidez on-chain](/architecture/amm#swap-rules): un tope de impacto en el precio y una comprobación de precio al abrir el bloque para los intercambios que no fijan un límite de deslizamiento. Son reglas del protocolo sobre el intercambio, no cifrado de transacciones.
 :::
@@ -30,10 +30,10 @@ Estos ataques extraen valor de los usuarios ordinarios y socavan la equidad en D
 QoreChain aborda el MEV mediante el **Cifrado Basado en Identidad por Umbral (tIBE)**, un esquema criptográfico donde:
 
 1. **Cifrado**: Los usuarios cifran sus transacciones antes de difundirlas. Las transacciones cifradas son **opacas** — los proponentes, validadores y observadores del mempool no pueden leer el contenido de las transacciones.
-2. **Inclusión**: Los proponentes incluyen las transacciones cifradas en los bloques sin conocer su contenido. Dado que los datos son ilegibles, se elimina la asimetría de información.
+2. **Inclusión**: Los proponentes incluyen las transacciones cifradas en los bloques sin conocer su contenido. En esta fase los datos son ilegibles para ellos.
 3. **Descifrado**: Después de que una transacción se confirma en un bloque, un número umbral de validadores aporta participaciones de descifrado. Una vez alcanzado el umbral, la transacción se descifra y se ejecuta.
 
-Este enfoque garantiza que ninguna parte individual pueda descifrar una transacción antes de que se confirme de forma irreversible, eliminando el vector de ataque MEV en su raíz.
+El enfoque pretende limitar el front-running ocultando el contenido de las transacciones hasta su inclusión.
 
 ### Estructura de la Transacción Cifrada
 
@@ -63,7 +63,7 @@ En ambas redes activas (red principal y red de pruebas), el módulo FairBlock es
 
 * El ante handler `FairBlockDecorator` está conectado a la canalización de procesamiento de transacciones pero **deja pasar** todas las transacciones sin modificación.
 * Cuando `enabled` es `false` (el valor por defecto), el decorador delega inmediatamente al siguiente handler de la cadena.
-* La activación completa de tIBE está planificada para una versión futura, pendiente de una ceremonia de claves de validadores para establecer los parámetros de cifrado por umbral.
+* La activación completa de tIBE no está implementada; requeriría una ceremonia de claves de validadores para establecer los parámetros de cifrado por umbral.
 
 ### Configuración de FairBlock
 
@@ -107,7 +107,7 @@ Transacciones con gas abstraído y patrocinadas. Este carril permite experiencia
 
 ### Estado de Implementación
 
-La configuración de carriles es **solo de datos** en las redes activas. Las definiciones de carriles (prioridad, asignación de espacio de bloque) se registran en la inicialización de la aplicación, pero la reordenación real del mempool mediante `PrepareProposal` y `ProcessProposal` es un hito futuro. Actualmente, todas las transacciones se procesan en orden estándar independientemente de la asignación de carril.
+La configuración de carriles es **solo de datos** en las redes activas. Las definiciones de carriles (prioridad, asignación de espacio de bloque) se registran en la inicialización de la aplicación, pero la reordenación del mempool mediante `PrepareProposal` y `ProcessProposal` no está implementada. Actualmente, todas las transacciones se procesan en orden estándar independientemente de la asignación de carril.
 
 ## Efecto Anti-MEV Combinado (diseño)
 
@@ -115,4 +115,4 @@ La configuración de carriles es **solo de datos** en las redes activas. Las def
 2. **Capa 2: Priorización (Carriles)** — Las transacciones cifradas del carril MEV obtienen un 20% de espacio de bloque reservado. La prioridad 90 garantiza la inclusión incluso durante la congestión.
 3. **Capa 3: Descifrado por Umbral** — Solo después de la confirmación del bloque los validadores revelan las participaciones de descifrado. El requisito de umbral evita que cualquier validador individual realice un descifrado anticipado.
 
-Resultado previsto: una vez activado FairBlock, la asimetría de información se elimina en cada etapa del ciclo de vida de la transacción, desde la difusión hasta la ejecución. El requisito de umbral distribuye la confianza entre todo el conjunto de validadores, algo que no consiguen el descifrado con retardo temporal ni los esquemas de commit-reveal de una sola parte.
+Resultado previsto, si se activa FairBlock: el front-running se limita porque el contenido de las transacciones permanece oculto hasta su inclusión. El requisito de umbral distribuye la confianza entre todo el conjunto de validadores, algo que no consiguen el descifrado con retardo temporal ni los esquemas de commit-reveal de una sola parte.

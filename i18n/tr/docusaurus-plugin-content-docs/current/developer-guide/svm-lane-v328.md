@@ -12,7 +12,7 @@ SVM şeridi, QoreChain'in Solana uyumlu kısmıdır: derlenmiş programlar dağ�
 Bu sayfa, şerit durumunun nasıl okunacağını, programların, hesapların ve kiranın nasıl çalıştığını, bir SVM cüzdanının kuantum sonrası anahtarı nasıl kaydettiğini, saklama limitlerinin ne anlama geldiğini ve bugün hangi örneklerin çalışabileceğini açıklar.
 
 :::note Önce test ağı ve şerit orada öneri 37'den beri açık
-v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, **`qorechain-vladi`** ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı. Bugün test ağı v3.2.10, ana ağ ise v3.2.9 çalıştırır. **Şerit ana ağda kapalıdır** (oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi; 29 Kasım 2026'da kontrol edildi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
+v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, **`qorechain-vladi`** ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı. Bugün test ağı v3.3.0, ana ağ ise v3.2.10 çalıştırır. **Şerit ana ağda kapalıdır** (oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi; 29 Kasım 2026'da kontrol edildi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
 :::
 
 ## Neden önemli {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-Bu parametreler için tipli bir yardımcı (ve bir parametre önerisi için güvenli bir oluşturucu), henüz yayımlanmamış v3.2.8 SDK taslağının parçasıdır. Daha sonraki bir SDK sürümü bunu ekleyecek; o zamana kadar komut satırını veya REST rotasını kullanın.
+SDK 0.15.0 bu parametreler ve bir parametre önerisi için yardımcılar içerir: TypeScript'te `fetchSvmUpdateParams` ve `validateSvmUpdateParams`.
 
 ### Küme kimliği {#cluster-info}
 
@@ -213,7 +213,7 @@ Python oluşturucusu `msg.svm.register_svm_pqc_key(sender=, ...)`, Go oluşturuc
 
 ## Saklama limitleri {#custody}
 
-Bir programın, program türevli bir adresin veya bir veri hesabının tuttuğu her lamport, SVM modülünün saklama (custody) adı verilen tek bir havuzda tuttuğu uqor ile desteklenir. Üç yönetilen parametre onu sınırlar. Üçü de uqor cinsindendir; 1 QOR 1.000.000 uqor eder. Yönetişim bunları bir parametre önerisiyle değiştirir ve bir öneri, kümeyi bütün olarak değiştirdiği için on iki alanın hepsini göndermelidir.
+Bir programın, program türevli bir adresin veya bir veri hesabının tuttuğu her lamport, SVM modülünün saklama (custody) adı verilen tek bir havuzda tuttuğu uqor ile desteklenir. Üç yönetilen parametre onu sınırlar. Üçü de uqor cinsindendir; 1 QOR 1.000.000 uqor eder. Yönetişim bunları bir parametre önerisiyle değiştirir ve bir öneri, kümeyi bütün olarak değiştirdiği için canlı parametre yanıtının gösterdiği her alanı göndermelidir (ana ağda on iki, test ağında v3.3.0'dan itibaren daha fazla).
 
 | Parametre | Canlı değer | Sade anlatımla |
 | --------- | ---------- | -------------- |
@@ -272,7 +272,7 @@ Her çerçevenin 32 KiB yığını (stack) ve 256 KiB öbeği (heap) vardır. Yu
 
 ## Ana ağ {#mainnet}
 
-Ana ağ, SVM şeridi kapalı olarak v3.2.9 çalıştırır (26 Kasım 2026'dan beri) ve genel SVM uç noktası salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
+Ana ağ, SVM şeridi kapalı olarak v3.2.10 çalıştırır (9 Aralık 2026'dan beri) ve genel SVM uç noktası salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 

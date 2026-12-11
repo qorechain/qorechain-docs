@@ -10,7 +10,7 @@ sidebar_position: 4
 **Ticaret** sayfası ("QoreChain DEX" başlığıyla), dört sekmeli bir test token'ı takas ekranıdır: **Swap**, **Pools**, **Add Liquidity** ve **My Positions**. Gerçek havuzlar var olmadan önce bir takas akışını test token'larıyla baştan sona denemek içindir. QoreChain'in yerel otomatik piyasa yapıcısının (AMM) tasarımı için bkz. [AMM ve Zincir Üstü Likidite](/architecture/amm).
 
 :::caution Şimdilik yalnızca test token'ları
-Bu sayfadaki her şey, üst bilgi hangi ağı gösterirse göstersin **testnet** üzerinde çalışır. Mainnet'te sayfa hâlâ oturum açma ve onay ile korunur, ancak `qorechain-diana` ve testnet token'larını gösterir. Yalnızca beş QoreSwap test token'ı zincir üstünde sonuçlanır; buradaki geri kalan her şey bir alıştırma alanıdır. QoreChain'in yerel AMM modülü canlıdır, ancak henüz hiçbir ağda havuz oluşturulmamıştır (`GET /qorechain/amm/v1/pools` her iki ağda da boş bir liste döndürür, 27 Ekim 2026'da kontrol edildi).
+Bu sayfadaki her şey, üst bilgi hangi ağı gösterirse göstersin **testnet** üzerinde çalışır. Mainnet'te sayfa hâlâ oturum açma ve onay ile korunur, ancak `qorechain-diana` ve testnet token'larını gösterir. Yalnızca beş QoreSwap test token'ı zincir üstünde sonuçlanır; buradaki geri kalan her şey bir alıştırma alanıdır. QoreChain'in yerel AMM modülü canlıdır. Mainnet'te havuz yoktur; testnet'te havuzlar vardır (`GET /qorechain/amm/v1/pools`, 11 Aralık 2026'da kontrol edildi) ve Trade sayfası bunları kullanmaz.
 :::
 
 ## Yenilikler {#innovations}
@@ -67,13 +67,13 @@ Her girdi token çiftini, her token'ın miktarını, payınızı ve kazanılan �
 | --- | --- | --- | --- |
 | WQOR, QUSDC, QUSDT, QWETH, QWBTC takası | `dashboard.qorechain.io/trade` | Testnet EVM, chain ID 9800 | Evet |
 | Diğer çiftler, Pools, Add Liquidity, My Positions | `dashboard.qorechain.io/trade` | Testnet | Hayır, alıştırma defteri |
-| Yerel AMM | Bkz. [AMM](/architecture/amm) | Her iki ağ | Henüz havuz yok |
+| Yerel AMM | Bkz. [AMM](/architecture/amm) | Her iki ağ | Mainnet'te havuz yok; testnet'te havuzlar var, bu sayfa kullanmıyor |
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
 - **Mainnet ticareti yok.** Sayfa ağ anahtarını yok sayar ve mainnet'te de testnet içeriğini gösterir.
 - **Yalnızca beş token zincir üstünde sonuçlanır.** [Faucet](/dashboard/faucet#fest-tokens)'teki fest token'ları bu sayfada yoktur.
-- **Yerel AMM'nin** her iki ağda da **havuzu yoktur**. Gerçek havuzlar var olduklarında açıklanacaktır.
+- **Mainnet'te yerel AMM havuzu yoktur.** Testnet'te havuzlar vardır, Trade sayfası bunları kullanmaz.
 - **Havuz rakamları** alıştırma verisidir, piyasa verisi değildir.
 - **Testnet token'larının değeri yoktur** ve hiçbir şeyle takas edilemez.
 

@@ -21,7 +21,7 @@ Commands below use `qorechaind`. Append the usual transaction flags (`--from`, `
 :::
 
 :::caution No pools exist on mainnet yet
-The AMM module is live on mainnet and the testnet (mainnet on v3.2.9 since 26 November 2026; the testnet on v3.2.10 since 24 November 2026, after v3.2.9 from 20 November). **No pool has been created on mainnet yet** (checked 30 October 2026 and again on 4 November 2026: `GET /qorechain/amm/v1/pools` returns an empty list there). The testnet has one pool (id 1, `uqor` against a Fest test token; testnet only, no value). The denoms in the examples below (`uusdc`, `uusdt`) are illustrative: no such assets exist on the networks today. Until a pool exists, every swap or add-liquidity command fails with a pool-not-found error.
+The AMM module is live on mainnet and the testnet (mainnet on v3.2.10 since 9 December 2026; the testnet on v3.3.0 since 8 December 2026). **No pool has been created on mainnet yet** (checked 30 October 2026 and again on 4 November 2026: `GET /qorechain/amm/v1/pools` returns an empty list there). Mainnet still had none on 11 December 2026. The testnet has pools, including pools against the Fest test tokens (testnet only, no value); query `GET /qorechain/amm/v1/pools` for the current list. The denoms in the examples below (`uusdc`, `uusdt`) are illustrative: no such assets exist on the networks today. Until a pool exists, every swap or add-liquidity command fails with a pool-not-found error.
 :::
 
 ## Module parameters {#parameters}
@@ -171,7 +171,7 @@ A quote against a pool that does not exist answers with a pool-not-found error.
 
 ### Testnet Fest tokens {#fest-tokens}
 
-Testnet governance registered three test ERC-20 contracts, **fUSD** (6 decimals), **fETH** (18) and **fBTC** (8), so that they exist as bank coins with the case-sensitive denominations `erc20:<EIP-55 contract address>` (listed on the [Faucet](/dashboard/faucet#fest-tokens) page). Holders obtain the bank coin with `MsgConvertERC20` (the sender must be a `qor1...` bech32 address) and can create a pool against `uqor` with the usual `create-pool` command and the 100 QOR creation fee. They are testnet-only test tokens with no value, and no pool for them exists yet (checked 27 October 2026). Mainnet has no such tokens.
+Testnet governance registered three test ERC-20 contracts, **fUSD** (6 decimals), **fETH** (18) and **fBTC** (8), so that they exist as bank coins with the case-sensitive denominations `erc20:<EIP-55 contract address>` (listed on the [Faucet](/dashboard/faucet#fest-tokens) page). Holders obtain the bank coin with `MsgConvertERC20` (the sender must be a `qor1...` bech32 address) and can create a pool against `uqor` with the usual `create-pool` command and the 100 QOR creation fee. They are testnet-only test tokens with no value; the testnet has pools that use them (checked 11 December 2026). Mainnet has no such tokens.
 
 ## Pausing and resuming a pool
 

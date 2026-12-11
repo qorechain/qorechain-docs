@@ -12,7 +12,7 @@ La release **v3.2.9** permette alla riga di comando standard di Solana di parlar
 Questa pagina accompagna uno sviluppatore da una macchina vuota a un programma distribuito e chiamato sulla testnet: cosa c'è di nuovo, gli strumenti, come costruire a mano la prova della chiave, come aprire e chiudere la finestra, come finanziare una chiave di deploy, come distribuire con `solana` o `anchor`, come chiamare il programma, come leggere il risultato, e una tabella dei testi di errore reali.
 
 :::note Solo testnet, verificato il 22 novembre 2026
-Tutto qui gira sulla testnet **`qorechain-diana`**, Ha ricevuto la v3.2.9 il 20 novembre 2026 (proposta di governance 39, altezza 10.424.000) ed esegue la v3.2.10 dal 24 novembre 2026. La lane compatibile con Solana (SVM) è aperta lì dalla proposta di governance 37. **Niente di tutto questo funziona sulla mainnet:** la mainnet esegue la v3.2.9 dal 26 novembre 2026, ma la lane SVM è spenta su `qorechain-vladi`, le chiamate cross-VM restano in pausa e il caricamento di contratti CosmWasm resta solo tramite governance. Sviluppa solo sulla testnet. I QOR di test non hanno valore. Usa chiavi usa e getta.
+Tutto qui gira sulla testnet **`qorechain-diana`**. Ha ricevuto la v3.2.9 il 20 novembre 2026 (proposta di governance 39, altezza 10.424.000) ed esegue la v3.3.0 dall'8 dicembre 2026. La lane compatibile con Solana (SVM) è aperta lì dalla proposta di governance 37. **Niente di tutto questo funziona sulla mainnet:** la mainnet esegue la v3.2.10 dal 9 dicembre 2026, ma la lane SVM è spenta su `qorechain-vladi`, le chiamate cross-VM restano in pausa e il caricamento di contratti CosmWasm resta solo tramite governance. Sviluppa solo sulla testnet. I QOR di test non hanno valore. Usa chiavi usa e getta.
 
 Le chiamate di lettura, il preventivo della commissione, la route del nonce e l'esempio della prova della chiave in questa pagina sono stati eseguiti sulla testnet live il 22 novembre 2026. Il flusso completo (finestra, finanziamento, deploy, chiamata, upgrade, chiusura) è stato eseguito prima della release su una rete di test locale con `solana-cli` 4.0.2 e `anchor-cli` 1.2.2 non modificati. Vedi [Cosa è stato verificato](#tested) per la suddivisione esatta.
 :::
@@ -48,7 +48,7 @@ La commissione Solana va al relayer, quindi non è mai a suo carico. Ogni rispos
 
 | Limite | Cosa significa | Intervallo |
 | ----- | ------------- | ----- |
-| Blocchi | La finestra scade dopo questo numero di blocchi. Un blocco dura circa 1,4 secondi sulla testnet (verificato il 22 novembre 2026), quindi 3.600 blocchi sono circa 85 minuti | da 1 a 17.280 |
+| Blocchi | La finestra scade dopo questo numero di blocchi. Un blocco dura circa 1,5 secondi sulla testnet (misurato l'11 dicembre 2026), quindi 3.600 blocchi sono circa 90 minuti | da 1 a 17.280 |
 | Transazioni | Ogni transazione Solana ammessa ne conta una, anche se poi fallisce | da 1 a 1.000 |
 | Valore | Conta ogni diminuzione del QOR nativo dell'account causata da transazioni ammesse, commissioni comprese. Una transazione che supererebbe il valore è rifiutata e annullata. Il valore si indica in uqor o in QOR, per esempio `25qor` | maggiore di 0 |
 | Programmi (facoltativo) | Ogni istruzione di una transazione ammessa deve chiamare uno dei programmi elencati | fino a 16 |
@@ -77,8 +77,8 @@ Leggili prima di aprire una finestra per un wallet che detiene token.
 
 | Voce | Valore (testnet, 22 novembre 2026) |
 | ---- | --------------------------------- |
-| Commissione base per firma | 0,045 QOR (45.000 uqor, 45.000.000 lamport). È il prezzo di 450.000 gas al prezzo minimo del gas della chain di 0,1 uqor per gas, e lo riporta `getFeeForMessage` |
-| Unità a schermo | `solana` etichetta gli importi **SOL**. Su QoreChain 1 "SOL" è 1 QOR, perché 1 uqor vale 1.000 lamport e 1 QOR vale 1.000.000 uqor. Leggi "0.045 SOL" come 0,045 QOR |
+| Commissione base per firma | 0,05 QOR (50.000 uqor, 50.000.000 lamport) sulla testnet dalla v3.3.0. È il prezzo di 500.000 gas al prezzo minimo del gas della chain di 0,1 uqor per gas, e lo riporta `getFeeForMessage` |
+| Unità a schermo | `solana` etichetta gli importi **SOL**. Su QoreChain 1 "SOL" è 1 QOR, perché 1 uqor vale 1.000 lamport e 1 QOR vale 1.000.000 uqor. Leggi "0.05 SOL" come 0,05 QOR |
 | Commissione di priorità | Solo quando la transazione richiede più gas di quanto paghi la commissione base. È il prezzo ComputeBudget per il limite di unità |
 | Un deploy | Una commissione base per ogni transazione di scrittura, più la rent che torna indietro quando chiudi il programma |
 
@@ -89,7 +89,7 @@ Quando una transazione paga meno di quanto costa il suo trasporto, il gateway la
 ```json
 {
   "code": -32002,
-  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 45000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
+  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 50000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
   "data": {
     "computeUnitPrice": 0,
     "computeUnitLimit": 0,
@@ -133,7 +133,7 @@ Un programma può arrivare a 10 MiB (il `max_program_size` live). I programmi si
 | Nonce | Un contatore per chiave Solana, aumentato a ogni finestra aperta con una prova. La prova successiva deve firmare il valore attuale |
 | Carrier (trasporto) | La transazione Native che porta una transazione Solana attraverso un blocco |
 | Relayer | L'account che firma e invia il carrier. La commissione Solana lo rimborsa |
-| Blockhash | L'hash di blocco recente su cui è costruita una transazione Solana. È valido per 150 slot, circa 3,5 minuti qui |
+| Blockhash | L'hash di blocco recente su cui è costruita una transazione Solana. È valido per 150 slot, circa 4 minuti qui |
 
 ## Prima di iniziare {#prerequisites}
 
@@ -157,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**Su `qorechaind`.** Aprire una finestra è un messaggio Native che richiede la tua firma ML-DSA-87, e il comando `tx pqc open-svm-window` fa parte della v3.2.9 e successive. Prendi il bundle indicato nel manifest della release testnet (`https://download.qore.host/testnet/latest.json`), che elenca la versione 3.2.10 (letto il 29 novembre 2026). Il binario della release è compilato per Linux; non esiste un binario macOS pacchettizzato. Un helper SDK per la finestra non è ancora pubblicato. Tutto il resto di questa guida non richiede un nodo.
+**Su `qorechaind`.** Aprire una finestra è un messaggio Native che richiede la tua firma ML-DSA-87, e il comando `tx pqc open-svm-window` fa parte della v3.2.9 e successive. Prendi il bundle indicato nel manifest della release testnet (`https://download.qore.host/testnet/latest.json`), che elenca la versione 3.3.0 (letto l'11 dicembre 2026). Il binario della release è compilato per Linux; non esiste un binario macOS pacchettizzato. Un helper SDK per la finestra non è ancora pubblicato. Tutto il resto di questa guida non richiede un nodo.
 
 Serve anche un account QoreChain con QOR di test (prendili dal [faucet](/dashboard/faucet)) e una chiave post-quantistica registrata. Se non l'hai ancora fatto, segui prima [Registrare la chiave](/developer-guide/post-quantum-signing#pqc-key-registration). I comandi qui sotto chiamano la chiave dell'account `mykey` e la sua chiave post-quantistica `mykey-mldsa`.
 
@@ -195,7 +195,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 Dovresti vedere `"enabled":true` e i limiti della testnet live: `max_program_size` 10.485.760, `compute_budget_max` 1.400.000, `lamports_per_byte` 3.480, `max_cpi` 4. Se `enabled` è `false`, la lane è chiusa e niente di ciò che segue può funzionare.
 
-L'endpoint pubblico non serve un websocket (un upgrade websocket ha risposto HTTP 405 il 22 novembre 2026), quindi passa `--use-rpc` ai comandi che confermano una transazione (`solana program deploy`, `write-buffer`) e lascia che lo strumento faccia polling via HTTP semplice. Anchor lo accetta dopo un doppio trattino.
+Gli endpoint pubblici accettano connessioni websocket (verificato l'11 dicembre 2026), quindi `--use-rpc` è facoltativo. Con questa opzione, i comandi che confermano una transazione (`solana program deploy`, `write-buffer`) fanno polling via HTTP semplice. Anchor la accetta dopo un doppio trattino.
 
 ### Passaggio 2: Crea due coppie di chiavi Solana {#step-keys}
 
@@ -319,7 +319,7 @@ Non sei obbligato a eseguire lo script: il comando del passaggio successivo può
 
 ### Passaggio 5: Apri la finestra {#step-open}
 
-Costruisci la transazione, poi aggiungi la firma post-quantistica. Questo esempio apre una finestra di 3.600 blocchi (circa 85 minuti), fino a 10 transazioni e 10 QOR in totale (valore più commissioni), limitata al programma System (trasferimenti) e al loader (deploy):
+Costruisci la transazione, poi aggiungi la firma post-quantistica. Questo esempio apre una finestra di 3.600 blocchi (circa 90 minuti), fino a 10 transazioni e 10 QOR in totale (valore più commissioni), limitata al programma System (trasferimenti) e al loader (deploy):
 
 ```bash
 export QNODE=https://rpc-testnet.qore.host:443
@@ -362,7 +362,7 @@ qsol transfer <DEPLOYER_PUBKEY> 5 --keypair ~/qore-svm/window.json --allow-unfun
 qsol balance <DEPLOYER_PUBKEY>
 ```
 
-La prima riga mostra il tuo saldo Native come lo vede la chiave di finestra (in "SOL", leggi QOR). La seconda invia 5 QOR; il flag `--keypair` rende la chiave di finestra il firmatario per questo solo comando, e `--allow-unfunded-recipient` serve perché la chiave di deploy non detiene ancora nulla. La terza dovrebbe mostrare `5 SOL`, cioè 5 QOR. Il trasferimento costa al tuo account 5,045 QOR in tutto: i 5 QOR più la commissione base di 0,045 QOR, e i contatori della finestra (`used_txs` 1, `used_value` 5.045.000) lo mostrano.
+La prima riga mostra il tuo saldo Native come lo vede la chiave di finestra (in "SOL", leggi QOR). La seconda invia 5 QOR; il flag `--keypair` rende la chiave di finestra il firmatario per questo solo comando, e `--allow-unfunded-recipient` serve perché la chiave di deploy non detiene ancora nulla. La terza dovrebbe mostrare `5 SOL`, cioè 5 QOR. Il trasferimento costa al tuo account 5,05 QOR in tutto: i 5 QOR più la commissione base di 0,05 QOR, e i contatori della finestra (`used_txs` 1, `used_value` 5.050.000) lo mostrano.
 
 Per inviare senza il gateway pubblico, vedi [Inviare senza il gateway pubblico](#relay).
 
@@ -414,7 +414,7 @@ Questo compila il programma per SBF. Dovresti vedere `hello.so` (circa 19 KB) e 
 qsol program deploy target/deploy/hello.so --program-id target/deploy/hello-keypair.json --use-rpc
 ```
 
-Questo scrive il programma in circa 20 piccole transazioni e poi lo distribuisce. `solana` prima stima il costo e controlla il tuo saldo: per la build di 18.896 byte ha stampato una spesa di 0,133 QOR (rent) e una commissione di 1,035 QOR il 22 novembre 2026, cioè 23 transazioni a 0,045 QOR. Dovresti finire con `Program Id: <address>`. Controllalo:
+Questo scrive il programma in circa 20 piccole transazioni e poi lo distribuisce. `solana` prima stima il costo e controlla il tuo saldo: per la build di 18.896 byte ha stampato una spesa di 0,133 QOR (rent) e una commissione di 1,035 QOR il 22 novembre 2026, cioè 23 transazioni alla commissione di 0,045 QOR di quella data (0,05 QOR dalla v3.3.0). Dovresti finire con `Program Id: <address>`. Controllalo:
 
 ```bash
 qsol program show <program id>
@@ -434,7 +434,7 @@ anchor deploy --provider.cluster https://svm-testnet.qore.host \
   --provider.wallet ~/qore-svm/deployer.json -- --use-rpc
 ```
 
-`anchor build` compila il programma del template e `anchor deploy` lo distribuisce all'id del programma in `declare_id!`. Un programma del template pesa circa 130 KB, cioè circa 130 transazioni di scrittura a 0,045 QOR, quindi finanzia prima la chiave di deploy con almeno 10 QOR. Nell'esecuzione pre-release un programma da 128 KB è costato circa 6,8 QOR, per lo più commissioni di scrittura, con la rent che torna indietro alla chiusura. Un secondo `anchor deploy` dopo una modifica del codice aggiorna il programma. Anchor salta il caricamento dell'IDL per un indirizzo locale; il caricamento dell'IDL sulla testnet non è stato testato.
+`anchor build` compila il programma del template e `anchor deploy` lo distribuisce all'id del programma in `declare_id!`. Un programma del template pesa circa 130 KB, cioè circa 130 transazioni di scrittura a 0,05 QOR, quindi finanzia prima la chiave di deploy con almeno 10 QOR. Nell'esecuzione pre-release un programma da 128 KB è costato circa 6,8 QOR, per lo più commissioni di scrittura, con la rent che torna indietro alla chiusura. Un secondo `anchor deploy` dopo una modifica del codice aggiorna il programma. Anchor salta il caricamento dell'IDL per un indirizzo locale; il caricamento dell'IDL sulla testnet non è stato testato.
 
 ### Passaggio 9: Chiama il programma {#step-call}
 
@@ -468,7 +468,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const signature = await conn.sendRawTransaction(tx.serialize()); // preflight runs on the gateway
   console.log("signature:", signature);
 
-  // The public endpoint serves no websocket, so poll instead of confirmTransaction.
+  // Poll for the status over plain HTTP.
   for (;;) {
     const { value } = await conn.getSignatureStatuses([signature]);
     if (value[0]) { console.log("status:", value[0].confirmationStatus, "err:", JSON.stringify(value[0].err)); break; }
@@ -485,7 +485,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 node call.cjs ~/qore-svm/deployer.json <program id> "hello"
 ```
 
-Lo script costruisce un'istruzione per il tuo programma, la firma con la chiave di deploy, la invia, fa polling finché la firma ha uno stato e stampa il log del programma. Il fee payer è la chiave di deploy, quindi non serve alcuna finestra. Dovresti vedere una firma, `status: finalized err: null`, `fee (lamports): 45000000` e log come questi (la forma viene dall'esecuzione pre-release; il messaggio è quello del tuo programma):
+Lo script costruisce un'istruzione per il tuo programma, la firma con la chiave di deploy, la invia, fa polling finché la firma ha uno stato e stampa il log del programma. Il fee payer è la chiave di deploy, quindi non serve alcuna finestra. Dovresti vedere una firma, `status: finalized err: null`, `fee (lamports): 50000000` e log come questi (la forma viene dall'esecuzione pre-release; il messaggio è quello del tuo programma):
 
 ```text
 Program <program id> invoke [1]
@@ -541,7 +541,7 @@ Per aprire una nuova finestra per la stessa chiave, esegui di nuovo il Passaggio
 
 Ci sono due modi per inviare una transazione Solana senza il gateway pubblico.
 
-**Una singola transazione dalla riga di comando.** Qualsiasi account nativo che detiene QOR e ha una chiave post-quantistica registrata può trasportare una transazione Solana che hai firmato. Costruisci e firma prima la transazione Solana, per esempio con web3.js, e stampala in base64 (`tx.serialize().toString("base64")`). Una transazione è valida per circa 3,5 minuti dopo il blockhash che usa. Poi:
+**Una singola transazione dalla riga di comando.** Qualsiasi account nativo che detiene QOR e ha una chiave post-quantistica registrata può trasportare una transazione Solana che hai firmato. Costruisci e firma prima la transazione Solana, per esempio con web3.js, e stampala in base64 (`tx.serialize().toString("base64")`). Una transazione è valida per circa 4 minuti dopo il blockhash che usa. Poi:
 
 ```bash
 qorechaind tx svm solana-tx <base64 transaction> --from mykey \
@@ -552,11 +552,11 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Imposta `--gas` e `--fees` con una prova a secco: esegui prima `tx pqc cosign` con `--dry-run` (stampa una stima del gas e non invia nulla), poi usa la stima più il 30% come `<GAS>` e una commissione di almeno `<GAS>` per 0,1 uqor come `<FEES>`. Un trasferimento semplice richiede circa 300.000 o 400.000 di gas; un deploy o una proposta che contiene codice ne richiede molto di più.
 
-Misurato sul testnet: un semplice trasferimento inoltrato così ha usato 327.570 di gas, quindi usa `--gas 400000 --fees 40000uqor`; con 300.000 il gas finisce. Al pagatore viene addebitata anche la commissione Solana che ha firmato (45.000.000 lamport, 0,045 QOR).
+Misurato sul testnet: un semplice trasferimento inoltrato così ha usato 327.570 di gas, quindi usa `--gas 400000 --fees 40000uqor`; con 300.000 il gas finisce. Al pagatore viene addebitata anche la commissione Solana che ha firmato (50.000.000 lamport, 0,05 QOR, sulla testnet dalla v3.3.0).
 
-L'account in `--from` è il relayer. Firma il carrier e ne paga il gas, e il fee payer Solana lo rimborsa. Il relayer non ottiene alcuna autorità sulla transazione Solana. La commissione del carrier deve essere coperta da ciò che paga la transazione Solana: 45.000 uqor per una firma. È pratico per un trasferimento o una chiamata, non per un deploy di molte transazioni di scrittura. Questa via non è stata eseguita sulla testnet live per questa pagina.
+L'account in `--from` è il relayer. Firma il carrier e ne paga il gas, e il fee payer Solana lo rimborsa. Il relayer non ottiene alcuna autorità sulla transazione Solana. La commissione del carrier deve essere coperta da ciò che paga la transazione Solana: 50.000 uqor per una firma. È pratico per un trasferimento o una chiamata, non per un deploy di molte transazioni di scrittura. Questa via non è stata eseguita sulla testnet live per questa pagina.
 
-**Il tuo gateway.** Un nodo che segue la testnet ed esegue la sua release corrente (v3.2.10) serve il JSON-RPC Solana sulla porta 8899 e inoltra quando la sezione `[svm-rpc]` del suo `app.toml` indica un relayer: `relayer-key` (un account finanziato nel keyring del nodo, oppure più account separati da virgole), `relayer-pqc-key` (le loro chiavi ML-DSA-87 nella cartella `pqc` del nodo) e `relayer-keyring-backend`. Con `relayer-key` vuoto, `sendTransaction` viene rifiutata. Lascia vuoto `relayer-fee`: il relayer allora fissa il prezzo di ogni carrier in base a ciò che paga la transazione Solana, quindi non è mai in perdita. Copia l'intera cartella `lib/` del bundle della release. Questa configurazione non è stata eseguita per questa pagina; vedi [Esecuzione di un Nodo](/developer-guide/running-a-node) per il nodo stesso.
+**Il tuo gateway.** Un nodo che segue la testnet ed esegue la sua release corrente (v3.3.0) serve il JSON-RPC Solana sulla porta 8899 e inoltra quando la sezione `[svm-rpc]` del suo `app.toml` indica un relayer: `relayer-key` (un account finanziato nel keyring del nodo, oppure più account separati da virgole), `relayer-pqc-key` (le loro chiavi ML-DSA-87 nella cartella `pqc` del nodo) e `relayer-keyring-backend`. Con `relayer-key` vuoto, `sendTransaction` viene rifiutata. Lascia vuoto `relayer-fee`: il relayer allora fissa il prezzo di ogni carrier in base a ciò che paga la transazione Solana, quindi non è mai in perdita. Copia l'intera cartella `lib/` del bundle della release. Questa configurazione non è stata eseguita per questa pagina; vedi [Esecuzione di un Nodo](/developer-guide/running-a-node) per il nodo stesso.
 
 ## Limiti da considerare {#limits}
 
@@ -579,7 +579,6 @@ I testi contrassegnati "live" sono stati visti sulla testnet live il 22 novembre
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (live, da `solana`) | La chiave non detiene nulla. Leggi SOL come QOR | Apri la finestra e finanzia la chiave, oppure apri la finestra e usa la chiave di finestra come firmatario |
 | Simulazione `InsufficientFundsForFee`, log `fee payer ... has no account: insufficient fee` (live) | Stessa causa, vista da una simulazione | Stessa soluzione |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (codice `-32602`, live) | I byte non sono una transazione Solana firmata | Invia la transazione wire firmata completa, in base64 o base58 |
-| HTTP 405 su un upgrade websocket (live) | L'endpoint pubblico non serve un websocket | Aggiungi `--use-rpc` a `solana program deploy` e `write-buffer`; negli script fai polling con `getSignatureStatuses` |
 | `-32002 ... insufficient priority fee ...` | La transazione paga meno di quanto costa il suo carrier | Imposta prezzo e limite di unità ComputeBudget dal `data` dell'errore; vedi [Commissioni](#fees) |
 | `-32002 ... SVM authorisation window exhausted` | La finestra ha esaurito blocchi, transazioni o valore, oppure la transazione supererebbe il valore | Leggi la finestra, aprine una nuova con più valore o più transazioni |
 | `no open SVM authorisation window` (codespace `pqc`, codice 341) | La chiave non ha una finestra live | Aprine una (Passaggio 5) |
@@ -619,7 +618,7 @@ I testi contrassegnati "live" sono stati visti sulla testnet live il 22 novembre
 
 ## Mainnet {#mainnet}
 
-La mainnet esegue la v3.2.9 dal 26 novembre 2026, ma lì nulla di tutto questo è utilizzabile: la lane SVM è spenta, i suoi endpoint SVM pubblici sono in sola lettura, le chiamate cross-VM restano in pausa e il caricamento dei contratti resta solo tramite governance. Non aprire finestre, non distribuire e non inviare transazioni Solana sulla mainnet; pianifica solo sulla testnet.
+La mainnet esegue la v3.2.10 dal 9 dicembre 2026, ma lì nulla di tutto questo è utilizzabile: la lane SVM è spenta, i suoi endpoint SVM pubblici sono in sola lettura, le chiamate cross-VM restano in pausa e il caricamento dei contratti resta solo tramite governance. Non aprire finestre, non distribuire e non inviare transazioni Solana sulla mainnet; pianifica solo sulla testnet.
 
 ## Vedi anche {#see-also}
 

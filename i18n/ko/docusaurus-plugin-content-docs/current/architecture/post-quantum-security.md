@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QoreChain은 **제네시스 단계부터 포스트 양자 암호화(PQC)**를 기반으로 구축되었으며 — 업그레이드로 사후 적용된 것이 아닙니다. `x/pqc` 모듈은 격자 기반 디지털 서명과 키 캡슐화를 기본 암호화 프리미티브로 제공하며, 장기적 회복력을 위한 거버넌스 제어 알고리즘 민첩성 프레임워크를 갖추고 있습니다.
 
-전체 PQC 베이스라인 — **Dilithium-5 (서명) + ML-KEM-1024 (KEM) + SHAKE-256 (해시)** — 은 이제 완성되었으며 네트워크 기본값입니다. 라이브 네트워크(v3.2.x)에서는 cosmos 트랜잭션 경로에서 하이브리드 서명이 **기본적으로 필수**입니다: `hybrid_signature_mode = required` 및 `allow_classical_fallback = false`. 모든 cosmos 경로 트랜잭션은 고전적인 secp256k1 서명과 함께 Dilithium-5 서명을 포함해야 합니다; PQC 계정에서 발생한 고전적 전용 트랜잭션은 거부되며, 고전적 다운그레이드 경로는 닫혀 있습니다. 계정은 ML-DSA-87 키를 등록한 후에야 포스트 양자 보호를 받으며, 그 첫 등록은 고전 키만으로 서명됩니다(문서화된 부트스트랩). 따라서 계정에 의미 있는 자금이 들어오기 전에 등록하세요. 메인넷은 2026년 11월 26일부터 v3.2.9를, 테스트넷은 2026년 11월 24일부터 v3.2.10을 실행하며 그 전에는 11월 20일부터 v3.2.9였습니다(아래 값은 테스트넷에서는 10월 27일에, 메인넷에서는 2026년 11월 4일 v3.2.6에서 읽었습니다). v3.2.2와 v3.2.3 릴리스가 포스트 양자 규칙에 추가한 내용(키 무결성, 선택적 소유 증명, 범위가 지정된 EVM 윈도우, EIP-7702 동의)은 [키 무결성 규칙](#key-integrity), [소유 증명](#proof-of-possession), [EIP-7702 위임](#eip-7702)에 설명되어 있습니다.
+전체 PQC 베이스라인 — **Dilithium-5 (서명) + ML-KEM-1024 (KEM) + SHAKE-256 (해시)** — 은 이제 완성되었으며 네트워크 기본값입니다. 라이브 네트워크에서는 cosmos 트랜잭션 경로에서 하이브리드 서명이 **기본적으로 필수**입니다: `hybrid_signature_mode = required` 및 `allow_classical_fallback = false`. 모든 cosmos 경로 트랜잭션은 고전적인 secp256k1 서명과 함께 Dilithium-5 서명을 포함해야 합니다; PQC 계정에서 발생한 고전적 전용 트랜잭션은 거부되며, 고전적 다운그레이드 경로는 닫혀 있습니다. 계정은 ML-DSA-87 키를 등록한 후에야 포스트 양자 보호를 받으며, 그 첫 등록은 고전 키만으로 서명됩니다(문서화된 부트스트랩). 따라서 계정에 의미 있는 자금이 들어오기 전에 등록하세요. 메인넷은 2026년 12월 9일부터 v3.2.10을, 테스트넷은 2026년 12월 8일부터 v3.3.0을 실행합니다(아래 값은 테스트넷에서는 10월 27일에, 메인넷에서는 2026년 11월 4일 v3.2.6에서 읽었습니다). v3.2.2와 v3.2.3 릴리스가 포스트 양자 규칙에 추가한 내용(키 무결성, 소유 증명, 범위가 지정된 EVM 윈도우, EIP-7702 동의)은 [키 무결성 규칙](#key-integrity), [소유 증명](#proof-of-possession), [EIP-7702 위임](#eip-7702)에 설명되어 있습니다.
 
 ## 설계 원칙
 
@@ -51,12 +51,12 @@ PQC 작업은 격자 기반 서명, 검증, 키 캡슐화를 QoreChain 런타임
 
 ## 키 등록 {#key-registration}
 
-계정은 `MsgRegisterPQCKey`(레거시, 기본값 Dilithium-5) 또는 `MsgRegisterPQCKeyV2`(알고리즘 인식)를 통해 PQC 키를 명시적으로 등록합니다. 체인이 스스로 키를 등록하는 일은 없으며, CLI 흐름은 `qorechaind tx pqc gen-key <name>` 다음에 `qorechaind tx pqc register-key <public_key_hex> hybrid --from <key>`입니다([First Transaction](/getting-started/first-transaction#register-pqc-key) 참조). 각 메시지는 다음을 포함합니다:
+계정은 `MsgRegisterPQCKey`(레거시, 기본값 Dilithium-5) 또는 `MsgRegisterPQCKeyV2`(알고리즘 인식)를 통해 PQC 키를 명시적으로 등록합니다. 체인이 스스로 키를 등록하는 일은 없으며, CLI 흐름은 `qorechaind tx pqc gen-key <name>` 다음에 `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`이며, 여기서 `<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키입니다. 레거시 `register-key` 명령(`MsgRegisterPQCKey`)은 소유 증명을 담을 수 없으며, 테스트넷은 첫 등록에 이 명령을 거부합니다. 이미 등록된 계정은 아무것도 할 필요가 없습니다([First Transaction](/getting-started/first-transaction#register-pqc-key) 참조). 각 메시지는 다음을 포함합니다:
 
 * **Sender**: 키를 등록하는 계정 주소.
 * **PublicKey**: PQC 공개 키 바이트.
 * **AlgorithmID**: PQC 알고리즘 식별자(v2 전용).
-* **ProofOfPossession**: 새 키에 의한 선택적 서명(v2 전용, v3.2.3부터). [소유 증명](#proof-of-possession)을 참조하세요.
+* **ProofOfPossession**: 새 키에 의한 서명(v2 전용, v3.2.3부터). 테스트넷에서는 첫 등록에 필수이고 메인넷에서는 선택 사항입니다. [소유 증명](#proof-of-possession)을 참조하세요.
 * **KeyType**: `hybrid` 또는 `pqc_only` 중 하나(세 번째 값인 `classical_only`는 스키마에 여전히 존재하지만 v3.2.3부터 거부됩니다):
 
 | 키 유형           | 설명                                                                      |
@@ -83,9 +83,9 @@ v3.2.2는 관련 검사를 추가했습니다. 등록은 포함된 고전적 `ec
 
 노드는 멤풀에서도 이러한 경우를 걸러내므로, 실패할 수밖에 없는 트랜잭션은 중계되지 않으며 수수료도 들지 않습니다.
 
-### 소유 증명 (선택 사항) {#proof-of-possession}
+### 소유 증명 {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2`에는 선택적 `proof_of_possession` 필드가 있습니다. 존재하면 체인이 이를 검증하고, 없으면 등록은 이전과 같이 진행됩니다(증명은 **필수가 아닙니다**). 증명은 등록되는 키가 다음 데이터에 대해 만든 서명입니다:
+`MsgRegisterPQCKeyV2`에는 `proof_of_possession` 필드가 있으며, 존재하는 증명은 검증됩니다. **테스트넷은 첫 등록에 이를 요구하며** 증명이 없는 등록은 거부합니다(`ErrInvalidProofOfPossession`, `pqc` 모듈의 코드 231, 수수료 없음). 메인넷에서는 선택 사항이므로, 증명이 없는 등록도 수락됩니다. 증명은 등록되는 키가 다음 데이터에 대해 만든 서명입니다:
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>
@@ -131,7 +131,7 @@ EIP-7702 인가 튜플은 이에 서명한 계정에 코드를 설치하며, 그
 
 * `qorechaind tx pqc gen-key <name>` — Dilithium-5 키를 생성합니다.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — `--generate-only`로 만든 트랜잭션에 Dilithium-5 공동 서명을 첨부합니다.
-* QoreChain SDK의 하이브리드 서명 — `buildHybridTx`. 계정의 키는 이미 `MsgRegisterPQCKey`로 등록되어 있어야 합니다.
+* QoreChain SDK의 하이브리드 서명 — `buildHybridTx`. 계정의 키는 이미 `MsgRegisterPQCKeyV2`로 등록되어 있어야 합니다.
 * [QoreX](/qorex/overview) — 두 가지를 모두 대신 처리해 줍니다.
 
 *secp256k1(ECDSA)과 ML-DSA-87(Dilithium-5)로 서명된 트랜잭션은 체인 전체 강제 모드 하에서 ante 핸들러에 의해 검증됩니다.*
@@ -230,7 +230,7 @@ active --> migrating --> deprecated --> disabled
 
 ### 이중 서명 마이그레이션
 
-알고리즘이 폐기되면, **마이그레이션 기간**이 시작됩니다(기본값: 1,000,000 블록 — 메인넷의 현재 블록 시간 약 3.1초 기준 약 36일). 이 기간 동안:
+알고리즘이 폐기되면, **마이그레이션 기간**이 시작됩니다(기본값: 1,000,000 블록 — 메인넷의 블록 시간 약 4.8초 기준 약 55일(2026년 12월 11일 측정)). 이 기간 동안:
 
 1. 폐기된 알고리즘을 사용하는 키를 가진 계정은 대체 알고리즘으로 마이그레이션해야 합니다.
 2. 마이그레이션에는 이중 서명(`MsgMigratePQCKey`)이 필요합니다: 이전 키에서 하나, 새 키에서 하나로, 둘 다의 소유권을 증명합니다.
@@ -256,7 +256,7 @@ active --> migrating --> deprecated --> disabled
 
 ## SHAKE-256 해시
 
-v3.1.73 기준으로, **SHAKE-256**(SHA-3 확장 출력 함수)은 QoreChain 전반의 **기본 애플리케이션 해시**입니다 — `qorehash` 패키지가 제공하며 — Dilithium-5 서명 및 ML-KEM-1024 키 캡슐화와 함께 암호화 베이스라인을 완성합니다. `x/pqc` 모듈은 순수 Go SHAKE-256 유틸리티를 제공합니다:
+v3.1.73 기준으로, **SHAKE-256**(SHA-3 확장 출력 함수)은 `qorehash` 패키지가 제공하며, QoreChain이 직접 생성하고 검증하는 커밋먼트(상태 및 전이 루트, 출금 및 데이터 가용성 커밋먼트, 크로스 VM 및 SVM 식별자)의 기본 해시입니다. 기반 프레임워크의 블록, 트랜잭션, 상태 트리 해싱과 EVM keccak256은 변경되지 않습니다. SHAKE-256은 Dilithium-5 서명 및 ML-KEM-1024 키 캡슐화와 함께 암호화 베이스라인을 완성합니다. `x/pqc` 모듈은 순수 Go SHAKE-256 유틸리티를 제공합니다:
 
 | 함수                                | 설명                              | 출력             |
 | ---------------------------------- | --------------------------------- | ---------------- |
@@ -265,9 +265,9 @@ v3.1.73 기준으로, **SHAKE-256**(SHA-3 확장 출력 함수)은 QoreChain 전
 | `SHAKE256ConcatHash(left, right)`  | 연결된 입력의 해시                 | 32 bytes         |
 | `SHAKE256DomainHash(domain, data)` | 도메인 분리 해시                   | 32 bytes         |
 
-이러한 유틸리티는 기본 애플리케이션 해시를 뒷받침하며 다음에 사용됩니다:
+이러한 유틸리티는 해당 기본값을 뒷받침하며 다음에 사용됩니다:
 
-* 머클 트리 노드 해싱
+* QoreChain 자체 모듈이 구성하는 머클 루트
 * 교차 계층 어테스테이션의 해시 커밋먼트
 * 서로 다른 해시 컨텍스트를 위한 도메인 분리(예: `"leaf:"` 대 `"node:"`)
 

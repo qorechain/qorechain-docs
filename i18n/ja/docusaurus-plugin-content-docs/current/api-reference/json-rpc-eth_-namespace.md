@@ -17,7 +17,7 @@ QoreChainはEVM互換のJSON-RPCインターフェースを実装しており、
 | WebSocket        | `ws://localhost:8546`   |
 
 :::note
-EVM JSON-RPCインターフェースは、**`qorechain-vladi`** メインネット(EVMチェーンID **9801**、16進数 `0x2649`、ノードリリース **v3.2.9**、ブロック高4,420,000で2026年11月26日から(ガバナンス提案 18)、2026年6月7日から稼働)と **`qorechain-diana`** テストネット(EVMチェーンID **9800**、16進数 `0x2648`、ノードリリース **v3.2.10**、2026年11月24日からブロック高10,654,800で適用。v3.2.9 は2026年11月20日からブロック高10,424,000で実行され、v3.2.8 は2026年11月12日からブロック高9,929,500で実行)によって提供されます。v3.2.7 以降(テストネットでは2026年11月6日から、メインネットでは2026年11月12日から)、`eth_getBlockByNumber`、`eth_getBlockReceipts`、`eth_feeHistory` は、失敗した EVM トランザクションを含むブロックに対してもより確実に応答します。上記のローカルアドレスは自分で実行するノードに適用されます。公開HTTPエンドポイントは `https://evm.qore.host`(メインネット)と `https://evm-testnet.qore.host`(テストネット)で、[ネットワーク](/appendix/networks#public-endpoints)に記載されています。公開されているEVM WebSocketはテストネットのもの(`wss://evm-ws-testnet.qore.host`)のみで、メインネットの公開EVM WebSocketはありません。
+EVM JSON-RPCインターフェースは、**`qorechain-vladi`** メインネット(EVMチェーンID **9801**、16進数 `0x2649`、ノードリリース **v3.2.10**、ブロック高4,653,500で2026年12月9日から(緊急ガバナンス提案 21)、初回ローンチは2026年6月7日、現行チェーンの最初のブロックは2026年6月29日)と **`qorechain-diana`** テストネット(EVMチェーンID **9800**、16進数 `0x2648`、ノードリリース **v3.3.0**、2026年12月8日からブロック高11,529,500で適用。v3.2.10 は2026年11月24日からブロック高10,654,800で実行され、v3.2.9 は2026年11月20日からブロック高10,424,000で実行され、v3.2.8 は2026年11月12日からブロック高9,929,500で実行)によって提供されます。v3.2.7 以降(テストネットでは2026年11月6日から、メインネットでは2026年11月12日から)、`eth_getBlockByNumber`、`eth_getBlockReceipts`、`eth_feeHistory` は、失敗した EVM トランザクションを含むブロックに対してもより確実に応答します。上記のローカルアドレスは自分で実行するノードに適用されます。公開HTTPエンドポイントは `https://evm.qore.host`(メインネット)と `https://evm-testnet.qore.host`(テストネット)で、[ネットワーク](/appendix/networks#public-endpoints)に記載されています。公開されているEVM WebSocketはテストネットのもの(`wss://evm-ws-testnet.qore.host`)のみで、メインネットの公開EVM WebSocketはありません。
 :::
 
 ## サポートされている名前空間
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## 公開エンドポイントの制限 {#public-limits}
 
 :::note
-- `eth_getLogs` は `fromBlock` と `toBlock` の間で最大 **10,000 ブロック**まで受け付けます。これより広い範囲を指定すると `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}` が返されます。10,000 ブロック以下のウィンドウに分けてクエリしてください。別の設定 `filter-cap` は返されるログの件数を制限します。
-- `txpool_status` は公開エンドポイントで動作します。`txpool_content` と `txpool_inspect` は公開メインネットと公開テストネットの両方のエンドポイントで無効です(自分で実行するノードでは、`api` リストに `txpool` を含めていれば動作します)。
+- `eth_getLogs` は `fromBlock` と `toBlock` の間で最大 **10,000 ブロック**まで受け付けます。これより広い範囲を指定すると `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}` が返されます。10,000 ブロック以下のウィンドウに分けてクエリしてください。別の設定 `logs-cap` は返されるログの件数を制限します。
+- `txpool_status` は公開エンドポイントで動作します。`txpool_content` と `txpool_inspect` は公開メインネットと公開テストネットの両方のエンドポイントで無効です(自分で実行するノードでは、`api` リストに `txpool` を追加し、`[json-rpc]` の下で `txpool-content-enabled = true` を設定してください)。
 - `debug_*` メソッドと `eth_signTransaction` は利用できません。
 - `eth_subscribe` にはWebSocket接続が必要です。HTTP経由では `-32601 notifications not supported` が返されます。[WebSocketイベント](/api-reference/websocket-events)を参照してください。
 - 公開エンドポイントでは古い高さの状態はプルーニングされているため、遠い過去のブロックに対する `eth_call` は状態バージョンエラーで失敗することがあります。
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - チェーンIDは16進数文字列で返されます。ウォレット設定用に10進数へ変換してください — `0x2649` は **9801**(メインネット)、`0x2648` は **9800**(テストネット)です。
 - ガス価格はEIP-1559モデルに従います。基本手数料と優先手数料の見積もりには `eth_feeHistory` を使用してください。
 - 受け付けられるブロックタグ: `"latest"`、`"earliest"`、`"pending"`、または16進数のブロック番号。
-- フィルタの制限: `eth_getLogs` は1クエリあたり `filter-cap` 件(デフォルト10,000件)に制限され、公開エンドポイントは10,000ブロックより広い範囲を拒否します。大量のデータセットにはより狭いブロック範囲を使用してください。
+- フィルタの制限: `eth_getLogs` は1クエリあたり `logs-cap` 件(デフォルト10,000件)に制限され、公開エンドポイントは10,000ブロックより広い範囲を拒否します。大量のデータセットにはより狭いブロック範囲を使用してください。
 
 :::

@@ -112,7 +112,7 @@ contului trebuie să fie **înregistrată mai întâi on-chain**. Înregistrarea
 explicită: nu există înregistrare automată la prima tranzacție. O tranzacție
 semnată doar clasic este refuzată de rețelele live, așa că dați clientului de
 tranzacții perechea de chei ML-DSA-87 a contului și acesta semnează hibrid fiecare
-tranzacție. Cei doi pași de mai jos necesită **SDK 0.9.0 sau mai nou** (0.14.0 este cea curentă) și un cont
+tranzacție. Cei doi pași de mai jos necesită **SDK 0.9.0 sau mai nou** (0.15.0 este cea curentă) și un cont
 alimentat cu fonduri:
 
 ```bash
@@ -129,7 +129,7 @@ aruncă `PqcKeyMismatchError`, fără să trimită nimic, când contul deține o
 Înregistrarea este singura tranzacție semnată clasic pe care lanțul o acceptă de la
 un cont fără cheie, așa că clientul hibrid o trimite singur în mod clasic. După ce
 rețeaua a aplicat v3.2.3 (ambele rețele au făcut-o), helperul atașează și dovada
-opțională de posesie. Lanțul refuză cheile slabe, degenerate sau refolosite; o cheie
+de posesie (opțională pe mainnet; testnet-ul refuză o primă înregistrare fără ea). Lanțul refuză cheile slabe, degenerate sau refolosite; o cheie
 de la `derivePqcCanonical` este în regulă.
 
 ```ts

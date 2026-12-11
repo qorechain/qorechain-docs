@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Cüzdan adaptörü (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter`, `signDirect` sunan Cosmos cüzdanlarına (Keplr, Leap, Cosmostation) QoreChain'i ekler ve zincirin gerektirdiği işlemleri oluşturur: bir native ray işlemi, hesabın klasik secp256k1 imzasının yanında bir ML-DSA-87 (FIPS 204) imzası taşımalıdır ve standart bir cüzdan ML-DSA-87 imzasını üretemez. Adaptör onu üretir, işlem gövdesine yerleştirir ve ardından değiştirilmemiş cüzdandan sıradan bir imza ister. dApp ve cüzdan geliştiricilerine, ayrıca JavaScript'te birleşik QoreChain cüzdanlarına, EVM yetkilendirme penceresi mesajlarına veya bağlı anahtar (authenticator) mesajlarına ihtiyaç duyan araç geliştiricilerine yöneliktir. Güncel sürüm 0.6.0'dır (12 Kasım 2026).
+`@qorechain/wallet-adapter`, `signDirect` sunan Cosmos cüzdanlarına (Keplr, Leap, Cosmostation) QoreChain'i ekler ve zincirin gerektirdiği işlemleri oluşturur: bir native ray işlemi, hesabın klasik secp256k1 imzasının yanında bir ML-DSA-87 (FIPS 204) imzası taşımalıdır ve standart bir cüzdan ML-DSA-87 imzasını üretemez. Adaptör onu üretir, işlem gövdesine yerleştirir ve ardından değiştirilmemiş cüzdandan sıradan bir imza ister. dApp ve cüzdan geliştiricilerine, ayrıca JavaScript'te birleşik QoreChain cüzdanlarına, EVM yetkilendirme penceresi mesajlarına veya bağlı anahtar (authenticator) mesajlarına ihtiyaç duyan araç geliştiricilerine yöneliktir. Güncel sürüm 0.6.1'dir (9 Aralık 2026).
 
 Tek ihtiyacınız bir dApp'in kullanıcının QoreX cüzdanından bir işlem göndermesiyse en kısa yol, bu paketteki [`qorexSignAndBroadcast`](#qorex) işlevi veya [Geliştirici paketleri](/developer-tools/overview#group-qorex) dizininde listelenen QoreX paketleridir. Bir cüzdan yazıyorsanız ve beş dilde eksiksiz bir imzalama kütüphanesi istiyorsanız önce [QoreSign](/qoresign/overview) sayfasını okuyun.
 
@@ -167,7 +167,7 @@ Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM 
 
 ## 0.6.0 neyi değiştiriyor {#whats-new-060}
 
-0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (bugün ikisi de daha sonraki sürümleri çalıştırır: wallet-adapter 0.6.0'ın bunlar için yazılmadığı ana ağda v3.2.9, test ağında v3.2.10).
+0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (bugün ikisi de daha sonraki sürümleri çalıştırır: wallet-adapter 0.6.x'in bunlar için yazılmadığı ana ağda v3.2.10, test ağında v3.3.0).
 
 **Uyumsuz değişiklikler.**
 
@@ -234,9 +234,9 @@ const msgs = linkAuthenticatorMsgs({
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (12 Kasım 2026'da yayımlandı) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (9 Aralık 2026'da yayımlandı; 0.6.0 12 Kasım'da) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Kaynak: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (herkese açık, etiket `v0.6.0`, Apache-2.0). PyPI, crates.io, Maven Central veya Go proxy'sinde yayımlanmamıştır. İlgili: [Geliştirici paketleri](/developer-tools/overview), [QoreSign](/qoresign/overview), [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing), [Borsa entegrasyonu](/developer-guide/exchange-integration).
+Kaynak: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (herkese açık, etiket `v0.6.1`, Apache-2.0). PyPI, crates.io, Maven Central veya Go proxy'sinde yayımlanmamıştır. İlgili: [Geliştirici paketleri](/developer-tools/overview), [QoreSign](/qoresign/overview), [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing), [Borsa entegrasyonu](/developer-guide/exchange-integration).
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 

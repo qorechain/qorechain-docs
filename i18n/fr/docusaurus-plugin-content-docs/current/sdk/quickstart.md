@@ -113,7 +113,7 @@ L'enregistrement est explicite : il n'y a pas d'enregistrement automatique à la
 première transaction. Une transaction signée uniquement de façon classique
 est refusée par les réseaux en production ; donnez donc au client de transaction la
 paire de clés ML-DSA-87 du compte et il signera chaque transaction en mode hybride. Les deux étapes ci-dessous nécessitent
-le **SDK 0.9.0 ou ultérieur** (la 0.14.0 est la version actuelle) et un compte approvisionné :
+le **SDK 0.9.0 ou ultérieur** (la 0.15.0 est la version actuelle) et un compte approvisionné :
 
 ```bash
 npm i @qorechain/sdk
@@ -129,7 +129,8 @@ clé (un second enregistrement est refusé **après le prélèvement des frais**
 l'unique transaction à signature classique que la chaîne accepte d'un compte sans
 clé ; le client hybride l'envoie donc de lui-même de façon classique. Une fois que le réseau a
 appliqué la v3.2.3 (c'est le cas des deux réseaux), l'assistant joint aussi la preuve de
-possession facultative. La chaîne refuse les clés faibles, dégénérées ou réutilisées ; une clé issue de
+possession (facultative sur le mainnet ; le testnet refuse un premier enregistrement
+sans elle). La chaîne refuse les clés faibles, dégénérées ou réutilisées ; une clé issue de
 `derivePqcCanonical` convient.
 
 ```ts

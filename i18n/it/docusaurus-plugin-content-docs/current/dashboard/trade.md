@@ -10,7 +10,7 @@ sidebar_position: 4
 La pagina **Trade** (intitolata "QoreChain DEX") è una schermata di scambio di token di test con quattro schede: **Swap**, **Pools**, **Add Liquidity** e **My Positions**. Serve a provare un flusso di swap dall'inizio alla fine con token di test, prima che esistano pool reali. Per il design dell'automated market maker nativo di QoreChain, vedi [AMM e liquidità on-chain](/architecture/amm).
 
 :::caution Solo token di test, per ora
-Tutto ciò che c'è in questa pagina gira sulla **testnet**, qualunque rete mostri l'intestazione. Sulla mainnet la pagina è comunque protetta dall'accesso e dalla presa d'atto, ma mostra `qorechain-diana` e token di testnet. Solo cinque token di test QoreSwap vengono regolati on-chain; tutto il resto qui è un'area di prova. Il modulo AMM nativo di QoreChain è attivo, ma non è ancora stato creato alcun pool su nessuna delle due reti (`GET /qorechain/amm/v1/pools` restituisce un elenco vuoto su entrambe, verificato il 27 ottobre 2026).
+Tutto ciò che c'è in questa pagina gira sulla **testnet**, qualunque rete mostri l'intestazione. Sulla mainnet la pagina è comunque protetta dall'accesso e dalla presa d'atto, ma mostra `qorechain-diana` e token di testnet. Solo cinque token di test QoreSwap vengono regolati on-chain; tutto il resto qui è un'area di prova. Il modulo AMM nativo di QoreChain è attivo. La mainnet non ha alcun pool; la testnet ha pool (`GET /qorechain/amm/v1/pools`, verificato l'11 dicembre 2026), e la pagina Trade non li usa.
 :::
 
 ## Innovazioni {#innovations}
@@ -67,13 +67,13 @@ Ogni voce mostra la coppia di token, l'importo di ciascun token, la tua quota e 
 | --- | --- | --- | --- |
 | Swap di WQOR, QUSDC, QUSDT, QWETH, QWBTC | `dashboard.qorechain.io/trade` | EVM della testnet, chain ID 9800 | Sì |
 | Altre coppie, Pools, Add Liquidity, My Positions | `dashboard.qorechain.io/trade` | Testnet | No, registro di prova |
-| AMM nativo | Vedi [AMM](/architecture/amm) | Entrambe le reti | Non esiste ancora alcun pool |
+| AMM nativo | Vedi [AMM](/architecture/amm) | Entrambe le reti | Nessun pool sulla mainnet; pool sulla testnet, non usati da questa pagina |
 
 ## Limiti e problemi noti {#limits}
 
 - **Nessun trading su mainnet.** La pagina ignora l'interruttore di rete e mostra contenuti della testnet anche sulla mainnet.
 - **Solo cinque token vengono regolati on-chain.** I token del fest dal [Faucet](/dashboard/faucet#fest-tokens) non sono in questa pagina.
-- **L'AMM nativo non ha pool** su nessuna delle due reti. I pool reali verranno descritti quando esisteranno.
+- **La mainnet non ha alcun pool AMM nativo.** La testnet ha pool, che la pagina Trade non usa.
 - **Le cifre dei pool** sono dati di prova, non dati di mercato.
 - **I token della testnet non hanno valore** e non possono essere scambiati con nulla.
 

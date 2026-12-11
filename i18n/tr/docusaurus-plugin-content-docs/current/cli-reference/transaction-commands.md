@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-Canlı mainnet'e karşı yayınlamak için `--chain-id qorechain-vladi`, testnet için ise `--chain-id qorechain-diana` ayarlayın. Her iki ağ da v3.2 hattını çalıştırır: mainnet düğüm sürümü **v3.2.9** (26 Kasım 2026'da 4.420.000 yüksekliğinde yönetişim önerisi 18 ile uygulandı; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı), testnet **v3.2.10** (24 Kasım 2026'da 10.654.800 yüksekliğinde uygulandı; öncesinde v3.2.9, 20 Kasım 2026'da 10.424.000 yüksekliğinde, v3.2.8, 12 Kasım 2026'da 9.929.500 yüksekliğinde, v3.2.7, 6 Kasım'da 9.594.600 yüksekliğinde, v3.2.6, 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.5, 26 Ekim'de 8.890.800 yüksekliğinde ve v3.2.4, 19 Ekim'de 8.337.253 yüksekliğinde uygulanmıştı). Güncel sürüm için [download.qore.host](https://download.qore.host) altındaki `latest.json` dosyasına bakın. `--chain-id` belirtilmezse istemci, yerel istemci yapılandırmanızdaki `chain-id` değerini kullanır.
+Canlı mainnet'e karşı yayınlamak için `--chain-id qorechain-vladi`, testnet için ise `--chain-id qorechain-diana` ayarlayın. Ağlar şu sürümleri çalıştırır: mainnet düğüm sürümü **v3.2.10** (21 numaralı hızlandırılmış yönetişim önerisiyle 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3, 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı), testnet **v3.3.0** (8 Aralık 2026'da 11.529.500 yüksekliğinde uygulandı; öncesinde v3.2.10, 24 Kasım 2026'da 10.654.800 yüksekliğinde, v3.2.9, 20 Kasım 2026'da 10.424.000 yüksekliğinde, v3.2.8, 12 Kasım 2026'da 9.929.500 yüksekliğinde, v3.2.7, 6 Kasım'da 9.594.600 yüksekliğinde, v3.2.6, 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.5, 26 Ekim'de 8.890.800 yüksekliğinde ve v3.2.4, 19 Ekim'de 8.337.253 yüksekliğinde uygulanmıştı). Güncel sürüm için [download.qore.host](https://download.qore.host) altındaki `latest.json` dosyasına bakın. `--chain-id` belirtilmezse istemci, yerel istemci yapılandırmanızdaki `chain-id` değerini kullanır.
 
 Bu sayfadaki komutlar ve bayraklar v3.2.3 sürüm ikilisine karşı, ayrıca v3.2.4 eklemeleriyle denetlenmiştir. Yalnızca v3.2.4'ten itibaren bulunan her şey (mainnet'te 23 Ekim 2026'dan beri, testnet'te 19 Ekim 2026'dan beri) bu şekilde işaretlenmiştir. v3.2.6 kaynağı yeni bir `tx` komutu eklemez; testnet'in durumunu değiştirir (test tokenları, etkinleştirilmiş bir soyut hesap modülü, açık QoreChain Native örnekleme), bunları aşağıdaki bölümler önemli oldukları yerde belirtir.
 :::
@@ -55,13 +55,13 @@ Hibrit bir imza işleme yaklaşık 4,7 KB ekler ve bayt başına 10 gaz ücretle
 
 `hybrid_signature_mode`, her iki ağda da `required` değerindedir (`qorechaind query pqc hybrid-mode`). Her Cosmos-yolu işlemi, secp256k1 imzasının yanında bir ML-DSA-87 (Dilithium-5) imzası da taşımalıdır; düz bir `tx bank send ... -y` reddedilir (codespace `pqc`, kod 20). mainnet v3.2.3'ten beri tek istisnalar şunlardır:
 
-- henüz anahtarı olmayan bir hesabın **ilk** PQC anahtar kaydı (`register-key` veya `register-key-v2`); böylece yeni bir hesap kendini başlatabilir;
+- henüz anahtarı olmayan bir hesabın **ilk** PQC anahtar kaydı (`register-key-v2`; eski `register-key` test ağında reddedilir); böylece yeni bir hesap kendini başlatabilir;
 - kullanılabilir anahtar içermeyen bir hesap kaydının `register-key-v2` ile onarılması;
 - kayıtlı PQC anahtarı olmayan bir hesap için `tx slashing unjail`.
 
 Zaten bir PQC anahtarı olan bir hesap her şeyi hibrit imzalamalıdır; buna `register-key-v2` ve `migrate-key` de **dahildir** (yalnızca klasik imzayla yapılan bir deneme 234 koduyla reddedilir). Anahtarı olmayan bir hesap da hibrit imza ekleyemez: doğrulanacak bir şeyi yoktur, bu yüzden önce kayıt yapar.
 
-Bu sayfadaki her komut, ilk kayıt (anahtarı olmayan bir hesapta `pqc register-key` / `pqc register-key-v2`) dışında bu nedenle iki adımda çalıştırılır: işlemi `--generate-only` ile oluşturun, ardından `tx pqc cosign` ile imzalayıp yayınlayın. `pqc rotate-key` kendi eş-imzalamasını ve yayınını yapar; `pqc gen-key` ve `pqc recover-key` yalnızca yerel olarak bir anahtar dosyası oluşturur:
+Bu sayfadaki her komut, ilk kayıt (anahtarı olmayan bir hesapta `pqc register-key-v2` veya eski `pqc register-key`) dışında bu nedenle iki adımda çalıştırılır: işlemi `--generate-only` ile oluşturun, ardından `tx pqc cosign` ile imzalayıp yayınlayın. `pqc rotate-key` kendi eş-imzalamasını ve yayınını yapar; `pqc gen-key` ve `pqc recover-key` yalnızca yerel olarak bir anahtar dosyası oluşturur:
 
 ```bash
 qorechaind tx bank send mykey qor1recipient... 1000000uqor \
@@ -233,10 +233,10 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Hesabınız için bir PQC açık anahtarı kaydeder (eski komut: algoritma Dilithium-5'tir). İlk kayıt yalnızca klasik anahtarla imzalanır; bu, önyükleme (bootstrap) istisnasıdır. Zaten bir anahtarı olan bir hesap bunu hibrit imzalamalıdır (`--generate-only`, ardından `tx pqc cosign`).
+Hesabınız için bir PQC açık anahtarı kaydeder (eski komut: algoritma Dilithium-5'tir). Eski komut sahiplik kanıtı taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder (`pqc` kodu 231, ücret alınmaz); her iki ağda da aşağıdaki `register-key-v2` komutunu kullanın. İlk kayıt yalnızca klasik anahtarla imzalanır; bu, önyükleme (bootstrap) istisnasıdır. Zaten bir anahtarı olan bir hesap bunu hibrit imzalamalıdır (`--generate-only`, ardından `tx pqc cosign`).
 
 ```bash
-qorechaind tx pqc register-key <pubkey_hex> <key_type> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
+qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
 `key_type` değeri `hybrid` (önerilen) veya `pqc_only`'dir. `classical_only` reddedilir (kod 230): kuantum sonrası hiçbir anahtar kaydetmez, dolayısıyla hesap bir daha asla imza atamazdı. 2.592 baytlık açık anahtar, kaydı bir transferden daha pahalı hale getirir; bu yüzden daha yüksek bir gaz limiti gerekir.
@@ -252,9 +252,9 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
   --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
-`algorithm` değeri `dilithium5` (veya `1`) ya da `mlkem1024` (veya `2`)'tür; `key_type` değeri `hybrid` veya `pqc_only`'dir.
+`algorithm` değeri `dilithium5` (veya `1`)'dir. `mlkem1024` imzalayamaz, bu yüzden zincir onu hesap anahtarı olarak reddeder (kod 10); `tx pqc register-kem-key` ile bir ML-KEM şifreleme anahtarı yayımlayın. `key_type` değeri `hybrid` veya `pqc_only`'dir.
 
-**Sahiplik kanıtı (isteğe bağlı).** `--pqc-key <name>` ile (`gen-key` veya `recover-key` ile oluşturulmuş bir anahtar) komut bir sahiplik kanıtı ekler: yeni anahtarın `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` üzerindeki kendi imzası. Zincir, kanıt mevcutsa onu doğrular ve doğrulanmazsa kaydı reddeder (kod 231); kanıtsız bir kayıt yine de kabul edilir. Kanıt zinciri, algoritmayı, hesabı ve anahtarı adlandırır; bu yüzden başka bir hesap veya ağ için hiçbir şeyi kanıtlamaz. İşleme 4.627 baytlık bir imza ekler, bu nedenle gaz limitini `600000` olarak tutun. Kanıt, mesajın `proof_of_possession` alanında taşınır. TypeScript SDK 0.9.0, ağ v3.2.3'ü uyguladıktan sonra `ensurePqcRegistered` aracılığıyla kendiliğinden bir tane ekler; önceki SDK sürümleri ve `@qorechain/wallet-adapter` eklemez, bu yüzden onlar üzerinden yapılan bir kayıt kanıt taşımaz (yine de kabul edilir).
+**Sahiplik kanıtı.** `--pqc-key <name>` ile (`gen-key` veya `recover-key` ile oluşturulmuş bir anahtar) komut bir sahiplik kanıtı ekler: yeni anahtarın `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` üzerindeki kendi imzası. Zincir, kanıt mevcutsa onu doğrular ve doğrulanmazsa kaydı reddeder (kod 231); ana ağda kanıtsız bir kayıt kabul edilirken test ağı kanıtsız bir ilk kaydı reddeder (kod 231, ücret alınmaz). Zaten kayıtlı hesaplar hiçbir şey yapmaz. Kanıt zinciri, algoritmayı, hesabı ve anahtarı adlandırır; bu yüzden başka bir hesap veya ağ için hiçbir şeyi kanıtlamaz. İşleme 4.627 baytlık bir imza ekler, bu nedenle gaz limitini `600000` olarak tutun. Kanıt, mesajın `proof_of_possession` alanında taşınır. TypeScript SDK 0.9.0, ağ v3.2.3'ü uyguladıktan sonra `ensurePqcRegistered` aracılığıyla kendiliğinden bir tane ekler; önceki SDK sürümleri ve `@qorechain/wallet-adapter` eklemez, bu yüzden onlar üzerinden yapılan bir kayıt, siz eklemedikçe kanıt taşımaz.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex
@@ -348,6 +348,8 @@ Bir pencere açmak mevcut pencerenin yerini alır. `qorechaind query pqc evm-win
 | `--native-only`     | Yalnızca düz QOR transferlerini kabul et: calldata yok, kontrat oluşturma yok, kod taşıyan alıcı yok, EIP-7702 yetkilendirmesi yok |
 | `--allowed-targets` | Yalnızca bu alıcıları kabul et (virgülle ayrılmış `0x` adresleri); kontrat oluşturma reddedilir                             |
 
+v3.2.8'den itibaren ayrıca `--validators`, `--staking-validators` ve `--ibc-receivers` bayrakları da vardır; bkz. [EVM pencere başvurusu](/developer-guide/evm-window-reference).
+
 ```bash
 qorechaind tx pqc open-evm-window 7200 20 1000qor --native-only --from mykey \
   --gas 400000 --fees 40000uqor --chain-id qorechain-vladi --generate-only > w.json
@@ -399,7 +401,7 @@ v3.2.3'ten itibaren bir düğümün biriktirebileceği ödül **aylık** olarak 
 
 ## bridge
 
-Köprü üretimde değildir: her iki ağda da yapılandırılmış her zincir `pending` durumundadır ve kayıtlı köprü doğrulayıcısı yoktur (`query bridge chains`, `query bridge validators`).
+Köprü üretimde değildir: her iki ağda da yapılandırılmış her zincir `pending` durumundadır; mainnet'te köprü doğrulayıcısı yoktur, testnet'te ise üç tane vardır (`query bridge chains`, `query bridge validators`).
 
 ### withdraw
 
@@ -417,7 +419,7 @@ qorechaind tx bridge deposit <source_chain> <source_tx_hash> <asset> <amount> [f
 
 ### register-validator / attest
 
-Köprü doğrulayıcı mesajlarıdır. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` bir doğrulayıcıyı tasdik görevi için kaydeder ve `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` bir tasdik gönderir. Her iki ağda da kayıtlı köprü doğrulayıcısı yoktur. v3.2.4'ten itibaren (mainnet'te 23 Ekim 2026'dan beri, testnet'te 19 Ekim 2026'dan beri) bir köprü doğrulayıcı kaydı ayrıca bir sahiplik kanıtı ve başka hiçbir köprü doğrulayıcısının kullanmadığı bir anahtar gerektirir.
+Köprü doğrulayıcı mesajlarıdır. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` bir doğrulayıcıyı tasdik görevi için kaydeder ve `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` bir tasdik gönderir. Mainnet'te köprü doğrulayıcısı yoktur; testnet'te üç tane vardır (11 Aralık 2026). v3.2.4'ten itibaren (mainnet'te 23 Ekim 2026'dan beri, testnet'te 19 Ekim 2026'dan beri) bir köprü doğrulayıcı kaydı ayrıca bir sahiplik kanıtı ve başka hiçbir köprü doğrulayıcısının kullanmadığı bir anahtar gerektirir.
 
 ### update-chain-config / set-verifier-bootstrap / update-circuit-breaker-limits
 
@@ -439,13 +441,13 @@ Limitler temel birimlerdedir ve `0` sınırsız demektir. Yalnızca durumu tam o
 qorechaind tx ibc-transfer transfer transfer <channel> <receiver> <amount> [flags]
 ```
 
-İlk `transfer` alt komuttur, ikincisi ise kaynak bağlantı noktasıdır (port). Yazıldığı sırada mainnet'te açık IBC kanalı yoktur; testnet'te açık bir transfer kanalı (`channel-0`) vardır (27 Ekim 2026'da `query ibc channel channels` ile kontrol edildi).
+İlk `transfer` alt komuttur, ikincisi ise kaynak bağlantı noktasıdır (port). Yazıldığı sırada mainnet'te açık IBC kanalı yoktur; testnet'te on açık transfer kanalı (`channel-0` ile `channel-9` arası) vardır (11 Aralık 2026'da `query ibc channel channels` ile kontrol edildi).
 
 ---
 
 ## amm
 
-Yerel AMM mesajları. Yazıldığı sırada her iki ağda da havuz yoktur; bu nedenle bu komutların henüz etki edeceği bir şey yoktur.
+Yerel AMM mesajları. Mainnet'te havuz yoktur, bu nedenle bu komutların orada etki edeceği bir şey yoktur; testnet'te havuzlar vardır (11 Aralık 2026'da 7).
 
 ```bash
 qorechaind tx amm create-pool <pool_type> <deposit_a> <deposit_b> [flags]     # pool_type: constant_product | stable_swap; deposits as coins, e.g. 1000000uqor
@@ -457,7 +459,7 @@ qorechaind tx amm swap-exact-out <pool_id> <denom_in> <token_out> <max_in> [flag
 
 v3.2.2'den itibaren bir takas (swap), havuzun her iki denominasyonunu da belirtmelidir, `max_swap_impact_bps` uygulanır ve protokol ücreti burn modülü üzerinden yönlendirilir.
 
-Testnet'te bir havuz, `uqor` ile üç Fest test tokenından biriyle eşleşebilir (değeri yoktur; yalnızca testnet). Mevduat ve takas tutarları, büyük/küçük harfe duyarlı olan `erc20:<EIP-55 0x address>` bank denom'unu kullanır; örneğin `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (ardından `tx pqc cosign`). EVM tarafında tutulan bir token önce, göndereni `qor1` adresi olan `MsgConvertERC20` ile bir bank coin'ine dönüştürülmelidir; v3.2.6 düğüm sürümünün CLI komutu `qorechaind tx erc20 convert-erc20` göndereni `0x` adresi olarak yazar ve zincir bunu reddeder (`decoding bech32 failed`), bu nedenle o mesajı bunun yerine `qor1` göndericisiyle oluşturun. Ayrıntılar: [Testnet Fest test tokenları](/developer-guide/evm-development#fest-tokens). Bir havuz oluşturmak, mevduatlara ek olarak havuz oluşturma ücretine mal olur (`query amm params` içindeki `pool_creation_fee`).
+Testnet'te bir havuz, `uqor` ile üç Fest test tokenından biriyle eşleşebilir (değeri yoktur; yalnızca testnet). Mevduat ve takas tutarları, büyük/küçük harfe duyarlı olan `erc20:<EIP-55 0x address>` bank denom'unu kullanır; örneğin `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (ardından `tx pqc cosign`). EVM tarafında tutulan bir token önce, göndereni `qor1` adresi olan `MsgConvertERC20` ile bir bank coin'ine dönüştürülmelidir. `qorechaind tx erc20 convert-erc20` göndereni bu biçimde yazar (v3.2.7'den önceki sürümler `0x` yazıyordu ve zincir bunu reddediyordu).
 
 ---
 
@@ -502,8 +504,9 @@ Kilit, staking mesaj sunucusu tarafından uygulanır; bu nedenle `authz`, bir gr
 ## rdk
 
 ```bash
-qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [flags]
-qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [flags]
+qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [--sequencing based] [--execution-vm qledger-v1] [--privacy encapsulated] [--verification-key-file <file>] [flags]
+qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [--inbox-end <n>] [flags]
+qorechaind tx rdk post-data <rollup_id> <data-hex | @file> [flags]
 qorechaind tx rdk challenge-batch <rollup_id> <batch_index> --proof <hex> [flags]
 qorechaind tx rdk pause-rollup <rollup_id> <reason> [flags]
 qorechaind tx rdk resume-rollup <rollup_id> [flags]
@@ -511,11 +514,11 @@ qorechaind tx rdk stop-rollup <rollup_id> [flags]
 qorechaind tx rdk execute-withdrawal <rollup_id> <batch_index> <withdrawal_index> <recipient> <denom> <amount> --proof <hex,hex,...> [flags]
 ```
 
-`profile` değeri `defi`, `gaming`, `nft`, `enterprise` veya `custom`'dır; `stake_amount` uqor cinsindendir (güncel asgari değer `query rdk config` içindedir). Profilin ön ayarı uzlaşma (settlement), sequencer, DA ve gaz modelini sağlar; komut satırından yalnızca VM geçersiz kılınabilir. `finalize-batch` komutu yoktur.
+`profile` değeri `defi`, `gaming`, `nft`, `enterprise` veya `custom`'dır; `stake_amount` uqor cinsindendir (güncel asgari değer `query rdk config` içindedir). Profilin ön ayarı uzlaşma (settlement), sequencer, DA ve gaz modelini sağlar; `--vm`, `--sequencing`, `--execution-vm`, `--privacy` ve `--verification-key-file` ön ayarı değiştirir. v3.2.8'den itibaren yeni bir optimistic rollup `--sequencing based --execution-vm qledger-v1` gerektirir. `finalize-batch` komutu yoktur.
 
-`--anchor-signature`, rollup oluşturucusunun **v2 çapa imza baytları** üzerindeki ML-DSA imzasıdır; bununla batch ayrıca multilayer modülünde de çapalanır. İmzalanacak tam baytları `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>` ile yazdırın; değerler `submit-batch` bayraklarıyla eşleşmelidir. v3.2.3'ten itibaren modül **rollup başına bir emanet defteri** tutar: bir çekim yalnızca o rollup'ın defterinde bulunandan ödenir ve denominasyon, pozitif tutar, kanıt derinliği ve kardeş (sibling) boyutu açısından kontrol edilir; bir rollup'ı durdurmak yalnızca defterinde kalanı iade eder ve durdurulmuş bir rollup başka çekim ödemez. Yazıldığı sırada her iki ağda da rollup yoktur.
+v3.2.8'den itibaren veri `tx rdk post-data` ile gönderilir. Based bir rollup için `submit-batch` `--inbox-end` alır ve `--data-hash` gelen kutusu aralık hash'idir (`query rdk inbox`). İyimser (optimistic) bir rollup için `@qorechain/rdk` istemcisi (0.8.0), bir batch'in durum kökünü zincirin kanonik geçiş köküne (RDK'daki `batchTransitionRoot`) ayarlar; bkz. [Rollup'lar](/rollups/overview).
 
-Veri erişilebilirliği `native` (veya `both`) olan bir rollup'ta `--data-hash` değerini boş bırakın: hiçbir işlem bir veri erişilebilirliği blob'u yayınlamaz ve zincir, böyle bir rollup için veri hash'i iddia eden bir batch'i reddeder (bu, yazıldığı sırada mainnet sürümü olan düğüm sürümü v3.2.4'ün davranışıdır). İyimser (optimistic) bir rollup için `@qorechain/rdk` istemcisi (0.8.0), bir batch'in durum kökünü zincirin kanonik geçiş köküne (RDK'daki `batchTransitionRoot`) ayarlar; bkz. [Rollup'lar](/rollups/overview).
+`--anchor-signature`, rollup oluşturucusunun **v2 çapa imza baytları** üzerindeki ML-DSA imzasıdır; bununla batch ayrıca multilayer modülünde de çapalanır. İmzalanacak tam baytları `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>` ile yazdırın; değerler `submit-batch` bayraklarıyla eşleşmelidir. v3.2.3'ten itibaren modül **rollup başına bir emanet defteri** tutar: bir çekim yalnızca o rollup'ın defterinde bulunandan ödenir ve denominasyon, pozitif tutar, kanıt derinliği ve kardeş (sibling) boyutu açısından kontrol edilir; bir rollup'ı durdurmak yalnızca defterinde kalanı iade eder ve durdurulmuş bir rollup başka çekim ödemez. Mainnet'te rollup yoktur; testnet'te 11 Aralık 2026'da 30 tane vardı.
 
 ---
 

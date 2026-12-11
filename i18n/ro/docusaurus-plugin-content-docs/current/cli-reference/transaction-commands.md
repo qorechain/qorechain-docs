@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-Setați `--chain-id qorechain-vladi` pentru a difuza tranzacția pe mainnet-ul live sau `--chain-id qorechain-diana` pentru testnet. Ambele rețele rulează linia v3.2: versiunea de nod pentru mainnet **v3.2.9** (aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026 prin propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026, v3.2.4 a fost aplicată la înălțimea 3.742.566 pe 23 octombrie 2026 și v3.2.3 la înălțimea 3.662.051 pe 20 octombrie 2026), testnet **v3.2.10** (aplicată la înălțimea 10.654.800 pe 24 noiembrie 2026, după v3.2.9 la înălțimea 10.424.000 pe 20 noiembrie 2026, v3.2.8 la înălțimea 9.929.500 pe 12 noiembrie 2026, v3.2.7 la înălțimea 9.594.600 pe 6 noiembrie, v3.2.6 la înălțimea 8.970.638 pe 27 octombrie, v3.2.5 la înălțimea 8.890.800 pe 26 octombrie și v3.2.4 la înălțimea 8.337.253 pe 19 octombrie). Verificați `latest.json` de pe [download.qore.host](https://download.qore.host) pentru versiunea curentă. Dacă `--chain-id` este omis, clientul folosește `chain-id`-ul din configurația locală a clientului.
+Setați `--chain-id qorechain-vladi` pentru a difuza tranzacția pe mainnet-ul live sau `--chain-id qorechain-diana` pentru testnet. Rețelele rulează aceste versiuni: versiunea de nod pentru mainnet **v3.2.10** (aplicată la înălțimea 4.653.500 pe 9 decembrie 2026 prin propunerea de guvernanță expedited 21; v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026, v3.2.4 a fost aplicată la înălțimea 3.742.566 pe 23 octombrie 2026 și v3.2.3 la înălțimea 3.662.051 pe 20 octombrie 2026), testnet **v3.3.0** (aplicată la înălțimea 11.529.500 pe 8 decembrie 2026, după v3.2.10 la înălțimea 10.654.800 pe 24 noiembrie 2026, v3.2.9 la înălțimea 10.424.000 pe 20 noiembrie 2026, v3.2.8 la înălțimea 9.929.500 pe 12 noiembrie 2026, v3.2.7 la înălțimea 9.594.600 pe 6 noiembrie, v3.2.6 la înălțimea 8.970.638 pe 27 octombrie, v3.2.5 la înălțimea 8.890.800 pe 26 octombrie și v3.2.4 la înălțimea 8.337.253 pe 19 octombrie). Verificați `latest.json` de pe [download.qore.host](https://download.qore.host) pentru versiunea curentă. Dacă `--chain-id` este omis, clientul folosește `chain-id`-ul din configurația locală a clientului.
 
 Comenzile și flag-urile de pe această pagină au fost verificate pe binarul de release v3.2.3, plus completările din v3.2.4. Tot ce există doar începând cu v3.2.4 (pe mainnet din 23 octombrie 2026, pe testnet din 19 octombrie 2026) este marcat ca atare. Sursa v3.2.6 nu adaugă nicio comandă `tx` nouă; ea schimbă starea testnet-ului (token-uri de test, un modul abstract-account activat, instanțiere QoreChain Native deschisă), lucruri menționate în secțiunile de mai jos acolo unde contează.
 :::
@@ -55,13 +55,13 @@ O semnătură hibridă adaugă aproximativ 4,7 KB unei tranzacții, taxați la 1
 
 `hybrid_signature_mode` este `required` pe ambele rețele (`qorechaind query pqc hybrid-mode`). Fiecare tranzacție de pe calea Cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura secp256k1; un simplu `tx bank send ... -y` este respins (codespace `pqc`, cod 20). Singurele excepții, începând cu mainnet v3.2.3, sunt:
 
-- **prima** înregistrare a unei chei PQC pentru un cont care nu are încă nicio cheie (`register-key` sau `register-key-v2`), astfel încât un cont nou să poată face bootstrap;
+- **prima** înregistrare a unei chei PQC pentru un cont care nu are încă nicio cheie (`register-key-v2`; comanda legacy `register-key` este refuzată pe testnet), astfel încât un cont nou să poată face bootstrap;
 - repararea unei înregistrări de cont care nu conține nicio cheie utilizabilă, cu `register-key-v2`;
 - `tx slashing unjail` pentru un cont care nu are nicio cheie PQC înregistrată.
 
 Un cont care deține deja o cheie PQC trebuie să semneze hibrid totul, **inclusiv** `register-key-v2` și `migrate-key` (o încercare doar cu semnătură clasică este refuzată cu codul 234). Un cont fără cheie nu poate atașa nici el o semnătură hibridă: nu are față de ce să verifice, deci se înregistrează mai întâi.
 
-Fiecare comandă de pe această pagină, cu excepția primei înregistrări (`pqc register-key` / `pqc register-key-v2` pe un cont fără cheie), se rulează așadar în doi pași: construiți tranzacția cu `--generate-only`, apoi o semnați și o difuzați cu `tx pqc cosign`. `pqc rotate-key` face singură cosemnarea și difuzarea; `pqc gen-key` și `pqc recover-key` doar creează local un fișier de cheie:
+Fiecare comandă de pe această pagină, cu excepția primei înregistrări (`pqc register-key-v2` sau comanda legacy `pqc register-key`, pe un cont fără cheie), se rulează așadar în doi pași: construiți tranzacția cu `--generate-only`, apoi o semnați și o difuzați cu `tx pqc cosign`. `pqc rotate-key` face singură cosemnarea și difuzarea; `pqc gen-key` și `pqc recover-key` doar creează local un fișier de cheie:
 
 ```bash
 qorechaind tx bank send mykey qor1recipient... 1000000uqor \
@@ -233,10 +233,10 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Înregistrează o cheie publică PQC pentru contul dvs. (comandă legacy: algoritmul este Dilithium-5). O primă înregistrare se semnează doar cu cheia clasică; aceasta este excepția de bootstrap. Un cont care are deja o cheie trebuie să o semneze hibrid (`--generate-only`, apoi `tx pqc cosign`).
+Înregistrează o cheie publică PQC pentru contul dvs. (comandă legacy: algoritmul este Dilithium-5). Comanda legacy nu poate purta o dovadă de posesie, așa că testnet-ul o refuză pentru o primă înregistrare (`pqc` code 231, fără comision); folosiți `register-key-v2` de mai jos pe ambele rețele. O primă înregistrare se semnează doar cu cheia clasică; aceasta este excepția de bootstrap. Un cont care are deja o cheie trebuie să o semneze hibrid (`--generate-only`, apoi `tx pqc cosign`).
 
 ```bash
-qorechaind tx pqc register-key <pubkey_hex> <key_type> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
+qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
 `key_type` este `hybrid` (recomandat) sau `pqc_only`. `classical_only` este refuzat (codul 230): nu înregistrează nicio cheie post-cuantică, deci contul nu ar mai putea semna niciodată. Cheia publică de 2.592 de octeți face înregistrarea mai costisitoare decât un transfer, motiv pentru care are nevoie de o limită de gas mai mare.
@@ -252,9 +252,9 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
   --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
-`algorithm` este `dilithium5` (sau `1`) ori `mlkem1024` (sau `2`); `key_type` este `hybrid` sau `pqc_only`.
+`algorithm` este `dilithium5` (sau `1`). `mlkem1024` nu poate semna, așa că lanțul o refuză ca cheie de cont (code 10); publicați o cheie de criptare ML-KEM cu `tx pqc register-kem-key`. `key_type` este `hybrid` sau `pqc_only`.
 
-**Dovada de posesie (opțională).** Cu `--pqc-key <name>` (o cheie creată cu `gen-key` sau `recover-key`), comanda atașează o dovadă de posesie: semnătura proprie a noii chei peste `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Chain-ul o verifică atunci când este prezentă și refuză înregistrarea dacă nu se verifică (codul 231); o înregistrare fără ea este în continuare acceptată. Dovada numește chain-ul, algoritmul, contul și cheia, deci nu dovedește nimic pentru un alt cont sau o altă rețea. Adaugă tranzacției o semnătură de 4.627 de octeți, așa că păstrați limita de gas la `600000`. Dovada călătorește în câmpul `proof_of_possession` al mesajului. SDK-ul TypeScript 0.9.0 atașează una singur prin `ensurePqcRegistered`, odată ce rețeaua a aplicat v3.2.3; versiunile anterioare ale SDK-ului și `@qorechain/wallet-adapter` nu o fac, deci o înregistrare făcută prin ele nu poartă nicio dovadă (este în continuare acceptată).
+**Dovada de posesie.** Cu `--pqc-key <name>` (o cheie creată cu `gen-key` sau `recover-key`), comanda atașează o dovadă de posesie: semnătura proprie a noii chei peste `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Chain-ul o verifică atunci când este prezentă și refuză înregistrarea dacă nu se verifică (codul 231); pe mainnet o înregistrare fără ea este acceptată, în timp ce testnet-ul refuză o primă înregistrare fără ea (code 231, fără comision). Conturile deja înregistrate nu fac nimic. Dovada numește chain-ul, algoritmul, contul și cheia, deci nu dovedește nimic pentru un alt cont sau o altă rețea. Adaugă tranzacției o semnătură de 4.627 de octeți, așa că păstrați limita de gas la `600000`. Dovada călătorește în câmpul `proof_of_possession` al mesajului. SDK-ul TypeScript 0.9.0 atașează una singur prin `ensurePqcRegistered`, odată ce rețeaua a aplicat v3.2.3; versiunile anterioare ale SDK-ului și `@qorechain/wallet-adapter` nu o fac, deci o înregistrare făcută prin ele nu poartă nicio dovadă decât dacă o adăugați.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex
@@ -348,6 +348,8 @@ Deschiderea unei ferestre o înlocuiește pe cea existentă. Verificați-o cu `q
 | `--native-only`     | Admite doar transferuri simple de QOR: fără calldata, fără creare de contract, fără destinatar care poartă cod, fără autorizare EIP-7702 |
 | `--allowed-targets` | Admite doar acești destinatari (adrese `0x` separate prin virgulă); crearea de contracte este refuzată                      |
 
+De la v3.2.8 există și `--validators`, `--staking-validators` și `--ibc-receivers`; vezi [Referința ferestrei EVM](/developer-guide/evm-window-reference).
+
 ```bash
 qorechaind tx pqc open-evm-window 7200 20 1000qor --native-only --from mykey \
   --gas 400000 --fees 40000uqor --chain-id qorechain-vladi --generate-only > w.json
@@ -399,7 +401,7 @@ qorechaind tx pqc cosign register.json --from operator --pqc-key <name> --chain-
 
 ## bridge
 
-Bridge-ul nu este în producție: pe ambele rețele, fiecare chain configurat are statusul `pending` și nu este înregistrat niciun validator de bridge (`query bridge chains`, `query bridge validators`).
+Bridge-ul nu este în producție: pe ambele rețele, fiecare chain configurat are statusul `pending`; mainnet-ul nu are validatori de bridge, iar testnet-ul are trei (`query bridge chains`, `query bridge validators`).
 
 ### withdraw
 
@@ -417,7 +419,7 @@ qorechaind tx bridge deposit <source_chain> <source_tx_hash> <asset> <amount> [f
 
 ### register-validator / attest
 
-Mesaje de validator de bridge. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` înregistrează un validator pentru îndatorirea de atestare, iar `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` trimite o atestare. Niciun validator de bridge nu este înregistrat pe vreuna dintre rețele. Începând cu v3.2.4 (pe mainnet din 23 octombrie 2026, pe testnet din 19 octombrie 2026), o înregistrare de validator de bridge necesită și o dovadă de posesie și o cheie pe care niciun alt validator de bridge nu o folosește.
+Mesaje de validator de bridge. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` înregistrează un validator pentru îndatorirea de atestare, iar `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` trimite o atestare. Mainnet-ul nu are niciun validator de bridge; testnet-ul are trei (11 decembrie 2026). Începând cu v3.2.4 (pe mainnet din 23 octombrie 2026, pe testnet din 19 octombrie 2026), o înregistrare de validator de bridge necesită și o dovadă de posesie și o cheie pe care niciun alt validator de bridge nu o folosește.
 
 ### update-chain-config / set-verifier-bootstrap / update-circuit-breaker-limits
 
@@ -439,13 +441,13 @@ Limitele sunt în unități de bază, iar `0` înseamnă nelimitat. Doar o rută
 qorechaind tx ibc-transfer transfer transfer <channel> <receiver> <amount> [flags]
 ```
 
-Primul `transfer` este subcomanda, iar al doilea este portul sursă. La momentul redactării, nu este deschis niciun canal IBC pe mainnet; testnet-ul are un canal de transfer deschis (`channel-0`), verificat la 27 octombrie 2026 cu `query ibc channel channels`.
+Primul `transfer` este subcomanda, iar al doilea este portul sursă. La momentul redactării, nu este deschis niciun canal IBC pe mainnet; testnet-ul are zece canale de transfer deschise (de la `channel-0` la `channel-9`), verificate la 11 decembrie 2026 cu `query ibc channel channels`.
 
 ---
 
 ## amm
 
-Mesaje AMM native. La momentul redactării nu există niciun pool pe vreuna dintre rețele, deci aceste comenzi nu au încă asupra a ce să acționeze.
+Mesaje AMM native. Mainnet-ul nu are niciun pool, deci aceste comenzi nu au asupra a ce să acționeze acolo; testnet-ul are pool-uri (7 la 11 decembrie 2026).
 
 ```bash
 qorechaind tx amm create-pool <pool_type> <deposit_a> <deposit_b> [flags]     # pool_type: constant_product | stable_swap; deposits as coins, e.g. 1000000uqor
@@ -457,7 +459,7 @@ qorechaind tx amm swap-exact-out <pool_id> <denom_in> <token_out> <max_in> [flag
 
 Începând cu v3.2.2, un swap trebuie să numească ambele denominații ale pool-ului, `max_swap_impact_bps` este impus, iar taxa de protocol este direcționată prin modulul burn.
 
-Pe testnet, un pool poate asocia `uqor` cu unul dintre cele trei token-uri de test Fest (fără valoare; doar testnet). Depozitul și sumele swap-ului folosesc denominația bank `erc20:<adresa 0x EIP-55>`, care ține cont de majuscule, de exemplu `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (apoi `tx pqc cosign`). Un token deținut pe partea EVM trebuie mai întâi convertit într-un coin bank cu `MsgConvertERC20`, al cărui expeditor este o adresă `qor1`; comanda CLI `qorechaind tx erc20 convert-erc20` din versiunea de nod v3.2.6 scrie expeditorul ca adresă `0x`, iar lanțul o refuză (`decoding bech32 failed`), așa că construiți acel mesaj cu expeditorul `qor1`. Detalii: [Dezvoltare EVM](/developer-guide/evm-development#fest-tokens). Crearea unui pool costă taxa de creare a pool-ului în plus față de depozite (`pool_creation_fee` în `query amm params`).
+Pe testnet, un pool poate asocia `uqor` cu unul dintre cele trei token-uri de test Fest (fără valoare; doar testnet). Depozitul și sumele swap-ului folosesc denominația bank `erc20:<EIP-55 0x address>`, care ține cont de majuscule, de exemplu `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (apoi `tx pqc cosign`). Un token deținut pe partea EVM trebuie mai întâi convertit într-un coin bank cu `MsgConvertERC20`, al cărui expeditor este o adresă `qor1`. `qorechaind tx erc20 convert-erc20` scrie expeditorul în această formă (versiunile anterioare v3.2.7 scriau `0x`, pe care lanțul îl refuza).
 
 ---
 
@@ -502,8 +504,9 @@ Blocarea este impusă de serverul de mesaje de staking, deci acoperă și anular
 ## rdk
 
 ```bash
-qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [flags]
-qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [flags]
+qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [--sequencing based] [--execution-vm qledger-v1] [--privacy encapsulated] [--verification-key-file <file>] [flags]
+qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [--inbox-end <n>] [flags]
+qorechaind tx rdk post-data <rollup_id> <data-hex | @file> [flags]
 qorechaind tx rdk challenge-batch <rollup_id> <batch_index> --proof <hex> [flags]
 qorechaind tx rdk pause-rollup <rollup_id> <reason> [flags]
 qorechaind tx rdk resume-rollup <rollup_id> [flags]
@@ -511,11 +514,11 @@ qorechaind tx rdk stop-rollup <rollup_id> [flags]
 qorechaind tx rdk execute-withdrawal <rollup_id> <batch_index> <withdrawal_index> <recipient> <denom> <amount> --proof <hex,hex,...> [flags]
 ```
 
-`profile` este `defi`, `gaming`, `nft`, `enterprise` sau `custom`; `stake_amount` este în uqor (minimul curent se află în `query rdk config`). Presetarea profilului furnizează settlement-ul, sequencer-ul, DA și modelul de gas; doar VM-ul poate fi suprascris din linia de comandă. Nu există nicio comandă `finalize-batch`.
+`profile` este `defi`, `gaming`, `nft`, `enterprise` sau `custom`; `stake_amount` este în uqor (minimul curent se află în `query rdk config`). Presetarea profilului furnizează settlement-ul, sequencer-ul, DA și modelul de gas; `--vm`, `--sequencing`, `--execution-vm`, `--privacy` și `--verification-key-file` modifică presetarea. De la v3.2.8, un rollup optimistic nou necesită `--sequencing based --execution-vm qledger-v1`. Nu există nicio comandă `finalize-batch`.
 
-Pe un rollup al cărui data availability este `native` (sau `both`), lăsați `--data-hash` gol: nicio tranzacție nu postează un blob de data availability, iar lanțul refuză un batch care declară un hash de date pentru un astfel de rollup (așa se comportă versiunea de nod v3.2.4, versiunea de mainnet la momentul redactării). Pentru un rollup optimistic, clientul `@qorechain/rdk` (0.8.0) setează state root-ul unui batch la rădăcina canonică de tranziție a lanțului (`batchTransitionRoot` în RDK); vezi [Rollup-uri](/rollups/overview).
+De la v3.2.8, datele se publică cu `tx rdk post-data`. Pentru un rollup based, `submit-batch` primește `--inbox-end`, iar `--data-hash` este hash-ul intervalului din inbox (`query rdk inbox`). Pentru un rollup optimistic, clientul `@qorechain/rdk` (0.8.0) setează state root-ul unui batch la rădăcina canonică de tranziție a lanțului (`batchTransitionRoot` în RDK); vezi [Rollup-uri](/rollups/overview).
 
-`--anchor-signature` este semnătura ML-DSA a creatorului rollup-ului peste **octeții de semnare v2 ai ancorei**; cu ea, batch-ul este ancorat și în modulul multilayer. Afișați octeții exacți de semnat cu `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`; valorile trebuie să corespundă flag-urilor `submit-batch`. Începând cu v3.2.3, modulul ține un **registru de escrow per rollup**: o retragere se plătește doar din ceea ce conține registrul acelui rollup și este verificată pentru denominație, sumă pozitivă, adâncimea dovezii și dimensiunea nodurilor vecine; oprirea unui rollup restituie doar ceea ce a rămas în registrul său, iar un rollup oprit nu mai plătește retrageri. La momentul redactării nu există niciun rollup pe vreuna dintre rețele.
+`--anchor-signature` este semnătura ML-DSA a creatorului rollup-ului peste **octeții de semnare v2 ai ancorei**; cu ea, batch-ul este ancorat și în modulul multilayer. Afișați octeții exacți de semnat cu `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`; valorile trebuie să corespundă flag-urilor `submit-batch`. Începând cu v3.2.3, modulul ține un **registru de escrow per rollup**: o retragere se plătește doar din ceea ce conține registrul acelui rollup și este verificată pentru denominație, sumă pozitivă, adâncimea dovezii și dimensiunea nodurilor vecine; oprirea unui rollup restituie doar ceea ce a rămas în registrul său, iar un rollup oprit nu mai plătește retrageri. Mainnet-ul nu are niciun rollup; testnet-ul avea 30 la 11 decembrie 2026.
 
 ---
 

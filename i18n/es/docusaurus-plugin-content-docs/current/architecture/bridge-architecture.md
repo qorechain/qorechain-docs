@@ -10,7 +10,7 @@ sidebar_position: 7
 El módulo `x/bridge` está diseñado para conectar QoreChain con el ecosistema blockchain más amplio mediante **37 configuraciones de cadena (36 cadenas externas más Injective, alcanzada por IBC) y hasta 8 contrapartes IBC (Inter-Blockchain Communication)**. Cada operación del puente está diseñada para estar asegurada con criptografía poscuántica.
 
 :::caution No está activo en ninguna de las dos redes
-El módulo del puente está desplegado en mainnet y testnet, pero **ninguna ruta del puente está activa**: las 37 configuraciones de cadena están en estado `pending` sin ningún contrato de puente establecido, no hay validadores de puente registrados, nunca se ha creado ninguna operación del puente y no existe ningún canal IBC en la mainnet (la testnet tiene un único canal de prueba ICS-20 hacia una cadena con ID `provider`, ninguno hacia las contrapartes que se indican más abajo). Todo lo que sigue describe el diseño previsto. No envíe activos esperando que sean transferidos por el puente.
+El módulo del puente está desplegado en mainnet y testnet, pero **ninguna ruta del puente está activa**: las 37 configuraciones de cadena heredadas están en estado `pending` sin ningún contrato de puente establecido, las rutas QCB están en `pending` y cerradas, nunca se ha creado ninguna operación del puente y la mainnet no tiene ningún canal IBC. La testnet tiene validadores de puente registrados y canales IBC abiertos hacia otras redes de prueba, pero ninguna ruta del puente abierta. Todo lo que sigue describe el diseño previsto. No envíe activos esperando que sean transferidos por el puente.
 :::
 
 ## Estado actual {#current-status}
@@ -19,11 +19,12 @@ El módulo del puente está desplegado en mainnet y testnet, pero **ninguna ruta
 |---|---|---|
 | Módulo del puente | habilitado | habilitado |
 | Configuraciones de cadena | 37, todas `pending` | 37, todas `pending` |
-| Validadores de puente registrados | 0 | 0 |
+| Rutas QCB (Ethereum, Base, BSC, Solana) | todas en `pending`, cerradas | todas en `pending`, cerradas |
+| Validadores de puente registrados | 0 | 3 |
 | Operaciones del puente | 0 | 0 |
-| Canales / clientes IBC | 0 / 0 | 1 / 1 (un canal de prueba hacia la testnet del Cosmos Hub) |
+| Canales IBC abiertos | 0 | 10 (hacia otras redes de prueba) |
 
-(Comprobado el 27 de octubre de 2026 con la mainnet (entonces v3.2.4; v3.2.6 del 4 al 12 de noviembre de 2026, v3.2.7 desde el 12 de noviembre de 2026, v3.2.8 del 18 al 26 de noviembre de 2026, v3.2.9 desde el 26 de noviembre de 2026) y la testnet (entonces v3.2.6; v3.2.8 desde el 12 de noviembre, v3.2.9 desde el 20 de noviembre, v3.2.10 desde el 24 de noviembre de 2026). Lea los valores en vivo con `qorechaind query bridge chains` y `qorechaind query bridge validators`, o por REST en `/qorechain/bridge/v1/chains` y `/qorechain/bridge/v1/validators`.) La configuración del módulo es la misma en ambas redes: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86.400 y `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). La pila IBC que usaría el módulo es ibc-go v10.7 (desde v3.2.2), pero no se ha creado ningún cliente ni canal en la mainnet (la testnet tiene un cliente y un canal de prueba, véase más arriba).
+(Comprobado el 11 de diciembre de 2026 con la mainnet en v3.2.10 y la testnet en v3.3.0. Lea los valores en vivo con `qorechaind query bridge chains` y `qorechaind query bridge validators`, o por REST en `/qorechain/bridge/v1/chains`, `/qorechain/bridge/v1/validators` y `/qorechain/bridge/v1/qcb/routes`.) La configuración del módulo heredado es la misma en ambas redes: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86.400 y `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). La pila IBC que usaría el módulo es ibc-go v10.7 (desde v3.2.2); no se ha creado ningún cliente ni canal en la mainnet.
 
 ## Resumen de Conexiones
 
@@ -31,14 +32,14 @@ QoreChain está diseñado para admitir dos protocolos de puente operando en para
 
 | Protocolo | Conexiones           | Modelo de Seguridad                  | Caso de Uso                             |
 | -------- | -------------------- | ------------------------------------ | --------------------------------------- |
-| **IBC**  | hasta 8 canales (ninguno abierto) | IBC estándar (ICS-20) | Cadenas compatibles con Cosmos SDK      |
-| **QCB**  | 37 configs de cadena (todas pending) | multifirma Dilithium-5 7-de-10        | Cadenas no IBC (EVM, Solana, TON, etc.) |
+| **IBC**  | hasta 8 canales (ninguno abierto en la mainnet) | IBC estándar (ICS-20) | Cadenas compatibles con Cosmos SDK      |
+| **QCB**  | Rutas QCB (todas pending); 37 configs de cadena heredadas | Comité PQC por ruta (la multifirma 7-de-10 es el diseño anterior) | Cadenas no IBC (EVM, Solana, TON, etc.) |
 
 Las **37 configuraciones de cadena** son las **36 cadenas externas** enumeradas a continuación más **Injective**, que está configurada como una cadena de tipo IBC. No existe una configuración loopback de QoreChain. Los canales IBC planificados conectan con cadenas compatibles con Cosmos SDK.
 
 ## Canales IBC
 
-QoreChain está diseñado para mantener conexiones IBC con las siguientes 8 cadenas, retransmitidas por un relayer IBC. **Ninguna de estas contrapartes está conectada todavía** (la mainnet no tiene ningún canal ni cliente IBC; la testnet tiene un único canal de prueba ICS-20 hacia una cadena con ID `provider`, comprobado el 27 de octubre de 2026), por lo que esta tabla enumera únicamente contrapartes planificadas:
+QoreChain está diseñado para mantener conexiones IBC con las siguientes 8 cadenas, retransmitidas por un relayer IBC. **La mainnet no tiene ningún canal IBC.** La testnet tiene diez canales ICS-20 abiertos hacia otras redes de prueba, incluidas las testnets de Cosmos Hub, Osmosis, Injective, Akash y Celestia (comprobado el 11 de diciembre de 2026). Esta tabla enumera las contrapartes de la mainnet previstas:
 
 | Cadena     | Descripción                    |
 | ---------- | ------------------------------ |
@@ -60,7 +61,9 @@ Los paquetes IBC y las actualizaciones de cliente se transportan entre cadenas m
 
 ## Protocolo QCB (QoreChain Bridge)
 
-El protocolo QCB usa una arquitectura hub-and-spoke asegurada con criptografía poscuántica. QoreChain actúa como el hub, con una configuración spoke para cada cadena externa.
+El protocolo QCB usa una arquitectura hub-and-spoke asegurada con criptografía poscuántica. QoreChain actúa como el hub.
+
+Desde v3.2.9 el puente se diseña en torno a **rutas QCB** (Ethereum, Base, BSC y Solana). Existen en ambas redes con estado `pending`, y ninguna ruta está abierta. Las 37 configuraciones de cadena, la multifirma 7-de-10 y los flujos de cliente ligero que se describen más abajo son el diseño anterior.
 
 ### Configuraciones de Cadenas Externas (36)
 
@@ -118,7 +121,7 @@ Para verificar eventos de cadenas externas sin necesidad de confianza, el puente
 
 ## Flujo de Depósito (Externo a QoreChain)
 
-La secuencia siguiente muestra el depósito QCB tal como está diseñado: los activos se bloquean en una cadena externa, los validadores de QoreChain envían atestaciones firmadas con PQC (7-de-10 Dilithium-5) y se acuñan tokens envueltos. Las cadenas compatibles con Cosmos SDK usarían en su lugar la ruta IBC paralela (hasta 8 canales, transportada por un relayer IBC). Ninguna de las dos rutas está activa; nunca se ha realizado ningún depósito.
+La secuencia siguiente muestra el depósito QCB del diseño anterior: los activos se bloquean en una cadena externa, los validadores de QoreChain envían atestaciones firmadas con PQC (7-de-10 Dilithium-5) y se acuñan tokens envueltos. Las cadenas compatibles con Cosmos SDK usarían en su lugar la ruta IBC paralela (hasta 8 canales, transportada por un relayer IBC). Ninguna de las dos rutas está activa; nunca se ha realizado ningún depósito.
 
 ```mermaid
 sequenceDiagram
@@ -175,7 +178,7 @@ QoreChain               QoreChain Validators           External Chain
 2. **Atestación (Attest)** — Los validadores atestiguan el evento de quema con firmas Dilithium-5 (umbral 7/10).
 3. **Desbloqueo (Unlock)** — Una vez alcanzado el umbral, los activos originales se desbloquean en la cadena externa.
 
-Todas las comisiones del puente recaudadas durante los retiros se enrutan al módulo `x/burn` mediante el canal de quema `bridge_fee` (el 100% de las comisiones del puente se queman).
+En las rutas QCB se quema el 20% de cada comisión de retiro (`fee_burn_bps`). No se ha cobrado ninguna comisión de puente en ninguna de las dos redes.
 
 ### Retiros L2 → L1 (rollups)
 
@@ -185,14 +188,14 @@ Los retiros de rollup no usan el puente. Los paga el módulo `x/rdk` con `execut
 
 ### Multifirma PQC
 
-Todas las operaciones del puente QCB requieren un **umbral de 7 de 10** firmas poscuánticas Dilithium-5 de validadores de puente registrados. Cada validador de puente se registra con:
+En el diseño anterior, todas las operaciones del puente QCB requieren un **umbral de 7 de 10** firmas poscuánticas Dilithium-5 de validadores de puente registrados. Cada validador de puente se registra con:
 
 * Una dirección de validador de QoreChain
 * Una clave pública Dilithium-5 (2.592 bytes)
 * Una lista de cadenas admitidas
 * Una puntuación de reputación (mantenida por `x/reputation`)
 
-Desde v3.2.2 el módulo valida de forma coherente los montos cero y su configuración en todas las rutas. **Desde v3.2.4 (mainnet desde el 23 de octubre de 2026, testnet desde el 19 de octubre de 2026):** registrar un validador de puente también requiere una prueba de posesión de la clave Dilithium-5 (el mismo formato `proof_of_possession` que el registro de claves PQC, véase [Seguridad Poscuántica](/architecture/post-quantum-security#proof-of-possession)) y rechaza una clave que otro validador de puente ya esté usando. Las versiones anteriores no tienen esa comprobación, y no hay ningún validador de puente registrado en ninguna de las dos redes.
+Desde v3.2.2 el módulo valida de forma coherente los montos cero y su configuración en todas las rutas. **Desde v3.2.4 (mainnet desde el 23 de octubre de 2026, testnet desde el 19 de octubre de 2026):** registrar un validador de puente también requiere una prueba de posesión de la clave Dilithium-5 (el mismo formato `proof_of_possession` que el registro de claves PQC, véase [Seguridad Poscuántica](/architecture/post-quantum-security#proof-of-possession)) y rechaza una clave que otro validador de puente ya esté usando. Las versiones anteriores no tienen esa comprobación, y el 11 de diciembre de 2026 no había ningún validador de puente registrado en la mainnet (la testnet tiene tres).
 
 ### Disyuntores (Circuit Breakers)
 
@@ -227,20 +230,15 @@ El módulo del puente se integra con el subsistema de IA para la optimización d
 
 ## Administración del Puente
 
-### Activación de cadena posdespliegue (sin gobernanza)
+### Activación de cadena
 
-A partir de la versión de cadena **v3.1.78**, una cadena del puente puede activarse y reconfigurarse después del despliegue con una única transacción firmada — sin propuesta de gobernanza y sin actualización de cadena. Una clave `bridge_admin` (establecida en `BridgeConfig.BridgeAdmin` en el génesis) o un titular de la licencia `qcb_bridge` puede:
-
-* **`tx bridge update-chain-config`** — establecer la dirección de contrato, el conteo de confirmaciones, la arquitectura y el estado de una cadena (`MsgUpdateChainConfig`).
-* **`tx bridge set-verifier-bootstrap`** — seleccionar el verificador activo de una cadena e instalar su raíz de confianza (`MsgSetVerifierBootstrap`).
-
-Esto permite a un operador poner en línea el puente de una cadena conectada — o rotar su verificador — directamente, con la autorización verificada contra la clave de administrador del puente. A partir de la versión de cadena **v3.2.0**, el módulo del puente también tiene su propia cuenta de módulo (las versiones anteriores no tenían ninguna, por lo que el primer depósito en una ruta activada habría fallado).
+Desde v3.2.9 las configuraciones de cadena heredadas no se pueden activar, y los cambios en su configuración y en las raíces de confianza de los verificadores solo se hacen por gobernanza. El puente se diseña en torno a las rutas QCB, que están en `pending`; ninguna ruta está abierta. (Desde v3.1.78 hasta v3.2.9, una clave `bridge_admin` o un titular de la licencia `qcb_bridge` podía actualizar una configuración de cadena y establecer su verificador directamente.) A partir de la versión de cadena **v3.2.0** el módulo del puente tiene su propia cuenta de módulo.
 
 Las licencias como `qcb_bridge` las concede la cuenta de la autoridad de licencias. Desde v3.2.3 (mainnet), la gobernanza puede sustituir esa cuenta con una propuesta `MsgUpdateAuthority`; el propio módulo se describe en [Licenciamiento de Cadena](/architecture/chain-licensing).
 
 ### Validación de redes conectadas
 
-A partir de la versión de cadena **v3.1.79**, un validador que posea la licencia `validator_<chain>` (o `qcb_bridge`) correspondiente puede ejecutar el cliente de la red externa en el mismo nodo, aprovisionado automáticamente bajo la orquestación de QoreChain una vez activada la licencia. Se incluyen drivers para las 37 redes del puente, clasificados por modelo de participación (validador sin permisos, limitado/electo/admisión, full-node de L2, y sin staking/lista de confianza). El stake y las claves de firma de la red externa los proporciona el operador por cada red. Consulte [Ejecutar un Validador](/developer-guide/running-a-validator#connected-networks) para conocer los pasos del operador. Dado que todas las configuraciones de cadena están en estado `pending`, hoy no se está validando ninguna red conectada a través del puente.
+A partir de la versión de cadena **v3.1.79**, un validador que posea la licencia `validator_<chain>` (o `qcb_bridge`) correspondiente puede ejecutar el cliente de la red externa en el mismo nodo, aprovisionado automáticamente bajo la orquestación de QoreChain una vez activada la licencia. Se incluyen drivers para las 37 redes del puente, clasificados por modelo de participación (validador sin permisos, limitado/electo/admisión, full-node de L2, y sin staking/lista de confianza). El stake y las claves de firma de la red externa los proporciona el operador por cada red. Consulte [Ejecutar un Validador](/developer-guide/running-a-validator#connected-networks) para conocer los pasos del operador. Dado que ninguna ruta del puente está abierta, hoy no se está validando ninguna red conectada a través del puente.
 
 ## Endpoints de la API REST {#rest-api-endpoints}
 
@@ -276,4 +274,4 @@ El módulo del puente emite los siguientes eventos on-chain:
 
 * [Transferir Activos por Puente](/user-guide/bridging-assets) — mover activos entre cadenas paso a paso.
 * [Restaking de BTC vía Babylon](/architecture/btc-restaking-babylon) — seguridad respaldada por Bitcoin.
-* [Seguridad Poscuántica](/architecture/post-quantum-security) — verificación PQC en paquetes IBC.
+* [Seguridad Poscuántica](/architecture/post-quantum-security) — las firmas poscuánticas exigidas en el lane nativo.

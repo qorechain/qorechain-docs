@@ -9,8 +9,8 @@ sidebar_position: 6
 
 Bir **uzlaşma makbuzu**, bir rollup'un uzlaşma partisinin kuantum sonrası bir imza altında Ana Zincire çapalandığına dair taşınabilir bir kayıttır. Rollup'u, partiyi ve çapayı adlandırır ve çapanın **ML-DSA-87** (Dilithium-5, FIPS-204) imzasını taşır; bu, Ana Zincirin kullandığı şemanın aynısıdır.
 
-:::caution Erken aşama: henüz hiçbir çapa yok
-Makbuzlar çapalara bağlıdır ve **henüz hiçbir ağda bir rollup veya çapa yoktur** (27 Ekim 2026 itibarıyla kontrol edildi). v3.2.2'den beri (her iki ağda da canlı) `anchor_signature` ile gönderilen bir parti, aynı işlemde `x/multilayer` içinde çapalanır; bu olmadan gönderilen bir parti çapasız olarak uzlaşır. TypeScript RDK (0.6.0 ve sonrası), işlem istemcisi hibrit imzaladığında ve rollup'ın oluşturucusu olduğunda bu alanı gönderir, aksi halde çapasız gönderir; Python, Go, Rust ve Java istemcileri 0.8.0'dan itibaren hibrit imzalar ancak bu alanı oluşturmaz (Python için kontrol edildi). Bunların hiçbiri canlı bir rollup üzerinde denenmemiştir. Bu sayfayı bugün güvenebileceğiniz bir hizmetin değil, tasarımın ve yapı taşlarının bir açıklaması olarak değerlendirin.
+:::caution Erken aşama
+Makbuzlar çapalara bağlıdır. **Mainnet'te hiçbir rollup veya çapa yoktur**; test ağında çapalanmış katmanlara sahip rollup'lar vardır (11 Aralık 2026'da kontrol edildi). v3.2.2'den beri (her iki ağda da canlı) `anchor_signature` ile gönderilen bir parti, aynı işlemde `x/multilayer` içinde çapalanır; bu olmadan gönderilen bir parti çapasız olarak uzlaşır. TypeScript RDK (0.6.0 ve sonrası), işlem istemcisi hibrit imzaladığında ve rollup'ın oluşturucusu olduğunda bu alanı gönderir, aksi halde çapasız gönderir; Python, Go, Rust ve Java istemcileri 0.8.0'dan itibaren hibrit imzalar ancak bu alanı oluşturmaz (Python için kontrol edildi). Makbuz akışı bu sayfa için o çapalara karşı çalıştırılmadı. Bu sayfayı bugün güvenebileceğiniz bir hizmetin değil, tasarımın ve yapı taşlarının bir açıklaması olarak değerlendirin.
 :::
 
 ## Bir makbuz kanıt değil, bir iddiadır {#a-receipt-is-a-claim}
@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Her doğrulama için bir `client` iletin. Makbuz API'si ve kontrolleri sürümler arasında değişmiştir; bu nedenle 0.8.0'ı (güncel sürüm; makbuz kontrolleri 0.6.1'de getirilenlerdir ve o zamandan beri değişmemiştir) kullanın: 0.5.0 zincir kontrolünü tamamlayamıyordu ve 0.6.0 makbuzun her alanını karşılaştırmıyordu (aşağıya bakın). Python, Go, Rust ve Java istemcileri aynı oluşturma/doğrulama yüzeyini sunar; 0.6.1 ve sonraki sürümleri aynı tekil anahtar arama rotasını, çapa mesajının aynı yüksekliğe dayalı seçimini ve aynı alan alan karşılaştırmayı kullanır.
+Her doğrulama için bir `client` iletin. Makbuz API'si ve kontrolleri sürümler arasında değişmiştir; bu nedenle güncel sürümü (0.9.1; burada anlatılan makbuz kontrolleri 0.6.1'de getirilmiştir) kullanın: 0.5.0 zincir kontrolünü tamamlayamıyordu ve 0.6.0 makbuzun her alanını karşılaştırmıyordu (aşağıya bakın). Python, Go, Rust ve Java istemcileri aynı oluşturma/doğrulama yüzeyini sunar; 0.6.1 ve sonraki sürümleri aynı tekil anahtar arama rotasını, çapa mesajının aynı yüksekliğe dayalı seçimini ve aynı alan alan karşılaştırmayı kullanır.
 
 ### 0.8.0 neyi doğrular {#what-060-verifies}
 
@@ -63,12 +63,12 @@ Her doğrulama için bir `client` iletin. Makbuz API'si ve kontrolleri sürümle
 
 0.6.1'den itibaren sonuç ayrıca zincirin kendi `anchor` kaydını ve `valid` true olduğunda zincir durumundan yeniden oluşturulmuş bir `verifiedReceipt` değerini (Python ve Rust'ta `verified_receipt`, Go'da `VerifiedReceipt`) taşır: olguları size verilen makbuzdan değil, bunlardan okuyun. `qorollup receipt verify --json`, dosyayı yansıtmak yerine zincirden okunan bu makbuzu `receipt` olarak döndürür (makbuz geçerli değilse `null`). İşlem sayısından ve kanıttan önce düzenlenmiş sürüm 1 makbuzları yine de doğrulanır.
 
-Hiçbir ağda çapa yoktur; bu nedenle bu yalnızca paket koduna karşı ve çevrimdışı kontrol edilmiştir, gerçek bir çapaya karşı değil. `buildSettlementReceipt` yalnızca bir çapa partiyi kapsadığında çalışır.
+Bu, gerçek bir canlı çapaya karşı değil, paket koduna karşı ve çevrimdışı kontrol edilmiştir. `buildSettlementReceipt` yalnızca bir çapa partiyi kapsadığında çalışır.
 
 :::note 0.6.1 öncesi sürümler
-0.6.0'daki `verifySettlementReceipt`, zincirin çapasını durum köküne, katman yüksekliğine, doğrulayıcı kümesi karmasına ve imzaya göre eşleştiriyordu, ancak bir makbuzun gösterdiği diğer alanları (Ana Zincir yüksekliği, çapa zamanı, algoritma, sürüm ve sürüm 2 makbuzunda işlem sayısı ile sıkıştırılmış durum kanıtı) karşılaştırmıyordu ve parti durum kökünü bilgilendirici sayıyordu. Uzlaşma iddiasının kendisi (durum kökü, çapa imzası, oluşturucu anahtarı) her zaman bağlıydı; 0.6.0'ın söyleyemediği, yanında yazdırılan üst verinin zincirle eşleşip eşleşmediğiydi. 0.8.0'ı kullanın.
+0.6.0'daki `verifySettlementReceipt`, zincirin çapasını durum köküne, katman yüksekliğine, doğrulayıcı kümesi karmasına ve imzaya göre eşleştiriyordu, ancak bir makbuzun gösterdiği diğer alanları (Ana Zincir yüksekliği, çapa zamanı, algoritma, sürüm ve sürüm 2 makbuzunda işlem sayısı ile sıkıştırılmış durum kanıtı) karşılaştırmıyordu ve parti durum kökünü bilgilendirici sayıyordu. Uzlaşma iddiasının kendisi (durum kökü, çapa imzası, oluşturucu anahtarı) her zaman bağlıydı; 0.6.0'ın söyleyemediği, yanında yazdırılan üst verinin zincirle eşleşip eşleşmediğiydi. Güncel sürümü kullanın.
 
-0.5.0'daki `verifySettlementReceipt`, canlı ağlara karşı güvenli biçimde başarısız oluyordu (fail closed); bunun iki nedeni vardı ve ikisi de zincirde değil, istemcideydi: oluşturucunun anahtarını, kuantum sonrası hesap rotasının ağların sunmadığı çoğul bir `accounts` biçimi üzerinden arıyordu (HTTP 501) ve yalnızca v1 mesajını yeniden oluşturuyordu; zincir bunu v3.2.2'den beri çapalar için artık kabul etmez. Dolayısıyla gerçek bir makbuz doğrulanamıyordu, sahte olan ise yine reddediliyordu. 0.8.0'ı kullanın.
+0.5.0'daki `verifySettlementReceipt`, canlı ağlara karşı güvenli biçimde başarısız oluyordu (fail closed); bunun iki nedeni vardı ve ikisi de zincirde değil, istemcideydi: oluşturucunun anahtarını, kuantum sonrası hesap rotasının ağların sunmadığı çoğul bir `accounts` biçimi üzerinden arıyordu (HTTP 501) ve yalnızca v1 mesajını yeniden oluşturuyordu; zincir bunu v3.2.2'den beri çapalar için artık kabul etmez. Dolayısıyla gerçek bir makbuz doğrulanamıyordu, sahte olan ise yine reddediliyordu. Güncel sürümü kullanın.
 :::
 
 ## CLI {#cli}

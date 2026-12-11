@@ -10,7 +10,7 @@ sidebar_position: 2
 Acest ghid acoperă modul de delegare a token-urilor QOR către validatori, redelegarea între validatori, debondarea stake-ului, revendicarea recompenselor și înțelegerea părților din designul de staking al QoreChain care sunt active astăzi.
 
 :::note
-Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (EVM chain ID **9800**). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) este activ din 7 iunie 2026 și rulează versiunea **v3.2.9** (aplicată pe 26 noiembrie 2026; v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie și v3.2.4 pe 23 octombrie); testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie). Înlocuiți chain ID-ul și endpoint-urile de mainnet din pagina **Connecting to Mainnet** atunci când faceți staking pe mainnet.
+Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (EVM chain ID **9800**). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) a fost lansat prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026) și rulează versiunea **v3.2.10** (aplicată pe 9 decembrie 2026; v3.2.9 pe 26 noiembrie, v3.2.8 pe 18 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.6 pe 4 noiembrie, v3.2.5 pe 29 octombrie și v3.2.4 pe 23 octombrie); testnet-ul rulează v3.3.0 din 8 decembrie 2026, după v3.2.10 din 24 noiembrie și v3.2.9 din 20 noiembrie (v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie). Înlocuiți chain ID-ul și endpoint-urile de mainnet din pagina **Connecting to Mainnet** atunci când faceți staking pe mainnet.
 :::
 
 :::caution Semnați cu `tx pqc cosign`
@@ -126,7 +126,7 @@ Recompensele de staking sunt finanțate din două surse: bugetul de emisie plafo
 ## Staking cu blocare în timp (v3.2.4) {#time-locked-staking}
 
 :::note Când se aplică
-Versiunea v3.2.4 adaugă un modul opțional de staking cu blocare în timp, `x/stakingtier`. Este activ pe **testnet-ul `qorechain-diana`** din 19 octombrie 2026 și pe **mainnet** din 23 octombrie 2026 (aplicat la înălțimea 3.742.566 prin propunerea de guvernanță 13); mainnet rulează v3.2.5 din 29 octombrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.7 din 12 noiembrie 2026 și v3.2.8 din 18 noiembrie 2026, care îl lasă neschimbat, cu excepția verificării la dedelegare descrisă mai jos și a rutelor APR adăugate în v3.2.7. Mainnet rulează v3.2.9 din 26 noiembrie 2026. Blocarea este disponibilă ca opțiune, iar delegarea obișnuită rămâne fără blocare (vezi [mai sus](#lock-in-period)). Mecanismul de mai jos a fost verificat față de parametrii live ai mainnet-ului și ai testnet-ului pe 23 octombrie 2026.
+Versiunea v3.2.4 adaugă un modul opțional de staking cu blocare în timp, `x/stakingtier`. Este activ pe **testnet-ul `qorechain-diana`** din 19 octombrie 2026 și pe **mainnet** din 23 octombrie 2026 (aplicat la înălțimea 3.742.566 prin propunerea de guvernanță 13); mainnet rulează v3.2.5 din 29 octombrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.7 din 12 noiembrie 2026 și v3.2.8 din 18 noiembrie 2026, care îl lasă neschimbat, cu excepția verificării la dedelegare descrisă mai jos și a rutelor APR adăugate în v3.2.7. Mainnet rulează v3.2.9 din 26 noiembrie 2026 și v3.2.10 din 9 decembrie 2026. Blocarea este disponibilă ca opțiune, iar delegarea obișnuită rămâne fără blocare (vezi [mai sus](#lock-in-period)). Mecanismul de mai jos a fost verificat față de parametrii live ai mainnet-ului și ai testnet-ului pe 23 octombrie 2026.
 :::
 
 Un delegator poate angaja o parte dintr-o delegare existentă către un validator pentru un termen fix de 3, 6 sau 12 luni. Termenele și sumele sunt parametri ai chain-ului; citiți-i pe cei actuali de la `GET /qorechain/stakingtier/v1/params`, nu de pe această pagină.
@@ -158,15 +158,15 @@ ID-ul de chain de mai sus este cel al testnet-ului; folosiți `qorechain-vladi` 
 
 **Unde funcționează, verificat la 27 octombrie 2026 (rândul v3.2.6 pentru mainnet provine din notele de lansare și din upgrade-ul din 4 noiembrie 2026; parametrii de mai jos au fost recitiți pe mainnet la 4 noiembrie 2026).** Înainte de v3.2.6, mainnet-ul refuza dedelegarea doar când rula tranzacția, prin poarta de mesaje de staking.
 
-| | Mainnet `qorechain-vladi` (acum v3.2.9) | Testnet `qorechain-diana` (acum v3.2.10) |
+| | Mainnet `qorechain-vladi` (acum v3.2.10) | Testnet `qorechain-diana` (acum v3.3.0) |
 |---|---|---|
 | Modul activ | Da, din înălțimea 3.742.566 | Da, din v3.2.4 (înălțimea 8.337.253) |
-| Blocări deschise | Încă niciuna | 3 blocări de test |
+| Blocări deschise (`lock_count` la `/qorechain/stakingtier/v1/pool`, 11 decembrie 2026) | 26 | 24 |
 | Dedelegarea stake-ului blocat | Refuzată de mempool înainte să fie perceput vreun comision (din v3.2.6, aplicată pe mainnet la 4 noiembrie 2026) | Refuzată de mempool înainte să fie perceput vreun comision |
 
 Ambele rețele răspund la `GET /qorechain/stakingtier/v1/params` cu aceleași setări: trei termene, un minim de 10 QOR (`min_lock_amount` `"10000000"` uqor), o penalizare de deblocare anticipată de 500 de puncte de bază (5%) și `enabled: true`. Răspunsul conține și setările de bonus în puncte de bază; acest manual nu le citează, deoarece un bonus nu este un randament promis, iar setările pot fi schimbate prin guvernanță. `GET /qorechain/stakingtier/v1/pool` arată pool-ul din care se plătesc recompensele de blocare.
 
-**Clienți.** Linia de comandă (de mai sus) și `@qorechain/sdk` (0.10.0 sau mai nou; 0.14.0 este cea curentă), care are compozitoarele `lockDelegation`, `unlockEarly` și `claimBonus` și citirile `fetchStakingTierParams`, `fetchStakingLocks` și `fetchStakingTierPool` (vezi [Instalarea SDK](/sdk/install)). Nicio versiune publicată de QoreX sau de dashboard nu are astăzi un ecran de blocare, așa că blocarea pe mainnet se face cu CLI sau cu SDK.
+**Clienți.** Linia de comandă (de mai sus) și `@qorechain/sdk` (0.10.0 sau mai nou; 0.15.0 este cea curentă), care are compozitoarele `lockDelegation`, `unlockEarly` și `claimBonus` și citirile `fetchStakingTierParams`, `fetchStakingLocks` și `fetchStakingTierPool` (vezi [Instalarea SDK](/sdk/install)). Nicio versiune publicată de QoreX sau de dashboard nu are astăzi un ecran de blocare, așa că blocarea pe mainnet se face cu CLI sau cu SDK.
 
 **Nu o confundați** cu [staking-ul xQORE](/user-guide/xqore-staking), care este un mecanism proiectat ce nu este activ, și nici cu clasificarea Triple-Pool de mai jos, care nu modifică ceea ce primiți.
 
@@ -218,7 +218,7 @@ Slashing-ul pe QoreChain urmează modulul standard de slashing din Cosmos SDK, c
 
 | Eveniment            | Regulă                                                               | Consecință                                   |
 | -------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
-| Nefuncționare (downtime) | Semnarea a mai puțin de 5% din ultimele 10,000 de blocuri (aproximativ 8,7 ore la blocurile de aproximativ 3,1 secunde ale mainnet-ului) | Jailed pentru 600 de secunde; 1% din stake este tăiat (slashed) |
+| Nefuncționare (downtime) | Semnarea a mai puțin de 5% din ultimele 10,000 de blocuri (aproximativ 13 ore la blocurile de aproximativ 4,8 secunde ale mainnet-ului) | Jailed pentru 600 de secunde; 1% din stake este tăiat (slashed) |
 | Semnare dublă (double-signing) | Semnarea a două blocuri diferite la aceeași înălțime         | 5% din stake este tăiat (slashed)            |
 
 Slashing-ul se aplică întregului stake bonded al unui validator, astfel încât delegatorii suportă partea lor proporțională. Poate afecta și stake-ul care se află deja în debondare de la un validator penalizat, motiv pentru care perioada de debondare este o măsură de securitate, nu doar un timp de așteptare.

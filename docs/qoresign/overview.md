@@ -201,7 +201,7 @@ API reference: in a clone of the repository, run `pnpm -C packages/ts docs` (Typ
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Sign-bytes verified | v2 | v2 |
 
-- **Native lane:** the network requires the ML-DSA-87 signature by default. Exempt: the registration of an account's ML-DSA-87 key, and an unjail by an account without a key. The account must have its key registered (`MsgRegisterPQCKeyV2`) before hybrid transactions verify; QoreChain wallets register it when the account is created.
+- **Native lane:** the network requires the ML-DSA-87 signature by default. Exempt: the registration of an account's ML-DSA-87 key, and an unjail by an account without a key. The account must have its key registered (`MsgRegisterPQCKeyV2`) before hybrid transactions verify; QoreChain wallets register it with the account's first transaction.
 - **EVM lane:** an account with a registered ML-DSA-87 key opens a bounded authorization window (expiry height, maximum transactions, maximum value, optional allowed contracts) with a hybrid-signed native-lane transaction. Outside a live window the network refuses the account's EVM transactions. Reads and gas estimation need no window.
 - **Fees:** denom `uqor` (6 decimals), minimum gas price 0.1 uqor per gas.
 - **Keplr registration values:** bech32 prefix `qor`, coin type `118`.

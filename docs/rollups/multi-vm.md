@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`encodeCrossVmCalldata` from `@qorechain/rdk` 0.6.0 and later (0.8.0 is current) builds the same calldata for you:
+`encodeCrossVmCalldata` from `@qorechain/rdk` 0.6.0 and later (0.9.1 is current) builds the same calldata for you:
 
 ```ts
 import {
@@ -81,16 +81,16 @@ On 4 November 2026 the testnet's active-precompile list (`active_static_precompi
 
 ### Chain v3.2.5: allowlist, reply format and refusals (both networks) {#chain-v325}
 
-Chain v3.2.5 changes how the bridge behaves. Mainnet has run it since 29 October 2026 (governance proposal 14, height 3,906,833) and the testnet since 26 October; today mainnet runs v3.2.9 and the testnet v3.2.10. Because the precompile is not active on mainnet, the reply format below is the release's behaviour and has not been exercised there; the refusal format was seen on the testnet on 7 November 2026 (see [Tested on the testnet](#tested-testnet)). Wherever this page says the precompile returns the target's raw reply, that describes releases before v3.2.5.
+Chain v3.2.5 changes how the bridge behaves. Mainnet has run it since 29 October 2026 (governance proposal 14, height 3,906,833) and the testnet since 26 October; today mainnet runs v3.2.10 and the testnet v3.3.0. Because the precompile is not active on mainnet, the reply format below is the release's behaviour and has not been exercised there; the refusal format was seen on the testnet on 7 November 2026 (see [Tested on the testnet](#tested-testnet)). Wherever this page says the precompile returns the target's raw reply, that describes releases before v3.2.5.
 
 * **An allowlist route.** `GET /qorechain/crossvm/v1/params` serves the bridge parameters, including the allowlist of targets. On mainnet the allowlist is empty (checked 4 November 2026), so no target is allowed yet; on the testnet it was empty on 30 October (see the note above).
 * **A fixed reply format.** The precompile returns `abi.encode(bytes)`, so a reply is always at least 64 bytes and an empty reply can be told from a missing one; decode it with `abi.decode(ret, (bytes))`.
 * **Refusals carry a reason.** When the bridge refuses a call it reverts with `Error(string)`, which a contract can read and pass on.
-* **Active on the testnet, not on mainnet.** `0x...0901` is not in mainnet's active precompile list; the testnet's list holds it (read 7 November 2026), and the refusal and the allowlist behaviour were tested there on that day. Mainnet keeps cross-VM calls off until a separate governance decision, also after the v3.2.7, v3.2.8 and v3.2.9 upgrades (applied on mainnet on 12, 18 and 26 November 2026). On 29 November 2026 the precompile was inactive there, the allowlist empty and the cross-VM call message paused by the circuit breaker.
+* **Active on the testnet, not on mainnet.** `0x...0901` is not in mainnet's active precompile list; the testnet's list holds it (read 7 November 2026), and the refusal and the allowlist behaviour were tested there on that day. Mainnet keeps cross-VM calls off until a separate governance decision, also after the v3.2.7, v3.2.8, v3.2.9 and v3.2.10 upgrades (applied on mainnet on 12, 18 and 26 November and 9 December 2026). On 29 November 2026 the precompile was inactive there, the allowlist empty and the cross-VM call message paused by the circuit breaker.
 
 ### Tested on the testnet {#tested-testnet}
 
-The testnet runs chain v3.2.10 since 24 November 2026 (height 10,654,800). The check below is older: on 7 November 2026, after the v3.2.7 upgrade, two read-only `eth_call` requests were sent to `0x…0901` with the calldata of `executeCrossVMCall(uint8,string,bytes)` (target VM `1`, payload `{}`):
+The testnet runs chain v3.3.0 since 8 December 2026 (height 11,529,500). The check below is older: on 7 November 2026, after the v3.2.7 upgrade, two read-only `eth_call` requests were sent to `0x…0901` with the calldata of `executeCrossVMCall(uint8,string,bytes)` (target VM `1`, payload `{}`):
 
 | Target | Result |
 |---|---|

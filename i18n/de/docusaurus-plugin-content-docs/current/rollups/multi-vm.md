@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`encodeCrossVmCalldata` aus `@qorechain/rdk` 0.6.0 und neuer (aktuell ist 0.8.0) erstellt dieselbe Calldata für Sie:
+`encodeCrossVmCalldata` aus `@qorechain/rdk` 0.6.0 und neuer (aktuell ist 0.9.1) erstellt dieselbe Calldata für Sie:
 
 ```ts
 import {
@@ -81,16 +81,16 @@ Am 4. November 2026 enthielt die Liste der aktiven Precompiles des Testnets (`ac
 
 ### Chain v3.2.5: Allowlist, Antwortformat und Ablehnungen (beide Netzwerke) {#chain-v325}
 
-Chain v3.2.5 ändert das Verhalten der Bridge. Das Mainnet läuft seit dem 29. Oktober 2026 damit (Governance-Vorschlag 14, Höhe 3.906.833) und das Testnet seit dem 26. Oktober; heute läuft das Mainnet mit v3.2.9 und das Testnet mit v3.2.10. Da das Precompile im Mainnet nicht aktiv ist, ist das Antwortformat unten das Verhalten des Releases und wurde dort nicht erprobt; das Ablehnungsformat wurde am 7. November 2026 im Testnet gesehen (siehe [Im Testnet getestet](#tested-testnet)). Wo diese Seite sagt, das Precompile gebe die Rohantwort des Ziels zurück, beschreibt das Releases vor v3.2.5.
+Chain v3.2.5 ändert das Verhalten der Bridge. Das Mainnet läuft seit dem 29. Oktober 2026 damit (Governance-Vorschlag 14, Höhe 3.906.833) und das Testnet seit dem 26. Oktober; heute läuft das Mainnet mit v3.2.10 und das Testnet mit v3.3.0. Da das Precompile im Mainnet nicht aktiv ist, ist das Antwortformat unten das Verhalten des Releases und wurde dort nicht erprobt; das Ablehnungsformat wurde am 7. November 2026 im Testnet gesehen (siehe [Im Testnet getestet](#tested-testnet)). Wo diese Seite sagt, das Precompile gebe die Rohantwort des Ziels zurück, beschreibt das Releases vor v3.2.5.
 
 * **Eine Allowlist-Route.** `GET /qorechain/crossvm/v1/params` liefert die Bridge-Parameter, einschließlich der Allowlist der Ziele. Im Mainnet ist die Allowlist leer (geprüft am 4. November 2026), daher ist noch kein Ziel erlaubt; im Testnet war sie am 30. Oktober leer (siehe den Hinweis oben).
 * **Ein festes Antwortformat.** Das Precompile gibt `abi.encode(bytes)` zurück, sodass eine Antwort immer mindestens 64 Bytes lang ist und sich eine leere Antwort von einer fehlenden unterscheiden lässt; dekodieren Sie sie mit `abi.decode(ret, (bytes))`.
 * **Ablehnungen tragen einen Grund.** Lehnt die Bridge einen Aufruf ab, bricht sie mit `Error(string)` ab (Revert), was ein Contract lesen und weitergeben kann.
-* **Im Testnet aktiv, im Mainnet nicht.** `0x...0901` steht nicht in der Liste der aktiven Precompiles des Mainnets; die Liste des Testnets enthält es (gelesen am 7. November 2026), und die Ablehnung sowie das Allowlist-Verhalten wurden dort an diesem Tag getestet. Das Mainnet hält Cross-VM-Aufrufe aus, bis es eine separate Governance-Entscheidung gibt, auch nach den Upgrades v3.2.7, v3.2.8 und v3.2.9 (am 12., 18. und 26. November 2026 im Mainnet angewendet). Am 29. November 2026 war das Precompile dort inaktiv, die Allowlist leer und die Cross-VM-Aufrufnachricht durch den Circuit Breaker pausiert.
+* **Im Testnet aktiv, im Mainnet nicht.** `0x...0901` steht nicht in der Liste der aktiven Precompiles des Mainnets; die Liste des Testnets enthält es (gelesen am 7. November 2026), und die Ablehnung sowie das Allowlist-Verhalten wurden dort an diesem Tag getestet. Das Mainnet hält Cross-VM-Aufrufe aus, bis es eine separate Governance-Entscheidung gibt, auch nach den Upgrades v3.2.7, v3.2.8, v3.2.9 und v3.2.10 (am 12., 18. und 26. November und 9. Dezember 2026 im Mainnet angewendet). Am 29. November 2026 war das Precompile dort inaktiv, die Allowlist leer und die Cross-VM-Aufrufnachricht durch den Circuit Breaker pausiert.
 
 ### Im Testnet getestet {#tested-testnet}
 
-Das Testnet läuft seit dem 24. November 2026 mit Chain v3.2.10 (Höhe 10.654.800). Die folgende Prüfung ist älter: Am 7. November 2026, nach dem Upgrade auf v3.2.7, wurden zwei schreibgeschützte `eth_call`-Anfragen an `0x…0901` gesendet, mit den Calldata von `executeCrossVMCall(uint8,string,bytes)` (Ziel-VM `1`, Payload `{}`):
+Das Testnet läuft seit dem 8. Dezember 2026 mit Chain v3.3.0 (Höhe 11.529.500). Die folgende Prüfung ist älter: Am 7. November 2026, nach dem Upgrade auf v3.2.7, wurden zwei schreibgeschützte `eth_call`-Anfragen an `0x…0901` gesendet, mit den Calldata von `executeCrossVMCall(uint8,string,bytes)` (Ziel-VM `1`, Payload `{}`):
 
 | Ziel | Ergebnis |
 |---|---|

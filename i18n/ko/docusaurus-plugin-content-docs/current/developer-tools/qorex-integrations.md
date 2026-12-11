@@ -315,7 +315,7 @@ Synpress v4에서는 픽스처를 `testWithSynpress(qorexMockFixtures({ profile:
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | 탐색기 | `https://explore.qore.network` | 동일, 테스트넷 선택 |
 
-Bech32 접두사 `qor`(검증인은 `qorvaloper`), 코인 타입 118, 디놈 `uqor`(Native 레인에서 소수 자릿수 6, EVM에서는 QOR이 소수 자릿수 18). 실제 사용에는 사용자에게 QoreX 확장 프로그램(0.3.x)이 필요하며, 테스트에는 모의 지갑만 있으면 됩니다. 모의 지갑으로 실제 브로드캐스트를 하려면 계정에 [Faucet](/dashboard/faucet)에서 받은 테스트넷 QOR이 필요합니다(로그인 필요). 공개 테스트 문구가 아닌 자신의 니모닉을 사용하세요.
+Bech32 접두사 `qor`(검증인은 `qorvaloper`), 코인 타입 118, 디놈 `uqor`(Native 레인에서 소수 자릿수 6, EVM에서는 QOR이 소수 자릿수 18). 실제 사용에는 사용자에게 QoreX 확장 프로그램(0.4.x)이 필요하며, 테스트에는 모의 지갑만 있으면 됩니다. 모의 지갑으로 실제 브로드캐스트를 하려면 계정에 [Faucet](/dashboard/faucet)에서 받은 테스트넷 QOR이 필요합니다(로그인 필요). 공개 테스트 문구가 아닌 자신의 니모닉을 사용하세요.
 
 ## 보안 참고 사항 {#security}
 

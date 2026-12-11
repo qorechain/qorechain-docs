@@ -10,7 +10,7 @@ sidebar_position: 11
 Le module `x/babylon` est conçu pour intégrer QoreChain au protocole Babylon afin d'hériter des garanties de finalité par preuve de travail de Bitcoin. Grâce au restaking BTC, QoreChain disposerait d'une couche de finalité secondaire adossée à la puissance de hachage de Bitcoin — sans nécessiter de modification du protocole Bitcoin lui-même.
 
 :::caution Phase de conception
-L'intégration Babylon est spécifiée, mais ses transactions ne sont **pas activées sur les réseaux en production** : le module est désactivé dans la configuration genesis (`enabled = false`), ne dispose d'aucun service de transaction, service de requête, CLI ni route REST, et aucun canal IBC vers Babylon n'est ouvert sur l'un ou l'autre réseau. Cela est inchangé sur le mainnet (v3.2.4) et le testnet (v3.2.6) (vérifié le 23 octobre 2026 sur les deux, puis de nouveau le 27 octobre 2026 pour l'état IBC du testnet : le nœud ne répond à aucune requête `babylon`, le seul canal IBC sur l'un ou l'autre réseau est l'unique canal de test du testnet vers une chaîne d'ID `provider`, et la méthode `qor_getBTCStakingPosition` n'est pas servie). Tout ce qui suit décrit la conception prévue ; les noms de messages, les chemins REST et les commandes CLI ne sont pas disponibles aujourd'hui.
+L'intégration Babylon est spécifiée, mais ses transactions ne sont **pas activées sur les réseaux en production** : le module est désactivé dans la configuration genesis (`enabled = false`), aucune transaction n'est activée, et aucun canal IBC vers Babylon n'est ouvert sur l'un ou l'autre réseau (le mainnet n'a aucun canal IBC). Une requête de positions en lecture seule existe (`GET /qorechain/babylon/v1/positions/{address}`) et renvoie une liste vide ; le testnet sert aussi `qor_getBTCStakingPosition` (vérifié le 11 décembre 2026, mainnet v3.2.10, testnet v3.3.0). Tout ce qui suit décrit la conception prévue ; ses noms de messages, chemins REST et commandes CLI ne sont pas disponibles aujourd'hui.
 :::
 
 ## Vue d'ensemble
@@ -95,7 +95,7 @@ L'intégration Babylon fournit une **garantie de finalité secondaire** qui comp
 
 | Couche de finalité | Source                         | Vitesse       | Sécurité                                |
 | ------------------ | ------------------------------ | ------------- | --------------------------------------- |
-| **Primaire**       | Moteur de consensus QoreChain  | \~3 secondes  | Adossée au stake QOR + signatures PQC   |
+| **Primaire**       | Moteur de consensus QoreChain  | Environ 4,8 s sur le mainnet, 1,5 s sur le testnet | Adossée au stake QOR |
 | **Secondaire**     | Babylon + Bitcoin              | \~60 minutes  | Adossée à la puissance de hachage cumulée de Bitcoin |
 
 La couche secondaire est particulièrement précieuse pour :
@@ -127,7 +127,7 @@ Le module émet les événements on-chain suivants :
 
 ## Points de terminaison de l'API (prévus)
 
-Aucun des points de terminaison ni des commandes de cette section n'est servi ni disponible aujourd'hui sur les réseaux en production.
+Les chemins REST et les commandes CLI de cette section ne sont pas servis aujourd'hui sur les réseaux en production. La seule lecture en direct est `GET /qorechain/babylon/v1/positions/{address}` (liste vide), plus `qor_getBTCStakingPosition` sur le testnet.
 
 ### REST
 

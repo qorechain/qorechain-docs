@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Wallet adapter (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` añade QoreChain a los monederos de Cosmos que exponen `signDirect` (Keplr, Leap, Cosmostation) y construye las transacciones que exige la cadena: una transacción del carril nativo debe llevar una firma ML-DSA-87 (FIPS 204) junto a la firma secp256k1 clásica de la cuenta, y un monedero estándar no puede producir la firma ML-DSA-87. El adapter la produce, la coloca en el cuerpo de la transacción y luego pide al monedero, sin modificar, una firma ordinaria. Está pensado para desarrolladores de dApps y monederos, y para quienes crean herramientas que necesitan en JavaScript monederos unificados de QoreChain, mensajes de la ventana de autorización EVM o mensajes de claves vinculadas (authenticators). La versión actual es la 0.6.0 (12 de noviembre de 2026).
+`@qorechain/wallet-adapter` añade QoreChain a los monederos de Cosmos que exponen `signDirect` (Keplr, Leap, Cosmostation) y construye las transacciones que exige la cadena: una transacción del carril nativo debe llevar una firma ML-DSA-87 (FIPS 204) junto a la firma secp256k1 clásica de la cuenta, y un monedero estándar no puede producir la firma ML-DSA-87. El adapter la produce, la coloca en el cuerpo de la transacción y luego pide al monedero, sin modificar, una firma ordinaria. Está pensado para desarrolladores de dApps y monederos, y para quienes crean herramientas que necesitan en JavaScript monederos unificados de QoreChain, mensajes de la ventana de autorización EVM o mensajes de claves vinculadas (authenticators). La versión actual es la 0.6.1 (9 de diciembre de 2026).
 
 Si solo necesitas que una dApp envíe una transacción desde el monedero QoreX de un usuario, el camino más corto es [`qorexSignAndBroadcast`](#qorex) de este paquete, o los paquetes de QoreX listados en el índice de [Paquetes para desarrolladores](/developer-tools/overview#group-qorex). Si estás escribiendo un monedero y quieres una biblioteca de firma completa en cinco lenguajes, lee primero [QoreSign](/qoresign/overview).
 
@@ -167,7 +167,7 @@ El orden importa: abre la ventana, luego lee el nonce EVM y después firma la tr
 
 ## Qué cambia la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan versiones posteriores, la mainnet v3.2.9 y la testnet v3.2.10, para las que no se escribió el wallet-adapter 0.6.0).
+La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan versiones posteriores, la mainnet v3.2.10 y la testnet v3.3.0, para las que no se escribió el wallet-adapter 0.6.x).
 
 **Cambios incompatibles.**
 
@@ -234,9 +234,9 @@ La 0.5.0 (11 de noviembre de 2026) tiene un cambio incompatible. `walletFromSeed
 
 | Registro | Paquete | Versión | Enlace |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (publicada el 12 de noviembre de 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (publicada el 9 de diciembre de 2026; la 0.6.0 el 12 de noviembre) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Código fuente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (público, etiqueta `v0.6.0`, Apache-2.0). No está publicado en PyPI, crates.io, Maven Central ni en el proxy de Go. Relacionado: [Paquetes para desarrolladores](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma poscuántica](/developer-guide/post-quantum-signing), [Guía para Exchanges e Integradores](/developer-guide/exchange-integration).
+Código fuente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (público, etiqueta `v0.6.1`, Apache-2.0). No está publicado en PyPI, crates.io, Maven Central ni en el proxy de Go. Relacionado: [Paquetes para desarrolladores](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma poscuántica](/developer-guide/post-quantum-signing), [Guía para Exchanges e Integradores](/developer-guide/exchange-integration).
 
 ## Límites y problemas conocidos {#limits}
 

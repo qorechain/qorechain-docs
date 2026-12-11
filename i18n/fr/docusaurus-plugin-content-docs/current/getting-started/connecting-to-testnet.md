@@ -10,7 +10,7 @@ sidebar_position: 4
 Rejoignez le testnet QoreChain Diana en service en configurant votre nœud avec le bon fichier genesis, les bons pairs et les bons paramètres réseau.
 
 :::note
-Cette page couvre le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) est en production depuis le 7 juin 2026 (version **v3.2.9** depuis le 26 novembre 2026 ; le testnet a une version d'avance, la v3.2.10) et dispose de sa propre page dédiée **Connexion au mainnet**, avec un genesis, des pairs et des détails de connexion distincts. Le testnet exécute la version **v3.2.10** depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre (il a exécuté la v3.2.8 à partir du 12 novembre, la v3.2.7 à partir du 6 novembre et la v3.2.6 à partir du 27 octobre ; le mainnet a appliqué la v3.2.6 le 4 novembre 2026, la v3.2.7 le 12 novembre 2026, la v3.2.8 le 18 novembre 2026 et la v3.2.9 le 26 novembre 2026) ; son manifeste de version se trouve à l'adresse [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+Cette page couvre le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801** ; lancé pour la première fois le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) exécute la version **v3.2.10** depuis le 9 décembre 2026 et dispose de sa propre page dédiée **Connexion au mainnet**, avec un genesis, des pairs et des détails de connexion distincts. Le testnet a une version d'avance : il exécute la version **v3.3.0** depuis le 8 décembre 2026 (hauteur 11 529 500), après la v3.2.10 du 24 novembre (il a exécuté la v3.2.9 à partir du 20 novembre, la v3.2.8 à partir du 12 novembre, la v3.2.7 à partir du 6 novembre et la v3.2.6 à partir du 27 octobre) ; son manifeste de version se trouve à l'adresse [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Points d'accès publics
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Le testnet applique des mises à niveau coordonnées via des propositions de gouvernance ; son manifeste porte donc un champ `upgradeHeight`, et `minCompatible` est égal à la version actuelle. Un nœud qui rejoint le réseau maintenant a besoin de la version indiquée dans le manifeste, qui est la **v3.2.10**. Depuis le 24 novembre 2026, la version du testnet est la v3.2.10 (hauteur 10,654,800, proposition de gouvernance accélérée 43 du testnet ; la v3.2.9 a tourné à partir de la hauteur 10,424,000 le 20 novembre). Lu le 29 novembre 2026, le manifeste indiquait `version` 3.2.10, `minCompatible` 3.2.10 et `upgradeHeight` 10654800, et son binaire était `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octets, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Copiez le répertoire `lib/` entier du bundle, et lisez `version`, `minCompatible`, `upgradeHeight` ainsi que le nom, la taille et le sha256 du bundle dans le manifeste. Le 12 novembre 2026 (v3.2.8), le manifeste indiquait `version` 3.2.8, `minCompatible` 3.2.8 et `upgradeHeight` 9929500, et son binaire était `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107 091 599 octets, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954` ; vérifiez le sha256 avant d'exécuter le binaire). À titre de référence, le 7 novembre 2026 (v3.2.7), le manifeste indiquait `version` 3.2.7, `minCompatible` 3.2.7 et `upgradeHeight` 9594600, et son binaire était `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octets, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5` ; relisez les valeurs dans le manifeste et vérifiez le sha256 avant d'exécuter le binaire). Sa note indique que la version inclut le multisig post-quantique, un gas de vérification post-quantique calibré, des améliorations inter-VM et des lectures de blocs JSON-RPC plus fiables. Gardez l'horloge système synchronisée par NTP.
+Le testnet applique des mises à niveau coordonnées via des propositions de gouvernance ; son manifeste porte donc un champ `upgradeHeight`, et `minCompatible` est égal à la version actuelle. Un nœud qui rejoint le réseau maintenant a besoin de la version indiquée dans le manifeste, qui est la **v3.3.0** (hauteur 11,529,500, proposition de gouvernance accélérée 73 du testnet, 8 décembre 2026). Lu le 11 décembre 2026, le manifeste indiquait `version` 3.3.0, `minCompatible` 3.3.0 et `upgradeHeight` 11529500, et son binaire était `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 octets, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`). Copiez le répertoire `lib/` entier du bundle, et lisez `version`, `minCompatible`, `upgradeHeight` ainsi que le nom, la taille et le sha256 du bundle dans le manifeste. Le 29 novembre 2026 (v3.2.10), le manifeste indiquait `version` 3.2.10, `minCompatible` 3.2.10 et `upgradeHeight` 10654800, et son binaire était `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octets, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Le 12 novembre 2026 (v3.2.8), le manifeste indiquait `version` 3.2.8, `minCompatible` 3.2.8 et `upgradeHeight` 9929500, et son binaire était `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107 091 599 octets, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`). À titre de référence, le 7 novembre 2026 (v3.2.7), le manifeste indiquait `version` 3.2.7, `minCompatible` 3.2.7 et `upgradeHeight` 9594600, et son binaire était `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octets, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Gardez l'horloge système synchronisée par NTP.
 
 **Nœud encore sur la v3.2.7.** Il s'arrête à la hauteur 9,929,500. Remplacez `qorechaind` et copiez le répertoire `lib/` entier du bundle v3.2.8 (il ajoute une bibliothèque à côté des existantes), puis redémarrez-le : l'état est conservé et aucune resynchronisation n'est nécessaire.
 
@@ -71,8 +71,9 @@ Le testnet applique des mises à niveau coordonnées via des propositions de gou
 | v3.2.8 | 9,929,500 | 12 novembre 2026 (vers 03:35 UTC) |
 | v3.2.9 | 10,424,000 | 20 novembre 2026 (vers 08:58 UTC) |
 | v3.2.10 | 10,654,800 | 24 novembre 2026 (environ 07:32 UTC) |
+| v3.3.0 | 11,529,500 | 8 décembre 2026 (vers 22:33 UTC) |
 
-Le testnet reçoit chaque version avant le mainnet. Le mainnet a appliqué la v3.2.4 à la hauteur 3,742,566 le 23 octobre 2026, la v3.2.5 à la hauteur 3,906,833 le 29 octobre 2026 (proposition de gouvernance 14), la v3.2.6 à la hauteur 4,020,000 le 4 novembre 2026 (proposition de gouvernance 15), la v3.2.7 à la hauteur 4,164,600 le 12 novembre 2026 (proposition de gouvernance 16), la v3.2.8 à la hauteur 4,273,000 le 18 novembre 2026 (proposition de gouvernance 17) et la v3.2.9 à la hauteur 4,420,000 le 26 novembre 2026 (proposition de gouvernance 18). Le mainnet exécute la v3.2.9 depuis le 26 novembre 2026. Le testnet a une version d'avance : il exécute la v3.2.10 depuis le 24 novembre 2026 (la v3.2.9 y tournait depuis le 20 novembre 2026). Les manifestes sont distincts ; ne copiez donc jamais un binaire d'un réseau à l'autre (les ajouts sont listés dans l'[Historique des versions](/appendix/version-history#v3210)).
+Le testnet reçoit chaque version avant le mainnet. Le mainnet a appliqué la v3.2.4 à la hauteur 3,742,566 le 23 octobre 2026, la v3.2.5 à la hauteur 3,906,833 le 29 octobre 2026 (proposition de gouvernance 14), la v3.2.6 à la hauteur 4,020,000 le 4 novembre 2026 (proposition de gouvernance 15), la v3.2.7 à la hauteur 4,164,600 le 12 novembre 2026 (proposition de gouvernance 16), la v3.2.8 à la hauteur 4,273,000 le 18 novembre 2026 (proposition de gouvernance 17), la v3.2.9 à la hauteur 4,420,000 le 26 novembre 2026 (proposition de gouvernance 18) et la v3.2.10 à la hauteur 4,653,500 le 9 décembre 2026 (proposition de gouvernance 21). Le testnet a une version d'avance : il exécute la v3.3.0 depuis le 8 décembre 2026. À partir du bloc 11,572,700 (9 décembre 2026), un validateur du testnet doit signer avec ML-DSA-65 en plus d'Ed25519 ; les validateurs du mainnet signent avec Ed25519 uniquement. Les manifestes sont distincts ; ne copiez donc jamais un binaire d'un réseau à l'autre (les ajouts sont listés dans l'[Historique des versions](/appendix/version-history#v330)).
 
 ---
 
@@ -126,7 +127,7 @@ minimum-gas-prices = "0.1uqor"
 
 ### Paramètres recommandés
 
-Un nœud complet ne choisit pas le temps de bloc — ce sont les validateurs qui le font (le testnet produit actuellement un bloc environ toutes les 1,3 secondes). Laissez les délais d'expiration du consensus à leurs valeurs par défaut, sauf si vous exploitez un validateur et que le groupe de validateurs vous a communiqué des valeurs. Un paramètre de mempool utile pour un nœud RPC public, dans `config.toml` :
+Un nœud complet ne choisit pas le temps de bloc — ce sont les validateurs qui le font (le testnet produit actuellement un bloc environ toutes les 1,5 secondes). Laissez les délais d'expiration du consensus à leurs valeurs par défaut, sauf si vous exploitez un validateur et que le groupe de validateurs vous a communiqué des valeurs. Un paramètre de mempool utile pour un nœud RPC public, dans `config.toml` :
 
 ```toml
 [mempool]
@@ -144,7 +145,23 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
-Renseignez la section `[statesync]` de `config.toml` avec ces valeurs et les `rpcServers` du manifeste — consultez [Exécuter un nœud](/developer-guide/running-a-node) pour le flux de travail complet.
+Renseignez la section `[statesync]` de `config.toml` avec ces valeurs et les `rpcServers` du manifeste. Consultez [Exécuter un nœud](/developer-guide/running-a-node) pour le flux de travail complet.
+
+### Définir `trust_pq_hash` {#trust-pq-hash}
+
+Sur le testnet, la synchronisation d'état exige aussi `trust_pq_hash` dans `[statesync]` : sans lui, un nouveau nœud refuse de démarrer. Le manifeste ne porte pas cette valeur et le script de connexion public ne la définit pas ; ajoutez-la donc à la main. La hauteur de confiance doit être de 11,572,700 ou plus. La valeur correspond aux 32 derniers octets de `keys.binding` (base64 de 64 octets) issu de la route `pq_commit` à votre hauteur de confiance, écrits sous forme de 64 caractères hexadécimaux :
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=${TRUST_HEIGHT}" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<the 64 hex characters>"
+```
+
+La route et la forme de sa réponse ont été lues sur l'endpoint en service le 11 décembre 2026. Aucun nœud n'a été démarré avec cette valeur pour cette page.
 
 ---
 

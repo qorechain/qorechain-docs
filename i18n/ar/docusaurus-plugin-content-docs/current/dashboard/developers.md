@@ -24,7 +24,7 @@ sidebar_position: 13
 
 ### SDKs {#sdks}
 
-**ما الذي يفعله.** يسرد كل مكتبات QoreChain، مجمَّعة حسب المنتج. تضم قائمة 30 أكتوبر 2026 ما مجموعه 60 حزمة عبر TypeScript وPython وGo وRust وJava وKotlin وSwift وSolidity. منها 59 مستقرة وواحدة متقادمة (deprecated)؛ ولا توجد حزمة موسومة **Not published yet** (QoreSeal لـ npm، التي كانت كذلك، منشورة بالإصدار 0.1.0). والمنتجات، بالترتيب المعروض، هي: QoreChain SDK (النواة، وخطافات React، وEVM، وSVM، وبداية dApp، ونسخ Python وRust وGo وJava، وكلها بالإصدار 0.12.0 في ذلك البيان؛ والـ SDK بالإصدار 0.13.0 منذ 11 نوفمبر 2026)، وQoreSign (بما في ذلك QoreSign لـ Python)، وQoreSeal (التشفير إلى الحسابات باستخدام ML-KEM-1024، على الشبكة التجريبية؛ انظر [QoreSeal](/developer-tools/qoreseal)، بلغات TypeScript وRust وGo وPython وSwift وKotlin وAndroid)، وAsset Kit ([Asset Kit](/developer-tools/asset-kit))، وعميل PQ الخفيف، وعدّة الحفظ (custody kit)، وQoreScan، وRDK (عدّة تطوير الـ rollup، وأداة سطر الأوامر الخاصة بها، وبداية الـ rollup، ونسخ Python وRust وGo وJava)، ومكتبة PQC، ومحوّل المحافظ، وجسر السلسلة، وHandles، وتكاملات QoreX، وMCP وأداة `qore` لسطر الأوامر.
+**ما الذي يفعله.** يسرد كل مكتبات QoreChain، مجمَّعة حسب المنتج. تضم قائمة 30 أكتوبر 2026 ما مجموعه 60 حزمة عبر TypeScript وPython وGo وRust وJava وKotlin وSwift وSolidity. منها 59 مستقرة وواحدة متقادمة (deprecated)؛ ولا توجد حزمة موسومة **Not published yet** (QoreSeal لـ npm، التي كانت كذلك، منشورة بالإصدار 0.1.0). والمنتجات، بالترتيب المعروض، هي: QoreChain SDK (النواة، وخطافات React، وEVM، وSVM، وبداية dApp، ونسخ Python وRust وGo وJava، وكلها بالإصدار 0.12.0 في ذلك البيان؛ والـ SDK بالإصدار 0.15.0 على npm وPyPI، جرى التحقق في 11 ديسمبر 2026)، وQoreSign (بما في ذلك QoreSign لـ Python)، وQoreSeal (التشفير إلى الحسابات باستخدام ML-KEM-1024، على الشبكة التجريبية؛ انظر [QoreSeal](/developer-tools/qoreseal)، بلغات TypeScript وRust وGo وPython وSwift وKotlin وAndroid)، وAsset Kit ([Asset Kit](/developer-tools/asset-kit))، وعميل PQ الخفيف، وعدّة الحفظ (custody kit)، وQoreScan، وRDK (عدّة تطوير الـ rollup، وأداة سطر الأوامر الخاصة بها، وبداية الـ rollup، ونسخ Python وRust وGo وJava)، ومكتبة PQC، ومحوّل المحافظ، وجسر السلسلة، وHandles، وتكاملات QoreX، وMCP وأداة `qore` لسطر الأوامر.
 
 **كيف يعمل.** كل منتج بطاقة. إذا كان المنتج يصدر بعدة لغات، يبدّل محدِّد اللغة (أزرار pill) الحزمة المعروضة. وتعرض كل حزمة:
 
@@ -153,7 +153,7 @@ sidebar_position: 13
 
 **ما الذي يفعله.** يعرض حالة خادم MCP الخاص بـ QoreChain (وهو خادم Model Context Protocol يتيح لعميل MCP قراءة بيانات سلسلة QoreChain واستخدام أدوات المطورين) وكيفية إعداده في عميل MCP.
 
-**كيف يعمل.** عند فتح التبويب تسأل الصفحة سجل الحزم مباشرة وتعرض الحالة (**Published**) مع الإصدار الحالي (`@qorechain/mcp`، الإصدار 0.1.0 وقت الكتابة، وهو متاح أيضًا على PyPI باسم `qorechain-mcp`). ثم تعرض إعداد عميل MCP في كتل قابلة للنسخ:
+**كيف يعمل.** عند فتح التبويب تسأل الصفحة سجل الحزم مباشرة وتعرض الحالة (**Published**) مع الإصدار الحالي (`@qorechain/mcp`، الإصدار 0.1.1 وقت الكتابة، وهو متاح أيضًا على PyPI باسم `qorechain-mcp`). ثم تعرض إعداد عميل MCP في كتل قابلة للنسخ:
 
 - **محلي (stdio)، الخيار الأساسي.** أضف `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` إلى إعداد الخوادم في عميل MCP لديك. ولا يحتاج إلى مفتاح.
 - **مستضاف ذاتيًا (Streamable HTTP).** شغّل `qorechain-mcp serve --port 8787` ووجّه العميل إلى `http://localhost:8787/mcp`.
@@ -187,7 +187,7 @@ sidebar_position: 13
 | مكتبة التوقيع | npm `@qorechain/qoresign` (`inspectTransaction` منذ الإصدار 0.1.1)، وPyPI QoreSign لـ Python، المصدر `github.com/qorechain/qoresign`، انظر [QoreSign](/qoresign/overview) | غير منطبق |
 | حزمة المحفظة التجريبية | npm `@qorechain/qorex-wallet-mock`، المصدر `github.com/qorechain/qorex-integrations` | الشبكة التجريبية |
 | فهرس الحزم | [حزم المطورين](/developer-tools/overview) | غير منطبق |
-| خادم MCP | npm `@qorechain/mcp` 0.1.0 و`@qorechain/qore-cli` 0.1.0، وPyPI `qorechain-mcp` 0.1.0؛ الدليل: [خادم MCP الخاص بـ QoreChain](/developer-tools/mcp) | الشبكة التجريبية افتراضيًا |
+| خادم MCP | npm `@qorechain/mcp` 0.1.1 و`@qorechain/qore-cli` 0.1.1، وPyPI `qorechain-mcp` 0.1.1؛ الدليل: [خادم MCP الخاص بـ QoreChain](/developer-tools/mcp) | الشبكة التجريبية افتراضيًا |
 
 تتغير إصدارات الحزم؛ اقرأ الحالية في تبويب **SDKs** أو في السجلات.
 

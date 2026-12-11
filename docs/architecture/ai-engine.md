@@ -21,7 +21,7 @@ The QCAI (QoreChain AI) engine operates across three layers:
 
 The consensus level is documented separately in the [PRISM Consensus Engine](/architecture/prism-consensus-engine). This page covers the network and application levels.
 
-:::note What is enforced on the live networks (checked 23 October 2026, mainnet and testnet then both on v3.2.4; the testnet moved to v3.2.6 on 27 October 2026, to v3.2.7 on 6 November 2026 and to v3.2.8 on 12 November 2026; mainnet moved to v3.2.6 on 4 November 2026, to v3.2.7 on 12 November 2026, to v3.2.8 on 18 November 2026 and to v3.2.9 on 26 November 2026; the testnet moved to v3.2.9 on 20 November 2026 and to v3.2.10 on 24 November 2026)
+:::note What is enforced on the live networks (checked 23 October 2026, mainnet and testnet then both on v3.2.4; the testnet moved to v3.2.6 on 27 October 2026, to v3.2.7 on 6 November 2026 and to v3.2.8 on 12 November 2026; mainnet moved to v3.2.6 on 4 November 2026, to v3.2.7 on 12 November 2026, to v3.2.8 on 18 November 2026 and to v3.2.9 on 26 November 2026; the testnet moved to v3.2.9 on 20 November 2026 and to v3.2.10 on 24 November 2026; mainnet moved to v3.2.10 on 9 December 2026 and the testnet to v3.3.0 on 8 December 2026)
 Two parts of `x/ai` act on transactions today, on both the Cosmos lane and the EVM lane:
 
 * A **per-sender rate limit**. The live limit is **600 transactions per minute per sender** (`max_tx_per_minute`; the EVM lane has its own optional limit, which is not set, so the same value applies). The "minute" is counted over a fixed window of blocks, not wall-clock time, because block height is the only clock every validator shares. A sender at the limit has further transactions refused until older ones leave the window. The limit has been enforced on the Cosmos lane since v3.2.0 and on both lanes since v3.2.2.
@@ -177,10 +177,10 @@ Two precompiled contracts expose on-chain AI capabilities to EVM smart contracts
 | `aiAnomalyCheck` | `0x0B02` | Returns a boolean anomaly flag and confidence score for a transaction |
 
 :::warning Not active yet
-These two precompiles are **not active** on mainnet (`qorechain-vladi`) or testnet (`qorechain-diana`), checked 27 October 2026; a call returns empty data. (Three other QoreChain precompiles, the PQC pair and the PRISM parameters, are active on the testnet only: on 4 November 2026 mainnet's `active_static_precompiles` list was still empty, and a call to the PRISM parameters address returned empty data.) They will be activated only after they get a read-only, fixed-point scoring path. See [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+These two precompiles are **not active** on mainnet (`qorechain-vladi`) or testnet (`qorechain-diana`), checked 27 October 2026; a call returns empty data. (Four other QoreChain precompiles, the cross-VM bridge, the PQC pair and the PRISM parameters, are active on the testnet only; mainnet's `active_static_precompiles` list was still empty on 11 December 2026.) They will be activated only after they get a read-only, fixed-point scoring path. See [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
-**Important**: EVM precompiles use the **deterministic heuristic engine only**. They never call the sidecar, ensuring all EVM execution remains fully deterministic and reproducible. Since v3.2.3 the anomaly-check precompile analyses a transaction without writing state; the other precompile hardening in that release (the CrossVM bridge refusing `STATICCALL`, metering its nested call against the calling frame's gas, and reaching only allowlisted QoreChain Native targets) applies once the CrossVM precompile is activated. As of 27 October 2026 the `active_static_precompiles` list is empty on mainnet; on the testnet it holds three entries (PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` and PRISM Consensus Params `0x…0C01`), none of them an AI precompile.
+**Important**: EVM precompiles use the **deterministic heuristic engine only**. They never call the sidecar, ensuring all EVM execution remains fully deterministic and reproducible. Since v3.2.3 the anomaly-check precompile analyses a transaction without writing state; the other precompile hardening in that release (the CrossVM bridge refusing `STATICCALL`, metering its nested call against the calling frame's gas, and reaching only allowlisted targets) applies wherever the CrossVM precompile is active. As of 11 December 2026 the `active_static_precompiles` list is empty on mainnet; on the testnet it holds four entries (CrossVM bridge `0x…0901`, PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` and PRISM Consensus Params `0x…0C01`), none of them an AI precompile.
 
 ## TEE Attestation
 
@@ -202,7 +202,7 @@ The AI module defines interfaces for **Trusted Execution Environment** attestati
 3. **Produce attestation report** — The enclave produces an attestation report binding the model hash, input hash, and output hash.
 4. **Verify attestation on-chain** — Validators verify the attestation on-chain before accepting inference results.
 
-TEE attestation is currently at the interface specification stage. Implementation is planned for a future release.
+TEE attestation is currently at the interface specification stage; it is not implemented.
 
 ## Federated Learning
 
@@ -225,11 +225,11 @@ Pending --> Training --> Aggregating --> Complete
 
 Each round is configured with minimum/maximum participants, timeout, learning rate, gradient clipping norm, and an optional differential privacy noise multiplier. All gradient submissions are signed with PQC (Dilithium-5) signatures.
 
-Federated learning is currently at the interface specification stage. Implementation is planned for a future release.
+Federated learning is currently at the interface specification stage; it is not implemented.
 
 ## Queries
 
-`qorechaind query ai config` and `qorechaind query ai stats` (gRPC) are the module's queries. The module has no REST routes today: the `/ai/v1/...` fee-estimate, fraud-investigation, network-recommendation and circuit-breaker routes are not served on mainnet or testnet.
+`qorechaind query ai config` and `qorechaind query ai stats` (gRPC) are the module's queries. Over REST both networks serve `/qorechain/ai/v1/config`, `/qorechain/ai/v1/stats` and `/qorechain/ai/v1/flagged/{tx_hash}`. The `/ai/v1/...` fee-estimate, fraud-investigation, network-recommendation and circuit-breaker routes are not served on mainnet or testnet.
 
 ## Related
 

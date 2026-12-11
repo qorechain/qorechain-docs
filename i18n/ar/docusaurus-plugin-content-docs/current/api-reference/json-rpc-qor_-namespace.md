@@ -10,7 +10,7 @@ sidebar_position: 2
 صُمّمت مساحة الأسماء `qor_` لتوفير طرق JSON-RPC خاصة بـ QoreChain للاستعلام عن حالة التشفير ما بعد الكمومي، وتحليلات الذكاء الاصطناعي، والمراسلة عبر الأجهزة الافتراضية، والحالة متعددة الطبقات، وعمليات الجسر، واقتصاديات الرمز، وبنية الـ rollup التحتية، وحالة إجماع PRISM.
 
 :::warning متاحة على نقطة نهاية شبكة الاختبار العامة، وغير متاحة على نقطة نهاية الشبكة الرئيسية العامة
-ابتداءً من v3.2.9، تقدّم نقطة نهاية EVM على شبكة الاختبار (`https://evm-testnet.qore.host`) كل الطرق المدرجة في هذه الصفحة. تعمل الشبكة الرئيسية بالإصدار v3.2.9، وفي 29 نوفمبر 2026 أرجعت نقطة نهاية EVM العامة فيها القيمة `-32601` (method not found) لجميع طرق `qor_` الـ 26، بينما قدّمت نقطة نهاية شبكة الاختبار العامة الـ 26 كلها. وفي تحقق أسبق، في 22 نوفمبر 2026: كل اسم من أسماء الطرق الـ 26 في هذه الصفحة، عند استدعائه على شبكة الاختبار بلا معاملات، ردّ إما بنتيجة وإما بخطأ معاملات غير صالحة يسمّي معاملًا ناقصًا، ولم يُرجع أي منها `-32601`؛ وعلى الشبكة الرئيسية أرجعت `qor_getBurnStats` القيمة `-32601`. ابنِ على مسارات REST في الجدول أدناه لكل ما يجب أن يعمل على الشبكتين. وتغلّف مكتبات العملاء التي توفّر دوال `client.qor.*` هذه الطرق نفسها، لذا تعمل تلك الدوال على شبكة الاختبار وتفشل على الشبكة الرئيسية.
+ابتداءً من v3.2.9، تقدّم نقطة نهاية EVM على شبكة الاختبار (`https://evm-testnet.qore.host`) كل الطرق المدرجة في هذه الصفحة. تعمل الشبكة الرئيسية بالإصدار v3.2.10؛ وفي 29 نوفمبر 2026 أرجعت نقطة نهاية EVM العامة فيها القيمة `-32601` (method not found) لجميع طرق `qor_` الـ 26، بينما قدّمت نقطة نهاية شبكة الاختبار العامة الـ 26 كلها (وأعطت عيّنة في 11 ديسمبر 2026 النتيجة نفسها). وفي تحقق أسبق، في 22 نوفمبر 2026: كل اسم من أسماء الطرق الـ 26 في هذه الصفحة، عند استدعائه على شبكة الاختبار بلا معاملات، ردّ إما بنتيجة وإما بخطأ معاملات غير صالحة يسمّي معاملًا ناقصًا، ولم يُرجع أي منها `-32601`؛ وعلى الشبكة الرئيسية أرجعت `qor_getBurnStats` القيمة `-32601`. ابنِ على مسارات REST في الجدول أدناه لكل ما يجب أن يعمل على الشبكتين. وتغلّف مكتبات العملاء التي توفّر دوال `client.qor.*` هذه الطرق نفسها، لذا تعمل تلك الدوال على شبكة الاختبار وتفشل على الشبكة الرئيسية.
 :::
 
 ## ما هو متاح: `qor_getKEMKey` {#qor-getkemkey}
@@ -42,27 +42,28 @@ curl -s -X POST https://evm.qore.host \
 
 ## الطرق الأخرى وما يُستخدم على الشبكة الرئيسية
 
-| الطريقة المخطَّط لها                | ما يُستخدم اليوم |
+| الطريقة                | ما يُستخدم اليوم |
 | ----------------------------- | ----------------- |
 | `qor_getPQCKeyStatus`         | `GET /qorechain/pqc/v1/account/{address}` ‏(`found` و`account.key_type` و`account.created_at_height`). راجع [نقاط نهاية REST / gRPC](/api-reference/rest-grpc-endpoints#pqc-module). |
-| `qor_getHybridSignatureMode`  | لا يوجد مسار REST عام؛ استخدم `qorechaind query pqc hybrid-mode` (أو `query pqc params`) على عقدة أو مع `--node https://rpc.qore.host:443`. |
-| إحصاءات الذكاء الاصطناعي (مخطَّطة؛ اسم الطريقة غير نهائي) | gRPC ‏`qorechain.ai.v1.Query/Stats` على عقدة تشغّلها، أو `qorechaind query ai stats`؛ لا يوجد مسار REST. |
-| `qor_getCrossVMMessage`       | gRPC ‏`qorechain.crossvm.v1.Query/Message` على عقدة تشغّلها؛ لا يوجد مسار REST. |
-| `qor_getReputationScore`      | لا يوجد مسار استعلام عام (تتيح وحدة السمعة `Params` فقط عبر gRPC). |
+| `qor_getHybridSignatureMode`  | `GET /qorechain/pqc/v1/params` (`hybrid_signature_mode`). |
+| `qor_getAIStats`              | `GET /qorechain/ai/v1/stats`. |
+| `qor_getCrossVMMessage`       | `GET /qorechain/crossvm/v1/message/{id}`. |
+| `qor_getReputationScore`      | `GET /qorechain/reputation/v1/validator/{address}`. |
 | `qor_getLayerInfo`            | `GET /qorechain/multilayer/v1/layers/{layer_id}` و`anchor/{layer_id}`. راجع [وحدة Multilayer](/api-reference/rest-grpc-endpoints#multilayer-module). |
 | `qor_getBridgeStatus`         | `GET /qorechain/bridge/v1/chains/{chain_id}`. راجع [وحدة Bridge](/api-reference/rest-grpc-endpoints#bridge-module). الجسر ليس حيًّا بعد. |
 | `qor_getRLAgentStatus`، `qor_getRLObservation`، `qor_getRLReward` | ابتداءً من v3.2.6 (على الشبكتين): `GET /qorechain/rlconsensus/v1/agent` و`/observation` و`/reward` (وكذلك `/params` و`/policy` و`/applied_params` و`/last_action`)؛ راجع [وحدة RL Consensus](/api-reference/rest-grpc-endpoints#rlconsensus-module). ردّت هذه المسارات بالرمز `200` على مضيف الشبكة الرئيسية العام في 4 نوفمبر 2026؛ وعلى عقدة أقدم من v3.2.6 تردّ بالرمز `501`، وتكون خدمة gRPC ‏`qorechain.rlconsensus.v1.Query` ‏(`AgentStatus` و`Observation` و`Reward`) هي الطريقة لقراءتها. |
 | `qor_getPoolClassification`   | لا يوجد مسار استعلام عام. |
 | `qor_getBurnStats`            | `GET /qorechain/burn/v1/stats`. راجع [وحدة Burn](/api-reference/rest-grpc-endpoints#burn-module). |
-| `qor_getXQOREPosition`        | لا شيء. xQORE غير مُفعَّل (راجع [الرهن عبر xQORE](/user-guide/xqore-staking)). |
+| `qor_getXQOREPosition`        | `GET /qorechain/xqore/v1/position/{address}`. لا توجد معاملة قفل، لذا لا تعثر على أي مركز (راجع [الرهن عبر xQORE](/user-guide/xqore-staking)). |
 | `qor_getInflationRate`        | `GET /qorechain/inflation/v1/params` و`/epoch_info` (نمط الإصدار، والكمية لكل حقبة، والسقف، والتقدّم؛ متاحان منذ v3.2.2). راجع [وحدة Inflation](/api-reference/rest-grpc-endpoints#inflation-module). |
 | `qor_getTokenomicsOverview`   | اجمع بين `GET /qorechain/burn/v1/stats` و`GET /qorechain/inflation/v1/epoch_info` و`GET /cosmos/bank/v1beta1/supply`. |
 | `qor_getRollupStatus`، `qor_listRollups`، `qor_getSettlementBatch`، `qor_getDABlobStatus` | `GET /qorechain/rdk/v1/rollup/{id}` و`/rollups` و`/batch/{id}/{index}` و`/latest_batch/{id}` و`/batches/{id}` و`/blob/{id}/{index}` (متاحة منذ v3.2.2؛ راجع [وحدة RDK](/api-reference/rest-grpc-endpoints#rdk-module))، أو `qorechaind query rdk`. |
 | `qor_suggestRollupProfile`    | لا توجد خدمة عامة؛ راجع [الملفات التعريفية الجاهزة](/rollups/preset-profiles). |
-| `qor_getBTCStakingPosition`   | لا شيء. وحدة إعادة الرهن بـ BTC لا تملك خدمة استعلام بعد. |
+| `qor_getBTCStakingPosition`   | `GET /qorechain/babylon/v1/positions/{address}` (قائمة فارغة: لا توجد أي معاملة إعادة رهن لـ BTC مفعَّلة). |
 | `qor_getAbstractAccount`      | `GET /qorechain/abstractaccount/v1/accounts/{address}`. الحسابات المجرَّدة معطَّلة على الشبكة الرئيسية ومفعَّلة على شبكة الاختبار (جرى التحقق في 27 أكتوبر 2026). |
 | `qor_getGasAbstractionConfig` | `GET /qorechain/gasabstraction/v1/config` (متاح منذ v3.2.2). راجع [وحدة Gas Abstraction](/api-reference/rest-grpc-endpoints#gas-abstraction-module). |
-| `qor_getFairBlockStatus`، `qor_getLaneConfiguration` | لا شيء. |
+| `qor_getFairBlockStatus`      | `GET /qorechain/fairblock/v1/config` (قيمة `enabled` هي `false`). |
+| `qor_getLaneConfiguration`    | لا شيء. |
 
 لمعرفة حالة حساب على مسار EVM (مفتاح PQC المسجَّل ونافذة التفويض وموافقة EIP-7702) استخدم `GET /qorechain/pqc/v1/account/{address}` و`GET /qorechain/pqc/v1/evm_window/{address}` و`GET /qorechain/pqc/v1/evm_delegation_consent/{address}`. مسار الحالة هو `account` بصيغة **المفرد**؛ أما `/accounts/` بصيغة الجمع فغير متاح ويردّ بالرمز `501`.
 
@@ -70,11 +71,11 @@ curl -s -X POST https://evm.qore.host \
 
 ## رموز الأخطاء
 
-تتبع الأخطاء رموز JSON-RPC 2.0 القياسية. أما اليوم فتفشل استدعاءات أي طريقة `qor_` مخطَّط لها بالرمز `-32601`، وعلى نقطة نهاية الشبكة الرئيسية كذلك `qor_getKEMKey`.
+تتبع الأخطاء رموز JSON-RPC 2.0 القياسية. وعلى نقطة نهاية الشبكة الرئيسية العامة تفشل كل طريقة `qor_`، بما فيها `qor_getKEMKey`، بالرمز `-32601`.
 
 | الرمز   | الرسالة          | الوصف                           |
 | ------ | ---------------- | ------------------------------------- |
 | -32600 | Invalid Request  | طلب JSON-RPC مشوَّه            |
-| -32601 | Method not found | الطريقة غير موجودة، أو أن العقدة لا تقدّم مساحة الأسماء `qor_` (كل طريقة مخطَّطة اليوم؛ وكذلك `qor_getKEMKey` حيث لا تكون `qor` مفعَّلة) |
+| -32601 | Method not found | الطريقة غير موجودة، أو أن العقدة لا تقدّم مساحة الأسماء `qor_` (كل طريقة `qor_` على نقطة نهاية الشبكة الرئيسية العامة) |
 | -32602 | Invalid params   | معاملات مفقودة أو غير صالحة         |
 | -32603 | Internal error   | خطأ في المعالجة من جانب الخادم          |

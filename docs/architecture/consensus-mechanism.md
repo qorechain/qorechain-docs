@@ -7,10 +7,12 @@ sidebar_position: 1
 
 # Consensus Mechanism
 
-QoreChain implements **Triple-Pool Composite Proof-of-Stake (CPoS)**, a consensus mechanism that classifies validators into three specialized pools and uses reputation-weighted selection to balance security, decentralization, and performance. CPoS is implemented in the `x/qca` module and operates on top of the **QoreChain Consensus Engine**.
+The `x/qca` module defines **Triple-Pool Composite Proof-of-Stake (CPoS)**, a design that classifies validators into three specialized pools and uses reputation-weighted selection to balance security, decentralization, and performance, on top of the **QoreChain Consensus Engine**. Block production today uses standard stake-weighted proof of stake.
 
-:::note Current status (mainnet checked 23 October 2026 on v3.2.4; mainnet has run v3.2.9 since 26 November 2026 and the testnet has run v3.2.10 since 24 November 2026, after v3.2.9 from 20 November)
-The Triple-Pool CPoS logic described on this page — pool classification, pool-weighted proposer selection, the reward bonding curve, progressive slashing and QDRW tallying — is implemented in the `x/qca` module and its parameters are on chain, but **it is not yet wired into block production, rewards, slashing or the governance tally**. Today the proposer rotation is the standard stake-weighted validator rotation, slashing follows the standard `x/slashing` parameters (downtime window 10,000 blocks, jailed below 5 % signed, 1 % downtime and 5 % double-sign slash, 10-minute jail) and proposals are tallied on bonded stake (quorum 33.4 %, threshold 50 %, veto 33.4 %). The design below describes where the module is heading. No release up to v3.2.7 on mainnet changes this, and the testnet's staking, slashing and governance parameters match mainnet's (checked 27 October 2026, apart from shorter governance voting periods); the rules that **are** enforced today are listed in [Validator admission and staking rules in force](#admission).
+**Block signing:** mainnet validators sign with Ed25519 only, which is not post-quantum. On the testnet, from block 11,572,700 (9 December 2026), each validator signature must carry an ML-DSA-65 signature beside Ed25519.
+
+:::note Current status (mainnet checked 23 October 2026 on v3.2.4; mainnet has run v3.2.10 since 9 December 2026 and the testnet has run v3.3.0 since 8 December 2026)
+The Triple-Pool CPoS logic described on this page — pool classification, pool-weighted proposer selection, the reward bonding curve, progressive slashing and QDRW tallying — is implemented in the `x/qca` module and its parameters are on chain, but **it is not yet wired into block production, rewards, slashing or the governance tally**. Today the proposer rotation is the standard stake-weighted validator rotation, slashing follows the standard `x/slashing` parameters (downtime window 10,000 blocks, jailed below 5 % signed, 1 % downtime and 5 % double-sign slash, 10-minute jail) and proposals are tallied on bonded stake (quorum 33.4 %, threshold 50 %, veto 33.4 %). The design below describes where the module is heading. No release up to v3.2.10 on mainnet changes this, and the testnet's staking, slashing and governance parameters match mainnet's (checked 27 October 2026, apart from shorter governance voting periods); the rules that **are** enforced today are listed in [Validator admission and staking rules in force](#admission).
 :::
 
 The reinforcement-learning optimization layer designed to tune consensus parameters at runtime is branded **PRISM** (Policy-driven Reinforcement-learning for Intelligent State Machines). See the [PRISM Consensus Engine](/architecture/prism-consensus-engine) for details.
@@ -80,7 +82,7 @@ Block proposer selection follows a two-stage deterministic process.
 A deterministic random value selects which pool proposes the next block:
 
 ```
-seed = SHA256(lastBlockHash || height || "pool")
+seed = SHAKE256(lastBlockHash || height || "pool")
 randVal = uint64(seed[:8]) / MaxUint64    // uniform in [0, 1)
 ```
 
@@ -196,8 +198,8 @@ A validator with 2 prior infractions (one at 50,000 blocks ago, one at 150,000 b
    * Infraction 1: `0.5^(50000 / 100000) = 0.5^0.5 = 0.707`
    * Infraction 2: `0.5^(150000 / 100000) = 0.5^1.5 = 0.354`
    * `effective_count = 0.707 + 0.354 = 1.061`
-2. **Escalation**: `1.5^1.061 = 1.516`
-3. **Penalty**: `0.01 * 1.516 * 2.0 = 0.0303` (3.03%)
+2. **Escalation**: `1.5^1.061 = 1.537`
+3. **Penalty**: `0.01 * 1.537 * 2.0 = 0.0307` (3.07%)
 
 Compare this to a first-time offender: `0.01 * 1.5^0 * 2.0 = 0.02` (2.0%).
 
@@ -205,7 +207,7 @@ Compare this to a first-time offender: `0.01 * 1.5^0 * 2.0 = 0.02` (2.0%).
 
 ## QDRW Governance
 
-QoreChain governance uses **Quadratic Delegation with Reputation Weighting (QDRW)** to prevent plutocratic capture while rewarding long-term network participants.
+QoreChain governance uses **Quadratic Delegation with Reputation Weighting (QDRW)** designed to reduce the weight of large stakes while rewarding long-term network participants.
 
 ### Voting Power Formula
 
@@ -230,17 +232,17 @@ ReputationMultiplier(r) = 0.5 + 1.5 * sigmoid(6 * (r - 0.5))
 
 | Reputation Score | Multiplier |
 | ---------------- | ---------- |
-| 0.0              | 0.50       |
-| 0.1              | 0.52       |
-| 0.2              | 0.58       |
-| 0.3              | 0.71       |
-| 0.4              | 0.93       |
+| 0.0              | 0.57       |
+| 0.1              | 0.62       |
+| 0.2              | 0.71       |
+| 0.3              | 0.85       |
+| 0.4              | 1.03       |
 | 0.5              | 1.25       |
-| 0.6              | 1.57       |
-| 0.7              | 1.79       |
-| 0.8              | 1.92       |
-| 0.9              | 1.98       |
-| 1.0              | 2.00       |
+| 0.6              | 1.47       |
+| 0.7              | 1.65       |
+| 0.8              | 1.79       |
+| 0.9              | 1.88       |
+| 1.0              | 1.93       |
 
 ### Quadratic Scaling
 

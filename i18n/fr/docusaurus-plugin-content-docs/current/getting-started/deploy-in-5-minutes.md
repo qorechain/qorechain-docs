@@ -55,7 +55,7 @@ Si ce compte n'a pas encore de clé post-quantique, QoreX l'enregistre pour vous
 
 Le plafond de dépense compte la valeur de chaque transaction **plus ses frais maximaux** (limite de gas multipliée par le plafond de frais), et pas seulement ce qu'elle transfère. Un déploiement de contrat ne déplace aucun QOR mais compte tout de même ses frais maximaux : un déploiement à 3,000,000 de gas envoyé par Hardhat compte environ 0,64 QOR.
 
-Pour une session de déploiement, les valeurs par défaut sont trop petites. Un choix raisonnable est 3,000 blocs (environ une heure sur le testnet), 20 transactions et un plafond de 10 QOR. Gardez-les aussi petites que votre session le permet, et fermez la fenêtre quand vous avez terminé.
+Pour une session de déploiement, les valeurs par défaut sont trop petites. Un choix raisonnable est 3,000 blocs (environ 75 minutes sur le testnet), 20 transactions et un plafond de 10 QOR. Gardez-les aussi petites que votre session le permet, et fermez la fenêtre quand vous avez terminé.
 
 :::caution Ouvrez d'abord la fenêtre
 L'ouverture d'une fenêtre fait avancer le nonce du compte. Ouvrez-la **avant** de déployer : une transaction signée plus tôt est refusée avec « nonce too low ».

@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## ذات صلة
 
 - تراخيص ميزات الجسر والمدقق تدعم القدرات الموصوفة في [معمارية الجسر](/architecture/bridge-architecture).
-- تُشترى تراخيص العقد الخفيفة من **لوحة التحكم (Tools ← Light Node)**؛ وتأتي منح المدققين عبر Validator Program (Tools ← Validator Application).
+- تُشترى تراخيص العقد الخفيفة من **لوحة التحكم (Nodes & Validators ← Light Node)**؛ وتأتي منح المدققين عبر Validator Program (Nodes & Validators ← Validator Application).
 - تحصل العقد الخفيفة على ترخيص أثناء [التسجيل والترخيص](/light-node/registration-and-licensing).
 - اشترِ التراخيص وأدِرها من [مركز الأدوات](/dashboard/tools-hub).

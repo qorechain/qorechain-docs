@@ -11,7 +11,7 @@ sidebar_position: 1
 
 Bir düğümü çalıştırmak ve senkronize etmek lisans gerektirmez. Ödül payına katılmak ayrı bir adımdır: bir `lightnode_operator` lisansı, bağlı doğrulayıcılara delege edilmiş stake ve bir zincir üzeri kayıt gerekir ([Nasıl erişilir](#how-to-access) bölümüne bakın).
 
-Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ, 18 Kasım'dan itibaren çalışan `v3.2.8`'in ardından 26 Kasım 2026'dan beri zincir `v3.2.9` çalıştırır; test ağı, 12 Kasım'dan itibaren `v3.2.8` ve 20 Kasım'dan itibaren `v3.2.9`'un ardından 24 Kasım 2026'dan beri `v3.2.10` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalışır, orada heartbeat 0 kodu döndürür ve ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
+Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ 9 Aralık 2026'dan beri zincir `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü ve sonraki sürümlerde veya ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
 
 ## Yenilikler {#innovations}
 
@@ -74,7 +74,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 | | Ana ağ | Test ağı |
 | --- | --- | --- |
-| Zincir | `qorechain-vladi` (zincir `v3.2.9`) | `qorechain-diana` (zincir `v3.2.10`) |
+| Zincir | `qorechain-vladi` (zincir `v3.2.10`) | `qorechain-diana` (zincir `v3.3.0`) |
 | Düğüm için RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | Sorgular için REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Hafif düğüm sürümü | 3.1.14 | 3.1.14 |
@@ -85,7 +85,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 - Kurtarma kelimelerini elinizde tuttuğunuz bir hesap (kendi kelimeleriniz, Keplr veya bir `qorechaind` anahtarı), tercihen düğüme ayrılmış. Saklamalı (custodial) bir Dashboard cüzdanı, seed'ini dışa aktarmadığınız sürece bir düğüm çalıştıramaz.
 - O adreste etkin bir `lightnode_operator` lisansı (aşağıya bakın).
 - O adresten **bağlı** doğrulayıcılara toplam olarak delege edilmiş en az **1.000 QOR**.
-- **1 QOR** kayıt ücreti ve işlem ücretleri için hesapta QOR. Bir kalp atışı gaz başına 0,25 uqor'a mal olur. 3.1.13'ten itibaren düğüm her kalp atışının gaz sınırını bir önceki kalp atışının kullandığı gaz artı %25 olarak belirler; böylece bir kalp atışı yaklaşık 0,054 QOR tutar (test ağında ölçüldü: sınır 216.000, kullanılan 165.774, ücret 54.000 uqor). Bir kalp atışı her 1.000 blokta bir gerekir; bu, ana ağda günde yaklaşık 25 ila 27 kalp atışı demektir, dolayısıyla ücretler günde yaklaşık 1,4 QOR, ayda kabaca 40 QOR tutar. 3.1.12 ve öncesi tam 300.000 gaz tavanını kullanır ve kalp atışı başına 0,075 QOR öder, yani günde yaklaşık 1,9 ila 2 QOR. Düğüm, hesabın harcanabilir bakiyesi 3 günden az kalp atışını karşılıyorsa günlüğüne bir uyarı yazar. Bunlar için operatör hesabında, 1.000 QOR'luk stake'in üzerinde harcanabilir QOR tutun: QOR'u biten bir düğüm kalp atışı göndermeyi bırakır, inaktif hale gelir ve çalışma süresi kaybeder.
+- **1 QOR** kayıt ücreti ve işlem ücretleri için hesapta QOR. Bir kalp atışı gaz başına 0,25 uqor'a mal olur. 3.1.13'ten itibaren düğüm her kalp atışının gaz sınırını bir önceki kalp atışının kullandığı gaz artı %25 olarak belirler; böylece bir kalp atışı yaklaşık 0,054 QOR tutar (test ağında ölçüldü: sınır 216.000, kullanılan 165.774, ücret 54.000 uqor). Bir kalp atışı her 1.000 blokta bir gerekir; bu, ana ağda günde yaklaşık 18 kalp atışı demektir (blok süresi yaklaşık 4,8 sn, 11 Aralık 2026'da ölçüldü), dolayısıyla ücretler günde yaklaşık 1 QOR, ayda kabaca 30 QOR tutar. 3.1.12 ve öncesi tam 300.000 gaz tavanını kullanır ve kalp atışı başına 0,075 QOR öder, yani günde yaklaşık 1,35 QOR. Düğüm, hesabın harcanabilir bakiyesi 3 günden az kalp atışını karşılıyorsa günlüğüne bir uyarı yazar. Bunlar için operatör hesabında, 1.000 QOR'luk stake'in üzerinde harcanabilir QOR tutun: QOR'u biten bir düğüm kalp atışı göndermeyi bırakır, inaktif hale gelir ve çalışma süresi kaybeder.
 - Açık kalan bir bilgisayar: ödeme almak için düğümün her 1.000 blokta bir kalp atışı göndermesi ve en az %80 çalışma süresini koruması gerekir.
 
 **Lisans edinme.** Dashboard'da **Nodes & Validators** sayfasını açın (kenar çubuğunda eskiden **Tools** olarak adlandırılan giriş; sayfa hâlâ `/tools` adresindedir), **Light Node** sekmesini seçin ve üst bilgiden ağı seçin. Dashboard oturum açmayı gerektirir.
@@ -98,7 +98,7 @@ Bir lisansı doğrudan da kontrol edebilirsiniz: `GET /qorechain/license/v1/chec
 ### Ödül programının durumu {#reward-program-status}
 
 :::note Kayıt açık
-Kayıt ana ağda (`qorechain-vladi`, zincir v3.2.9) ve test ağında (`qorechain-diana`, zincir v3.2.10) açıktır. 4 Kasım 2026'da ana ağda yedi `lightnode_operator` lisansı verilmişti, ana ağda bir ve test ağında iki hafif düğüm kayıtlıydı (`GET /qorechain/lightnode/v1/stats` içinde `total_registered`: `1` ve `2`). Ödül muhasebesi, v3.2.0 yükseltmesinden beri her iki ağda canlıdır. Çalışma süresi **düğümünüzün kaydedildiği bloktan itibaren** sayılır; bu nedenle öncesinde bir düğüm çalıştırmak kredi kazandırmaz. Zincir v3.2.4'ten beri düğüm başına sınır da düğümün kendi kaydıyla başlar: kayıttan sonraki ilk uzlaşma yalnızca o andan bu yana biriken tutarı kredilendirir.
+Kayıt ana ağda (`qorechain-vladi`, zincir v3.2.10) ve test ağında (`qorechain-diana`, zincir v3.3.0) açıktır. 4 Kasım 2026'da ana ağda yedi `lightnode_operator` lisansı verilmişti, ana ağda bir ve test ağında iki hafif düğüm kayıtlıydı (`GET /qorechain/lightnode/v1/stats` içinde `total_registered`: `1` ve `2`). 11 Aralık 2026'da her iki ağda da dört hafif düğüm kayıtlıydı. Ödül muhasebesi, v3.2.0 yükseltmesinden beri her iki ağda canlıdır. Çalışma süresi **düğümünüzün kaydedildiği bloktan itibaren** sayılır; bu nedenle öncesinde bir düğüm çalıştırmak kredi kazandırmaz. Zincir v3.2.4'ten beri düğüm başına sınır da düğümün kendi kaydıyla başlar: kayıttan sonraki ilk uzlaşma yalnızca o andan bu yana biriken tutarı kredilendirir.
 
 Sürüm manifesti (`https://download.qore.host/<net>/lightnode/latest.json`) resmi sinyali `registration.open` alanında taşır. Canlı durum için `https://api.qore.host` (ana ağ) veya `https://api-testnet.qore.host` (test ağı) üzerinde `GET /qorechain/license/v1/holders/lightnode_operator` ve `GET /qorechain/lightnode/v1/stats` adreslerini sorgulayın.
 :::

@@ -9,7 +9,7 @@ sidebar_position: 23
 
 QoreChain MCP sunucusu, yapay zeka ajanlarına ve geliştirici araçlarına [Model Context Protocol](https://modelcontextprotocol.io) üzerinden QoreChain'e okuma erişimi sağlar: bloklar, işlemler, hesaplar, doğrulayıcılar, staking katmanları, hibrit secp256k1 artı ML-DSA-87 (FIPS 204) imzasının durumu, EVM sözleşme okumaları, simülasyon ve ücret tahminleri ve hesap sahibinin kendi cüzdanında imzaladığı imzasız transferler. MCP destekli bir istemciyi veya ajanı QoreChain'e bağlayan geliştiriciler ve zincire kararlı çıktıyla, betiklenebilir, salt okunur bir görünüm isteyen ekipler içindir.
 
-Sunucu asla imzalamaz, asla anahtar tutmaz ve asla bir işlemi yayınlamaz. Makinenizde stdio üzerinden ya da sizin veya QoreChain'in barındırdığı bir Streamable HTTP sunucusu olarak çalışır. Sürüm **0.1.0**, 27 Ekim 2026'da yayınlandı, Apache-2.0. Komut satırı ikizi [`qore`](/developer-tools/qore-cli), aynı araçları bir terminalden çalıştırır.
+Sunucu asla imzalamaz, asla anahtar tutmaz ve asla bir işlemi yayınlamaz. Makinenizde stdio üzerinden ya da sizin veya QoreChain'in barındırdığı bir Streamable HTTP sunucusu olarak çalışır. Sürüm **0.1.1**, 15 Kasım 2026'da yayınlandı (0.1.0 27 Ekim 2026'da), Apache-2.0. Komut satırı ikizi [`qore`](/developer-tools/qore-cli), aynı araçları bir terminalden çalıştırır.
 
 ## Yenilikler {#innovations}
 
@@ -245,9 +245,9 @@ Maliyet: sunucu ücretsizdir. Okumalar hiçbir şeye mal olmaz. `prepare_transfe
 
 | Kayıt defteri | Paket | Sürüm | Çalıştırma | Notlar |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.0 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio ve Streamable HTTP. Node.js 20 veya üzeri |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.0 | `pip install qorechain-mcp` veya `uvx qorechain-mcp` | Yalnızca stdio. Python 3.10 veya üzeri |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | `qore` komutu. Bkz. [QoreChain CLI](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio ve Streamable HTTP. Node.js 20 veya üzeri |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` veya `uvx qorechain-mcp` | Yalnızca stdio. Python 3.10 veya üzeri |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | `qore` komutu. Bkz. [QoreChain CLI](/developer-tools/qore-cli) |
 
 Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (genel, Apache-2.0, 27 Ekim 2026'da kontrol edildi). Depo; sunucuyu, CLI'ı, Python paketini, araç başvurusunu, kendi sunucunuzu barındırma notlarını, örnek istemci yapılandırmalarını ve üç ajan beceri dosyasını içerir. Yayınlanmış bir kapsayıcı imajı yoktur; `npx` veya `pip` kullanın.
 

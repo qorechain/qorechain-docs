@@ -24,7 +24,7 @@ sidebar_position: 13
 
 ### SDKs {#sdks}
 
-**기능.** 모든 QoreChain 라이브러리를 제품별로 묶어 나열합니다. 2026년 10월 30일자 매니페스트에는 TypeScript, Python, Go, Rust, Java, Kotlin, Swift, Solidity에 걸쳐 60개의 패키지가 있습니다. 59개는 안정 버전이고 1개는 지원 중단되었으며, **Not published yet**로 표시된 패키지는 없습니다(여기에 해당했던 npm용 QoreSeal은 0.1.0으로 공개되었습니다). 표시되는 순서대로 제품은 다음과 같습니다: QoreChain SDK(코어, React 훅, EVM, SVM, dApp 스타터, Python·Rust·Go·Java 포트, 해당 매니페스트에서는 모두 0.12.0이며 SDK는 2026년 11월 11일부터 0.13.0입니다), QoreSign(Python용 QoreSign 포함), QoreSeal(ML-KEM-1024로 계정에 암호화, 테스트넷; [QoreSeal](/developer-tools/qoreseal) 참고, TypeScript, Rust, Go, Python, Swift, Kotlin, Android), Asset Kit([Asset Kit](/developer-tools/asset-kit)), PQ 라이트 클라이언트, 커스터디 키트, QoreScan, RDK(롤업 개발 키트, 그 명령줄 도구, 롤업 스타터, Python·Rust·Go·Java 포트), PQC 라이브러리, 지갑 어댑터, 체인 브리지, Handles, QoreX 통합, 그리고 MCP와 `qore` CLI.
+**기능.** 모든 QoreChain 라이브러리를 제품별로 묶어 나열합니다. 2026년 10월 30일자 매니페스트에는 TypeScript, Python, Go, Rust, Java, Kotlin, Swift, Solidity에 걸쳐 60개의 패키지가 있습니다. 59개는 안정 버전이고 1개는 지원 중단되었으며, **Not published yet**로 표시된 패키지는 없습니다(여기에 해당했던 npm용 QoreSeal은 0.1.0으로 공개되었습니다). 표시되는 순서대로 제품은 다음과 같습니다: QoreChain SDK(코어, React 훅, EVM, SVM, dApp 스타터, Python·Rust·Go·Java 포트, 해당 매니페스트에서는 모두 0.12.0이며 SDK는 npm과 PyPI에서 0.15.0입니다. 2026년 12월 11일 확인), QoreSign(Python용 QoreSign 포함), QoreSeal(ML-KEM-1024로 계정에 암호화, 테스트넷; [QoreSeal](/developer-tools/qoreseal) 참고, TypeScript, Rust, Go, Python, Swift, Kotlin, Android), Asset Kit([Asset Kit](/developer-tools/asset-kit)), PQ 라이트 클라이언트, 커스터디 키트, QoreScan, RDK(롤업 개발 키트, 그 명령줄 도구, 롤업 스타터, Python·Rust·Go·Java 포트), PQC 라이브러리, 지갑 어댑터, 체인 브리지, Handles, QoreX 통합, 그리고 MCP와 `qore` CLI.
 
 **작동 방식.** 각 제품은 카드입니다. 제품이 여러 언어로 제공되면 언어 선택기(알약 모양)로 표시되는 패키지를 전환합니다. 각 패키지는 다음을 보여줍니다:
 
@@ -153,7 +153,7 @@ sidebar_position: 13
 
 **기능.** QoreChain MCP 서버(MCP 클라이언트가 QoreChain 체인 데이터를 읽고 개발자 도구를 사용할 수 있게 해 주는 Model Context Protocol 서버)의 상태와 MCP 클라이언트에서의 설정 방법을 보여줍니다.
 
-**작동 방식.** 탭을 열면 페이지가 패키지 레지스트리에 실시간으로 질의하여 현재 버전과 함께 상태(**Published**)를 보여줍니다(`@qorechain/mcp`, 작성 시점에는 0.1.0이며 PyPI에도 `qorechain-mcp`로 게시되어 있습니다). 이어서 MCP 클라이언트용 설정을 복사 가능한 블록으로 보여줍니다:
+**작동 방식.** 탭을 열면 페이지가 패키지 레지스트리에 실시간으로 질의하여 현재 버전과 함께 상태(**Published**)를 보여줍니다(`@qorechain/mcp`, 작성 시점에는 0.1.1이며 PyPI에도 `qorechain-mcp`로 게시되어 있습니다). 이어서 MCP 클라이언트용 설정을 복사 가능한 블록으로 보여줍니다:
 
 - **로컬(stdio), 기본 옵션.** `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }`를 MCP 클라이언트의 서버 구성에 추가합니다. 키가 필요 없습니다.
 - **자체 호스팅(Streamable HTTP).** `qorechain-mcp serve --port 8787`을 실행하고 클라이언트가 `http://localhost:8787/mcp`를 가리키게 합니다.
@@ -187,7 +187,7 @@ sidebar_position: 13
 | 서명 라이브러리 | npm `@qorechain/qoresign`(`inspectTransaction`은 0.1.1부터), PyPI Python용 QoreSign, 소스 `github.com/qorechain/qoresign`, [QoreSign](/qoresign/overview) 참고 | 해당 없음 |
 | 테스트 지갑 패키지 | npm `@qorechain/qorex-wallet-mock`, 소스 `github.com/qorechain/qorex-integrations` | 테스트넷 |
 | 패키지 색인 | [개발자 패키지](/developer-tools/overview) | 해당 없음 |
-| MCP 서버 | npm `@qorechain/mcp` 0.1.0과 `@qorechain/qore-cli` 0.1.0, PyPI `qorechain-mcp` 0.1.0, 가이드: [QoreChain MCP 서버](/developer-tools/mcp) | 기본값 테스트넷 |
+| MCP 서버 | npm `@qorechain/mcp` 0.1.1과 `@qorechain/qore-cli` 0.1.1, PyPI `qorechain-mcp` 0.1.1, 가이드: [QoreChain MCP 서버](/developer-tools/mcp) | 기본값 테스트넷 |
 
 패키지 버전은 바뀝니다. 현재 버전은 **SDKs** 탭이나 각 레지스트리에서 확인하세요.
 

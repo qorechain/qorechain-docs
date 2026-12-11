@@ -36,8 +36,8 @@ refused.
 
 The ML-DSA-87 public key must be registered for the account with
 `MsgRegisterPQCKeyV2` before hybrid transactions verify (see
-[Registration](#registration)). A transaction may instead embed the public key
-in the extension (field 3) to register it on first use.
+[Registration](#registration)). Embedding the public key in the extension
+(field 3) does not register it. The chain does not register a key on first use.
 
 ## The extension {#extension}
 
@@ -70,9 +70,10 @@ v2 = "qorechain-pqc-hybrid-v2" || BE64(len(chain_id)) || chain_id || v1
 A network verifies exactly one form at a given height. Both public networks
 verify `v2` since their `v3.1.98` / `v3.2.0` upgrades (mainnet: `v3.2.0` at
 height 2,981,742); any other network verifies `v2` from genesis. `v1` is only
-needed to reproduce signatures made before those heights. A client can ask a
-node which form it verifies by reading
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}`.
+needed to reproduce signatures made before those heights. A client reads the
+`pqc-sign-bytes-v2` protocol feature at `/qorechain/pqc/v1/protocol_features`
+first. Only when that route cannot be read does it fall back to
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` for `v3.2.0` and `v3.1.98`.
 
 The ML-DSA-87 signature is `ML-DSA.Sign(sk, signBytes, ctx = "")`. The network
 accepts both the deterministic and the hedged variant; QoreSign signs

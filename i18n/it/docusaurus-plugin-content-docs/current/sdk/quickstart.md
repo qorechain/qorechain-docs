@@ -112,7 +112,7 @@ esplicita: non esiste alcuna registrazione automatica alla prima transazione. Un
 transazione firmata solo in modo classico viene rifiutata dalle reti live, quindi
 dai al client delle transazioni la coppia di chiavi ML-DSA-87 dell'account e
 firmerà ogni transazione in modo ibrido. I due passaggi seguenti richiedono
-**SDK 0.9.0 o successivo** (la 0.14.0 è quella attuale) e un account con fondi:
+**SDK 0.9.0 o successivo** (la 0.15.0 è quella attuale) e un account con fondi:
 
 ```bash
 npm i @qorechain/sdk
@@ -128,7 +128,8 @@ circa 600.000. `ensurePqcRegistered` legge prima lo stato della chiave via REST
 stata prelevata**). La registrazione è l'unica transazione firmata in modo classico
 che la chain accetta da un account senza chiave, quindi il client ibrido la invia
 da sé in modo classico. Una volta che la rete ha applicato la v3.2.3 (lo hanno
-fatto entrambe le reti), l'helper allega anche la prova di possesso opzionale. La
+fatto entrambe le reti), l'helper allega anche la prova di possesso (opzionale sulla mainnet; la testnet
+rifiuta una prima registrazione che ne sia priva). La
 chain rifiuta chiavi deboli, degeneri o riutilizzate; una chiave ottenuta da
 `derivePqcCanonical` va bene.
 

@@ -201,7 +201,7 @@ Référence de l'API : dans un clone du dépôt, exécutez `pnpm -C packages/ts 
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Sign-bytes vérifiés | v2 | v2 |
 
-- **Voie native :** le réseau exige par défaut la signature ML-DSA-87. Exemptés : l'enregistrement de la clé ML-DSA-87 d'un compte, et un unjail par un compte sans clé. Le compte doit avoir sa clé enregistrée (`MsgRegisterPQCKeyV2`) avant que les transactions hybrides ne soient vérifiées ; les portefeuilles QoreChain l'enregistrent à la création du compte.
+- **Voie native :** le réseau exige par défaut la signature ML-DSA-87. Exemptés : l'enregistrement de la clé ML-DSA-87 d'un compte, et un unjail par un compte sans clé. Le compte doit avoir sa clé enregistrée (`MsgRegisterPQCKeyV2`) avant que les transactions hybrides ne soient vérifiées ; les portefeuilles QoreChain l'enregistrent avec la première transaction du compte.
 - **Voie EVM :** un compte doté d'une clé ML-DSA-87 enregistrée ouvre une fenêtre d'autorisation bornée (hauteur d'expiration, nombre maximal de transactions, valeur maximale, contrats autorisés facultatifs) avec une transaction de la voie native signée en hybride. Hors d'une fenêtre active, le réseau refuse les transactions EVM du compte. Les lectures et l'estimation du gas ne nécessitent aucune fenêtre.
 - **Frais :** dénomination `uqor` (6 décimales), prix minimal du gas de 0,1 uqor par gas.
 - **Valeurs d'enregistrement Keplr :** préfixe bech32 `qor`, coin type `118`.

@@ -141,10 +141,10 @@ Filtern Sie nach Ereignistyp, um nur Ereignisse eines bestimmten Moduls zu erhal
 
 ## Referenz der Modul-Ereignisse
 
-Ereignisse werden als Standard-Ereignisse der Consensus Engine ausgegeben. Abonnieren Sie mit einer `tm.event='Tx'`-Query, die nach Ereignistyp und Attribut gefiltert ist (zum Beispiel `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Ereignisse auf Blockebene (also solche, die von der End-of-Block-Logik ausgegeben werden, wie die PRISM-Ereignisse unten) werden mit `tm.event='NewBlock'` geliefert, nicht mit `Tx`. Die unten genannten Namen und Attribute sind die der Chain-Version v3.2.6 (Mainnet seit dem 4. November 2026, Testnet seit dem 27. Oktober 2026); v3.2.7 (Testnet seit dem 6. November 2026, Mainnet seit dem 12. November 2026) ergänzt das Ereignis `pqc_evm_window_used`; das Mainnet läuft seit dem 26. November 2026 mit v3.2.9, nach v3.2.8 ab dem 18. November; in v3.2.4 hinzugekommene Ereignisse sind markiert. v3.2.6 hat ein Ereignis hinzugefügt, `rl_action_proposed`, aufgeführt bei den PRISM-Ereignissen.
+Ereignisse werden als Standard-Ereignisse der Consensus Engine ausgegeben. Abonnieren Sie mit einer `tm.event='Tx'`-Query, die nach Ereignistyp und Attribut gefiltert ist (zum Beispiel `tm.event='Tx' AND bridge_deposit.chain EXISTS`). Ereignisse auf Blockebene (also solche, die von der End-of-Block-Logik ausgegeben werden, wie die PRISM-Ereignisse unten) werden mit `tm.event='NewBlock'` geliefert, nicht mit `Tx`. Die unten genannten Namen und Attribute sind die der Chain-Version v3.2.6 (Mainnet seit dem 4. November 2026, Testnet seit dem 27. Oktober 2026); v3.2.7 (Testnet seit dem 6. November 2026, Mainnet seit dem 12. November 2026) ergänzt das Ereignis `pqc_evm_window_used`; das Mainnet läuft seit dem 9. Dezember 2026 mit v3.2.10, nach v3.2.9 ab dem 26. November und v3.2.8 ab dem 18. November; in v3.2.4 hinzugekommene Ereignisse sind markiert. v3.2.6 hat ein Ereignis hinzugefügt, `rl_action_proposed`, aufgeführt bei den PRISM-Ereignissen.
 
 :::note Welche Ereignisse Sie tatsächlich sehen werden
-Viele dieser Module sind in den öffentlichen Netzwerken inaktiv: Die Bridge ist nicht live, es sind noch keine Multilayer-Layer oder Rollups registriert, und xQORE ist nicht nutzbar. Ihre Ereignisse sind zwar definiert, werden aber erst ausgelöst, wenn es Aktivität gibt. Die PRISM-Beobachtungs- und Belohnungsereignisse (`rl_observation_collected`, `rl_reward_computed`) werden in beiden Netzwerken etwa alle 10 Blöcke ausgegeben; ab v3.2.6 gibt der Agent bei jedem Schritt, den er macht, außerdem `rl_action_proposed` aus (im Mainnet hatte der Agent Stand 4. November 2026 keinen Schritt gemacht).
+Viele dieser Module sind in den öffentlichen Netzwerken inaktiv: Die Bridge ist nicht live, das Mainnet hat keine Multilayer-Layer oder Rollups (das Testnet hat beides), und xQORE ist nicht nutzbar. Ihre Ereignisse sind zwar definiert, werden aber erst ausgelöst, wenn es Aktivität gibt. Die PRISM-Beobachtungs- und Belohnungsereignisse (`rl_observation_collected`, `rl_reward_computed`) werden in beiden Netzwerken etwa alle 10 Blöcke ausgegeben; ab v3.2.6 gibt der Agent bei jedem Schritt, den er macht, außerdem `rl_action_proposed` aus (im Mainnet hatte der Agent Stand 4. November 2026 keinen Schritt gemacht).
 :::
 
 ### PQC-Modul
@@ -180,7 +180,7 @@ PQC-Schlüssel werden explizit mit einer Registrierungstransaktion registriert; 
 | Ereignistyp        | Schlüsselattribute                                                          | Beschreibung                                           |
 | ------------------ | --------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender`         | Wird ausgegeben, wenn ein Cross-VM-Aufruf initiiert wird             |
-| `crossvm_response` | `message_id`, `status`                                                      | Wird ausgegeben, wenn ein Cross-VM-Aufruf abgeschlossen wird                |
+| `crossvm_response` | `message_id`, `status` und `error` bei einem fehlgeschlagenen Aufruf        | Wird ausgegeben, wenn ein Cross-VM-Aufruf abgeschlossen wird                |
 | `crossvm_timeout`  | `message_id`                                                                | Wird ausgegeben, wenn eine Cross-VM-Nachricht das Warteschlangen-Timeout überschreitet |
 
 ### Multilayer-Modul
@@ -328,6 +328,6 @@ ws.onmessage = (event) => {
 
 ## Hinweise
 
-- **Verbindungslimits**: Auf einem selbst betriebenen Node ist die standardmäßige maximale Anzahl an WebSocket-Verbindungen unbegrenzt (`max-open-connections = 0`). Legen Sie für Produktionsumgebungen ein Limit in `app.toml` fest. Die öffentlichen Endpunkte wenden eigene Limits an.
+- **Verbindungslimits**: Ein selbst betriebener Node begrenzt EVM-WebSocket-Verbindungen standardmäßig (`ws-max-connections` in `app.toml`, 1000; ein Wert von null oder ein fehlender Wert bedeutet ebenfalls 1000). Die öffentlichen Endpunkte wenden eigene Limits an.
 - **Ereignispuffer**: Der RPC-WebSocket puffert pro Subscription eine begrenzte Anzahl von Ereignissen (Standard sind 200 auf einem selbst gehosteten Node). Wenn der Client in Rückstand gerät, werden ältere Ereignisse verworfen.
 - **Wiederverbindung**: Clients sollten eine automatische Wiederverbindung mit exponentiellem Backoff implementieren, da WebSocket-Verbindungen bei Node-Neustarts oder -Upgrades unterbrochen werden können.

@@ -55,7 +55,7 @@ Si esta cuenta aún no tiene una clave post-cuántica, QoreX la registra por ti 
 
 El tope de gasto cuenta el valor de cada transacción **más su comisión máxima** (límite de gas por el tope de comisión), no solo lo que transfiere. Un despliegue de contrato no mueve QOR pero aun así cuenta su comisión máxima: un despliegue de 3.000.000 de gas enviado por Hardhat cuenta unos 0,64 QOR.
 
-Para una sesión de despliegue los valores por defecto se quedan cortos. Una elección razonable es 3.000 bloques (aproximadamente una hora en la testnet), 20 transacciones y un tope de 10 QOR. Mantenlos tan pequeños como permita tu sesión y cierra la ventana cuando termines.
+Para una sesión de despliegue los valores por defecto se quedan cortos. Una elección razonable es 3.000 bloques (aproximadamente 75 minutos en la testnet), 20 transacciones y un tope de 10 QOR. Mantenlos tan pequeños como permita tu sesión y cierra la ventana cuando termines.
 
 :::caution Abre la ventana primero
 Abrir una ventana avanza el nonce de la cuenta. Ábrela **antes** de desplegar: una transacción firmada antes se rechaza con "nonce too low".

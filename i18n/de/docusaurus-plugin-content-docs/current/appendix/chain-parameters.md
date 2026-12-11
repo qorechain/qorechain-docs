@@ -7,10 +7,10 @@ sidebar_position: 2
 
 # Chain-Parameter
 
-Konsolidierte Referenz der Modulparameter der QoreChain-Netzwerke, nach Modul gruppiert. Die Parameter können mit `qorechaind query <module> params` abgefragt werden, sofern das Modul eine Params-Abfrage besitzt (`pqc`, `amm`, `crossvm`, `lightnode`, `multilayer`, `reputation`, `rlconsensus`; `ai`, `qca`, `rdk`, `bridge`, `abstractaccount` und `gasabstraction` verwenden `config`), und über REST nur für die in der [REST- / gRPC-Referenz](/api-reference/rest-grpc-endpoints) aufgeführten Routen. Die Parameter von `x/inflation` werden im Mainnet seit v3.2.3 ebenfalls über REST bereitgestellt (`/qorechain/inflation/v1/params`). Im Mainnet ist REST für `ai`, `qca`, `fairblock` und `xqore` nicht verfügbar (diese Routen antworteten am 4. November 2026 mit 501). Seit v3.2.6 (Mainnet, 4. November 2026) werden die Parameter von `pqc`, `rlconsensus` und `reputation` in beiden Netzwerken über REST bereitgestellt, und die Parameter von `crossvm` und `rdk` werden seit v3.2.5 in beiden bereitgestellt.
+Konsolidierte Referenz der Modulparameter der QoreChain-Netzwerke, nach Modul gruppiert. Die Parameter können mit `qorechaind query <module> params` abgefragt werden, sofern das Modul eine Params-Abfrage besitzt (`pqc`, `amm`, `crossvm`, `lightnode`, `multilayer`, `reputation`, `rlconsensus`; `ai`, `qca`, `rdk`, `bridge`, `abstractaccount` und `gasabstraction` verwenden `config`), und über REST nur für die in der [REST- / gRPC-Referenz](/api-reference/rest-grpc-endpoints) aufgeführten Routen. Die Parameter von `x/inflation` werden im Mainnet seit v3.2.3 ebenfalls über REST bereitgestellt (`/qorechain/inflation/v1/params`). Am 11. Dezember 2026 antworteten die Konfigurationen von `ai` und `fairblock` sowie die `xqore`-Parameter in beiden Netzwerken über REST; die `qca`-Konfiguration wird nicht über REST bereitgestellt (501). Seit v3.2.6 (Mainnet, 4. November 2026) werden die Parameter von `pqc`, `rlconsensus` und `reputation` in beiden Netzwerken über REST bereitgestellt, und die Parameter von `crossvm` und `rdk` werden seit v3.2.5 in beiden bereitgestellt.
 
 :::note
-Die angezeigten Werte wurden live aus dem Mainnet **`qorechain-vladi`** (EVM-Chain-ID **9801**; es läuft jetzt mit Release **v3.2.9**, angewendet auf Höhe 4.420.000 am 26. November 2026 durch Governance-Vorschlag 18; v3.2.8 wurde auf Höhe 4.273.000 am 18. November 2026 durch Vorschlag 17 angewendet, v3.2.7 wurde auf Höhe 4.164.600 am 12. November 2026 durch Vorschlag 16 angewendet, v3.2.6 wurde auf Höhe 4.020.000 am 4. November 2026 angewendet und v3.2.5 auf Höhe 3.906.833 am 29. Oktober 2026) am 23. Oktober 2026 ausgelesen (Genesis-Werte, sofern kein Governance-Vorschlag sie geändert hat; solche Fälle sind vermerkt), die Zeilen der Kernmodule wurden am 27. Oktober 2026 erneut ausgelesen, die Zeilen, die von v3.2.5 abhängen, am 30. Oktober 2026, und die Parametertabellen von `pqc`, `reputation` und `rlconsensus` wurden am 4. November 2026 mit den REST-Antworten des Mainnets auf v3.2.6 verglichen (kein Wert wich ab; diese Messungen liegen vor v3.2.7, v3.2.8 und v3.2.9, abgesehen von Zeilen mit späterem Datum, und das Datum jeder Zeile ist der Zeitpunkt der letzten Messung). Das Testnet **`qorechain-diana`** (EVM-Chain-ID **9800**) läuft mit dem Release **v3.2.10** (angewendet am 24. November 2026; es lief mit v3.2.9 ab dem 20. November, mit v3.2.8 ab dem 12. November, mit v3.2.7 ab dem 6. November und mit v3.2.6 ab dem 27. Oktober 2026; die folgenden Werte wurden auf früheren Releases gelesen, außer wo eine Zeile ein späteres Datum nennt). Seine Werte sind mit denen des Mainnets identisch, sofern nicht anders angegeben; die verbleibenden Unterschiede sind unter [Unterschiede zwischen Testnet und Mainnet](#testnet-differences) zusammengefasst. In Blöcken angegebene Dauern werden mit der gemessenen Mainnet-Blockzeit von etwa 3,1 Sekunden umgerechnet (das Testnet erzeugt etwa alle 1,3 Sekunden einen Block).
+Die angezeigten Werte wurden live aus dem Mainnet **`qorechain-vladi`** (EVM-Chain-ID **9801**; es läuft jetzt mit Release **v3.2.10**, angewendet auf Höhe 4.653.500 am 9. Dezember 2026 durch den beschleunigten Governance-Vorschlag 21; v3.2.9 wurde auf Höhe 4.420.000 am 26. November 2026 durch Vorschlag 18 angewendet, v3.2.8 wurde auf Höhe 4.273.000 am 18. November 2026 durch Vorschlag 17 angewendet, v3.2.7 wurde auf Höhe 4.164.600 am 12. November 2026 durch Vorschlag 16 angewendet, v3.2.6 wurde auf Höhe 4.020.000 am 4. November 2026 angewendet und v3.2.5 auf Höhe 3.906.833 am 29. Oktober 2026) am 23. Oktober 2026 ausgelesen (Genesis-Werte, sofern kein Governance-Vorschlag sie geändert hat; solche Fälle sind vermerkt), die Zeilen der Kernmodule wurden am 27. Oktober 2026 erneut ausgelesen, die Zeilen, die von v3.2.5 abhängen, am 30. Oktober 2026, und die Parametertabellen von `pqc`, `reputation` und `rlconsensus` wurden am 4. November 2026 mit den REST-Antworten des Mainnets auf v3.2.6 verglichen (kein Wert wich ab; diese Messungen liegen vor v3.2.7, v3.2.8 und v3.2.9, abgesehen von Zeilen mit späterem Datum, und das Datum jeder Zeile ist der Zeitpunkt der letzten Messung). Das Testnet **`qorechain-diana`** (EVM-Chain-ID **9800**) läuft mit dem Release **v3.3.0** (angewendet am 8. Dezember 2026 auf Höhe 11.529.500; es lief mit v3.2.10 ab dem 24. November, mit v3.2.9 ab dem 20. November, mit v3.2.8 ab dem 12. November, mit v3.2.7 ab dem 6. November und mit v3.2.6 ab dem 27. Oktober 2026; die folgenden Werte wurden auf früheren Releases gelesen, außer wo eine Zeile ein späteres Datum nennt). Seine Werte sind mit denen des Mainnets identisch, sofern nicht anders angegeben; die verbleibenden Unterschiede sind unter [Unterschiede zwischen Testnet und Mainnet](#testnet-differences) zusammengefasst. In Blöcken angegebene Dauern werden mit der gemessenen Mainnet-Blockzeit von etwa 4,8 Sekunden umgerechnet (das Testnet erzeugt etwa alle 1,5 Sekunden einen Block; beide am 11. Dezember 2026 gemessen).
 :::
 
 ---
@@ -22,11 +22,11 @@ Die angezeigten Werte wurden live aus dem Mainnet **`qorechain-vladi`** (EVM-Cha
 | `pqc_primary`              | `true`                     | Post-Quanten-Signaturen sind das primäre Verfahren                        |
 | `allow_classical_fallback` | `false`                    | Rein klassischer Fallback ist geschlossen; Transaktionen auf der Cosmos-Lane müssen hybrid sein |
 | `min_security_level`       | `5`                        | Minimales NIST-Sicherheitsniveau für einen registrierten Algorithmus      |
-| `default_migration_blocks` | `1,000,000`                | Standardlänge einer per Governance gestarteten Algorithmus-Migration (etwa 36 Tage bei Blöcken von ≈3,1 s) |
+| `default_migration_blocks` | `1,000,000`                | Standardlänge einer per Governance gestarteten Algorithmus-Migration (etwa 56 Tage bei Blöcken von ≈4,8 s) |
 | `default_signature_algo`   | `1`                        | Dilithium-5 / ML-DSA-87                                                  |
 | `hybrid_signature_mode`    | `2` (erforderlich)         | Durchsetzungsmodus: 0=deaktiviert, 1=optional, 2=erforderlich             |
 
-Die Algorithmus-Registry (ID 1 `dilithium5`, ID 2 `mlkem1024`) ist Chain-State und kein Parameter. Schlüssel werden explizit mit `MsgRegisterPQCKey` oder `MsgRegisterPQCKeyV2` registriert; es gibt keine automatische Registrierung. Seit v3.2.3 weist die Chain schwache, degenerierte und bereits verwendete öffentliche Schlüssel zurück, und `MsgRegisterPQCKeyV2` akzeptiert einen optionalen Besitznachweis (`tx pqc register-key-v2 ... --pqc-key <name>`), den die Chain prüft, sofern er vorliegt.
+Die Algorithmus-Registry (ID 1 `dilithium5`, ID 2 `mlkem1024`) ist Chain-State und kein Parameter. Schlüssel werden explizit mit `MsgRegisterPQCKey` oder `MsgRegisterPQCKeyV2` registriert; es gibt keine automatische Registrierung. Seit v3.2.3 weist die Chain schwache, degenerierte und bereits verwendete öffentliche Schlüssel zurück, und `MsgRegisterPQCKeyV2` akzeptiert einen Besitznachweis (`tx pqc register-key-v2 ... --pqc-key <name>`), den die Chain prüft, sofern er vorliegt. Im Mainnet ist er optional; das Testnet lehnt eine erstmalige Registrierung ohne ihn ab (`pqc`-Code 231, keine Gebühr), sodass das ältere `MsgRegisterPQCKey` dort keine erstmalige Registrierung vornehmen kann.
 
 ### Grenzen des EVM-Autorisierungsfensters {#evm-window-limits}
 
@@ -34,7 +34,7 @@ Die Grenzen eines [EVM-Autorisierungsfensters](/getting-started/first-transactio
 
 | Grenze | Wert |
 | ----- | ----- |
-| Maximale `blocks` | 17.280 (etwa 15 Stunden bei Blöcken von ≈3,1 s) |
+| Maximale `blocks` | 17.280 (etwa 23 Stunden bei Blöcken von ≈4,8 s) |
 | Maximale `max_txs` | 1.000 |
 | `max_value` | größer als 0 (uqor; übertragener Wert plus die maximale Gebühr jeder Transaktion) |
 | Maximale `allowed_targets` | 16 Empfängeradressen (optionale Einschränkung, v3.2.3) |
@@ -52,7 +52,7 @@ Die Konfiguration des Moduls (`qorechaind query ai config`):
 | `anomaly_threshold` | `0.7`                  | Anomalie-Score, oberhalb dessen der Ante-Handler eine Transaktion markiert   |
 | `routing_strategy`  | `reputation_weighted`  | Routing-Strategie                                                            |
 | `risk_threshold`    | `0.8`                  | Schwellenwert für den Risiko-Score                                           |
-| `max_tx_per_minute` | `600`                  | Transaktionslimit pro Sender auf der Cosmos-Lane, gezählt über ein Fenster von 30 Blöcken (etwa 94 s bei Blöcken von ≈3,1 s; der Name ist historisch bedingt). Seit v3.2.0 durchgesetzt; der Standardwert ist 10 |
+| `max_tx_per_minute` | `600`                  | Transaktionslimit pro Sender auf der Cosmos-Lane, gezählt über ein Fenster von 30 Blöcken (etwa 144 s bei Blöcken von ≈4,8 s; der Name ist historisch bedingt). Seit v3.2.0 durchgesetzt; der Standardwert ist 10 |
 
 Die auf der Seite [AI Engine](/architecture/ai-engine) beschriebenen Betrugsbewertungsgewichte und Schweregrad-Schwellen sind Konstanten des Detektors, keine Modulparameter.
 
@@ -126,7 +126,7 @@ Die Gebührenaufteilung beträgt **37 / 30 / 20 / 10 / 3** auf Validatoren, Verb
 ## xQORE-Modul (`x/xqore`)
 
 :::caution Noch nicht on-chain verfügbar
-Die Buchführung des xQORE-Moduls existiert, aber die Sperr- und Entsperr-Transaktionen, Abfragen und CLI-Befehle sind **noch nicht in die Live-Netzwerke eingebunden**: Derzeit kann kein QOR gesperrt werden, und es wurde noch kein xQORE geprägt. Die folgenden Werte sind die Genesis-Konfiguration.
+Die Buchführung des xQORE-Moduls existiert, aber es gibt in keinem der beiden Netzwerke **keine Sperr- oder Entsperr-Transaktion**: Derzeit kann kein QOR gesperrt werden, und es wurde noch kein xQORE geprägt. Es gibt nur Leseabfragen (`GET /qorechain/xqore/v1/params`, `/position/{address}` und `/totals` sowie `qorechaind query xqore`), und die Summen sind null (geprüft am 11. Dezember 2026). Die folgenden Werte sind die Genesis-Konfiguration.
 :::
 
 | Parameter                 | Wert                   | Beschreibung                                         |
@@ -148,7 +148,7 @@ Ausstiegsstrafen: 50 % (Sperre kürzer als 30 Tage), 35 % (30–90 Tage), 15 % (
 | `emission_mode`        | `fixed`                 | `schedule` (veraltet) oder `fixed` (seit v3.1.94)      |
 | `fixed_epoch_emission` | `86,000,000,000 uqor` (86.000 QOR) | Pro Epoche im Fixed-Modus geprägt (16.239 QOR vor Governance-Vorschlag 10, 19. Oktober 2026) |
 | `max_total_emission`   | `590,000,000,000,000 uqor` (590.000.000 QOR) | Harte kumulative Obergrenze (114.285.714 QOR vor Vorschlag 10) |
-| `epoch_length`         | `43,200` Blöcke         | Blöcke pro Epoche (etwa 37,7 Stunden bei Blöcken von ≈3,1 s) |
+| `epoch_length`         | `43,200` Blöcke         | Blöcke pro Epoche (etwa 57,6 Stunden bei Blöcken von ≈4,8 s) |
 | `schedule`             | 17,5 %, 11 %, 7 %, 7 %, 2 % | Veraltete jahresbasierte Raten, im Fixed-Modus ungenutzt |
 | `enabled`              | `true`                  | Modul-Aktivierungsflag                                |
 
@@ -183,7 +183,7 @@ Das Modul `x/rlconsensus` implementiert **PRISM**, die Reinforcement-Learning-Op
 ## Bridge-Modul (`x/bridge`)
 
 :::caution Nicht live
-Alle 37 Chain-Konfigurationen haben den Status `pending`, es sind keine Bridge-Validatoren registriert, es wurde keine Bridge-Operation erstellt, und im Mainnet ist kein IBC-Kanal offen (das Testnet hat einen einzigen ICS-20-Transferkanal (`channel-0`) zu einer Test-Gegenchain mit der Chain-ID `provider`, für IBC-Tests geöffnet (geprüft am 27. Oktober 2026)). Siehe [Bridge-Architektur](/architecture/bridge-architecture).
+Alle 37 Chain-Konfigurationen haben in beiden Netzwerken den Status `pending`, und es wurde keine Bridge-Operation erstellt. Das Mainnet hat keinen Bridge-Validator und keinen IBC-Channel. Im Testnet sind zum Testen drei Bridge-Validatoren registriert und zehn ICS-20-Transfer-Channels zu öffentlichen Testnetzwerken offen (geprüft am 11. Dezember 2026). Siehe [Bridge-Architektur](/architecture/bridge-architecture).
 :::
 
 `GET /qorechain/bridge/v1/config`:
@@ -225,7 +225,7 @@ Einstellungen pro Chain (`min_confirmations`, `max_single_transfer`, `daily_limi
 | `max_queue_size`      | `1000`  | Maximal ausstehende Nachrichten in der Cross-VM-Warteschlange |
 | `queue_timeout_blocks`| `100`   | Blöcke, bevor eine ausstehende Nachricht abläuft |
 | `enabled`             | `true`  | Modul-Aktivierungsflag                         |
-| `bridge_allowed_targets` | `[]` (leer) im Mainnet; im Testnet fünf Einträge `cosmwasm:qor1...` und ein Eintrag `svm:`, das System-Programm `svm:11111111111111111111111111111111` (gelesen am 29. November 2026; die Liste ändert sich per Governance) | Von der Governance verwaltete Allowlist der Vertragsziele, die die Cross-VM-Brücke aufrufen darf (v3.2.5); eine leere Liste erlaubt keine |
+| `bridge_allowed_targets` | `[]` (leer) im Mainnet; im Testnet acht Einträge `cosmwasm:qor1...` und ein Eintrag `svm:`, das System-Programm `svm:11111111111111111111111111111111` (gelesen am 11. Dezember 2026; die Liste ändert sich per Governance) | Von der Governance verwaltete Allowlist der Vertragsziele, die die Cross-VM-Brücke aufrufen darf (v3.2.5); eine leere Liste erlaubt keine |
 
 Im Testnet hat der Governance-Vorschlag 32 (angenommen am 3. November 2026) den Precompile der Brücke von EVM zu QoreChain Native unter `0x...0901` aktiviert und die Allowlist gefüllt; er ist getestet, siehe [Versionshistorie](/appendix/version-history#v327). Seit v3.2.10 erreicht die Testnet-Brücke auch SVM-Programme auf der Allowlist (siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). `MsgCrossVMCall` ist im Mainnet weiterhin durch den Circuit Breaker abgeschaltet und steht nicht auf der Testnet-Liste (beide Listen am 29. November 2026 gelesen). Die vorhandenen Richtungen sind unter [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what) aufgeführt. Seit v3.2.5 stellen beide Netzwerke diese Werte über REST bereit (`GET /qorechain/crossvm/v1/params`); vor v3.2.5 antwortete das Mainnet mit 501.
 
@@ -262,16 +262,16 @@ Die Tabelle zeigt die Genesis-Werte. Am 29. November 2026 zeigte `GET /qorechain
 | `rollup_creation_burn_rate` | `0.01`               | Anteil des Erstellungs-Stakes, der verbrannt wird (1 %) |
 | `default_challenge_window`  | `604,800` s (Testnet: `3,600` s) | Standard-Anfechtungsfenster (7 Tage; 1 Stunde im Testnet) |
 | `max_da_blob_size`          | `2,097,152`          | Maximale DA-Blob-Größe in Bytes (2 MB)        |
-| `blob_retention_blocks`     | `432,000`            | Blöcke zur Aufbewahrung von DA-Blobs (etwa 16 Tage bei Blöcken von ≈3,1 s) |
+| `blob_retention_blocks`     | `432,000`            | Blöcke zur Aufbewahrung von DA-Blobs (etwa 24 Tage bei Blöcken von ≈4,8 s) |
 | `max_batches_per_block`     | `10`                 | Maximal pro Block verarbeitete Batches        |
 
-Dieselben Werte werden seit v3.2.5 auf beiden Netzwerken über REST unter `GET /qorechain/rdk/v1/params` bereitgestellt (geprüft am 30. Oktober 2026). Seit v3.2.5 werden diese RDK-Parameter per Governance geändert. Auf keinem der beiden Netzwerke wurde bisher ein Rollup erstellt.
+Dieselben Werte werden seit v3.2.5 auf beiden Netzwerken über REST unter `GET /qorechain/rdk/v1/params` bereitgestellt (geprüft am 30. Oktober 2026). Seit v3.2.5 werden diese RDK-Parameter per Governance geändert. Im Mainnet wurde kein Rollup erstellt; im Testnet gibt es Rollups (30 aufgeführt, davon 27 aktiv, am 11. Dezember 2026).
 
 ---
 
 ## FairBlock-Modul (`x/fairblock`)
 
-Genesis-Werte (das Modul hat keinen Query-Service, daher können sie nicht live neu ausgelesen werden):
+Genesis-Werte. `GET /qorechain/fairblock/v1/config` antwortet in beiden Netzwerken und zeigte am 11. Dezember 2026 dieselben Werte:
 
 | Parameter            | Wert    | Beschreibung                                |
 | -------------------- | ------- | ------------------------------------------- |
@@ -295,7 +295,7 @@ Genesis-Konfiguration (`enabled = true`, `native_denom = uqor`):
 Der Umrechnungskurs ist der Kurs, der beim Umrechnen einer in diesem Token gezahlten Gebühr verwendet wird.
 
 :::note Kein akzeptierter IBC-Gebührentoken
-Im Mainnet ist kein IBC-Kanal offen, daher kann es dort kein `ibc/USDC` oder `ibc/ATOM` geben; der einzige Testkanal des Testnets trägt ein kleines Test-Voucher-Guthaben, doch auch seine Liste akzeptierter Token enthält nur `uqor`. Gebühren werden in `uqor` bezahlt.
+Im Mainnet ist kein IBC-Kanal offen, daher kann es dort kein `ibc/USDC` oder `ibc/ATOM` geben. Das Testnet hat IBC-Kanäle, aber auch seine Liste akzeptierter Token enthält nur `uqor` (die Live-Liste in beiden Netzwerken enthält nur `uqor`). Gebühren werden in `uqor` bezahlt.
 :::
 
 ---
@@ -305,14 +305,14 @@ Im Mainnet ist kein IBC-Kanal offen, daher kann es dort kein `ibc/USDC` oder `ib
 | Parameter                | Wert               | Beschreibung                                         |
 | ------------------------ | ------------------ | ---------------------------------------------------- |
 | `registration_fee`       | `1,000,000 uqor` (1 QOR) | Gebühr zur Registrierung eines Light Nodes      |
-| `heartbeat_interval`     | `1000` Blöcke      | Blöcke zwischen erforderlichen Heartbeats (etwa 52 Minuten bei Blöcken von ≈3,1 s) |
+| `heartbeat_interval`     | `1000` Blöcke      | Blöcke zwischen erforderlichen Heartbeats (etwa 80 Minuten bei Blöcken von ≈4,8 s) |
 | `min_delegated_stake`    | `1,000,000,000 uqor` (1.000 QOR) | Vom Betreiber mindestens delegierter Stake |
 | `reward_share`           | `0.03`             | Für Light Nodes beiseitegelegter Anteil des Gebühren-Sammelkontos |
 | `min_uptime_for_rewards` | `0.80`             | Minimaler Verfügbarkeitsanteil für die Belohnungsberechtigung |
 | `max_light_nodes`        | `10,000`           | Maximale Anzahl registrierter Light Nodes            |
 | `heartbeat_grace_period` | `100` Blöcke       | Karenzzeit für einen verspäteten Heartbeat           |
 
-Die Belohnungsbuchführung ist live. `GET /qorechain/lightnode/v1/reward_pool` meldet den Pool (`balance`, `reserved`, `outstanding`, `payable`, `distributable`) und die Belohnungsobergrenze pro Node. Seit v3.2.3 lautet die Obergrenze `max_reward_per_month_per_node`, **2.000 QOR (`2000000000` uqor) pro Node und 30 Tage**, anteilig nach Blockzeit berechnet und mit der Verfügbarkeit des Nodes skaliert; der ältere Wert pro Block (`max_reward_per_block_per_node`, `1713` uqor) wird weiterhin gemeldet. Am 27. Oktober 2026 hielt der Mainnet-Pool eine Reserve von etwa 13.380,9 QOR (`reserved`), davon war ein kleiner Betrag (0,06 QOR) ausstehend, und noch nichts war auszahlbar. Die Registrierung ist offen und lizenzpflichtig: An diesem Datum waren im Mainnet sieben `lightnode_operator`-Lizenzen vergeben, und in jedem Netzwerk war ein Light Node registriert (`GET /qorechain/license/v1/holders/lightnode_operator`, `GET /qorechain/lightnode/v1/stats`). Siehe [Light Node](/light-node/overview#reward-program-status) und [Tokenomics](/architecture/tokenomics#stranded-and-reserve).
+Die Belohnungsbuchführung ist live. `GET /qorechain/lightnode/v1/reward_pool` meldet den Pool (`balance`, `reserved`, `outstanding`, `payable`, `distributable`) und die Belohnungsobergrenze pro Node. Seit v3.2.3 lautet die Obergrenze `max_reward_per_month_per_node`, **2.000 QOR (`2000000000` uqor) pro Node und 30 Tage**, anteilig nach Blockzeit berechnet und mit der Verfügbarkeit des Nodes skaliert; der ältere Wert pro Block (`max_reward_per_block_per_node`, `1713` uqor) wird weiterhin gemeldet. Am 11. Dezember 2026 hielt der Mainnet-Pool eine Reserve von etwa 10.325,9 QOR (`reserved`). Die Registrierung ist offen und lizenzpflichtig: An diesem Datum waren in jedem Netzwerk zwölf `lightnode_operator`-Lizenzen vergeben, und in jedem Netzwerk waren vier Light Nodes registriert (drei davon im Mainnet aktiv) (`GET /qorechain/license/v1/holders/lightnode_operator`, `GET /qorechain/lightnode/v1/stats`). Siehe [Light Node](/light-node/overview#reward-program-status) und [Tokenomics](/architecture/tokenomics#stranded-and-reserve).
 
 ---
 
@@ -329,7 +329,7 @@ Die Belohnungsbuchführung ist live. `GET /qorechain/lightnode/v1/reward_pool` m
 | `max_swap_impact_bps`   | `500`                         | Maximale Preisauswirkung eines Swaps (5 %) |
 | `enabled`               | `true`                        | Modul-Aktivierungsflag              |
 
-Weder im Mainnet noch im Testnet existieren bisher Pools, und `MsgPausePool` / `MsgResumePool` sind im Mainnet abgeschaltet.
+Das Mainnet hat keinen Pool; das Testnet hat Pools (7 am 11. Dezember 2026). `MsgPausePool` / `MsgResumePool` sind im Mainnet abgeschaltet.
 
 ---
 
@@ -360,7 +360,7 @@ Standardmodule des Cosmos SDK und EVM-Module, alle am 27. Oktober 2026 live im M
 | | `historical_entries` | 10,000 |
 | | `bond_denom` | `uqor` |
 | | `min_commission_rate` | 0 |
-| Slashing | `signed_blocks_window` | 10,000 Blöcke (etwa 8,7 Stunden bei Blöcken von ≈3,1 s) |
+| Slashing | `signed_blocks_window` | 10,000 Blöcke (etwa 13 Stunden bei Blöcken von ≈4,8 s) |
 | | `min_signed_per_window` | 5 % (ein Validator, der weniger als 5 % des Fensters signiert, wird gejailt) |
 | | `downtime_jail_duration` | 600 s |
 | | `slash_fraction_downtime` | 1 % |
@@ -374,6 +374,8 @@ Standardmodule des Cosmos SDK und EVM-Module, alle am 27. Oktober 2026 live im M
 | Fee Market | `min_gas_price` | 0.1 uqor pro Gas |
 | | `base_fee_change_denominator` / `elasticity_multiplier` | 8 / 2 |
 | | `no_base_fee` | `false` |
+| Block | `max_gas` (gelesen am 11. Dezember 2026) | 500,000,000 |
+| EVM | Gas-Cap pro Transaktion (`GET /qorechain/pqc/v1/evm_limits`, gelesen am 11. Dezember 2026) | 30,000,000 (Testnet: 16,777,216) |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor` (18 Dezimalstellen) |
 | | Zugriff auf Vertragserstellung / -aufruf | erlaubnisfrei |
 | | `active_static_precompiles` | im Mainnet leer (kein EVM-Precompile ist aktiv; das Testnet hat vier aktive, siehe unten) |
@@ -397,12 +399,12 @@ Jeder Nachrichtentyp, der nicht auf der Liste eines Netzwerks steht, ist dort ak
 
 ## Unterschiede zwischen Testnet und Mainnet {#testnet-differences}
 
-Am 27. Oktober 2026 live ausgelesen und am 30. Oktober 2026 nach dem Upgrade v3.2.5 erneut geprüft; die Routen, die oben genannten Parametertabellen, die Anzahl der Circuit-Breaker-Einträge, die Precompile-Liste und der Vorschlag wurden am 4. November 2026 nach v3.2.6 erneut auf dem Mainnet ausgelesen. Das Mainnet `qorechain-vladi` läuft mit **v3.2.9** (seit Blockhöhe 4.420.000, 26. November 2026, Governance-Vorschlag 18; v3.2.8 wurde bei Blockhöhe 4.273.000 am 18. November 2026 angewendet, v3.2.7 wurde bei Blockhöhe 4.164.600 am 12. November 2026 angewendet, v3.2.6 bei Blockhöhe 4.020.000 am 4. November 2026, v3.2.5 wurde bei Blockhöhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 bei Blockhöhe 3.742.566 am 23. Oktober 2026). Das Testnet `qorechain-diana` läuft seit dem 24. November 2026 mit **v3.2.10**, nach v3.2.9 ab dem 20. November (ein Release vor dem Mainnet, das v3.2.9 ausführt): v3.2.4 erreichte es bei Blockhöhe 8.337.253 (19. Oktober 2026), v3.2.5 bei Blockhöhe 8.890.800 (26. Oktober), v3.2.6 bei Blockhöhe 8.970.638 (27. Oktober), v3.2.7 bei Blockhöhe 9.594.600 (6. November), v3.2.8 bei Blockhöhe 9.929.500 (12. November), v3.2.9 bei Blockhöhe 10.424.000 (20. November) und v3.2.10 bei Blockhöhe 10.654.800 (24. November). Die Testnet-Werte in der Tabelle wurden am 7. November 2026 erneut gelesen (Precompile-Liste, Circuit Breaker, Cross-VM-Allowlist); der Circuit Breaker und die Cross-VM-Allowlist wurden am 29. November 2026 auf beiden Netzwerken zusammen mit dem SVM-Flag `enabled` erneut gelesen; der Rest der Testnet-Spalte stammt aus früheren Messungen. Das Testnet ist ein Staging-Netzwerk, das jedes Release als Erstes erhält und für Tests abgestimmt ist; daher weichen die folgenden Werte vom Mainnet ab. Neben der Testnet-Abstimmung und den Entscheidungen der Governance trägt das Testnet die Ergänzungen von v3.2.7 und v3.2.8, die auch im Mainnet sind (v3.2.7 seit dem 12. November 2026, v3.2.8 seit dem 18. November 2026; aufgeführt unter [Versionshistorie](/appendix/version-history#v328)). Am 19. November 2026 pausierte der Mainnet-Circuit-Breaker weiterhin die in der folgenden Tabelle aufgeführten Nachrichten, daher bleiben die Contract- und Cross-VM-Ergänzungen, die sie brauchen, im Mainnet vorerst pausiert. Jeder hier nicht aufgeführte Parameter ist auf beiden Netzwerken identisch (die Werte für Staking, Slashing, Distribution, Fee-Market, ERC-20, AMM, Burn, Light-Node, Bridge, Gas-Abstraction und zeitgesperrtes Staking wurden einzeln verglichen).
+Am 27. Oktober 2026 live ausgelesen und am 30. Oktober 2026 nach dem Upgrade v3.2.5 erneut geprüft; die Routen, die oben genannten Parametertabellen, die Anzahl der Circuit-Breaker-Einträge, die Precompile-Liste und der Vorschlag wurden am 4. November 2026 nach v3.2.6 erneut auf dem Mainnet ausgelesen. Das Mainnet `qorechain-vladi` läuft mit **v3.2.10** (seit Blockhöhe 4.653.500, 9. Dezember 2026, beschleunigter Governance-Vorschlag 21; v3.2.9 wurde bei Blockhöhe 4.420.000 am 26. November 2026 angewendet, v3.2.8 wurde bei Blockhöhe 4.273.000 am 18. November 2026 angewendet, v3.2.7 wurde bei Blockhöhe 4.164.600 am 12. November 2026 angewendet, v3.2.6 bei Blockhöhe 4.020.000 am 4. November 2026, v3.2.5 wurde bei Blockhöhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 bei Blockhöhe 3.742.566 am 23. Oktober 2026). Das Testnet `qorechain-diana` läuft seit Blockhöhe 11.529.500 (8. Dezember 2026, beschleunigter Testnet-Vorschlag 73) mit **v3.3.0**, ein Release vor dem Mainnet: v3.2.4 erreichte es bei Blockhöhe 8.337.253 (19. Oktober 2026), v3.2.5 bei Blockhöhe 8.890.800 (26. Oktober), v3.2.6 bei Blockhöhe 8.970.638 (27. Oktober), v3.2.7 bei Blockhöhe 9.594.600 (6. November), v3.2.8 bei Blockhöhe 9.929.500 (12. November), v3.2.9 bei Blockhöhe 10.424.000 (20. November), v3.2.10 bei Blockhöhe 10.654.800 (24. November) und v3.3.0 bei Blockhöhe 11.529.500 (8. Dezember). Die Testnet-Werte in der Tabelle wurden am 7. November 2026 erneut gelesen (Precompile-Liste, Circuit Breaker, Cross-VM-Allowlist); der Circuit Breaker und die Cross-VM-Allowlist wurden am 29. November 2026 auf beiden Netzwerken zusammen mit dem SVM-Flag `enabled` erneut gelesen; der Rest der Testnet-Spalte stammt aus früheren Messungen. Das Testnet ist ein Staging-Netzwerk, das jedes Release als Erstes erhält und für Tests abgestimmt ist; daher weichen die folgenden Werte vom Mainnet ab. Neben der Testnet-Abstimmung und den Entscheidungen der Governance trägt das Testnet die Ergänzungen von v3.2.7 und v3.2.8, die auch im Mainnet sind (v3.2.7 seit dem 12. November 2026, v3.2.8 seit dem 18. November 2026; aufgeführt unter [Versionshistorie](/appendix/version-history#v328)). Am 19. November 2026 pausierte der Mainnet-Circuit-Breaker weiterhin die in der folgenden Tabelle aufgeführten Nachrichten, daher bleiben die Contract- und Cross-VM-Ergänzungen, die sie brauchen, im Mainnet vorerst pausiert. Die auf dieser Seite aufgeführten Werte für Staking, Slashing, Distribution, Fee-Market, ERC-20, AMM, Light-Node, Bridge, Gas-Abstraction und zeitgesperrtes Staking wurden auf früheren Releases einzeln verglichen und stimmten überein; das v3.3.0-Testnet hat weitere Parameterfelder, die diese Tabelle nicht aufführt.
 
 | Bereich | Mainnet | Testnet |
 | ---- | ------- | ------- |
 | Governance-Abstimmungsfristen | `voting_period` 172,800 s (2 Tage); `expedited_voting_period` 86,400 s (1 Tag) | `voting_period` 14,400 s (4 Stunden); `expedited_voting_period` 3,600 s (1 Stunde). Einlagen, Quorum und Schwellenwerte sind gleich |
-| `x/inflation` | `emission_mode` `fixed`; `fixed_epoch_emission` 86.000 QOR; `max_total_emission` 590.000.000 QOR; `target_apy_bps` `0` | `emission_mode` `target_apy`; `target_apy_bps` `1667`; `fixed_epoch_emission` 16.239 QOR; `max_total_emission` 3,950,390,341,362,112,750 uqor, bereits erreicht (`remaining_emission` `0` unter `/qorechain/inflation/v1/epoch_info`, das Testnet prägt also nichts mehr) |
+| `x/inflation` | `emission_mode` `fixed`; `fixed_epoch_emission` 86.000 QOR; `max_total_emission` 590.000.000 QOR; `target_apy_bps` `0` | `emission_mode` `target_apy`; `target_apy_bps` `2000`; `fixed_epoch_emission` 16.239 QOR; `max_total_emission` 3,950,390,341,362,112,750 uqor, bereits erreicht (`remaining_emission` `0` unter `/qorechain/inflation/v1/epoch_info`, das Testnet prägt also nichts mehr) |
 | Aktive statische EVM-Precompiles | keine (`[]`) | vier (gelesen am 7. November 2026): die Cross-VM-Brücke unter `0x...0901` (aktiv seit Testnet-Governance-Vorschlag 32, mit einer Allowlist geprüfter Contracts), der PRISM-Parameter-Precompile unter `0x...0C01` und die Precompiles unter `0x...0a01` und `0x...0a02`. Auf keinem der beiden Netzwerke ist ein Precompile `0x08xx` aktiv |
 | PRISM-Agent (`x/rlconsensus`) | Beobachtungsmodus, keine Policy geladen; Steuernachrichten abgeschaltet | Schattenmodus mit einer Demonstrations-Policy (durch die Testnet-Governance gesetzt); `GET /qorechain/rlconsensus/v1/...` antwortet seit v3.2.6 in beiden Netzwerken |
 | Smart Accounts (`x/abstractaccount`) | `enabled` `false` | `enabled` `true` |
@@ -412,7 +414,11 @@ Am 27. Oktober 2026 live ausgelesen und am 30. Oktober 2026 nach dem Upgrade v3.
 | Circuit Breaker | 17 Einträge (29. November 2026, siehe oben), darunter `MsgCrossVMCall`, `MsgInstantiateContract`, `MsgInstantiateContract2` und authz `MsgGrant` | 1 Eintrag (29. November 2026): QoreChain Native `MsgStoreCode` |
 | SVM-Transaktions-Lane (`x/svm` `enabled`, 29. November 2026) | `false` (geschlossen) | `true` (offen) |
 | Parameterrouten über REST | Wie im Testnet: `/qorechain/pqc/v1/params`, `/qorechain/rlconsensus/v1/params`, `/qorechain/reputation/v1/params`, `/qorechain/crossvm/v1/params` und `/qorechain/rdk/v1/params` antworteten am 4. November 2026 alle mit 200 | Dieselben Routen antworten |
-| Blockzeit und Validatoren | etwa 3,1 s; 8 gebondete Validatoren | etwa 1,3 s; 4 gebondete Validatoren |
+| Blockzeit und Validatoren | etwa 4,8 s; 8 gebondete Validatoren | etwa 1,5 s; 4 gebondete Validatoren |
+| Blocksignaturen der Validatoren | nur Ed25519 | Ed25519, und ab Block 11.572.700 (9. Dezember 2026) zusätzlich eine verpflichtende ML-DSA-65-Signatur |
+| Gebührenaufteilung (Validatoren / Burn / Treasury / Staker / Light Nodes / Entwickler), gelesen am 11. Dezember 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| EVM-Gas-Cap pro Transaktion | 30,000,000 | 16,777,216 |
+| Erstmalige Registrierung eines Post-Quantum-Schlüssels | Besitznachweis optional | Besitznachweis erforderlich (`pqc`-Code 231) |
 | Testtoken | keine | fUSD, fETH und fBTC (siehe [Faucet](/dashboard/faucet#fest-tokens)) |
 
-Beide Netzwerke enthalten die Ergänzungen von v3.2.4: das optionale zeitgesperrte Staking-Modul `x/stakingtier` (49 Module statt 48; `GET /qorechain/stakingtier/v1/params`, Mindestsperre 10 QOR, Strafe bei vorzeitigem Entsperren 5 %), eine dreizehnte erfasste Burn-Quelle (`staking_tier_penalty`), zusätzliche Berichtsfelder des Light-Node-Belohnungspools mit einer Belohnungsobergrenze, die bei der eigenen Registrierung eines Nodes beginnt, das Flag `possession_proven` an PQC-Konten (der Besitznachweis bleibt für Kontoschlüssel optional und ist für Bridge-Validator-Schlüssel erforderlich), das in Blockzeit gezählte RDK-Anfechtungsfenster sowie die Abfragen `protocol_features` und `auth_nonce`. Siehe [Staking und Delegation](/user-guide/staking-and-delegation#time-locked-staking). Die Ergänzungen von v3.2.6 sind in der [Versionshistorie](/appendix/version-history#v326) zusammengefasst.
+Beide Netzwerke enthalten die Ergänzungen von v3.2.4: das optionale zeitgesperrte Staking-Modul `x/stakingtier` (49 Module statt 48; `GET /qorechain/stakingtier/v1/params`, Mindestsperre 10 QOR, Strafe bei vorzeitigem Entsperren 5 %), eine dreizehnte erfasste Burn-Quelle (`staking_tier_penalty`; v3.2.8 hat eine vierzehnte, `rollup_slash`, hinzugefügt), zusätzliche Berichtsfelder des Light-Node-Belohnungspools mit einer Belohnungsobergrenze, die bei der eigenen Registrierung eines Nodes beginnt, das Flag `possession_proven` an PQC-Konten (der Besitznachweis bleibt für Kontoschlüssel optional und ist für Bridge-Validator-Schlüssel erforderlich), das in Blockzeit gezählte RDK-Anfechtungsfenster sowie die Abfragen `protocol_features` und `auth_nonce`. Siehe [Staking und Delegation](/user-guide/staking-and-delegation#time-locked-staking). Die Ergänzungen von v3.2.6 sind in der [Versionshistorie](/appendix/version-history#v326) zusammengefasst.

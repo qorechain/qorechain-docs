@@ -11,23 +11,23 @@ QoreChain betreibt drei virtuelle Maschinen: EVM, QoreChain Native (die CosmWasm
 
 ## Wer was aufrufen kann {#who-can-call-what}
 
-**Mainnet `qorechain-vladi` (Release v3.2.9):** Es kann kein Cross-VM-Aufruf ausgeführt werden. `MsgCrossVMCall` ist durch den Circuit Breaker abgeschaltet, das CrossVM-Bridge-Precompile ist nicht aktiv, die Allowlist der Bridge ist leer und die SVM-Lane ist geschlossen (geprüft am 29. November 2026).
+**Mainnet `qorechain-vladi` (Release v3.2.10):** Es kann kein Cross-VM-Aufruf ausgeführt werden. `MsgCrossVMCall` ist durch den Circuit Breaker abgeschaltet, das CrossVM-Bridge-Precompile ist nicht aktiv, die Allowlist der Bridge ist leer und die SVM-Lane ist geschlossen (geprüft am 11. Dezember 2026).
 
-**Testnet `qorechain-diana` (Release v3.2.10):**
+**Testnet `qorechain-diana` (Release v3.3.0, seit dem 8. Dezember 2026):** Die mit v3.3.0 hinzugekommenen Richtungen sind gekennzeichnet. Sie wurden am 11. Dezember 2026 aus den Release-Regeln und den Live-Feature-Schaltern gelesen; für diese Seite wurde keine Transaktion über sie gesendet.
 
 | Aufrufer | Nach QoreChain Native | Zur EVM | Zur SVM |
 | ------ | ------------------- | ------ | ------ |
 | EVM-Contract | Ja, über das Precompile `0x0901`, Contracts auf der Allowlist | Gleiche Lane | Ja, über `0x0901`, Programme auf der Allowlist |
 | EVM-Konto | Ja, über `0x0901`, Contracts auf der Allowlist | Gleiche Lane | Ja, über `0x0901`, Programme auf der Allowlist, mit einem EVM-Fenster **und** einem SVM-Fenster |
 | Natives Konto (20-Byte-Adresse) | Ja, mit `MsgCrossVMCall` | Ja, mit `MsgCrossVMCall` | Ja, mit `MsgCrossVMCall` |
-| QoreChain-Native-Contract | Gleiche Lane | Ja, mit `MsgCrossVMCall` | **Nein** |
-| SVM-Programm | **Nein** | **Nein** | Gleiche Lane |
+| QoreChain-Native-Contract | Gleiche Lane | Ja, mit `MsgCrossVMCall` | Ja, mit `MsgCrossVMCall` (ab v3.3.0) |
+| SVM-Programm | Nur von der Governance aufgelistete Programme (ab v3.3.0); **keines aufgelistet** | Wie bei QoreChain Native | Gleiche Lane |
 
 * **Die Allowlist der Governance gilt für das Precompile.** Sie begrenzt, was die EVM-Lane über `0x0901` erreichen kann. Ein Konto, das seinen eigenen `MsgCrossVMCall` signiert, ist durch diese Liste nicht beschränkt.
-* **Ein QoreChain-Native-Contract kann nicht in die SVM aufrufen.** Das kann nur ein 20-Byte-Konto, und eine Contract-Adresse hat 32 Bytes.
-* **SVM-Programme rufen keine der anderen beiden Lanes auf**, und die Bridge hat keinen Warteschlangenpfad in die SVM.
+* **Ein QoreChain-Native-Contract kann ab v3.3.0 in die SVM aufrufen.** Er signiert auf der SVM-Seite als eine für diesen Contract abgeleitete Adresse und als nichts anderes.
+* **SVM-Programme rufen die anderen beiden Lanes nur auf, wenn die Governance sie** in `svm_outbound_programs` **auflistet**. Am 11. Dezember 2026 war die Liste leer, sodass kein SVM-Programm dies konnte. Die Bridge hat keinen Warteschlangenpfad in die SVM.
 * **Ein nativer Aufruf in die SVM** muss die eigene Nachricht des Kontos sein: Er wird abgelehnt, wenn ein anderes Konto ihn unter einer Authz-Berechtigung sendet. Er kann keine Gelder mitführen, und er wird abgelehnt, solange die SVM-Lane oder ihre Nachrichten durch den Circuit Breaker abgeschaltet sind. Im Testnet am 23. November 2026 beobachtet: ein Aufruf in das Memo-Programm (Transaktion `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, Höhe 10.632.139, Code 0).
-* **Ein QoreChain-Native-Contract, der über `0x0901` erreicht wurde, kann nicht zurück in die EVM aufrufen.** Ein Aufruf in die eigene Lane des Aufrufers wird abgelehnt.
+* **Wiedereintritt.** Ab v3.3.0 im Testnet kann ein QoreChain-Native-Contract, der über `0x0901` erreicht wurde, zurück in die EVM aufrufen; vor diesem Release konnte die EVM in einer Aufrufkette nur einmal betreten werden. Ein Aufruf in die eigene Lane des Aufrufers wird abgelehnt.
 
 ---
 
@@ -52,7 +52,7 @@ Die folgenden Endpunkte verweisen standardmäßig auf einen lokalen Knoten. Verw
 Der synchrone Pfad verwendet ein EVM-**Precompile** an der Adresse `0x0000000000000000000000000000000000000901`. Er soll es Solidity-Contracts ermöglichen, QoreChain Native-Contracts aufzurufen und innerhalb derselben Transaktion eine Antwort zu erhalten.
 
 :::warning Im Mainnet nicht aktiv; im Testnet aktiv, mit Allowlist
-Das CrossVM-Bridge-Precompile ist auf `qorechain-vladi` **nicht aktiv**: Ein Aufruf von `0x…0901` gelingt dort und liefert leere Daten. Auf `qorechain-diana` steht es in der Liste `active_static_precompiles`. Das Precompile lehnt einen `STATICCALL` ab, rechnet seinen verschachtelten Aufruf auf das Gas des aufrufenden Frames an und journalisiert ihn, sodass ein EVM-Revert auch die andere Seite rückgängig macht, erreicht nur Ziele auf der Allowlist und beachtet den Cross-VM-Circuit-Breaker. Es läuft nur dort, wo ein Governance-Vorschlag es in die aktive Liste aufgenommen hat, und das ist nur im Testnet der Fall. Im Mainnet, das v3.2.9 ausführt, bleiben das Precompile und Cross-VM-Aufrufe ausgeschaltet. Das Beispiel unten zeigt das Layout, das der Node dekodiert; im Testnet kann es innerhalb der Allowlist aufgerufen werden (nächster Abschnitt). Siehe [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+Das CrossVM-Bridge-Precompile ist auf `qorechain-vladi` **nicht aktiv**: Ein Aufruf von `0x…0901` gelingt dort und liefert leere Daten. Auf `qorechain-diana` steht es in der Liste `active_static_precompiles`. Das Precompile lehnt einen `STATICCALL` ab, rechnet seinen verschachtelten Aufruf auf das Gas des aufrufenden Frames an und journalisiert ihn, sodass ein EVM-Revert auch die andere Seite rückgängig macht, erreicht nur Ziele auf der Allowlist und beachtet den Cross-VM-Circuit-Breaker. Es läuft nur dort, wo ein Governance-Vorschlag es in die aktive Liste aufgenommen hat, und das ist nur im Testnet der Fall. Im Mainnet, das v3.2.10 ausführt, bleiben das Precompile und Cross-VM-Aufrufe ausgeschaltet. Das Beispiel unten zeigt das Layout, das der Node dekodiert; im Testnet kann es innerhalb der Allowlist aufgerufen werden (nächster Abschnitt). Siehe [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Solidity-Beispiel
@@ -87,13 +87,13 @@ contract CrossVMCaller {
 }
 ```
 
-Dies ist die Form, die der Knoten dekodiert; es ist dieselbe Form, die der Encoder von `@qorechain/rdk` erzeugt, und der obige Contract entspricht dem Starter unter [Multi-VM](/rollups/multi-vm). Mittel können nicht über das Precompile angehängt werden (der Nachrichtenpfad `MsgCrossVMCall` akzeptiert `--funds`). Das Beispiel kann heute im Mainnet nichts bewirken, weil das Precompile dort nicht aktiv ist. Im Testnet funktioniert es innerhalb der als Nächstes beschriebenen Allowlist; der Beispiel-Contract selbst wurde für diese Seite nicht deployt, der folgende Aufruf wurde direkt mit `eth_call` ausgeführt.
+Dies ist die Form, die der Knoten dekodiert; es ist dieselbe Form, die der Encoder von `@qorechain/rdk` erzeugt, und der obige Contract entspricht dem Starter unter [Multi-VM](/rollups/multi-vm). Bis v3.3.0 können keine Mittel über das Precompile angehängt werden; im Testnet wird ab v3.3.0 QOR, das mit einem Aufruf an ein QoreChain-Native-Ziel gesendet wird, zu den Mitteln des Aufrufs (nur ganze uqor) (der Nachrichtenpfad `MsgCrossVMCall` akzeptiert `--funds`). Das Beispiel kann heute im Mainnet nichts bewirken, weil das Precompile dort nicht aktiv ist. Im Testnet funktioniert es innerhalb der als Nächstes beschriebenen Allowlist; der Beispiel-Contract selbst wurde für diese Seite nicht deployt, der folgende Aufruf wurde direkt mit `eth_call` ausgeführt.
 
 Wo das Precompile aktiv ist, führt es den QoreChain Native-Contract sofort aus und gibt das Ergebnis zurück. (Der Helfer `encodeCrossVmCalldata` aus `@qorechain/rdk`, verfügbar ab 0.6.0, erzeugt die Calldata; siehe [Multi-VM](/rollups/multi-vm).) Gas-Kosten: **50.000 Basis + 4 pro Eingabe-Byte + Ausführungskosten**.
 
 ### Testnet-Allowlist {#testnet-allowlist}
 
-Auf `qorechain-diana` erreicht das Precompile nur Ziele auf der Allowlist der Bridge, die von der Testnet-Governance gepflegt wird. `GET /qorechain/crossvm/v1/params` listet sie in `bridge_allowed_targets` auf: QoreChain-Native-Contracts als `cosmwasm:qor1...` und SVM-Programme als `svm:<program>`. Die Liste ändert sich mit Governance-Vorschlägen, lesen Sie sie daher live. Am 29. November 2026 enthielt sie fünf QoreChain-Native-Contracts und ein SVM-Programm, das System-Programm (`svm:11111111111111111111111111111111`).
+Auf `qorechain-diana` erreicht das Precompile nur Ziele auf der Allowlist der Bridge, die von der Testnet-Governance gepflegt wird. `GET /qorechain/crossvm/v1/params` listet sie in `bridge_allowed_targets` auf: QoreChain-Native-Contracts als `cosmwasm:qor1...` und SVM-Programme als `svm:<program>`. Die Liste ändert sich mit Governance-Vorschlägen, lesen Sie sie daher live. Am 11. Dezember 2026 enthielt sie acht QoreChain-Native-Contracts und ein SVM-Programm, das System-Programm (`svm:11111111111111111111111111111111`).
 
 Zwei schreibgeschützte `eth_call`-Anfragen an `0x…0901` mit `executeCrossVMCall(1, target, 0x7b7d)`, ausgeführt am 7. November 2026, zeigen die beiden Ergebnisse:
 
@@ -204,8 +204,8 @@ Das Modul `x/crossvm` emittiert die folgenden Events:
 | Event              | Attribute                                                          | Beschreibung                          |
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender` | Neue Cross-VM-Nachricht eingereicht   |
-| `crossvm_response` | `message_id`, `status`, `result`                                    | Nachricht ausgeführt (Erfolg oder Fehler) |
-| `crossvm_timeout`  | `message_id`, `source_vm`, `target_vm`                              | Nachricht ohne Ausführung abgelaufen  |
+| `crossvm_response` | `message_id`, `status` und `error` bei einem fehlgeschlagenen Aufruf | Nachricht ausgeführt (Erfolg oder Fehler) |
+| `crossvm_timeout`  | `message_id`                                                        | Nachricht ohne Ausführung abgelaufen  |
 
 Abonnieren Sie Events über WebSocket:
 
@@ -258,7 +258,7 @@ curl -X POST http://localhost:8545 \
   "payload": "...",
   "status": "executed",
   "result": "0x...",
-  "submitted_height": 12345,
+  "created_height": 12345,
   "executed_height": 12346
 }
 ```

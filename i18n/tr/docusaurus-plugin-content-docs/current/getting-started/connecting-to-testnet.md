@@ -10,7 +10,7 @@ sidebar_position: 4
 Düğümünüzü doğru genesis dosyası, eşler ve ağ ayarlarıyla yapılandırarak canlı QoreChain Diana test ağına katılın.
 
 :::note
-Bu sayfa **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kapsar. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan bu yana canlıdır (sürüm **v3.2.9**, 26 Kasım 2026'dan beri; test ağı v3.2.10 ile bir sürüm öndedir) ve ayrı genesis, eşler ve bağlantı ayrıntılarını içeren kendine ait **Ana Ağa Bağlanma** sayfasına sahiptir. Test ağı, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri **v3.2.10** sürümünü çalıştırmaktadır (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6 çalıştırıyordu; ana ağ v3.2.6'yı 4 Kasım 2026'da, v3.2.7'yi 12 Kasım 2026'da, v3.2.8'i 18 Kasım 2026'da ve v3.2.9'u 26 Kasım 2026'da uyguladı); sürüm manifestosu [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) adresindedir.
+Bu sayfa **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kapsar. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) 9 Aralık 2026'dan beri **v3.2.10** sürümünü çalıştırır ve ayrı genesis, eşler ve bağlantı ayrıntılarını içeren kendine ait **Ana Ağa Bağlanma** sayfasına sahiptir. Test ağı bir sürüm öndedir: 8 Aralık 2026'dan beri (11,529,500 yüksekliği) **v3.3.0** sürümünü çalıştırmaktadır; bundan önce 24 Kasım'dan itibaren v3.2.10 çalışıyordu (20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7 ve 27 Ekim'den itibaren v3.2.6 çalıştırıyordu); sürüm manifestosu [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) adresindedir.
 :::
 
 ## Genel Uç Noktalar
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alır; bu nedenle manifestosunda bir `upgradeHeight` bulunur ve `minCompatible` güncel sürüme eşittir. Şimdi katılan bir düğümün manifestodaki sürüme, yani **v3.2.10**'a ihtiyacı vardır. 24 Kasım 2026'dan beri test ağı sürümü v3.2.10'dur (yükseklik 10.654.800, hızlandırılmış test ağı yönetişim önerisi 43; v3.2.9, 20 Kasım'da 10.424.000 yüksekliğinden itibaren çalıştı). 29 Kasım 2026'da okunduğunda manifestoda `version` 3.2.10, `minCompatible` 3.2.10 ve `upgradeHeight` 10654800 vardı ve ikili dosyası `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` idi (111.890.694 bayt, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Paketin `lib/` klasörünün tamamını kopyalayın ve `version`, `minCompatible`, `upgradeHeight` değerlerini ve paketin adını, boyutunu ve sha256'sını manifestodan okuyun. 12 Kasım 2026'da (v3.2.8) manifesto `version` 3.2.8, `minCompatible` 3.2.8 ve `upgradeHeight` 9929500 gösteriyordu ve ikili dosyası `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi (107.091.599 bayt, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Başvuru için, 7 Kasım 2026'da (v3.2.7) manifesto `version` 3.2.7, `minCompatible` 3.2.7 ve `upgradeHeight` 9594600 gösteriyordu ve ikili dosyası `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` idi (99.472.930 bayt, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; değerleri manifestodan yeniden okuyun ve ikili dosyayı çalıştırmadan önce sha256'yı doğrulayın). Notu, sürümün kuantum sonrası (post-quantum) çoklu imza, kalibre edilmiş kuantum sonrası doğrulama gas'ı, VM'ler arası iyileştirmeler ve daha güvenilir JSON-RPC blok okumaları içerdiğini söyler. Sistem saatini NTP ile senkronize tutun.
+Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alır; bu nedenle manifestosunda bir `upgradeHeight` bulunur ve `minCompatible` güncel sürüme eşittir. Şimdi katılan bir düğümün manifestodaki sürüme, yani **v3.3.0**'a ihtiyacı vardır (yükseklik 11,529,500, hızlandırılmış test ağı yönetişim önerisi 73, 8 Aralık 2026). 11 Aralık 2026'da okunduğunda manifestoda `version` 3.3.0, `minCompatible` 3.3.0 ve `upgradeHeight` 11529500 vardı ve ikili dosyası `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` idi (109,289,458 bayt, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`). Paketin `lib/` klasörünün tamamını kopyalayın ve `version`, `minCompatible`, `upgradeHeight` değerlerini ve paketin adını, boyutunu ve sha256'sını manifestodan okuyun. 29 Kasım 2026'da (v3.2.10) manifesto `version` 3.2.10, `minCompatible` 3.2.10 ve `upgradeHeight` 10654800 gösteriyordu ve ikili dosyası `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` idi (111,890,694 bayt, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). 12 Kasım 2026'da (v3.2.8) manifesto `version` 3.2.8, `minCompatible` 3.2.8 ve `upgradeHeight` 9929500 gösteriyordu ve ikili dosyası `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` idi (107.091.599 bayt, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`). Başvuru için, 7 Kasım 2026'da (v3.2.7) manifesto `version` 3.2.7, `minCompatible` 3.2.7 ve `upgradeHeight` 9594600 gösteriyordu ve ikili dosyası `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` idi (99.472.930 bayt, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Sistem saatini NTP ile senkronize tutun.
 
 **Hâlâ v3.2.7 üzerindeki düğüm.** 9.929.500 yüksekliğinde durur. `qorechaind` dosyasını değiştirin ve v3.2.8 paketinin `lib/` klasörünün tamamını kopyalayın (mevcut kütüphanelerin yanına bir kütüphane ekler), ardından yeniden başlatın: durum korunur ve yeniden senkronizasyon gerekmez.
 
@@ -71,8 +71,9 @@ Test ağı, governance önerileri aracılığıyla koordineli yükseltmeler alı
 | v3.2.8 | 9.929.500 | 12 Kasım 2026 (yaklaşık 03:35 UTC) |
 | v3.2.9 | 10.424.000 | 20 Kasım 2026 (yaklaşık 08:58 UTC) |
 | v3.2.10 | 10.654.800 | 24 Kasım 2026 (yaklaşık 07:32 UTC) |
+| v3.3.0 | 11,529,500 | 8 Aralık 2026 (yaklaşık 22:33 UTC) |
 
-Test ağı her sürümü ana ağdan önce alır. Ana ağ v3.2.4'ü 23 Ekim 2026'da 3.742.566 yüksekliğinde, v3.2.5'i 29 Ekim 2026'da 3.906.833 yüksekliğinde (yönetişim önerisi 14), v3.2.6'yı 4 Kasım 2026'da 4.020.000 yüksekliğinde (yönetişim önerisi 15), v3.2.7'yi 12 Kasım 2026'da 4.164.600 yüksekliğinde (yönetişim önerisi 16), v3.2.8'i 18 Kasım 2026'da 4.273.000 yüksekliğinde (yönetişim önerisi 17) ve v3.2.9'u 26 Kasım 2026'da 4.420.000 yüksekliğinde (yönetişim önerisi 18) uyguladı. Ana ağ 26 Kasım 2026'dan beri v3.2.9'u çalıştırır. Test ağı bir sürüm öndedir: 24 Kasım 2026'dan beri v3.2.10'u çalıştırır (v3.2.9 orada 20 Kasım 2026'dan itibaren). Manifestolar ayrıdır; bu yüzden ikili dosyayı asla iki ağ arasında kopyalamayın (eklemeler [Sürüm Geçmişi](/appendix/version-history#v3210) sayfasında listelenmiştir).
+Test ağı her sürümü ana ağdan önce alır. Ana ağ v3.2.4'ü 23 Ekim 2026'da 3.742.566 yüksekliğinde, v3.2.5'i 29 Ekim 2026'da 3.906.833 yüksekliğinde (yönetişim önerisi 14), v3.2.6'yı 4 Kasım 2026'da 4.020.000 yüksekliğinde (yönetişim önerisi 15), v3.2.7'yi 12 Kasım 2026'da 4.164.600 yüksekliğinde (yönetişim önerisi 16), v3.2.8'i 18 Kasım 2026'da 4.273.000 yüksekliğinde (yönetişim önerisi 17), v3.2.9'u 26 Kasım 2026'da 4.420.000 yüksekliğinde (yönetişim önerisi 18) ve v3.2.10'u 9 Aralık 2026'da 4,653,500 yüksekliğinde (yönetişim önerisi 21) uyguladı. Test ağı bir sürüm öndedir: 8 Aralık 2026'dan beri v3.3.0'ı çalıştırır. 11,572,700 bloğundan itibaren (9 Aralık 2026) bir test ağı doğrulayıcısı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır; ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Manifestolar ayrıdır; bu yüzden ikili dosyayı asla iki ağ arasında kopyalamayın (eklemeler [Sürüm Geçmişi](/appendix/version-history#v330) sayfasında listelenmiştir).
 
 ---
 
@@ -126,7 +127,7 @@ minimum-gas-prices = "0.1uqor"
 
 ### Önerilen Ayarlar
 
-Tam bir düğüm blok süresini seçmez — bunu doğrulayıcılar belirler (test ağı şu anda yaklaşık her 1,3 saniyede bir blok üretir). Bir doğrulayıcı işletmiyorsanız ve doğrulayıcı grubu tarafından size değerler verilmediyse konsensüs zaman aşımlarını varsayılan değerlerinde bırakın. Genel bir RPC düğümü için `config.toml` içinde yararlı bir mempool ayarı:
+Tam bir düğüm blok süresini seçmez — bunu doğrulayıcılar belirler (test ağı şu anda yaklaşık her 1,5 saniyede bir blok üretir). Bir doğrulayıcı işletmiyorsanız ve doğrulayıcı grubu tarafından size değerler verilmediyse konsensüs zaman aşımlarını varsayılan değerlerinde bırakın. Genel bir RPC düğümü için `config.toml` içinde yararlı bir mempool ayarı:
 
 ```toml
 [mempool]
@@ -144,7 +145,23 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
-`config.toml` içindeki `[statesync]` bölümünü bu değerlerle ve manifestodaki `rpcServers` ile ayarlayın — tam iş akışı için [Düğüm Çalıştırma](/developer-guide/running-a-node) sayfasına bakın.
+`config.toml` içindeki `[statesync]` bölümünü bu değerlerle ve manifestodaki `rpcServers` ile ayarlayın. Tam iş akışı için [Düğüm Çalıştırma](/developer-guide/running-a-node) sayfasına bakın.
+
+### `trust_pq_hash` değerini ayarlayın {#trust-pq-hash}
+
+Test ağında state sync ayrıca `[statesync]` içinde `trust_pq_hash` gerektirir: bu olmadan yeni bir düğüm başlamayı reddeder. Manifesto bu değeri taşımaz ve herkese açık katılım betiği de ayarlamaz, bu yüzden elle ekleyin. Güven yüksekliği 11,572,700 veya sonrası olmalıdır. Değer, güven yüksekliğinizdeki `pq_commit` rotasından alınan `keys.binding` değerinin (64 baytın base64 hali) son 32 baytıdır ve 64 onaltılık karakter olarak yazılır:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=${TRUST_HEIGHT}" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<the 64 hex characters>"
+```
+
+Rota ve yanıtının biçimi 11 Aralık 2026'da canlı uç noktadan okundu. Bu sayfa için bu değerle bir düğüm başlatılmadı.
 
 ---
 

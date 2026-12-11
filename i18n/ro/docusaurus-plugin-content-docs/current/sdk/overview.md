@@ -28,9 +28,9 @@ inteligente de primă clasă pe un singur lanț:
 
 Conturile, soldurile și token-urile sunt partajate între runtime-uri, iar lanțul
 include modulul IBC pentru interoperabilitate cross-chain (niciun canal IBC nu este
-deschis pe mainnet; testnet-ul are un canal `transfer` deschis către un lanț de test, verificat la 27 octombrie 2026).
+deschis pe mainnet; testnet-ul are zece canale `transfer` deschise către lanțuri de test, verificat la 11 decembrie 2026).
 
-:::note Ce funcționează astăzi pe rețelele live (mainnet-ul rulează v3.2.9, testnet-ul v3.2.10)
+:::note Ce funcționează astăzi pe rețelele live (mainnet-ul rulează v3.2.10, testnet-ul v3.3.0)
 **Funcționează:** citiri pe fiecare bandă, tranzacții Native semnate hibrid,
 conturi unificate, tranzacții EVM în interiorul unei
 [ferestre de autorizare](/sdk/guides/evm#evm-window) și citiri SVM.
@@ -49,17 +49,17 @@ deschise conturilor obișnuite (pe testnet, instanțierea este deschisă, iar î
 xQORE și abstractizarea gazului nu sunt disponibile. Fiecare ghid repetă avertismentul acolo unde
 se aplică.
 
-SDK-ul publicat (0.14.0, 12 noiembrie 2026) semnează în forma pe care o verifică
+SDK-ul publicat (0.15.0; Go și Java 0.15.1) semnează în forma pe care o verifică
 ambele rețele (sign-bytes hibrid v2, stabilit din starea lanțului), iar formatul
 de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au schimbat în
 v3.2.3, v3.2.4, v3.2.5 sau v3.2.6 (mainnet-ul a rulat v3.2.7 din 12 noiembrie 2026,
-înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, a rulat v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17, și rulează v3.2.9 din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18; testnet-ul a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie și v3.2.9 pe 20 noiembrie și rulează v3.2.10 din 24 noiembrie 2026; SDK 0.14.0 are constructori pentru adăugirile v3.2.8, iar regulile noi v3.2.8 se aplică pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
+înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, a rulat v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17, a rulat v3.2.9 din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18, și rulează v3.2.10 din 9 decembrie 2026, înălțimea 4.653.500, propunerea de guvernanță 21; testnet-ul a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie și v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie, și rulează v3.3.0 din 8 decembrie 2026, înălțimea 11.529.500, propunerea accelerată 73 a testnet-ului; SDK 0.14.0 are constructori pentru adăugirile v3.2.8, iar regulile noi v3.2.8 se aplică pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
 (dovada de posesie la înregistrarea cheii, ferestre EVM cu domeniu restrâns,
 mesaje de consimțământ EIP-7702) și a lui v3.2.4 (niveluri de staking, nonce-ul
 autentificatorului, comutatoarele de funcționalități de protocol) și a lui v3.2.5 (gaz exact pentru
 tranzacțiile hibride, registrul de chei ML-KEM); versiunile anterioare lui 0.9.0
 nu o au pe prima, vezi [Versiuni anterioare lui 0.9.0](/sdk/install#before-090),
-[Ce adaugă 0.12.0](/sdk/install#whats-new-0120) [Ce schimbă 0.13.0](/sdk/install#whats-new-0130) și [Ce schimbă 0.14.0](/sdk/install#whats-new-0140).
+[Ce adaugă 0.12.0](/sdk/install#whats-new-0120) [Ce schimbă 0.13.0](/sdk/install#whats-new-0130), [Ce schimbă 0.14.0](/sdk/install#whats-new-0140) și [Ce schimbă 0.15.0 și 0.15.1](/sdk/install#whats-new-0150).
 
 Semnare pentru portofele și backend-uri: vezi [QoreSign](/qoresign/overview).
 :::
@@ -129,15 +129,15 @@ derivare, aritmetică a denominărilor și suprafețe de citire.
 
 | Pachet | Limbaj | Instalare | Stare |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publicat (npm, v0.14.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publicat (PyPI, v0.14.0) |
-| `qorechain-sdk` (modul Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publicat (Go proxy, tag `packages/go/v0.14.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publicat (crates.io, v0.14.0) |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.14.0` | Publicat (Maven Central, v0.14.0; JDK 17+) |
-| `@qorechain/evm` | TypeScript (adaptor EVM) | `npm i @qorechain/evm viem` | Publicat (npm, v0.14.0) |
-| `@qorechain/svm` | TypeScript (adaptor SVM) | `npm i @qorechain/svm @solana/web3.js` | Publicat (npm, v0.14.0) |
-| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publicat (npm, v0.14.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publicat (npm, v0.14.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publicat (npm, v0.15.0) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publicat (PyPI, v0.15.0) |
+| `qorechain-sdk` (modul Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publicat (Go proxy, tag `packages/go/v0.15.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publicat (crates.io, v0.15.0) |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | Publicat (Maven Central, v0.15.1; JDK 17+) |
+| `@qorechain/evm` | TypeScript (adaptor EVM) | `npm i @qorechain/evm viem` | Publicat (npm, v0.15.0) |
+| `@qorechain/svm` | TypeScript (adaptor SVM) | `npm i @qorechain/svm @solana/web3.js` | Publicat (npm, v0.15.0) |
+| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publicat (npm, v0.15.0) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publicat (npm, v0.15.0) |
 
 > Distribuția Python se instalează ca `qorechain-sdk`, dar **se importă ca
 > `qorsdk`**. Toți clienții sunt publicați în registrele lor — vezi
@@ -152,16 +152,16 @@ plus modulele Cosmos standard, clienți de interogare tipizați, ciclul de viaț
 complet al tranzacției (auto-gas, decodarea erorilor, urmărirea tranzacțiilor,
 căutare de blocuri/tranzacții), tranzacții post-cuantice hibride și abonamente
 WebSocket. Toți acești clienți sunt **publicați**: TypeScript pe npm
-(`@qorechain/sdk` 0.14.0), Python pe PyPI (`qorechain-sdk` 0.14.0, import
-`qorsdk`), Go pe module proxy (tag `packages/go/v0.14.0`), Rust pe crates.io
-(`qorechain-sdk` 0.14.0) și Java pe Maven Central
-(`io.github.qorechain:qorechain-sdk` 0.14.0). Adaptoarele de
-execuție EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, ambele 0.14.0), kitul
-`@qorechain/react` (0.14.0) și CLI-ul de schelet `create-qorechain-dapp`
-(0.14.0, care poartă și corecțiile de șabloane din 0.13.1) sunt exclusiv TypeScript și, de asemenea, publicate pe npm. Vezi
+(`@qorechain/sdk` 0.15.0), Python pe PyPI (`qorechain-sdk` 0.15.0, import
+`qorsdk`), Go pe module proxy (tag `packages/go/v0.15.1`), Rust pe crates.io
+(`qorechain-sdk` 0.15.0) și Java pe Maven Central
+(`io.github.qorechain:qorechain-sdk` 0.15.1). Adaptoarele de
+execuție EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, ambele 0.15.0), kitul
+`@qorechain/react` (0.15.0) și CLI-ul de schelet `create-qorechain-dapp`
+(0.15.0) sunt exclusiv TypeScript și, de asemenea, publicate pe npm. Vezi
 [Instalare](/sdk/install#related-packages) pentru pachetele însoțitoare.
 
-## Noutăți de la 0.6 la 0.14 {#whats-new-in-06-07-08-09-and-010}
+## Noutăți de la 0.6 la 0.15 {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — conturi eth-native unificate (lanț v3.1.83).** O singură cheie
 `eth_secp256k1` este o singură identitate de 20 de octeți redată ca toate cele
@@ -263,6 +263,12 @@ semnare și comportamentul lanțului rămân neschimbate. Helperele pentru codul
 
 **0.14.0, suport client pentru lanțul v3.2.8.** Legarea unei chei cere o dovadă de posesie, cheile care mută valoare cer o regulă de cheltuire (un helper construiește perechea), actualizările de parametri de guvernanță cer toate câmpurile, execuțiile autorizate eșuate pot fi citite, iar fereastra EVM primește încă trei liste. Regulile noi se aplică de îndată ce o rețea rulează v3.2.8: testnet-ul din 12 noiembrie 2026 și mainnet din 18 noiembrie 2026. Vezi
 [Ce schimbă 0.14.0](/sdk/install#whats-new-0140).
+
+**0.15.0 și 0.15.1, corecții și întărire.** Forma sign-bytes și dovada de
+posesie sunt alese mai întâi după comutatoarele de funcționalități de protocol, derivarea
+PQC canonică citește mnemonica într-o singură formă și refuză una invalidă, iar apelurile
+cross-VM aleg corect VM-ul sursă implicit. Vezi
+[Ce schimbă 0.15.0 și 0.15.1](/sdk/install#whats-new-0150).
 
 ## Unde să mergi mai departe
 

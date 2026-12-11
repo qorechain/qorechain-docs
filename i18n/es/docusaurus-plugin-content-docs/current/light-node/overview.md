@@ -11,7 +11,7 @@ El **nodo ligero de QoreChain** es un cliente pequeño que sigue una red QoreCha
 
 Ejecutar y sincronizar un nodo no requiere licencia. Participar en la parte de recompensas es un paso aparte: requiere una licencia `lightnode_operator`, stake delegado a validadores bonded y un registro on-chain (consulta [Cómo acceder](#how-to-access)).
 
-El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.2.9` desde el 26 de noviembre de 2026, después de `v3.2.8` desde el 18 de noviembre; la testnet ejecuta `v3.2.10` desde el 24 de noviembre de 2026, después de `v3.2.8` desde el 12 de noviembre y de `v3.2.9` desde el 20 de noviembre; la 3.1.14 funciona en `v3.2.8` en la testnet, donde el heartbeat devuelve código 0, y no se ha vuelto a comprobar en la mainnet). Trata los dos números como no relacionados.
+El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.2.10` desde el 9 de diciembre de 2026 y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0, y no se ha vuelto a comprobar en versiones posteriores ni en la mainnet). Trata los dos números como no relacionados.
 
 ## Innovaciones {#innovations}
 
@@ -74,7 +74,7 @@ El RPC de la cadena para `onboard` es `https://rpc.qore.host` (mainnet) o `https
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Cadena | `qorechain-vladi` (cadena `v3.2.9`) | `qorechain-diana` (cadena `v3.2.10`) |
+| Cadena | `qorechain-vladi` (cadena `v3.2.10`) | `qorechain-diana` (cadena `v3.3.0`) |
 | RPC para el nodo | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST para consultas | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Versión del nodo ligero | 3.1.14 | 3.1.14 |
@@ -85,7 +85,7 @@ El RPC de la cadena para `onboard` es `https://rpc.qore.host` (mainnet) o `https
 - Una cuenta cuyas palabras de recuperación tengas tú (tus propias palabras, Keplr o una clave de `qorechaind`), preferiblemente dedicada al nodo. Un monedero custodial del Dashboard no puede ejecutar un nodo a menos que exportes su semilla.
 - Una licencia `lightnode_operator` activa en esa dirección (consulta más abajo).
 - Al menos **1.000 QOR** delegados desde esa dirección a validadores **bonded**, contados como total.
-- QOR en la cuenta para la comisión de registro de **1 QOR** y las comisiones de transacción. Un heartbeat cuesta 0.25 uqor por gas. Desde la 3.1.13 el nodo fija el límite de gas de cada heartbeat en lo que usó el heartbeat anterior más un 25 %, de modo que un heartbeat cuesta unos 0,054 QOR (medido en la testnet: límite 216.000, usado 165.774, comisión 54.000 uqor). Un heartbeat corresponde cada 1.000 bloques, es decir, unos 25 a 27 al día en mainnet, así que las comisiones son de unos 1,4 QOR al día, aproximadamente 40 QOR al mes. Las versiones 3.1.12 y anteriores usan el techo completo de 300.000 de gas y pagan 0,075 QOR por heartbeat, unos 1,9 a 2 QOR al día. El nodo avisa en su log cuando el saldo disponible de la cuenta cubre menos de 3 días de heartbeats. Mantén QOR disponible en la cuenta del operador para ellas, además de los 1.000 QOR en stake: un nodo que se queda sin QOR deja de enviar heartbeats, pasa a inactivo y pierde uptime.
+- QOR en la cuenta para la comisión de registro de **1 QOR** y las comisiones de transacción. Un heartbeat cuesta 0.25 uqor por gas. Desde la 3.1.13 el nodo fija el límite de gas de cada heartbeat en lo que usó el heartbeat anterior más un 25 %, de modo que un heartbeat cuesta unos 0,054 QOR (medido en la testnet: límite 216.000, usado 165.774, comisión 54.000 uqor). Un heartbeat corresponde cada 1.000 bloques, es decir, unos 18 al día en mainnet (tiempo de bloque de unos 4,8 s, medido el 11 de diciembre de 2026), así que las comisiones son de 1 QOR al día, aproximadamente 30 QOR al mes. Las versiones 3.1.12 y anteriores usan el techo completo de 300.000 de gas y pagan 0,075 QOR por heartbeat, unos 1,35 QOR al día. El nodo avisa en su log cuando el saldo disponible de la cuenta cubre menos de 3 días de heartbeats. Mantén QOR disponible en la cuenta del operador para ellas, además de los 1.000 QOR en stake: un nodo que se queda sin QOR deja de enviar heartbeats, pasa a inactivo y pierde uptime.
 - Un ordenador que permanezca encendido: el nodo debe enviar un heartbeat cada 1.000 bloques y mantener al menos un 80% de tiempo de actividad para cobrar.
 
 **Conseguir una licencia.** En el Dashboard, abre **Nodes & Validators** (la entrada de la barra lateral que antes se llamaba **Tools**; la página sigue estando en `/tools`), elige la pestaña **Light Node** y selecciona la red en la cabecera. El Dashboard requiere iniciar sesión.
@@ -98,7 +98,7 @@ También puedes comprobar una licencia directamente: `GET /qorechain/license/v1/
 ### Estado del programa de recompensas {#reward-program-status}
 
 :::note El registro está abierto
-El registro está abierto en mainnet (`qorechain-vladi`, cadena v3.2.9) y en testnet (`qorechain-diana`, cadena v3.2.10). El 4 de noviembre de 2026 se habían concedido siete licencias `lightnode_operator` en mainnet, había un nodo ligero registrado en mainnet y dos en la testnet (`total_registered` en `GET /qorechain/lightnode/v1/stats`: `1` y `2`). La contabilidad de recompensas está activa en ambas redes desde la actualización v3.2.0. El tiempo de actividad se cuenta **desde el bloque en que tu nodo se registra**, así que ejecutar un nodo antes no genera crédito. Desde la cadena v3.2.4 el límite por nodo también comienza en el propio registro del nodo: la primera liquidación tras registrarse acredita solo lo acumulado desde entonces.
+El registro está abierto en mainnet (`qorechain-vladi`, cadena v3.2.10) y en testnet (`qorechain-diana`, cadena v3.3.0). El 4 de noviembre de 2026 se habían concedido siete licencias `lightnode_operator` en mainnet, había un nodo ligero registrado en mainnet y dos en la testnet (`total_registered` en `GET /qorechain/lightnode/v1/stats`: `1` y `2`). El 11 de diciembre de 2026 había cuatro nodos ligeros registrados en cada red. La contabilidad de recompensas está activa en ambas redes desde la actualización v3.2.0. El tiempo de actividad se cuenta **desde el bloque en que tu nodo se registra**, así que ejecutar un nodo antes no genera crédito. Desde la cadena v3.2.4 el límite por nodo también comienza en el propio registro del nodo: la primera liquidación tras registrarse acredita solo lo acumulado desde entonces.
 
 El manifiesto de versión (`https://download.qore.host/<net>/lightnode/latest.json`) lleva la señal oficial en su campo `registration.open`. Para el estado en vivo, consulta `GET /qorechain/license/v1/holders/lightnode_operator` y `GET /qorechain/lightnode/v1/stats` en `https://api.qore.host` (mainnet) o `https://api-testnet.qore.host` (testnet).
 :::

@@ -36,8 +36,8 @@ registrano o mantengono la chiave ML-DSA-87 dell'account, una transazione che ne
 
 La chiave pubblica ML-DSA-87 deve essere registrata per l'account con
 `MsgRegisterPQCKeyV2` prima che le transazioni ibride si verifichino (vedi
-[Registrazione](#registration)). In alternativa, una transazione può incorporare
-la chiave pubblica nell'estensione (campo 3) per registrarla al primo utilizzo.
+[Registrazione](#registration)). Incorporare la chiave pubblica nell'estensione
+(campo 3) non la registra. La chain non registra una chiave al primo utilizzo.
 
 ## L'estensione {#extension}
 
@@ -71,8 +71,10 @@ A una data altezza, una rete verifica esattamente una forma. Entrambe le reti
 pubbliche verificano `v2` dai rispettivi aggiornamenti `v3.1.98` / `v3.2.0`
 (mainnet: `v3.2.0` all'altezza 2,981,742); qualsiasi altra rete verifica `v2` fin
 dal genesis. `v1` serve solo per riprodurre le firme create prima di quelle
-altezze. Un client può chiedere a un nodo quale forma verifica leggendo
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}`.
+altezze. Un client legge prima la protocol feature
+`pqc-sign-bytes-v2` a `/qorechain/pqc/v1/protocol_features`. Solo quando quella
+route non può essere letta ripiega su
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` per `v3.2.0` e `v3.1.98`.
 
 La firma ML-DSA-87 è `ML-DSA.Sign(sk, signBytes, ctx = "")`. La rete accetta sia
 la variante deterministica sia quella hedged; QoreSign firma per impostazione

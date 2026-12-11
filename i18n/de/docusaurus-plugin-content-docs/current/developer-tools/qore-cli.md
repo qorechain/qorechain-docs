@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` liest QoreChain im Terminal. Es richtet sich an Entwickler, Betreiber und Skripte, die eine Transaktion nachschlagen, prüfen wollen, ob ihre Post-Quanten-Signatur verifiziert, ein Konto oder die Validatorenmenge lesen, eine Transaktion simulieren oder eine unsignierte Überweisung vorbereiten möchten, ohne Code zu schreiben. Jeder Befehl führt ein Tool des [QoreChain MCP-Servers](/developer-tools/mcp) aus, und `--json` gibt genau das JSON aus, das das Tool zurückgibt, sodass ein Skript und ein KI-Agent dieselben Daten sehen.
 
-Nichts wird je signiert oder gesendet, und die CLI hält keine Schlüssel. Version **0.1.0**, veröffentlicht am 27. Oktober 2026, Apache-2.0, Node.js 20 oder neuer.
+Nichts wird je signiert oder gesendet, und die CLI hält keine Schlüssel. Version **0.1.1**, veröffentlicht am 15. November 2026 (0.1.0 am 27. Oktober 2026), Apache-2.0, Node.js 20 oder neuer.
 
 ## Innovationen {#innovations}
 
@@ -149,7 +149,7 @@ Am 27. Oktober 2026 wurden `@qorechain/qore-cli` 0.1.0 und `@qorechain/mcp` 0.1.
 
 | Registry | Paket | Version | Installation | Hinweise |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 oder neuer |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 oder neuer |
 
 Quelle: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), Ordner `packages/cli` (öffentlich, Apache-2.0, geprüft am 27. Oktober 2026). Es gibt keinen Python- oder Rust-Build der CLI; der Server selbst ist ebenfalls auf PyPI als [`qorechain-mcp`](/developer-tools/mcp#where-published) verfügbar.
 
@@ -162,7 +162,7 @@ Quelle: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorech
 - **Ausgabelimits.** Höchstens 100 Transaktions-Hashes pro Block, 50 Nachrichten pro Transaktion, 100 Salden pro Konto, 200 Validatoren pro Aufruf. Jede Anfrage hat ein Standard-Timeout von 10 Sekunden, ein Antwortlimit von 4 MiB und keine Wiederholungen.
 - **Geheimnisse werden abgelehnt.** Eingaben, die wie eine Wiederherstellungsphrase oder ein nackter Private Key aussehen, werden mit `INVALID_INPUT` abgewiesen. Legen Sie keine in einer Kommandozeile ab: Die Shell-Historie behält sie.
 - **EVM-Post-Quanten-Precompiles** `0x...0A01` und `0x...0A02` sind nur im Testnet aktiv.
-- **Erste Version.** 0.1.0: Befehlsnamen und Optionen können sich in späteren Versionen ändern. Verwenden Sie für Skripte `--json` und die Exit-Codes und pinnen Sie die Version.
+- **Frühe Versionen.** 0.1.x: Befehlsnamen und Optionen können sich in späteren Versionen ändern. Verwenden Sie für Skripte `--json` und die Exit-Codes und pinnen Sie die Version.
 
 ## Verwandte Seiten {#related}
 

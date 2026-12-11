@@ -75,7 +75,7 @@ Her hesap ML-DSA-87 açık anahtarını **bir kez ve açıkça** kaydeder. Otoma
 qorechaind tx pqc gen-key mypqc
 
 # 2. Register the public key on your account (classical-signed, because the account has no key yet).
-#    --pqc-key mypqc also attaches the optional proof of possession (see below).
+#    --pqc-key mypqc also attaches the proof of possession (required on the testnet, see below).
 qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-key mypqc \
   --from mykey --chain-id qorechain-vladi --gas 600000 --fees 60000uqor -y
 
@@ -83,7 +83,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <printed-pubkey-hex> hybrid --pqc-k
 qorechaind query pqc account <address>
 ```
 
-`--gas` değerini açıkça ayarlayın: 2.592 baytlık açık anahtar varsayılan 200.000 gazı aşabilir (ana ağ kayıtları kabaca 220.000 ile 310.000 arası kullandı; sahiplik kanıtı içeren bir kayıt bir 4.627 baytlık imza daha taşır, yaklaşık 46.000 gaz fazladan) ve ücret en az gas × 0,1 uqor olmalıdır; dolayısıyla `--gas 600000` için `--fees 60000uqor` veya daha fazlası gerekir. Eski biçim `qorechaind tx pqc register-key <pubkey-hex> hybrid`, Dilithium-5 için eşdeğerdir. Bundan sonra her Cosmos şeridi işlemini `--generate-only` ile oluşturun ve `qorechaind tx pqc cosign` ile imzalayın. Anahtar dosyası, hesabın kuantum sonrası imzalama anahtarıdır: onu okuyabilen herkes klasik anahtarla birlikte hesap adına eş imza atabilir; bu yüzden onu mnemonic gibi yedekleyin (aşağıda açıklandığı gibi mnemonic'ten yeniden türetilebilir).
+`--gas` değerini açıkça ayarlayın: 2.592 baytlık açık anahtar varsayılan 200.000 gazı aşabilir (ana ağ kayıtları kabaca 220.000 ile 310.000 arası kullandı; sahiplik kanıtı içeren bir kayıt bir 4.627 baytlık imza daha taşır, yaklaşık 46.000 gaz fazladan) ve ücret en az gas × 0,1 uqor olmalıdır; dolayısıyla `--gas 600000` için `--fees 60000uqor` veya daha fazlası gerekir. Eski komut `qorechaind tx pqc register-key` sahiplik kanıtı taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder; her iki ağda da `register-key-v2` komutunu `--pqc-key` ile kullanın (v3.2.3'ten itibaren çalışır). Zaten kayıtlı hesaplar hiçbir şey yapmaz. Bundan sonra her Cosmos şeridi işlemini `--generate-only` ile oluşturun ve `qorechaind tx pqc cosign` ile imzalayın. Anahtar dosyası, hesabın kuantum sonrası imzalama anahtarıdır: onu okuyabilen herkes klasik anahtarla birlikte hesap adına eş imza atabilir; bu yüzden onu mnemonic gibi yedekleyin (aşağıda açıklandığı gibi mnemonic'ten yeniden türetilebilir).
 
 Kayıtlı bir anahtar, EVM işlemleri göndermek için gereken iki şartın ilkidir; ikincisi açık bir [EVM yetkilendirme penceresidir](/developer-guide/evm-development#evm-window).
 
@@ -97,15 +97,15 @@ v3.2.3 yükseltmesinden beri (ana ağda 20 Ekim 2026'da 3.662.051 yüksekliğind
 | Kuantum sonrası koruma sağlamayan bir anahtar (kimsenin gizli anahtara ihtiyaç duymadığı dejenere bir anahtar) kayıtta, rotasyonda ve geçişte aynı şekilde reddedilir | kod 230 |
 | Hesabın daha önce kullandığı bir anahtar yeniden kaydedilemez veya ona geri döndürülemez (hesap emekliye ayrılmış anahtarları hatırlar) | kod 232 |
 | Kayıttaki klasik anahtar, imzalayanın kendi sıkıştırılmış secp256k1 anahtarı olmalıdır (v3.2.2'den beri) | kod 45 |
-| İsteğe bağlı bir sahiplik kanıtı, varsa doğrulanmalıdır | kod 231 |
+| Bir sahiplik kanıtı, varsa doğrulanmalıdır (test ağı ayrıca ilk kayıt için bir tane zorunlu kılar) | kod 231 |
 | Zaten bir anahtarı olan bir hesap, sonraki her anahtar mesajını (kayıt, geçiş) hibrit imzalamalıdır; yalnızca kullanılabilir anahtar içermeyen bir kaydın onarımı klasik olabilir | kod 234 |
 | Bir algoritmayı kullanımdan kaldırmak veya devre dışı bırakmak, zinciri etkin bir imza algoritması olmadan bırakamaz | kod 233 |
 
 Ayrıca, v3.2.3'ten beri anahtar mesajlarının hiçbiri (`MsgRegisterPQCKey`, `MsgRegisterPQCKeyV2`, `MsgRotatePQCKey`, `MsgMigratePQCKey`) bir hesap adına `authz` aracılığıyla gönderilemez; bir işlem en fazla **bir** hibrit imza uzantısı taşıyabilir; ve **kayıtlı anahtarı olmayan** bir hesap artık karşısında doğrulanacak hiçbir şey bulunmayan bir hibrit uzantı ekleyemez (hiç uzantı olmamasında olduğu gibi yalnızca bir kayıt geçebilir).
 
-### Sahiplik kanıtı (isteğe bağlı) {#proof-of-possession}
+### Sahiplik kanıtı {#proof-of-possession}
 
-Bir kayıt ayrıca, kaydı yapanın yeni anahtarın gizli anahtarına sahip olduğunu da kanıtlayabilir. Anahtar `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` metnini imzalar (algoritma kimliği ML-DSA-87 için `1`'dir; açık anahtar küçük harfli hex'tir) ve imza `MsgRegisterPQCKeyV2` mesajının `proof_of_possession` alanına konur. CLI ile `register-key-v2 ... --pqc-key <name>` bunu oluşturur ve ekler. TypeScript SDK 0.9.0 ile `ensurePqcRegistered`, ağ v3.2.3'ü uyguladıktan sonra kanıtı kendiliğinden ekler (`signProofOfPossession` / `verifyProofOfPossession` ise bir kanıtı elle oluşturur ve denetler); `@qorechain/chain-bridge` 0.2.3, `cosmosRest` verildiğinde aynısını yapar. `@qorechain/wallet-adapter` (0.4.0) ve 0.9.0 öncesi SDK sürümleri kanıt eklemez; bu nedenle onlarla yapılan bir kayıt kanıt taşımaz ve zincir yine de bunu kabul eder. Zincir, kanıtı **varsa** doğrular ve doğrulanmazsa kaydı reddeder (kod 231); kanıtsız bir kayıt ana ağda hâlâ kabul edilir. Mesaj zinciri, algoritmayı, hesabı ve anahtarı adlandırdığı için, bunlardan biri için yapılmış bir kanıt diğeri için hiçbir şeyi kanıtlamaz.
+Bir kayıt, kaydı yapanın yeni anahtarın gizli anahtarına sahip olduğunu kanıtlayabilir. Anahtar `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` metnini imzalar (algoritma kimliği ML-DSA-87 için `1`'dir; açık anahtar küçük harfli hex'tir) ve imza `MsgRegisterPQCKeyV2` mesajının `proof_of_possession` alanına konur. CLI ile `register-key-v2 ... --pqc-key <name>` bunu oluşturur ve ekler. TypeScript SDK 0.9.0 ve sonrası ile `ensurePqcRegistered`, ağ v3.2.3'ü uyguladıktan sonra kanıtı kendiliğinden ekler (`signProofOfPossession` / `verifyProofOfPossession` ise bir kanıtı elle oluşturur ve denetler); `@qorechain/chain-bridge` 0.2.3, `cosmosRest` verildiğinde aynısını yapar. `@qorechain/wallet-adapter` (0.6.1) ve 0.9.0 öncesi SDK sürümleri kanıt eklemez; bu nedenle onlarla yapılan bir kayıt, siz eklemedikçe kanıt taşımaz. Zincir, kanıtı **varsa** doğrular ve doğrulanmazsa kaydı reddeder (kod 231); ana ağda kanıtsız bir kayıt kabul edilirken test ağı kanıtsız bir ilk kaydı reddeder (kod 231, ücret alınmaz). Mesaj zinciri, algoritmayı, hesabı ve anahtarı adlandırdığı için, bunlardan biri için yapılmış bir kanıt diğeri için hiçbir şeyi kanıtlamaz.
 
 **Sahiplik bayrağı ve köprü doğrulayıcıları (v3.2.4).** Hesap kaydı, hesabın geçerli anahtarının kanıtlanıp kanıtlanmadığını bildirir: `GET /qorechain/pqc/v1/account/{address}` içindeki `possession_proven`. Anahtar doğrulanmış bir sahiplik kanıtıyla kaydedildiğinde veya bir rotasyonla yüklendiğinde (yeni anahtar rotasyonu imzalar, bu da onu kanıtlar) `true` olur; kanıtsız kaydolan bir hesapta `false` kalır. Bayrak, kimin gönderip alabileceğini hiçbir şekilde değiştirmez. Bir **köprü doğrulayıcısı** kaydetmek ayrıca doğrulayıcının kuantum sonrası anahtarının sahiplik kanıtını gerektirir (kayıtta `proof_of_possession`; anahtar, CLI `--pqc-key` ile `qorechain-pqc-pop-v1|<chain-id>|1|<validator address>|<public key hex>` metnini imzalar) ve hiçbir iki köprü doğrulayıcısı aynı anahtarı kaydedemez. Zincirler arası köprünün kendisi üretimde değildir. Her iki değişiklik de test ağında 19 Ekim 2026'dan beri, mainnet'te ise 23 Ekim 2026'dan beri canlıdır (v3.2.4, yönetişim önerisi 13 ile 3.742.566 yüksekliğinde uygulandı).
 
@@ -120,7 +120,7 @@ Bir kayıt ayrıca, kaydı yapanın yeni anahtarın gizli anahtarına sahip oldu
 | 60, 61 | EIP-7702 delegasyonu: bu delegasyon için kuantum sonrası onay yok / geçersiz delegasyon isteği |
 | 62, 63 | Delege edilmiş bir hesabın eylemi kapsayan bir penceresi yok / bir Ethereum işlemi yalnızca EVM şeridinde yürütülür |
 | 230 | Zayıf anahtar veya `classical_only` kaydı |
-| 231 | Sahiplik kanıtı doğrulanmıyor |
+| 231 | Sahiplik kanıtı doğrulanmıyor (test ağında kanıtsız bir ilk kayıt da) |
 | 232 | Anahtar bu hesap tarafından daha önce kullanılmış |
 | 233 | Etkin hiçbir imza algoritması kalmayacak |
 | 234 | Anahtarı olan bir hesaptan anahtar bakımı hibrit imza gerektirir |
@@ -278,7 +278,7 @@ Klasik secp256k1 imzası, standart imza baytları üzerinde hesaplanır (bunlar 
 Bu hibrit imzayı üretmenin üç yolu vardır:
 
 * **CLI** — `qorechaind tx pqc cosign`, bir işleme Dilithium-5 eş imzasını ekler ve yayınlar (`qorechaind tx pqc gen-key` sonrasında ve anahtarı kaydettikten sonra). Yalnızca sürüm ikili dosyasının parçasıdır. Bkz. [İşlem Komutları](/cli-reference/transaction-commands).
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.13.0) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.15.0) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
 * **Doğrudan `qorechain-pqc`** — desteklenen altı dilden birinde SDK dışında araç geliştiriyorsanız, imza baytlarını çerçevelemek için `hybridSignBytes` ve Dilithium-5 imzasını üretmek için `mldsa.sign` kullanın.
 
 ## Zincir üzerindeki ayak izini optimize etme

@@ -70,7 +70,7 @@ The `qorel-signer` crate splits the work into three interfaces:
 - `SignBytesFramer`: a chain's rules (`check_body`, `frame`, `pack`).
 - `TxExtensionSigner`: what the relayer calls. `PqExtensionSigner` combines a primitive and a framer.
 
-The relayer builds a transaction in this order: encode the body without any co-signer extension (`B0`); encode the final auth info (`A`); ask the co-signer for the extension options to append; re-encode the body with them; make the classical signature over the sign document of the final body. To use the crate from Rust, depend on it from the repository (it is not on crates.io):
+The relayer builds a transaction in this order: encode the body without any co-signer extension (`B0`); encode the final auth info (`A`); ask the co-signer for the extension options to append; re-encode the body with them; make the classical signature over the sign document of the final body. To use the crate from Rust, add it from crates.io:
 
 ```toml
 [dependencies]

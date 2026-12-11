@@ -21,7 +21,7 @@ QCAI (QoreChain AI) motoru üç katmanda çalışır:
 
 Konsensüs seviyesi ayrı olarak [PRISM Konsensüs Motoru](/architecture/prism-consensus-engine) sayfasında belgelenmiştir. Bu sayfa ağ ve uygulama seviyelerini kapsar.
 
-:::note Canlı ağlarda neler uygulanıyor (23 Ekim 2026'da kontrol edildi, ana ağ ve test ağı o zaman ikisi de v3.2.4'teydi; test ağı o tarihten sonra 27 Ekim 2026'da v3.2.6'ya, 6 Kasım 2026'da v3.2.7'ye ve 12 Kasım 2026'da v3.2.8'e, ana ağ ise 4 Kasım 2026'da v3.2.6'ya, 12 Kasım 2026'da v3.2.7'ye, 18 Kasım 2026'da v3.2.8'e ve 26 Kasım 2026'da v3.2.9'a geçti; test ağı 20 Kasım 2026'da v3.2.9'a ve 24 Kasım 2026'da v3.2.10'a geçti)
+:::note Canlı ağlarda neler uygulanıyor (23 Ekim 2026'da kontrol edildi, ana ağ ve test ağı o zaman ikisi de v3.2.4'teydi; test ağı o tarihten sonra 27 Ekim 2026'da v3.2.6'ya, 6 Kasım 2026'da v3.2.7'ye ve 12 Kasım 2026'da v3.2.8'e, ana ağ ise 4 Kasım 2026'da v3.2.6'ya, 12 Kasım 2026'da v3.2.7'ye, 18 Kasım 2026'da v3.2.8'e ve 26 Kasım 2026'da v3.2.9'a geçti; test ağı 20 Kasım 2026'da v3.2.9'a ve 24 Kasım 2026'da v3.2.10'a geçti; ana ağ 9 Aralık 2026'da v3.2.10'a, test ağı ise 8 Aralık 2026'da v3.3.0'a geçti)
 `x/ai` modülünün iki parçası bugün işlemler üzerinde etkilidir; hem Cosmos hattında hem de EVM hattında:
 
 * **Gönderen başına hız sınırı**. Canlı sınır **gönderen başına dakikada 600 işlemdir** (`max_tx_per_minute`; EVM hattının kendi isteğe bağlı sınırı vardır, ancak ayarlanmamıştır, bu yüzden aynı değer geçerlidir). "Dakika", duvar saati süresiyle değil, sabit bir blok penceresi üzerinden sayılır, çünkü blok yüksekliği her doğrulayıcının paylaştığı tek saattir. Sınıra ulaşan bir gönderenin daha eski işlemleri pencereden çıkana kadar sonraki işlemleri reddedilir. Sınır, Cosmos hattında v3.2.0'dan beri, her iki hatta ise v3.2.2'den beri uygulanmaktadır.
@@ -177,10 +177,10 @@ Yan bileşen, derin öğrenme iş yüklerinin konsensüs açısından kritik yü
 | `aiAnomalyCheck` | `0x0B02` | Bir işlem için boolean bir anomali bayrağı ve güven skoru döndürür |
 
 :::warning Henüz etkin değil
-Bu iki önderlemeli sözleşme ana ağda (`qorechain-vladi`) veya test ağında (`qorechain-diana`) **etkin değildir** (27 Ekim 2026'da kontrol edildi); bir çağrı boş veri döndürür. (Diğer üç QoreChain önderlemeli sözleşmesi, yani kuantum-sonrası çift ve PRISM parametreleri, yalnızca test ağında etkindir: 4 Kasım 2026'da ana ağın `active_static_precompiles` listesi hâlâ boştu ve PRISM parametreleri adresine yapılan bir çağrı boş veri döndürdü.) Yalnızca salt okunur, sabit noktalı bir puanlama yoluna kavuştuktan sonra etkinleştirilecekler. Bkz. [EVM Önderlemeli Sözleşmeleri: Ağ durumu](/developer-guide/evm-precompiles#network-status).
+Bu iki önderlemeli sözleşme ana ağda (`qorechain-vladi`) veya test ağında (`qorechain-diana`) **etkin değildir** (27 Ekim 2026'da kontrol edildi); bir çağrı boş veri döndürür. (Diğer dört QoreChain önderlemeli sözleşmesi, yani VM'ler arası köprü, kuantum-sonrası çift ve PRISM parametreleri, yalnızca test ağında etkindir; ana ağın `active_static_precompiles` listesi 11 Aralık 2026'da hâlâ boştu.) Yalnızca salt okunur, sabit noktalı bir puanlama yoluna kavuştuktan sonra etkinleştirilecekler. Bkz. [EVM Önderlemeli Sözleşmeleri: Ağ durumu](/developer-guide/evm-precompiles#network-status).
 :::
 
-**Önemli**: EVM önderlemeli sözleşmeler **yalnızca deterministik sezgisel motoru** kullanır. Asla yan bileşeni çağırmazlar, böylece tüm EVM yürütmesinin tamamen deterministik ve yeniden üretilebilir kalmasını sağlarlar. v3.2.3'ten itibaren anomali kontrolü önderlemeli sözleşmesi bir işlemi durum yazmadan analiz eder; o sürümdeki diğer önderlemeli sözleşme sağlamlaştırmaları (CrossVM köprüsünün `STATICCALL` çağrısını reddetmesi, iç içe çağrısını çağıran çerçevenin gas'ından ölçmesi ve yalnızca izin listesindeki QoreChain Native hedeflerine ulaşması) CrossVM önderlemeli sözleşmesi etkinleştirildiğinde geçerli olur. 27 Ekim 2026 itibarıyla `active_static_precompiles` listesi ana ağda boştur; test ağında üç girdi içerir (PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` ve PRISM Consensus Params `0x…0C01`), hiçbiri bir yapay zeka önderlemeli sözleşmesi değildir.
+**Önemli**: EVM önderlemeli sözleşmeler **yalnızca deterministik sezgisel motoru** kullanır. Asla yan bileşeni çağırmazlar, böylece tüm EVM yürütmesinin tamamen deterministik ve yeniden üretilebilir kalmasını sağlarlar. v3.2.3'ten itibaren anomali kontrolü önderlemeli sözleşmesi bir işlemi durum yazmadan analiz eder; o sürümdeki diğer önderlemeli sözleşme sağlamlaştırmaları (CrossVM köprüsünün `STATICCALL` çağrısını reddetmesi, iç içe çağrısını çağıran çerçevenin gas'ından ölçmesi ve yalnızca izin listesindeki hedeflere ulaşması) CrossVM önderlemeli sözleşmesinin etkin olduğu her yerde geçerlidir. 11 Aralık 2026 itibarıyla `active_static_precompiles` listesi ana ağda boştur; test ağında dört girdi içerir (CrossVM köprüsü `0x…0901`, PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` ve PRISM Consensus Params `0x…0C01`), hiçbiri bir yapay zeka önderlemeli sözleşmesi değildir.
 
 ## TEE Onaylaması (Attestation)
 
@@ -202,7 +202,7 @@ Yapay zeka modülü, güvenli donanım enklavları içinde gelecekteki doğrulan
 3. **Onaylama raporu üret** — Enklav, model hash'ini, girdi hash'ini ve çıktı hash'ini bağlayan bir onaylama raporu üretir.
 4. **Onaylamayı zincir üstünde doğrula** — Doğrulayıcılar, çıkarım sonuçlarını kabul etmeden önce onaylamayı zincir üstünde doğrular.
 
-TEE onaylaması şu anda arayüz belirtimi aşamasındadır. Uygulama gelecekteki bir sürümde planlanmaktadır.
+TEE onaylaması şu anda arayüz belirtimi aşamasındadır; uygulanmamıştır.
 
 ## Federe Öğrenme
 
@@ -225,11 +225,11 @@ Pending --> Training --> Aggregating --> Complete
 
 Her tur, minimum/maksimum katılımcı sayısı, zaman aşımı, öğrenme oranı, gradyan kırpma normu ve isteğe bağlı bir diferansiyel gizlilik gürültü çarpanı ile yapılandırılır. Tüm gradyan gönderimleri PQC (Dilithium-5) imzalarıyla imzalanır.
 
-Federe öğrenme şu anda arayüz belirtimi aşamasındadır. Uygulama gelecekteki bir sürümde planlanmaktadır.
+Federe öğrenme şu anda arayüz belirtimi aşamasındadır; uygulanmamıştır.
 
 ## Sorgular
 
-`qorechaind query ai config` ve `qorechaind query ai stats` (gRPC), modülün sorgularıdır. Modülün bugün hiçbir REST rotası yoktur: `/ai/v1/...` ücret tahmini, dolandırıcılık soruşturması, ağ önerisi ve devre kesici rotaları ana ağda veya test ağında sunulmaz.
+`qorechaind query ai config` ve `qorechaind query ai stats` (gRPC), modülün sorgularıdır. REST üzerinden her iki ağ `/qorechain/ai/v1/config`, `/qorechain/ai/v1/stats` ve `/qorechain/ai/v1/flagged/{tx_hash}` sunar. `/ai/v1/...` ücret tahmini, dolandırıcılık soruşturması, ağ önerisi ve devre kesici rotaları ana ağda veya test ağında sunulmaz.
 
 ## İlgili
 

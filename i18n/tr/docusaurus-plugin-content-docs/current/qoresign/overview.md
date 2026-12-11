@@ -201,7 +201,7 @@ API referansı: deponun bir kopyasında `pnpm -C packages/ts docs` (TypeScript),
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Doğrulanan imzalama baytları | v2 | v2 |
 
-- **Yerel hat:** ağ, ML-DSA-87 imzasını varsayılan olarak zorunlu tutar. Muaf olanlar: bir hesabın ML-DSA-87 anahtarının kaydı ve anahtarı olmayan bir hesabın unjail işlemi. Hibrit işlemlerin doğrulanması için hesabın anahtarı kayıtlı olmalıdır (`MsgRegisterPQCKeyV2`); QoreChain cüzdanları bunu hesap oluşturulurken kaydeder.
+- **Yerel hat:** ağ, ML-DSA-87 imzasını varsayılan olarak zorunlu tutar. Muaf olanlar: bir hesabın ML-DSA-87 anahtarının kaydı ve anahtarı olmayan bir hesabın unjail işlemi. Hibrit işlemlerin doğrulanması için hesabın anahtarı kayıtlı olmalıdır (`MsgRegisterPQCKeyV2`); QoreChain cüzdanları bunu hesabın ilk işlemiyle kaydeder.
 - **EVM hattı:** kayıtlı bir ML-DSA-87 anahtarı olan bir hesap, hibrit imzalı bir yerel hat işlemiyle sınırlı bir yetkilendirme penceresi açar (bitiş yüksekliği, en fazla işlem, en fazla değer, isteğe bağlı izin verilen sözleşmeler). Canlı bir pencere dışında ağ, hesabın EVM işlemlerini reddeder. Okumalar ve gaz tahmini pencere gerektirmez.
 - **Ücretler:** birim `uqor` (6 ondalık), asgari gaz fiyatı gaz başına 0,1 uqor.
 - **Keplr kayıt değerleri:** bech32 öneki `qor`, coin türü `118`.

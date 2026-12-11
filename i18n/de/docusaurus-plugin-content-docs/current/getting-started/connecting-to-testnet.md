@@ -10,7 +10,7 @@ sidebar_position: 4
 Treten Sie dem laufenden QoreChain-Diana-Testnet bei, indem Sie Ihren Node mit der korrekten Genesis-Datei, den richtigen Peers und Netzwerkeinstellungen konfigurieren.
 
 :::note
-Diese Seite behandelt das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 live (Release **v3.2.9** seit dem 26. November 2026; das Testnet ist mit v3.2.10 ein Release voraus) und hat eine eigene Seite **Verbindung zum Mainnet** mit separater Genesis, eigenen Peers und Verbindungsdetails. Das Testnet läuft seit dem 24. November 2026 mit **v3.2.10**, nach v3.2.9 ab dem 20. November (zuvor v3.2.8 ab dem 12. November, v3.2.7 ab dem 6. November und v3.2.6 ab dem 27. Oktober; das Mainnet hat v3.2.6 am 4. November 2026, v3.2.7 am 12. November 2026, v3.2.8 am 18. November 2026 und v3.2.9 am 26. November 2026 angewendet); sein Release-Manifest finden Sie unter [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+Diese Seite behandelt das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**; erstmals am 7. Juni 2026 gestartet; erster Block der aktuellen Chain am 29. Juni 2026) läuft seit dem 9. Dezember 2026 mit dem Release **v3.2.10** und hat eine eigene Seite **Verbindung zum Mainnet** mit separater Genesis, eigenen Peers und Verbindungsdetails. Das Testnet ist ein Release voraus: Es läuft seit dem 8. Dezember 2026 (Höhe 11.529.500) mit **v3.3.0**, nach v3.2.10 ab dem 24. November (v3.2.9 lief ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.7 ab dem 6. November und v3.2.6 ab dem 27. Oktober); sein Release-Manifest finden Sie unter [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Öffentliche Endpunkte
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher enthält sein Manifest eine `upgradeHeight`, und `minCompatible` entspricht der aktuellen Version. Ein Node, der jetzt beitritt, benötigt das im Manifest genannte Release, nämlich **v3.2.10**. Seit dem 24. November 2026 ist das Testnet-Release v3.2.10 (Höhe 10.654.800, beschleunigter Testnet-Governance-Vorschlag 43; v3.2.9 lief ab Höhe 10.424.000 am 20. November). Am 29. November 2026 gelesen, hatte das Manifest `version` 3.2.10, `minCompatible` 3.2.10 und `upgradeHeight` 10654800, und sein Binary war `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 Bytes, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Kopieren Sie den gesamten Ordner `lib/` des Bundles und lesen Sie `version`, `minCompatible`, `upgradeHeight` sowie Bundle-Name, Größe und sha256 aus dem Manifest. Am 12. November 2026 (v3.2.8) lautete das Manifest `version` 3.2.8, `minCompatible` 3.2.8 und `upgradeHeight` 9929500, und sein Binary war `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 Bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Zur Orientierung: Am 7. November 2026 (v3.2.7) lautete das Manifest `version` 3.2.7, `minCompatible` 3.2.7 und `upgradeHeight` 9594600, und sein Binary war `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99.472.930 Bytes, SHA-256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; lesen Sie die Werte erneut aus dem Manifest und prüfen Sie die SHA-256, bevor Sie das Binary ausführen). Sein Hinweis nennt als Inhalt des Releases Post-Quanten-Multisig, kalibriertes Gas für die Post-Quanten-Verifikation, Cross-VM-Verbesserungen und zuverlässigere JSON-RPC-Blocklesezugriffe. Halten Sie die Systemuhr per NTP synchronisiert.
+Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher enthält sein Manifest eine `upgradeHeight`, und `minCompatible` entspricht der aktuellen Version. Ein Node, der jetzt beitritt, benötigt das im Manifest genannte Release, nämlich **v3.3.0** (Höhe 11.529.500, beschleunigter Testnet-Governance-Vorschlag 73, 8. Dezember 2026). Am 11. Dezember 2026 gelesen, hatte das Manifest `version` 3.3.0, `minCompatible` 3.3.0 und `upgradeHeight` 11529500, und sein Binary war `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 Bytes, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`). Kopieren Sie den gesamten Ordner `lib/` des Bundles und lesen Sie `version`, `minCompatible`, `upgradeHeight` sowie Bundle-Name, Größe und sha256 aus dem Manifest. Am 29. November 2026 (v3.2.10) lautete das Manifest `version` 3.2.10, `minCompatible` 3.2.10 und `upgradeHeight` 10654800, und sein Binary war `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 Bytes, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Am 12. November 2026 (v3.2.8) lautete das Manifest `version` 3.2.8, `minCompatible` 3.2.8 und `upgradeHeight` 9929500, und sein Binary war `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107.091.599 Bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`). Zur Orientierung: Am 7. November 2026 (v3.2.7) lautete das Manifest `version` 3.2.7, `minCompatible` 3.2.7 und `upgradeHeight` 9594600, und sein Binary war `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99.472.930 Bytes, SHA-256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Halten Sie die Systemuhr per NTP synchronisiert.
 
 **Node noch auf v3.2.7.** Er hält bei Höhe 9.929.500 an. Ersetzen Sie `qorechaind` und kopieren Sie den gesamten Ordner `lib/` aus dem v3.2.8-Bundle (er fügt eine Bibliothek neben den vorhandenen hinzu), starten Sie ihn dann neu: Der Zustand bleibt erhalten, ein erneuter Sync ist nicht nötig.
 
@@ -71,8 +71,9 @@ Das Testnet erhält koordinierte Upgrades über Governance-Vorschläge, daher en
 | v3.2.8 | 9.929.500 | 12. November 2026 (gegen 03:35 UTC) |
 | v3.2.9 | 10.424.000 | 20. November 2026 (gegen 08:58 UTC) |
 | v3.2.10 | 10.654.800 | 24. November 2026 (gegen 07:32 UTC) |
+| v3.3.0 | 11.529.500 | 8. Dezember 2026 (gegen 22:33 UTC) |
 
-Das Testnet übernimmt jedes Release vor dem Mainnet. Das Mainnet hat v3.2.4 am 23. Oktober 2026 bei Höhe 3.742.566, v3.2.5 am 29. Oktober 2026 bei Höhe 3.906.833 (Governance-Vorschlag 14), v3.2.6 am 4. November 2026 bei Höhe 4.020.000 (Governance-Vorschlag 15), v3.2.7 am 12. November 2026 bei Höhe 4.164.600 (Governance-Vorschlag 16), v3.2.8 bei Höhe 4.273.000 am 18. November 2026 (Governance-Vorschlag 17) und v3.2.9 bei Höhe 4.420.000 am 26. November 2026 (Governance-Vorschlag 18) angewendet. Das Mainnet läuft seit dem 26. November 2026 mit v3.2.9. Das Testnet ist ein Release voraus: Es läuft seit dem 24. November 2026 mit v3.2.10 (v3.2.9 dort seit dem 20. November 2026). Die Manifeste sind getrennt; kopieren Sie daher niemals ein Binary von einem Netzwerk ins andere (die Ergänzungen sind in der [Versionshistorie](/appendix/version-history#v3210) aufgeführt).
+Das Testnet übernimmt jedes Release vor dem Mainnet. Das Mainnet hat v3.2.4 am 23. Oktober 2026 bei Höhe 3.742.566, v3.2.5 am 29. Oktober 2026 bei Höhe 3.906.833 (Governance-Vorschlag 14), v3.2.6 am 4. November 2026 bei Höhe 4.020.000 (Governance-Vorschlag 15), v3.2.7 am 12. November 2026 bei Höhe 4.164.600 (Governance-Vorschlag 16), v3.2.8 bei Höhe 4.273.000 am 18. November 2026 (Governance-Vorschlag 17), v3.2.9 bei Höhe 4.420.000 am 26. November 2026 (Governance-Vorschlag 18) und v3.2.10 bei Höhe 4.653.500 am 9. Dezember 2026 (Governance-Vorschlag 21) angewendet. Das Testnet ist ein Release voraus: Es läuft seit dem 8. Dezember 2026 mit v3.3.0. Ab Block 11.572.700 (9. Dezember 2026) muss ein Testnet-Validator neben Ed25519 auch mit ML-DSA-65 signieren; Mainnet-Validatoren signieren nur mit Ed25519. Die Manifeste sind getrennt; kopieren Sie daher niemals ein Binary von einem Netzwerk ins andere (die Ergänzungen sind in der [Versionshistorie](/appendix/version-history#v330) aufgeführt).
 
 ---
 
@@ -126,7 +127,7 @@ minimum-gas-prices = "0.1uqor"
 
 ### Empfohlene Einstellungen
 
-Ein Full Node bestimmt die Blockzeit nicht selbst — das tun die Validatoren (das Testnet erzeugt derzeit etwa alle 1,3 Sekunden einen Block). Belassen Sie die Konsens-Timeouts bei ihren Standardwerten, es sei denn, Sie betreiben einen Validator und haben von der Validator-Gruppe Werte erhalten. Eine nützliche Mempool-Einstellung für einen öffentlichen RPC-Node, in der `config.toml`:
+Ein Full Node bestimmt die Blockzeit nicht selbst — das tun die Validatoren (das Testnet erzeugt derzeit etwa alle 1,5 Sekunden einen Block). Belassen Sie die Konsens-Timeouts bei ihren Standardwerten, es sei denn, Sie betreiben einen Validator und haben von der Validator-Gruppe Werte erhalten. Eine nützliche Mempool-Einstellung für einen öffentlichen RPC-Node, in der `config.toml`:
 
 ```toml
 [mempool]
@@ -144,7 +145,23 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
-Setzen Sie den Abschnitt `[statesync]` der `config.toml` mit diesen Werten und den `rpcServers` aus dem Manifest — den vollständigen Ablauf finden Sie unter [Einen Node betreiben](/developer-guide/running-a-node).
+Setzen Sie den Abschnitt `[statesync]` der `config.toml` mit diesen Werten und den `rpcServers` aus dem Manifest. Den vollständigen Ablauf finden Sie unter [Einen Node betreiben](/developer-guide/running-a-node).
+
+### `trust_pq_hash` setzen {#trust-pq-hash}
+
+Im Testnet benötigt State Sync außerdem `trust_pq_hash` in `[statesync]`: Ohne diesen Wert verweigert ein neuer Node den Start. Das Manifest enthält diesen Wert nicht, und das öffentliche Join-Skript setzt ihn nicht, fügen Sie ihn daher von Hand hinzu. Die Trust-Höhe muss 11.572.700 oder höher sein. Der Wert sind die letzten 32 Bytes von `keys.binding` (Base64 von 64 Bytes) aus der Route `pq_commit` bei Ihrer Trust-Höhe, geschrieben als 64 Hex-Zeichen:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=${TRUST_HEIGHT}" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<the 64 hex characters>"
+```
+
+Die Route und die Form ihrer Antwort wurden am 11. Dezember 2026 vom Live-Endpunkt gelesen. Für diese Seite wurde kein Node mit dem Wert gestartet.
 
 ---
 

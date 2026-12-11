@@ -67,7 +67,7 @@ L'extension 0.4.x ajoute le [verrouillage automatique](#unlock), une [vérificat
 
 Depuis la 0.2.6, l'extension a aussi gagné : [plusieurs portefeuilles avec un seul mot de passe](#wallets), un [compte de style Ethereum que vous ajoutez à la main](#coin60), [Réclamer et redéléguer](#stake), une liste **Retraits de staking en cours**, l'[ajout d'un jeton par contrat](#custom-tokens), [Recevoir sur n'importe quel réseau](#receive), [Sites connectés avec Révoquer](#connected-sites), la [fenêtre d'accès EVM](#evm-window), [`signAndBroadcast` pour les dApps](#sign-and-broadcast), et des écrans d'approbation qui affichent chaque message, les frais et l'expiration.
 
-**La surface de permissions n'a pas changé depuis la 0.1.3.** Voir [Quelles permissions QoreX demande](#permissions).
+**Depuis la 0.4.5, les versions Chrome et Firefox déclarent aussi `nativeMessaging`.** Voir [Quelles permissions QoreX demande](#permissions).
 
 :::note
 Sur Safari, les approbations s'ouvrent dans un onglet du navigateur plutôt que dans une fenêtre contextuelle. L'extension est empaquetée avec l'enveloppe d'extension web Safari d'Apple à partir du même code source. L'outil **Agents IA** du Mode développeur n'est pas disponible dans Safari.

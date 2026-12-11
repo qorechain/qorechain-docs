@@ -9,8 +9,8 @@ sidebar_position: 10
 
 `x/fairblock` modülü, QoreChain'in Azami Çıkarılabilir Değer (Maximal Extractable Value, MEV) saldırılarına karşı eşik kimlik tabanlı şifreleme kullanan savunma tasarımıdır. 5 şeritli bir işlem önceliklendirme sistemiyle birleştiğinde, kullanıcıları öne geçme (front-running), sandviç saldırıları ve diğer mempool tabanlı değer çıkarma biçimlerinden koruyan bir MEV karşıtı mimari oluşturması amaçlanmaktadır.
 
-:::note Mevcut durum (ayarlar v3.2.4 üzerinde 20 Ekim 2026'da kontrol edildi; mainnet 26 Kasım 2026'dan beri v3.2.9, testnet ise 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 çalıştırıyor)
-FairBlock hem mainnet'te hem de testnet'te **devre dışıdır** (`enabled = false`) ve 5 şerit tanımı yalnızca yapılandırmadır: blok alanı şeritleri canlı mempool veya öneri işleyicisi tarafından uygulanmaz. Düğüm herhangi bir FairBlock işlem veya sorgu hizmeti sunmaz ve v3.2.8'ye kadar hiçbir sürüm mainnet'te bunların hiçbirini değiştirmez (FairBlock REST rotaları testnet'te de "uygulanmadı" yanıtı verir, 27 Ekim 2026'da kontrol edildi). Bu sayfa amaçlanan tasarımı açıklar.
+:::note Mevcut durum (ayarlar v3.2.4 üzerinde 20 Ekim 2026'da kontrol edildi; mainnet 9 Aralık 2026'dan beri v3.2.10, testnet ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
+FairBlock hem mainnet'te hem de testnet'te **devre dışıdır** (`enabled = false`) ve 5 şerit tanımı yalnızca yapılandırmadır: blok alanı şeritleri canlı mempool veya öneri işleyicisi tarafından uygulanmaz. FairBlock işlemi yoktur; tek sorgu yapılandırma rotasıdır (`GET /qorechain/fairblock/v1/config`, her iki ağda `enabled: false`, 11 Aralık 2026'da kontrol edildi). Bu sayfa amaçlanan tasarımı açıklar.
 
 Canlı ağların AMM takasları için bunun yerine ne yaptığı [AMM ve Zincir Üstü Likidite](/architecture/amm#swap-rules) sayfasında açıklanmıştır: kayma sınırı belirlemeyen takaslar için bir fiyat etkisi üst sınırı ve blok açılışında bir fiyat kontrolü. Bunlar takas üzerindeki protokol kurallarıdır, işlem şifrelemesi değildir.
 :::
@@ -30,10 +30,10 @@ Bu saldırılar sıradan kullanıcılardan değer çıkarır ve DeFi, token taka
 QoreChain, MEV'i şu özelliklere sahip kriptografik bir şema olan **eşik Kimlik Tabanlı Şifreleme (threshold Identity-Based Encryption, tIBE)** aracılığıyla ele alır:
 
 1. **Şifreleme**: Kullanıcılar işlemlerini yayınlamadan önce şifreler. Şifrelenmiş işlemler **opaktır** — önerenler, doğrulayıcılar ve mempool gözlemcileri işlem içeriğini okuyamaz.
-2. **Dahil etme**: Önerenler, şifrelenmiş işlemleri içeriklerini bilmeden bloklara dahil eder. Veri okunamadığı için bilgi asimetrisi ortadan kalkar.
+2. **Dahil etme**: Önerenler, şifrelenmiş işlemleri içeriklerini bilmeden bloklara dahil eder. Bu aşamada veri onlar tarafından okunamaz.
 3. **Şifre çözme**: Bir işlem bir bloğa işlendikten sonra, eşik sayıda doğrulayıcı şifre çözme payları katkısında bulunur. Eşik karşılandığında, işlemin şifresi çözülür ve yürütülür.
 
-Bu yaklaşım, hiçbir tarafın bir işlemin şifresini geri döndürülemez şekilde işlenmeden önce çözememesini sağlayarak MEV saldırı vektörünü kökünden ortadan kaldırır.
+Bu yaklaşım, işlem içeriklerini bloğa dahil edilene kadar gizleyerek front-running'i sınırlamayı amaçlar.
 
 ### Şifrelenmiş İşlem Yapısı
 
@@ -63,7 +63,7 @@ Her iki canlı ağda da (mainnet ve testnet) FairBlock modülü bir **taslak (st
 
 * `FairBlockDecorator` ante işleyicisi işlem işleme hattına bağlanmıştır ancak tüm işlemleri değişiklik yapmadan **geçirir**.
 * `enabled` `false` olduğunda (varsayılan), dekoratör hemen zincirdeki bir sonraki işleyiciye devreder.
-* Tam tIBE etkinleştirmesi, eşik şifreleme parametrelerini belirlemek için bir doğrulayıcı anahtar töreni beklenerek gelecekteki bir sürüm için planlanmıştır.
+* Tam tIBE etkinleştirmesi uygulanmamıştır; eşik şifreleme parametrelerini belirlemek için bir doğrulayıcı anahtar töreni gerektirir.
 
 ### FairBlock Yapılandırması
 
@@ -107,7 +107,7 @@ Gaz soyutlamalı ve sponsorlu işlemler. Bu şerit, bir üçüncü tarafın (uyg
 
 ### Uygulama Durumu
 
-Şerit yapılandırması canlı ağlarda **yalnızca veridir**. Şerit tanımları (öncelik, blok alanı tahsisi) uygulama başlatılırken kaydedilir, ancak `PrepareProposal` ve `ProcessProposal` aracılığıyla gerçek mempool yeniden sıralaması gelecekteki bir kilometre taşıdır. Şu anda tüm işlemler, şerit atamasından bağımsız olarak standart sırada işlenir.
+Şerit yapılandırması canlı ağlarda **yalnızca veridir**. Şerit tanımları (öncelik, blok alanı tahsisi) uygulama başlatılırken kaydedilir, ancak `PrepareProposal` ve `ProcessProposal` aracılığıyla mempool yeniden sıralaması uygulanmamıştır. Şu anda tüm işlemler, şerit atamasından bağımsız olarak standart sırada işlenir.
 
 ## Birleşik MEV Karşıtı Etki (tasarım)
 
@@ -115,4 +115,4 @@ Gaz soyutlamalı ve sponsorlu işlemler. Bu şerit, bir üçüncü tarafın (uyg
 2. **Katman 2: Önceliklendirme (Şeritler)** — Şifrelenmiş MEV şeridi işlemleri %20 ayrılmış blok alanı alır. Öncelik 90, tıkanıklık sırasında bile dahil edilmeyi sağlar.
 3. **Katman 3: Eşik Şifre Çözme** — Doğrulayıcılar şifre çözme paylarını yalnızca blok işlendikten sonra açığa çıkarır. Eşik gereksinimi, herhangi bir tek doğrulayıcının erken şifre çözmesini önler.
 
-Amaçlanan sonuç: FairBlock etkinleştirildiğinde bilgi asimetrisi, işlem yaşam döngüsünün yayından yürütmeye kadar her aşamasında ortadan kaldırılır. Eşik gereksinimi, zaman gecikmeli şifre çözme veya tek taraflı taahhüt-açıklama şemalarının sağlamadığı şekilde güveni doğrulayıcı kümesine dağıtır.
+FairBlock etkinleştirilirse amaçlanan sonuç: işlem içerikleri bloğa dahil edilene kadar gizlendiği için front-running sınırlanır. Eşik gereksinimi, zaman gecikmeli şifre çözme veya tek taraflı taahhüt-açıklama şemalarının sağlamadığı şekilde güveni doğrulayıcı kümesine dağıtır.

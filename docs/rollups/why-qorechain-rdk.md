@@ -17,7 +17,7 @@ QoreChain's Layer 1 rather than the tooling:
 - a **triple-VM** runtime, with cross-VM calls in [some directions](/developer-guide/cross-vm-interoperability#who-can-call-what) (testnet only; none on mainnet).
 
 :::caution Early stage: read the status column
-No rollup has been created on either network yet (checked 27 October 2026). The
+No rollup has been created on mainnet; the testnet has rollups (checked 11 December 2026). The
 table below states what works today; what the released 0.6.x clients changed and the
 limits that remain are collected in [RDK 0.8.0: changes and limits](/rollups/deploying-a-rollup#rdk-050-limits). If you only need a generic optimistic/zk rollup, any kit will do;
 the capabilities here are what the RDK adds on top, in TypeScript, Python, Go,
@@ -26,7 +26,7 @@ Rust, and Java.
 
 | Capability | Status | What it relies on |
 | --- | --- | --- |
-| **Settlement receipts** | 🟡 Early stage | Anchors are signed with ML-DSA-87, the Main Chain's post-quantum scheme; no anchors exist yet, so the current verifier (which checks against the chain) has never been run on a real anchor |
+| **Settlement receipts** | 🟡 Early stage | Anchors are signed with ML-DSA-87, the Main Chain's post-quantum scheme; anchors exist on the testnet but none on mainnet; the current verifier was not run on them for this page |
 | **QCAI Rollup Copilot** | 🟡 Not available on the public endpoints yet | On-chain AI/RL advisory services that the public endpoints do not expose today |
 | **Multi-VM cross-VM calls** | 🟡 Not usable on mainnet | A cross-VM precompile that is not activated on mainnet, active with an allowlist on the testnet (the encoder since 0.6.0 matches the chain's layout), and QoreChain Native upload is closed |
 
@@ -36,7 +36,7 @@ Rust, and Java.
 
 > 🟡 **Design built on QoreChain's post-quantum base layer.** Settlement anchors
 > are signed with ML-DSA-87 (Dilithium-5, FIPS-204), the same scheme the Main
-> Chain uses. Early stage: no anchors exist on either network yet.
+> Chain uses. Early stage: no anchors exist on mainnet.
 
 When your rollup's creator anchors a settlement batch, the anchor is signed with a
 post-quantum key registered on-chain. The RDK can package that anchor as a
@@ -56,7 +56,7 @@ console.log(result.valid);
 `verifySettlementReceipt` checks against the chain and refuses to say `valid`
 without a `client`. In 0.5.0 its chain check could not complete against the live
 networks (it failed closed rather than reporting a genuine receipt as valid);
-0.6.0 fixed that and 0.6.1 (and every later release) compares every field of the receipt, but no anchor exists yet, so neither has been run on a real one.
+0.6.0 fixed that and 0.6.1 (and every later release) compares every field of the receipt; neither was run on a live anchor for this page.
 See [Settlement receipts](/rollups/settlement-receipts) for what a
 receipt does and does not prove and for the exact limits.
 

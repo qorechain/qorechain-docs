@@ -39,11 +39,11 @@ Alphabetical reference of terms, abbreviations, and acronyms used throughout the
 
 **IBC** — Inter-Blockchain Communication. A protocol for authenticated message passing between independent blockchains. QoreChain supports IBC channels for cross-chain token transfers and data relay.
 
-**Light Node** — A resource-light client that follows the chain by cross-checking block headers against one or more RPC endpoints, without holding full state. It does not serve queries to others. The protocol fee split reserves a **3%** share for the light-node reward program. Registration for the program is open and gated by a `lightnode_operator` licence ($50, bought on the Dashboard); on 27 October 2026 seven licences had been granted on mainnet and one light node was registered on each network. Running a node needs no licence. See [Light Node](/light-node/overview) and its [reward program status](/light-node/overview#reward-program-status).
+**Light Node** — A resource-light client that follows the chain by cross-checking block headers against one or more RPC endpoints, without holding full state. It does not serve queries to others. The protocol fee split reserves a **3%** share for the light-node reward program. Registration for the program is open and gated by a `lightnode_operator` licence ($50, bought on the Dashboard); on 11 December 2026 twelve licences had been granted on each network and four light nodes were registered on each (three of them active on mainnet). Running a node needs no licence. See [Light Node](/light-node/overview) and its [reward program status](/light-node/overview#reward-program-status).
 
 **MEV** — Maximal Extractable Value. The profit that can be obtained by reordering, inserting, or censoring transactions within a block. QoreChain's FairBlock module (tIBE encryption) is designed to mitigate MEV extraction; it is not yet enabled.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (security level 5). The NIST-standardized post-quantum digital signature scheme used by QoreChain, together with secp256k1, for hybrid transaction signatures on the native lane. Produces signatures of 4,627 bytes with public keys of 2,592 bytes.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (security level 5). The NIST-standardized post-quantum digital signature scheme used by QoreChain, together with secp256k1, for hybrid transaction signatures on the native lane. Produces signatures of 4,627 bytes with public keys of 2,592 bytes. This covers account signatures: mainnet validators sign blocks with Ed25519 only, while the testnet also requires an ML-DSA-65 validator signature since block 11,572,700.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism (security level 5). A NIST-standardized post-quantum key encapsulation scheme available in QoreChain's PQC algorithm registry for future encrypted communication channels.
 
@@ -55,7 +55,7 @@ Alphabetical reference of terms, abbreviations, and acronyms used throughout the
 
 **PRISM** — Policy-driven Reinforcement-learning for Intelligent State Machines. The reinforcement-learning optimization layer embedded in the QoreChain Consensus Engine (via the `x/rlconsensus` module). PRISM observes network metrics and is designed to propose deterministic consensus-parameter adjustments under circuit-breaker safety controls; today it runs in observation mode. See [PRISM Consensus Engine](/architecture/prism-consensus-engine).
 
-**Proof of possession (PoP)** — A signature a post-quantum key makes over its own registration details, proving that the registrant holds the private key. Optional on account key registration since v3.2.3 (`tx pqc register-key-v2 ... --pqc-key <name>`); required for bridge validator keys from v3.2.4 (on the testnet since 19 October 2026 and on mainnet since 23 October 2026).
+**Proof of possession (PoP)** — A signature a post-quantum key makes over its own registration details, proving that the registrant holds the private key. Available on account key registration since v3.2.3 (`tx pqc register-key-v2 ... --pqc-key <name>`): optional on mainnet, required by the testnet for a first registration; required for bridge validator keys from v3.2.4 (on the testnet since 19 October 2026 and on mainnet since 23 October 2026).
 
 **Protocol feature** — A behaviour switch that a release's upgrade handler turns on at one block height on every node (for example `pqc-sign-bytes-v2`, `evm-pqc-authorisation-window`), so history replays unchanged below that height.
 
@@ -79,7 +79,7 @@ Alphabetical reference of terms, abbreviations, and acronyms used throughout the
 
 **SNARK** — Succinct Non-interactive Argument of Knowledge. A type of zero-knowledge proof that can be verified quickly with a small proof size. Supported as a settlement paradigm in the RDK module for zk-rollups.
 
-**STARK** — Scalable Transparent Argument of Knowledge. A zero-knowledge proof system that requires no trusted setup and is built on hash functions rather than elliptic curves. Available as an alternative proof system for zk-rollup settlement in the RDK.
+**STARK** — Scalable Transparent Argument of Knowledge. A zero-knowledge proof system that requires no trusted setup and is built on hash functions rather than elliptic curves. Defined as a proof system in the RDK, but STARK keys and batches are refused since v3.2.8.
 
 **Stranded staker share / reward-pool reserve** — Amounts recorded at the v3.2.0 upgrade that move only by a governance vote; governance released them in October 2026 (the corrected remainder of the stranded share, recomputed at v3.2.3, was released by proposal 12). See [Tokenomics](/architecture/tokenomics#stranded-and-reserve).
 

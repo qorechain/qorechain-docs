@@ -40,7 +40,7 @@ QoreX is non-custodial: QoreChain Association cannot recover a lost wallet, rese
 - **My money (app).** Savings goals, a money calendar, payment reminders you confirm yourself, split expenses, a monthly summary, watched wallets and alerts, all kept on the phone. See [My money](/qorex/my-money).
 - **Developer mode.** A switch (off by default) that adds 17 tools: inspectors, a transaction simulator, contract and deployment review, rollup profiles, offline and multisig signing, and a place for AI agents to propose transactions that you approve. Nothing in it changes a signing rule. See [Developer mode](/qorex/developer-mode).
 - **Testnet-only network features.** Send to another chain over IBC, a QoreChain Bridge screen and Solana on QoreChain exist on the testnet only. See [Testnet features](/qorex/testnet-features).
-- **Small footprint.** The extension asks the browser for one API permission, `storage`, and ships no analytics or tracking code. Push tells the server only your public addresses and the notification says only "QOR received".
+- **Small footprint.** The extension asks for `storage`, plus (in Chrome and Firefox) `nativeMessaging` for the optional AI agents tool, and ships no analytics or tracking code. Push tells the server only your public addresses and the notification says only "QOR received".
 
 ## How to use {#how-to-use}
 
@@ -255,7 +255,7 @@ Highlights since 1.0.9 / 0.2.6:
 - Approval screens that show every message, the fee, spending limits and expiry, and refuse what QoreX cannot display; **`signAndBroadcast`** for dApps; **Connected sites** with Revoke (extension); the **EVM access window** - see [Security & Recovery](/qorex/security-and-recovery) and the [Browser Extension](/qorex/browser-extension).
 - Fixes: a funded account could momentarily vanish from "Your accounts" (1.0.9); Android hardware Back now goes back one screen (1.1.1); the recovery phrase is withheld from non-accessibility services on Android 14 and later (1.1.6).
 
-QoreX works on mainnet `qorechain-vladi` (live since 7 June 2026), which has run chain **v3.2.9** since 26 November 2026 (v3.2.8 from 18 November 2026, v3.2.7 from 12 November 2026, v3.2.6 from 4 November 2026, v3.2.5 from 29 October 2026, v3.2.4 from 23 October 2026). Signing format, addresses, decimals and memos did not change in the upgrades up to v3.2.8. QoreX 1.2.4 / 0.4.3 added handling for the v3.2.8 rules (EVM window scope, gas limits and the network's gas price), so keep QoreX up to date.
+QoreX works on mainnet `qorechain-vladi` (first launched 7 June 2026; first block of the current chain 29 June 2026), which has run chain **v3.2.10** since 9 December 2026 (v3.2.9 from 26 November 2026, v3.2.8 from 18 November 2026, v3.2.7 from 12 November 2026, v3.2.6 from 4 November 2026, v3.2.5 from 29 October 2026, v3.2.4 from 23 October 2026). Signing format, addresses, decimals and memos did not change in the upgrades up to v3.2.8. QoreX 1.2.4 / 0.4.3 added handling for the v3.2.8 rules (EVM window scope, gas limits and the network's gas price), so keep QoreX up to date.
 
 ## For developers {#developers}
 

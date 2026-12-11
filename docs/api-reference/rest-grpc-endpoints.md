@@ -18,7 +18,7 @@ QoreChain exposes three primary interfaces for programmatic access:
 All REST endpoints return JSON. gRPC endpoints use Protocol Buffers and can be consumed with any gRPC client. The RPC interface provides consensus-level queries and transaction broadcast.
 
 :::note
-These interfaces are available on both the **`qorechain-vladi`** mainnet (live since 7 June 2026) and the **`qorechain-diana`** testnet. The testnet runs node release **v3.2.10** (applied by testnet governance at height 10,654,800 on 24 November 2026, after v3.2.9 at height 10,424,000 on 20 November 2026, v3.2.8 at height 9,929,500 on 12 November 2026 and v3.2.7 at height 9,594,600 on 6 November 2026) and mainnet has run **v3.2.9** since 26 November 2026 (governance proposal 18, height 4,420,000), after v3.2.8 from 18 November 2026 (governance proposal 17, height 4,273,000). Mainnet applied v3.2.7 at height 4,164,600 on 12 November 2026 (governance proposal 16, after v3.2.6 at height 4,020,000 on 4 November 2026, governance proposal 15, v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet applied v3.2.5 at height 8,890,800 on 26 October 2026, v3.2.6 at height 8,970,638 on 27 October 2026, v3.2.7 at height 9,594,600, v3.2.8 at height 9,929,500, v3.2.9 at height 10,424,000 and v3.2.10 at height 10,654,800. Routes and fields added by a release appear on a network only once that network has applied the release. The route checks marked 4 November 2026 below were made against the public mainnet host after the v3.2.6 upgrade; the routes marked **v3.2.7** were checked on the public testnet host on 7 November 2026 and on the public mainnet host on 12 November 2026 after mainnet applied v3.2.7 (all routed; see the notes at each route). The base URLs below assume a locally running node. The public hosted endpoints are `https://api.qore.host` / `https://api-testnet.qore.host` (REST) and `https://rpc.qore.host` / `https://rpc-testnet.qore.host` (RPC), listed in [Networks](/appendix/networks#public-endpoints). **There is no public gRPC endpoint**: the hostnames `grpc.qore.host` and `grpc-testnet.qore.host` do not exist, so run your own node if you need gRPC.
+These interfaces are available on both the **`qorechain-vladi`** mainnet (first launched 7 June 2026; first block of the current chain 29 June 2026) and the **`qorechain-diana`** testnet. The testnet runs node release **v3.3.0** (applied by testnet governance at height 11,529,500 on 8 December 2026, after v3.2.10 at height 10,654,800 on 24 November 2026, v3.2.9 at height 10,424,000 on 20 November 2026, v3.2.8 at height 9,929,500 on 12 November 2026 and v3.2.7 at height 9,594,600 on 6 November 2026) and mainnet has run **v3.2.10** since 9 December 2026 (expedited governance proposal 21, height 4,653,500), after v3.2.9 from 26 November 2026 (governance proposal 18, height 4,420,000), v3.2.8 from 18 November 2026 (governance proposal 17, height 4,273,000). Mainnet applied v3.2.7 at height 4,164,600 on 12 November 2026 (governance proposal 16, after v3.2.6 at height 4,020,000 on 4 November 2026, governance proposal 15, v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet applied v3.2.5 at height 8,890,800 on 26 October 2026, v3.2.6 at height 8,970,638 on 27 October 2026, v3.2.7 at height 9,594,600, v3.2.8 at height 9,929,500, v3.2.9 at height 10,424,000, v3.2.10 at height 10,654,800 and v3.3.0 at height 11,529,500. Routes and fields added by a release appear on a network only once that network has applied the release. The route checks marked 4 November 2026 below were made against the public mainnet host after the v3.2.6 upgrade; the routes marked **v3.2.7** were checked on the public testnet host on 7 November 2026 and on the public mainnet host on 12 November 2026 after mainnet applied v3.2.7 (all routed; see the notes at each route). The base URLs below assume a locally running node. The public hosted endpoints are `https://api.qore.host` / `https://api-testnet.qore.host` (REST) and `https://rpc.qore.host` / `https://rpc-testnet.qore.host` (RPC), listed in [Networks](/appendix/networks#public-endpoints). **There is no public gRPC endpoint**: the hostnames `grpc.qore.host` and `grpc-testnet.qore.host` do not exist, so run your own node if you need gRPC.
 :::
 
 ## Base URLs
@@ -43,7 +43,7 @@ The examples below use the public mainnet host; replace it with `https://api-tes
 | ------ | ---------------------------------------- | --------------------------------------------------------------------------- |
 | GET    | `/qorechain/pqc/v1/account/{address}`    | Post-quantum key registration for an account (`found`, key type, algorithm) |
 | GET    | `/qorechain/pqc/v1/evm_window/{address}` | The account's EVM-lane authorisation window and what remains of it          |
-| GET    | `/qorechain/pqc/v1/evm_limits`           | The EVM gas limits in force (per transaction 30,000,000); from v3.2.8, on both networks (mainnet since 18 November 2026; on 19 November 2026 it read `tx_max_gas` 30,000,000 and `precompile_input_max_bytes` 16,384); a node older than v3.2.8 answers `501` |
+| GET    | `/qorechain/pqc/v1/evm_limits`           | The EVM gas limits in force (per transaction 30,000,000 on mainnet and 16,777,216 on the testnet from v3.3.0); from v3.2.8, on both networks (mainnet since 18 November 2026; on 19 November 2026 it read `tx_max_gas` 30,000,000 and `precompile_input_max_bytes` 16,384); a node older than v3.2.8 answers `501` |
 | GET    | `/qorechain/pqc/v1/evm_delegation_consent/{address}` | The account's EIP-7702 delegation consent, current delegation and EVM nonce (since v3.2.2) |
 | GET    | `/qorechain/pqc/v1/protocol_features`    | **v3.2.4** (testnet since 19 October 2026; mainnet since 23 October 2026; `501` on an older node). Every protocol feature the binary knows, with `enabled`, `known` and `staged` flags |
 | GET    | `/qorechain/pqc/v1/kem/{address}`        | **v3.2.5** (both networks since 29 October 2026 on mainnet, 26 October on the testnet; `501` on an older node). The ML-KEM encryption key registered for an address in the native key registry: `{"found":false,"key":null}` when none is registered |
@@ -168,7 +168,7 @@ curl -s https://api.qore.host/qorechain/bridge/v1/config
 `chains/{chain_id}` returns one entry such as `{"chain": {"chain_id": "ethereum", "name": "Ethereum", "chain_type": "evm", "bridge_contract": "0x000…0", "status": "pending", "min_confirmations": 12, ...}}`.
 
 :::caution The bridge is not live yet
-All 37 configured bridge chains report `"status": "pending"` on both networks, and `validators` and `operations` are empty lists. These routes show the module's configuration; they do not mean assets can be bridged today. See [Bridge Architecture](/architecture/bridge-architecture).
+All 37 configured bridge chains report `"status": "pending"` on both networks, and `operations` is an empty list on both. `validators` is empty on mainnet; the testnet has three registered (11 December 2026). These routes show the module's configuration; they do not mean assets can be bridged today. See [Bridge Architecture](/architecture/bridge-architecture).
 :::
 
 ## Multilayer Module {#multilayer-module}
@@ -207,11 +207,11 @@ curl -s https://api.qore.host/qorechain/multilayer/v1/params
 }
 ```
 
-At the time of writing, `layers` is an empty list on both networks. The sample is the mainnet response; on the testnet `max_sidechains` is `64` (raised by governance proposal 16, passed 25 October 2026, for the builder event).
+`layers` is an empty list on mainnet; the testnet has 33 (11 December 2026). The sample is the mainnet response; on the testnet `max_sidechains` is `64` (raised by governance proposal 16, passed 25 October 2026, for the builder event).
 
 ## Burn Module {#burn-module}
 
-The burn module's read-only state is exposed over REST under `/qorechain/burn/v1/...`. Burn `params` include e.g. `gas_burn_rate=0.30`.
+The burn module's read-only state is exposed over REST under `/qorechain/burn/v1/...`. Burn `params` include e.g. `gas_burn_rate` (0.30 on mainnet, 0.10 on the testnet).
 
 | Method | Endpoint                              | Description                                                    |
 | ------ | ------------------------------------- | -------------------------------------------------------------- |
@@ -308,7 +308,7 @@ curl -s https://api.qore.host/qorechain/amm/v1/params
 }
 ```
 
-All seven AMM routes answer on both networks (checked 27 October 2026). At the time of writing there are no pools on either network (`{"pools": []}`). Answers for input that matches nothing: `pools/{pool_id}` with an unknown id returns HTTP `404` (`{"code":5,"message":"pool 1 not found"}`); `pool_by_denoms` with no pool for the pair returns `404` (`no pool for uqor/foo`); a quote for an unknown pool returns HTTP `400` with `{"code":3,"message":"pool not found"}`; `pools/{pool_id}/lp/{address}` returns `{"balance":"0"}` for an address with no LP position (the address must be a valid `qor1` bech32 address, otherwise `400`). The two quote routes and `pool_by_denoms` read their input from the query string, so they need parameters: without `amount_in` / `amount_out` they answer `400` (`invalid amount_in` / `invalid amount_out`).
+All seven AMM routes answer on both networks (checked 27 October 2026). Mainnet has no pools (`{"pools": []}`); the testnet has pools (7 on 11 December 2026). Answers for input that matches nothing: `pools/{pool_id}` with an unknown id returns HTTP `404` (`{"code":5,"message":"pool 1 not found"}`); `pool_by_denoms` with no pool for the pair returns `404` (`no pool for uqor/foo`); a quote for an unknown pool returns HTTP `400` with `{"code":3,"message":"pool not found"}`; `pools/{pool_id}/lp/{address}` returns `{"balance":"0"}` for an address with no LP position (the address must be a valid `qor1` bech32 address, otherwise `400`). The two quote routes and `pool_by_denoms` read their input from the query string, so they need parameters: without `amount_in` / `amount_out` they answer `400` (`invalid amount_in` / `invalid amount_out`).
 
 On the testnet the second denomination a pool needs is available: three governance-registered test tokens, see [Testnet test tokens (Fest)](#fest-tokens). There is no equivalent on mainnet, whose only bank denomination is `uqor`.
 
@@ -395,7 +395,7 @@ curl -s https://api.qore.host/qorechain/lightnode/v1/reward_pool
 `reserved` is the part of the pool that is held back and can only be moved by a governance vote. The per-node bounds are in `uqor`: `max_reward_per_block_per_node` is the per-block ceiling and, since v3.2.3, `max_reward_per_month_per_node` (`2000000000` uqor = 2,000 QOR per 30 days) is the monthly ceiling, prorated by block time and uptime so it no longer depends on how fast blocks come. A ceiling is not a promised amount. The sample is the live mainnet response read on 23 October 2026, after governance released the earlier reserve (proposal 8, 19 October 2026). From v3.2.4 (on the testnet since 19 October 2026; on mainnet since 23 October 2026) the response also has `monthly_cap_active`, `last_distribution_time` and `last_distribution_height`, and a node's bound starts at its own registration.
 
 :::note Registration needs a licence
-The chain refuses a light-node registration without an active `lightnode_operator` licence grant (`holders/lightnode_operator` lists the grants). On 27 October 2026 `stats` reports `"total_registered": "1"` on both mainnet and the testnet. See [Light Nodes](/light-node/overview) for the programme status.
+The chain refuses a light-node registration without an active `lightnode_operator` licence grant (`holders/lightnode_operator` lists the grants). On 11 December 2026 `stats` reports `"total_registered": "4"` on both mainnet and the testnet. See [Light Nodes](/light-node/overview) for the programme status.
 :::
 
 ## RDK Module {#rdk-module}
@@ -430,9 +430,9 @@ curl -s https://api.qore.host/qorechain/rdk/v1/params
 }
 ```
 
-At the time of writing `rollups` is an empty list on both networks, so the per-rollup routes answer `404` (for example `{"code":5,"message":"rollup foo not found"}`). `default_challenge_window` is expressed in seconds (`604800`). From v3.2.4 the optimistic challenge window of a newly submitted batch is measured in block time: on the testnet since height 8,337,253 (19 October 2026), on mainnet since height 3,742,566 (23 October 2026). Before the upgrade the chain converted the seconds value to blocks at a fixed 6 seconds per block. On the testnet governance proposal 17 (passed 27 October 2026) set `default_challenge_window` to `3600` (one hour) and `max_rollups` to `200` for the builder event, so the sample above (mainnet) differs from the testnet there; `rollups` is still empty on the testnet at the time of writing.
+On mainnet `rollups` is an empty list, so the per-rollup routes answer `404` there (for example `{"code":5,"message":"rollup foo not found"}`). `default_challenge_window` is expressed in seconds (`604800`). From v3.2.4 the optimistic challenge window of a newly submitted batch is measured in block time: on the testnet since height 8,337,253 (19 October 2026), on mainnet since height 3,742,566 (23 October 2026). Before the upgrade the chain converted the seconds value to blocks at a fixed 6 seconds per block. On the testnet governance proposal 17 (passed 27 October 2026) set `default_challenge_window` to `3600` (one hour) and `max_rollups` to `200` for the builder event, so the sample above (mainnet) differs from the testnet there. The testnet had 30 rollups on 11 December 2026.
 
-**v3.2.7 (testnet since 6 November 2026; the `rdk-zk-verification-key` switch has been on for mainnet since 12 November 2026):** a ZK rollup can register its verification key with `MsgSetVerificationKey` (and later change it with `MsgUpdateVerificationKey`), and a ZK batch for a rollup that has no key is refused before the fee is paid. These are messages, not queries: no REST route reads a registered key (the obvious paths answered `501` on 7 November 2026), and no ZK rollup is registered on the testnet (`rollups` is empty; mainnet had none either when last checked on 4 November 2026), so registration was not exercised end to end here. See [Version History](/appendix/version-history#v327).
+**v3.2.7 (testnet since 6 November 2026; the `rdk-zk-verification-key` switch has been on for mainnet since 12 November 2026):** a ZK rollup can register its verification key with `MsgSetVerificationKey` (and later change it with `MsgUpdateVerificationKey`), and a ZK batch for a rollup that has no key is refused before the fee is paid. These are messages, not queries: no REST route reads a registered key (the obvious paths answered `501` on 7 November 2026), and registration was not exercised for this page. On 11 December 2026 the testnet listed ZK (SNARK) rollups among its rollups, and mainnet had no rollup. See [Version History](/appendix/version-history#v327).
 
 ## Inflation Module {#inflation-module}
 
@@ -554,12 +554,11 @@ On 7 November 2026 the testnet answered `genesis_hash` `6Z9pa53SwiprqiAoNCqqUdj5
 
 ## gRPC-only modules {#grpc-only-modules}
 
-On mainnet (node release v3.2.9 since 26 November 2026; the module list was checked on 4 November 2026 on v3.2.6, apart from the `svm` row) these modules have a gRPC `Query` service but **no REST route**, apart from the exceptions in the table. Service names follow `qorechain.<module>.v1.Query`.
+On mainnet (node release v3.2.10 since 9 December 2026; the module list was checked on 4 November 2026 on v3.2.6, apart from the `svm` row) these modules have a gRPC `Query` service but **no REST route**, apart from the exceptions in the table. Service names follow `qorechain.<module>.v1.Query`.
 
 | Module        | gRPC query methods (mainnet)                           |
 | ------------- | ------------------------------------------------------ |
-| `ai`          | `Config`, `Stats`                                      |
-| `crossvm`     | `PendingMessages` (over REST since v3.2.5: `Params` at `/qorechain/crossvm/v1/params` and `Message` at `/qorechain/crossvm/v1/message/{id}`) |
+| `crossvm`     | None gRPC only: `PendingMessages`, `Message` and `Params` are served over REST (`/qorechain/crossvm/v1/pending`, `/message/{id}`, `/params`) |
 | `reputation`  | `Params` (also over REST since v3.2.6, see [Reputation Module](#reputation-module)) |
 | `rlconsensus` | `AgentStatus`, `Params`, `Observation`, `Reward`, `Policy`, `AppliedParams`, `LastAction` (also over REST since v3.2.6) |
 | `svm`         | `Slot`, `Account`, `Program` (v3.2.7 adds `ClusterInfo` on both networks, also over REST, see [SVM cluster identity](#svm-cluster-info)) |
@@ -567,7 +566,7 @@ On mainnet (node release v3.2.9 since 26 November 2026; the module list was chec
 
 The `rlconsensus` queries are served over REST on both networks from v3.2.6 (with two more methods, `AppliedParams` and `LastAction`); see [RL Consensus Module](#rlconsensus-module). Use `grpcurl` against your own node, or the [CLI query commands](/cli-reference/query-commands). The `rdk` queries are also available over REST (see [RDK Module](#rdk-module)); they were gRPC only before v3.2.2.
 
-The xQORE, BTC-restaking (Babylon) and FairBlock modules have no query service in the current release at all, over REST or gRPC. The inflation and gas-abstraction modules, which had none before v3.2.2, are served over REST (see [Inflation Module](#inflation-module) and [Gas Abstraction Module](#gas-abstraction-module)).
+The `ai` module serves `GET /qorechain/ai/v1/config` and `/stats` over REST. xQORE and FairBlock answer read queries (`GET /qorechain/xqore/v1/params`, `/totals`, `/position/{address}` and `GET /qorechain/fairblock/v1/config`, where FairBlock reports `enabled: false`), and BTC restaking answers `GET /qorechain/babylon/v1/positions/{address}` with an empty list. The inflation and gas-abstraction modules, which had none before v3.2.2, are served over REST (see [Inflation Module](#inflation-module) and [Gas Abstraction Module](#gas-abstraction-module)).
 
 ## Standard routes {#standard-routes}
 
@@ -593,7 +592,7 @@ The standard Cosmos SDK, IBC, EVM and QoreChain Native REST routes are also serv
 | `/ibc/apps/transfer/v1/params`                        | IBC transfer parameters                       |
 | `/ibc/core/client/v2/counterparty_info/{client_id}`   | **v3.2.6**. The IBC v2 counterparty registered for a client (`404` if none) |
 | `/ibc/core/client/v2/config/{client_id}`              | **v3.2.6**. The IBC v2 client config (`allowed_relayers`) |
-| `/cosmos/evm/erc20/v1/token_pairs`, `/token_pairs/{token}` | ERC20 token pairs (testnet: the three Fest test tokens and one IBC token; mainnet: none) |
+| `/cosmos/evm/erc20/v1/token_pairs`, `/token_pairs/{token}` | ERC20 token pairs (testnet: 15 pairs on 11 December 2026, the three Fest test tokens, two other ERC-20 tokens and ten IBC tokens; mainnet: none) |
 
 The QoreChain Native prefix is `/cosmwasm/wasm/v1/...`; `/cosmos/wasm/v1/...` is not served.
 
@@ -607,7 +606,7 @@ The IBC v2 client query service was served over gRPC before, but its REST routes
 | `/ibc/core/client/v2/config/{client_id}` | `200`, `{"config":{"allowed_relayers":[]}}` (an empty list means any relayer) | `200`, `{"config":{"allowed_relayers":[]}}` |
 | `/ibc/core/channel/v2/clients/{client_id}/next_sequence_send`, `/packet_commitments` and the other IBC v2 channel routes | answer (`404` when nothing is recorded for the client, `200` with an empty list for commitments) | answer, same shapes (checked 4 November 2026) |
 
-The IBC v1 routes (`/ibc/core/client/v1/...`, `/ibc/core/channel/v1/...`) answer on both networks. At the time of writing the testnet holds one IBC client and one open transfer channel (`channel-0`, with one IBC-denominated token), and mainnet has no IBC client, channel or IBC-denominated token. The rate-limit module answers at `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` and the 08-wasm checksum list at `/ibc/lightclients/wasm/v1/checksums`: on both networks the first returns an empty `rate_limits` list (no limit is set) and the second an empty `checksums` list. Mainnet answered both with `200` on 4 November 2026 (before v3.2.6 it answered `501`). The packet-forward query route `/ibc/apps/packetforward/v1/params` answered `501` on mainnet; no public route for it was found, so its settings are not readable over REST there.
+The IBC v1 routes (`/ibc/core/client/v1/...`, `/ibc/core/channel/v1/...`) answer on both networks. On 11 December 2026 the testnet had ten open transfer channels (`channel-0` to `channel-9`) with their clients and IBC-denominated tokens, and mainnet had no IBC client, channel or IBC-denominated token. The rate-limit module answers at `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` and the 08-wasm checksum list at `/ibc/lightclients/wasm/v1/checksums`: on mainnet the first returns an empty `rate_limits` list (no limit is set), while the testnet has limits set per channel; the second returns an empty `checksums` list on both. Mainnet answered both with `200` on 4 November 2026 (before v3.2.6 it answered `501`). The packet-forward query route `/ibc/apps/packetforward/v1/params` answered `501` on mainnet; no public route for it was found, so its settings are not readable over REST there.
 
 ### Testnet test tokens (Fest) {#fest-tokens}
 

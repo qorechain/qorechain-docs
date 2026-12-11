@@ -21,8 +21,8 @@ Phantom **ed25519** 키 또는 MetaMask / EVM **secp256k1** 키 — 가 최소 �
 있습니다. `GET /qorechain/abstractaccount/v1/config`가 `"enabled": false`를
 반환합니다. 체인 v3.2.0부터 이 플래그는 모든 경로(추상 계정 생성, 인증자 연결,
 `MsgExecuteEVM` / `MsgExecuteCosmos` 모두)에서 강제되며, 체인은 이러한 요청을
-`abstract account module is disabled`(코드 9)로 거부합니다. 어떤 트랜잭션으로도
-이를 켤 수 없습니다. `qorechain-diana` 테스트넷에서는 2026년 10월 27일에 같은
+`abstract account module is disabled`(코드 9)로 거부합니다. 일반 계정은 이를 켤 수 없습니다.
+모듈 설정은 거버넌스 제안(`MsgUpdateConfig`)을 통해서만 변경됩니다. `qorechain-diana` 테스트넷에서는 2026년 10월 27일에 같은
 경로가 `"enabled": true`를 반환했으므로, 아래 흐름을 그곳에서 시험해 볼 수 있습니다.
 메인넷에서 모듈이 활성화되기 전까지는 메인넷용 연결된 키 또는 위임 지출 흐름을
 구축하지 마시고, 그러한 흐름을 제공하기 전에 대상 네트워크에서 이 플래그를
@@ -66,31 +66,32 @@ Phantom **ed25519** 키 또는 MetaMask / EVM **secp256k1** 키 — 가 최소 �
 키 연결은 **소유자 서명**(정식 계정이 수행하는 일반적인 하이브리드
 트랜잭션)으로 이루어집니다. `MsgRegisterAuthenticator`는 키(스킴 + 원시
 공개키 바이트), 부여된 `permissions`, 그리고 `expiryUnix` 세션 만료 시각을
-지정합니다. 지출 한도는 `MsgUpdateSpendingRules`를 통해 `SpendingRule`로
-첨부합니다:
+지정하며, 연결할 키의 [소유 증명](#link-v328)을 담습니다. 지출 한도는
+`MsgUpdateSpendingRules`를 통해 `SpendingRule`로 첨부합니다.
+`linkAuthenticatorMsgs`(SDK 0.14.0 이상)는 두 메시지를 보낼 순서대로 구성합니다:
 
 ```ts
-import { msg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
 
-// The Phantom wallet in the browser:
-const phantomPubkey = window.solana.publicKey.toBytes(); // 32-byte ed25519
-
-// 1) Link the key: least privilege ("send" only) + a session expiry.
-const register = msg.abstractaccount.registerAuthenticator({
-  owner: canonicalAccount,          // the PQC-required account ("qor1…")
-  accountAddress: canonicalAccount, // the account the key may act for
-  scheme: "ed25519",                // Phantom keys are ed25519
-  pubkey: phantomPubkey,
-  permissions: ["send"],            // e.g. "send", "evm", "svm" — never "all" for a hot key
-  expiryUnix: String(Math.floor(Date.now() / 1000) + 7 * 24 * 3600), // 7 days
-  label: "phantom",
+// 1) The Phantom key signs the link message (Phantom signMessage).
+const proof = await signAuthenticatorLinkPhantom({
+  chainId: "qorechain-diana",
+  account: canonicalAccount, // the PQC-required account ("qor1…")
+  wallet: window.solana,
 });
 
-// 2) Bound what it can move: per-tx and daily limits, uqor only.
-const limits = msg.abstractaccount.updateSpendingRules({
+// 2) Build the spending rule and the link, in the order to send them.
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  accountAddress: canonicalAccount,
-  rules: [
+  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
+  scheme: proof.scheme,         // "ed25519" for Phantom
+  pubkey: proof.pubkey,
+  possessionProof: proof.possessionProof,
+  permissions: ["send"],        // e.g. "send", "evm", "svm"; never "all" for a hot key
+  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600, // 7 days
+  label: "phantom",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
     {
       id: "phantom-hot",
       perTxLimit: "1000000",    // ≤ 1 QOR per spend
@@ -101,18 +102,18 @@ const limits = msg.abstractaccount.updateSpendingRules({
   ],
 });
 
-// Broadcast BOTH owner-signed (hybrid) — e.g. via the hybrid tx path:
-// await signAndBroadcastHybrid({ ..., messages: [register, limits] });
+// Sign `msgs` in ONE owner-signed hybrid transaction, for example with
+// client.connectTx(ownerSigner, { pqcKeypair }) and tx.signAndBroadcast(msgs, "auto").
 ```
 
 :::caution 규칙은 존재할 때만 키를 제한합니다
-체인은 다음 순서로 한도를 결정합니다. 인증자 자체의 규칙이 설정되어 있고
-`enabled`이면 그 규칙, 그렇지 않으면 계정의 첫 번째 `enabled` 규칙, 그것도
-없으면 **규칙이 없으며, 이 경우 한도가 없습니다**. `enabled: false`로 저장된
-규칙은 한도 0이 아니라 한도 없음입니다. `MsgRegisterAuthenticator`에는 규칙이
-포함되지 않으므로, 해당 메시지만으로 연결된 키는 계정 수준 규칙에 의해서만
-제한됩니다. `MsgUpdateSpendingRules`로 규칙을 의도적으로 설정하고, 키에
-필요한 권한만 등록하세요. 한도는 연결된 키가 입힐 수 있는 피해를 제한할 뿐이며,
+체인은 인증자 자체의 규칙이 설정되어 있고 `enabled`이면 그 규칙을, 그렇지
+않으면 계정의 첫 번째 `enabled` 규칙을 사용합니다. `enabled: false`로 저장된
+규칙은 한도 0이 아니라 한도 없음입니다. 체인 v3.2.8부터 `send`, `evm`, `deploy`,
+`svm`, `all` 권한이 있는 키는 모든 denom을 제한하는 규칙이 있어야 합니다. 규칙이
+없으면 연결할 수 없고, 이전에 연결된 키는 동작을 시도할 때 거부됩니다.
+`MsgRegisterAuthenticator`에는 규칙이 포함되지 않으므로, `MsgUpdateSpendingRules`로
+계정 규칙을 설정하고 키에 필요한 권한만 등록하세요. 한도는 연결된 키가 입힐 수 있는 피해를 제한할 뿐이며,
 키를 철회하는 것을 대체하지 않습니다. 지출 규칙은 인증자와 세션 키에만 적용되며
 소유자 자신의 키에는 적용되지 않습니다(EVM 레인에서 소유자의 키는 EVM 윈도우로 제한됩니다).
 :::
@@ -127,36 +128,12 @@ pubkey })`를 브로드캐스트합니다.
 위의 등록은 **소유 증명**이 없으면 거부됩니다. 연결할 키가 체인, 계정, 방식, 키를
 명시한 일반 텍스트 메시지에 서명하는 것입니다. `send`, `evm`, `deploy`, `svm`,
 `all` 권한이 있는 키는 계정의 첫 번째 활성 지출 규칙이 모든 denom을 제한해야 합니다.
-SDK 0.14.0에는 둘 모두를 위한 헬퍼가 있으며, `linkAuthenticatorMsgs`는 지출 규칙과
-연결을 소유자가 서명하는 한 트랜잭션에서 보낼 순서대로 구성합니다. 이 스니펫은
-0.14.0 소스를 따랐으며 실행하지 않았습니다.
+SDK 0.14.0에는 둘 모두를 위한 헬퍼가 있습니다. 위의 예제는 Phantom으로 연결
+메시지에 서명하고(`signAuthenticatorLinkPhantom`), `linkAuthenticatorMsgs`가 지출
+규칙과 연결을 소유자가 서명하는 한 트랜잭션용으로 구성합니다. 이 페이지의 연결
+예제는 SDK 0.15.0에 대해 타입 검사를 통과했으며 네트워크에 전송하지는 않았습니다.
 
-```ts
-import { linkAuthenticatorMsgs, signAuthenticatorLinkPhantom } from "@qorechain/sdk";
-
-// The key being linked signs the link message (Phantom signMessage here).
-const proof = await signAuthenticatorLinkPhantom({
-  chainId: "qorechain-diana",
-  account: canonicalAccount,
-  wallet: window.solana,
-});
-
-const msgs = linkAuthenticatorMsgs({
-  owner: canonicalAccount,
-  chainId: "qorechain-diana",   // optional: checks the proof before anything is built
-  scheme: proof.scheme,
-  pubkey: proof.pubkey,
-  possessionProof: proof.possessionProof,
-  permissions: ["send"],
-  expiryUnix: Math.floor(Date.now() / 1000) + 7 * 24 * 3600,
-  label: "phantom",
-  // Replaces the account's rules wholesale: pass every rule to keep.
-  spendingRules: [{ id: "phantom-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] }],
-});
-// Sign msgs in one owner-signed hybrid transaction.
-```
-
-같은 파일에 다른 키 유형을 위한 `signAuthenticatorLinkEd25519`,
+SDK에는 다른 키 유형을 위한 `signAuthenticatorLinkEd25519`,
 `signAuthenticatorLinkSecp256k1`, `signAuthenticatorLinkEip191`,
 `signAuthenticatorLinkMetaMask`가 있으며, 등록 컴포저는 빈 증명을 거부합니다.
 v3.2.8 미만 네트워크에서는 증명이 선택 사항으로 남습니다.
@@ -254,28 +231,42 @@ console.log(result.transactionHash);
 
 ## MetaMask로 지출하기 (EVM 레인)
 
-MetaMask 키는 `registerEthAuthenticatorMsg`를 사용해 **20바이트 ETH 주소**
-(스킴 `secp256k1`)로 연결하며, 동일한 종류의 다이제스트에 대한 65바이트
+MetaMask 키는 **20바이트 ETH 주소**(스킴 `secp256k1`)로 연결하며, 동일한 종류의 다이제스트에 대한 65바이트
 EIP-191 `personal_sign` 서명으로 지출을 승인합니다.
 
 **1) 소유자가 MetaMask 주소를 연결** (소유자 서명, 하이브리드):
 
 ```ts
-import { registerEthAuthenticatorMsg } from "@qorechain/sdk";
+import { linkAuthenticatorMsgs, signAuthenticatorLinkMetaMask } from "@qorechain/sdk";
 
 const [ethAddress] = await window.ethereum.request({
   method: "eth_requestAccounts",
   params: [],
 });
 
-const register = registerEthAuthenticatorMsg({
+// The MetaMask key signs the link message (EIP-191 personal_sign).
+const proof = await signAuthenticatorLinkMetaMask({
+  chainId: "qorechain-diana",
+  account: canonicalAccount,
+  provider: window.ethereum,
+  address: ethAddress,          // 0x-hex 20-byte address = the authenticator pubkey
+});
+
+const msgs = linkAuthenticatorMsgs({
   owner: canonicalAccount,
-  ethAddress,                 // 0x-hex 20-byte address = the authenticator pubkey
-  permissions: ["evm"],       // EVM lane only
+  chainId: "qorechain-diana",
+  scheme: proof.scheme,         // "secp256k1"
+  pubkey: proof.pubkey,         // the 20 address bytes
+  possessionProof: proof.possessionProof,
+  permissions: ["evm"],         // EVM lane only
   expiryUnix: Math.floor(Date.now() / 1000) + 24 * 3600, // 24 h session
   label: "metamask",
+  // Replaces the account's rules wholesale: pass every rule to keep.
+  spendingRules: [
+    { id: "metamask-hot", enabled: true, perTxLimit: "1000000", allowedDenoms: ["uqor"] },
+  ],
 });
-// broadcast owner-signed (hybrid), like any other message
+// broadcast `msgs` owner-signed (hybrid) in one transaction
 ```
 
 **2) MetaMask가 EVM 전송을 승인** — `buildMetaMaskExecuteEvm`은 다이제스트를

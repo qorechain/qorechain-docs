@@ -10,7 +10,7 @@ sidebar_position: 4
 Join the live QoreChain Diana testnet by configuring your node with the correct genesis file, peers, and network settings.
 
 :::note
-This page covers the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) has been live since 7 June 2026 (release **v3.2.9** since 26 November 2026; the testnet is one release ahead on v3.2.10) and has its own dedicated **Connecting to Mainnet** page with separate genesis, peers, and connection details. The testnet has run **v3.2.10** since 24 November 2026, after v3.2.9 from 20 November (it ran v3.2.8 from 12 November, v3.2.7 from 6 November and v3.2.6 from 27 October; mainnet applied v3.2.6 on 4 November 2026, v3.2.7 on 12 November 2026, v3.2.8 on 18 November 2026 and v3.2.9 on 26 November 2026); its release manifest is at [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+This page covers the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**; first launched 7 June 2026; first block of the current chain 29 June 2026) runs release **v3.2.10** since 9 December 2026 and has its own dedicated **Connecting to Mainnet** page with separate genesis, peers, and connection details. The testnet is one release ahead: it has run **v3.3.0** since 8 December 2026 (height 11,529,500), after v3.2.10 from 24 November (it ran v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November and v3.2.6 from 27 October); its release manifest is at [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Public Endpoints
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-The testnet takes coordinated upgrades through governance proposals, so its manifest carries an `upgradeHeight` and `minCompatible` equals the current version. A node that joins now needs the release in the manifest, which is **v3.2.10**. Since 24 November 2026 the testnet release is v3.2.10 (height 10,654,800, expedited testnet governance proposal 43; v3.2.9 ran from height 10,424,000 on 20 November). Read on 29 November 2026, the manifest had `version` 3.2.10, `minCompatible` 3.2.10 and `upgradeHeight` 10654800, and its binary was `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 bytes, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Copy the whole `lib/` folder of the bundle, and read `version`, `minCompatible`, `upgradeHeight` and the bundle name, size and sha256 from the manifest. On 12 November 2026 (v3.2.8) the manifest read `version` 3.2.8, `minCompatible` 3.2.8 and `upgradeHeight` 9929500, and its binary was `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 bytes, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; verify the sha256 before you run the binary). For reference, on 7 November 2026 (v3.2.7) the manifest read `version` 3.2.7, `minCompatible` 3.2.7 and `upgradeHeight` 9594600, and its binary was `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 bytes, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; read the values from the manifest again and verify the sha256 before you run the binary). Its note says the release includes post-quantum multisig, calibrated post-quantum verification gas, cross-VM improvements and more reliable JSON-RPC block reads. Keep the system clock NTP-synchronised.
+The testnet takes coordinated upgrades through governance proposals, so its manifest carries an `upgradeHeight` and `minCompatible` equals the current version. A node that joins now needs the release in the manifest, which is **v3.3.0** (height 11,529,500, expedited testnet governance proposal 73, 8 December 2026). Read on 11 December 2026, the manifest had `version` 3.3.0, `minCompatible` 3.3.0 and `upgradeHeight` 11529500, and its binary was `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`). Copy the whole `lib/` folder of the bundle, and read `version`, `minCompatible`, `upgradeHeight` and the bundle name, size and sha256 from the manifest. On 29 November 2026 (v3.2.10) the manifest read `version` 3.2.10, `minCompatible` 3.2.10 and `upgradeHeight` 10654800, and its binary was `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 bytes, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). On 12 November 2026 (v3.2.8) the manifest read `version` 3.2.8, `minCompatible` 3.2.8 and `upgradeHeight` 9929500, and its binary was `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 bytes, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`). For reference, on 7 November 2026 (v3.2.7) the manifest read `version` 3.2.7, `minCompatible` 3.2.7 and `upgradeHeight` 9594600, and its binary was `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 bytes, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Keep the system clock NTP-synchronised.
 
 **Node still on v3.2.7.** It stops at height 9,929,500. Replace `qorechaind` and copy the whole `lib/` folder of the v3.2.8 bundle (it adds one library next to the existing ones), then start it again: the state is kept and no resync is needed.
 
@@ -71,8 +71,9 @@ The testnet takes coordinated upgrades through governance proposals, so its mani
 | v3.2.8 | 9,929,500 | 12 November 2026 (about 03:35 UTC) |
 | v3.2.9 | 10,424,000 | 20 November 2026 (about 08:58 UTC) |
 | v3.2.10 | 10,654,800 | 24 November 2026 (about 07:32 UTC) |
+| v3.3.0 | 11,529,500 | 8 December 2026 (about 22:33 UTC) |
 
-The testnet takes each release before mainnet. Mainnet applied v3.2.4 at height 3,742,566 on 23 October 2026, v3.2.5 at height 3,906,833 on 29 October 2026 (governance proposal 14), v3.2.6 at height 4,020,000 on 4 November 2026 (governance proposal 15), v3.2.7 at height 4,164,600 on 12 November 2026 (governance proposal 16), v3.2.8 at height 4,273,000 on 18 November 2026 (governance proposal 17), and v3.2.9 at height 4,420,000 on 26 November 2026 (governance proposal 18). Mainnet runs v3.2.9 since 26 November 2026. The testnet is one release ahead: it runs v3.2.10 since 24 November 2026 (v3.2.9 there from 20 November 2026). The manifests are separate, so never copy a binary between the two networks (the additions are listed in [Version History](/appendix/version-history#v3210)).
+The testnet takes each release before mainnet. Mainnet applied v3.2.4 at height 3,742,566 on 23 October 2026, v3.2.5 at height 3,906,833 on 29 October 2026 (governance proposal 14), v3.2.6 at height 4,020,000 on 4 November 2026 (governance proposal 15), v3.2.7 at height 4,164,600 on 12 November 2026 (governance proposal 16), v3.2.8 at height 4,273,000 on 18 November 2026 (governance proposal 17), v3.2.9 at height 4,420,000 on 26 November 2026 (governance proposal 18) and v3.2.10 at height 4,653,500 on 9 December 2026 (governance proposal 21). The testnet is one release ahead: it runs v3.3.0 since 8 December 2026. From block 11,572,700 (9 December 2026) a testnet validator must sign with ML-DSA-65 beside Ed25519; mainnet validators sign with Ed25519 only. The manifests are separate, so never copy a binary between the two networks (the additions are listed in [Version History](/appendix/version-history#v330)).
 
 ---
 
@@ -126,7 +127,7 @@ minimum-gas-prices = "0.1uqor"
 
 ### Recommended Settings
 
-A full node does not choose the block time — validators do (the testnet currently produces a block about every 1.3 seconds). Leave the consensus timeouts at their defaults unless you operate a validator and have been given values by the validator group. A useful mempool setting for a public RPC node, in `config.toml`:
+A full node does not choose the block time — validators do (the testnet currently produces a block about every 1.5 seconds). Leave the consensus timeouts at their defaults unless you operate a validator and have been given values by the validator group. A useful mempool setting for a public RPC node, in `config.toml`:
 
 ```toml
 [mempool]
@@ -144,7 +145,23 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
-Set the `[statesync]` section of `config.toml` with those values and the `rpcServers` from the manifest — see [Running a Node](/developer-guide/running-a-node) for the full workflow.
+Set the `[statesync]` section of `config.toml` with those values and the `rpcServers` from the manifest. See [Running a Node](/developer-guide/running-a-node) for the full workflow.
+
+### Set `trust_pq_hash` {#trust-pq-hash}
+
+On the testnet, state sync also needs `trust_pq_hash` in `[statesync]`: without it a new node refuses to start. The manifest does not carry this value and the public join script does not set it, so add it by hand. The trust height must be 11,572,700 or later. The value is the last 32 bytes of `keys.binding` (base64 of 64 bytes) from the `pq_commit` route at your trust height, written as 64 hex characters:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=${TRUST_HEIGHT}" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<the 64 hex characters>"
+```
+
+The route and the shape of its answer were read from the live endpoint on 11 December 2026. A node was not started with the value for this page.
 
 ---
 

@@ -21,7 +21,7 @@ Les commandes ci-dessous utilisent `qorechaind`. Ajoutez les indicateurs de tran
 :::
 
 :::caution Aucun pool n'existe encore sur le mainnet
-Le module AMM est en production sur le mainnet et le testnet (le mainnet en v3.2.9 depuis le 26 novembre 2026 ; le testnet en v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre). **Aucun pool n'a encore été créé sur le mainnet** (vérifié le 30 octobre 2026 puis de nouveau le 4 novembre 2026 : `GET /qorechain/amm/v1/pools` y renvoie une liste vide). Le testnet a un pool (id 1, `uqor` contre un jeton de test Fest ; testnet uniquement, sans valeur). Les denoms des exemples ci-dessous (`uusdc`, `uusdt`) sont illustratifs : aucun actif de ce type n'existe aujourd'hui sur les réseaux. Tant qu'aucun pool n'existe, toute commande de swap ou d'ajout de liquidité échoue avec une erreur de pool introuvable.
+Le module AMM est en production sur le mainnet et le testnet (le mainnet en v3.2.10 depuis le 9 décembre 2026 ; le testnet en v3.3.0 depuis le 8 décembre 2026). **Aucun pool n'a encore été créé sur le mainnet** (vérifié le 30 octobre 2026 puis de nouveau le 4 novembre 2026 : `GET /qorechain/amm/v1/pools` y renvoie une liste vide). Le mainnet n'en avait toujours aucun le 11 décembre 2026. Le testnet a des pools, dont des pools contre les jetons de test Fest (testnet uniquement, sans valeur) ; interrogez `GET /qorechain/amm/v1/pools` pour la liste actuelle. Les denoms des exemples ci-dessous (`uusdc`, `uusdt`) sont illustratifs : aucun actif de ce type n'existe aujourd'hui sur les réseaux. Tant qu'aucun pool n'existe, toute commande de swap ou d'ajout de liquidité échoue avec une erreur de pool introuvable.
 :::
 
 ## Paramètres du module {#parameters}
@@ -171,7 +171,7 @@ Un devis sur un pool qui n'existe pas renvoie une erreur de pool introuvable.
 
 ### Jetons Fest du testnet {#fest-tokens}
 
-La gouvernance du testnet a enregistré trois contrats ERC-20 de test, **fUSD** (6 décimales), **fETH** (18) et **fBTC** (8), afin qu'ils existent comme coins bank avec les dénominations sensibles à la casse `erc20:<adresse du contrat EIP-55>` (listées sur la page [Faucet](/dashboard/faucet#fest-tokens)). Les détenteurs obtiennent le coin bank avec `MsgConvertERC20` (l'expéditeur doit être une adresse bech32 `qor1...`) et peuvent créer un pool contre `uqor` avec la commande habituelle `create-pool` et les 100 QOR de frais de création. Ce sont des jetons de test réservés au testnet, sans aucune valeur, et aucun pool pour eux n'existe encore (vérifié le 27 octobre 2026). Le mainnet n'a pas de tels jetons.
+La gouvernance du testnet a enregistré trois contrats ERC-20 de test, **fUSD** (6 décimales), **fETH** (18) et **fBTC** (8), afin qu'ils existent comme coins bank avec les dénominations sensibles à la casse `erc20:<adresse du contrat EIP-55>` (listées sur la page [Faucet](/dashboard/faucet#fest-tokens)). Les détenteurs obtiennent le coin bank avec `MsgConvertERC20` (l'expéditeur doit être une adresse bech32 `qor1...`) et peuvent créer un pool contre `uqor` avec la commande habituelle `create-pool` et les 100 QOR de frais de création. Ce sont des jetons de test réservés au testnet, sans aucune valeur, et le testnet a des pools qui les utilisent (vérifié le 11 décembre 2026). Le mainnet n'a pas de tels jetons.
 
 ## Mettre en pause et reprendre un pool
 

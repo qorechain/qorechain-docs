@@ -10,7 +10,7 @@ sidebar_position: 7
 The `x/bridge` module is designed to connect QoreChain to the broader blockchain ecosystem through **37 chain configurations (36 external chains plus Injective, reached over IBC) and up to 8 IBC (Inter-Blockchain Communication) counterparties**. Every bridge operation is designed to be secured by post-quantum cryptography.
 
 :::caution Not live on either network
-The bridge module is deployed on mainnet and testnet, but **no bridge route is active**: all 37 chain configurations are in `pending` status with no bridge contract set, no bridge validators are registered, no bridge operation has ever been created, and no IBC channel exists on mainnet (the testnet has a single ICS-20 test channel to a chain with ID `provider`, none to the counterparties below). Everything below describes the intended design. Do not send assets expecting them to be bridged.
+The bridge module is deployed on mainnet and testnet, but **no bridge route is active**: all 37 legacy chain configurations are in `pending` status with no bridge contract set, the QCB routes are `pending` and closed, no bridge operation has ever been created, and mainnet has no IBC channel. The testnet has registered bridge validators and open IBC channels to other test networks, but no open bridge route. Everything below describes the intended design. Do not send assets expecting them to be bridged.
 :::
 
 ## Current status {#current-status}
@@ -19,11 +19,12 @@ The bridge module is deployed on mainnet and testnet, but **no bridge route is a
 |---|---|---|
 | Bridge module | enabled | enabled |
 | Chain configurations | 37, all `pending` | 37, all `pending` |
-| Bridge validators registered | 0 | 0 |
+| QCB routes (Ethereum, Base, BSC, Solana) | all `pending`, closed | all `pending`, closed |
+| Bridge validators registered | 0 | 3 |
 | Bridge operations | 0 | 0 |
-| IBC channels / clients | 0 / 0 | 1 / 1 (a test channel to the Cosmos Hub testnet) |
+| Open IBC channels | 0 | 10 (to other test networks) |
 
-(Checked 27 October 2026 against mainnet (then v3.2.4; v3.2.6 from 4 to 12 November 2026, v3.2.7 since 12 November 2026, v3.2.8 from 18 to 26 November 2026, v3.2.9 since 26 November 2026) and testnet (then v3.2.6; v3.2.8 from 12 November, v3.2.9 from 20 November, v3.2.10 since 24 November 2026). Read the live values with `qorechaind query bridge chains` and `qorechaind query bridge validators`, or over REST at `/qorechain/bridge/v1/chains` and `/qorechain/bridge/v1/validators`.) The module configuration is the same on both networks: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 and `large_transfer_threshold` 100,000 QOR (`100000000000` uqor). The IBC stack the module would use is ibc-go v10.7 (since v3.2.2), but no mainnet client or channel has been created (the testnet has one test client and channel, see above).
+(Checked 11 December 2026 against mainnet on v3.2.10 and the testnet on v3.3.0. Read the live values with `qorechaind query bridge chains` and `qorechaind query bridge validators`, or over REST at `/qorechain/bridge/v1/chains`, `/qorechain/bridge/v1/validators` and `/qorechain/bridge/v1/qcb/routes`.) The legacy module configuration is the same on both networks: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 and `large_transfer_threshold` 100,000 QOR (`100000000000` uqor). The IBC stack the module would use is ibc-go v10.7 (since v3.2.2); no mainnet client or channel has been created.
 
 ## Connection Overview
 
@@ -31,14 +32,14 @@ QoreChain is designed to support two bridge protocols operating in parallel:
 
 | Protocol | Connections          | Security Model                       | Use Case                                |
 | -------- | -------------------- | ------------------------------------ | --------------------------------------- |
-| **IBC**  | up to 8 channels (none open)  | Standard IBC (ICS-20) | Cosmos SDK-compatible chains            |
-| **QCB**  | 37 chain configs (all pending) | 7-of-10 Dilithium-5 multisig         | Non-IBC chains (EVM, Solana, TON, etc.) |
+| **IBC**  | up to 8 channels (none open on mainnet) | Standard IBC (ICS-20) | Cosmos SDK-compatible chains            |
+| **QCB**  | QCB routes (all pending); 37 legacy chain configs | PQC committee per route (the 7-of-10 multisig is the earlier design) | Non-IBC chains (EVM, Solana, TON, etc.) |
 
 The **37 chain configurations** are the **36 external chains** listed below plus **Injective**, which is configured as an IBC-type chain. There is no QoreChain loopback configuration. The planned IBC channels connect to Cosmos SDK-compatible chains.
 
 ## IBC Channels
 
-QoreChain is designed to maintain IBC connections to the following 8 chains, relayed by an IBC relayer. **None of these counterparties is connected yet** (mainnet has no IBC channel or client; the testnet has a single ICS-20 test channel to a chain with ID `provider`, checked 27 October 2026), so this table lists planned counterparties only:
+QoreChain is designed to maintain IBC connections to the following 8 chains, relayed by an IBC relayer. **Mainnet has no IBC channel.** The testnet has ten open ICS-20 channels to other test networks, including the Cosmos Hub, Osmosis, Injective, Akash and Celestia testnets (checked 11 December 2026). This table lists the planned mainnet counterparties:
 
 | Chain      | Description                    |
 | ---------- | ------------------------------ |
@@ -60,7 +61,9 @@ IBC packets and client updates are carried between chains by a relayer, a separa
 
 ## QCB (QoreChain Bridge) Protocol
 
-The QCB protocol uses a hub-and-spoke architecture secured by post-quantum cryptography. QoreChain acts as the hub, with a spoke configuration for each external chain.
+The QCB protocol uses a hub-and-spoke architecture secured by post-quantum cryptography. QoreChain acts as the hub.
+
+Since v3.2.9 bridging is designed around **QCB routes** (Ethereum, Base, BSC and Solana). They exist on both networks with status `pending`, and no route is open. The 37 chain configurations, the 7-of-10 multisig and the light client flows described below are the earlier design.
 
 ### External Chain Configurations (36)
 
@@ -118,7 +121,7 @@ To verify external-chain events trustlessly, the bridge is designed to run on-ch
 
 ## Deposit Flow (External to QoreChain)
 
-The sequence below shows the designed QCB deposit: assets are locked on an external chain, QoreChain validators submit PQC-signed attestations (7-of-10 Dilithium-5), and wrapped tokens are minted. Cosmos SDK-compatible chains would instead use the parallel IBC path (up to 8 channels, carried by an IBC relayer). Neither path is active; no deposit has ever been made.
+The sequence below shows the QCB deposit of the earlier design: assets are locked on an external chain, QoreChain validators submit PQC-signed attestations (7-of-10 Dilithium-5), and wrapped tokens are minted. Cosmos SDK-compatible chains would instead use the parallel IBC path (up to 8 channels, carried by an IBC relayer). Neither path is active; no deposit has ever been made.
 
 ```mermaid
 sequenceDiagram
@@ -175,7 +178,7 @@ QoreChain               QoreChain Validators           External Chain
 2. **Attest** — Validators attest to the burn event with Dilithium-5 signatures (7/10 threshold).
 3. **Unlock** — Once the threshold is reached, original assets are unlocked on the external chain.
 
-All bridge fees collected during withdrawals are routed to the `x/burn` module via the `bridge_fee` burn channel (100% of bridge fees are burned).
+On the QCB routes, 20% of each withdrawal fee is burned (`fee_burn_bps`). No bridge fee has been charged on either network.
 
 ### L2 → L1 withdrawals (rollups)
 
@@ -185,14 +188,14 @@ Rollup withdrawals do not use the bridge. They are paid by the `x/rdk` module wi
 
 ### PQC Multisig
 
-All QCB bridge operations require a **7-of-10 threshold** of Dilithium-5 post-quantum signatures from registered bridge validators. Each bridge validator registers with:
+In the earlier design, all QCB bridge operations require a **7-of-10 threshold** of Dilithium-5 post-quantum signatures from registered bridge validators. Each bridge validator registers with:
 
 * A QoreChain validator address
 * A Dilithium-5 public key (2,592 bytes)
 * A list of supported chains
 * A reputation score (maintained by `x/reputation`)
 
-Since v3.2.2 the module validates zero amounts and its configuration consistently on every path. **From v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026):** registering a bridge validator also requires a proof of possession of the Dilithium-5 key (the same `proof_of_possession` format as PQC key registration, see [Post-Quantum Security](/architecture/post-quantum-security#proof-of-possession)) and refuses a key that another bridge validator already uses. Earlier releases have no such check, and no bridge validator is registered on either network.
+Since v3.2.2 the module validates zero amounts and its configuration consistently on every path. **From v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026):** registering a bridge validator also requires a proof of possession of the Dilithium-5 key (the same `proof_of_possession` format as PQC key registration, see [Post-Quantum Security](/architecture/post-quantum-security#proof-of-possession)) and refuses a key that another bridge validator already uses. Earlier releases have no such check, and on 11 December 2026 no bridge validator was registered on mainnet (the testnet has three).
 
 ### Circuit Breakers
 
@@ -227,20 +230,15 @@ The bridge module integrates with the AI subsystem for route optimization (not e
 
 ## Bridge Administration
 
-### Post-deploy chain activation (no governance)
+### Chain activation
 
-As of chain version **v3.1.78**, a bridge chain can be activated and reconfigured after deployment with a single signed transaction — no governance proposal and no chain upgrade. A `bridge_admin` key (set in `BridgeConfig.BridgeAdmin` at genesis) or a holder of the `qcb_bridge` license can:
-
-* **`tx bridge update-chain-config`** — set a chain's contract address, confirmation count, architecture, and status (`MsgUpdateChainConfig`).
-* **`tx bridge set-verifier-bootstrap`** — select the active verifier for a chain and install its trust root (`MsgSetVerifierBootstrap`).
-
-This lets an operator bring a connected chain's bridge online — or rotate its verifier — directly, with authorization checked against the bridge admin key. As of chain version **v3.2.0** the bridge module also has its own module account (earlier releases had none, so the first deposit on an activated route would have failed).
+Since v3.2.9 the legacy chain configurations cannot be activated, and changes to their configuration and verifier trust roots are governance only. Bridging is designed around the QCB routes, which are `pending`; no route is open. (From v3.1.78 until v3.2.9 a `bridge_admin` key or a holder of the `qcb_bridge` licence could update a chain configuration and set its verifier directly.) As of chain version **v3.2.0** the bridge module has its own module account.
 
 Licences such as `qcb_bridge` are granted by the licence authority account. Since v3.2.3 (mainnet) governance can replace that account with a `MsgUpdateAuthority` proposal; the module itself is described in [Chain Licensing](/architecture/chain-licensing).
 
 ### Validating connected networks
 
-As of chain version **v3.1.79**, a validator that holds the matching `validator_<chain>` (or `qcb_bridge`) license can run the external network's client on the same node, provisioned automatically under QoreChain's orchestration once the license is activated. Drivers ship for all 37 bridge networks, classified by participation model (permissionless validator, capped/elected/admission, L2 full-node, and non-staking/trust-list). The external network's stake and signing keys are operator-supplied per network. See [Run a Validator](/developer-guide/running-a-validator#connected-networks) for operator steps. Because every chain configuration is `pending`, no connected network is being validated through the bridge today.
+As of chain version **v3.1.79**, a validator that holds the matching `validator_<chain>` (or `qcb_bridge`) license can run the external network's client on the same node, provisioned automatically under QoreChain's orchestration once the license is activated. Drivers ship for all 37 bridge networks, classified by participation model (permissionless validator, capped/elected/admission, L2 full-node, and non-staking/trust-list). The external network's stake and signing keys are operator-supplied per network. See [Run a Validator](/developer-guide/running-a-validator#connected-networks) for operator steps. Because no bridge route is open, no connected network is being validated through the bridge today.
 
 ## REST API Endpoints {#rest-api-endpoints}
 
@@ -276,4 +274,4 @@ The bridge module emits the following on-chain events:
 
 * [Bridging Assets](/user-guide/bridging-assets) — move assets across chains step by step.
 * [BTC Restaking via Babylon](/architecture/btc-restaking-babylon) — Bitcoin-backed security.
-* [Post-Quantum Security](/architecture/post-quantum-security) — PQC verification on IBC packets.
+* [Post-Quantum Security](/architecture/post-quantum-security) — the post-quantum signatures required on the native lane.

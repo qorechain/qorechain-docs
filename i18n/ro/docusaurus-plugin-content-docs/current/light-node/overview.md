@@ -11,7 +11,7 @@ sidebar_position: 1
 
 Rularea și sincronizarea unui nod nu necesită licență. Participarea la partea din recompense este un pas separat: necesită o licență `lightnode_operator`, stake delegat către validatori bonded și o înregistrare pe lanț (vezi [Cum accesați](#how-to-access)).
 
-Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.9` din 26 noiembrie 2026, după `v3.2.8` din 18 noiembrie; testnet-ul rulează `v3.2.10` din 24 noiembrie 2026, după `v3.2.8` din 12 noiembrie și `v3.2.9` din 20 noiembrie; 3.1.14 funcționează pe `v3.2.8` pe testnet, unde heartbeat-ul returnează codul 0, și nu a fost reverificat pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
+Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.10` din 9 decembrie 2026, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0, și nu a fost reverificat pe versiuni ulterioare sau pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
 
 ## Inovații {#innovations}
 
@@ -74,7 +74,7 @@ RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `ht
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Lanț | `qorechain-vladi` (lanț `v3.2.9`) | `qorechain-diana` (lanț `v3.2.10`) |
+| Lanț | `qorechain-vladi` (lanț `v3.2.10`) | `qorechain-diana` (lanț `v3.3.0`) |
 | RPC pentru nod | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pentru interogări | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Versiunea nodului light | 3.1.14 | 3.1.14 |
@@ -85,7 +85,7 @@ RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `ht
 - Un cont ale cărui cuvinte de recuperare le dețineți (cuvintele dvs., Keplr sau o cheie `qorechaind`), de preferat dedicat nodului. Un portofel custodial din Dashboard nu poate rula un nod decât dacă îi exportați seed-ul.
 - O licență `lightnode_operator` activă pe acea adresă (vezi mai jos).
 - Cel puțin **1.000 QOR** delegați de la acea adresă către validatori **bonded**, numărați ca total.
-- QOR în cont pentru comisionul de înregistrare de **1 QOR** și pentru comisioanele de tranzacție. Un heartbeat costă 0.25 uqor per gaz. Din 3.1.13, nodul setează limita de gaz a fiecărui heartbeat la cât a folosit heartbeat-ul anterior plus 25%, deci un heartbeat costă aproximativ 0.054 QOR (măsurat pe testnet: limită 216.000, folosit 165.774, taxă 54.000 uqor). Un heartbeat este scadent la fiecare 1.000 de blocuri, adică aproximativ 25 până la 27 pe zi pe mainnet, deci taxele ajung la aproximativ 1,4 QOR pe zi, circa 40 QOR pe lună. Versiunile 3.1.12 și anterioare folosesc plafonul complet de 300.000 de gaz și plătesc 0.075 QOR per heartbeat, adică aproximativ 1,9 până la 2 QOR pe zi. Nodul avertizează în jurnal când soldul cheltuibil al contului acoperă mai puțin de 3 zile de heartbeat-uri. Păstrează QOR cheltuibili în contul operatorului pentru ele, în plus față de stake-ul de 1.000 QOR: un nod care rămâne fără QOR nu mai trimite heartbeat-uri, devine inactiv și pierde uptime.
+- QOR în cont pentru comisionul de înregistrare de **1 QOR** și pentru comisioanele de tranzacție. Un heartbeat costă 0.25 uqor per gaz. Din 3.1.13, nodul setează limita de gaz a fiecărui heartbeat la cât a folosit heartbeat-ul anterior plus 25%, deci un heartbeat costă aproximativ 0.054 QOR (măsurat pe testnet: limită 216.000, folosit 165.774, taxă 54.000 uqor). Un heartbeat este scadent la fiecare 1.000 de blocuri, adică aproximativ 18 pe zi pe mainnet (timp de bloc de circa 4.8 s, măsurat la 11 decembrie 2026), deci taxele ajung la aproximativ 1 QOR pe zi, circa 30 QOR pe lună. Versiunile 3.1.12 și anterioare folosesc plafonul complet de 300.000 de gaz și plătesc 0.075 QOR per heartbeat, adică aproximativ 1,35 QOR pe zi. Nodul avertizează în jurnal când soldul cheltuibil al contului acoperă mai puțin de 3 zile de heartbeat-uri. Păstrează QOR cheltuibili în contul operatorului pentru ele, în plus față de stake-ul de 1.000 QOR: un nod care rămâne fără QOR nu mai trimite heartbeat-uri, devine inactiv și pierde uptime.
 - Un computer care rămâne pornit: nodul trebuie să trimită un heartbeat la fiecare 1.000 de blocuri și să mențină cel puțin 80% timp de funcționare pentru a fi plătit.
 
 **Obținerea unei licențe.** Pe Dashboard, deschideți **Nodes & Validators** (intrarea din bara laterală care se numea înainte **Tools**; pagina se află în continuare la `/tools`), alegeți fila **Light Node** și selectați rețeaua în antet. Dashboard necesită autentificare.
@@ -98,7 +98,7 @@ Puteți verifica o licență și direct: `GET /qorechain/license/v1/check/<addre
 ### Starea programului de recompense {#reward-program-status}
 
 :::note Înregistrarea este deschisă
-Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.2.9) și pe testnet (`qorechain-diana`, lanțul v3.2.10). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
+Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.2.10) și pe testnet (`qorechain-diana`, lanțul v3.3.0). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). La 11 decembrie 2026 erau înregistrate patru noduri light pe fiecare rețea. Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
 
 Manifestul de lansare (`https://download.qore.host/<net>/lightnode/latest.json`) conține semnalul oficial în câmpul `registration.open`. Pentru starea curentă interogați `GET /qorechain/license/v1/holders/lightnode_operator` și `GET /qorechain/lightnode/v1/stats` la `https://api.qore.host` (mainnet) sau `https://api-testnet.qore.host` (testnet).
 :::

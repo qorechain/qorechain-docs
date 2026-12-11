@@ -9,8 +9,8 @@ sidebar_position: 10
 
 Das Modul `x/fairblock` ist das Design von QoreChain zur Abwehr von Maximal-Extractable-Value-(MEV-)Angriffen mithilfe von Threshold-Identity-Based-Encryption. In Kombination mit einem 5-Lane-System zur Transaktionspriorisierung soll es eine Anti-MEV-Architektur bilden, die Nutzer vor Front-Running, Sandwich-Angriffen und anderen Formen der mempool-basierten Wertabschöpfung schützt.
 
-:::note Aktueller Stand (Einstellungen geprüft am 20. Oktober 2026 unter v3.2.4; das Mainnet läuft seit dem 26. November 2026 mit v3.2.9 und das Testnet seit dem 24. November 2026 mit v3.2.10, nach v3.2.9 ab dem 20. November)
-FairBlock ist **sowohl im Mainnet als auch im Testnet deaktiviert** (`enabled = false`), und die 5-Lane-Definitionen sind reine Konfiguration: Blockraum-Lanes werden vom aktiven Mempool bzw. Proposal-Handler nicht durchgesetzt. Der Node stellt keinen FairBlock-Transaktions- oder Abfragedienst bereit, und keine Version bis einschließlich v3.2.8 ändert daran im Mainnet etwas (die FairBlock-REST-Routen antworten auch im Testnet mit „nicht implementiert“, geprüft am 27. Oktober 2026). Diese Seite beschreibt das beabsichtigte Design.
+:::note Aktueller Stand (Einstellungen geprüft am 20. Oktober 2026 unter v3.2.4; das Mainnet läuft seit dem 9. Dezember 2026 mit v3.2.10 und das Testnet seit dem 8. Dezember 2026 mit v3.3.0)
+FairBlock ist **sowohl im Mainnet als auch im Testnet deaktiviert** (`enabled = false`), und die 5-Lane-Definitionen sind reine Konfiguration: Blockraum-Lanes werden vom aktiven Mempool bzw. Proposal-Handler nicht durchgesetzt. Es gibt keine FairBlock-Transaktion; die einzige Abfrage ist die Config-Route (`GET /qorechain/fairblock/v1/config`, `enabled: false` in beiden Netzwerken, geprüft am 11. Dezember 2026). Diese Seite beschreibt das beabsichtigte Design.
 
 Was die Live-Netzwerke stattdessen für AMM-Swaps tun, ist unter [AMM & On-Chain-Liquidität](/architecture/amm#swap-rules) beschrieben: eine Obergrenze für die Preisauswirkung und eine Preisprüfung bei Blockbeginn für Swaps, die keine Slippage-Grenze setzen. Dies sind Protokollregeln für den Swap, keine Transaktionsverschlüsselung.
 :::
@@ -30,10 +30,10 @@ Diese Angriffe schöpfen Wert von gewöhnlichen Nutzern ab und untergraben die F
 QoreChain begegnet MEV durch **Threshold Identity-Based Encryption (tIBE)**, ein kryptografisches Verfahren, bei dem:
 
 1. **Verschlüsselung**: Nutzer verschlüsseln ihre Transaktionen vor der Übertragung. Verschlüsselte Transaktionen sind **undurchsichtig** — Proposer, Validatoren und Mempool-Beobachter können den Inhalt der Transaktionen nicht lesen.
-2. **Aufnahme**: Proposer nehmen verschlüsselte Transaktionen in Blöcke auf, ohne deren Inhalt zu kennen. Da die Daten nicht lesbar sind, wird die Informationsasymmetrie beseitigt.
+2. **Aufnahme**: Proposer nehmen verschlüsselte Transaktionen in Blöcke auf, ohne deren Inhalt zu kennen. In dieser Phase können sie die Daten nicht lesen.
 3. **Entschlüsselung**: Nachdem eine Transaktion in einen Block übernommen wurde, steuert eine Schwellenanzahl von Validatoren Entschlüsselungsanteile bei. Sobald die Schwelle erreicht ist, wird die Transaktion entschlüsselt und ausgeführt.
 
-Dieser Ansatz stellt sicher, dass keine einzelne Partei eine Transaktion entschlüsseln kann, bevor sie unwiderruflich übernommen wurde, und eliminiert den MEV-Angriffsvektor an der Wurzel.
+Der Ansatz soll Front-Running begrenzen, indem Transaktionsinhalte bis zur Aufnahme verborgen werden.
 
 ### Struktur einer verschlüsselten Transaktion
 
@@ -63,7 +63,7 @@ In beiden aktiven Netzwerken (Mainnet und Testnet) ist das FairBlock-Modul eine 
 
 * Der Ante-Handler `FairBlockDecorator` ist in die Transaktionsverarbeitungs-Pipeline eingebunden, **leitet** jedoch alle Transaktionen ohne Änderung **durch**.
 * Wenn `enabled` auf `false` gesetzt ist (der Standard), delegiert der Decorator sofort an den nächsten Handler in der Kette.
-* Die vollständige tIBE-Aktivierung ist für ein zukünftiges Release geplant und steht noch aus, bis eine Validator-Schlüsselzeremonie die Threshold-Verschlüsselungsparameter festlegt.
+* Die vollständige tIBE-Aktivierung ist nicht implementiert; sie würde eine Validator-Schlüsselzeremonie erfordern, um die Threshold-Verschlüsselungsparameter festzulegen.
 
 ### FairBlock-Konfiguration
 
@@ -107,7 +107,7 @@ Gas-abstrahierte und gesponserte Transaktionen. Diese Lane ermöglicht gebühren
 
 ### Implementierungsstatus
 
-Die Lane-Konfiguration ist in den aktiven Netzwerken **nur datenbasiert**. Die Lane-Definitionen (Priorität, Blockraum-Anteil) werden bei der Anwendungsinitialisierung registriert, aber die tatsächliche Mempool-Umordnung über `PrepareProposal` und `ProcessProposal` ist ein zukünftiger Meilenstein. Derzeit werden alle Transaktionen unabhängig von der Lane-Zuweisung in Standardreihenfolge verarbeitet.
+Die Lane-Konfiguration ist in den aktiven Netzwerken **nur datenbasiert**. Die Lane-Definitionen (Priorität, Blockraum-Anteil) werden bei der Anwendungsinitialisierung registriert, aber die Mempool-Umordnung über `PrepareProposal` und `ProcessProposal` ist nicht implementiert. Derzeit werden alle Transaktionen unabhängig von der Lane-Zuweisung in Standardreihenfolge verarbeitet.
 
 ## Kombinierter Anti-MEV-Effekt (Design)
 
@@ -115,4 +115,4 @@ Die Lane-Konfiguration ist in den aktiven Netzwerken **nur datenbasiert**. Die L
 2. **Schicht 2: Priorisierung (Lanes)** — Verschlüsselte MEV-Lane-Transaktionen erhalten 20% reservierten Blockraum. Priorität 90 stellt die Aufnahme selbst bei Überlastung sicher.
 3. **Schicht 3: Threshold-Entschlüsselung** — Erst nach der Block-Übernahme geben Validatoren Entschlüsselungsanteile preis. Die Schwellenanforderung verhindert, dass ein einzelner Validator frühzeitig entschlüsselt.
 
-Beabsichtigtes Ergebnis: Sobald FairBlock aktiviert ist, wird die Informationsasymmetrie in jeder Phase des Transaktionslebenszyklus eliminiert, von der Übertragung bis zur Ausführung. Die Schwellenanforderung verteilt das Vertrauen auf die gesamte Validatorenmenge, was zeitverzögerte Entschlüsselung oder Commit-Reveal-Verfahren mit einer einzelnen Partei nicht leisten.
+Beabsichtigtes Ergebnis, falls FairBlock aktiviert wird: Front-Running wird begrenzt, weil die Transaktionsinhalte bis zur Aufnahme verborgen sind. Die Schwellenanforderung verteilt das Vertrauen auf die gesamte Validatorenmenge, was zeitverzögerte Entschlüsselung oder Commit-Reveal-Verfahren mit einer einzelnen Partei nicht leisten.

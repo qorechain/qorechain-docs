@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Ar trebui să vezi `code_id` ca al tău și `admin` gol în primul răspuns, iar în al doilea ținta ta `cosmwasm:qor1...` cu fixarea ei (`code_id`, `history_len` de `"1"`). La 22 noiembrie 2026, lista avea patru ținte (s-a schimbat de atunci: la 29 noiembrie 2026 conținea cinci intrări `cosmwasm:` și o intrare `svm:`, așa că citește-o în direct); a patra la 22 noiembrie era `qday-receipts` la `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fixată pe codul 865.
+Ar trebui să vezi `code_id` ca al tău și `admin` gol în primul răspuns, iar în al doilea ținta ta `cosmwasm:qor1...` cu fixarea ei (`code_id`, `history_len` de `"1"`). La 22 noiembrie 2026, lista avea patru ținte (s-a schimbat de atunci: la 11 decembrie 2026 conținea opt intrări `cosmwasm:` și o intrare `svm:`, așa că citește-o în direct); a patra la 22 noiembrie era `qday-receipts` la `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, fixată pe codul 865.
 
 ## Pasul 8: apeleaz-o dintr-un contract EVM {#call}
 

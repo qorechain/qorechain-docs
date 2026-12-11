@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain acceptă mai multe tipuri de portofele în mediile sale de execuție native, EVM și SVM. Alege portofelul care se potrivește cazului tău de utilizare.
 
 :::note
-Valorile de mai jos acoperă atât mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, activ din 7 iunie 2026, versiunea v3.2.9 din 26 noiembrie 2026), cât și testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie). Endpoint-urile publice pentru ambele rețele sunt listate în [Rețele](/appendix/networks#public-endpoints).
+Valorile de mai jos acoperă atât mainnet-ul **`qorechain-vladi`** (EVM chain ID **9801**, lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026; versiunea v3.2.10 din 9 decembrie 2026), cât și testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea v3.3.0 din 8 decembrie 2026). Endpoint-urile publice pentru ambele rețele sunt listate în [Rețele](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recomandat) {#qorex}
@@ -138,7 +138,7 @@ Endpoint-ul public SVM de mainnet este **doar pentru citire**. Pentru tranzacți
 
 ## Portofele cu suport PQC (obligatoriu pe calea Cosmos)
 
-QoreChain impune criptografie hibridă post-cuantică (PQC) pe calea de tranzacții cosmos. Pe rețelele live (v3.2.x), setarea implicită a rețelei este `hybrid_signature_mode = required` cu `allow_classical_fallback = false` — astfel încât **fiecare tranzacție pe calea cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura standard secp256k1 (ECDSA)**. Tranzacțiile cosmos exclusiv clasice provenite de la un cont PQC sunt respinse.
+QoreChain impune criptografie hibridă post-cuantică (PQC) pe calea de tranzacții cosmos. Pe rețelele live, setarea implicită a rețelei este `hybrid_signature_mode = required` cu `allow_classical_fallback = false` — astfel încât **fiecare tranzacție pe calea cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura standard secp256k1 (ECDSA)**. Tranzacțiile cosmos exclusiv clasice provenite de la un cont PQC sunt respinse.
 
 :::caution Tranzacțiile Cosmos necesită extensia hibridă PQC
 Trimiterea unei tranzacții clasice simple pe calea cosmos va fi respinsă. Trebuie să atașezi semnătura Dilithium-5 ca extensie de tranzacție `PQCHybridSignature`. Instrumentele standard CosmJS / Keplr nu produc singure această extensie — folosește comanda CLI `qorechaind tx pqc cosign`, semnarea hibridă din SDK-ul QoreChain (vezi mai jos) sau, pentru a o construi singur în cod, biblioteca open-source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`). Singurele excepții sunt gentx-urile de la genesis, tranzacțiile de înregistrare/migrare a cheilor PQC și un unjail de la un cont de operator care nu are nicio cheie înregistrată.
@@ -163,12 +163,12 @@ Comanda primește un nume de cheie și stochează cheia în `~/.qorechaind/pqc/<
 O cheie post-cuantică este **înregistrată explicit**, o singură dată pentru fiecare cont, printr-o tranzacție de înregistrare a cheii. Această tranzacție (și migrarea cheii) poate fi semnată clasic, astfel încât un cont complet nou să se poată inițializa; după aceea, fiecare tranzacție pe calea Cosmos trebuie să poarte semnătura hibridă.
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-Din v3.2.3 poți atașa o dovadă opțională a deținerii înregistrând cu `qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...`; lanțul refuză, de asemenea, cheile slabe, degenerate sau deja folosite. Fă backup fișierului cheii PQC la fel de atent ca fraza mnemonică. (O cheie poate fi re-derivată din fraza mnemonică cu `qorechaind tx pqc recover-key` și înlocuită cu `tx pqc rotate-key`.) QoreX și SDK-ul QoreChain înregistrează cheia în locul tău. Vezi [Prima tranzacție](/getting-started/first-transaction#register-pqc-key) pentru un transfer semnat complet.
+`--pqc-key` numește cheia locală din `gen-key` sau `recover-key`, iar CLI o folosește pentru a atașa o dovadă a deținerii. Această comandă funcționează pe ambele rețele (de la v3.2.3). Testnet-ul refuză o primă înregistrare fără dovadă (codul `pqc` 231, fără comision), așa că comanda veche `tx pqc register-key`, care nu poate purta una, nu poate face acolo o primă înregistrare. Un cont care are deja o cheie înregistrată nu are nimic de făcut. Lanțul refuză, de asemenea, cheile slabe, degenerate sau deja folosite. Fă backup fișierului cheii PQC la fel de atent ca fraza mnemonică. (O cheie poate fi re-derivată din fraza mnemonică cu `qorechaind tx pqc recover-key` și înlocuită cu `tx pqc rotate-key`.) QoreX și SDK-ul QoreChain înregistrează cheia în locul tău. Vezi [Prima tranzacție](/getting-started/first-transaction#register-pqc-key) pentru un transfer semnat complet.
 
 ### Semnare hibridă cu SDK-ul
 

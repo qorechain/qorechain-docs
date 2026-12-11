@@ -23,7 +23,7 @@ Modelul economic al QoreChain este centrat pe tokenul nativ **QOR** și are o **
 | **Prefix Bech32**     | `qor` (conturi: `qor1...`, validatori: `qorvaloper...`) |
 
 :::note
-Cifrele de pe această pagină descriu **mainnet-ul** (`qorechain-vladi`, EVM chain ID **9801**), live din 7 iunie 2026, pe versiunea **v3.2.9** din 26 noiembrie 2026 (înălțimea 4.420.000, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 la înălțimea 3.906.833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026). Semnarea, adresele, zecimalele, memo-urile și taxele nu s-au schimbat în v3.2.6 sau v3.2.7. Testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea **v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie) are propriul istoric de emisie și ofertă (oferta testnet-ului este cu mult peste cea a mainnet-ului, iar emisia sa a depășit deja plafonul), așa că folosește cifrele mainnet-ului. Sumele care se schimbă cu fiecare bloc sunt marcate cu data la care au fost citite (23 octombrie 2026).
+Cifrele de pe această pagină descriu **mainnet-ul** (`qorechain-vladi`, EVM chain ID **9801**), lansat prima dată la 7 iunie 2026 (primul bloc al lanțului actual: 29 iunie 2026), pe versiunea **v3.2.10** din 9 decembrie 2026 (înălțimea 4.653.500, propunerea de guvernanță 21; v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, propunerea 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 la înălțimea 3.906.833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026). Semnarea, adresele, zecimalele, memo-urile și taxele nu s-au schimbat în v3.2.6 sau v3.2.7. Testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea **v3.3.0** din 8 decembrie 2026) are propriul istoric de emisie și ofertă (oferta testnet-ului este cu mult peste cea a mainnet-ului, iar emisia sa a depășit deja plafonul), așa că folosește cifrele mainnet-ului. Sumele care se schimbă cu fiecare bloc sunt marcate cu data la care au fost citite (23 octombrie 2026).
 :::
 
 ---
@@ -41,7 +41,7 @@ QoreChain are o **cale de ofertă finită, plafonată**. Oferta la genesis a fos
 | --- | --- |
 | Modul de emisie | `fixed` (din v3.1.94, înălțimea 2.122.074 — 26 august 2026) |
 | Emisie per epocă | **86.000 QOR** (16.239 QOR până la propunerea de guvernanță 10; prima epocă de 86.000 QOR începe la blocul 3.672.000) |
-| Lungimea epocii | 43.200 de blocuri (aproximativ 37,7 ore la timpul de bloc actual de ≈3,1 s) |
+| Lungimea epocii | 43.200 de blocuri (aproximativ 57,5 ore la un timp de bloc de aproximativ 4,8 s, măsurat la 11 decembrie 2026) |
 | Plafon cumulativ (`max_total_emission`) | **590.000.000 QOR** (114.285.714 QOR până la propunerea 10) |
 | Emis până acum (23 octombrie 2026, epoca 86) | 105.420.896,21 QOR (17,87 % din plafon) |
 | Rămas sub plafon | 484.579.103,79 QOR (aproximativ 5.635 de epoci la 86.000 QOR pe epocă; ultima este parțială) |
@@ -56,7 +56,7 @@ QoreChain nu expune o cifră live a randamentului de staking; tratează orice pr
 
 ## x/burn — Motor de ardere pe mai multe canale
 
-Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare token ars este eliminat permanent din ofertă. Pe mainnet, doar `gas_fee` (31.626.314,61 QOR la 23 octombrie 2026) și, din v3.2.2, `failed_tx` (0,1355 QOR) au arderi înregistrate; celelalte sunt definite, dar nu au înregistrat nimic. Începând cu v3.2.4 există o a treisprezecea sursă, `staking_tier_penalty`, care înregistrează penalizarea arsă atunci când o delegare blocată în timp este deblocată anticipat (activă pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; pe mainnet nu a fost înregistrată încă nicio deblocare anticipată; vezi [Staking și delegare](/user-guide/staking-and-delegation#time-locked-staking)).
+Modulul `x/burn` definește astăzi **14 surse de ardere** pe mainnet. Fiecare token ars este eliminat permanent din ofertă. Pe mainnet, doar `gas_fee`, `failed_tx` (din v3.2.2) și `staking_tier_penalty` au arderi înregistrate (citite la 11 decembrie 2026: aproximativ 32.193.998 QOR, 0,57 QOR și 588,05 QOR); celelalte nu au înregistrat nimic. `staking_tier_penalty` înregistrează penalizarea arsă atunci când o delegare blocată în timp este deblocată anticipat (din v3.2.4; vezi [Staking și delegare](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` a fost adăugată în v3.2.8 și are arderi înregistrate doar pe testnet.
 
 ### Canale de ardere
 
@@ -65,7 +65,7 @@ Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare t
 | 1  | `gas_fee`          | Taxe de tranzacție           | 30% din toate taxele de gas sunt arse                |
 | 2  | `contract_create`  | Implementare de smart contract  | Taxă fixă de 100 QOR arsă per creare de contract |
 | 3  | `ai_service`       | Taxe de utilizare a modulului AI       | 50% din taxele serviciilor AI sunt arse                 |
-| 4  | `bridge_fee`       | Taxe de bridge cross-chain    | 100% din taxele de bridge sunt arse                  |
+| 4  | `bridge_fee`       | Taxe de bridge cross-chain    | 20% din fiecare taxă de retragere QCB este arsă; nu a fost percepută nicio taxă de bridge |
 | 5  | `treasury_buyback` | Operațiuni de trezorerie        | Răscumpărare-și-ardere periodică din trezorerie       |
 | 6  | `failed_tx`        | Gas din tranzacții eșuate     | 10% din gasul tranzacțiilor eșuate este ars (aplicat de lanț din v3.2.2)    |
 | 7  | `xqore_penalty`    | Penalități de ieșire timpurie xQORE | Sumele de penalitate dirijate prin ardere           |
@@ -73,7 +73,9 @@ Modulul `x/burn` definește astăzi **12 surse de ardere** pe mainnet. Fiecare t
 | 9  | `tge`              | Token generation event     | Arderea TGE de 80.000.000 QOR a avut loc înainte de genesis (oferta la genesis este de 4.420.000.000 QOR); acest canal este rezervat și înregistrează 0       |
 | 10 | `rollup_create`    | Implementare de rollup          | 1% din stake-ul de creare a rollup-ului ars            |
 | 11 | `milestone`        | Praguri de număr de tranzacții | Arderi programate la numere cumulative fixe de tranzacții (niciuna declanșată încă) |
-| 12 | `amm`              | AMM                        | Rezervat pentru taxele de protocol AMM (nimic înregistrat) |
+| 12 | `amm`              | AMM                        | Rezervat pentru taxele de protocol AMM (nimic înregistrat pe mainnet) |
+| 13 | `staking_tier_penalty` | Deblocare anticipată a unei delegări blocate în timp | Penalizarea este arsă (din v3.2.4) |
+| 14 | `rollup_slash`     | Garanțiile expeditorilor de rollup | Cota arsă dintr-o garanție penalizată (din v3.2.8) |
 
 Canalele `contract_create`, `ai_service`, `bridge_fee` și `auto_buyback` sunt inactive astăzi: încărcarea QoreChain Native este închisă, iar taxele serviciilor AI și bridge-ul nu sunt live.
 
@@ -114,13 +116,15 @@ Cotele sunt impuse on-chain și trebuie să însumeze întotdeauna exact 100%.
 | `gas_burn_rate`        | 0.30                       | Fracțiunea din taxele de gas arse (30%)        |
 | `contract_create_fee`  | 100.000.000 uqor (100 QOR) | Taxă fixă de ardere pentru crearea de contracte      |
 | `ai_service_burn_rate` | 0.50                       | Fracțiunea din taxele serviciilor AI arse (50%) |
-| `bridge_burn_rate`     | 1.00                       | Fracțiunea din taxele de bridge arse (100%)    |
+| `bridge_burn_rate`     | 1.00                       | Fracțiunea din taxele de bridge legacy arse (100%); rutele QCB ard 20% dintr-o taxă de retragere |
 | `failed_tx_burn_rate`  | 0.10                       | Fracțiunea din gasul tranzacțiilor eșuate arsă (10%)   |
 | `validator_share`      | 0.37                       | Cota din colectorul de taxe pentru validatori |
 | `treasury_share`       | 0.20                       | Cota pentru trezorerie                    |
 | `staker_share`         | 0.10                       | Cota pentru stakeri                    |
 | `light_node_share`     | 0.03                       | Cota pentru nodurile light                |
 | `enabled`              | true                       | Indicator de activare a modulului                 |
+
+Acestea sunt valorile de pe mainnet. Testnet-ul folosește în prezent alte cote; citiți `/qorechain/burn/v1/params`.
 
 Fiecare eveniment de ardere este înregistrat on-chain împreună cu sursa sa, suma, înălțimea blocului și hash-ul tranzacției asociate. Statisticile agregate pot fi interogate per canal și în total.
 
@@ -137,12 +141,12 @@ Două sume s-au acumulat pe mainnet înaintea upgrade-ului v3.2.0 (25 septembrie
 
 **Restul corectat al cotei blocate.** La upgrade-ul v3.2.3 (înălțimea 3.662.051, 20 octombrie 2026) lanțul a recalculat înregistrarea cotei blocate, care a ajuns atunci la 3.807.496,785528 QOR (`reserved` în `GET /qorechain/burn/v1/stranded_rewards`, alături de `released`, 6.693.045,921330 QOR). Propunerea de guvernanță 12 a eliberat acest rest, 3.807.496,785528 QOR, către fundație: a trecut (votul s-a încheiat pe 21 octombrie 2026, la 20:01 UTC), cu tot stake-ul angajat care a votat în favoare. Înregistrarea poate fi verificată la `GET /qorechain/burn/v1/stranded_rewards`, iar propunerea la `GET /cosmos/gov/v1/proposals/12`.
 
-**Pool-ul nodurilor light acum.** Din upgrade-ul v3.2.0, recompensele nodurilor light sunt plătite doar din ceea ce s-a acumulat de la rularea anterioară a distribuției, cu un plafon per nod. Din v3.2.3 plafonul este de **2.000 QOR per nod la 30 de zile** (`max_reward_per_month_per_node`), proporțional cu timpul de bloc și uptime-ul nodului; valoarea per bloc (`max_reward_per_block_per_node`, 1.713 uqor) este în continuare raportată, dar nu mai este regula. Ce nu este câștigat rămâne în rezerva pool-ului, pe care o poate elibera doar un vot de guvernanță. După propunerea 8, rezerva se acumulează din nou: pe 27 octombrie 2026, `reserved` al pool-ului de mainnet (în `GET /qorechain/lightnode/v1/reward_pool`) era de aproximativ 13.380,9 QOR, cu 0,06 QOR restanți și nimic de plată; în acea zi s-a înregistrat câte un nod light pe fiecare rețea. Înregistrarea este deschisă și condiționată de licență (vezi [Light Node](/light-node/overview#reward-program-status)). O eliberare dinaintea snapshot-ului upgrade-ului, peste suma înregistrată sau către o destinație invalidă este refuzată.
+**Pool-ul nodurilor light acum.** Din upgrade-ul v3.2.0, recompensele nodurilor light sunt plătite doar din ceea ce s-a acumulat de la rularea anterioară a distribuției, cu un plafon per nod. Din v3.2.3 plafonul este de **2.000 QOR per nod la 30 de zile** (`max_reward_per_month_per_node`), proporțional cu timpul de bloc și uptime-ul nodului; valoarea per bloc (`max_reward_per_block_per_node`, 1.713 uqor) este în continuare raportată, dar nu mai este regula. Ce nu este câștigat rămâne în rezerva pool-ului, pe care o poate elibera doar un vot de guvernanță. După propunerea 8, rezerva se acumulează din nou: pe 27 octombrie 2026, `reserved` al pool-ului de mainnet (în `GET /qorechain/lightnode/v1/reward_pool`) era de aproximativ 13.380,9 QOR, cu 0,06 QOR restanți și nimic de plată; în acea zi s-a înregistrat câte un nod light pe fiecare rețea. La 11 decembrie 2026, `reserved` era de aproximativ 10.326 QOR și erau înregistrate patru noduri light pe fiecare rețea. Înregistrarea este deschisă și condiționată de licență (vezi [Light Node](/light-node/overview#reward-program-status)). O eliberare dinaintea snapshot-ului upgrade-ului, peste suma înregistrată sau către o destinație invalidă este refuzată.
 
 ## x/xqore — Staking blocat și amplificare a guvernanței {#x-xqore}
 
 :::warning Încă nu este live
-Contabilitatea modulului xQORE există și este activată la genesis, dar **nu poate fi folosită încă** nici pe mainnet (`qorechain-vladi`), nici pe testnet (`qorechain-diana`). Nodul nu are niciun punct de intrare de tranzacție, interogare, CLI sau RPC pentru el, așa că `tx xqore lock` / `unlock`, `query xqore ...`, rutele REST xQORE și `qor_getXQOREPosition` nu funcționează, iar nimeni nu deține xQORE. Este planificat pentru un viitor release al lanțului, care va schimba și modul în care sunt redistribuite penalitățile de ieșire, astfel încât deblocarea să rămână ieftină indiferent de numărul de deținători. Release-ul va fi menționat aici când va fi livrat.
+Contabilitatea modulului xQORE există și este activată la genesis, dar **nu poate fi folosită încă** nici pe mainnet (`qorechain-vladi`), nici pe testnet (`qorechain-diana`). Nu există nicio tranzacție de blocare sau deblocare, deci nimeni nu deține xQORE. Există interogări read-only care returnează zero (`/qorechain/xqore/v1/params`, `/totals` și `/position/{address}`; testnet-ul servește și `qor_getXQOREPosition`). Blocarea și deblocarea nu sunt implementate.
 :::
 
 Modulul `x/xqore` introduce **xQORE**, un derivat de staking blocat netransferabil. Utilizatorii blochează QOR pentru a emite xQORE la un raport de 1:1. Deținătorii de xQORE primesc putere de guvernanță amplificată și o cotă din penalitățile de ieșire redistribuite.
@@ -191,7 +195,7 @@ Modulul `x/inflation` emite emisia per epocă (86.000 QOR din propunerea 10, `em
 
 ### Mecanica epocilor
 
-* **Lungimea epocii**: 43.200 de blocuri (aproximativ 37,7 ore la ≈3,1 s per bloc).
+* **Lungimea epocii**: 43.200 de blocuri (aproximativ 57,5 ore la circa 4,8 s per bloc).
 * La fiecare limită de epocă, modulul emite emisia epocii (sau restul până la plafon), actualizează înregistrarea epocii și încetează să mai emită odată ce `total_minted` atinge plafonul.
 * Din v3.2.3, anul de emisie este derivat din lungimea epocii, nu dintr-un număr fix de blocuri.
 
@@ -211,7 +215,7 @@ Citiți live pe 23 octombrie 2026 din `GET /qorechain/inflation/v1/params`:
 Parametrii modulului și înregistrarea epocii sunt expuse prin REST pe mainnet din v3.2.3 (`/qorechain/inflation/v1/params` și `/qorechain/inflation/v1/epoch_info`); pot fi citite și din starea lanțului prin interfața raw store a RPC-ului `abci_query` (store `inflation`, cheile `inflation/params` și `inflation/epoch`).
 
 :::note v3.2.4 și emisia testnet-ului
-Testnet-ul `qorechain-diana` este reglat pentru testare și diferă de mainnet (citit la 27 octombrie 2026): este în modul `target_apy` cu `target_apy_bps` `1667`, `fixed_epoch_emission` este în continuare 16.239 QOR, iar `max_total_emission` este 3.950.390.341.362.112.750 uqor, egal cu suma deja emisă acolo (`remaining_emission` este `0` la `/qorechain/inflation/v1/epoch_info`), deci testnet-ul nu mai emite nimic. Mainnet-ul folosește valorile de mai sus. Versiunea v3.2.4 adaugă al treilea mod de emisie, `target_apy`, cu un parametru `target_apy_bps`: pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026 (propunerea de guvernanță 13). Pe mainnet parametrul este `0` și nu determină emisia. Trecerea mainnet-ului la acel mod este un vot separat de guvernanță și nu a fost propusă; până când unul este aprobat, mainnet-ul rămâne în modul `fixed`, la 86.000 QOR per epocă.
+Testnet-ul `qorechain-diana` este reglat pentru testare și diferă de mainnet (citit la 27 octombrie 2026): este în modul `target_apy` cu `target_apy_bps` `1667` (`2000` la 11 decembrie 2026), `fixed_epoch_emission` este în continuare 16.239 QOR, iar `max_total_emission` este 3.950.390.341.362.112.750 uqor, egal cu suma deja emisă acolo (`remaining_emission` este `0` la `/qorechain/inflation/v1/epoch_info`), deci testnet-ul nu mai emite nimic. Mainnet-ul folosește valorile de mai sus. Versiunea v3.2.4 adaugă al treilea mod de emisie, `target_apy`, cu un parametru `target_apy_bps`: pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026 (propunerea de guvernanță 13). Pe mainnet parametrul este `0` și nu determină emisia. Trecerea mainnet-ului la acel mod este un vot separat de guvernanță și nu a fost propusă; până când unul este aprobat, mainnet-ul rămâne în modul `fixed`, la 86.000 QOR per epocă.
 :::
 
 ---

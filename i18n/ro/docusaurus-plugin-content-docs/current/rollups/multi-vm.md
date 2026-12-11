@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`encodeCrossVmCalldata` din `@qorechain/rdk` 0.6.0 și ulterior (0.8.0 este versiunea curentă) construiește același calldata pentru tine:
+`encodeCrossVmCalldata` din `@qorechain/rdk` 0.6.0 și ulterior (0.9.1 este versiunea curentă) construiește același calldata pentru tine:
 
 ```ts
 import {
@@ -81,16 +81,16 @@ Pe 4 noiembrie 2026, lista precompilărilor active a testnet-ului (`active_stati
 
 ### Lanțul v3.2.5: lista permisă, formatul răspunsului și refuzurile (ambele rețele) {#chain-v325}
 
-Lanțul v3.2.5 schimbă comportamentul bridge-ului. Mainnet-ul îl rulează din 29 octombrie 2026 (propunerea de guvernanță 14, înălțimea 3.906.833), iar testnet-ul din 26 octombrie; astăzi mainnet-ul rulează v3.2.9, iar testnet-ul v3.2.10. Deoarece precompilul nu este activ pe mainnet, formatul răspunsului de mai jos este comportamentul versiunii și nu a fost exersat acolo; formatul refuzului a fost văzut pe testnet pe 7 noiembrie 2026 (vezi [Testat pe testnet](#tested-testnet)). Oriunde această pagină spune că precompilul întoarce răspunsul brut al țintei, aceasta descrie versiunile dinaintea v3.2.5.
+Lanțul v3.2.5 schimbă comportamentul bridge-ului. Mainnet-ul îl rulează din 29 octombrie 2026 (propunerea de guvernanță 14, înălțimea 3.906.833), iar testnet-ul din 26 octombrie; astăzi mainnet-ul rulează v3.2.10, iar testnet-ul v3.3.0. Deoarece precompilul nu este activ pe mainnet, formatul răspunsului de mai jos este comportamentul versiunii și nu a fost exersat acolo; formatul refuzului a fost văzut pe testnet pe 7 noiembrie 2026 (vezi [Testat pe testnet](#tested-testnet)). Oriunde această pagină spune că precompilul întoarce răspunsul brut al țintei, aceasta descrie versiunile dinaintea v3.2.5.
 
 * **O rută pentru lista permisă.** `GET /qorechain/crossvm/v1/params` servește parametrii bridge-ului, inclusiv lista permisă a țintelor. Pe mainnet lista permisă este goală (verificat la 4 noiembrie 2026), deci nicio țintă nu este încă permisă; pe testnet era goală la 30 octombrie (vezi nota de mai sus).
 * **Un format fix al răspunsului.** Precompilul întoarce `abi.encode(bytes)`, deci un răspuns are mereu cel puțin 64 de octeți și un răspuns gol poate fi deosebit de unul lipsă; decodează-l cu `abi.decode(ret, (bytes))`.
 * **Refuzurile au un motiv.** Când bridge-ul refuză un apel, face revert cu `Error(string)`, pe care un contract îl poate citi și transmite mai departe.
-* **Activ pe testnet, nu pe mainnet.** `0x...0901` nu se află în lista precompilurilor active a mainnet-ului; lista testnet-ului îl conține (citit la 7 noiembrie 2026), iar refuzul și comportamentul listei permise au fost testate acolo în acea zi. Mainnet-ul ține apelurile cross-VM oprite până la o decizie separată de guvernanță, și după upgrade-urile v3.2.7, v3.2.8 și v3.2.9 (aplicate pe mainnet pe 12, 18 și 26 noiembrie 2026). Pe 29 noiembrie 2026, precompilul era inactiv acolo, lista de permisiuni goală, iar mesajul de apel cross-VM oprit de întrerupătorul de circuit.
+* **Activ pe testnet, nu pe mainnet.** `0x...0901` nu se află în lista precompilurilor active a mainnet-ului; lista testnet-ului îl conține (citit la 7 noiembrie 2026), iar refuzul și comportamentul listei permise au fost testate acolo în acea zi. Mainnet-ul ține apelurile cross-VM oprite până la o decizie separată de guvernanță, și după upgrade-urile v3.2.7, v3.2.8, v3.2.9 și v3.2.10 (aplicate pe mainnet pe 12, 18 și 26 noiembrie și 9 decembrie 2026). Pe 29 noiembrie 2026, precompilul era inactiv acolo, lista de permisiuni goală, iar mesajul de apel cross-VM oprit de întrerupătorul de circuit.
 
 ### Testat pe testnet {#tested-testnet}
 
-Testnet-ul rulează lanțul v3.2.10 din 24 noiembrie 2026 (înălțimea 10,654,800). Verificarea de mai jos este mai veche: pe 7 noiembrie 2026, după upgrade-ul v3.2.7, au fost trimise două cereri `eth_call` doar-citire către `0x…0901`, cu calldata pentru `executeCrossVMCall(uint8,string,bytes)` (VM țintă `1`, payload `{}`):
+Testnet-ul rulează lanțul v3.3.0 din 8 decembrie 2026 (înălțimea 11,529,500). Verificarea de mai jos este mai veche: pe 7 noiembrie 2026, după upgrade-ul v3.2.7, au fost trimise două cereri `eth_call` doar-citire către `0x…0901`, cu calldata pentru `executeCrossVMCall(uint8,string,bytes)` (VM țintă `1`, payload `{}`):
 
 | Țintă | Rezultat |
 |---|---|

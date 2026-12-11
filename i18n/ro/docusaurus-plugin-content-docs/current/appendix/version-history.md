@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Istoric versiuni
 
-Istoricul public al versiunilor QoreChain. Mainnet-ul **`qorechain-vladi`** (ID chain EVM **9801**, live din 7 iunie 2026) rulează **v3.2.9** (aplicată prin propunerea 18 de guvernanță la înălțimea 4.420.000, pe 26 noiembrie 2026; versiunea anterioară, v3.2.8, a fost aplicată la înălțimea 4.273.000, pe 18 noiembrie 2026, prin propunerea 17, v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026, prin propunerea 16, v3.2.6 a fost aplicată la înălțimea 4.020.000, pe 4 noiembrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026). Testnetul **`qorechain-diana`** (ID chain EVM **9800**) rulează **v3.2.10** din 24 noiembrie 2026 (aplicată prin propunerea 43 de guvernanță a testnet-ului la înălțimea 10.654.800; vezi [v3.2.10](#v3210)). Înainte, testnet-ul a rulat v3.2.9 din 20 noiembrie 2026 (înălțimea 10.424.000; vezi [v3.2.9](#v329)) și v3.2.8 din 12 noiembrie 2026 (înălțimea 9.929.500; vezi [v3.2.8](#v328)); v3.2.4 a ajuns pe el la înălțimea 8.337.253 (19 octombrie 2026), v3.2.5 la înălțimea 8.890.800 (26 octombrie 2026), v3.2.6 la înălțimea 8.970.638 (27 octombrie 2026) și v3.2.7 la înălțimea 9.594.600 (6 noiembrie 2026, vezi [v3.2.7](#v327)).
+Istoricul public al versiunilor QoreChain. Mainnet-ul **`qorechain-vladi`** (ID chain EVM **9801**; lansat prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026) rulează **v3.2.10** (aplicată prin propunerea de guvernanță expedited 21 la înălțimea 4.653.500, pe 9 decembrie 2026; vezi [v3.2.10](#v3210)). Versiunea anterioară, v3.2.9, a fost aplicată la înălțimea 4.420.000, pe 26 noiembrie 2026, prin propunerea 18, v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026, prin propunerea 17, v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026, prin propunerea 16, v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026. Testnetul **`qorechain-diana`** (ID chain EVM **9800**) rulează **v3.3.0** din 8 decembrie 2026 (aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500; vezi [v3.3.0](#v330)). Înainte, testnet-ul a rulat v3.2.10 din 24 noiembrie 2026 (înălțimea 10.654.800), v3.2.9 din 20 noiembrie 2026 (înălțimea 10.424.000; vezi [v3.2.9](#v329)) și v3.2.8 din 12 noiembrie 2026 (înălțimea 9.929.500; vezi [v3.2.8](#v328)); v3.2.4 a ajuns pe el la înălțimea 8.337.253 (19 octombrie 2026), v3.2.5 la înălțimea 8.890.800 (26 octombrie 2026), v3.2.6 la înălțimea 8.970.638 (27 octombrie 2026) și v3.2.7 la înălțimea 9.594.600 (6 noiembrie 2026, vezi [v3.2.7](#v327)).
 
 :::note
 Intrările de mai jos sunt rezumate de nivel înalt ale capabilităților. Intrările `v1.x` mai vechi sunt păstrate ca înregistrare istorică a liniei de lansări testnet care a precedat mainnet-ul. Manifestul de lansare ([Conectarea la Mainnet](/getting-started/connecting-to-mainnet)) este promovat separat de etichetare (tagging) și poate rămâne în urma unui tag pentru o perioadă — verificați-l direct pentru a afla ce descarcă efectiv o instalare nouă.
@@ -15,7 +15,7 @@ Intrările de mai jos sunt rezumate de nivel înalt ale capabilităților. Intr�
 
 ## Cronologia guvernanței mainnet {#governance-timeline}
 
-Propunerile care au modificat mainnet-ul aflat în funcțiune începând cu 14 octombrie 2026. Propunerile de la 7 la 14, 16 și 17 au fost accelerate (perioadă de votare de o zi); propunerile 15 și 18 au folosit perioada normală de votare de două zile. Toate cele douăsprezece au trecut cu tot stake-ul bonded care a votat în favoare. Lista completă se află la `GET /cosmos/gov/v1/proposals` pe `https://api.qore.host`.
+Propunerile de guvernanță de pe mainnet pentru lanțul aflat în funcțiune începând cu 14 octombrie 2026. Propunerile de la 7 la 14, 16, 17, 19 și 21 au fost expedited (perioadă de votare de o zi); propunerile 15, 18 și 20 au folosit perioada normală de votare de două zile. Paisprezece au trecut cu tot stake-ul bonded care a votat în favoare; propunerea 20 a fost respinsă. Lista completă se află la `GET /cosmos/gov/v1/proposals` pe `https://api.qore.host`.
 
 | Propunere | Ce face | Votare | Rezultat |
 | --- | --- | --- | --- |
@@ -31,21 +31,43 @@ Propunerile care au modificat mainnet-ul aflat în funcțiune începând cu 14 o
 | 16 | Upgrade coordonat la v3.2.7 (build 3) la înălțimea 4.164.600 (nodurile au rămas pe v3.2.6 până la acea înălțime, s-au oprit acolo și au repornit pe v3.2.7; semnarea tranzacțiilor rămâne neschimbată). Conținutul este enumerat la [v3.2.7](#v327) | 9 noiembrie 2026, 23:08 UTC, până la 10 noiembrie 2026, 23:08 UTC | A trecut; aplicată pe 12 noiembrie 2026 la înălțimea 4.164.600 |
 | 17 | Upgrade coordonat la v3.2.8 (build 3) la înălțimea 4.273.000 (nodurile au rămas pe v3.2.7 până la acea înălțime, s-au oprit acolo și au repornit pe v3.2.8; semnarea tranzacțiilor rămâne neschimbată). Conținutul este enumerat la [v3.2.8](#v328) | 15 noiembrie 2026, 20:23 UTC, până la 16 noiembrie 2026, 20:23 UTC | A trecut; aplicată pe 18 noiembrie 2026 la înălțimea 4.273.000 |
 | 18 | Upgrade coordonat la v3.2.9 la înălțimea 4.420.000. Conținutul este enumerat la [v3.2.9](#v329) | 24 noiembrie 2026 18:15 UTC până la 26 noiembrie 2026 18:15 UTC | Trecută; aplicată la 26 noiembrie 2026 la înălțimea 4.420.000 |
+| 19 | Stabilește o limită de gas per bloc de 500.000.000 (înainte, limita era nelimitată) | 5 decembrie 2026 21:53 UTC până la 6 decembrie 2026 21:53 UTC | Trecută |
+| 20 | Upgrade coordonat la v3.2.10 la înălțimea 4.652.000 | 6 decembrie 2026 01:20 UTC până la 8 decembrie 2026 01:20 UTC | Respinsă (nu s-a exprimat niciun vot) |
+| 21 | Upgrade coordonat la v3.2.10 la înălțimea 4.653.500. Conținutul este enumerat la [v3.2.10](#v3210) | 8 decembrie 2026 09:45 UTC până la 9 decembrie 2026 09:45 UTC | Trecută; aplicată la 9 decembrie 2026 la înălțimea 4.653.500 |
 
 Vezi [Tokenomics](/architecture/tokenomics#stranded-and-reserve) pentru ce înseamnă eliberările și [Guvernanță](/user-guide/governance) pentru cum se votează.
 
 ---
 
-## v3.2.10: Apeluri cross-VM din EVM către SVM (doar testnet) {#v3210}
+## v3.3.0: Semnături post-cuantice ale validatorilor (doar testnet) {#v330}
 
 :::note Doar testnet
-v3.2.10 rulează pe testnet-ul `qorechain-diana` din 24 noiembrie 2026. Mainnet-ul `qorechain-vladi` rulează v3.2.9, unde apelurile cross-VM și lane-ul SVM sunt închise.
+v3.3.0 rulează pe testnet-ul `qorechain-diana` din 8 decembrie 2026. Mainnet-ul `qorechain-vladi` rulează v3.2.10.
 :::
 
-Testnet: aplicată prin propunerea de guvernanță accelerată 43 a testnet-ului la înălțimea 10.654.800, pe 24 noiembrie 2026 (ora blocului în jurul 07:32 UTC). Manifestul testnet-ului (`https://download.qore.host/testnet/latest.json`, citit la 29 noiembrie 2026) setează `version` și `minCompatible` la 3.2.10 și `upgradeHeight` la 10654800, cu pachetul `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 de octeți, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+Testnet: aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500, pe 8 decembrie 2026 (ora blocului în jurul 22:33 UTC). Manifestul testnet-ului (`https://download.qore.host/testnet/latest.json`, citit la 11 decembrie 2026) setează `version` și `minCompatible` la 3.3.0 și `upgradeHeight` la 11529500, cu pachetul `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 de octeți, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
+* **Semnăturile validatorilor.** De la blocul 11.572.700 (9 decembrie 2026, 15:56 UTC), fiecare validator trebuie să semneze cu ML-DSA-65 alături de Ed25519. Validatorii de pe mainnet semnează doar cu Ed25519.
+* **Apeluri cross-VM.** Un contract QoreChain Native poate apela în SVM, un contract atins prin `0x0901` poate apela înapoi în EVM, QOR poate fi atașat la un apel prin punte către un contract QoreChain Native, iar programele SVM enumerate de guvernanță pot apela celelalte lane-uri (niciunul enumerat la 11 decembrie 2026). Vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).
+* **State sync.** Un nod nou care folosește state sync trebuie să seteze și `trust_pq_hash`. Vezi [Conectarea la testnet](/getting-started/connecting-to-testnet#trust-pq-hash).
+* **Înregistrarea cheilor.** O primă înregistrare a unei chei post-cuantice fără dovadă de posesie este refuzată (`pqc` code 231, fără comision). Folosește `tx pqc register-key-v2` cu `--pqc-key`.
+* **Limite și comisioane.** Plafonul de gas EVM per tranzacție este 16.777.216 (mainnet: 30.000.000), iar taxa de bază SVM este 0,05 QOR per semnătură (mainnet: 0,045 QOR).
+
+---
+
+## v3.2.10: Apeluri cross-VM din EVM către SVM (mainnet și testnet) {#v3210}
+
+:::note Live pe mainnet și testnet
+v3.2.10 a ajuns pe testnet-ul `qorechain-diana` la 24 noiembrie 2026 și pe mainnet-ul `qorechain-vladi` la 9 decembrie 2026. Pe mainnet, lane-ul SVM și apelurile cross-VM rămân oprite, deci calea EVM către SVM nu poate fi folosită acolo.
+:::
+
+Mainnet: aplicată prin propunerea de guvernanță expedited 21 la înălțimea 4.653.500, pe 9 decembrie 2026 (ora blocului în jurul 17:43 UTC). O propunere anterioară pentru aceeași versiune, la înălțimea 4.652.000 (propunerea 20), a fost respinsă. Manifestul mainnet-ului (`https://download.qore.host/mainnet/latest.json`, citit la 11 decembrie 2026) setează `version` 3.2.10, `minCompatible` 3.2.9 și `upgradeHeight` 4653500, cu pachetul `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111.889.348 de octeți, sha256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`). Operatorii de noduri înlocuiesc `qorechaind` și întregul folder `lib/`; starea este păstrată. `qorechaind check-libs` verifică un nod pregătit.
+
+Testnet: aplicată prin propunerea de guvernanță expedited 43 a testnet-ului la înălțimea 10.654.800, pe 24 noiembrie 2026 (ora blocului în jurul 07:32 UTC). Manifestul testnet-ului, citit la 29 noiembrie 2026, seta `version` și `minCompatible` la 3.2.10 și `upgradeHeight` la 10654800, cu pachetul `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 de octeți, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+
+* **Întărire.** Upgrade-ul activează întărirea protocolului pentru înregistrarea și verificarea cheilor post-cuantice, retragerile și datele rollup, limitele conturilor abstracte, gas abstraction, prețul minim al gazului EVM și calea cross-VM spre lane-ul SVM, corectează modul în care propunerile de rate-limit IBC sunt afișate prin REST și adaugă un timeout local, la nivel de nod, pentru verificarea tranzacțiilor. Gazul pentru tipurile de tranzacții existente este neschimbat.
 * **EVM către SVM.** Un contract sau un cont EVM poate apela un program SVM din lista de permisiuni a guvernanței prin puntea `0x0901`, în aceeași tranzacție. Un cont fără cod are nevoie atât de o fereastră EVM, cât și de o fereastră SVM cu un buget de punte. Vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm).
-* **Cine poate apela ce.** Direcțiile care există între cele trei mașini virtuale sunt enumerate în [Interoperabilitate cross-VM](/developer-guide/cross-vm-interoperability#who-can-call-what). Un contract QoreChain Native nu poate apela în SVM, iar programele SVM nu fac apeluri către celelalte două lane-uri.
+* **Cine poate apela ce.** Direcțiile care există între cele trei mașini virtuale sunt enumerate în [Interoperabilitate cross-VM](/developer-guide/cross-vm-interoperability#who-can-call-what). În v3.2.10, un contract QoreChain Native nu poate apela în SVM, iar programele SVM nu fac apeluri către celelalte două lane-uri.
 
 ---
 
@@ -421,7 +443,7 @@ Nodurile complete trebuie să ruleze **v3.1.83+**. Un nod pre-3.1.83 nu poate de
 
 * **Semnături duale secp256k1 (ECDSA) + ML-DSA-87** — Fiecare tranzacție poartă atât o semnătură clasică, cât și una post-cuantică, verificate în lanțul AnteHandler
 * **3 moduri de aplicare** — Aplicare configurabilă a semnăturii hibride: dezactivat (modul 0), permisiv (modul 1, PQC opțional), obligatoriu (modul 2, PQC necesar)
-* **Înregistrarea cheii** — Build-urile timpurii înregistrau automat o cheie publică PQC la prima tranzacție hibridă; acel comportament a fost eliminat, iar acum o cheie se înregistrează explicit cu `MsgRegisterPQCKey` (vezi [Prima tranzacție](/getting-started/first-transaction#register-pqc-key))
+* **Înregistrarea cheii** — Build-urile timpurii înregistrau automat o cheie publică PQC la prima tranzacție hibridă; acel comportament a fost eliminat, iar acum o cheie se înregistrează explicit cu `MsgRegisterPQCKeyV2` (vezi [Prima tranzacție](/getting-started/first-transaction#register-pqc-key))
 * **Fundație de hash SHAKE-256** — Toate operațiunile de hashing legate de PQC folosesc SHAKE-256 (familia SHA-3) pentru derivarea de adrese
 * **Interfețe de atestare TEE** — Suport pentru atestare Trusted Execution Environment, pentru a demonstra integritatea generării cheilor PQC
 * **Cadru de agilitate a algoritmilor** — Registru de algoritmi conectabil (pluggable), permițând adăugarea de algoritmi PQC viitori prin guvernanță, fără upgrade de chain

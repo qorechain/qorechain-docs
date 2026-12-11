@@ -45,7 +45,8 @@ QoreChain は **EVM、SVM、QoreChain Native を並行して**実行し、`x/cro
 `createCrossVMClient` は `MsgCrossVMCall`（型 URL
 `/qorechain.crossvm.v1.MsgCrossVMCall`）をラップするため、`{ typeUrl,
 value }` を手作業で組み立てたり、ペイロードを自分でエンコードしたりする必要はありません。クライアントの送信者は、接続された
-`TxClient` のアドレスです。`sourceVm` のデフォルトは `"evm"` です。
+`TxClient` のアドレスです。`sourceVm` のデフォルトは `"evm"` で、ターゲットが EVM の場合は `"cosmwasm"` になります（SDK
+0.15.0。それより前のリリースでは、EVM ターゲットには自分で指定してください）。
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

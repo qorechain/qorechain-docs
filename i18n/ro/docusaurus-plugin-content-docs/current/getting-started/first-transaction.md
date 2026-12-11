@@ -10,7 +10,7 @@ sidebar_position: 5
 Acest ghid parcurge trimiterea de token-uri QOR, interogarea tranzacțiilor și interacțiunea cu QoreChain prin interfețele sale native, EVM și SVM.
 
 :::note
-Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 și rulează versiunea v3.2.9 din 26 noiembrie 2026 (testnet-ul rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie) — înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
+Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) a fost lansată prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026) și rulează versiunea v3.2.10 din 9 decembrie 2026 (testnet-ul rulează v3.3.0 din 8 decembrie 2026). Înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
 :::
 
 ## Verificarea soldului
@@ -48,22 +48,17 @@ O cheie post-cuantică se **înregistrează explicit**, o singură dată pe cont
 # generate the ML-DSA-87 key (stored under ~/.qorechaind/pqc/mypqc.dilithium, mode 0600, not encrypted)
 qorechaind tx pqc gen-key mypqc
 
-# register the printed public key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
-  --chain-id qorechain-diana --gas 600000 --fees 90000uqor
-```
-
-Din v3.2.3, chain-ul acceptă și o **dovadă a deținerii** opțională odată cu înregistrarea și refuză cheile slabe, degenerate sau deja folosite. Pentru a atașa una, înregistrați cu `register-key-v2` și numiți cheia locală:
-
-```bash
+# register the printed public key for your account, with a proof of possession
 qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --from mykey --pqc-key mypqc \
   --chain-id qorechain-diana --gas 600000 --fees 90000uqor
 ```
 
+`--pqc-key` numește cheia locală din `gen-key` sau `recover-key`, iar CLI o folosește pentru a atașa o **dovadă a deținerii**. Această comandă funcționează pe ambele rețele (de la v3.2.3). Testnet-ul refuză o primă înregistrare fără dovadă (codul `pqc` 231, fără comision). Comanda veche `tx pqc register-key` nu poate purta o dovadă, așa că testnet-ul o refuză pentru o primă înregistrare. Un cont care are deja o cheie înregistrată nu are nimic de făcut. Din v3.2.3, chain-ul refuză și cheile slabe, degenerate sau deja folosite.
+
 Păstrați o copie de rezervă a fișierului cheii PQC cu aceeași grijă ca fraza de recuperare; poate fi rederivat din frază cu `qorechaind tx pqc recover-key`. [QoreX](/qorex/overview) și SDK-ul QoreChain efectuează înregistrarea cheii în locul dumneavoastră. Vezi [Configurarea portofelului](/getting-started/wallet-setup) pentru fluxul hibrid complet.
 
 :::caution Transferurile Cosmos necesită o semnătură hibridă PQC
-Pe lane-ul Cosmos, setarea rețelei este `hybrid_signature_mode = required` (rețelele live rulează linia v3.2). O tranzacție doar cu semnătură clasică este **respinsă**. Pentru a produce semnătura hibridă în afara CLI, biblioteca open-source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`) și SDK-ul QoreChain realizează echivalentul în cod.
+Pe lane-ul Cosmos, setarea rețelei este `hybrid_signature_mode = required` (pe ambele rețele). O tranzacție doar cu semnătură clasică este **respinsă**. Pentru a produce semnătura hibridă în afara CLI, biblioteca open-source [**qorechain-pqc**](/developer-guide/post-quantum-signing) (`hybridSignBytes`) și SDK-ul QoreChain realizează echivalentul în cod.
 :::
 
 După ce tranzacția cosemnată este acceptată, CLI returnează un hash de tranzacție.
@@ -223,7 +218,7 @@ Tot restul lane-ului EVM rămâne neschimbat: continuați să semnați cu MetaMa
 | `max-txs` | Câte tranzacții EVM admite | 1 – 1,000 |
 | `max-value` | Ieșirea totală pe care o admite, în uqor: valoarea transferată **plus** comisionul maxim pe care l-ar putea plăti fiecare tranzacție (limita de gaz × plafonul comisionului), rotunjit în sus | mai mare decât 0 |
 
-* 17,280 de blocuri înseamnă aproximativ 15 ore pe mainnet (aproximativ 3.1 s pe bloc) și aproximativ 6 ore pe testnet (aproximativ 1.3 s pe bloc).
+* 17,280 de blocuri înseamnă aproximativ 23 de ore pe mainnet (aproximativ 4.8 s pe bloc) și aproximativ 7 ore pe testnet (aproximativ 1.5 s pe bloc).
 * O tranzacție care este admisă și apoi eșuează își consumă totuși slotul și bugetul de valoare.
 * Deschiderea unei ferestre noi **înlocuiește** fereastra anterioară; consumul reîncepe de la zero.
 * CLI acceptă `max-value` în `uqor` sau `qor` (`1000qor` = 1,000,000,000 uqor).
@@ -234,7 +229,7 @@ Tot restul lane-ului EVM rămâne neschimbat: continuați să semnați cu MetaMa
 **Pasul 2 — deschideți o fereastră.** Deschiderea unei ferestre este o tranzacție pe lane-ul Cosmos, deci se produce nesemnată și apoi se cosemnează:
 
 ```bash
-# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 6.4 hours on mainnet)
+# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 9.6 hours on mainnet)
 qorechaind tx pqc open-evm-window 7200 20 1000qor --from mykey \
   --chain-id qorechain-diana --gas 400000 --fees 60000uqor --generate-only > window.json
 

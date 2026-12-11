@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implements a **4-tier hierarchical chain architecture** through the `x/multilayer` module. The main chain serves as the settlement and trust root, while subsidiary layers (sidechains, paychains, and rollups) handle specialized workloads with different performance and security trade-offs.
 
 :::caution Early-stage capability
-The module is deployed on mainnet (chain version **v3.2.9** since 26 November 2026) and testnet (**v3.2.10** since 24 November 2026, after v3.2.9 from 20 November), but **no layer and no anchor exists on either network yet** (checked 30 October 2026 on both and again on mainnet on 4 November 2026, on v3.2.6: `GET /qorechain/multilayer/v1/layers` returns an empty list). Everything below describes the module as built; the parameters are the live values. On mainnet the `MsgUpdateLayerStatus` message is currently switched off by the circuit breaker (see [Chain Parameters](/appendix/chain-parameters#circuit-breaker)); on the testnet it is not.
+The module is deployed on mainnet (chain version **v3.2.10** since 9 December 2026) and testnet (**v3.3.0** since 8 December 2026). **No layer and no anchor exists on mainnet** (checked 11 December 2026: `GET /qorechain/multilayer/v1/layers` returns an empty list there). The testnet has layers and anchors; query the same route for the current list. Everything below describes the module as built; the parameters are the live values. On mainnet the `MsgUpdateLayerStatus` message is currently switched off by the circuit breaker (see [Chain Parameters](/appendix/chain-parameters#circuit-breaker)); on the testnet it is not.
 :::
 
 ---
@@ -21,7 +21,7 @@ The 4-tier hierarchy below shows the main chain as the settlement and trust root
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ The main chain is the trust root for the entire QoreChain ecosystem.
 | Property   | Value                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Consensus  | QoreChain consensus (see [Consensus Mechanism](/architecture/consensus-mechanism) for what is wired today) |
-| Security   | PQC-secured with Dilithium-5 signatures                                        |
+| Security   | Post-quantum account signatures (Dilithium-5); mainnet validators sign blocks with Ed25519 |
 | Role       | Settlement layer, state anchor storage, QCAI routing engine, trust root        |
-| Block time | Network-dependent: about 3.1 seconds on mainnet, about 1.3 seconds on testnet (measured 27 October 2026) |
+| Block time | Network-dependent: about 4.8 seconds on mainnet, about 1.5 seconds on testnet (measured 11 December 2026) |
 
 All subsidiary layers periodically anchor their state roots to the main chain via Hierarchical Commitment Schemes (HCS).
 
@@ -98,7 +98,7 @@ Rollups are **application-specific chains** deployed via the Rollup Development 
 | Parameter              | Value                                       |
 | ---------------------- | ------------------------------------------- |
 | Settlement modes       | 4 (optimistic, zk, based, sovereign)        |
-| Maximum registered rollups | 100 (`max_rollups`); but only 10 sidechain-type layers can exist at a time (`max_sidechains`), so at most 10 rollups can have an anchorable layer |
+| Maximum registered rollups | 100 (`max_rollups`; testnet 200); sidechain-type layers are limited by `max_sidechains` (10 on mainnet, 64 on testnet), which also limits how many rollups can have an anchorable layer |
 | Minimum creator stake  | 10,000 QOR for the rollup, plus 1,000 QOR layer-registration stake (`min_sidechain_stake`) |
 | Layer type             | Rollups registered through the RDK use the `sidechain` layer type (the `rollup` layer type is defined but not yet used by `x/rdk`) |
 | Target domains         | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ Each anchor carries a Dilithium-5 (ML-DSA-87) signature by the layer creator. Th
 
 * **Below v3.2.2: v1** (`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`, with no length prefixes and no chain id, so a v1 signature is valid on every chain). The chain does not accept a v1 anchor from the v3.2.2 height on.
 
-Because the message can change between releases, a client should select the form from the applied-plan height (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` means not applied) instead of hard-coding it. For an RDK batch the mapping is: `layer_id` = the rollup's layer id, `layer_height` = the batch index, `state_root` = the batch state root, `transaction_count` = the batch's transaction count and an empty `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` prints these bytes offline. A signature proves that the registered creator key signed those bytes; whether the anchor exists is a question for the chain, so a verifier should read the anchor from a node it trusts. No layer or anchor exists on either network yet. This is the on-chain primitive behind the Rollup Development Kit's [settlement receipts](/rollups/settlement-receipts).
+Because the message can change between releases, a client should select the form from the applied-plan height (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` means not applied) instead of hard-coding it. For an RDK batch the mapping is: `layer_id` = the rollup's layer id, `layer_height` = the batch index, `state_root` = the batch state root, `transaction_count` = the batch's transaction count and an empty `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` prints these bytes offline. A signature proves that the registered creator key signed those bytes; whether the anchor exists is a question for the chain, so a verifier should read the anchor from a node it trusts. No layer or anchor exists on mainnet (checked 11 December 2026). This is the on-chain primitive behind the Rollup Development Kit's [settlement receipts](/rollups/settlement-receipts).
 
 ---
 
@@ -263,7 +263,7 @@ Status transitions are enforced by the keeper. Invalid transitions (e.g., Decomm
 
 | Parameter                      | Type   | Default         | Description                                             |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | Maximum number of active sidechains                     |
+| `max_sidechains`               | uint64 | `10` (mainnet), `64` (testnet) | Maximum number of active sidechains                     |
 | `max_paychains`                | uint64 | `50`            | Maximum number of active paychains                      |
 | `min_anchor_interval`          | uint64 | `100`           | Minimum blocks between state anchors                    |
 | `max_anchor_interval`          | uint64 | `1,000`         | Maximum blocks between state anchors (forced anchor)    |
@@ -274,4 +274,4 @@ Status transitions are enforced by the keeper. Invalid transitions (e.g., Decomm
 | `routing_confidence_threshold` | string | `0.6`           | Minimum confidence for QCAI routing decisions           |
 | `cross_layer_fee_bundling`     | bool   | `true`          | Enable global Cross-Layer Fee Bundling                  |
 
-These are the values returned by `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) on mainnet and testnet on 23 October 2026. Since v3.2.2 the module's `MsgUpdateParams` can be routed, so a governance proposal can change them.
+These are the values returned by `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) on mainnet and testnet on 23 October 2026; read on 11 December 2026 the testnet's `max_sidechains` is 64. Since v3.2.2 the module's `MsgUpdateParams` can be routed, so a governance proposal can change them.

@@ -201,7 +201,7 @@ Referencia de la API: en un clon del repositorio, ejecuta `pnpm -C packages/ts d
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Sign-bytes verificados | v2 | v2 |
 
-- **Carril nativo:** la red exige por defecto la firma ML-DSA-87. Quedan exentos: el registro de la clave ML-DSA-87 de una cuenta y un unjail por parte de una cuenta sin clave. La cuenta debe tener su clave registrada (`MsgRegisterPQCKeyV2`) antes de que las transacciones híbridas se verifiquen; las carteras de QoreChain la registran al crear la cuenta.
+- **Carril nativo:** la red exige por defecto la firma ML-DSA-87. Quedan exentos: el registro de la clave ML-DSA-87 de una cuenta y un unjail por parte de una cuenta sin clave. La cuenta debe tener su clave registrada (`MsgRegisterPQCKeyV2`) antes de que las transacciones híbridas se verifiquen; las carteras de QoreChain la registran con la primera transacción de la cuenta.
 - **Carril EVM:** una cuenta con una clave ML-DSA-87 registrada abre una ventana de autorización acotada (altura de expiración, máximo de transacciones, valor máximo, contratos permitidos opcionales) con una transacción del carril nativo firmada de forma híbrida. Fuera de una ventana activa, la red rechaza las transacciones EVM de la cuenta. Las lecturas y la estimación de gas no necesitan ventana.
 - **Comisiones:** denom `uqor` (6 decimales), precio mínimo de gas de 0,1 uqor por unidad de gas.
 - **Valores de registro en Keplr:** prefijo bech32 `qor`, coin type `118`.

@@ -18,7 +18,7 @@ l'outillage :
 - un environnement d'exécution **triple-VM**, avec des appels inter-VM dans [certains sens](/developer-guide/cross-vm-interoperability#who-can-call-what) (testnet uniquement ; aucun sur le mainnet).
 
 :::caution Stade précoce : lisez la colonne Statut
-Aucun rollup n'a encore été créé sur l'un ou l'autre réseau (vérifié le 27 octobre 2026).
+Aucun rollup n'a été créé sur le mainnet ; le testnet a des rollups (vérifié le 11 décembre 2026).
 Le tableau ci-dessous indique ce qui fonctionne aujourd'hui ; ce que les clients
 0.6.x publiés ont changé et les limites qui subsistent sont rassemblées dans [RDK 0.8.0 : changements et limites](/rollups/deploying-a-rollup#rdk-050-limits). Si vous n'avez besoin que d'un
 rollup optimiste/zk générique, n'importe quel kit fera l'affaire ; les
@@ -28,7 +28,7 @@ Python, Go, Rust et Java.
 
 | Capacité | Statut | Sur quoi elle repose |
 | --- | --- | --- |
-| **Reçus de règlement** | 🟡 Stade précoce | Les ancrages sont signés avec ML-DSA-87, le schéma post-quantique de la Main Chain ; aucun ancrage n'existe encore, de sorte que le vérificateur actuel (qui vérifie par rapport à la chaîne) n'a jamais été exécuté sur un véritable ancrage |
+| **Reçus de règlement** | 🟡 Stade précoce | Les ancrages sont signés avec ML-DSA-87, le schéma post-quantique de la Main Chain ; des ancrages existent sur le testnet mais aucun sur le mainnet ; le vérificateur actuel n'a pas été exécuté sur eux pour cette page |
 | **Copilote de rollup QCAI** | 🟡 Pas encore disponible sur les points de terminaison publics | Des services consultatifs d'IA/RL on-chain que les points de terminaison publics n'exposent pas aujourd'hui |
 | **Appels inter-VM multi-VM** | 🟡 Non utilisable sur le mainnet | Une précompilation inter-VM qui n'est pas activée sur le mainnet, active avec une liste d'autorisation sur le testnet (l'encodeur correspond depuis la 0.6.0 à la disposition de la chaîne), et le téléversement QoreChain Native est fermé |
 
@@ -39,7 +39,7 @@ Python, Go, Rust et Java.
 > 🟡 **Conception construite sur la couche de base post-quantique de QoreChain.**
 > Les ancrages de règlement sont signés avec ML-DSA-87 (Dilithium-5, FIPS-204),
 > le même schéma que celui utilisé par la Main Chain. Stade précoce : aucun
-> ancrage n'existe encore sur l'un ou l'autre réseau.
+> ancrage n'existe sur le mainnet.
 
 Lorsque le créateur de votre rollup ancre un lot de règlement, l'ancrage est
 signé avec une clé post-quantique enregistrée on-chain. Le RDK peut empaqueter
@@ -59,7 +59,7 @@ console.log(result.valid);
 `verifySettlementReceipt` vérifie par rapport à la chaîne et refuse de dire `valid`
 sans `client`. Dans la 0.5.0, son contrôle sur la chaîne ne pouvait pas aboutir face
 aux réseaux en service (il échouait de façon fermée au lieu de déclarer valide un
-reçu authentique) ; la 0.6.0 a corrigé cela et la 0.6.1 (et toutes les versions suivantes) compare chaque champ du reçu, mais aucun ancrage n'existe encore ; ni l'une ni l'autre n'a donc été exécutée sur un véritable ancrage. Voir [Reçus de règlement](/rollups/settlement-receipts)
+reçu authentique) ; la 0.6.0 a corrigé cela et la 0.6.1 (et toutes les versions suivantes) compare chaque champ du reçu, mais ni l'une ni l'autre n'a été exécutée sur un ancrage en service pour cette page. Voir [Reçus de règlement](/rollups/settlement-receipts)
 pour ce qu'un reçu prouve et ce qu'il ne prouve pas, ainsi que pour les limites exactes.
 
 ---

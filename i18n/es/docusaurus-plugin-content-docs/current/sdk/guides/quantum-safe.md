@@ -79,7 +79,7 @@ El registro se firma de forma clásica y está exento del requisito híbrido, de
 cuenta nueva puede arrancar su primera clave; desde la v3.2.3 esa exención cubre solo una
 cuenta sin clave (una cuenta que ya tiene una debe firmar de forma híbrida un registro
 o una migración, y la cadena rechaza las claves débiles, degeneradas o reutilizadas). Una vez que la red
-haya aplicado la v3.2.3, el helper firma con la clave nueva la **prueba de posesión** opcional y
+haya aplicado la v3.2.3, el helper firma con la clave nueva la **prueba de posesión** (opcional en la mainnet; la testnet rechaza un primer registro sin ella)
 la adjunta (lee el id de la cadena de `chainId` o del nodo, y
 omite el campo en una red que no haya aplicado la v3.2.3, porque un nodo anterior
 lo rechaza). Firma mediante un firmante de CosmJS, es decir, una cuenta con coin type 118

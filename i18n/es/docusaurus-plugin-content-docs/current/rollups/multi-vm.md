@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`encodeCrossVmCalldata` de `@qorechain/rdk` 0.6.0 y posteriores (la actual es la 0.8.0) construye el mismo calldata por ti:
+`encodeCrossVmCalldata` de `@qorechain/rdk` 0.6.0 y posteriores (la actual es la 0.9.1) construye el mismo calldata por ti:
 
 ```ts
 import {
@@ -81,16 +81,16 @@ El 4 de noviembre de 2026 la lista de precompilados activos de la testnet (`acti
 
 ### Cadena v3.2.5: lista de permitidos, formato de respuesta y rechazos (ambas redes) {#chain-v325}
 
-La cadena v3.2.5 cambia el comportamiento del puente. La mainnet la ejecuta desde el 29 de octubre de 2026 (propuesta de gobernanza 14, altura 3,906,833) y la testnet desde el 26 de octubre; hoy la mainnet ejecuta la v3.2.9 y la testnet la v3.2.10. Como el precompilado no está activo en la mainnet, el formato de respuesta descrito a continuación es el comportamiento de la versión y no se ha ejercitado allí; el formato de rechazo se vio en la testnet el 7 de noviembre de 2026 (consulta [Probado en la testnet](#tested-testnet)). Donde esta página dice que el precompilado devuelve la respuesta en bruto del destino, eso describe las versiones anteriores a la v3.2.5.
+La cadena v3.2.5 cambia el comportamiento del puente. La mainnet la ejecuta desde el 29 de octubre de 2026 (propuesta de gobernanza 14, altura 3,906,833) y la testnet desde el 26 de octubre; hoy la mainnet ejecuta la v3.2.10 y la testnet la v3.3.0. Como el precompilado no está activo en la mainnet, el formato de respuesta descrito a continuación es el comportamiento de la versión y no se ha ejercitado allí; el formato de rechazo se vio en la testnet el 7 de noviembre de 2026 (consulta [Probado en la testnet](#tested-testnet)). Donde esta página dice que el precompilado devuelve la respuesta en bruto del destino, eso describe las versiones anteriores a la v3.2.5.
 
 * **Una ruta de lista de permitidos.** `GET /qorechain/crossvm/v1/params` sirve los parámetros del puente, incluida la lista de permitidos de destinos. En la mainnet la lista de permitidos está vacía (comprobado el 4 de noviembre de 2026), así que todavía no se permite ningún destino; en la testnet estaba vacía el 30 de octubre (véase la nota anterior).
 * **Un formato de respuesta fijo.** El precompilado devuelve `abi.encode(bytes)`, por lo que una respuesta siempre ocupa al menos 64 bytes y una respuesta vacía se distingue de una inexistente; decodifícala con `abi.decode(ret, (bytes))`.
 * **Los rechazos llevan un motivo.** Cuando el puente rechaza una llamada, revierte con `Error(string)`, que un contrato puede leer y transmitir.
-* **Activo en la testnet, no en la mainnet.** `0x...0901` no figura en la lista de precompilados activos de la mainnet; la lista de la testnet lo contiene (leída el 7 de noviembre de 2026), y el rechazo y el comportamiento de la lista de permitidos se probaron allí ese día. La mainnet mantiene desactivadas las llamadas entre VMs hasta una decisión de gobernanza aparte, también después de las actualizaciones a la v3.2.7, la v3.2.8 y la v3.2.9 (aplicadas en la mainnet el 12, el 18 y el 26 de noviembre de 2026). El 29 de noviembre de 2026 el precompilado estaba inactivo allí, la lista de permitidos vacía y el mensaje de llamada entre VMs en pausa por el disyuntor.
+* **Activo en la testnet, no en la mainnet.** `0x...0901` no figura en la lista de precompilados activos de la mainnet; la lista de la testnet lo contiene (leída el 7 de noviembre de 2026), y el rechazo y el comportamiento de la lista de permitidos se probaron allí ese día. La mainnet mantiene desactivadas las llamadas entre VMs hasta una decisión de gobernanza aparte, también después de las actualizaciones a la v3.2.7, la v3.2.8, la v3.2.9 y la v3.2.10 (aplicadas en la mainnet el 12, el 18 y el 26 de noviembre y el 9 de diciembre de 2026). El 29 de noviembre de 2026 el precompilado estaba inactivo allí, la lista de permitidos vacía y el mensaje de llamada entre VMs en pausa por el disyuntor.
 
 ### Probado en la testnet {#tested-testnet}
 
-La testnet ejecuta la cadena v3.2.10 desde el 24 de noviembre de 2026 (altura 10,654,800). La comprobación siguiente es anterior: el 7 de noviembre de 2026, tras la actualización a v3.2.7, se enviaron dos solicitudes `eth_call` de solo lectura a `0x…0901` con el calldata de `executeCrossVMCall(uint8,string,bytes)` (VM de destino `1`, payload `{}`):
+La testnet ejecuta la cadena v3.3.0 desde el 8 de diciembre de 2026 (altura 11,529,500). La comprobación siguiente es anterior: el 7 de noviembre de 2026, tras la actualización a v3.2.7, se enviaron dos solicitudes `eth_call` de solo lectura a `0x…0901` con el calldata de `executeCrossVMCall(uint8,string,bytes)` (VM de destino `1`, payload `{}`):
 
 | Destino | Resultado |
 |---|---|

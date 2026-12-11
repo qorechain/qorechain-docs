@@ -10,7 +10,7 @@ sidebar_position: 7
 Modulul `x/bridge` este conceput pentru a conecta QoreChain la ecosistemul blockchain mai larg prin **37 de configurații de lanț (36 de lanțuri externe plus Injective, accesat prin IBC) și până la 8 contrapărți IBC (Inter-Blockchain Communication)**. Fiecare operațiune a podului este concepută să fie securizată prin criptografie post-cuantică.
 
 :::caution Nu este live pe niciuna dintre rețele
-Modulul podului este implementat pe mainnet și testnet, dar **nicio rută de pod nu este activă**: toate cele 37 de configurații de lanț sunt în starea `pending`, fără contract de pod setat, nu este înregistrat niciun validator de pod, nu a fost creată vreodată nicio operațiune de pod și nu există niciun canal IBC pe mainnet (testnet-ul are un singur canal de test ICS-20 către un lanț cu ID `provider`, niciunul către contrapărțile de mai jos). Tot ce urmează descrie designul intenționat. Nu trimiteți active așteptând să fie transferate prin pod.
+Modulul podului este implementat pe mainnet și testnet, dar **nicio rută de pod nu este activă**: toate cele 37 de configurații de lanț legacy sunt în starea `pending`, fără contract de pod setat, rutele QCB sunt `pending` și închise, nu a fost creată vreodată nicio operațiune de pod, iar mainnet-ul nu are niciun canal IBC. Testnet-ul are validatori de pod înregistrați și canale IBC deschise către alte rețele de test, dar nicio rută de pod deschisă. Tot ce urmează descrie designul intenționat. Nu trimiteți active așteptând să fie transferate prin pod.
 :::
 
 ## Starea curentă {#current-status}
@@ -19,11 +19,12 @@ Modulul podului este implementat pe mainnet și testnet, dar **nicio rută de po
 |---|---|---|
 | Modulul podului | activat | activat |
 | Configurații de lanț | 37, toate `pending` | 37, toate `pending` |
-| Validatori de pod înregistrați | 0 | 0 |
+| Rute QCB (Ethereum, Base, BSC, Solana) | toate `pending`, închise | toate `pending`, închise |
+| Validatori de pod înregistrați | 0 | 3 |
 | Operațiuni de pod | 0 | 0 |
-| Canale / clienți IBC | 0 / 0 | 1 / 1 (un canal de test către testnet-ul Cosmos Hub) |
+| Canale IBC deschise | 0 | 10 (către alte rețele de test) |
 
-(Verificat la 27 octombrie 2026 pe mainnet (atunci v3.2.4; v3.2.6 de la 4 la 12 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.8 de la 18 la 26 noiembrie 2026, v3.2.9 din 26 noiembrie 2026) și testnet (atunci v3.2.6; v3.2.8 din 12 noiembrie, v3.2.9 din 20 noiembrie, v3.2.10 din 24 noiembrie 2026). Citiți valorile live cu `qorechaind query bridge chains` și `qorechaind query bridge validators`, sau prin REST la `/qorechain/bridge/v1/chains` și `/qorechain/bridge/v1/validators`.) Configurația modulului este aceeași pe ambele rețele: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 și `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Stiva IBC pe care ar folosi-o modulul este ibc-go v10.7 (începând cu v3.2.2), dar nu a fost creat niciun client sau canal pe mainnet (testnet-ul are un client și un canal de test, vezi mai sus).
+(Verificat la 11 decembrie 2026 pe mainnet pe v3.2.10 și testnet pe v3.3.0. Citiți valorile live cu `qorechaind query bridge chains` și `qorechaind query bridge validators`, sau prin REST la `/qorechain/bridge/v1/chains`, `/qorechain/bridge/v1/validators` și `/qorechain/bridge/v1/qcb/routes`.) Configurația modulului legacy este aceeași pe ambele rețele: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 și `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Stiva IBC pe care ar folosi-o modulul este ibc-go v10.7 (începând cu v3.2.2); nu a fost creat niciun client sau canal pe mainnet.
 
 ## Prezentare generală a conexiunilor
 
@@ -31,14 +32,14 @@ QoreChain este conceput să susțină două protocoale de pod care funcționeaz�
 
 | Protocol | Conexiuni            | Model de securitate                  | Caz de utilizare                        |
 | -------- | -------------------- | ------------------------------------ | --------------------------------------- |
-| **IBC**  | până la 8 canale (niciunul deschis)  | IBC standard (ICS-20) | Lanțuri compatibile Cosmos SDK         |
-| **QCB**  | 37 configurații de lanț (toate pending) | Multisig Dilithium-5 7-din-10      | Lanțuri non-IBC (EVM, Solana, TON etc.) |
+| **IBC**  | până la 8 canale (niciunul deschis pe mainnet) | IBC standard (ICS-20) | Lanțuri compatibile Cosmos SDK         |
+| **QCB**  | Rute QCB (toate pending); 37 de configurații de lanț legacy | Comitet PQC per rută (multisig-ul 7-din-10 este designul anterior) | Lanțuri non-IBC (EVM, Solana, TON etc.) |
 
 Cele **37 de configurații de lanț** sunt cele **36 de lanțuri externe** enumerate mai jos plus **Injective**, configurat ca lanț de tip IBC. Nu există o configurație loopback pentru QoreChain. Canalele IBC planificate se conectează la lanțuri compatibile Cosmos SDK.
 
 ## Canale IBC
 
-QoreChain este conceput să mențină conexiuni IBC către următoarele 8 lanțuri, retransmise de un releu IBC. **Niciuna dintre aceste contrapărți nu este încă conectată** (mainnet-ul nu are niciun canal sau client IBC; testnet-ul are un singur canal de test ICS-20 către un lanț cu ID `provider`, verificat la 27 octombrie 2026), deci acest tabel enumeră doar contrapărțile planificate:
+QoreChain este conceput să mențină conexiuni IBC către următoarele 8 lanțuri, retransmise de un releu IBC. **Mainnet-ul nu are niciun canal IBC.** Testnet-ul are zece canale ICS-20 deschise către alte rețele de test, inclusiv testnet-urile Cosmos Hub, Osmosis, Injective, Akash și Celestia (verificat la 11 decembrie 2026). Acest tabel enumeră contrapărțile planificate pe mainnet:
 
 | Lanț       | Descriere                      |
 | ---------- | ------------------------------ |
@@ -60,7 +61,9 @@ Pachetele IBC și actualizările de client sunt transportate între lanțuri de 
 
 ## Protocolul QCB (QoreChain Bridge)
 
-Protocolul QCB folosește o arhitectură hub-and-spoke securizată prin criptografie post-cuantică. QoreChain acționează ca hub, cu o configurație de tip spoke pentru fiecare lanț extern.
+Protocolul QCB folosește o arhitectură hub-and-spoke securizată prin criptografie post-cuantică. QoreChain acționează ca hub.
+
+Începând cu v3.2.9, transferul prin pod este conceput în jurul **rutelor QCB** (Ethereum, Base, BSC și Solana). Ele există pe ambele rețele cu statusul `pending`, iar nicio rută nu este deschisă. Cele 37 de configurații de lanț, multisig-ul 7-din-10 și fluxurile cu light client descrise mai jos sunt designul anterior.
 
 ### Configurații de lanțuri externe (36)
 
@@ -118,7 +121,7 @@ Pentru a verifica evenimentele de pe lanțurile externe fără încredere, podul
 
 ## Fluxul de depozit (extern către QoreChain)
 
-Secvența de mai jos prezintă depozitul QCB așa cum este conceput: activele sunt blocate pe un lanț extern, validatorii QoreChain trimit atestări semnate PQC (7-din-10 Dilithium-5), iar token-urile wrapped sunt emise. Lanțurile compatibile Cosmos SDK ar folosi în schimb calea IBC paralelă (până la 8 canale, transportate de un releu IBC). Niciuna dintre căi nu este activă; nu a fost făcut niciodată vreun depozit.
+Secvența de mai jos prezintă depozitul QCB din designul anterior: activele sunt blocate pe un lanț extern, validatorii QoreChain trimit atestări semnate PQC (7-din-10 Dilithium-5), iar token-urile wrapped sunt emise. Lanțurile compatibile Cosmos SDK ar folosi în schimb calea IBC paralelă (până la 8 canale, transportate de un releu IBC). Niciuna dintre căi nu este activă; nu a fost făcut niciodată vreun depozit.
 
 ```mermaid
 sequenceDiagram
@@ -175,7 +178,7 @@ QoreChain               QoreChain Validators           External Chain
 2. **Atestare** — Validatorii atestă evenimentul de ardere cu semnături Dilithium-5 (prag 7/10).
 3. **Deblocare** — Odată ce pragul este atins, activele originale sunt deblocate pe lanțul extern.
 
-Toate taxele de pod colectate în timpul retragerilor sunt direcționate către modulul `x/burn` prin canalul de ardere `bridge_fee` (100% din taxele de pod sunt arse).
+Pe rutele QCB, 20% din fiecare taxă de retragere este arsă (`fee_burn_bps`). Nu a fost percepută nicio taxă de pod pe niciuna dintre rețele.
 
 ### Retrageri L2 → L1 (rollup-uri)
 
@@ -185,14 +188,14 @@ Retragerile din rollup nu folosesc podul. Ele sunt plătite de modulul `x/rdk` c
 
 ### Multisig PQC
 
-Toate operațiunile podului QCB necesită un **prag de 7-din-10** semnături post-cuantice Dilithium-5 de la validatorii de pod înregistrați. Fiecare validator de pod se înregistrează cu:
+În designul anterior, toate operațiunile podului QCB necesită un **prag de 7-din-10** semnături post-cuantice Dilithium-5 de la validatorii de pod înregistrați. Fiecare validator de pod se înregistrează cu:
 
 * O adresă de validator QoreChain
 * O cheie publică Dilithium-5 (2.592 de octeți)
 * O listă de lanțuri suportate
 * Un scor de reputație (menținut de `x/reputation`)
 
-Începând cu v3.2.2, modulul validează consecvent sumele zero și configurația sa pe fiecare cale. **De la v3.2.4 (pe mainnet din 23 octombrie 2026, pe testnet din 19 octombrie 2026):** înregistrarea unui validator de pod necesită și o dovadă de posesie a cheii Dilithium-5 (același format `proof_of_possession` ca la înregistrarea cheii PQC, vezi [Securitate post-cuantică](/architecture/post-quantum-security#proof-of-possession)) și refuză o cheie pe care o folosește deja alt validator de pod. Versiunile anterioare nu au o astfel de verificare, iar pe niciuna dintre rețele nu este înregistrat vreun validator de pod.
+Începând cu v3.2.2, modulul validează consecvent sumele zero și configurația sa pe fiecare cale. **De la v3.2.4 (pe mainnet din 23 octombrie 2026, pe testnet din 19 octombrie 2026):** înregistrarea unui validator de pod necesită și o dovadă de posesie a cheii Dilithium-5 (același format `proof_of_possession` ca la înregistrarea cheii PQC, vezi [Securitate post-cuantică](/architecture/post-quantum-security#proof-of-possession)) și refuză o cheie pe care o folosește deja alt validator de pod. Versiunile anterioare nu au o astfel de verificare, iar la 11 decembrie 2026 nu era înregistrat niciun validator de pod pe mainnet (testnet-ul are trei).
 
 ### Disjunctoare (circuit breakers)
 
@@ -227,20 +230,15 @@ Modulul podului se integrează cu subsistemul AI pentru optimizarea rutelor (nee
 
 ## Administrarea podului
 
-### Activarea lanțurilor post-implementare (fără guvernanță)
+### Activarea lanțurilor
 
-Începând cu versiunea de lanț **v3.1.78**, un lanț de pod poate fi activat și reconfigurat după implementare cu o singură tranzacție semnată — fără propunere de guvernanță și fără upgrade de lanț. O cheie `bridge_admin` (setată în `BridgeConfig.BridgeAdmin` la genesis) sau un deținător al licenței `qcb_bridge` poate:
-
-* **`tx bridge update-chain-config`** — setează adresa de contract, numărul de confirmări, arhitectura și statusul unui lanț (`MsgUpdateChainConfig`).
-* **`tx bridge set-verifier-bootstrap`** — selectează verificatorul activ pentru un lanț și instalează rădăcina sa de încredere (`MsgSetVerifierBootstrap`).
-
-Aceasta permite unui operator să aducă online podul unui lanț conectat — sau să-i rotească verificatorul — direct, cu autorizarea verificată față de cheia de administrator al podului. Începând cu versiunea de lanț **v3.2.0**, modulul podului are și propriul cont de modul (versiunile anterioare nu aveau, așa că primul depozit pe o rută activată ar fi eșuat).
+Începând cu v3.2.9, configurațiile de lanț legacy nu pot fi activate, iar modificările configurației lor și ale rădăcinilor de încredere ale verificatorului se fac doar prin guvernanță. Transferul prin pod este conceput în jurul rutelor QCB, care sunt `pending`; nicio rută nu este deschisă. (De la v3.1.78 până la v3.2.9, o cheie `bridge_admin` sau un deținător al licenței `qcb_bridge` putea actualiza direct o configurație de lanț și seta verificatorul acesteia.) Începând cu versiunea de lanț **v3.2.0**, modulul podului are propriul cont de modul.
 
 Licențe precum `qcb_bridge` sunt acordate de contul autorității de licențiere. Începând cu v3.2.3 (mainnet), guvernanța poate înlocui acel cont cu o propunere `MsgUpdateAuthority`; modulul în sine este descris în [Licențiere de lanț](/architecture/chain-licensing).
 
 ### Validarea rețelelor conectate
 
-Începând cu versiunea de lanț **v3.1.79**, un validator care deține licența `validator_<chain>` (sau `qcb_bridge`) corespunzătoare poate rula clientul rețelei externe pe același nod, provizionat automat sub orchestrarea QoreChain odată ce licența este activată. Driverele sunt livrate pentru toate cele 37 de rețele de pod, clasificate după modelul de participare (validator permissionless, plafonat/ales/admitere, full-node L2 și non-staking/listă de încredere). Stake-ul și cheile de semnare ale rețelei externe sunt furnizate de operator pentru fiecare rețea. Consultați [Rulează un validator](/developer-guide/running-a-validator#connected-networks) pentru pașii operatorului. Deoarece fiecare configurație de lanț este `pending`, în prezent nicio rețea conectată nu este validată prin pod.
+Începând cu versiunea de lanț **v3.1.79**, un validator care deține licența `validator_<chain>` (sau `qcb_bridge`) corespunzătoare poate rula clientul rețelei externe pe același nod, provizionat automat sub orchestrarea QoreChain odată ce licența este activată. Driverele sunt livrate pentru toate cele 37 de rețele de pod, clasificate după modelul de participare (validator permissionless, plafonat/ales/admitere, full-node L2 și non-staking/listă de încredere). Stake-ul și cheile de semnare ale rețelei externe sunt furnizate de operator pentru fiecare rețea. Consultați [Rulează un validator](/developer-guide/running-a-validator#connected-networks) pentru pașii operatorului. Deoarece nicio rută de pod nu este deschisă, în prezent nicio rețea conectată nu este validată prin pod.
 
 ## Endpoint-uri REST API {#rest-api-endpoints}
 
@@ -276,4 +274,4 @@ Modulul podului emite următoarele evenimente on-chain:
 
 * [Transferul activelor prin pod](/user-guide/bridging-assets) — mută activele între lanțuri pas cu pas.
 * [Restaking BTC prin Babylon](/architecture/btc-restaking-babylon) — securitate susținută de Bitcoin.
-* [Securitate post-cuantică](/architecture/post-quantum-security) — verificare PQC pe pachetele IBC.
+* [Securitate post-cuantică](/architecture/post-quantum-security) — semnăturile post-cuantice cerute pe lane-ul nativ.

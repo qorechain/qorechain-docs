@@ -66,7 +66,7 @@ Fare entrambe le cose è l'opzione più sicura - la frase ti protegge se cambi d
 
 La schermata **Sicurezza** mostra lo stato on-chain in tempo reale della tua chiave ML-DSA-87: **"Si registra al primo trasferimento"** → **"Registrata on-chain ✓"**. L'algoritmo è **ML-DSA-87** (deterministico, ibrido con secp256k1).
 
-I siti web non possono chiedere a QoreX di registrare, migrare o ruotare la tua chiave ML-DSA-87. La registrazione avviene da sola con il tuo primo trasferimento e non richiede nulla da parte tua - dalla v3.2.3 la chain accetta anche una *prova di possesso* opzionale insieme alla registrazione, che QoreX gestisce in modo invisibile nelle build attuali degli store. Puoi anche [ruotare la chiave](#pqc-rotation) tu stesso, o [riparare](#pqc-repair) un record che non può più firmare. Vedi [Rotazione della chiave](/developer-guide/post-quantum-signing#key-rotation) per il meccanismo sottostante.
+I siti web non possono chiedere a QoreX di registrare, migrare o ruotare la tua chiave ML-DSA-87. La registrazione avviene da sola con il tuo primo trasferimento e non richiede nulla da parte tua - dalla v3.2.3 la chain accetta anche una *prova di possesso* insieme alla registrazione (opzionale sulla mainnet; la testnet rifiuta una prima registrazione che ne sia priva), che QoreX gestisce in modo invisibile nelle build attuali degli store. Puoi anche [ruotare la chiave](#pqc-rotation) tu stesso, o [riparare](#pqc-repair) un record che non può più firmare. Vedi [Rotazione della chiave](/developer-guide/post-quantum-signing#key-rotation) per il meccanismo sottostante.
 
 ### Riparare una chiave che non può più firmare {#pqc-repair}
 
@@ -171,11 +171,11 @@ Poi scegli:
 
 | Campo | Significato | Limite |
 |---|---|---|
-| **Per quanto (blocchi, max 17280)** | per quanto tempo la finestra resta aperta | fino a 17,280 blocchi (circa 15 ore sulla mainnet) |
+| **Per quanto (blocchi, max 17280)** | per quanto tempo la finestra resta aperta | fino a 17,280 blocchi (circa 23 ore sulla mainnet al tempo di blocco attuale) |
 | **Quante transazioni (max 1000)** | quante transazioni EVM ammette | fino a 1,000 |
 | **Spending cap, QOR** | il massimo di QOR che lascia uscire | conta **tutti i QOR che escono da questo account, più ogni commissione massima**; i token non vengono contati |
 
-In questa schermata non puoi indicare contratti specifici; le finestre limitate a contratti specifici vengono aperte da QoreX per una singola transazione (sotto). I valori predefiniti sono 300 blocchi (circa 16 minuti sulla mainnet), 5 transazioni e 1 QOR. L'apertura costa una normale commissione di rete ed è firmata con la consueta firma ibrida (secp256k1 e ML-DSA-87), e una nuova finestra **sostituisce** qualsiasi finestra già aperta. Aprirla fa anche avanzare il nonce del tuo account, quindi apri la finestra **per prima**, poi invia da MetaMask - una transazione preparata in precedenza verrà rifiutata con "nonce too low". **Chiudi la finestra** viene offerto solo mentre una finestra è attiva.
+In questa schermata non puoi indicare contratti specifici; le finestre limitate a contratti specifici vengono aperte da QoreX per una singola transazione (sotto). I valori predefiniti sono 300 blocchi (circa 24 minuti sulla mainnet al tempo di blocco attuale), 5 transazioni e 1 QOR. L'apertura costa una normale commissione di rete ed è firmata con la consueta firma ibrida (secp256k1 e ML-DSA-87), e una nuova finestra **sostituisce** qualsiasi finestra già aperta. Aprirla fa anche avanzare il nonce del tuo account, quindi apri la finestra **per prima**, poi invia da MetaMask - una transazione preparata in precedenza verrà rifiutata con "nonce too low". **Chiudi la finestra** viene offerto solo mentre una finestra è attiva.
 
 **Una finestra aperta dice esattamente cosa ammette:** *Ammette: solo trasferimenti di QOR*, *Ammette: qualsiasi contratto (i token non contano nel tetto)*, oppure *Ammette: solo \{targets\}*. Nell'ultimo caso QoreX aggiunge che **un contratto elencato può comunque agire per l'account**, anche spostare token che detiene o ha approvato loro, e che il limite di QOR non lo copre.
 

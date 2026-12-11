@@ -10,7 +10,7 @@ sidebar_position: 6
 Diese Anleitung ist eine kurze Orientierung zum Start eines anwendungsspezifischen Rollups, das mit dem Rollup Development Kit (RDK) auf QoreChain abgewickelt wird. Die Schritt-für-Schritt-Befehle finden Sie unter **[Ein Rollup bereitstellen](/rollups/deploying-a-rollup)**; diese Seite behandelt, was Sie vor dem Start benötigen.
 
 :::caution Frühe Entwicklungsphase
-Auf keinem der beiden Netzwerke wurde bisher ein Rollup erstellt (geprüft am 27. Oktober 2026 im Testnet und am 4. November 2026 im Mainnet). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) läuft seit dem 26. November 2026 mit Chain-Version **v3.2.9** (v3.2.8 ab dem 18. November, v3.2.7 ab dem 12. November, v3.2.6 seit dem 4. November, v3.2.5 seit dem 29. Oktober), die die Settlement-Regeln in [Verhalten von Chain v3.2.5](/rollups/overview#v325) mitbringt (jedes Konto kann eine Challenge auflösen, Batches werden in Reihenfolge finalisiert); das Testnet (**`qorechain-diana`**, EVM-Chain-ID **9800**) läuft seit dem 24. November 2026 mit v3.2.10, nach v3.2.9 ab dem 20. November (v3.2.8 ab dem 12. November, davor v3.2.7 ab dem 6. November, v3.2.6), und sein Standard-Anfechtungsfenster beträgt 1 Stunde statt 7 Tage. Validieren Sie zuerst im Testnet; das Verhalten des Anfechtungsfensters ist im [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement) beschrieben.
+Im Mainnet wurde kein Rollup erstellt. Das Testnet hat Rollups, darunter SNARK-Rollups mit finalisierten Batches (geprüft am 11. Dezember 2026). Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) läuft seit dem 9. Dezember 2026 mit Chain-Version **v3.2.10** (v3.2.9 ab dem 26. November, v3.2.8 ab dem 18. November, v3.2.7 ab dem 12. November, v3.2.6 ab dem 4. November, v3.2.5 ab dem 29. Oktober), die die Settlement-Regeln in [Verhalten von Chain v3.2.5](/rollups/overview#v325) mitbringt (jedes Konto kann eine Challenge auflösen, Batches werden in Reihenfolge finalisiert) sowie die [Änderungen von v3.2.8](/rollups/rdk-v328); das Testnet (**`qorechain-diana`**, EVM-Chain-ID **9800**) läuft seit dem 8. Dezember 2026 mit v3.3.0, nach v3.2.10 ab dem 24. November, und sein Standard-Anfechtungsfenster beträgt 1 Stunde statt 7 Tage. Validieren Sie zuerst im Testnet; das Verhalten des Anfechtungsfensters ist im [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement) beschrieben.
 :::
 
 ---
@@ -29,11 +29,11 @@ Das RDK wird mit fünf voreingestellten Profilen ausgeliefert, die jeweils auf e
 | -------------- | ------------------- | --------- | --------------- | ------------ | -------- | ----------------- |
 | **defi**       | zk (SNARK)          | dedicated | native          | EIP-1559     | EVM      | DeFi-/AMM-Anwendungen (Lending, DEXs, Derivate) |
 | **gaming**     | based               | based     | native          | flat         | custom   | Spielzustand mit hohem Durchsatz und Echtzeit-Erlebnisse |
-| **nft**        | optimistic (fraud)  | dedicated | native (Celestia DA geplant) | standard | QoreChain Native | NFT-Minting und Marktplatz-Workloads |
+| **nft**        | optimistic (fraud)  | based | native (Celestia DA geplant) | standard | QoreChain Native | NFT-Minting und Marktplatz-Workloads |
 | **enterprise** | based               | based     | native          | subsidized   | EVM      | Permissioned- und Konsortial-Deployments mit gesponserten Gebühren |
-| **custom**     | Standardwerte: optimistic (fraud) | dedicated | native | standard | EVM | Ausgangs-Standardwerte; passen Sie an, was die Nachricht erlaubt |
+| **custom**     | Standardwerte: optimistic (fraud) | based | native | standard | EVM | Ausgangs-Standardwerte; passen Sie an, was die Nachricht erlaubt |
 
-Siehe [Voreingestellte Profile](/rollups/preset-profiles) für Details und Hinweise zum Reifegrad (zum Beispiel kann ZK-Settlement und damit das Profil `defi` auf keinem der beiden Netzwerke bisher genutzt werden, und `based`-Sequenzierung bedeutet derzeit, dass der Ersteller einreicht).
+Neue `nft`- und `custom`-Rollups benötigen `--execution-vm qledger-v1 --sequencing based` (seit v3.2.8). Siehe [Voreingestellte Profile](/rollups/preset-profiles) für Details und Hinweise zum Reifegrad (zum Beispiel existiert im Mainnet kein ZK-Rollup und damit kein `defi`-Rollup, und ZK-Settlement ist nicht produktionsreif).
 
 ---
 
@@ -51,12 +51,12 @@ Siehe [Voreingestellte Profile](/rollups/preset-profiles) für Details und Hinwe
 
 ## Tipps {#tips}
 
-* Beginnen Sie mit einem voreingestellten Profil. Presets legen den Abwicklungsmodus, den Sequenzer, das Datenverfügbarkeits-Backend und die VM fest; `create-rollup` verlangt nur die ID, das Profil, den Einsatz und ein optionales `--vm`.
+* Beginnen Sie mit einem voreingestellten Profil. Presets legen den Abwicklungsmodus, den Sequenzer, das Datenverfügbarkeits-Backend und die VM fest; `create-rollup` nimmt die ID, das Profil und den Einsatz sowie die optionalen Flags `--vm`, `--sequencing`, `--execution-vm`, `--privacy` und `--verification-key-file`.
 * Der 1-%-Erstellungs-Burn wird auf den von Ihnen eingesetzten Betrag angewendet.
 * Batches werden ohne Anker abgewickelt, es sei denn, Sie senden die Post-Quantum-Signatur des Erstellers mit (`--anchor-signature` bei `tx rdk submit-batch`, verfügbar seit v3.2.2). Siehe [State Anchoring](/architecture/rollup-development-kit#state-anchoring).
-* Auszahlungen nach L1 (`tx rdk execute-withdrawal`) werden aus dem Escrow-Ledger Ihres Rollups bezahlt und funktionieren im Mainnet seit v3.2.3; sie benötigen einen finalisierten Batch mit einer Auszahlungs-Root und verwenden ausschließlich `uqor`.
-* Der Rollup-Ersteller ist derzeit der Batch-Einreicher (kein Preset setzt eine Sequenzer-Adresse), bewahren Sie den Schlüssel des Erstellers daher sicher auf: Nur der Ersteller kann das Rollup pausieren, fortsetzen oder stoppen.
-* Das RDK ist in fünf Sprachen veröffentlicht (Version 0.8.0 auf npm, PyPI, crates.io, Maven Central und dem Go-Modul-Proxy; geprüft am 31. Oktober 2026). Ab 0.8.0 signieren alle fünf Clients hybride Transaktionen, wenn Sie ihnen Ihr Post-Quantum-Schlüsselpaar geben, und die `qorollup`-CLI tut dies ab 0.7.1; frühere Versionen signieren nur klassisch, was beide Netzwerke ablehnen. Java benötigt Java 21. Siehe [RDK: Änderungen und Einschränkungen](/rollups/deploying-a-rollup#rdk-050-limits).
+* Auszahlungen nach L1 (`tx rdk execute-withdrawal`) werden aus dem Escrow-Ledger Ihres Rollups bezahlt und funktionieren im Mainnet seit v3.2.3; sie benötigen einen finalisierten Batch mit einer Auszahlungs-Root und verwenden ausschließlich `uqor`. Bei `qledger-v1`-Rollups zahlen Nutzer mit `MsgDepositToRollup` ein, und Auszahlungen werden aus diesem Einzahlungs-Pool bezahlt, nicht aus dem Escrow des Erstellers.
+* Wer Batches einreicht, hängt vom Rollup ab. Bei einem `qledger-v1`-Rollup darf jedes Konto mit einem Submitter-Bond (1.000 QOR) einreichen; siehe [Based Sequencing](/rollups/rdk-v328#based-sequencing). Wo nur der Sequencer einreicht und keiner gesetzt ist, ist das der Ersteller, bewahren Sie den Schlüssel des Erstellers daher sicher auf. Ein Based-Rollup wird nur durch die Governance pausiert, fortgesetzt und gestoppt; bei anderen Rollups tut dies der Ersteller.
+* Das RDK ist in fünf Sprachen veröffentlicht (Version 0.9.1 auf npm, PyPI, crates.io, Maven Central und dem Go-Modul-Proxy; geprüft am 11. Dezember 2026). Ab 0.8.0 signieren alle fünf Clients hybride Transaktionen, wenn Sie ihnen Ihr Post-Quantum-Schlüsselpaar geben, und die `qorollup`-CLI tut dies ab 0.7.1; frühere Versionen signieren nur klassisch, was beide Netzwerke ablehnen. Java benötigt Java 21. Siehe [RDK: Änderungen und Einschränkungen](/rollups/deploying-a-rollup#rdk-050-limits).
 * Der Helfer `suggest-profile` liefert auf den öffentlichen Endpunkten derzeit einen festen `defi`-Fallback zurück, wählen Sie daher anhand der Profiltabelle.
 
 ---

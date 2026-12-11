@@ -7,10 +7,12 @@ sidebar_position: 1
 
 # Mécanisme de consensus
 
-QoreChain met en œuvre le **Triple-Pool Composite Proof-of-Stake (CPoS)**, un mécanisme de consensus qui classe les validateurs en trois pools spécialisés et utilise une sélection pondérée par la réputation pour équilibrer sécurité, décentralisation et performance. Le CPoS est implémenté dans le module `x/qca` et fonctionne au-dessus du **QoreChain Consensus Engine**.
+Le module `x/qca` définit le **Triple-Pool Composite Proof-of-Stake (CPoS)**, une conception qui classe les validateurs en trois pools spécialisés et utilise une sélection pondérée par la réputation pour équilibrer sécurité, décentralisation et performance, au-dessus du **QoreChain Consensus Engine**. La production de blocs utilise aujourd'hui la preuve d'enjeu standard pondérée par le stake.
 
-:::note État actuel (mainnet vérifié le 23 octobre 2026 en v3.2.4 ; le mainnet exécute la v3.2.9 depuis le 26 novembre 2026 et le testnet exécute la v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre)
-La logique du Triple-Pool CPoS décrite sur cette page — classification des pools, sélection du proposant pondérée par pool, courbe de bonding des récompenses, slashing progressif et décompte QDRW — est implémentée dans le module `x/qca` et ses paramètres sont on-chain, mais **elle n'est pas encore branchée sur la production de blocs, les récompenses, le slashing ni le décompte de gouvernance**. Aujourd'hui, la rotation des proposants est la rotation standard des validateurs pondérée par le stake, le slashing suit les paramètres standard de `x/slashing` (fenêtre de downtime de 10,000 blocs, mise en prison en dessous de 5 % de blocs signés, slash de 1 % pour downtime et de 5 % pour double-sign, prison de 10 minutes) et les propositions sont décomptées sur le stake bondé (quorum 33.4 %, seuil 50 %, veto 33.4 %). Le design ci-dessous décrit la direction que prend le module. Aucune version jusqu'à la v3.2.7 sur le mainnet ne change cela, et les paramètres de staking, de slashing et de gouvernance du testnet correspondent à ceux du mainnet (vérifié le 27 octobre 2026, hormis des périodes de vote de gouvernance plus courtes) ; les règles qui **sont** appliquées aujourd'hui sont listées dans [Règles d'admission des validateurs et de staking en vigueur](#admission).
+**Signature des blocs :** les validateurs du mainnet signent avec Ed25519 uniquement, qui n'est pas post-quantique. Sur le testnet, à partir du bloc 11,572,700 (9 décembre 2026), chaque signature de validateur doit porter une signature ML-DSA-65 en plus d'Ed25519.
+
+:::note État actuel (mainnet vérifié le 23 octobre 2026 en v3.2.4 ; le mainnet exécute la v3.2.10 depuis le 9 décembre 2026 et le testnet exécute la v3.3.0 depuis le 8 décembre 2026)
+La logique du Triple-Pool CPoS décrite sur cette page — classification des pools, sélection du proposant pondérée par pool, courbe de bonding des récompenses, slashing progressif et décompte QDRW — est implémentée dans le module `x/qca` et ses paramètres sont on-chain, mais **elle n'est pas encore branchée sur la production de blocs, les récompenses, le slashing ni le décompte de gouvernance**. Aujourd'hui, la rotation des proposants est la rotation standard des validateurs pondérée par le stake, le slashing suit les paramètres standard de `x/slashing` (fenêtre de downtime de 10,000 blocs, mise en prison en dessous de 5 % de blocs signés, slash de 1 % pour downtime et de 5 % pour double-sign, prison de 10 minutes) et les propositions sont décomptées sur le stake bondé (quorum 33.4 %, seuil 50 %, veto 33.4 %). Le design ci-dessous décrit la direction que prend le module. Aucune version jusqu'à la v3.2.10 sur le mainnet ne change cela, et les paramètres de staking, de slashing et de gouvernance du testnet correspondent à ceux du mainnet (vérifié le 27 octobre 2026, hormis des périodes de vote de gouvernance plus courtes) ; les règles qui **sont** appliquées aujourd'hui sont listées dans [Règles d'admission des validateurs et de staking en vigueur](#admission).
 :::
 
 La couche d'optimisation par apprentissage par renforcement conçue pour ajuster les paramètres de consensus à l'exécution porte le nom de marque **PRISM** (Policy-driven Reinforcement-learning for Intelligent State Machines). Voir le [moteur de consensus PRISM](/architecture/prism-consensus-engine) pour plus de détails.
@@ -80,7 +82,7 @@ La sélection du proposant de bloc suit un processus déterministe en deux étap
 Une valeur aléatoire déterministe sélectionne le pool qui propose le bloc suivant :
 
 ```
-seed = SHA256(lastBlockHash || height || "pool")
+seed = SHAKE256(lastBlockHash || height || "pool")
 randVal = uint64(seed[:8]) / MaxUint64    // uniform in [0, 1)
 ```
 
@@ -196,8 +198,8 @@ Un validateur ayant 2 infractions antérieures (une il y a 50,000 blocs, une il 
    * Infraction 1 : `0.5^(50000 / 100000) = 0.5^0.5 = 0.707`
    * Infraction 2 : `0.5^(150000 / 100000) = 0.5^1.5 = 0.354`
    * `effective_count = 0.707 + 0.354 = 1.061`
-2. **Escalade** : `1.5^1.061 = 1.516`
-3. **Pénalité** : `0.01 * 1.516 * 2.0 = 0.0303` (3.03 %)
+2. **Escalade** : `1.5^1.061 = 1.537`
+3. **Pénalité** : `0.01 * 1.537 * 2.0 = 0.0307` (3.07 %)
 
 À comparer avec un primo-délinquant : `0.01 * 1.5^0 * 2.0 = 0.02` (2.0 %).
 
@@ -205,7 +207,7 @@ Un validateur ayant 2 infractions antérieures (une il y a 50,000 blocs, une il 
 
 ## Gouvernance QDRW
 
-La gouvernance de QoreChain utilise la **Quadratic Delegation with Reputation Weighting (QDRW)** pour empêcher une captation plutocratique tout en récompensant les participants de longue date du réseau.
+La gouvernance de QoreChain utilise la **Quadratic Delegation with Reputation Weighting (QDRW)**, conçue pour réduire le poids des gros stakes tout en récompensant les participants de longue date du réseau.
 
 ### Formule du pouvoir de vote
 
@@ -230,17 +232,17 @@ ReputationMultiplier(r) = 0.5 + 1.5 * sigmoid(6 * (r - 0.5))
 
 | Score de réputation | Multiplicateur |
 | ------------------- | -------------- |
-| 0.0                 | 0.50           |
-| 0.1                 | 0.52           |
-| 0.2                 | 0.58           |
-| 0.3                 | 0.71           |
-| 0.4                 | 0.93           |
+| 0.0                 | 0.57           |
+| 0.1                 | 0.62           |
+| 0.2                 | 0.71           |
+| 0.3                 | 0.85           |
+| 0.4                 | 1.03           |
 | 0.5                 | 1.25           |
-| 0.6                 | 1.57           |
-| 0.7                 | 1.79           |
-| 0.8                 | 1.92           |
-| 0.9                 | 1.98           |
-| 1.0                 | 2.00           |
+| 0.6                 | 1.47           |
+| 0.7                 | 1.65           |
+| 0.8                 | 1.79           |
+| 0.9                 | 1.88           |
+| 1.0                 | 1.93           |
 
 ### Mise à l'échelle quadratique
 

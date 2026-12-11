@@ -44,7 +44,7 @@ le **précompilé du pont cross-VM** dans `@qorechain/evm`.
 `createCrossVMClient` encapsule `MsgCrossVMCall` (URL de type
 `/qorechain.crossvm.v1.MsgCrossVMCall`) de sorte que vous n'ayez jamais à construire manuellement un `{ typeUrl,
 value }` ni à encoder une charge utile vous-même. L'expéditeur du client est l'adresse du
-`TxClient` connecté ; `sourceVm` vaut par défaut `"evm"`.
+`TxClient` connecté ; `sourceVm` vaut par défaut `"evm"`, ou `"cosmwasm"` lorsque la cible est l'EVM (SDK 0.15.0 ; sur les versions antérieures, définissez-le vous-même pour une cible EVM).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

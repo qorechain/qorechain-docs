@@ -12,7 +12,7 @@ Un apel între VM-uri permite codului de pe o mașină virtuală să ruleze un c
 Această pagină este referința de câmpuri, costuri și limite pentru versiunea v3.2.8, cu exemple lucrate. Nu există toate direcțiile: vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). Conceptele, ciclul de viață și comportamentul mai vechi se găsesc în [Interoperabilitate între VM-uri](/developer-guide/cross-vm-interoperability); ghidul pentru SDK este în [ghidul Cross-VM](/sdk/guides/cross-vm).
 
 :::note Unde rulează v3.2.8
-Mainnet-ul **`qorechain-vladi`** rulează **v3.2.9** din 26 noiembrie 2026 (propunerea de guvernanță 18, înălțimea 4.420.000); testnet-ul **`qorechain-diana`** rulează **v3.2.10** din 24 noiembrie 2026 (înălțimea 10.654.800). Ambele poartă regulile v3.2.8 descrise aici (testnet-ul a rulat v3.2.8 din 12 noiembrie, mainnet-ul din 18 noiembrie). Pe testnet, apelurile din EVM în SVM există începând cu v3.2.10 (vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Pe mainnet nu se poate face niciun apel între VM-uri. Exemplele și verificările de mai jos au fost rulate pe testnet, pe versiunile indicate lângă ele.
+Mainnet-ul **`qorechain-vladi`** rulează **v3.2.10** din 9 decembrie 2026 (propunerea de guvernanță expedited 21, înălțimea 4.653.500); testnet-ul **`qorechain-diana`** rulează **v3.3.0** din 8 decembrie 2026 (înălțimea 11.529.500). Ambele poartă regulile v3.2.8 descrise aici (testnet-ul a rulat v3.2.8 din 12 noiembrie, mainnet-ul din 18 noiembrie). Pe testnet, apelurile din EVM în SVM există începând cu v3.2.10 (vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Pe mainnet nu se poate face niciun apel între VM-uri. Exemplele și verificările de mai jos au fost rulate pe testnet, pe versiunile indicate lângă ele.
 :::
 
 :::caution Este mesajul de apel disponibil chiar acum?
@@ -59,9 +59,9 @@ Care dintre cele două moduri poate fi folosit depinde de cine trimite apelul.
 | Cont cu adresă de 20 de octeți (testnet) | SVM | Da, ca mesaj propriu al contului, fără fonduri | Neacoperit în această pagină |
 | Contract QoreChain Native, care trimite `MsgCrossVMCall` ca el însuși | EVM | Da (`async` false, implicit) | Da |
 | Contract QoreChain Native, care trimite `MsgCrossVMCall` ca el însuși | QoreChain Native | Refuzat (propriul lane) | Refuzat (propriul lane) |
-| Contract QoreChain Native | SVM | Nu este posibil | Nu este posibil |
-| Contract QoreChain Native la care s-a ajuns prin `0x0901` | EVM | Refuzat | Refuzat |
-| Program SVM | EVM, QoreChain Native | Nu este posibil | Nu este posibil |
+| Contract QoreChain Native | SVM | Da pe testnet din v3.3.0, semnând ca o adresă derivată pentru contract | Neacoperit pe această pagină |
+| Contract QoreChain Native la care s-a ajuns prin `0x0901` | EVM | Da pe testnet din v3.3.0 | Neacoperit pe această pagină |
+| Program SVM | EVM, QoreChain Native | Doar programele enumerate de guvernanță (testnet, din v3.3.0); niciunul enumerat la 11 decembrie 2026 | Neacoperit pe această pagină |
 
 Tabelul acoperă `MsgCrossVMCall`. Contractele și conturile EVM apelează în schimb prin precompile-ul punții `0x0901`, în interiorul tranzacției EVM: vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). Pe mainnet nu se poate face niciun apel între VM-uri.
 
@@ -141,7 +141,7 @@ A răspuns `200` la 12 noiembrie 2026 cu aceste câmpuri:
 | `max_message_size` | `65536` | Cel mai mare payload, în octeți. |
 | `max_queue_size` | `1000` | Cele mai multe apeluri puse în coadă simultan. |
 | `queue_timeout_blocks` | `100` | Blocuri până când un apel nerulat expiră. |
-| `bridge_allowed_targets` | cinci intrări `cosmwasm:qor1...` și o intrare `svm:` (programul System) pe testnet (29 noiembrie 2026; se schimbă prin guvernanță, așa că citește-o în direct), gol pe mainnet | Contractele QoreChain Native și programele SVM pe care puntea `0x0901` le poate apela. Gol ține puntea închisă. |
+| `bridge_allowed_targets` | opt intrări `cosmwasm:qor1...` și o intrare `svm:` (programul System) pe testnet (11 decembrie 2026; se schimbă prin guvernanță, așa că citește-o în direct), gol pe mainnet | Contractele QoreChain Native și programele SVM pe care puntea `0x0901` le poate apela. Gol ține puntea închisă. |
 | `bridge_target_pins` | pentru o țintă QoreChain Native fixată: `target`, `code_id`, `history_len` | Codul pe care o țintă fixată trebuie să îl ruleze în continuare pentru ca puntea să o poată apela. Pentru fixarea programelor SVM, vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Apeluri în coadă pe care le poate ține un expeditor. |
 | `max_cosmos_tx_gas` | `"50000000"` | Cel mai mult gaz pe care îl poate declara o tranzacție Native. |
@@ -357,7 +357,7 @@ Lucruri de știut înainte să te bazezi pe el:
 - EVM vede contractul ca **ultimii 20 de octeți** ai adresei sale de 32 de octeți. Asigură-te că contractul EVM nu depinde de faptul că `msg.sender` este un cont obișnuit.
 - Din v3.2.8, un apel care ar lăsa apelantul cu mai mult QOR nativ decât a început eșuează (și este taxat). Contractele EVM destinate acestei direcții ar trebui să plătească un token ERC-20 sau un cont de 20 de octeți numit în apel, nu QOR nativ către `msg.sender`.
 - Un contract care acționează ca el însuși nu este limitat de o fereastră EVM. Un apel trimis sub un grant authz de la un cont este; vezi mai jos.
-- Un contract QoreChain Native la care s-a ajuns prin `0x0901` nu poate apela înapoi în EVM. Sub punte, un `MsgExec` authz nu poate purta un `MsgCrossVMCall` pentru alt cont.
+- Începând cu v3.3.0 pe testnet, un contract QoreChain Native la care s-a ajuns prin `0x0901` poate apela înapoi în EVM. Sub punte, un `MsgExec` authz nu poate purta un `MsgCrossVMCall` pentru alt cont.
 
 Ambele moduri au fost rulate înainte pe testnet (sincron la înălțimea 9.795.779, asincron la înălțimea 9.795.783). Codul Rust din partea contractului, care trimite acest mesaj, nu a fost rulat pentru această pagină.
 

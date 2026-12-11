@@ -10,7 +10,7 @@ sidebar_position: 7
 Il modulo `x/bridge` è progettato per connettere QoreChain all'ecosistema blockchain più ampio attraverso **37 configurazioni di catena (36 catene esterne più Injective, raggiunta tramite IBC) e fino a 8 controparti IBC (Inter-Blockchain Communication)**. Ogni operazione del bridge è progettata per essere protetta dalla crittografia post-quantistica.
 
 :::caution Non attivo su nessuna delle due reti
-Il modulo bridge è distribuito su mainnet e testnet, ma **nessuna rotta del bridge è attiva**: tutte le 37 configurazioni di catena sono in stato `pending` senza alcun contratto bridge impostato, non è registrato alcun validatore del bridge, non è mai stata creata alcuna operazione del bridge e non esiste alcun canale IBC sulla mainnet (la testnet ha un solo canale di test ICS-20 verso una catena con ID `provider`, nessuno verso le controparti elencate di seguito). Tutto quanto segue descrive il design previsto. Non inviate asset aspettandovi che vengano trasferiti tramite il bridge.
+Il modulo bridge è distribuito su mainnet e testnet, ma **nessuna rotta del bridge è attiva**: tutte le 37 configurazioni di catena legacy sono in stato `pending` senza alcun contratto bridge impostato, le rotte QCB sono `pending` e chiuse, non è mai stata creata alcuna operazione del bridge e la mainnet non ha alcun canale IBC. La testnet ha validatori del bridge registrati e canali IBC aperti verso altre reti di test, ma nessuna rotta del bridge aperta. Tutto quanto segue descrive il design previsto. Non inviate asset aspettandovi che vengano trasferiti tramite il bridge.
 :::
 
 ## Stato attuale {#current-status}
@@ -19,11 +19,12 @@ Il modulo bridge è distribuito su mainnet e testnet, ma **nessuna rotta del bri
 |---|---|---|
 | Modulo bridge | abilitato | abilitato |
 | Configurazioni di catena | 37, tutte `pending` | 37, tutte `pending` |
-| Validatori del bridge registrati | 0 | 0 |
+| Rotte QCB (Ethereum, Base, BSC, Solana) | tutte `pending`, chiuse | tutte `pending`, chiuse |
+| Validatori del bridge registrati | 0 | 3 |
 | Operazioni del bridge | 0 | 0 |
-| Canali / client IBC | 0 / 0 | 1 / 1 (un canale di test verso la testnet del Cosmos Hub) |
+| Canali IBC aperti | 0 | 10 (verso altre reti di test) |
 
-(Verificato il 27 ottobre 2026 su mainnet (allora v3.2.4; v3.2.6 dal 4 al 12 novembre 2026, v3.2.7 dal 12 novembre 2026, v3.2.8 dal 18 al 26 novembre 2026, v3.2.9 dal 26 novembre 2026) e testnet (allora v3.2.6; v3.2.8 dal 12 novembre, v3.2.9 dal 20 novembre, v3.2.10 dal 24 novembre 2026). Leggete i valori live con `qorechaind query bridge chains` e `qorechaind query bridge validators`, oppure tramite REST su `/qorechain/bridge/v1/chains` e `/qorechain/bridge/v1/validators`.) La configurazione del modulo è la stessa su entrambe le reti: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 e `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Lo stack IBC che il modulo utilizzerebbe è ibc-go v10.7 (dalla v3.2.2), ma non è stato creato alcun client né canale sulla mainnet (la testnet ha un client e un canale di test, vedi sopra).
+(Verificato l'11 dicembre 2026 sulla mainnet sulla v3.2.10 e sulla testnet sulla v3.3.0. Leggete i valori live con `qorechaind query bridge chains` e `qorechaind query bridge validators`, oppure tramite REST su `/qorechain/bridge/v1/chains`, `/qorechain/bridge/v1/validators` e `/qorechain/bridge/v1/qcb/routes`.) La configurazione legacy del modulo è la stessa su entrambe le reti: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 e `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Lo stack IBC che il modulo utilizzerebbe è ibc-go v10.7 (dalla v3.2.2); non è stato creato alcun client né canale sulla mainnet.
 
 ## Panoramica delle Connessioni
 
@@ -31,14 +32,14 @@ QoreChain è progettata per supportare due protocolli di bridge operanti in para
 
 | Protocollo | Connessioni          | Modello di Sicurezza                 | Caso d'Uso                              |
 | ---------- | -------------------- | ------------------------------------ | --------------------------------------- |
-| **IBC**    | fino a 8 canali (nessuno aperto) | IBC standard (ICS-20) | Catene compatibili con Cosmos SDK     |
-| **QCB**    | 37 config di catena (tutte in attesa) | multisig Dilithium-5 7-su-10         | Catene non-IBC (EVM, Solana, TON, ecc.) |
+| **IBC**    | fino a 8 canali (nessuno aperto sulla mainnet) | IBC standard (ICS-20) | Catene compatibili con Cosmos SDK     |
+| **QCB**    | Rotte QCB (tutte in attesa); 37 config di catena legacy | comitato PQC per rotta (il multisig 7-su-10 è il design precedente) | Catene non-IBC (EVM, Solana, TON, ecc.) |
 
 Le **37 configurazioni di catena** sono le **36 catene esterne** elencate di seguito più **Injective**, configurata come catena di tipo IBC. Non esiste alcuna configurazione di loopback di QoreChain. I canali IBC pianificati si connettono a catene compatibili con Cosmos SDK.
 
 ## Canali IBC
 
-QoreChain è progettata per mantenere connessioni IBC verso le seguenti 8 catene, relayate da un relayer IBC. **Nessuna di queste controparti è ancora connessa** (la mainnet non ha alcun canale o client IBC; la testnet ha un solo canale di test ICS-20 verso una catena con ID `provider`, verificato il 27 ottobre 2026), quindi questa tabella elenca solo le controparti pianificate:
+QoreChain è progettata per mantenere connessioni IBC verso le seguenti 8 catene, relayate da un relayer IBC. **La mainnet non ha alcun canale IBC.** La testnet ha dieci canali ICS-20 aperti verso altre reti di test, tra cui le testnet di Cosmos Hub, Osmosis, Injective, Akash e Celestia (verificato l'11 dicembre 2026). Questa tabella elenca le controparti pianificate per la mainnet:
 
 | Catena     | Descrizione                    |
 | ---------- | ------------------------------ |
@@ -60,7 +61,9 @@ I pacchetti IBC e gli aggiornamenti dei client vengono trasportati tra le catene
 
 ## Protocollo QCB (QoreChain Bridge)
 
-Il protocollo QCB utilizza un'architettura hub-and-spoke protetta dalla crittografia post-quantistica. QoreChain funge da hub, con una configurazione spoke per ciascuna catena esterna.
+Il protocollo QCB utilizza un'architettura hub-and-spoke protetta dalla crittografia post-quantistica. QoreChain funge da hub.
+
+Dalla v3.2.9 il bridging è progettato attorno alle **rotte QCB** (Ethereum, Base, BSC e Solana). Esistono su entrambe le reti con stato `pending`, e nessuna rotta è aperta. Le 37 configurazioni di catena, il multisig 7-su-10 e i flussi con light client descritti di seguito sono il design precedente.
 
 ### Configurazioni di Catene Esterne (36)
 
@@ -118,7 +121,7 @@ Per verificare gli eventi delle catene esterne in modo trustless, il bridge è p
 
 ## Flusso di Deposito (da Esterno a QoreChain)
 
-La sequenza seguente mostra il deposito QCB come progettato: gli asset vengono bloccati su una catena esterna, i validatori di QoreChain inviano attestazioni firmate con PQC (7-su-10 Dilithium-5) e i token wrapped vengono coniati. Le catene compatibili con Cosmos SDK utilizzerebbero invece il percorso IBC parallelo (fino a 8 canali, trasportati da un relayer IBC). Nessuno dei due percorsi è attivo; non è mai stato effettuato alcun deposito.
+La sequenza seguente mostra il deposito QCB del design precedente: gli asset vengono bloccati su una catena esterna, i validatori di QoreChain inviano attestazioni firmate con PQC (7-su-10 Dilithium-5) e i token wrapped vengono coniati. Le catene compatibili con Cosmos SDK utilizzerebbero invece il percorso IBC parallelo (fino a 8 canali, trasportati da un relayer IBC). Nessuno dei due percorsi è attivo; non è mai stato effettuato alcun deposito.
 
 ```mermaid
 sequenceDiagram
@@ -175,7 +178,7 @@ QoreChain               QoreChain Validators           External Chain
 2. **Attest** — I validatori attestano l'evento di burn con firme Dilithium-5 (soglia 7/10).
 3. **Unlock** — Una volta raggiunta la soglia, gli asset originali vengono sbloccati sulla catena esterna.
 
-Tutte le commissioni del bridge raccolte durante i prelievi vengono instradate al modulo `x/burn` tramite il canale di burn `bridge_fee` (il 100% delle commissioni del bridge viene bruciato).
+Sulle rotte QCB, il 20% di ogni commissione di prelievo viene bruciato (`fee_burn_bps`). Nessuna commissione del bridge è stata addebitata su nessuna delle due reti.
 
 ### Prelievi L2 → L1 (rollup)
 
@@ -185,14 +188,14 @@ I prelievi dei rollup non utilizzano il bridge. Vengono pagati dal modulo `x/rdk
 
 ### Multisig PQC
 
-Tutte le operazioni del bridge QCB richiedono una **soglia 7-su-10** di firme post-quantistiche Dilithium-5 dai validatori del bridge registrati. Ogni validatore del bridge si registra con:
+Nel design precedente, tutte le operazioni del bridge QCB richiedono una **soglia 7-su-10** di firme post-quantistiche Dilithium-5 dai validatori del bridge registrati. Ogni validatore del bridge si registra con:
 
 * Un indirizzo di validatore QoreChain
 * Una chiave pubblica Dilithium-5 (2.592 byte)
 * Un elenco di catene supportate
 * Un punteggio di reputazione (mantenuto da `x/reputation`)
 
-Dalla v3.2.2 il modulo convalida in modo coerente su ogni percorso gli importi pari a zero e la propria configurazione. **Dalla v3.2.4 (mainnet dal 23 ottobre 2026, testnet dal 19 ottobre 2026):** la registrazione di un validatore del bridge richiede inoltre una prova di possesso della chiave Dilithium-5 (lo stesso formato `proof_of_possession` della registrazione delle chiavi PQC, vedi [Sicurezza Post-Quantistica](/architecture/post-quantum-security#proof-of-possession)) e rifiuta una chiave già utilizzata da un altro validatore del bridge. Le release precedenti non hanno un controllo di questo tipo, e su nessuna delle due reti è registrato alcun validatore del bridge.
+Dalla v3.2.2 il modulo convalida in modo coerente su ogni percorso gli importi pari a zero e la propria configurazione. **Dalla v3.2.4 (mainnet dal 23 ottobre 2026, testnet dal 19 ottobre 2026):** la registrazione di un validatore del bridge richiede inoltre una prova di possesso della chiave Dilithium-5 (lo stesso formato `proof_of_possession` della registrazione delle chiavi PQC, vedi [Sicurezza Post-Quantistica](/architecture/post-quantum-security#proof-of-possession)) e rifiuta una chiave già utilizzata da un altro validatore del bridge. Le release precedenti non hanno un controllo di questo tipo, e l'11 dicembre 2026 sulla mainnet non era registrato alcun validatore del bridge (la testnet ne ha tre).
 
 ### Circuit Breaker
 
@@ -227,20 +230,15 @@ Il modulo del bridge si integra con il sottosistema AI per l'ottimizzazione dei 
 
 ## Amministrazione del Bridge
 
-### Attivazione della catena post-deploy (senza governance)
+### Attivazione della catena
 
-A partire dalla versione di catena **v3.1.78**, una catena del bridge può essere attivata e riconfigurata dopo il deployment con una singola transazione firmata — senza proposta di governance e senza upgrade della catena. Una chiave `bridge_admin` (impostata in `BridgeConfig.BridgeAdmin` al genesis) o un titolare della licenza `qcb_bridge` può:
-
-* **`tx bridge update-chain-config`** — impostare l'indirizzo del contratto di una catena, il numero di conferme, l'architettura e lo stato (`MsgUpdateChainConfig`).
-* **`tx bridge set-verifier-bootstrap`** — selezionare il verifier attivo per una catena e installarne la trust root (`MsgSetVerifierBootstrap`).
-
-Questo consente a un operatore di portare online il bridge di una catena connessa — o di ruotarne il verifier — direttamente, con l'autorizzazione verificata rispetto alla chiave di amministrazione del bridge. A partire dalla versione di catena **v3.2.0** il modulo bridge dispone anche di un proprio account di modulo (le versioni precedenti non ne avevano, per cui il primo deposito su una rotta attivata sarebbe fallito).
+Dalla v3.2.9 le configurazioni di catena legacy non possono essere attivate, e le modifiche alla loro configurazione e alle trust root dei verifier sono riservate alla governance. Il bridging è progettato attorno alle rotte QCB, che sono `pending`; nessuna rotta è aperta. (Dalla v3.1.78 fino alla v3.2.9 una chiave `bridge_admin` o un titolare della licenza `qcb_bridge` poteva aggiornare la configurazione di una catena e impostarne il verifier direttamente.) A partire dalla versione di catena **v3.2.0** il modulo bridge dispone di un proprio account di modulo.
 
 Le licenze come `qcb_bridge` vengono concesse dall'account dell'autorità delle licenze. Dalla v3.2.3 (mainnet) la governance può sostituire tale account con una proposta `MsgUpdateAuthority`; il modulo stesso è descritto in [Licenze della Catena](/architecture/chain-licensing).
 
 ### Validazione delle reti connesse
 
-A partire dalla versione di catena **v3.1.79**, un validatore che detiene la licenza `validator_<chain>` (o `qcb_bridge`) corrispondente può eseguire il client della rete esterna sullo stesso nodo, provisionato automaticamente sotto l'orchestrazione di QoreChain una volta attivata la licenza. I driver vengono forniti per tutte le 37 reti del bridge, classificate per modello di partecipazione (validatore permissionless, capped/elected/admission, full-node L2 e non-staking/trust-list). Lo stake e le chiavi di firma della rete esterna sono forniti dall'operatore per ciascuna rete. Vedi [Eseguire un Validatore](/developer-guide/running-a-validator#connected-networks) per i passaggi dell'operatore. Poiché ogni configurazione di catena è `pending`, oggi nessuna rete connessa viene validata tramite il bridge.
+A partire dalla versione di catena **v3.1.79**, un validatore che detiene la licenza `validator_<chain>` (o `qcb_bridge`) corrispondente può eseguire il client della rete esterna sullo stesso nodo, provisionato automaticamente sotto l'orchestrazione di QoreChain una volta attivata la licenza. I driver vengono forniti per tutte le 37 reti del bridge, classificate per modello di partecipazione (validatore permissionless, capped/elected/admission, full-node L2 e non-staking/trust-list). Lo stake e le chiavi di firma della rete esterna sono forniti dall'operatore per ciascuna rete. Vedi [Eseguire un Validatore](/developer-guide/running-a-validator#connected-networks) per i passaggi dell'operatore. Poiché nessuna rotta del bridge è aperta, oggi nessuna rete connessa viene validata tramite il bridge.
 
 ## Endpoint REST API {#rest-api-endpoints}
 
@@ -276,4 +274,4 @@ Il modulo del bridge emette i seguenti eventi on-chain:
 
 * [Trasferimento di Asset](/user-guide/bridging-assets) — sposta gli asset tra le catene passo dopo passo.
 * [Restaking BTC tramite Babylon](/architecture/btc-restaking-babylon) — sicurezza supportata da Bitcoin.
-* [Sicurezza Post-Quantistica](/architecture/post-quantum-security) — verifica PQC sui pacchetti IBC.
+* [Sicurezza Post-Quantistica](/architecture/post-quantum-security) — le firme post-quantistiche richieste sulla lane nativa.

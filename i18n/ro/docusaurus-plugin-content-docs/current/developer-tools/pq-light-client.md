@@ -39,7 +39,7 @@ Tot ce se află în această secțiune este designul propus și tot necesită su
 3. Un client ușor acceptă un checkpoint semnat de mai mult de două treimi din puterea setului numit de ultimul său checkpoint de încredere.
 4. Două checkpoint-uri diferite pentru aceeași epocă, fiecare cu cvorum, reprezintă comportament necorespunzător; dovada numește dublii semnatari.
 
-Consensul pe fiecare bloc ar rămâne neschimbat. Înălțimile din interiorul unei epoci rămân clasice până la următorul checkpoint; un client care are nevoie de garanția post-cuantică folosește înălțimile checkpoint-urilor și acceptă până la o epocă de latență.
+Designul cu checkpoint-uri lasă consensul pe fiecare bloc neschimbat. În acest design, înălțimile din interiorul unei epoci sunt acoperite abia de la următorul checkpoint; un client care are nevoie de garanția post-cuantică folosește înălțimile checkpoint-urilor și acceptă până la o epocă de latență.
 
 **Formate** (toate numerele întregi big-endian, octet de versiune `0x01`):
 
@@ -208,11 +208,11 @@ Sursă: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Limite și probleme cunoscute {#limits}
 
-- **Nu face post-cuantic QoreChain, niciun canal IBC, nicio punte și niciun relayer.** Cheile de consens ale validatorilor nu sunt post-cuantice astăzi și nu este programată nicio actualizare care să schimbe asta.
+- **Nu face post-cuantic QoreChain, niciun canal IBC, nicio punte și niciun relayer.** Semnăturile validatorilor de pe mainnet nu sunt post-cuantice astăzi. Pachetul nu citește și nu verifică semnăturile de bloc ML-DSA-65 ale testnet-ului.
 - **Nu poate urmări o rețea live.** `fetchCheckpoint` eșuează mereu cu `REQUIRES_CHAIN_SUPPORT`. Funcționează pe seturi de validatori simulate și pe vectorii partajați.
 - **Specificația este o schiță, deschisă pentru revizuire.** Nimic din ea nu este un angajament.
 - **Note de design fără cod:** tipul de client IBC (secțiunea 14) și verificatoarele EVM și Solana (secțiunea 15).
-- **Înălțimile din interiorul unei epoci rămân clasice.** Chiar și cu checkpoint-uri, verificarea post-cuantică s-ar aplica la înălțimile checkpoint-urilor.
+- **Înălțimile din interiorul unei epoci nu sunt acoperite de un checkpoint.** În acest design, verificarea checkpoint-ului se aplică la înălțimile checkpoint-urilor.
 - **Ce poate fi numit rută post-cuantică.** O rută poate fi numită post-cuantică atunci când ambele capete verifică starea semnată post-cuantic a celuilalt capăt, în ambele direcții, fără niciun pas clasic: fără client ușor clasic la niciun capăt, fără înveliș SNARK bazat pe perechi, fără comitet clasic de atestatori. Semnăturile post-cuantice de cont, singure, nu fac o rută post-cuantică. Conturile QoreChain semnează cu ML-DSA-87 și secp256k1; descrieți asta ca „semnături post-cuantice de cont", nu ca rută post-cuantică.
 - **Rădăcinile de încredere sunt subiective.** Protocolul nu poate proteja un client care pornește de la una greșită.
 - **Pre-1.0.** Versiunile minore pot schimba API-ul.

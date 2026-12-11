@@ -12,7 +12,7 @@ Versiunea **v3.2.9** permite liniei de comandă Solana standard să comunice cu 
 Această pagină duce un dezvoltator de la o mașină goală până la un program implementat și apelat pe testnet: ce este nou, uneltele, construirea manuală a dovezii cheii, deschiderea și închiderea ferestrei, alimentarea unei chei de implementare, implementarea cu `solana` sau `anchor`, apelarea programului, citirea rezultatului și un tabel cu textele reale ale erorilor.
 
 :::note Doar testnet, verificat la 22 noiembrie 2026
-Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**. Acesta a primit v3.2.9 la 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000) și rulează v3.2.10 din 24 noiembrie 2026. Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, dar lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
+Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**. Acesta a primit v3.2.9 la 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000) și rulează v3.3.0 din 8 decembrie 2026. Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** mainnet-ul rulează v3.2.10 din 9 decembrie 2026, dar lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
 
 Apelurile de citire, oferta de comision, ruta nonce-ului și exemplul de dovadă a cheii de pe această pagină au fost rulate pe testnet-ul live la 22 noiembrie 2026. Fluxul complet (fereastră, alimentare, implementare, apel, upgrade, închidere) a fost rulat înainte de lansare pe o rețea locală de test, cu `solana-cli` 4.0.2 și `anchor-cli` 1.2.2 nemodificate. Vezi [Ce a fost verificat](#tested) pentru împărțirea exactă.
 :::
@@ -48,7 +48,7 @@ Comisionul Solana ajunge la relayer, deci acesta nu pierde niciodată bani. Fiec
 
 | Limită | Ce înseamnă | Interval |
 | ----- | ------------- | ----- |
-| Blocuri | Fereastra expiră după atâtea blocuri. Un bloc durează aproximativ 1,4 secunde pe testnet (verificat la 22 noiembrie 2026), deci 3.600 de blocuri înseamnă aproximativ 85 de minute | 1 până la 17.280 |
+| Blocuri | Fereastra expiră după atâtea blocuri. Un bloc durează aproximativ 1,5 secunde pe testnet (măsurat la 11 decembrie 2026), deci 3.600 de blocuri înseamnă aproximativ 90 de minute | 1 până la 17.280 |
 | Tranzacții | Fiecare tranzacție Solana admisă se numără ca una, chiar dacă apoi eșuează | 1 până la 1.000 |
 | Valoare | Se numără fiecare scădere a QOR-ului nativ al contului cauzată de tranzacțiile admise, comisioanele incluse. O tranzacție care ar depăși valoarea este refuzată și se anulează. Valoarea se dă în uqor sau QOR, de exemplu `25qor` | mai mare ca 0 |
 | Programe (opțional) | Fiecare instrucțiune a unei tranzacții admise trebuie să apeleze unul dintre programele listate | până la 16 |
@@ -77,8 +77,8 @@ Citește-le înainte să deschizi o fereastră pentru un portofel care ține tok
 
 | Element | Valoare (testnet, 22 noiembrie 2026) |
 | ---- | --------------------------------- |
-| Comision de bază per semnătură | 0,045 QOR (45.000 uqor, 45.000.000 lamports). Este prețul a 450.000 de gaz la prețul minim al gazului al lanțului, de 0,1 uqor per gaz, și îl raportează `getFeeForMessage` |
-| Unități pe ecran | `solana` etichetează sumele **SOL**. Pe QoreChain 1 „SOL” este 1 QOR, pentru că 1 uqor înseamnă 1.000 de lamports, iar 1 QOR înseamnă 1.000.000 de uqor. Citește „0.045 SOL” ca 0,045 QOR |
+| Comision de bază per semnătură | 0,05 QOR (50.000 uqor, 50.000.000 lamports) pe testnet din v3.3.0. Este prețul a 500.000 de gaz la prețul minim al gazului al lanțului, de 0,1 uqor per gaz, și îl raportează `getFeeForMessage` |
+| Unități pe ecran | `solana` etichetează sumele **SOL**. Pe QoreChain 1 „SOL” este 1 QOR, pentru că 1 uqor înseamnă 1.000 de lamports, iar 1 QOR înseamnă 1.000.000 de uqor. Citește „0.05 SOL” ca 0,05 QOR |
 | Comision de prioritate | Doar când tranzacția are nevoie de mai mult gaz decât plătește comisionul de bază. Este prețul ComputeBudget înmulțit cu limita de unități |
 | O implementare | Un comision de bază per tranzacție de scriere, plus chirie care se întoarce când închizi programul |
 
@@ -89,7 +89,7 @@ Când o tranzacție plătește mai puțin decât costă transportorul ei, gatewa
 ```json
 {
   "code": -32002,
-  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 45000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
+  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 50000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
   "data": {
     "computeUnitPrice": 0,
     "computeUnitLimit": 0,
@@ -133,7 +133,7 @@ Un program poate avea până la 10 MiB (`max_program_size` live). Programele se 
 | Nonce | Un contor per cheie Solana, crescut de fiecare fereastră deschisă cu o dovadă. Următoarea dovadă trebuie să semneze valoarea curentă |
 | Transportor | Tranzacția Native care poartă o tranzacție Solana printr-un bloc |
 | Relayer | Contul care semnează și trimite transportorul. Comisionul Solana îl rambursează |
-| Blockhash | Hash-ul recent de bloc pe care se construiește o tranzacție Solana. Este valid 150 de sloturi, aproximativ 3,5 minute aici |
+| Blockhash | Hash-ul recent de bloc pe care se construiește o tranzacție Solana. Este valid 150 de sloturi, aproximativ 4 minute aici |
 
 ## Înainte să începi {#prerequisites}
 
@@ -157,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**Despre `qorechaind`.** Deschiderea unei ferestre este un mesaj Native care cere semnătura ta ML-DSA-87, iar comanda `tx pqc open-svm-window` face parte din v3.2.9 și versiunile ulterioare. Ia bundle-ul numit în manifestul de lansare al testnet-ului (`https://download.qore.host/testnet/latest.json`), care enumeră versiunea 3.2.10 (citit la 29 noiembrie 2026). Binarul de lansare este construit pentru Linux; nu există un binar macOS împachetat. Un helper SDK pentru fereastră nu este încă publicat. Tot restul din acest ghid nu are nevoie de un nod.
+**Despre `qorechaind`.** Deschiderea unei ferestre este un mesaj Native care cere semnătura ta ML-DSA-87, iar comanda `tx pqc open-svm-window` face parte din v3.2.9 și versiunile ulterioare. Ia bundle-ul numit în manifestul de lansare al testnet-ului (`https://download.qore.host/testnet/latest.json`), care enumeră versiunea 3.3.0 (citit la 11 decembrie 2026). Binarul de lansare este construit pentru Linux; nu există un binar macOS împachetat. Un helper SDK pentru fereastră nu este încă publicat. Tot restul din acest ghid nu are nevoie de un nod.
 
 Mai ai nevoie de un cont QoreChain cu QOR de test (ia-l de la [faucet](/dashboard/faucet)) și de o cheie post-cuantică înregistrată. Dacă nu ai făcut asta, urmează mai întâi [Înregistrarea cheii](/developer-guide/post-quantum-signing#pqc-key-registration). Comenzile de mai jos numesc cheia contului `mykey` și cheia lui post-cuantică `mykey-mldsa`.
 
@@ -195,7 +195,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 Ar trebui să vezi `"enabled":true` și limitele testnet-ului live: `max_program_size` 10.485.760, `compute_budget_max` 1.400.000, `lamports_per_byte` 3.480, `max_cpi` 4. Dacă `enabled` este `false`, lane-ul este închis și nimic de mai jos nu poate funcționa.
 
-Endpoint-ul public nu servește websocket (o actualizare websocket a primit HTTP 405 la 22 noiembrie 2026), deci dă `--use-rpc` comenzilor care confirmă o tranzacție (`solana program deploy`, `write-buffer`) și lasă unealta să interogheze prin HTTP simplu. Anchor îl acceptă după o liniuță dublă.
+Endpoint-urile publice acceptă conexiuni websocket (verificat la 11 decembrie 2026), deci `--use-rpc` este opțional. Cu el, comenzile care confirmă o tranzacție (`solana program deploy`, `write-buffer`) interoghează prin HTTP simplu. Anchor îl acceptă după o liniuță dublă.
 
 ### Pasul 2: Creează două perechi de chei Solana {#step-keys}
 
@@ -319,7 +319,7 @@ Nu trebuie să rulezi scriptul: comanda din pasul următor poate semna singură 
 
 ### Pasul 5: Deschide fereastra {#step-open}
 
-Construiește tranzacția, apoi adaugă semnătura post-cuantică. Acest exemplu deschide o fereastră de 3.600 de blocuri (aproximativ 85 de minute), până la 10 tranzacții și 10 QOR în total (valoare plus comisioane), limitată la programul System (transferuri) și la loader (implementări):
+Construiește tranzacția, apoi adaugă semnătura post-cuantică. Acest exemplu deschide o fereastră de 3.600 de blocuri (aproximativ 90 de minute), până la 10 tranzacții și 10 QOR în total (valoare plus comisioane), limitată la programul System (transferuri) și la loader (implementări):
 
 ```bash
 export QNODE=https://rpc-testnet.qore.host:443
@@ -362,7 +362,7 @@ qsol transfer <DEPLOYER_PUBKEY> 5 --keypair ~/qore-svm/window.json --allow-unfun
 qsol balance <DEPLOYER_PUBKEY>
 ```
 
-Prima linie arată soldul tău Native așa cum îl vede cheia ferestrei (în „SOL”, citește QOR). A doua trimite 5 QOR; indicatorul `--keypair` face din cheia ferestrei semnatarul pentru această singură comandă, iar `--allow-unfunded-recipient` este necesar pentru că cheia de implementare nu ține încă nimic. A treia ar trebui să arate `5 SOL`, adică 5 QOR. Transferul costă contul tău 5,045 QOR în total: cei 5 QOR plus comisionul de bază de 0,045 QOR, iar contoarele ferestrei (`used_txs` 1, `used_value` 5.045.000) o arată.
+Prima linie arată soldul tău Native așa cum îl vede cheia ferestrei (în „SOL”, citește QOR). A doua trimite 5 QOR; indicatorul `--keypair` face din cheia ferestrei semnatarul pentru această singură comandă, iar `--allow-unfunded-recipient` este necesar pentru că cheia de implementare nu ține încă nimic. A treia ar trebui să arate `5 SOL`, adică 5 QOR. Transferul costă contul tău 5,05 QOR în total: cei 5 QOR plus comisionul de bază de 0,05 QOR, iar contoarele ferestrei (`used_txs` 1, `used_value` 5.050.000) o arată.
 
 Pentru a trimite fără gateway-ul public, vezi [Trimiterea fără gateway-ul public](#relay).
 
@@ -414,7 +414,7 @@ Aceasta compilează programul pentru SBF. Ar trebui să vezi `hello.so` (aproxim
 qsol program deploy target/deploy/hello.so --program-id target/deploy/hello-keypair.json --use-rpc
 ```
 
-Aceasta scrie programul în aproximativ 20 de tranzacții mici și apoi îl implementează. `solana` estimează mai întâi costul și îți verifică soldul: pentru build-ul de 18.896 de octeți a afișat o cheltuială de 0,133 QOR (chirie) și un comision de 1,035 QOR la 22 noiembrie 2026, adică 23 de tranzacții la 0,045 QOR. Ar trebui să închei cu `Program Id: <address>`. Verifică:
+Aceasta scrie programul în aproximativ 20 de tranzacții mici și apoi îl implementează. `solana` estimează mai întâi costul și îți verifică soldul: pentru build-ul de 18.896 de octeți a afișat o cheltuială de 0,133 QOR (chirie) și un comision de 1,035 QOR la 22 noiembrie 2026, adică 23 de tranzacții la comisionul de 0,045 QOR de la acea dată (0,05 QOR din v3.3.0). Ar trebui să închei cu `Program Id: <address>`. Verifică:
 
 ```bash
 qsol program show <program id>
@@ -434,7 +434,7 @@ anchor deploy --provider.cluster https://svm-testnet.qore.host \
   --provider.wallet ~/qore-svm/deployer.json -- --use-rpc
 ```
 
-`anchor build` compilează programul șablon, iar `anchor deploy` îl implementează la id-ul de program din `declare_id!`. Un program șablon are aproximativ 130 KB, adică aproximativ 130 de tranzacții de scriere la 0,045 QOR, deci alimentează mai întâi cheia de implementare cu cel puțin 10 QOR. În rularea dinaintea lansării, un program de 128 KB a costat aproximativ 6,8 QOR, în cea mai mare parte comisioanele de scriere, cu chiria întorcându-se la închidere. Un al doilea `anchor deploy` după o schimbare de cod actualizează programul. Anchor sare peste încărcarea IDL pentru o adresă locală; încărcarea IDL pe testnet nu a fost testată.
+`anchor build` compilează programul șablon, iar `anchor deploy` îl implementează la id-ul de program din `declare_id!`. Un program șablon are aproximativ 130 KB, adică aproximativ 130 de tranzacții de scriere la 0,05 QOR, deci alimentează mai întâi cheia de implementare cu cel puțin 10 QOR. În rularea dinaintea lansării, un program de 128 KB a costat aproximativ 6,8 QOR, în cea mai mare parte comisioanele de scriere, cu chiria întorcându-se la închidere. Un al doilea `anchor deploy` după o schimbare de cod actualizează programul. Anchor sare peste încărcarea IDL pentru o adresă locală; încărcarea IDL pe testnet nu a fost testată.
 
 ### Pasul 9: Apelează programul {#step-call}
 
@@ -468,7 +468,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const signature = await conn.sendRawTransaction(tx.serialize()); // preflight runs on the gateway
   console.log("signature:", signature);
 
-  // The public endpoint serves no websocket, so poll instead of confirmTransaction.
+  // Poll for the status over plain HTTP.
   for (;;) {
     const { value } = await conn.getSignatureStatuses([signature]);
     if (value[0]) { console.log("status:", value[0].confirmationStatus, "err:", JSON.stringify(value[0].err)); break; }
@@ -485,7 +485,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 node call.cjs ~/qore-svm/deployer.json <program id> "hello"
 ```
 
-Scriptul construiește o instrucțiune pentru programul tău, o semnează cu cheia de implementare, o trimite, interoghează până când semnătura are un status și afișează logul programului. Plătitorul de comision este cheia de implementare, deci nu este nevoie de nicio fereastră. Ar trebui să vezi o semnătură, `status: finalized err: null`, `fee (lamports): 45000000` și loguri ca acestea (forma vine din rularea dinaintea lansării; mesajul este al programului tău):
+Scriptul construiește o instrucțiune pentru programul tău, o semnează cu cheia de implementare, o trimite, interoghează până când semnătura are un status și afișează logul programului. Plătitorul de comision este cheia de implementare, deci nu este nevoie de nicio fereastră. Ar trebui să vezi o semnătură, `status: finalized err: null`, `fee (lamports): 50000000` și loguri ca acestea (forma vine din rularea dinaintea lansării; mesajul este al programului tău):
 
 ```text
 Program <program id> invoke [1]
@@ -541,7 +541,7 @@ Pentru a deschide o fereastră nouă pentru aceeași cheie, rulează din nou Pas
 
 Există două moduri de a trimite o tranzacție Solana fără gateway-ul public.
 
-**O singură tranzacție prin linia de comandă.** Orice cont nativ care ține QOR și are o cheie post-cuantică înregistrată poate transporta o tranzacție Solana pe care ai semnat-o. Construiește și semnează mai întâi tranzacția Solana, de exemplu cu web3.js, și afișează-o în base64 (`tx.serialize().toString("base64")`). O tranzacție este valabilă aproximativ 3,5 minute de la blockhash-ul pe care îl folosește. Apoi:
+**O singură tranzacție prin linia de comandă.** Orice cont nativ care ține QOR și are o cheie post-cuantică înregistrată poate transporta o tranzacție Solana pe care ai semnat-o. Construiește și semnează mai întâi tranzacția Solana, de exemplu cu web3.js, și afișează-o în base64 (`tx.serialize().toString("base64")`). O tranzacție este valabilă aproximativ 4 minute de la blockhash-ul pe care îl folosește. Apoi:
 
 ```bash
 qorechaind tx svm solana-tx <base64 transaction> --from mykey \
@@ -552,11 +552,11 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Alege `--gas` și `--fees` dintr-o rulare de probă: rulează mai întâi `tx pqc cosign` cu `--dry-run` (afișează o estimare de gaz și nu trimite nimic), apoi folosește estimarea plus 30% ca `<GAS>` și o taxă de cel puțin `<GAS>` ori 0,1 uqor ca `<FEES>`. Un transfer simplu are nevoie de aproximativ 300.000 până la 400.000 de gaz, iar un deploy sau o propunere care conține cod are nevoie de mult mai mult.
 
-Măsurat pe testnet: un transfer simplu relayat astfel a folosit 327.570 de gaz, deci folosește `--gas 400000 --fees 40000uqor`; cu 300.000 rămâi fără gaz. Plătitorul este taxat și cu taxa Solana pe care a semnat-o (45.000.000 lamports, 0,045 QOR).
+Măsurat pe testnet: un transfer simplu relayat astfel a folosit 327.570 de gaz, deci folosește `--gas 400000 --fees 40000uqor`; cu 300.000 rămâi fără gaz. Plătitorul este taxat și cu taxa Solana pe care a semnat-o (50.000.000 lamports, 0,05 QOR, pe testnet din v3.3.0).
 
-Contul din `--from` este relayer-ul. El semnează transportorul și îi plătește gazul, iar plătitorul de comision Solana îl rambursează. Relayer-ul nu primește nicio autoritate asupra tranzacției Solana. Comisionul transportorului trebuie acoperit de ce plătește tranzacția Solana: 45.000 uqor pentru o semnătură. Este practic pentru un transfer sau un apel, nu pentru o implementare cu multe tranzacții de scriere. Această cale nu a fost rulată pe testnet-ul live pentru această pagină.
+Contul din `--from` este relayer-ul. El semnează transportorul și îi plătește gazul, iar plătitorul de comision Solana îl rambursează. Relayer-ul nu primește nicio autoritate asupra tranzacției Solana. Comisionul transportorului trebuie acoperit de ce plătește tranzacția Solana: 50.000 uqor pentru o semnătură. Este practic pentru un transfer sau un apel, nu pentru o implementare cu multe tranzacții de scriere. Această cale nu a fost rulată pe testnet-ul live pentru această pagină.
 
-**Propriul tău gateway.** Un nod care urmează testnet-ul și rulează versiunea sa curentă (v3.2.10) servește JSON-RPC Solana pe portul 8899 și retransmite când secțiunea `[svm-rpc]` din `app.toml` numește un relayer: `relayer-key` (un cont alimentat din keyring-ul nodului sau mai multe, separate prin virgulă), `relayer-pqc-key` (cheile lor ML-DSA-87 din folderul `pqc` al nodului) și `relayer-keyring-backend`. Cu `relayer-key` gol, `sendTransaction` este refuzat. Lasă `relayer-fee` gol: relayer-ul stabilește atunci prețul fiecărui transportor din ce plătește tranzacția Solana, deci nu pierde niciodată bani. Copiază întregul folder `lib/` din bundle-ul de lansare. Această configurare nu a fost rulată pentru această pagină; vezi [Rularea unui nod](/developer-guide/running-a-node) pentru nodul însuși.
+**Propriul tău gateway.** Un nod care urmează testnet-ul și rulează versiunea sa curentă (v3.3.0) servește JSON-RPC Solana pe portul 8899 și retransmite când secțiunea `[svm-rpc]` din `app.toml` numește un relayer: `relayer-key` (un cont alimentat din keyring-ul nodului sau mai multe, separate prin virgulă), `relayer-pqc-key` (cheile lor ML-DSA-87 din folderul `pqc` al nodului) și `relayer-keyring-backend`. Cu `relayer-key` gol, `sendTransaction` este refuzat. Lasă `relayer-fee` gol: relayer-ul stabilește atunci prețul fiecărui transportor din ce plătește tranzacția Solana, deci nu pierde niciodată bani. Copiază întregul folder `lib/` din bundle-ul de lansare. Această configurare nu a fost rulată pentru această pagină; vezi [Rularea unui nod](/developer-guide/running-a-node) pentru nodul însuși.
 
 ## Limite de luat în calcul {#limits}
 
@@ -579,7 +579,6 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)` (live, de la `solana`) | Cheia nu ține nimic. Citește SOL ca QOR | Deschide fereastra și alimentează cheia sau deschide fereastra și folosește cheia ferestrei ca semnatar |
 | Simularea `InsufficientFundsForFee`, log `fee payer ... has no account: insufficient fee` (live) | Aceeași cauză, văzută dintr-o simulare | Aceeași remediere |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1` (cod `-32602`, live) | Octeții nu sunt o tranzacție Solana semnată | Trimite tranzacția completă semnată, în base64 sau base58 |
-| HTTP 405 la o actualizare websocket (live) | Endpoint-ul public nu servește websocket | Adaugă `--use-rpc` la `solana program deploy` și `write-buffer`; în scripturi interoghează cu `getSignatureStatuses` |
 | `-32002 ... insufficient priority fee ...` | Tranzacția plătește mai puțin decât costă transportorul ei | Setează prețul și limita de unități ComputeBudget din `data` a erorii; vezi [Comisioane](#fees) |
 | `-32002 ... SVM authorisation window exhausted` | Fereastra a rămas fără blocuri, tranzacții sau valoare, sau tranzacția ar depăși valoarea | Citește fereastra, deschide una nouă cu valoare mai mare sau mai multe tranzacții |
 | `no open SVM authorisation window` (codespace `pqc`, cod 341) | Cheia nu are fereastră activă | Deschide una (Pasul 5) |
@@ -619,7 +618,7 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 
 ## Mainnet {#mainnet}
 
-Mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, dar nimic din toate acestea nu poate fi folosit acolo: lane-ul SVM este oprit, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
+Mainnet-ul rulează v3.2.10 din 9 decembrie 2026, dar nimic din toate acestea nu poate fi folosit acolo: lane-ul SVM este oprit, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
 
 ## Vezi și {#see-also}
 

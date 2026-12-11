@@ -202,7 +202,7 @@ API 레퍼런스: 저장소를 클론한 뒤 `pnpm -C packages/ts docs`(TypeScri
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | 검증되는 sign-bytes | v2 | v2 |
 
-- **Native 레인:** 네트워크는 기본적으로 ML-DSA-87 서명을 요구합니다. 예외: 계정의 ML-DSA-87 키 등록, 그리고 키가 없는 계정의 unjail. 하이브리드 트랜잭션이 검증되려면 계정에 키가 등록되어 있어야 하며(`MsgRegisterPQCKeyV2`), QoreChain 지갑은 계정을 만들 때 이를 등록합니다.
+- **Native 레인:** 네트워크는 기본적으로 ML-DSA-87 서명을 요구합니다. 예외: 계정의 ML-DSA-87 키 등록, 그리고 키가 없는 계정의 unjail. 하이브리드 트랜잭션이 검증되려면 계정에 키가 등록되어 있어야 하며(`MsgRegisterPQCKeyV2`), QoreChain 지갑은 계정의 첫 트랜잭션에서 이를 등록합니다.
 - **EVM 레인:** 등록된 ML-DSA-87 키가 있는 계정은 하이브리드 서명된 Native 레인 트랜잭션으로 제한된 승인 윈도우(만료 높이, 최대 트랜잭션 수, 최대 값, 선택적 허용 컨트랙트)를 엽니다. 열려 있는 윈도우 밖에서는 네트워크가 해당 계정의 EVM 트랜잭션을 거부합니다. 읽기와 가스 추정에는 윈도우가 필요하지 않습니다.
 - **수수료:** 단위 `uqor`(소수 6자리), 최소 가스 가격은 가스당 0.1 uqor.
 - **Keplr 등록 값:** bech32 접두사 `qor`, 코인 타입 `118`.

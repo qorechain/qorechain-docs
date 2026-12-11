@@ -66,7 +66,7 @@ Beides zu tun ist die sicherste Option - die Phrase schützt dich, wenn du das G
 
 Der Sicherheitsbildschirm zeigt den aktuellen On-Chain-Status deines ML-DSA-87-Schlüssels: **„Registrierung mit deiner ersten Überweisung“** → **„On-Chain registriert ✓“**. Der Algorithmus ist **ML-DSA-87** (deterministisch, hybrid mit secp256k1).
 
-Websites können QoreX nicht auffordern, deinen ML-DSA-87-Schlüssel zu registrieren, zu migrieren oder zu rotieren. Die Registrierung erfolgt von selbst mit deiner ersten Überweisung und erfordert nichts von dir - seit v3.2.3 akzeptiert die Chain zur Registrierung außerdem einen optionalen *Besitznachweis (Proof of Possession)*, den QoreX in den aktuellen Store-Builds unsichtbar übernimmt. Du kannst den Schlüssel auch selbst [rotieren](#pqc-rotation) oder einen Eintrag [reparieren](#pqc-repair), der nicht mehr signieren kann. Den zugrunde liegenden Mechanismus findest du unter [Schlüsselrotation](/developer-guide/post-quantum-signing#key-rotation).
+Websites können QoreX nicht auffordern, deinen ML-DSA-87-Schlüssel zu registrieren, zu migrieren oder zu rotieren. Die Registrierung erfolgt von selbst mit deiner ersten Überweisung und erfordert nichts von dir - seit v3.2.3 akzeptiert die Chain zur Registrierung außerdem einen *Besitznachweis (Proof of Possession)* (im Mainnet optional; das Testnet lehnt eine erstmalige Registrierung ohne ihn ab), den QoreX in den aktuellen Store-Builds unsichtbar übernimmt. Du kannst den Schlüssel auch selbst [rotieren](#pqc-rotation) oder einen Eintrag [reparieren](#pqc-repair), der nicht mehr signieren kann. Den zugrunde liegenden Mechanismus findest du unter [Schlüsselrotation](/developer-guide/post-quantum-signing#key-rotation).
 
 ### Einen Schlüssel reparieren, der nicht mehr signieren kann {#pqc-repair}
 
@@ -171,11 +171,11 @@ Dann wählst du:
 
 | Feld | Bedeutung | Limit |
 |---|---|---|
-| **Wie lange (Blöcke, max. 17280)** | wie lange das Fenster offen bleibt | bis zu 17.280 Blöcke (etwa 15 Stunden im Mainnet) |
+| **Wie lange (Blöcke, max. 17280)** | wie lange das Fenster offen bleibt | bis zu 17.280 Blöcke (etwa 23 Stunden im Mainnet bei der aktuellen Blockzeit) |
 | **Wie viele Transaktionen (max. 1000)** | wie viele EVM-Transaktionen es zulässt | bis zu 1.000 |
 | **Ausgabelimit, QOR** | das Maximum, das es durchlässt | zählt **alle QOR, die dieses Konto verlassen, plus jede maximale Gebühr**; Token werden nicht gezählt |
 
-Auf diesem Bildschirm kannst du keine bestimmten Verträge benennen; auf bestimmte Verträge begrenzte Fenster öffnet QoreX für eine einzelne Transaktion (unten). Die Standardwerte sind 300 Blöcke (etwa 16 Minuten im Mainnet), 5 Transaktionen und 1 QOR. Das Öffnen kostet eine normale Netzwerkgebühr und wird mit der üblichen hybriden Signatur (secp256k1 und ML-DSA-87) signiert, und ein neues Fenster **ersetzt** jedes bereits offene Fenster. Das Öffnen erhöht außerdem die Nonce deines Kontos, öffne das Fenster also **zuerst** und sende dann aus MetaMask - eine früher vorbereitete Transaktion wird mit „nonce too low“ abgelehnt. **Fenster schließen** wird nur angeboten, solange ein Fenster aktiv ist.
+Auf diesem Bildschirm kannst du keine bestimmten Verträge benennen; auf bestimmte Verträge begrenzte Fenster öffnet QoreX für eine einzelne Transaktion (unten). Die Standardwerte sind 300 Blöcke (etwa 24 Minuten im Mainnet bei der aktuellen Blockzeit), 5 Transaktionen und 1 QOR. Das Öffnen kostet eine normale Netzwerkgebühr und wird mit der üblichen hybriden Signatur (secp256k1 und ML-DSA-87) signiert, und ein neues Fenster **ersetzt** jedes bereits offene Fenster. Das Öffnen erhöht außerdem die Nonce deines Kontos, öffne das Fenster also **zuerst** und sende dann aus MetaMask - eine früher vorbereitete Transaktion wird mit „nonce too low“ abgelehnt. **Fenster schließen** wird nur angeboten, solange ein Fenster aktiv ist.
 
 **Ein offenes Fenster sagt genau, was es zulässt:** *Lässt zu: nur QOR-Überweisungen*, *Lässt zu: jeden Vertrag (Token zählen nicht zum Limit)* oder *Lässt zu: nur \{targets\}*. Im letzten Fall ergänzt QoreX, dass **ein aufgeführter Vertrag trotzdem für das Konto handeln kann**, auch Token bewegen, die es hält oder ihm freigegeben hat, und dass das QOR-Limit das nicht abdeckt.
 

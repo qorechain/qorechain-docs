@@ -54,8 +54,7 @@ pnpm --filter @qorechain/sdk docs:api
   클라이언트 — `amm`, `license`, `abstractaccount`(`permissionSchema`),
   그리고 `multilayer`의 `Anchor`/`Anchors` 상태 앵커(state-anchor) 쿼리 포함.
   공개 엔드포인트에서는 일부 타입 지정 REST 헬퍼가 게이트웨이가 제공하지 않는
-  경로를 호출합니다: `getAiStats`, `getFeeEstimate`, `getXqorePosition`,
-  `getInflationRate`, `getReputation`.
+  경로를 호출합니다: `getFeeEstimate`와 `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema`,
   그리고(복수형 `accounts` 경로를 실제로 제공되는 단수형
   `/qorechain/pqc/v1/account/{address}`로 고친 0.9.0부터) `getPqcAccount`는
@@ -148,10 +147,10 @@ pnpm --filter @qorechain/sdk docs:api
 
 | 언어 | 생성 문서 | 설치 |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — 공개 API의 docstring | `pip install qorechain-sdk`, 버전 `0.14.0` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (태그 `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; import `qorechain`) |
-| Java | Maven Central javadoc | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) , 공개 API의 docstring | `pip install qorechain-sdk`, 버전 `0.15.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (태그 `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; import `qorechain`) |
+| Java | Maven Central javadoc | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 각 패키지는 동일한 표면(네트워크 프리셋, denom/주소 유틸리티, HD 파생 —
 통합 eth-native 계정 포함 — PQC 프리미티브와 하이브리드 서명, 타입 지정

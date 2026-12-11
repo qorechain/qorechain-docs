@@ -68,7 +68,7 @@ Kit hiçbir imza şeması uygulamaz. ML-DSA-87 ve secp256k1 doğrulaması QoreSi
 - Hibrit bir işlem, aynı hesap tarafından iki kez imzalanmış sıradan bir `TxRaw`'dır. ML-DSA-87 imzası gövdede `/qorechain.pqc.v1.PQCHybridSignature` uzantı seçeneği olarak taşınır (`algorithm_id = 1`, 4.627 baytlık bir imza, isteğe bağlı olarak 2.592 baytlık açık anahtar). secp256k1 imzası, uzantı dahil nihai gövde üzerindeki olağan `SIGN_MODE_DIRECT` imzasıdır.
 - ML-DSA-87 imzası, uzantıyı dışarıda bırakan imzalanacak baytları kapsar. Her iki genel ağ da v2 imzalanacak baytlarını doğrular (bir alan dizesi, zincir kimliği, ardından gövde ve auth info baytları). Hedged ve deterministik FIPS 204 imzalarının ikisi de kabul edilir. Normatif biçim [QoreSign hibrit imzalama şartnamesi](/qoresign/spec/hybrid-signing-v1)'dir.
 - İşlem sırası: gövdeyi ve auth info'yu kodlayın (ücret ve gaz sabit), v2 imzalanacak baytlarını hesaplayın, ML-DSA-87 ile imzalayın, uzantıyı ekleyin, `SignDoc`'u secp256k1 ile imzalayın, yayınlayın.
-- Anahtar kaydı: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, isteğe bağlı ve önerilen bir sahiplik kanıtıyla), anahtarsız hesaptan klasik olarak imzalanır, sıcak adres başına bir kez. QoreSign mesajın tamamını oluşturur.
+- Anahtar kaydı: `MsgRegisterPQCKeyV2` (`key_type = "hybrid"`, bir sahiplik kanıtıyla: test ağı bunu ilk kayıt için zorunlu kılar ve kanıtsız olanı `pqc` kodu 231 ile reddeder; ana ağda isteğe bağlıdır ve önerilir), anahtarsız hesaptan klasik olarak imzalanır, sıcak adres başına bir kez. QoreSign mesajın tamamını oluşturur.
 - Hibrit bir işlem klasik bir işlemden yaklaşık 4,7 KB daha büyüktür ve daha fazla gaz kullanır, bu yüzden her zaman simüle edin.
 
 ### Adresler {#addresses}
@@ -272,12 +272,12 @@ Codespace ve kod üzerinden birlikte dallanın ve ham günlüğü saklayın.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Düğüm sürümü | v3.2.9 (26 Kasım 2026'da uygulandı; v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.2.10 (24 Kasım'da uygulandı; v3.2.9, 20 Kasım'da, v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
+| Düğüm sürümü | v3.2.10 (9 Aralık 2026'da uygulandı; v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.3.0 (8 Aralık 2026'da uygulandı; v3.2.10, 24 Kasım'da, v3.2.9, 20 Kasım'da, v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
 
 - Birim `uqor`'dur (1 QOR = 10^6 uqor; EVM rayında 1 uqor = 10^12 wei). Asgari gaz fiyatı 0,1 uqor, unbonding süresi 21 gün ve memo sınırı 256 karakterdir. Bu değerler 27 Ekim 2026'da her iki ağdan okundu (mainnet 4 Kasım 2026'da yeniden okundu: unbonding 1.814.400 saniye, asgari gaz fiyatı 0,1 uqor, memo sınırı 256 karakter) ve yönetişimle değişebilir; bu yüzden üretimde bunları zincirden okuyun.
 - Para yatırmalar anahtar veya kayıt gerektirmez. Göndermek, sıcak adres başına kayıtlı bir ML-DSA-87 anahtarı gerektirir.
 - Üretim için kendi tam düğümlerinizi çalıştırın. Genel uç noktalar hız sınırlıdır ve geliştirme içindir. Bir betik `403 Forbidden` alırsa açık bir `User-Agent` başlığı ayarlayın. Bkz. [düğüm çalıştırma](/developer-guide/running-a-node) ve [mainnet'e bağlanma](/getting-started/connecting-to-mainnet).
-- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.2.9'a kadar olanları uyguladı; testnet ayrıca v3.2.10'u).
+- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.2.10'a kadar olanları uyguladı; testnet ayrıca v3.3.0'ı).
 - Testnet üzerindeki test token'ları (`erc20:0x...` biçimindeki bank denom'ları, bir IBC token'ı) mainnet'te yoktur. Her iki ağda da `uqor` kaydedin.
 - Testnet QOR'u QoreChain dashboard faucet'inden gelir ve değeri yoktur. Bkz. [testnet'e bağlanma](/getting-started/connecting-to-testnet).
 

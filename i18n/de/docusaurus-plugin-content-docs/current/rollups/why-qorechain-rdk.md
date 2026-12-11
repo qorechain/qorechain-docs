@@ -17,8 +17,8 @@ Fähigkeiten, die um QoreChains Layer 1 herum gebaut sind und nicht um das Tooli
 - eine **Triple-VM**-Laufzeitumgebung mit VM-übergreifenden Aufrufen in [manche Richtungen](/developer-guide/cross-vm-interoperability#who-can-call-what) (nur Testnet; keine im Mainnet).
 
 :::caution Frühe Phase: Lesen Sie die Statusspalte
-Bisher wurde auf keinem der beiden Netzwerke ein Rollup erstellt (geprüft am
-27. Oktober 2026). Die folgende Tabelle gibt an, was heute funktioniert; was die
+Im Mainnet wurde kein Rollup erstellt; das Testnet hat Rollups (geprüft am
+11. Dezember 2026). Die folgende Tabelle gibt an, was heute funktioniert; was die
 veröffentlichten 0.6.x-Clients geändert haben und welche Grenzen bleiben, ist unter
 [RDK 0.8.0: Änderungen und Grenzen](/rollups/deploying-a-rollup#rdk-050-limits) zusammengefasst.
 Wenn Sie nur ein generisches optimistisches/zk-Rollup benötigen, tut es jedes Kit;
@@ -28,7 +28,7 @@ TypeScript, Python, Go, Rust und Java.
 
 | Fähigkeit | Status | Wovon sie abhängt |
 | --- | --- | --- |
-| **Abwicklungsquittungen** | 🟡 Frühe Phase | Anker werden mit ML-DSA-87 signiert, dem Post-Quanten-Schema der Main Chain; es existieren noch keine Anker, daher wurde der aktuelle Verifizierer (der gegen die Chain prüft) noch nie an einem echten Anker ausgeführt |
+| **Abwicklungsquittungen** | 🟡 Frühe Phase | Anker werden mit ML-DSA-87 signiert, dem Post-Quanten-Schema der Main Chain; Anker existieren im Testnet, aber keine im Mainnet; der aktuelle Verifizierer wurde für diese Seite nicht an ihnen ausgeführt |
 | **QCAI Rollup Copilot** | 🟡 Auf den öffentlichen Endpunkten noch nicht verfügbar | On-Chain-KI/RL-Beratungsdienste, die die öffentlichen Endpunkte heute nicht bereitstellen |
 | **Multi-VM: VM-übergreifende Aufrufe** | 🟡 Im Mainnet nicht nutzbar | Ein VM-übergreifendes Precompile, das im Mainnet nicht aktiviert ist und im Testnet mit einer Allowlist aktiv (der Encoder seit 0.6.0 passt zum Layout der Chain), und der QoreChain Native-Upload ist geschlossen |
 
@@ -38,8 +38,8 @@ TypeScript, Python, Go, Rust und Java.
 
 > 🟡 **Design auf Basis der Post-Quanten-Basisschicht von QoreChain.**
 > Abwicklungs-Anker werden mit ML-DSA-87 (Dilithium-5, FIPS-204) signiert, demselben
-> Schema, das die Main Chain verwendet. Frühe Phase: Auf keinem der beiden
-> Netzwerke existieren bisher Anker.
+> Schema, das die Main Chain verwendet. Frühe Phase: Im Mainnet
+> existieren keine Anker.
 
 Wenn der Ersteller Ihres Rollups einen Abwicklungs-Batch verankert, wird der Anker
 mit einem on-chain registrierten Post-Quanten-Schlüssel signiert. Das RDK kann
@@ -60,7 +60,7 @@ console.log(result.valid);
 `verifySettlementReceipt` prüft gegen die Chain und weigert sich, ohne `client`
 `valid` zu melden. In 0.5.0 konnte seine Chain-Prüfung gegen die Live-Netzwerke nicht
 abgeschlossen werden (es reagierte fail-closed, statt eine echte Quittung als gültig zu
-melden); 0.6.0 hat das behoben und 0.6.1 (und jedes spätere Release) vergleicht jedes Feld der Quittung, aber es existiert noch kein Anker, es wurde also noch keines von beiden an einem echten ausgeführt. Siehe [Abwicklungsquittungen](/rollups/settlement-receipts),
+melden); 0.6.0 hat das behoben und 0.6.1 (und jedes spätere Release) vergleicht jedes Feld der Quittung, für diese Seite wurde keines von beiden an einem Live-Anker ausgeführt. Siehe [Abwicklungsquittungen](/rollups/settlement-receipts),
 was eine Quittung beweist und was nicht und welche Grenzen genau gelten.
 
 ---

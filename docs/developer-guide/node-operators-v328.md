@@ -8,7 +8,7 @@ sidebar_position: 11
 # Node Operators: v3.2.8 Checklist
 
 :::note The networks run newer releases
-Mainnet `qorechain-vladi` runs **v3.2.9** since 26 November 2026 (height 4,420,000, governance proposal 18) and the testnet `qorechain-diana` runs **v3.2.10** since 24 November 2026 (height 10,654,800). A node joining now installs the release the [manifest](#manifest) names: v3.2.9 on mainnet, v3.2.10 on the testnet. The settings on this page were introduced by v3.2.8.
+Mainnet `qorechain-vladi` runs **v3.2.10** since 9 December 2026 (height 4,653,500, expedited governance proposal 21) and the testnet `qorechain-diana` runs **v3.3.0** since 8 December 2026 (height 11,529,500, expedited testnet proposal 73). A node joining now installs the release the [manifest](#manifest) names: v3.2.10 on mainnet, v3.3.0 on the testnet. The settings on this page were introduced by v3.2.8.
 :::
 
 Release **v3.2.8** reached the testnet `qorechain-diana` on 12 November 2026 (height 9,929,500) and the mainnet `qorechain-vladi` on 18 November 2026 (height 4,273,000, governance proposal 17). Mainnet had run v3.2.7 since 12 November 2026 (height 4,164,600, governance proposal 16). Everything in this page applies to a mainnet node as well; the examples use the testnet endpoints unless they say otherwise.
@@ -32,10 +32,12 @@ Copy the **whole folder**, not individual files. A `COPY lib/ ...` line in a Doc
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
+
+Before swapping a newer release in, you can check a staged copy as the node's user with `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` (v3.2.9 and later). Replace `qorechaind` and the whole `lib/` folder; the node's state is kept.
 
 Point the loader at the folder you copied to (the `LD_LIBRARY_PATH` or `ld.so.conf.d` entry you already use) and restart. The commands above are a pattern; use the paths of your own installation.
 
@@ -114,21 +116,22 @@ The manifest is the source of truth for which binary to install:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-Read on 29 November 2026, the two manifests named:
+Read on 11 December 2026, the two manifests named:
 
 | Field | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` and `minCompatible` | `3.2.10` | `3.2.9` |
-| `upgradeHeight` | `10654800` | `4420000` |
-| Bundle | `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` | `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` |
-| Size in bytes | 111,890,694 | 111,751,202 |
-| SHA-256 | `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4` | `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2` |
+| `version` | `3.3.0` | `3.2.10` |
+| `minCompatible` | `3.3.0` | `3.2.9` |
+| `upgradeHeight` | `11529500` | `4653500` |
+| Bundle | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
+| Size in bytes | 109,289,458 | 111,889,348 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
 
 The live manifest is the source of truth. Check `version` against `minCompatible` before trusting `binary.url`, and verify the archive against the `sha256` in the same file.
 
 ## 8. Upgrade a node that is still on v3.2.7 {#upgrade-from-v327}
 
-The v3.2.8 upgrade height has passed on both networks (testnet 9,929,500; mainnet 4,273,000), so a node still on v3.2.7 stops at that height with `UPGRADE "v3.2.8" NEEDED`. Its state is kept. The manifest now names a newer release, so a node this far behind has further upgrade heights to cross after v3.2.8: testnet v3.2.9 at 10,424,000 and v3.2.10 at 10,654,800; mainnet v3.2.9 at 4,420,000 (see [Upgrades](/developer-guide/running-a-node#upgrades)). The steps for the v3.2.8 height are:
+The v3.2.8 upgrade height has passed on both networks (testnet 9,929,500; mainnet 4,273,000), so a node still on v3.2.7 stops at that height with `UPGRADE "v3.2.8" NEEDED`. Its state is kept. The manifest now names a newer release, so a node this far behind has further upgrade heights to cross after v3.2.8: testnet v3.2.9 at 10,424,000, v3.2.10 at 10,654,800 and v3.3.0 at 11,529,500; mainnet v3.2.9 at 4,420,000 and v3.2.10 at 4,653,500 (see [Upgrades](/developer-guide/running-a-node#upgrades)). The steps for the v3.2.8 height are:
 
 1. Get the v3.2.8 archive and verify its SHA-256 (the mainnet bundle was `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599 bytes, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Stop the node.
@@ -142,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-A new node does not need these steps: it starts from the release its network's manifest names (v3.2.9 on mainnet, v3.2.10 on the testnet); see [Connecting to Testnet](/getting-started/connecting-to-testnet) for state sync and peers, and [Running a Node](/developer-guide/running-a-node#upgrades) for the upgrade history.
+A new node does not need these steps: it starts from the release its network's manifest names (v3.2.10 on mainnet, v3.3.0 on the testnet); see [Connecting to Testnet](/getting-started/connecting-to-testnet) for state sync and peers, and [Running a Node](/developer-guide/running-a-node#upgrades) for the upgrade history.
 
 ## Limits and errors
 

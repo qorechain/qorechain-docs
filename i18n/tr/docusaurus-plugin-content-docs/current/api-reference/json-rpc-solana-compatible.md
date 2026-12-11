@@ -49,7 +49,7 @@ Zincir sürümü **v3.1.82** itibarıyla, SVM arayüzü hesabın **yerel QOR bak
 | `getTokenAccountsByOwner`           | `owner`, filtre          | Bir sahibin token hesaplarını döndürür                           |
 | `getTokenAccountsByDelegate`        | `delegate`, filtre       | Bir delegenin token hesaplarını döndürür                          |
 
-Bu tablo ve aşağıdaki kontroller v3.2.9 sürümünden öncedir; test ağındaki işlem yöntemleri için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329). Bu kontrollerde `getEpochInfo` gibi bu listenin dışındaki yöntemler `-32601 method not found` döndürdü (`https://svm.qore.host` ve `https://svm-testnet.qore.host` üzerinde denetlendi, 23 Ekim 2026; `getEpochInfo` test ağında 7 Kasım 2026'da yeniden denetlendi). **Test ağı, v3.2.7:** `getGenesisHash` yanıtlanır (7 Kasım 2026'da `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` döndürdü) ve `getVersion` ayrıca `qorechain-chain-id`, `qorechain-cluster` (Wallet Standard zincir kimliği, `solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `qorechain-genesis-hash` bildirir. Aynı kimlik REST üzerinden `GET /qorechain/svm/v1/cluster_info` adresinde de sunulur (bkz. [REST / gRPC Uç Noktaları](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Ana ağda (v3.2.6) `getGenesisHash` hâlâ `-32601` yanıtı verir ve `getVersion` yalnızca `solana-core` ve `feature-set` içerir (7 Kasım 2026'da denetlendi). Ana ağda SVM hattı kapalı kalır: orada bu kimlik bir cüzdanın kümeyi tanımasını sağlar, işlemleri etkinleştirmez. v3.2.2'den itibaren RPC ve gRPC sorgularındaki base58 adresleri kanonik olmalı ve uzunluk bakımından sınırlı olmalıdır; hatalı biçimli bir adres reddedilir. `getTransaction` kabul edilir ancak şu anda `result` alanı olmayan bir zarfla yanıt verir, bu yüzden ona güvenmeyin. `getSlot` tarafından bildirilen slot, zincirin blok yüksekliğini takip eder.
+Yukarıdaki tablo tam liste değildir. v3.2.9'dan itibaren sunucu, `getEpochInfo`, `getTransaction`, `getSignatureStatuses`, `getBlock`, `getSupply`, `simulateTransaction` ve `sendTransaction` dahil daha geniş Solana yöntem kümesini ve websocket aboneliklerini uygular; test ağında işlem göndermek için bkz. [Test Ağında SVM](/developer-guide/svm-testnet-v329). Ana ağda hat kapalıdır ve genel uç nokta salt okunurdur. `getGenesisHash` ve `getVersion` her iki ağda da küme kimliğini döndürür: `getVersion` ayrıca `qorechain-chain-id`, `qorechain-cluster` (Wallet Standard zincir kimliği, `solana:` ve ardından genesis hash'in ilk 32 karakteri) ve `qorechain-genesis-hash` bildirir. Aynı kimlik REST üzerinden `GET /qorechain/svm/v1/cluster_info` adresinde de sunulur (bkz. [REST / gRPC Uç Noktaları](/api-reference/rest-grpc-endpoints#svm-cluster-info)). Ana ağda bu kimlik bir cüzdanın kümeyi tanımasını sağlar; işlemleri etkinleştirmez. v3.2.2'den itibaren RPC ve gRPC sorgularındaki base58 adresleri kanonik olmalı ve uzunluk bakımından sınırlı olmalıdır; hatalı biçimli bir adres reddedilir. `getSlot` tarafından bildirilen slot, zincirin blok yüksekliğini takip eder.
 
 ---
 
@@ -166,7 +166,10 @@ curl -X POST http://localhost:8899 \
   "id": 3,
   "result": {
     "solana-core": "1.18.0-qorechain",
-    "feature-set": 0
+    "feature-set": 4067254875,
+    "qorechain-chain-id": "qorechain-vladi",
+    "qorechain-cluster": "solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi",
+    "qorechain-genesis-hash": "4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er"
   }
 }
 ```

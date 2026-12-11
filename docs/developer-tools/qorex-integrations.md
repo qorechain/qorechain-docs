@@ -315,7 +315,7 @@ From these packages (`QorexIntegrationError.code`): `QOREX_NOT_INSTALLED`, `QORE
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Explorer | `https://explore.qore.network` | same, with testnet selected |
 
-Bech32 prefix `qor` (validators `qorvaloper`), coin type 118, denom `uqor` with 6 decimals on the native lane and QOR with 18 decimals on EVM. Users need the QoreX extension (0.3.x) for real use; tests need only the mock. For real broadcasts from the mock, the account needs testnet QOR from the [Faucet](/dashboard/faucet) (sign-in required); use your own mnemonic, never the public test phrase.
+Bech32 prefix `qor` (validators `qorvaloper`), coin type 118, denom `uqor` with 6 decimals on the native lane and QOR with 18 decimals on EVM. Users need the QoreX extension (0.4.x) for real use; tests need only the mock. For real broadcasts from the mock, the account needs testnet QOR from the [Faucet](/dashboard/faucet) (sign-in required); use your own mnemonic, never the public test phrase.
 
 ## Security notes {#security}
 

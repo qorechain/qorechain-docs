@@ -10,7 +10,7 @@ sidebar_position: 2
 This guide covers how to delegate QOR tokens to validators, redelegate between validators, unbond your stake, claim rewards, and understand which parts of QoreChain's staking design are live today.
 
 :::note
-The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) has been live since 7 June 2026 and runs release **v3.2.9** (applied on 26 November 2026; v3.2.8 on 18 November, v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October and v3.2.4 on 23 October); the testnet has run v3.2.10 since 24 November 2026, after v3.2.9 from 20 November (v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October). Substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page when staking on mainnet.
+The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) was first launched 7 June 2026 (first block of the current chain 29 June 2026) and runs release **v3.2.10** (applied on 9 December 2026; v3.2.9 on 26 November, v3.2.8 on 18 November, v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October and v3.2.4 on 23 October); the testnet has run v3.3.0 since 8 December 2026, after v3.2.10 from 24 November and v3.2.9 from 20 November (v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October). Substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page when staking on mainnet.
 :::
 
 :::caution Sign with `tx pqc cosign`
@@ -126,7 +126,7 @@ Staking rewards are funded from two sources: the protocol's capped emission budg
 ## Time-locked staking (v3.2.4) {#time-locked-staking}
 
 :::note When this applies
-Release v3.2.4 adds an optional time-locked staking module, `x/stakingtier`. It has been live on the **`qorechain-diana` testnet** since 19 October 2026 and on **mainnet** since 23 October 2026 (applied at height 3,742,566 by governance proposal 13); mainnet has run v3.2.5 since 29 October 2026, v3.2.6 since 4 November 2026, v3.2.7 since 12 November 2026 and v3.2.8 since 18 November 2026, which keep it unchanged apart from the undelegation check described below and the APR routes added in v3.2.7. Mainnet has run v3.2.9 since 26 November 2026. Locking is available as an option and ordinary delegation stays lock-free (see [above](#lock-in-period)). The mechanism below was checked against the live mainnet and testnet parameters on 23 October 2026.
+Release v3.2.4 adds an optional time-locked staking module, `x/stakingtier`. It has been live on the **`qorechain-diana` testnet** since 19 October 2026 and on **mainnet** since 23 October 2026 (applied at height 3,742,566 by governance proposal 13); mainnet has run v3.2.5 since 29 October 2026, v3.2.6 since 4 November 2026, v3.2.7 since 12 November 2026 and v3.2.8 since 18 November 2026, which keep it unchanged apart from the undelegation check described below and the APR routes added in v3.2.7. Mainnet has run v3.2.9 since 26 November 2026 and v3.2.10 since 9 December 2026. Locking is available as an option and ordinary delegation stays lock-free (see [above](#lock-in-period)). The mechanism below was checked against the live mainnet and testnet parameters on 23 October 2026.
 :::
 
 A delegator can commit part of an existing delegation to a validator for a fixed term of 3, 6 or 12 months. Terms and amounts are chain parameters; read the current ones from `GET /qorechain/stakingtier/v1/params` rather than from this page.
@@ -158,15 +158,15 @@ The chain ID above is the testnet's; use `qorechain-vladi` on mainnet. As on the
 
 **Where it works, checked on 27 October 2026 (the v3.2.6 row for mainnet comes from the release notes and the 4 November 2026 upgrade; the parameters below were re-read on mainnet on 4 November 2026).** Before v3.2.6, mainnet refused the undelegation only when the transaction ran, through the staking message gate.
 
-| | Mainnet `qorechain-vladi` (now v3.2.9) | Testnet `qorechain-diana` (now v3.2.10) |
+| | Mainnet `qorechain-vladi` (now v3.2.10) | Testnet `qorechain-diana` (now v3.3.0) |
 |---|---|---|
 | Module live | Yes, since height 3,742,566 | Yes, since v3.2.4 (height 8,337,253) |
-| Open locks | None yet | 3 test locks |
+| Open locks (`lock_count` at `/qorechain/stakingtier/v1/pool`, 11 December 2026) | 26 | 24 |
 | Undelegating locked stake | Refused by the mempool before any fee is charged (since v3.2.6, applied on mainnet on 4 November 2026) | Refused by the mempool before any fee is charged |
 
 Both networks answer `GET /qorechain/stakingtier/v1/params` with the same settings: three terms, a 10 QOR minimum (`min_lock_amount` `"10000000"` uqor), an early-unlock penalty of 500 basis points (5%) and `enabled: true`. The response also carries the bonus settings in basis points; this manual does not quote them, because a bonus is not a promised return and the settings can be changed by governance. `GET /qorechain/stakingtier/v1/pool` shows the pool that pays lock rewards.
 
-**Clients.** The command line (above) and `@qorechain/sdk` (0.10.0 or later; 0.14.0 is current), which has the composers `lockDelegation`, `unlockEarly` and `claimBonus` and the reads `fetchStakingTierParams`, `fetchStakingLocks` and `fetchStakingTierPool` (see [SDK install](/sdk/install)). No published version of QoreX or the dashboard has a lock screen today, so locking on mainnet is done with the CLI or the SDK.
+**Clients.** The command line (above) and `@qorechain/sdk` (0.10.0 or later; 0.15.0 is current), which has the composers `lockDelegation`, `unlockEarly` and `claimBonus` and the reads `fetchStakingTierParams`, `fetchStakingLocks` and `fetchStakingTierPool` (see [SDK install](/sdk/install)). No published version of QoreX or the dashboard has a lock screen today, so locking on mainnet is done with the CLI or the SDK.
 
 **Do not mix it up** with [xQORE staking](/user-guide/xqore-staking), which is a designed mechanism that is not live, or with the Triple-Pool classification below, which does not change what you receive.
 
@@ -218,7 +218,7 @@ Slashing on QoreChain follows the standard Cosmos SDK slashing module with these
 
 | Event                | Rule                                                                 | Consequence                                  |
 | -------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
-| Downtime             | Signing fewer than 5% of the last 10,000 blocks (about 8.7 hours at the mainnet's roughly 3.1-second blocks) | Jailed for 600 seconds; 1% of stake slashed |
+| Downtime             | Signing fewer than 5% of the last 10,000 blocks (about 13 hours at the mainnet's roughly 4.8-second blocks) | Jailed for 600 seconds; 1% of stake slashed |
 | Double-signing       | Signing two different blocks at the same height                      | 5% of stake slashed                          |
 
 Slashing applies to a validator's total bonded stake, so delegators bear their proportional share. It can also reach stake that is already unbonding from a slashed validator, which is why the unbonding period is a security measure and not only a waiting time.

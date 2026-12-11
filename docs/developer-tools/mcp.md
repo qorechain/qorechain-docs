@@ -9,7 +9,7 @@ sidebar_position: 23
 
 The QoreChain MCP server gives AI agents and developer tools read access to QoreChain through the [Model Context Protocol](https://modelcontextprotocol.io): blocks, transactions, accounts, validators, staking tiers, the status of the hybrid secp256k1 plus ML-DSA-87 (FIPS 204) signature, EVM contract reads, simulation and fee estimates, and unsigned transfers that the account owner signs in their own wallet. It is for developers who connect an MCP-capable client or agent to QoreChain, and for teams who want a scriptable, read-only view of the chain with stable output.
 
-The server never signs, never holds keys and never broadcasts a transaction. It runs on your machine over stdio, or as a Streamable HTTP server that you host or that QoreChain hosts. Version **0.1.0**, published on 27 October 2026, Apache-2.0. A command-line twin, [`qore`](/developer-tools/qore-cli), runs the same tools from a terminal.
+The server never signs, never holds keys and never broadcasts a transaction. It runs on your machine over stdio, or as a Streamable HTTP server that you host or that QoreChain hosts. Version **0.1.1**, published on 15 November 2026 (0.1.0 on 27 October 2026), Apache-2.0. A command-line twin, [`qore`](/developer-tools/qore-cli), runs the same tools from a terminal.
 
 ## Innovations {#innovations}
 
@@ -245,9 +245,9 @@ Cost: the server is free. Reads cost nothing. If you broadcast a transaction tha
 
 | Registry | Package | Version | Run | Notes |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.0 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio and Streamable HTTP. Node.js 20 or later |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.0 | `pip install qorechain-mcp` or `uvx qorechain-mcp` | stdio only. Python 3.10 or later |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | The `qore` command. See [QoreChain CLI](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio and Streamable HTTP. Node.js 20 or later |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` or `uvx qorechain-mcp` | stdio only. Python 3.10 or later |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | The `qore` command. See [QoreChain CLI](/developer-tools/qore-cli) |
 
 Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, checked 27 October 2026). The repository holds the server, the CLI, the Python package, the tools reference, self-hosting notes, example client configurations and three agent skill files. It does not have a published container image; use `npx` or `pip`.
 

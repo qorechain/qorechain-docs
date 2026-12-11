@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain は `x/multilayer` モジュールを通じて **4 層の階層型チェーンアーキテクチャ** を実装しています。メインチェーンは決済およびトラストルートとして機能し、補助レイヤー（サイドチェーン、ペイチェーン、ロールアップ）は異なるパフォーマンスとセキュリティのトレードオフを伴う特化したワークロードを処理します。
 
 :::caution 初期段階の機能
-このモジュールはメインネット（チェーンバージョン: 2026 年 11 月 26 日から **v3.2.9**）とテストネット（2026 年 11 月 24 日から **v3.2.10**、その前は 11 月 20 日から v3.2.9）にデプロイされていますが、**どちらのネットワークにも、レイヤーもアンカーもまだ存在しません**（2026 年 10 月 30 日に両方で確認し、v3.2.6 上の 2026 年 11 月 4 日にメインネットで再度確認: `GET /qorechain/multilayer/v1/layers` は空のリストを返します）。以下の内容は、構築されたとおりのモジュールを説明したものであり、パラメータは実際に稼働中の値です。メインネットでは、`MsgUpdateLayerStatus` メッセージは現在サーキットブレーカーによって停止されています（[チェーンパラメータ](/appendix/chain-parameters#circuit-breaker)を参照）。テストネットでは停止されていません。
+このモジュールはメインネット（チェーンバージョン: 2026 年 12 月 9 日から **v3.2.10**）とテストネット（2026 年 12 月 8 日から **v3.3.0**）にデプロイされていますが、**メインネットにはレイヤーもアンカーも存在しません**（2026 年 12 月 11 日に確認: そこでは `GET /qorechain/multilayer/v1/layers` は空のリストを返します）。テストネットにはレイヤーとアンカーがあります。現在の一覧は同じルートで照会してください。以下の内容は、構築されたとおりのモジュールを説明したものであり、パラメータは実際に稼働中の値です。メインネットでは、`MsgUpdateLayerStatus` メッセージは現在サーキットブレーカーによって停止されています（[チェーンパラメータ](/appendix/chain-parameters#circuit-breaker)を参照）。テストネットでは停止されていません。
 :::
 
 ---
@@ -21,7 +21,7 @@ QoreChain は `x/multilayer` モジュールを通じて **4 層の階層型チ�
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ flowchart TD
 | プロパティ   | 値                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | コンセンサス  | QoreChain コンセンサス（現時点で組み込まれているものについては[コンセンサスメカニズム](/architecture/consensus-mechanism)を参照） |
-| セキュリティ   | Dilithium-5 署名で PQC により保護                                        |
+| セキュリティ   | ポスト量子のアカウント署名（Dilithium-5）。メインネットのバリデータは Ed25519 でブロックに署名します |
 | 役割       | 決済レイヤー、状態アンカーストレージ、QCAI ルーティングエンジン、トラストルート        |
-| ブロック時間 | ネットワークにより異なる: メインネットでは約 3.1 秒、テストネットでは約 1.3 秒（2026 年 10 月 27 日に計測） |
+| ブロック時間 | ネットワークにより異なる: メインネットでは約 4.8 秒、テストネットでは約 1.5 秒（2026 年 12 月 11 日に計測） |
 
 すべての補助レイヤーは、階層的コミットメントスキーム（HCS）を介して、自身の状態ルートを定期的にメインチェーンにアンカーします。
 
@@ -98,7 +98,7 @@ flowchart TD
 | パラメータ              | 値                                       |
 | ---------------------- | ------------------------------------------- |
 | 決済モード       | 4（optimistic、zk、based、sovereign）        |
-| 登録可能なロールアップの最大数 | 100（`max_rollups`）。ただし、同時に存在できるサイドチェーンタイプのレイヤーは 10 のみ（`max_sidechains`）であるため、アンカー可能なレイヤーを持てるロールアップは最大 10 です |
+| 登録可能なロールアップの最大数 | 100（`max_rollups`。テストネットは 200）。サイドチェーンタイプのレイヤーは `max_sidechains`（メインネットで 10、テストネットで 64）によって制限されており、アンカー可能なレイヤーを持てるロールアップの数もこれによって制限されます |
 | 作成者の最小ステーク  | ロールアップに 10,000 QOR、加えてレイヤー登録ステーク 1,000 QOR（`min_sidechain_stake`） |
 | レイヤータイプ             | RDK を通じて登録されたロールアップは `sidechain` レイヤータイプを使用します（`rollup` レイヤータイプは定義されていますが、`x/rdk` ではまだ使用されていません） |
 | 対象ドメイン         | DeFi、ゲーム、NFT、エンタープライズ               |
@@ -204,7 +204,7 @@ v3.2.2 以降、**新規の**レイヤー ID（およびロールアップ ID。
 
 * **v3.2.2 より前: v1**（`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`。長さの接頭辞もチェーン ID もないため、v1 の署名はすべてのチェーンで有効です）。チェーンは、v3.2.2 の高さ以降、v1 のアンカーを受け付けません。
 
-メッセージはリリース間で変わりうるため、クライアントは形式をハードコードせず、適用済みプランの高さ（`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`。`"height":"0"` は未適用を意味します）から選択してください。RDK バッチの場合の対応関係は次のとおりです: `layer_id` = ロールアップのレイヤー ID、`layer_height` = バッチインデックス、`state_root` = バッチの状態ルート、`transaction_count` = バッチのトランザクション数、`compressed_state_proof` は空です。`qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` は、これらのバイト列をオフラインで出力します。署名が証明するのは、登録済みの作成者鍵がそれらのバイト列に署名したことだけです。アンカーが存在するかどうかはチェーンが答えるべき問題であるため、検証者は信頼できるノードからアンカーを読み取る必要があります。どちらのネットワークにも、レイヤーもアンカーもまだ存在しません。これは、Rollup Development Kit の [決済レシート](/rollups/settlement-receipts) を支えるオンチェーンプリミティブです。
+メッセージはリリース間で変わりうるため、クライアントは形式をハードコードせず、適用済みプランの高さ（`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`。`"height":"0"` は未適用を意味します）から選択してください。RDK バッチの場合の対応関係は次のとおりです: `layer_id` = ロールアップのレイヤー ID、`layer_height` = バッチインデックス、`state_root` = バッチの状態ルート、`transaction_count` = バッチのトランザクション数、`compressed_state_proof` は空です。`qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` は、これらのバイト列をオフラインで出力します。署名が証明するのは、登録済みの作成者鍵がそれらのバイト列に署名したことだけです。アンカーが存在するかどうかはチェーンが答えるべき問題であるため、検証者は信頼できるノードからアンカーを読み取る必要があります。メインネットにはレイヤーもアンカーも存在しません（2026 年 12 月 11 日に確認）。これは、Rollup Development Kit の [決済レシート](/rollups/settlement-receipts) を支えるオンチェーンプリミティブです。
 
 ---
 
@@ -263,7 +263,7 @@ Proposed --> Active --> Suspended --> Decommissioned
 
 | パラメータ                      | 型   | デフォルト         | 説明                                             |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | アクティブなサイドチェーンの最大数                     |
+| `max_sidechains`               | uint64 | `10`（メインネット）、`64`（テストネット） | アクティブなサイドチェーンの最大数                     |
 | `max_paychains`                | uint64 | `50`            | アクティブなペイチェーンの最大数                      |
 | `min_anchor_interval`          | uint64 | `100`           | 状態アンカー間の最小ブロック数                    |
 | `max_anchor_interval`          | uint64 | `1,000`         | 状態アンカー間の最大ブロック数（強制アンカー）    |
@@ -274,4 +274,4 @@ Proposed --> Active --> Suspended --> Decommissioned
 | `routing_confidence_threshold` | string | `0.6`           | QCAI ルーティング決定の最小信頼度           |
 | `cross_layer_fee_bundling`     | bool   | `true`          | グローバルなクロスレイヤー手数料バンドリングを有効化                  |
 
-これらは、2026 年 10 月 23 日時点でメインネットとテストネットにおいて `qorechaind query multilayer params`（REST: `/qorechain/multilayer/v1/params`）が返す値です。v3.2.2 以降、このモジュールの `MsgUpdateParams` はルーティング可能になったため、ガバナンス提案によってこれらを変更できます。
+これらは、2026 年 10 月 23 日時点でメインネットとテストネットにおいて `qorechaind query multilayer params`（REST: `/qorechain/multilayer/v1/params`）が返す値です。2026 年 12 月 11 日の読み取りでは、テストネットの `max_sidechains` は 64 です。v3.2.2 以降、このモジュールの `MsgUpdateParams` はルーティング可能になったため、ガバナンス提案によってこれらを変更できます。

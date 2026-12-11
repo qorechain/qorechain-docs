@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChainは、ネイティブ、EVM、SVMの各実行環境にわたって複数のウォレットタイプをサポートしています。ご自身のユースケースに合ったウォレットを選択してください。
 
 :::note
-以下の値は、<strong>`qorechain-vladi`</strong>メインネット（EVMチェーンID **9801**、2026年6月7日から稼働、2026年11月26日からリリースv3.2.9）と<strong>`qorechain-diana`</strong>テストネット（EVMチェーンID **9800**、2026年11月24日からリリースv3.2.10、その前は11月20日からv3.2.9）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
+以下の値は、<strong>`qorechain-vladi`</strong>メインネット（EVMチェーンID **9801**、2026年6月7日に初回ローンチ。現行チェーンの最初のブロックは2026年6月29日。2026年12月9日からリリースv3.2.10）と<strong>`qorechain-diana`</strong>テストネット（EVMチェーンID **9800**、2026年12月8日からリリースv3.3.0）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
 :::
 
 ## QoreX（推奨） {#qorex}
@@ -138,7 +138,7 @@ console.log("Current slot:", slot);
 
 ## PQC対応ウォレット（Cosmosパスで必須）
 
-QoreChainは、Cosmosトランザクションパス上でハイブリッド型のポスト量子暗号（PQC）を必須としています。稼働中のネットワーク（v3.2.x）では、ネットワークのデフォルトは`hybrid_signature_mode = required`かつ`allow_classical_fallback = false`です — そのため、**すべてのCosmosパスのトランザクションは、標準のsecp256k1（ECDSA）署名に加えてML-DSA-87（Dilithium-5）署名を含める必要があります**。PQCアカウントからのクラシック署名のみのCosmosトランザクションは拒否されます。
+QoreChainは、Cosmosトランザクションパス上でハイブリッド型のポスト量子暗号（PQC）を必須としています。稼働中のネットワークでは、ネットワークのデフォルトは`hybrid_signature_mode = required`かつ`allow_classical_fallback = false`です — そのため、**すべてのCosmosパスのトランザクションは、標準のsecp256k1（ECDSA）署名に加えてML-DSA-87（Dilithium-5）署名を含める必要があります**。PQCアカウントからのクラシック署名のみのCosmosトランザクションは拒否されます。
 
 :::caution CosmosトランザクションにはハイブリッドPQC拡張が必要です
 Cosmosパス上で通常のクラシックトランザクションを送信すると拒否されます。Dilithium-5署名を`PQCHybridSignature`トランザクション拡張として添付する必要があります。標準のCosmJS / Keplrツールはこの拡張を単体では生成しません — `qorechaind tx pqc cosign` CLIコマンド、QoreChain SDKのハイブリッド署名（以下を参照）、またはコード上で自分で構築する場合はオープンソースの[**qorechain-pqc**](/developer-guide/post-quantum-signing)ライブラリ（`hybridSignBytes`）を使用してください。例外は、genesisのgentx、PQC鍵の登録・移行トランザクション、および登録済みの鍵を持たないオペレーターアカウントからのunjailのみです。
@@ -163,12 +163,12 @@ qorechaind tx pqc gen-key mypqc
 ポスト量子鍵は、アカウントごとに一度だけ、鍵登録トランザクションによって**明示的に登録**されます。その1回のトランザクション（および鍵の移行）は、新規アカウントがブートストラップできるようにクラシック署名で署名しても構いません。それ以降は、Cosmosレーンのすべてのトランザクションにハイブリッド署名を含める必要があります。
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-v3.2.3以降は、`qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...`で登録することで、オプションの所有証明を添付できます。チェーンは、脆弱な鍵、縮退した鍵、すでに使用済みの鍵も拒否します。PQC鍵ファイルは、ニーモニックと同じくらい慎重にバックアップしてください。（鍵は`qorechaind tx pqc recover-key`でニーモニックから再導出でき、`tx pqc rotate-key`で置き換えられます。）QoreXとQoreChain SDKは鍵を自動的に登録します。署名付き送金の完全な例については[初めてのトランザクション](/getting-started/first-transaction#register-pqc-key)を参照してください。
+`--pqc-key` は `gen-key` または `recover-key` のローカル鍵を指定し、CLI はそれを使って所有証明を添付します。このコマンドは両ネットワークで動作します（v3.2.3 から）。テストネットは所有証明のない初回登録を拒否する（`pqc` コード 231、手数料はかかりません）ため、所有証明を添付できないレガシーの `tx pqc register-key` コマンドでは、テストネットで初回登録を行えません。登録済みの鍵があるアカウントは、何もする必要はありません。チェーンは、脆弱な鍵、縮退した鍵、すでに使用済みの鍵も拒否します。PQC鍵ファイルは、ニーモニックと同じくらい慎重にバックアップしてください。（鍵は`qorechaind tx pqc recover-key`でニーモニックから再導出でき、`tx pqc rotate-key`で置き換えられます。）QoreXとQoreChain SDKは鍵を自動的に登録します。署名付き送金の完全な例については[初めてのトランザクション](/getting-started/first-transaction#register-pqc-key)を参照してください。
 
 ### SDKによるハイブリッド署名
 

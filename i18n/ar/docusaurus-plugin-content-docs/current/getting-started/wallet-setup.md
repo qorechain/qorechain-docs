@@ -10,7 +10,7 @@ sidebar_position: 2
 تدعم QoreChain أنواعًا متعددة من المحافظ عبر بيئات التنفيذ الأصلية وEVM وSVM. اختر المحفظة التي تناسب حالة الاستخدام الخاصة بك.
 
 :::note
-القيم أدناه تغطي كلًّا من الشبكة الرئيسية **`qorechain-vladi`** (معرّف سلسلة EVM ‏**9801**، تعمل منذ 7 يونيو 2026، الإصدار v3.2.9 منذ 26 نوفمبر 2026) وشبكة الاختبار **`qorechain-diana`** (معرّف سلسلة EVM ‏**9800**، الإصدار v3.2.10 منذ 24 نوفمبر 2026، بعد v3.2.9 منذ 20 نوفمبر). نقاط النهاية العامة لكلتا الشبكتين مدرجة في [الشبكات](/appendix/networks#public-endpoints).
+القيم أدناه تغطي كلًّا من الشبكة الرئيسية **`qorechain-vladi`** (معرّف سلسلة EVM ‏**9801**، أُطلقت أول مرة في 7 يونيو 2026؛ وأول كتلة في السلسلة الحالية في 29 يونيو 2026؛ الإصدار v3.2.10 منذ 9 ديسمبر 2026) وشبكة الاختبار **`qorechain-diana`** (معرّف سلسلة EVM ‏**9800**، الإصدار v3.3.0 منذ 8 ديسمبر 2026). نقاط النهاية العامة لكلتا الشبكتين مدرجة في [الشبكات](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (موصى بها) {#qorex}
@@ -138,7 +138,7 @@ console.log("Current slot:", slot);
 
 ## المحافظ الداعمة لـ PQC (إلزامية على مسار Cosmos)
 
-تشترط QoreChain استخدام التشفير الهجين المقاوم للحوسبة الكمومية (PQC) على مسار معاملات cosmos. على الشبكات الحية (الإصدارات v3.2.x)، الإعداد الافتراضي للشبكة هو `hybrid_signature_mode = required` مع `allow_classical_fallback = false` — أي أن **كل معاملة على مسار cosmos يجب أن تحمل توقيع ML-DSA-87 ‏(Dilithium-5) إلى جانب توقيع secp256k1 ‏(ECDSA) القياسي**. معاملات cosmos الكلاسيكية فقط الصادرة من حساب PQC تُرفض.
+تشترط QoreChain استخدام التشفير الهجين المقاوم للحوسبة الكمومية (PQC) على مسار معاملات cosmos. على الشبكات الحية، الإعداد الافتراضي للشبكة هو `hybrid_signature_mode = required` مع `allow_classical_fallback = false` — أي أن **كل معاملة على مسار cosmos يجب أن تحمل توقيع ML-DSA-87 ‏(Dilithium-5) إلى جانب توقيع secp256k1 ‏(ECDSA) القياسي**. معاملات cosmos الكلاسيكية فقط الصادرة من حساب PQC تُرفض.
 
 :::caution معاملات Cosmos تتطلب امتداد PQC الهجين
 إرسال معاملة كلاسيكية عادية على مسار cosmos سيؤدي إلى رفضها. يجب عليك إرفاق توقيع Dilithium-5 كامتداد معاملة من نوع `PQCHybridSignature`. أدوات CosmJS / Keplr القياسية لا تُنتج هذا الامتداد بنفسها — استخدم أمر CLI ‏`qorechaind tx pqc cosign`، أو التوقيع الهجين في QoreChain SDK (انظر أدناه)، أو، لبنائه بنفسك برمجيًا، مكتبة [**qorechain-pqc**](/developer-guide/post-quantum-signing) مفتوحة المصدر (`hybridSignBytes`). الاستثناءات الوحيدة هي معاملات gentx الخاصة بالتكوين الأولي (genesis)، ومعاملات تسجيل/ترحيل مفاتيح PQC، وإلغاء السجن (unjail) من حساب مشغّل ليس لديه مفتاح مسجّل.
@@ -163,12 +163,12 @@ qorechaind tx pqc gen-key mypqc
 يُسجَّل مفتاح PQC **بشكل صريح**، مرة واحدة لكل حساب، بمعاملة تسجيل مفتاح. يجوز توقيع تلك المعاملة الواحدة (وترحيل المفتاح) توقيعًا كلاسيكيًا ليتمكن حساب جديد تمامًا من الإقلاع؛ وبعدها يجب أن تحمل كل معاملة على مسار Cosmos التوقيع الهجين.
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-منذ v3.2.3 يمكنك إرفاق إثبات حيازة اختياري بالتسجيل عبر `qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...`؛ كما ترفض السلسلة المفاتيح الضعيفة والمنحلّة والمستخدمة سابقًا. احتفظ بنسخة احتياطية من ملف مفتاح PQC بالعناية نفسها التي تحتفظ بها بعبارتك الاسترجاعية (mnemonic). (يمكن إعادة اشتقاق المفتاح من العبارة الاسترجاعية بالأمر `qorechaind tx pqc recover-key`، واستبداله بالأمر `tx pqc rotate-key`.) تسجّل QoreX وQoreChain SDK المفتاح نيابةً عنك. راجع [المعاملة الأولى](/getting-started/first-transaction#register-pqc-key) للاطلاع على عملية إرسال موقّعة كاملة.
+يسمّي `--pqc-key` المفتاح المحلي الناتج من `gen-key` أو `recover-key`، وتستخدمه واجهة سطر الأوامر لإرفاق إثبات حيازة. يعمل هذا الأمر على الشبكتين (منذ v3.2.3). ترفض شبكة الاختبار التسجيل الأول بدون الإثبات (الرمز 231 في `pqc`، دون رسوم)، لذا فإن الأمر القديم `tx pqc register-key`، الذي لا يستطيع حمل إثبات، لا يمكنه إجراء تسجيل أول هناك. أما الحساب الذي لديه مفتاح مسجَّل بالفعل فلا يحتاج إلى أي إجراء. وترفض السلسلة أيضًا المفاتيح الضعيفة والمنحلّة والمستخدمة سابقًا. احتفظ بنسخة احتياطية من ملف مفتاح PQC بالعناية نفسها التي تحتفظ بها بعبارتك الاسترجاعية (mnemonic). (يمكن إعادة اشتقاق المفتاح من العبارة الاسترجاعية بالأمر `qorechaind tx pqc recover-key`، واستبداله بالأمر `tx pqc rotate-key`.) تسجّل QoreX وQoreChain SDK المفتاح نيابةً عنك. راجع [المعاملة الأولى](/getting-started/first-transaction#register-pqc-key) للاطلاع على عملية إرسال موقّعة كاملة.
 
 ### التوقيع الهجين باستخدام SDK
 

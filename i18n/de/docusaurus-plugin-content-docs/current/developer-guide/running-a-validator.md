@@ -10,7 +10,7 @@ sidebar_position: 9
 Dieser Leitfaden erklärt, wie man einen Validator im QoreChain-Netzwerk erstellt, das Design der Pool-Klassifizierung versteht, einen PQC-Schlüssel (hybride ML-DSA-87-Signaturen, FIPS 204) registriert und den eigenen Node überwacht.
 
 :::note
-Dieser Leitfaden bezieht sich auf das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das seit dem 7. Juni 2026 live ist und das das Node-Release **v3.2.9** betreibt (per Governance-Vorschlag 18 bei Höhe 4.420.000 am 26. November 2026 angewendet, nach v3.2.8 bei Höhe 4.273.000 am 18. November 2026, v3.2.7 bei Höhe 4.164.600 am 12. November 2026, v3.2.6 bei Höhe 4.020.000 am 4. November 2026, v3.2.5 bei Höhe 3.906.833 am 29. Oktober 2026, v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026). Ein Validator muss das v3.2.9-Binary betreiben (`version` und `minCompatible` des Mainnet-Manifests sind beide 3.2.9, gelesen am 29. November 2026); ein Node, der noch auf v3.2.8 lief, hielt bei Höhe 4.420.000 an und braucht das v3.2.9-Bundle (siehe [Einen Node betreiben: Upgrades](/developer-guide/running-a-node#upgrades)). Das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) läuft seit dem 24. November 2026 mit v3.2.10 (v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November; `version` und `minCompatible` seines Manifests sind beide 3.2.10, siehe den Testnet-Hinweis unter [Einen Node betreiben](/developer-guide/running-a-node#upgrades)) und wird empfohlen, um das eigene Setup zu proben, bevor man live geht. Setzen Sie die passende `--chain-id` für Ihr Zielnetzwerk ein. Die Blockzeiten unterscheiden sich: etwa 3,1 s im Mainnet (die letzten 1.000 Blöcke brauchten am 27. Oktober 2026 52 Minuten 21 Sekunden) und etwa 1,3 s im Testnet; beide schwanken, rechnen Sie Blockanzahlen daher pro Netzwerk in Zeit um.
+Dieser Leitfaden bezieht sich auf das **`qorechain-vladi`**-Mainnet (EVM-Chain-ID **9801**), das erstmals am 7. Juni 2026 gestartet wurde (erster Block der aktuellen Chain am 29. Juni 2026) und das Node-Release **v3.2.10** betreibt (per beschleunigtem Governance-Vorschlag 21 bei Höhe 4.653.500 am 9. Dezember 2026 angewendet, nach v3.2.9 bei Höhe 4.420.000 am 26. November 2026, v3.2.8 bei Höhe 4.273.000 am 18. November 2026, v3.2.7 bei Höhe 4.164.600 am 12. November 2026, v3.2.6 bei Höhe 4.020.000 am 4. November 2026, v3.2.5 bei Höhe 3.906.833 am 29. Oktober 2026, v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026). Ein Validator muss das v3.2.10-Binary betreiben (die `version` des Mainnet-Manifests ist 3.2.10 und seine `minCompatible` 3.2.9, gelesen am 11. Dezember 2026); ein Node, der noch auf v3.2.9 lief, hielt bei Höhe 4.653.500 an und braucht das v3.2.10-Bundle (siehe [Einen Node betreiben: Upgrades](/developer-guide/running-a-node#upgrades)). Das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) läuft seit dem 8. Dezember 2026 mit v3.3.0 (v3.2.10 ab dem 24. November, v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November; `version` und `minCompatible` seines Manifests sind beide 3.3.0, siehe den Testnet-Hinweis unter [Einen Node betreiben](/developer-guide/running-a-node#upgrades)) und wird empfohlen, um das eigene Setup zu proben, bevor man live geht. Setzen Sie die passende `--chain-id` für Ihr Zielnetzwerk ein. Die Blockzeiten unterscheiden sich: etwa 4,8 s im Mainnet und etwa 1,5 s im Testnet (gemessen am 11. Dezember 2026); beide schwanken, rechnen Sie Blockanzahlen daher pro Netzwerk in Zeit um.
 :::
 
 :::caution Das Release-Binary verwenden, keinen Build aus dem Quellcode
@@ -35,7 +35,7 @@ Die Blockproduktion verwendet die standardmäßige, nach Stake gewichtete Valida
 
 ## Dem Netzwerk beitreten {#joining}
 
-**Verwenden Sie State Sync als Standardweg zum Beitritt.** Es holt einen aktuellen Anwendungszustand von Peers, statt Blöcke abzuspielen, also statt jeden Block ab Genesis erneut abzuspielen. Der Snapshot-Download ist nur ein Ausweichweg: Der Snapshot im Mainnet-Manifest ist weiterhin das Archiv vom 21. August 2026 (Höhe 1.966.629, etwa 27 GB), das vor mehreren Upgrades liegt und danach etwa zwei Monate an Blöcken abspielt; das Testnet veröffentlicht überhaupt keinen Snapshot.
+**Verwenden Sie State Sync als Standardweg zum Beitritt.** Es holt einen aktuellen Anwendungszustand von Peers, statt Blöcke abzuspielen, also statt jeden Block ab Genesis erneut abzuspielen. Der Snapshot-Download ist nur ein Ausweichweg: Der Snapshot im Mainnet-Manifest ist weiterhin das Archiv vom 21. August 2026 (Höhe 1.966.629, etwa 27 GB), das vor mehreren Upgrades liegt und danach etwa zwei Monate an Blöcken abspielt; das Testnet veröffentlicht überhaupt keinen Snapshot. Im Testnet benötigt `[statesync]` außerdem `trust_pq_hash`; siehe [Einen Node betreiben: State Sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Installieren Sie das Release-`qorechaind`, das das Manifest nennt (siehe [Einen Node betreiben](/developer-guide/running-a-node#fetch-the-manifest)), führen Sie `qorechaind init <moniker> --chain-id qorechain-vladi` aus, legen Sie dann Genesis, Peers und Seeds aus dem Manifest wie dort beschrieben ab und setzen Sie `minimum-gas-prices = "0.1uqor"` in `app.toml`.
 2. Übernehmen Sie den Trust Point aus dem Manifest und schreiben Sie den Abschnitt `[statesync]` der `config.toml`:
@@ -109,7 +109,7 @@ Die Festplattennutzung hängt davon ab, wie Sie beigetreten sind. Ein Validator,
 
 ## Wie das Netzwerk betrieben wird {#network-organisation}
 
-Am 27. Oktober 2026 hat das Netzwerk 8 aktive Validatoren, in mehreren Ländern und bei mehr als einem Hosting-Anbieter. Die öffentlichen Endpunkte (`rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`) werden von dedizierten Nicht-Validator-Nodes hinter einem Edge-Netzwerk bedient, nie von Validatoren, und die IP-Adressen der Validatoren werden nicht im DNS veröffentlicht. Die Stimmgewalt folgt dem gebondeten Stake: Ein neuer Validator mit dem minimalen Self-Bond startet mit einem kleinen Anteil an der Stimmgewalt und wächst, sobald Delegationen eintreffen.
+Am 27. Oktober 2026 hat das Netzwerk 8 aktive Validatoren. Die öffentlichen Endpunkte (`rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`) werden von dedizierten Nicht-Validator-Nodes hinter einem Edge-Netzwerk bedient, nie von Validatoren, und die IP-Adressen der Validatoren werden nicht im DNS veröffentlicht. Die Stimmgewalt folgt dem gebondeten Stake: Ein neuer Validator mit dem minimalen Self-Bond startet mit einem kleinen Anteil an der Stimmgewalt und wächst, sobald Delegationen eintreffen.
 
 ---
 
@@ -153,6 +153,8 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
+**Blocksignaturen.** Mainnet-Validatoren signieren nur mit Ed25519. Im Testnet muss ein Validator ab Block 11.572.700 (9. Dezember 2026) neben Ed25519 auch mit ML-DSA-65 signieren.
+
 Die Gebührenuntergrenze des Netzwerks beträgt **0,1 uqor pro Gas-Einheit**, ein Gaslimit von 600.000 erfordert also mindestens 60.000 uqor.
 
 | Feld in `validator.json`       | Beschreibung                                        |
@@ -179,7 +181,7 @@ qorechaind query staking validator $(qorechaind keys show mykey --bech val -a)
 Die folgende Pool-Klassifizierung ist das Design von `x/qca`. Ihre Parameter liegen on-chain (`qorechaind query qca config`), aber Blockvorschläger werden noch nicht nach Pool ausgewählt, und die Pools verändern Belohnungen oder Slashing noch nicht.
 :::
 
-Das Modul `x/qca` (Quantum Consensus Allocation) von QoreChain definiert ein **dreistufiges Pool-Klassifizierungssystem**. Alle **1.000 Blöcke** (etwa 52 Minuten bei den 3,1-s-Blöcken des Mainnets) sollen Validatoren anhand ihrer Reputation und ihres Stakes in einen von drei Pools neu eingeteilt werden:
+Das Modul `x/qca` (Quantum Consensus Allocation) von QoreChain definiert ein **dreistufiges Pool-Klassifizierungssystem**. Alle **1.000 Blöcke** (etwa 80 Minuten bei den 4,8-s-Blöcken des Mainnets) sollen Validatoren anhand ihrer Reputation und ihres Stakes in einen von drei Pools neu eingeteilt werden:
 
 | Pool                                 | Kriterien                                          | Block-Zuteilung |
 | ------------------------------------ | ------------------------------------------------- | ---------------- |
@@ -253,7 +255,7 @@ qorechaind query slashing params
 
 | Parameter | Wert |
 | --- | --- |
-| Fenster für signierte Blöcke | 10.000 Blöcke (etwa 8,7 Stunden im Mainnet bei 3,1 s pro Block; im Testnet kürzer) |
+| Fenster für signierte Blöcke | 10.000 Blöcke (etwa 13 Stunden im Mainnet bei 4,8 s pro Block; im Testnet kürzer) |
 | Mindestanteil signierter Blöcke pro Fenster | 5 % (`min_signed_per_window` = 0,05): Ein Validator wird gejailt, wenn er **weniger als 5 %** der letzten 10.000 Blöcke signiert, das heißt, wenn er mehr als 95 % verpasst |
 | Downtime-Jail-Dauer | 600 Sekunden (10 Minuten) |
 | Downtime-Slash-Anteil | 1 % des Stakes |
@@ -285,7 +287,7 @@ penalty = base_rate * escalation^effective_count * severity
 
 2. **Die Strafe eskaliert exponentiell.** Die Strafe eskaliert anhand des effektiven Zählers gemäß der obigen Formel, sodass Wiederholungstäter deutlich höhere Strafen erhalten.
 
-3. **Der effektive Zähler verfällt mit der Zeit.** Der effektive Zähler verfällt mit einer Halbwertszeit von 100.000 Blöcken (etwa 3,6 Tage bei den 3,1-s-Blöcken des Mainnets), sodass sich Validatoren nach einer Phase guten Verhaltens erholen können.
+3. **Der effektive Zähler verfällt mit der Zeit.** Der effektive Zähler verfällt mit einer Halbwertszeit von 100.000 Blöcken (etwa 5,5 Tage bei den 4,8-s-Blöcken des Mainnets), sodass sich Validatoren nach einer Phase guten Verhaltens erholen können.
 
 4. **Einzelereignisse vs. wiederholte Verstöße.** Ein einzelnes versehentliches Downtime-Ereignis führt zu einer geringen Strafe, während wiederholte Verstöße exponentiell steigende Konsequenzen auslösen.
 
@@ -308,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` hängt einen **Besitznachweis (Proof of Possession)** an: Der Schlüssel signiert `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`, und die Chain verifiziert dies, sodass niemand einen Public Key registrieren kann, dessen privaten Teil er nicht besitzt. In v3.2.3 ist es optional und wird empfohlen. Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) meldet der Kontodatensatz außerdem, ob ein Nachweis verifiziert wurde (`possession_proven`, in `GET /qorechain/pqc/v1/account/{address}`).
+`--pqc-key mypqc` hängt einen **Besitznachweis (Proof of Possession)** an: Der Schlüssel signiert `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`, und die Chain verifiziert dies, sodass niemand einen Public Key registrieren kann, dessen privaten Teil er nicht besitzt. Im Mainnet ist er optional und wird empfohlen. Das Testnet verlangt ihn für eine erstmalige Registrierung und lehnt eine ohne ihn ab (`pqc`-Code 231, keine Gebühr). Bereits registrierte Konten müssen nichts tun. Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) meldet der Kontodatensatz außerdem, ob ein Nachweis verifiziert wurde (`possession_proven`, in `GET /qorechain/pqc/v1/account/{address}`).
 
 :::note Was v3.2.3 an der Schlüsselregistrierung geändert hat
 * Ein Konto **ohne** registrierten Schlüssel kann nur die Registrierung selbst senden: Jede andere Transaktion mit einer hybriden Signaturerweiterung wird abgelehnt. Registrieren Sie zuerst und signieren Sie dann alles Weitere mit `tx pqc cosign`.
@@ -323,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | 2592-Byte-ML-DSA-87-Public-Key in Hex-Kodierung    |
 | `hybrid`       | Schlüsseltyp (hybrid = sowohl klassisch als auch PQC) |
 
-(`qorechaind tx pqc register-key <pubkey-hex> hybrid` ist die äquivalente Legacy-Form für Dilithium-5.)
+(`qorechaind tx pqc register-key` ist der Legacy-Befehl. Er kann keinen Besitznachweis transportieren, daher lehnt das Testnet ihn für eine erstmalige Registrierung ab.)
 
 :::caution `--gas` explizit setzen
 Der ML-DSA-87-Public-Key ist 2.592 Byte groß, und das Schreiben auf die Chain kann das Standard-Gaslimit von 200.000 überschreiten (Registrierungen im Mainnet haben 220.000 bis 350.000 Gas verbraucht). Ohne `--gas 600000` (oder höher) kann die Transaktion mit einem kryptischen `out of gas`-Fehler fehlschlagen. Die Gebühr muss mindestens dem Gaslimit mal 0,1 uqor entsprechen, `--gas 600000` erfordert also `--fees 60000uqor` oder mehr.
@@ -354,7 +356,8 @@ Aktivieren Sie den Endpunkt mit `prometheus = true` im Abschnitt `[instrumentati
 ### Reputationsparameter abfragen
 
 ```bash
-# Formula weights only (there is no per-validator score query)
+# Formula weights only. The CLI has no per-validator score query;
+# use GET /qorechain/reputation/v1/validator/{address}
 qorechaind query reputation params
 ```
 
@@ -438,7 +441,7 @@ Die Gebührenuntergrenze des Netzwerks beträgt 0,1 uqor pro Gas-Einheit. Ein Op
 ## Verbundene Netzwerke validieren {#connected-networks}
 
 :::caution Noch kein verbundenes Netzwerk ist aktiv
-Das Bridge-Modul ist auf Mainnet und Testnet bereitgestellt, aber **keine Bridge-Route ist aktiv**: Alle 37 Chain-Konfigurationen haben den Status `pending`, es sind keine Bridge-Validatoren registriert, es wurde noch nie eine Bridge-Operation erzeugt, und im Mainnet ist kein IBC-Channel geöffnet (das Testnet hat einen Transfer-Channel, der keine Bridge-Route ist). Das Framework unten beschreibt das Design; heute gibt es in einem verbundenen Netzwerk nichts zu validieren.
+Das Bridge-Modul ist auf Mainnet und Testnet bereitgestellt, aber **keine Bridge-Route ist aktiv**: Alle 37 Chain-Konfigurationen haben den Status `pending`, das Mainnet hat keine Bridge-Validatoren (im Testnet sind drei registriert), es wurde noch nie eine Bridge-Operation erzeugt, und im Mainnet ist kein IBC-Channel geöffnet (das Testnet hat zehn Transfer-Channels, die keine Bridge-Routen sind). Das Framework unten beschreibt das Design; heute gibt es in einem verbundenen Netzwerk nichts zu validieren.
 :::
 
 Das Design (seit Chain-Version **v3.1.80**) erlaubt es einem QoreChain-Validator, auch dabei zu helfen, die über die [Bridge](/architecture/bridge-architecture) verbundenen Netzwerke zu validieren. Es ist **lizenzgebunden und optional**:

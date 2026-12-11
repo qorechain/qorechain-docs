@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain은 `x/multilayer` 모듈을 통해 **4계층 계층형 체인 아키텍처**를 구현합니다. 메인 체인은 정산 및 신뢰 루트 역할을 하며, 하위 레이어(사이드체인, 페이체인, 롤업)는 서로 다른 성능 및 보안 트레이드오프를 가지고 특화된 워크로드를 처리합니다.
 
 :::caution 초기 단계 기능
-이 모듈은 메인넷(체인 버전 2026년 11월 26일부터 **v3.2.9**)과 테스트넷(2026년 11월 24일부터 **v3.2.10**, 그 전에는 11월 20일부터 v3.2.9)에 배포되어 있지만, **두 네트워크 모두에 아직 레이어와 앵커가 존재하지 않습니다**(2026년 10월 30일에 두 네트워크 모두에서, 그리고 v3.2.6이던 2026년 11월 4일에 메인넷에서 다시 확인: `GET /qorechain/multilayer/v1/layers`가 빈 목록을 반환합니다). 아래 내용은 구현된 모듈을 설명하며, 매개변수는 실제 운영 값입니다. 메인넷에서는 `MsgUpdateLayerStatus` 메시지가 현재 서킷 브레이커에 의해 꺼져 있으며([체인 매개변수](/appendix/chain-parameters#circuit-breaker) 참조), 테스트넷에서는 꺼져 있지 않습니다.
+이 모듈은 메인넷(체인 버전 2026년 12월 9일부터 **v3.2.10**)과 테스트넷(2026년 12월 8일부터 **v3.3.0**)에 배포되어 있지만, **메인넷에는 레이어와 앵커가 존재하지 않습니다**(2026년 12월 11일 확인: `GET /qorechain/multilayer/v1/layers`가 메인넷에서 빈 목록을 반환합니다). 테스트넷에는 레이어와 앵커가 있으며, 현재 목록은 같은 경로로 조회하세요. 아래 내용은 구현된 모듈을 설명하며, 매개변수는 실제 운영 값입니다. 메인넷에서는 `MsgUpdateLayerStatus` 메시지가 현재 서킷 브레이커에 의해 꺼져 있으며([체인 매개변수](/appendix/chain-parameters#circuit-breaker) 참조), 테스트넷에서는 꺼져 있지 않습니다.
 :::
 
 ---
@@ -21,7 +21,7 @@ QoreChain은 `x/multilayer` 모듈을 통해 **4계층 계층형 체인 아키�
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ flowchart TD
 | 속성       | 값                                                                             |
 | ---------- | ------------------------------------------------------------------------------ |
 | 합의       | QoreChain 합의 (현재 연결된 내용은 [합의 메커니즘](/architecture/consensus-mechanism) 참조) |
-| 보안       | Dilithium-5 서명으로 PQC 보안 적용                                             |
+| 보안       | 포스트 양자 계정 서명(Dilithium-5). 메인넷 검증자는 Ed25519로 블록에 서명 |
 | 역할       | 정산 레이어, 상태 앵커 저장, QCAI 라우팅 엔진, 신뢰 루트                       |
-| 블록 시간  | 네트워크에 따라 다름: 메인넷 약 3.1초, 테스트넷 약 1.3초 (2026년 10월 27일 측정) |
+| 블록 시간  | 네트워크에 따라 다름: 메인넷 약 4.8초, 테스트넷 약 1.5초 (2026년 12월 11일 측정) |
 
 모든 하위 레이어는 계층적 커밋먼트 스킴(HCS)을 통해 주기적으로 자신의 상태 루트를 메인 체인에 앵커링합니다.
 
@@ -98,7 +98,7 @@ flowchart TD
 | 매개변수               | 값                                          |
 | ---------------------- | ------------------------------------------- |
 | 정산 모드              | 4 (optimistic, zk, based, sovereign)        |
-| 최대 등록 롤업 수      | 100 (`max_rollups`). 다만 동시에 존재할 수 있는 사이드체인 유형 레이어는 10개(`max_sidechains`)뿐이므로, 앵커링 가능한 레이어를 가질 수 있는 롤업은 최대 10개입니다 |
+| 최대 등록 롤업 수      | 100 (`max_rollups`; 테스트넷 200). 사이드체인 유형 레이어는 `max_sidechains`(메인넷 10, 테스트넷 64)로 제한되며, 이는 앵커링 가능한 레이어를 가질 수 있는 롤업 수도 제한합니다 |
 | 최소 생성자 스테이크   | 롤업에 10,000 QOR, 그리고 레이어 등록 스테이크 1,000 QOR(`min_sidechain_stake`) |
 | 레이어 유형            | RDK를 통해 등록된 롤업은 `sidechain` 레이어 유형을 사용합니다(`rollup` 레이어 유형은 정의되어 있지만 `x/rdk`에서는 아직 사용되지 않습니다) |
 | 대상 도메인            | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ v3.2.2부터 **새** 레이어 ID(그리고 레이어와 공유되는 롤업 ID)
 
 * **v3.2.2 미만: v1** (`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`, 길이 접두사와 체인 ID가 없으므로 v1 서명은 모든 체인에서 유효합니다). 체인은 v3.2.2 높이부터 v1 앵커를 수락하지 않습니다.
 
-메시지는 릴리스 간에 변경될 수 있으므로, 클라이언트는 형식을 하드코딩하는 대신 적용된 플랜의 높이(`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"`은 적용되지 않았다는 뜻)로 형식을 선택해야 합니다. RDK 배치의 매핑은 다음과 같습니다. `layer_id` = 롤업의 레이어 ID, `layer_height` = 배치 인덱스, `state_root` = 배치 상태 루트, `transaction_count` = 배치의 트랜잭션 수, 그리고 비어 있는 `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>`는 이 바이트를 오프라인으로 출력합니다. 서명은 등록된 생성자 키가 해당 바이트에 서명했음을 증명할 뿐이며, 앵커가 실제로 존재하는지는 체인에 물어야 할 문제이므로 검증자는 신뢰하는 노드에서 앵커를 읽어야 합니다. 현재 두 네트워크 어디에도 레이어나 앵커가 존재하지 않습니다. 이것은 Rollup Development Kit의 [정산 영수증](/rollups/settlement-receipts) 뒤에 있는 온체인 프리미티브입니다.
+메시지는 릴리스 간에 변경될 수 있으므로, 클라이언트는 형식을 하드코딩하는 대신 적용된 플랜의 높이(`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"`은 적용되지 않았다는 뜻)로 형식을 선택해야 합니다. RDK 배치의 매핑은 다음과 같습니다. `layer_id` = 롤업의 레이어 ID, `layer_height` = 배치 인덱스, `state_root` = 배치 상태 루트, `transaction_count` = 배치의 트랜잭션 수, 그리고 비어 있는 `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>`는 이 바이트를 오프라인으로 출력합니다. 서명은 등록된 생성자 키가 해당 바이트에 서명했음을 증명할 뿐이며, 앵커가 실제로 존재하는지는 체인에 물어야 할 문제이므로 검증자는 신뢰하는 노드에서 앵커를 읽어야 합니다. 메인넷에는 레이어나 앵커가 존재하지 않습니다(2026년 12월 11일 확인). 이것은 Rollup Development Kit의 [정산 영수증](/rollups/settlement-receipts) 뒤에 있는 온체인 프리미티브입니다.
 
 ---
 
@@ -263,7 +263,7 @@ Proposed --> Active --> Suspended --> Decommissioned
 
 | 매개변수                       | 타입   | 기본값          | 설명                                                    |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | 최대 활성 사이드체인 수                                 |
+| `max_sidechains`               | uint64 | `10` (메인넷), `64` (테스트넷) | 최대 활성 사이드체인 수                                 |
 | `max_paychains`                | uint64 | `50`            | 최대 활성 페이체인 수                                   |
 | `min_anchor_interval`          | uint64 | `100`           | 상태 앵커 간 최소 블록 수                               |
 | `max_anchor_interval`          | uint64 | `1,000`         | 상태 앵커 간 최대 블록 수(강제 앵커)                    |
@@ -274,4 +274,4 @@ Proposed --> Active --> Suspended --> Decommissioned
 | `routing_confidence_threshold` | string | `0.6`           | QCAI 라우팅 결정을 위한 최소 신뢰도                     |
 | `cross_layer_fee_bundling`     | bool   | `true`          | 전역 크로스 레이어 수수료 번들링 활성화                 |
 
-이 값들은 2026년 10월 23일 메인넷과 테스트넷에서 `qorechaind query multilayer params`(REST: `/qorechain/multilayer/v1/params`)가 반환한 값입니다. v3.2.2부터 이 모듈의 `MsgUpdateParams`를 라우팅할 수 있으므로 거버넌스 제안으로 이 값들을 변경할 수 있습니다.
+이 값들은 2026년 10월 23일 메인넷과 테스트넷에서 `qorechaind query multilayer params`(REST: `/qorechain/multilayer/v1/params`)가 반환한 값입니다. 2026년 12월 11일 확인 기준으로 테스트넷의 `max_sidechains`는 64입니다. v3.2.2부터 이 모듈의 `MsgUpdateParams`를 라우팅할 수 있으므로 거버넌스 제안으로 이 값들을 변경할 수 있습니다.

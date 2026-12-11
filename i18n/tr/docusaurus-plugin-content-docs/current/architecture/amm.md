@@ -21,7 +21,7 @@ Aşağıdaki komutlar `qorechaind` kullanır. Ortamınız için olağan işlem b
 :::
 
 :::caution Ana ağda henüz hiç havuz yok
-AMM modülü ana ağda ve test ağında canlıdır (ana ağ 26 Kasım 2026'dan beri v3.2.9'da; test ağı 24 Kasım 2026'dan beri v3.2.10'da, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından). **Ana ağda henüz hiçbir havuz oluşturulmamıştır** (30 Ekim 2026'da ve tekrar 4 Kasım 2026'da kontrol edildi: `GET /qorechain/amm/v1/pools` orada boş bir liste döndürür). Test ağında bir havuz vardır (kimlik 1, `uqor` karşısında bir Fest test tokenı; yalnızca test ağı, değeri yoktur). Aşağıdaki örneklerdeki birimler (`uusdc`, `uusdt`) açıklayıcıdır: bugün ağlarda böyle varlıklar bulunmaz. Bir havuz oluşana kadar her takas veya likidite ekleme komutu, havuz bulunamadı hatasıyla başarısız olur.
+AMM modülü ana ağda ve test ağında canlıdır (ana ağ 9 Aralık 2026'dan beri v3.2.10'da; test ağı 8 Aralık 2026'dan beri v3.3.0'da). **Ana ağda henüz hiçbir havuz oluşturulmamıştır** (30 Ekim 2026'da ve tekrar 4 Kasım 2026'da kontrol edildi: `GET /qorechain/amm/v1/pools` orada boş bir liste döndürür). Ana ağda 11 Aralık 2026'da hâlâ hiç havuz yoktu. Test ağında, Fest test tokenlarına karşı havuzlar da dahil olmak üzere havuzlar vardır (yalnızca test ağı, değeri yoktur); güncel liste için `GET /qorechain/amm/v1/pools` sorgusunu kullanın. Aşağıdaki örneklerdeki birimler (`uusdc`, `uusdt`) açıklayıcıdır: bugün ağlarda böyle varlıklar bulunmaz. Bir havuz oluşana kadar her takas veya likidite ekleme komutu, havuz bulunamadı hatasıyla başarısız olur.
 :::
 
 ## Modül parametreleri {#parameters}
@@ -171,7 +171,7 @@ Var olmayan bir havuza karşı yapılan teklif, havuz bulunamadı hatasıyla yan
 
 ### Test ağı Fest tokenleri {#fest-tokens}
 
-Test ağı yönetişimi üç test ERC-20 sözleşmesini, **fUSD** (6 ondalık), **fETH** (18) ve **fBTC** (8), bank coin'leri olarak var olmaları için büyük/küçük harfe duyarlı `erc20:<EIP-55 contract address>` birimleriyle kaydetti ([Faucet](/dashboard/faucet#fest-tokens) sayfasında listelenir). Sahipler bank coin'ini `MsgConvertERC20` ile elde eder (gönderen bir `qor1...` bech32 adresi olmalıdır) ve olağan `create-pool` komutu ile 100 QOR oluşturma ücretiyle `uqor` karşısında bir havuz oluşturabilir. Bunlar değeri olmayan, yalnızca test ağına özel test tokenleridir ve onlar için henüz bir havuz yoktur (27 Ekim 2026'da kontrol edildi). Ana ağda böyle tokenler yoktur.
+Test ağı yönetişimi üç test ERC-20 sözleşmesini, **fUSD** (6 ondalık), **fETH** (18) ve **fBTC** (8), bank coin'leri olarak var olmaları için büyük/küçük harfe duyarlı `erc20:<EIP-55 contract address>` birimleriyle kaydetti ([Faucet](/dashboard/faucet#fest-tokens) sayfasında listelenir). Sahipler bank coin'ini `MsgConvertERC20` ile elde eder (gönderen bir `qor1...` bech32 adresi olmalıdır) ve olağan `create-pool` komutu ile 100 QOR oluşturma ücretiyle `uqor` karşısında bir havuz oluşturabilir. Bunlar değeri olmayan, yalnızca test ağına özel test tokenleridir; test ağında onları kullanan havuzlar vardır (11 Aralık 2026'da kontrol edildi). Ana ağda böyle tokenler yoktur.
 
 ## Bir havuzu duraklatma ve sürdürme
 

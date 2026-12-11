@@ -11,7 +11,7 @@ Die **QoreChain Light Node** ist ein kleiner Client, der einem QoreChain-Netzwer
 
 Der Betrieb und die Synchronisierung eines Knotens braucht keine Lizenz. Die Teilnahme am Belohnungsanteil ist ein separater Schritt: Sie erfordert eine `lightnode_operator`-Lizenz, an gebondete Validatoren delegierten Stake und eine On-Chain-Registrierung (siehe [So erhalten Sie Zugang](#how-to-access)).
 
-Die Light Node hat eine **eigene Versionslinie**, getrennt vom Chain-Release. Stand 12. November 2026 führen die Release-Channels beider Netzwerke die Light Node **3.1.14** (das Mainnet läuft seit dem 26. November 2026 mit Chain `v3.2.9`, nach `v3.2.8` ab dem 18. November; das Testnet läuft seit dem 24. November 2026 mit `v3.2.10`, nach `v3.2.8` ab dem 12. November und `v3.2.9` ab dem 20. November; 3.1.14 funktioniert im Testnet auf `v3.2.8`, wo der Heartbeat den Code 0 zurückgibt, und wurde im Mainnet nicht erneut geprüft). Behandeln Sie die beiden Nummern als voneinander unabhängig.
+Die Light Node hat eine **eigene Versionslinie**, getrennt vom Chain-Release. Stand 12. November 2026 führen die Release-Channels beider Netzwerke die Light Node **3.1.14** (das Mainnet läuft seit dem 9. Dezember 2026 mit Chain `v3.2.10` und das Testnet seit dem 8. Dezember 2026 mit `v3.3.0`; 3.1.14 funktionierte im Testnet auf `v3.2.8`, wo der Heartbeat den Code 0 zurückgab, und wurde weder auf späteren Releases noch im Mainnet erneut geprüft). Behandeln Sie die beiden Nummern als voneinander unabhängig.
 
 ## Innovationen {#innovations}
 
@@ -74,7 +74,7 @@ Der Chain-RPC für `onboard` ist `https://rpc.qore.host` (Mainnet) oder `https:/
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Chain | `qorechain-vladi` (Chain `v3.2.9`) | `qorechain-diana` (Chain `v3.2.10`) |
+| Chain | `qorechain-vladi` (Chain `v3.2.10`) | `qorechain-diana` (Chain `v3.3.0`) |
 | RPC für den Knoten | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST für Abfragen | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Light-Node-Release | 3.1.14 | 3.1.14 |
@@ -85,7 +85,7 @@ Der Chain-RPC für `onboard` ist `https://rpc.qore.host` (Mainnet) oder `https:/
 - Ein Konto, dessen Wiederherstellungswörter Sie besitzen (Ihre eigenen Wörter, Keplr oder ein `qorechaind`-Schlüssel), vorzugsweise ausschließlich für den Knoten bestimmt. Eine verwahrende Dashboard-Wallet kann keinen Knoten betreiben, sofern Sie nicht ihren Seed exportieren.
 - Eine aktive `lightnode_operator`-Lizenz auf dieser Adresse (siehe unten).
 - Mindestens **1.000 QOR**, die von dieser Adresse an **gebondete** Validatoren delegiert sind, als Summe gezählt.
-- QOR im Konto für die Registrierungsgebühr von **1 QOR** und die Transaktionsgebühren. Ein Heartbeat kostet 0.25 uqor pro Gas. Ab 3.1.13 setzt der Node das Gaslimit jedes Heartbeats auf den Verbrauch des vorherigen Heartbeats plus 25 %, ein Heartbeat kostet also etwa 0,054 QOR (gemessen im Testnet: Limit 216.000, verbraucht 165.774, Gebühr 54.000 uqor). Ein Heartbeat ist alle 1.000 Blöcke fällig, im Mainnet etwa 25 bis 27 pro Tag, die Gebühren betragen also etwa 1,4 QOR pro Tag, grob 40 QOR im Monat. Versionen bis 3.1.12 nutzen die volle Obergrenze von 300.000 Gas und zahlen 0,075 QOR pro Heartbeat, etwa 1,9 bis 2 QOR pro Tag. Der Node warnt in seinem Log, wenn das frei verfügbare Guthaben des Kontos weniger als 3 Tage an Heartbeats deckt. Halte dafür zusätzlich zum Stake von 1.000 QOR frei verfügbares QOR auf dem Operator-Konto: Ein Node, dem das QOR ausgeht, sendet keine Heartbeats mehr, wird inaktiv und verliert Uptime.
+- QOR im Konto für die Registrierungsgebühr von **1 QOR** und die Transaktionsgebühren. Ein Heartbeat kostet 0.25 uqor pro Gas. Ab 3.1.13 setzt der Node das Gaslimit jedes Heartbeats auf den Verbrauch des vorherigen Heartbeats plus 25 %, ein Heartbeat kostet also etwa 0,054 QOR (gemessen im Testnet: Limit 216.000, verbraucht 165.774, Gebühr 54.000 uqor). Ein Heartbeat ist alle 1.000 Blöcke fällig, im Mainnet etwa 18 pro Tag (Blockzeit etwa 4,8 s, gemessen am 11. Dezember 2026), die Gebühren betragen also etwa 1 QOR pro Tag, grob 30 QOR im Monat. Versionen bis 3.1.12 nutzen die volle Obergrenze von 300.000 Gas und zahlen 0,075 QOR pro Heartbeat, etwa 1,35 QOR pro Tag. Der Node warnt in seinem Log, wenn das frei verfügbare Guthaben des Kontos weniger als 3 Tage an Heartbeats deckt. Halte dafür zusätzlich zum Stake von 1.000 QOR frei verfügbares QOR auf dem Operator-Konto: Ein Node, dem das QOR ausgeht, sendet keine Heartbeats mehr, wird inaktiv und verliert Uptime.
 - Ein Computer, der eingeschaltet bleibt: Der Knoten muss alle 1.000 Blöcke einen Heartbeat senden und mindestens 80 % Uptime halten, um bezahlt zu werden.
 
 **Eine Lizenz erhalten.** Öffnen Sie im Dashboard **Nodes & Validators** (der Sidebar-Eintrag, der früher **Tools** hieß; die Seite liegt weiterhin unter `/tools`), wählen Sie den Tab **Light Node** und wählen Sie im Header das Netzwerk. Das Dashboard erfordert eine Anmeldung.
@@ -98,7 +98,7 @@ Sie können eine Lizenz auch direkt prüfen: `GET /qorechain/license/v1/check/<a
 ### Status des Belohnungsprogramms {#reward-program-status}
 
 :::note Die Registrierung ist offen
-Die Registrierung ist im Mainnet (`qorechain-vladi`, Chain v3.2.9) und im Testnet (`qorechain-diana`, Chain v3.2.10) offen. Am 4. November 2026 waren im Mainnet sieben `lightnode_operator`-Lizenzen vergeben, im Mainnet war eine Light Node registriert und im Testnet zwei (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` und `2`). Die Belohnungsabrechnung ist seit dem Upgrade auf v3.2.0 auf beiden Netzwerken live. Die Uptime wird **ab dem Block gezählt, in dem Ihr Knoten registriert wird**, sodass ein vorheriger Betrieb keine Gutschrift bringt. Seit Chain v3.2.4 beginnt auch die Grenze pro Knoten mit der eigenen Registrierung des Knotens: Die erste Abrechnung nach der Registrierung schreibt nur gut, was seitdem angefallen ist.
+Die Registrierung ist im Mainnet (`qorechain-vladi`, Chain v3.2.10) und im Testnet (`qorechain-diana`, Chain v3.3.0) offen. Am 4. November 2026 waren im Mainnet sieben `lightnode_operator`-Lizenzen vergeben, im Mainnet war eine Light Node registriert und im Testnet zwei (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` und `2`). Am 11. Dezember 2026 waren auf jedem Netzwerk vier Light Nodes registriert. Die Belohnungsabrechnung ist seit dem Upgrade auf v3.2.0 auf beiden Netzwerken live. Die Uptime wird **ab dem Block gezählt, in dem Ihr Knoten registriert wird**, sodass ein vorheriger Betrieb keine Gutschrift bringt. Seit Chain v3.2.4 beginnt auch die Grenze pro Knoten mit der eigenen Registrierung des Knotens: Die erste Abrechnung nach der Registrierung schreibt nur gut, was seitdem angefallen ist.
 
 Das Release-Manifest (`https://download.qore.host/<net>/lightnode/latest.json`) trägt das offizielle Signal im Feld `registration.open`. Für den aktuellen Stand fragen Sie `GET /qorechain/license/v1/holders/lightnode_operator` und `GET /qorechain/lightnode/v1/stats` auf `https://api.qore.host` (Mainnet) oder `https://api-testnet.qore.host` (Testnet) ab.
 :::

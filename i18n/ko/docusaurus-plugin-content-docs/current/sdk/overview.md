@@ -26,9 +26,9 @@ QoreChain은 하나의 체인 위에서 세 가지 일급(first-class) 스마트
 
 계정, 잔액, 토큰은 모든 런타임에서 공유되며, 체인은 크로스체인 상호운용성을
 위한 IBC 모듈을 포함합니다(메인넷에는 열려 있는 IBC 채널이 없고, 테스트넷에는 테스트 체인으로 향하는
-`transfer` 채널이 하나 열려 있습니다. 2026년 10월 27일 확인).
+`transfer` 채널이 10개 열려 있습니다. 2026년 12월 11일 확인).
 
-:::note 현재 라이브 네트워크에서 동작하는 것 (메인넷은 v3.2.9, 테스트넷은 v3.2.10 실행)
+:::note 현재 라이브 네트워크에서 동작하는 것 (메인넷은 v3.2.10, 테스트넷은 v3.3.0 실행)
 **동작함:** 모든 레인에서의 읽기, 하이브리드 서명된 Native 트랜잭션, 통합
 계정, [인가 윈도우](/sdk/guides/evm#evm-window) 안에서의 EVM 트랜잭션, 그리고
 SVM 읽기.
@@ -47,16 +47,16 @@ PQC 검증, PQC 키 상태, 합의 파라미터, 크로스 VM 브리지 `0x…09
 xQORE와 가스 추상화는 사용할 수 없습니다. 각 가이드는 해당되는 곳마다 이 주의 사항을
 반복합니다.
 
-게시된 SDK(0.14.0, 2026년 11월 12일)는 두 네트워크가 검증하는 형태(체인 상태로부터
+게시된 SDK(0.15.0, Go와 Java는 0.15.1)는 두 네트워크가 검증하는 형태(체인 상태로부터
 결정되는 v2 하이브리드 sign-bytes)로 서명하며, 서명 형식, 주소, 소수 자릿수,
 메모, 수수료는 v3.2.3, v3.2.4, v3.2.5, v3.2.6에서 바뀌지 않았습니다(메인넷은 2026년 11월 12일부터 v3.2.7을 실행했고,
-높이 4,164,600, 거버넌스 제안 16이며, 11월 4일의 v3.2.6 이후, 2026년 11월 18일부터 v3.2.8을 실행했고(높이 4,273,000, 거버넌스 제안 17), 2026년 11월 26일부터 v3.2.9를 실행 중입니다(높이 4,420,000, 거버넌스 제안 18). 테스트넷은 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를 적용했고 2026년 11월 24일부터 v3.2.10을 실행 중입니다. SDK 0.14.0에는 v3.2.8 추가 항목을 위한 빌더가 있으며, 새 v3.2.8 규칙은 두 네트워크 모두에 적용됩니다. v3.2.7 메시지는 2026년 11월 12일부터 메인넷에 있습니다). 이후의 포스트 양자
+높이 4,164,600, 거버넌스 제안 16이며, 11월 4일의 v3.2.6 이후, 2026년 11월 18일부터 v3.2.8을 실행했고(높이 4,273,000, 거버넌스 제안 17), 2026년 11월 26일부터 v3.2.9를 실행했고(높이 4,420,000, 거버넌스 제안 18), 2026년 12월 9일부터 v3.2.10을 실행 중입니다(높이 4,653,500, 거버넌스 제안 21). 테스트넷은 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를, 11월 24일에 v3.2.10을 적용했고 2026년 12월 8일(높이 11,529,500, 긴급 테스트넷 제안 73)부터 v3.3.0을 실행 중입니다. SDK 0.14.0에는 v3.2.8 추가 항목을 위한 빌더가 있으며, 새 v3.2.8 규칙은 두 네트워크 모두에 적용됩니다. v3.2.7 메시지는 2026년 11월 12일부터 메인넷에 있습니다). 이후의 포스트 양자
 규칙에 대한 클라이언트 측 지원(키 등록 시 소유 증명, 범위가 제한된 EVM 윈도우,
 EIP-7702 동의 메시지)과 v3.2.4에 대한 지원(스테이킹 티어, 인증자 논스, 프로토콜
 기능 스위치)과 v3.2.5에 대한 지원(하이브리드 트랜잭션의 정확한 가스,
 ML-KEM 키 레지스트리)을 포함하며, 0.9.0 이전 버전은 첫 번째 그룹을 포함하지 않습니다.
 [0.9.0 이전 버전](/sdk/install#before-090),
-[0.12.0에서 추가된 것](/sdk/install#whats-new-0120) [0.13.0의 변경 사항](/sdk/install#whats-new-0130) 그리고 [0.14.0의 변경 사항](/sdk/install#whats-new-0140)을 참고하세요.
+[0.12.0에서 추가된 것](/sdk/install#whats-new-0120) [0.13.0의 변경 사항](/sdk/install#whats-new-0130), [0.14.0의 변경 사항](/sdk/install#whats-new-0140), 그리고 [0.15.0과 0.15.1의 변경 사항](/sdk/install#whats-new-0150)을 참고하세요.
 
 지갑 및 백엔드 서명: [QoreSign](/qoresign/overview)을 참고하세요.
 :::
@@ -123,15 +123,15 @@ SDK는 원하는 언어로 개발할 수 있도록 패키지 제품군으로 배
 
 | 패키지 | 언어 | 설치 | 상태 |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 게시됨 (npm, v0.14.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | 게시됨 (PyPI, v0.14.0) |
-| `qorechain-sdk` (Go 모듈) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 게시됨 (Go 프록시, 태그 `packages/go/v0.14.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | 게시됨 (crates.io, v0.14.0) |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.14.0` | Published (Maven Central, v0.14.0; JDK 17 이상) |
-| `@qorechain/evm` | TypeScript (EVM 어댑터) | `npm i @qorechain/evm viem` | 게시됨 (npm, v0.14.0) |
-| `@qorechain/svm` | TypeScript (SVM 어댑터) | `npm i @qorechain/svm @solana/web3.js` | 게시됨 (npm, v0.14.0) |
-| `@qorechain/react` | TypeScript (React 키트) | `npm i @qorechain/react` | 게시됨 (npm, v0.14.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 게시됨 (npm, v0.14.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 게시됨 (npm, v0.15.0) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | 게시됨 (PyPI, v0.15.0) |
+| `qorechain-sdk` (Go 모듈) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 게시됨 (Go 프록시, 태그 `packages/go/v0.15.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | 게시됨 (crates.io, v0.15.0) |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | Published (Maven Central, v0.15.1; JDK 17 이상) |
+| `@qorechain/evm` | TypeScript (EVM 어댑터) | `npm i @qorechain/evm viem` | 게시됨 (npm, v0.15.0) |
+| `@qorechain/svm` | TypeScript (SVM 어댑터) | `npm i @qorechain/svm @solana/web3.js` | 게시됨 (npm, v0.15.0) |
+| `@qorechain/react` | TypeScript (React 키트) | `npm i @qorechain/react` | 게시됨 (npm, v0.15.0) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 게시됨 (npm, v0.15.0) |
 
 > Python 배포판은 `qorechain-sdk`라는 이름으로 설치되지만 **`qorsdk`로
 > import**합니다. 모든 클라이언트는 각 레지스트리에 게시되어 있습니다 —
@@ -145,16 +145,16 @@ Python, Go, Rust, Java 클라이언트는 TypeScript와 **완전한 네이티브
 트랜잭션 라이프사이클(자동 가스, 오류 디코딩, 트랜잭션 추적, 블록/트랜잭션
 검색), 하이브리드 포스트 양자 트랜잭션, 그리고 WebSocket 구독까지
 지원합니다. 이 모든 클라이언트는 **게시**되어 있습니다: TypeScript는
-npm(`@qorechain/sdk` 0.14.0), Python은 PyPI(`qorechain-sdk` 0.14.0, import
-`qorsdk`), Go는 모듈 프록시(태그 `packages/go/v0.14.0`), Rust는
-crates.io(`qorechain-sdk` 0.14.0), Java는 Maven
-Central(`io.github.qorechain:qorechain-sdk` 0.14.0)에 게시되어 있습니다.
-EVM/SVM 실행 어댑터(`@qorechain/evm`, `@qorechain/svm`, 둘 다 0.14.0),
-`@qorechain/react` 키트(0.14.0), `create-qorechain-dapp` 스캐폴딩 CLI(0.14.0, 0.13.1의 템플릿 수정도 포함)는
+npm(`@qorechain/sdk` 0.15.0), Python은 PyPI(`qorechain-sdk` 0.15.0, import
+`qorsdk`), Go는 모듈 프록시(태그 `packages/go/v0.15.1`), Rust는
+crates.io(`qorechain-sdk` 0.15.0), Java는 Maven
+Central(`io.github.qorechain:qorechain-sdk` 0.15.1)에 게시되어 있습니다.
+EVM/SVM 실행 어댑터(`@qorechain/evm`, `@qorechain/svm`, 둘 다 0.15.0),
+`@qorechain/react` 키트(0.15.0), `create-qorechain-dapp` 스캐폴딩 CLI(0.15.0)는
 TypeScript 전용이며 마찬가지로 npm에 게시되어 있습니다. 부속 패키지는
 [설치](/sdk/install#related-packages)를 참고하세요.
 
-## 0.6부터 0.14까지의 새로운 기능 {#whats-new-in-06-07-08-09-and-010}
+## 0.6부터 0.15까지의 새로운 기능 {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — 통합 eth-네이티브 계정 (체인 v3.1.83).** 하나의 `eth_secp256k1`
 키가 세 가지 주소 인코딩 모두로 표현되는 하나의 20바이트 아이덴티티이며,
@@ -250,6 +250,11 @@ npm 밖에는 0.11.0이 없었으며, 다른 언어는 0.10.0에서 0.12.0으로
 [0.13.0의 변경 사항](/sdk/install#whats-new-0130)을 참고하세요.
 
 **0.14.0, 체인 v3.2.8에 대한 클라이언트 지원.** 키 연결에는 소유 증명이 필요하고, 가치를 이동하는 키에는 지출 규칙이 필요하며(헬퍼가 둘을 쌍으로 구성합니다), 거버넌스 파라미터 업데이트에는 모든 필드가 필요하고, 실패한 인가 실행을 읽을 수 있으며, EVM 윈도우는 세 가지 목록을 더 받습니다. 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용됩니다. 테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터입니다. [0.14.0의 변경 사항](/sdk/install#whats-new-0140)을 참고하세요.
+
+**0.15.0과 0.15.1, 수정 및 강화.** sign-bytes 형태와 소유 증명은 먼저 프로토콜 기능
+스위치를 기준으로 선택하고, 표준(canonical) PQC 파생은 니모닉을 하나의 형태로 읽으며
+잘못된 니모닉을 거부하고, 크로스 VM 호출은 원본 VM을 올바르게 기본값으로 설정합니다.
+[0.15.0과 0.15.1의 변경 사항](/sdk/install#whats-new-0150)을 참고하세요.
 
 ## 다음 단계
 

@@ -113,7 +113,7 @@ node sign.mjs
 
 Utilisez votre propre compte de testnet (jamais une phrase mnémonique du mainnet
 dans des scripts). Le compte a besoin de QOR de testnet et d'une clé ML-DSA-87
-enregistrée ; les portefeuilles QoreChain l'enregistrent à la création du compte,
+enregistrée ; les portefeuilles QoreChain l'enregistrent avec la première transaction du compte,
 et
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)
 montre comment l'enregistrer avec QoreSign.

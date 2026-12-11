@@ -9,8 +9,8 @@ sidebar_position: 34
 
 Le kit de développement de chaîne est la partie du SDK QoreChain qui aide les équipes Solidity et de contrats intelligents à construire sur QoreChain avec les outils qu'elles utilisent déjà. Il ajoute des définitions de chaîne viem et des helpers de fenêtre d'autorisation EVM à `@qorechain/evm`, quatre modèles de projet à `create-qorechain-dapp` (Foundry, Hardhat 3, viem avec wagmi, et un jeton CosmWasm QoreChain Native), des démarrages rapides EVM pour cinq langages, et une référence sur les différences entre l'EVM de QoreChain et Ethereum. Il s'adresse aux équipes Solidity qui portent des contrats depuis Ethereum, aux développeurs front-end de dApps sur wagmi et RainbowKit, aux développeurs CosmWasm, et aux mainteneurs d'outils EVM qui veulent ajouter QoreChain.
 
-:::note Disponible : inclus dans le SDK 0.14.0
-Le kit est **disponible et installable** dans le SDK QoreChain **0.14.0** (npm, 12 novembre 2026) : `@qorechain/evm`, `@qorechain/sdk`, `@qorechain/react`, `@qorechain/svm` et `create-qorechain-dapp` (qui reprend aussi les correctifs de modèles de la 0.13.1) sont tous en 0.14.0, avec les SDK Python, Rust et Go également en 0.14.0 et Java aussi sur Maven Central. Son contenu a d'abord été publié en 0.11.0 sur npm uniquement (29 octobre 2026) puis était présent dans la 0.12.0 (30 octobre 2026) ; aucun autre registre n'a de 0.11.0. Les exécutions de test de cette page ont été faites avec la 0.12.0 le 4 novembre 2026 ; la 0.13.0 a changé l'assistant de compte par graine et la gestion de `PRIVATE_KEY` par les modèles (voir [Ce que change la 0.13.0](/sdk/install#whats-new-0130)), et la 0.14.0 ajoute la prise en charge côté client de la chaîne v3.2.8, y compris les nouveaux champs de périmètre de fenêtre (voir [Ce que change la 0.14.0](/sdk/install#whats-new-0140)).
+:::note Disponible : inclus dans le SDK 0.15.0
+Le kit est **disponible et installable** dans le SDK QoreChain **0.14.0** (npm, 12 novembre 2026) : `@qorechain/evm`, `@qorechain/sdk`, `@qorechain/react`, `@qorechain/svm` et `create-qorechain-dapp` (qui reprend aussi les correctifs de modèles de la 0.13.1) sont tous en 0.14.0, avec les SDK Python, Rust et Go également en 0.14.0 et Java aussi sur Maven Central. Son contenu a d'abord été publié en 0.11.0 sur npm uniquement (29 octobre 2026) puis était présent dans la 0.12.0 (30 octobre 2026) ; aucun autre registre n'a de 0.11.0. Les exécutions de test de cette page ont été faites avec la 0.12.0 le 4 novembre 2026 ; la 0.13.0 a changé l'assistant de compte par graine et la gestion de `PRIVATE_KEY` par les modèles (voir [Ce que change la 0.13.0](/sdk/install#whats-new-0130)), et la 0.14.0 ajoute la prise en charge côté client de la chaîne v3.2.8, y compris les nouveaux champs de périmètre de fenêtre (voir [Ce que change la 0.14.0](/sdk/install#whats-new-0140)). La version actuelle est la 0.15.0 (Python et Rust le 19 novembre 2026, npm le 9 décembre 2026), les SDK Go et Java étant en 0.15.1.
 :::
 
 Le kit cible le mainnet (`qorechain-vladi`, EVM chain ID 9801) et le testnet (`qorechain-diana`, EVM chain ID 9800).
@@ -20,14 +20,14 @@ Le kit cible le mainnet (`qorechain-vladi`, EVM chain ID 9801) et le testnet (`q
 | Élément | Paquet et version | Où |
 |---|---|---|
 | Lecture avec ethers v6, web3.py, go-ethereum, alloy ou web3j sur les endpoints publics | Aucun paquet QoreChain nécessaire | [Démarrage rapide 1](#quickstart-ethers) |
-| `createEvmClient`, helpers ERC-20, ERC-721 et ERC-1155, liaisons `precompiles`, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.14.0 | [Démarrage rapide 2](#quickstart-evm-080) |
-| Définitions de chaîne viem `qorechain` et `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.14.0 | [Démarrage rapide 3](#quickstart-viem) |
-| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, convertisseurs d'adresses, constantes de fenêtre, sous-chemin `@qorechain/evm/window` | `@qorechain/evm` 0.14.0 | [Démarrage rapide 4](#quickstart-window-helpers) |
-| Ouverture et lecture d'une fenêtre d'autorisation EVM avec signature, avec `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount` | `@qorechain/sdk` 0.14.0 | [Démarrage rapide 5](#quickstart-open-window) |
-| Les mêmes constructeurs de fenêtre en Python, Go, Rust et Java | Les SDK 0.14.0 | [API principale](#main-api) |
-| Helpers de consentement EIP-7702 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.14.0 | [API principale](#main-api) |
-| Sept modèles du générateur de projet : `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, et le helper `pnpm window` | `create-qorechain-dapp` 0.14.0 | [Modèles](#templates) |
-| `PqcStatusBadge` | `@qorechain/react` 0.14.0 | [API principale](#main-api) |
+| `createEvmClient`, helpers ERC-20, ERC-721 et ERC-1155, liaisons `precompiles`, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.15.0 | [Démarrage rapide 2](#quickstart-evm-080) |
+| Définitions de chaîne viem `qorechain` et `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.15.0 | [Démarrage rapide 3](#quickstart-viem) |
+| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, convertisseurs d'adresses, constantes de fenêtre, sous-chemin `@qorechain/evm/window` | `@qorechain/evm` 0.15.0 | [Démarrage rapide 4](#quickstart-window-helpers) |
+| Ouverture et lecture d'une fenêtre d'autorisation EVM avec signature, avec `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount` | `@qorechain/sdk` 0.15.0 | [Démarrage rapide 5](#quickstart-open-window) |
+| Les mêmes constructeurs de fenêtre en Python, Go, Rust et Java | Les SDK actuels | [API principale](#main-api) |
+| Helpers de consentement EIP-7702 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.15.0 | [API principale](#main-api) |
+| Sept modèles du générateur de projet : `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, et le helper `pnpm window` | `create-qorechain-dapp` 0.15.0 | [Modèles](#templates) |
+| `PqcStatusBadge` | `@qorechain/react` 0.15.0 | [API principale](#main-api) |
 
 ## Innovations {#innovations}
 
@@ -57,7 +57,7 @@ Déjà là avant le kit (0.8.0 et suivantes) : `createEvmClient`, `evmAccountFro
 
 ### Modèles {#templates}
 
-`create-qorechain-dapp` 0.14.0 a sept modèles : `evm-solidity`, `fullstack-web` et `rollup-app` (voir [Générateurs de projet et CLI](/developer-tools/scaffolders-and-cli)) et quatre qui appartiennent au kit :
+`create-qorechain-dapp` 0.15.0 a sept modèles : `evm-solidity`, `fullstack-web` et `rollup-app` (voir [Générateurs de projet et CLI](/developer-tools/scaffolders-and-cli)) et quatre qui appartiennent au kit :
 
 | Modèle | Ce que vous obtenez |
 |---|---|
@@ -66,11 +66,11 @@ Déjà là avant le kit (0.8.0 et suivantes) : `createEvmClient`, `evmAccountFro
 | `viem-wagmi` | Une dApp Vite, React, wagmi et RainbowKit avec le portefeuille QoreX (`@qorechain/qorex-rainbowkit`) et les définitions de chaîne de `@qorechain/evm`. Elle affiche le dernier bloc, le solde de QOR et la fenêtre EVM du compte. Il épingle viem `~2.53.1` et atteint REST par un proxy Vite `/lcd` (le REST public n'envoie aucun en-tête CORS), si bien que le code du navigateur appelle `/lcd/...` en développement (0.13.1). |
 | `cosmwasm` | Un jeton CW20 QoreChain Native (CosmWasm) basé sur `cw20-base` de cw-plus, une build optimisée dans Docker, un script de proposition de téléversement par gouvernance, et des scripts d'instanciation et de requête sur le testnet. |
 
-Les modèles épinglent `@qorechain/evm` et `@qorechain/sdk` à `^0.14.0` (les modèles de la 0.12.0 épinglaient `^0.12.0`, lu depuis un projet `foundry` généré le 4 novembre 2026).
+Les modèles épinglent `@qorechain/evm` et `@qorechain/sdk` à `^0.15.0` (les modèles de la 0.12.0 épinglaient `^0.12.0`, lu depuis un projet `foundry` généré le 4 novembre 2026).
 
 ### Guides dans le dépôt du SDK {#guides}
 
-Le dépôt (`docs/docs/guides/`, tag `v0.14.0`) contient `evm-quickstarts.md` (lectures pour viem, ethers v6, web3.py, go-ethereum, alloy et web3j, plus une section « Before you send »), `evm-differences.md` (« QoreChain EVM compared with Ethereum »), `evm.md` et `cosmwasm.md`. Le même contenu sur ce site : [guide EVM](/sdk/guides/evm), [Développement EVM](/developer-guide/evm-development) et [Développement QoreChain Native](/developer-guide/cosmwasm-development).
+Le dépôt (`docs/docs/guides/`, tag `v0.15.0`) contient `evm-quickstarts.md` (lectures pour viem, ethers v6, web3.py, go-ethereum, alloy et web3j, plus une section « Before you send »), `evm-differences.md` (« QoreChain EVM compared with Ethereum »), `evm.md` et `cosmwasm.md`. Le même contenu sur ce site : [guide EVM](/sdk/guides/evm), [Développement EVM](/developer-guide/evm-development) et [Développement QoreChain Native](/developer-guide/cosmwasm-development).
 
 Également dans le dépôt : des fichiers de contribution pour d'autres outils (définitions de chaîne viem, entrées de chaîne Sourcify et une extension Scaffold-ETH 2) sous `contrib/` et `templates/scaffold-eth-extension/`. Ce sont des fichiers préparés dans le dépôt, non fusionnés en amont.
 
@@ -79,9 +79,9 @@ Le dépôt (`docs/docs/guides/`, tag `v0.14.0`) contient `evm-quickstarts.md` (l
 1. **Une équipe Solidity qui porte depuis Ethereum.** Générez le modèle `foundry`, copiez-y les contrats, exécutez `forge test` en local, exécutez `pnpm window register` une fois et `pnpm window open` avant chaque lot de déploiements. Les [différences](#evm-differences) listent ce qu'il faut changer : pas de transactions blob, PREVRANDAO est une constante, pas de traçage `debug_*` sur les endpoints publics.
 2. **Un projet Hardhat 3 qui passe sur le testnet.** Générez le modèle `hardhat`, gardez vos modules Ignition et déployez avec `pnpm deploy:testnet` après avoir ouvert une fenêtre. Attendez environ 10 secondes après l'ouverture d'une fenêtre avant la première transaction (le README de Hardhat le précise).
 3. **Un front-end de dApp sur wagmi.** Importez `QORECHAIN_CHAINS` dans la configuration wagmi et RainbowKit, affichez la fenêtre de l'utilisateur avec `evmWindowStatus`, et expliquez un envoi refusé avec `classifyEvmWindowRejection`.
-4. **Un service backend dans un autre langage.** Un service Python, Go, Rust ou Java lit les soldes et appelle des contrats avec web3.py, go-ethereum, alloy ou web3j comme sur Ethereum, comme sur Ethereum. Pour envoyer, il construit `MsgOpenEVMWindow` avec le SDK QoreChain 0.12.0 de ce langage.
+4. **Un service backend dans un autre langage.** Un service Python, Go, Rust ou Java lit les soldes et appelle des contrats avec web3.py, go-ethereum, alloy ou web3j comme sur Ethereum. Pour envoyer, il construit `MsgOpenEVMWindow` avec le SDK QoreChain de ce langage.
 5. **Un développeur CosmWasm.** Générez le modèle `cosmwasm`, testez le CW20 avec `cargo test`, construisez le Wasm optimisé, soumettez une proposition de gouvernance pour stocker le code, et instanciez-le sur le testnet une fois la proposition adoptée.
-6. **Une intégration de portefeuille ou de conservation.** Une intégration qui détient des clés pour des utilisateurs doit savoir que la clé secp256k1 seule ne peut pas dépenser sur la voie EVM. Elle ouvre des fenêtres étroites (`nativeOnly` ou `allowedTargets`) signées avec la clé ML-DSA-87 du compte, avec `openEvmWindowMsg` de `@qorechain/sdk` 0.12.0.
+6. **Une intégration de portefeuille ou de conservation.** Une intégration qui détient des clés pour des utilisateurs doit savoir que la clé secp256k1 seule ne peut pas dépenser sur la voie EVM. Elle ouvre des fenêtres étroites (`nativeOnly` ou `allowedTargets`) signées avec la clé ML-DSA-87 du compte, avec `openEvmWindowMsg` de `@qorechain/sdk`.
 7. **Les mainteneurs d'outils EVM.** Les mainteneurs de viem, Sourcify ou Scaffold-ETH 2 peuvent lire les fichiers de contribution préparés pour ajouter les chain IDs 9800 et 9801.
 
 ## Comment ça fonctionne {#how-it-works}
@@ -103,6 +103,7 @@ Lu sur les endpoints publics le 27 octobre 2026 (guide du SDK `evm-differences.m
 - **Forks.** Jusqu'à London dès la genèse ; Shanghai, Cancun et Prague sont actifs ; Osaka n'est pas actif.
 - **PREVRANDAO (EIP-4399) est une constante** (`0xff...ff`) et le `mixHash` de l'en-tête est nul. Ne l'utilisez jamais comme source d'aléa.
 - **EIP-7702** est accepté avec une règle QoreChain : chaque autorité dont la délégation prendrait effet nécessite une clé PQC enregistrée et un consentement à usage unique enregistré avec `MsgAuthorizeEVMDelegation` (8 autorisations au plus par transaction, pas d'autorité en double). La fenêtre du sponsor ne compte pas comme consentement des autorités. `MsgClearEVMDelegation` supprime une délégation. Voir [Consentement EIP-7702](/sdk/guides/evm#evm-delegation-consent).
+- **Plafond de gas par transaction (lu le 11 décembre 2026).** 16,777,216 de gas sur le testnet et 30,000,000 sur le mainnet.
 - **Finalité.** Les blocs sont finaux dès leur validation : `latest`, `safe` et `finalized` renvoient le même bloc, sans réorganisation ni oncles.
 - **Frais (les deux réseaux, lus le 27 octobre 2026 puis à nouveau le 4 novembre 2026).** `eth_gasPrice` 112,5 gwei ; frais de base 100 gwei (le plancher de la chaîne de 0,1 uqor par gaz) ; `eth_maxPriorityFeePerGas` 12,5 gwei ; `gasLimit` d'en-tête 4 294 967 295. Les outils qui fixent le plafond de frais à environ deux fois les frais de base (Foundry le fait) engagent jusqu'à environ 200 gwei par gaz sur la fenêtre tout en payant environ 112,5 gwei.
 - **Espaces de noms JSON-RPC.** `eth`, `net`, `web3` et `txpool`. Toutes les méthodes `debug_*`, `personal_*`, `admin_*` et `miner_*` sont indisponibles (`-32601`), de même que `trace_*`, `eth_coinbase`, `eth_mining`, `eth_hashrate`, `eth_getWork`, `eth_submitWork`, `eth_blobBaseFee`, `eth_simulateV1`, `eth_callMany`, `eth_signTransaction`, `eth_pendingTransactions` et `eth_config`. Les outils qui ont besoin de traces ne fonctionnent pas avec les endpoints publics.
@@ -119,14 +120,14 @@ Tous les extraits qui lisent utilisent le testnet public (`qorechain-diana`, EVM
 
 | Langage ou outil | Installation | Plateforme minimale |
 |---|---|---|
-| TypeScript, lectures EVM, helpers ERC, définitions de chaîne viem, helpers de fenêtre | `npm install @qorechain/evm viem` (0.14.0) | Node.js 20 ou plus récent ; peer `viem ^2` |
-| TypeScript, signature du message de fenêtre | `npm install @qorechain/sdk` (0.14.0 contient `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`) | Node.js 20 ou plus récent |
-| React, badge d'état PQC | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.14.0) | Node.js 20 ou plus récent |
-| Générateur de projet, les sept modèles | `npx create-qorechain-dapp my-app --template <name>` (0.14.0) | Node.js 20 ou plus récent ; Foundry pour `foundry` ; Node.js 22 pour `hardhat` (Hardhat 3) ; Rust et Docker pour `cosmwasm` |
-| Python (lectures EVM) | `pip install "web3>=7,<8"` ; message de fenêtre depuis `pip install qorechain-sdk` (0.14.0) | Python 3.10 ou plus récent |
-| Go (lectures EVM) | `go get github.com/ethereum/go-ethereum@latest` ; message de fenêtre depuis `go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0` | Chaîne d'outils Go |
-| Rust (lectures EVM) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }` ; message de fenêtre depuis la crate `qorechain-sdk` 0.14.0 | Rust stable |
-| Java (lectures EVM) | `org.web3j:core:5.0.0` ; message de fenêtre depuis `io.github.qorechain:qorechain-sdk:0.14.0` | JDK 21 (le SDK Java de QoreChain est construit avec une chaîne d'outils JDK 21) |
+| TypeScript, lectures EVM, helpers ERC, définitions de chaîne viem, helpers de fenêtre | `npm install @qorechain/evm viem` (0.15.0) | Node.js 20 ou plus récent ; peer `viem ^2` |
+| TypeScript, signature du message de fenêtre | `npm install @qorechain/sdk` (0.15.0 contient `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`) | Node.js 20 ou plus récent |
+| React, badge d'état PQC | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.15.0) | Node.js 20 ou plus récent |
+| Générateur de projet, les sept modèles | `npx create-qorechain-dapp my-app --template <name>` (0.15.0) | Node.js 20 ou plus récent ; Foundry pour `foundry` ; Node.js 22 pour `hardhat` (Hardhat 3) ; Rust et Docker pour `cosmwasm` |
+| Python (lectures EVM) | `pip install "web3>=7,<8"` ; message de fenêtre depuis `pip install qorechain-sdk` (0.15.0) | Python 3.10 ou plus récent |
+| Go (lectures EVM) | `go get github.com/ethereum/go-ethereum@latest` ; message de fenêtre depuis `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1` | Chaîne d'outils Go |
+| Rust (lectures EVM) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }` ; message de fenêtre depuis la crate `qorechain-sdk` 0.15.0 | Rust stable |
+| Java (lectures EVM) | `org.web3j:core:5.0.0` ; message de fenêtre depuis `io.github.qorechain:qorechain-sdk:0.15.1` | JDK 21 (le SDK Java de QoreChain est construit avec une chaîne d'outils JDK 21) |
 
 ### Démarrage rapide 1 : lire avec ethers v6 {#quickstart-ethers}
 
@@ -274,7 +275,7 @@ Le générateur de projet accepte les quatre noms de modèle du kit (voir le tab
 
 `@qorechain/evm` ne signe ni ne diffuse de transactions de la voie native ; utilisez `@qorechain/sdk` ou les SDK de langage pour cela.
 
-### Construire et lire une fenêtre dans chaque SDK (0.14.0) {#api-window}
+### Construire et lire une fenêtre dans chaque SDK (0.15.0) {#api-window}
 
 | Langage | Ouvrir une fenêtre | Lire une fenêtre |
 |---|---|---|
@@ -284,9 +285,9 @@ Le générateur de projet accepte les quatre noms de modèle du kit (voir le tab
 | Rust | `qorechain::msg::pqc::open_evm_window` | REST `/qorechain/pqc/v1/evm_window/{address}` |
 | Java | `io.github.qorechain.evm.EvmWindow.open` | `EvmWindow.restPath` |
 
-Consentement EIP-7702 (TypeScript, `@qorechain/sdk` 0.14.0) : `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
+Consentement EIP-7702 (TypeScript, `@qorechain/sdk` 0.15.0) : `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
 
-`@qorechain/react` 0.14.0 exporte `PqcStatusBadge` (libellés par défaut « PQC key registered » et « No PQC key ») à côté de l'ancien `QuantumSafeBadge`.
+`@qorechain/react` 0.15.0 exporte `PqcStatusBadge` (libellés par défaut « PQC key registered » et « No PQC key ») à côté de l'ancien `QuantumSafeBadge`.
 
 ### Options de `create-qorechain-dapp` {#api-scaffolder}
 
@@ -335,29 +336,29 @@ Variables d'environnement des modèles (dans `.env`, jamais commité) : `PRIVATE
 
 ## Où il est publié {#where-published}
 
-Versions lues en direct sur les registres le 12 novembre 2026 (Maven Central inclus). Le tag GitHub `v0.12.0` existe. Les cinq paquets npm ont aussi une 0.11.0 (29 octobre 2026) qui portait le même contenu de kit ; les SDK Python, Rust, Go et Java sont passés directement de la 0.10.0 à la 0.12.0, et chaque langage est en 0.14.0.
+Versions lues en direct sur les registres le 11 décembre 2026 (Maven Central inclus). Le tag GitHub `v0.12.0` existe. Les cinq paquets npm ont aussi une 0.11.0 (29 octobre 2026) qui portait le même contenu de kit ; les SDK Python, Rust, Go et Java sont passés directement de la 0.10.0 à la 0.12.0, et chaque langage a atteint la 0.14.0 ; aujourd'hui, les packages TypeScript, Python et Rust sont en 0.15.0 et les SDK Go et Java en 0.15.1.
 
 | Registre | Paquet | Version | Lien |
 |---|---|---|---|
-| npm | `@qorechain/evm` | 0.14.0 | https://www.npmjs.com/package/@qorechain/evm |
-| npm | `@qorechain/sdk` | 0.14.0 | https://www.npmjs.com/package/@qorechain/sdk |
-| npm | `@qorechain/react` | 0.14.0 | https://www.npmjs.com/package/@qorechain/react |
-| npm | `@qorechain/svm` | 0.14.0 | https://www.npmjs.com/package/@qorechain/svm |
-| npm | `create-qorechain-dapp` | 0.14.0 (sept modèles) | https://www.npmjs.com/package/create-qorechain-dapp |
+| npm | `@qorechain/evm` | 0.15.0 | https://www.npmjs.com/package/@qorechain/evm |
+| npm | `@qorechain/sdk` | 0.15.0 | https://www.npmjs.com/package/@qorechain/sdk |
+| npm | `@qorechain/react` | 0.15.0 | https://www.npmjs.com/package/@qorechain/react |
+| npm | `@qorechain/svm` | 0.15.0 | https://www.npmjs.com/package/@qorechain/svm |
+| npm | `create-qorechain-dapp` | 0.15.0 (sept modèles) | https://www.npmjs.com/package/create-qorechain-dapp |
 | npm | `@qorechain/qorex-rainbowkit` (utilisé par `viem-wagmi`) | 0.1.0 | https://www.npmjs.com/package/@qorechain/qorex-rainbowkit |
-| PyPI | `qorechain-sdk` | 0.14.0 | https://pypi.org/project/qorechain-sdk/ |
-| crates.io | `qorechain-sdk` | 0.14.0 | https://crates.io/crates/qorechain-sdk |
-| Proxy Go | `github.com/qorechain/qorechain-sdk/packages/go` | v0.14.0 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
-| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.14.0 (vérifiée le 12 novembre 2026) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
+| PyPI | `qorechain-sdk` | 0.15.0 | https://pypi.org/project/qorechain-sdk/ |
+| crates.io | `qorechain-sdk` | 0.15.0 | https://crates.io/crates/qorechain-sdk |
+| Proxy Go | `github.com/qorechain/qorechain-sdk/packages/go` | v0.15.1 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
+| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.15.1 (vérifiée le 11 décembre 2026) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
 
-Source : [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), tag `v0.14.0` ; chemins `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, maintenu par la QoreChain Association.
+Source : [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), tag `v0.15.0` ; chemins `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, maintenu par la QoreChain Association.
 
 ## Limites et problèmes connus {#limits}
 
-- **La 0.11.0 sur npm est remplacée.** Utilisez la 0.14.0 ; la 0.11.0 n'existe que sur npm, et les modèles de la 0.14.0 dépendent de `^0.14.0`.
+- **La 0.11.0 sur npm est remplacée.** Utilisez la 0.15.0 ; la 0.11.0 n'existe que sur npm, et les modèles de la 0.15.0 dépendent de `^0.15.0`.
 - **`@qorechain/evm` lit la fenêtre et compose le message ; il ne signe ni ne diffuse** de transactions de la voie native.
 - **Aucun helper n'ouvre automatiquement une fenêtre avant un envoi**, par conception.
-- **Le portefeuille QoreX dans le modèle `viem-wagmi`** répond à `eth_chainId`, `eth_accounts`, `eth_requestAccounts` et `wallet_switchEthereumChain` ; ses méthodes de signature EVM ne sont pas encore disponibles. Utilisez-le pour vous connecter et lire, et signez avec un portefeuille EIP-1193 injecté.
+- **Le portefeuille QoreX dans le modèle `viem-wagmi`** transmet les requêtes au fournisseur EVM propre au portefeuille QoreX. QoreX signe les transactions EVM ; son approbation ouvre une fenêtre lorsqu'aucune ne couvre la transaction (voir [Intégration dApp](/qorex/dapp-integration#evm)).
 - **Le helper `pnpm window` des modèles dérive la clé ML-DSA-87 de votre `QORE_MNEMONIC`, ou de `QORE_PQC_RECOVERY_CODE` lorsque vous utilisez `PRIVATE_KEY`** (avec `PRIVATE_KEY` et sans code, il s'arrête avec un message). Si la clé du compte a été enregistrée par un autre portefeuille, ouvrez la fenêtre depuis ce portefeuille.
 - **Non disponibles sur les endpoints publics :** les transactions blob, le traçage, et les espaces de noms `debug`, `personal`, `admin` et `miner`.
 - **Le téléversement CosmWasm passe par la gouvernance sur les deux réseaux** ; le modèle `cosmwasm` ne peut pas stocker du code par lui-même.
@@ -376,7 +377,7 @@ Source : [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorec
 
 ## Pages associées {#related}
 
-- [Aperçu des paquets développeur](/developer-tools/overview) et [Générateurs de projet et CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.14.0)
+- [Aperçu des paquets développeur](/developer-tools/overview) et [Générateurs de projet et CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.15.0)
 - [Aperçu du SDK](/sdk/overview), [Installation du SDK](/sdk/install) et le [guide EVM](/sdk/guides/evm) (fenêtre, fenêtres restreintes, consentement EIP-7702, précompilations)
 - [Développement EVM](/developer-guide/evm-development) et [Précompilations EVM](/developer-guide/evm-precompiles#network-status)
 - [Développement QoreChain Native](/developer-guide/cosmwasm-development) (CosmWasm et propositions de gouvernance)

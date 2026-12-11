@@ -9,7 +9,7 @@ sidebar_position: 23
 
 QoreChain MCP 서버는 [Model Context Protocol](https://modelcontextprotocol.io)을 통해 AI 에이전트와 개발자 도구에 QoreChain 읽기 접근을 제공합니다. 블록, 트랜잭션, 계정, 검증자, 스테이킹 티어, 하이브리드 secp256k1 + ML-DSA-87(FIPS 204) 서명의 상태, EVM 컨트랙트 읽기, 시뮬레이션과 수수료 추정, 그리고 계정 소유자가 자신의 지갑에서 서명하는 미서명 전송을 다룹니다. MCP를 지원하는 클라이언트나 에이전트를 QoreChain에 연결하려는 개발자, 그리고 출력이 안정적인 스크립트 가능한 읽기 전용 체인 뷰를 원하는 팀을 위한 서버입니다.
 
-이 서버는 서명하지 않고, 키를 보관하지 않으며, 트랜잭션을 브로드캐스트하지 않습니다. stdio를 통해 사용자의 컴퓨터에서 실행하거나, 직접 호스팅하거나 QoreChain이 호스팅하는 Streamable HTTP 서버로 실행합니다. 버전 **0.1.0**, 2026년 10월 27일 게시, Apache-2.0입니다. 명령줄 쌍둥이인 [`qore`](/developer-tools/qore-cli)는 터미널에서 같은 도구를 실행합니다.
+이 서버는 서명하지 않고, 키를 보관하지 않으며, 트랜잭션을 브로드캐스트하지 않습니다. stdio를 통해 사용자의 컴퓨터에서 실행하거나, 직접 호스팅하거나 QoreChain이 호스팅하는 Streamable HTTP 서버로 실행합니다. 버전 **0.1.1**, 2026년 11월 15일 게시(0.1.0은 2026년 10월 27일), Apache-2.0입니다. 명령줄 쌍둥이인 [`qore`](/developer-tools/qore-cli)는 터미널에서 같은 도구를 실행합니다.
 
 ## 혁신 {#innovations}
 
@@ -245,9 +245,9 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 
 | 레지스트리 | 패키지 | 버전 | 실행 | 비고 |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.0 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio 및 Streamable HTTP. Node.js 20 이상 |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.0 | `pip install qorechain-mcp` 또는 `uvx qorechain-mcp` | stdio 전용. Python 3.10 이상 |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | `qore` 명령. [QoreChain CLI](/developer-tools/qore-cli) 참고 |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio 및 Streamable HTTP. Node.js 20 이상 |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` 또는 `uvx qorechain-mcp` | stdio 전용. Python 3.10 이상 |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | `qore` 명령. [QoreChain CLI](/developer-tools/qore-cli) 참고 |
 
 소스: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (공개, Apache-2.0, 2026년 10월 27일 확인). 저장소에는 서버, CLI, Python 패키지, 도구 레퍼런스, 셀프 호스팅 안내, 클라이언트 설정 예제, 에이전트 스킬 파일 세 개가 들어 있습니다. 게시된 컨테이너 이미지는 없으므로 `npx` 또는 `pip`를 사용하세요.
 

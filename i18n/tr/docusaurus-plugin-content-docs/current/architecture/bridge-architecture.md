@@ -10,7 +10,7 @@ sidebar_position: 7
 `x/bridge` modülü, QoreChain'i **37 zincir yapılandırması (36 harici zincir ile IBC üzerinden erişilen Injective) ve en fazla 8 IBC (Inter-Blockchain Communication) karşı tarafı** aracılığıyla daha geniş blok zinciri ekosistemine bağlamak için tasarlanmıştır. Her köprü işlemi, kuantum sonrası kriptografi ile güvence altına alınacak şekilde tasarlanmıştır.
 
 :::caution Her iki ağda da canlı değil
-Köprü modülü mainnet ve testnet üzerinde dağıtılmıştır, ancak **hiçbir köprü rotası etkin değildir**: 37 zincir yapılandırmasının tümü `pending` durumundadır ve köprü sözleşmesi ayarlanmamıştır, kayıtlı köprü doğrulayıcısı yoktur, bugüne kadar hiçbir köprü işlemi oluşturulmamıştır ve mainnet'te IBC kanalı yoktur (testnet'te, kimliği `provider` olan bir zincire giden tek bir ICS-20 test kanalı vardır; aşağıdaki karşı taraflardan hiçbirine kanal yoktur). Aşağıdaki her şey amaçlanan tasarımı anlatır. Köprülenmesini bekleyerek varlık göndermeyin.
+Köprü modülü mainnet ve testnet üzerinde dağıtılmıştır, ancak **hiçbir köprü rotası etkin değildir**: 37 eski zincir yapılandırmasının tümü `pending` durumundadır ve köprü sözleşmesi ayarlanmamıştır, QCB rotaları `pending` ve kapalıdır, bugüne kadar hiçbir köprü işlemi oluşturulmamıştır ve mainnet'te IBC kanalı yoktur. Testnet'te kayıtlı köprü doğrulayıcıları ve diğer test ağlarına açık IBC kanalları vardır, ancak açık bir köprü rotası yoktur. Aşağıdaki her şey amaçlanan tasarımı anlatır. Köprülenmesini bekleyerek varlık göndermeyin.
 :::
 
 ## Mevcut durum {#current-status}
@@ -19,11 +19,12 @@ Köprü modülü mainnet ve testnet üzerinde dağıtılmıştır, ancak **hiçb
 |---|---|---|
 | Köprü modülü | etkin | etkin |
 | Zincir yapılandırmaları | 37, tümü `pending` | 37, tümü `pending` |
-| Kayıtlı köprü doğrulayıcıları | 0 | 0 |
+| QCB rotaları (Ethereum, Base, BSC, Solana) | tümü `pending`, kapalı | tümü `pending`, kapalı |
+| Kayıtlı köprü doğrulayıcıları | 0 | 3 |
 | Köprü işlemleri | 0 | 0 |
-| IBC kanalları / istemcileri | 0 / 0 | 1 / 1 (Cosmos Hub testnet'ine bir test kanalı) |
+| Açık IBC kanalları | 0 | 10 (diğer test ağlarına) |
 
-(27 Ekim 2026'da mainnet (o zaman v3.2.4; 4 ile 12 Kasım 2026 arasında v3.2.6, 12 Kasım 2026'dan beri v3.2.7, 18 ile 26 Kasım 2026 arasında v3.2.8, 26 Kasım 2026'dan beri v3.2.9) ve testnet (o zaman v3.2.6; 12 Kasım'dan itibaren v3.2.8, 20 Kasım'dan itibaren v3.2.9, 24 Kasım 2026'dan beri v3.2.10) üzerinde kontrol edildi. Canlı değerleri `qorechaind query bridge chains` ve `qorechaind query bridge validators` ile ya da REST üzerinden `/qorechain/bridge/v1/chains` ve `/qorechain/bridge/v1/validators` adreslerinden okuyun.) Modül yapılandırması her iki ağda aynıdır: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 ve `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Modülün kullanacağı IBC yığını ibc-go v10.7'dir (v3.2.2'den beri), ancak mainnet'te henüz hiçbir istemci veya kanal oluşturulmamıştır (testnet'te bir test istemcisi ve kanalı vardır, yukarıya bakın).
+(11 Aralık 2026'da v3.2.10 üzerindeki mainnet ve v3.3.0 üzerindeki testnet'e karşı kontrol edildi. Canlı değerleri `qorechaind query bridge chains` ve `qorechaind query bridge validators` ile ya da REST üzerinden `/qorechain/bridge/v1/chains`, `/qorechain/bridge/v1/validators` ve `/qorechain/bridge/v1/qcb/routes` adreslerinden okuyun.) Eski modül yapılandırması her iki ağda aynıdır: `min_validators` 10, `attestation_threshold` 7, `challenge_period_secs` 86,400 ve `large_transfer_threshold` 100.000 QOR (`100000000000` uqor). Modülün kullanacağı IBC yığını ibc-go v10.7'dir (v3.2.2'den beri); mainnet'te hiçbir istemci veya kanal oluşturulmamıştır.
 
 ## Bağlantıya Genel Bakış
 
@@ -31,14 +32,14 @@ QoreChain, paralel olarak çalışan iki köprü protokolünü desteklemek üzer
 
 | Protokol | Bağlantılar          | Güvenlik Modeli                       | Kullanım Senaryosu                      |
 | -------- | -------------------- | ------------------------------------ | --------------------------------------- |
-| **IBC**  | en fazla 8 kanal (hiçbiri açık değil)  | Standart IBC (ICS-20) | Cosmos SDK uyumlu zincirler             |
-| **QCB**  | 37 zincir yapılandırması (tümü pending) | 7/10 Dilithium-5 çoklu imza       | IBC olmayan zincirler (EVM, Solana, TON, vb.) |
+| **IBC**  | en fazla 8 kanal (mainnet'te hiçbiri açık değil)  | Standart IBC (ICS-20) | Cosmos SDK uyumlu zincirler             |
+| **QCB**  | QCB rotaları (tümü pending); 37 eski zincir yapılandırması | Rota başına PQC komitesi (7/10 çoklu imza önceki tasarımdır) | IBC olmayan zincirler (EVM, Solana, TON, vb.) |
 
 **37 zincir yapılandırması**, aşağıda listelenen **36 harici zincir** ile IBC türünde yapılandırılmış **Injective**'dir. QoreChain için bir geri döngü (loopback) yapılandırması yoktur. Planlanan IBC kanalları, Cosmos SDK uyumlu zincirlere bağlanır.
 
 ## IBC Kanalları
 
-QoreChain, bir IBC aktarıcısı (relayer) tarafından aktarılan aşağıdaki 8 zincire IBC bağlantıları sürdürmek üzere tasarlanmıştır. **Bu karşı tarafların hiçbiri henüz bağlı değildir** (mainnet'te IBC kanalı veya istemcisi yoktur; testnet'te kimliği `provider` olan bir zincire giden tek bir ICS-20 test kanalı vardır, 27 Ekim 2026'da kontrol edildi), bu nedenle bu tablo yalnızca planlanan karşı tarafları listeler:
+QoreChain, bir IBC aktarıcısı (relayer) tarafından aktarılan aşağıdaki 8 zincire IBC bağlantıları sürdürmek üzere tasarlanmıştır. **Mainnet'te IBC kanalı yoktur.** Testnet'te Cosmos Hub, Osmosis, Injective, Akash ve Celestia testnet'leri dahil diğer test ağlarına on açık ICS-20 kanalı vardır (11 Aralık 2026'da kontrol edildi). Bu tablo planlanan mainnet karşı taraflarını listeler:
 
 | Zincir     | Açıklama                       |
 | ---------- | ------------------------------ |
@@ -60,7 +61,9 @@ IBC paketleri ve istemci güncellemeleri zincirler arasında bir aktarıcı (rel
 
 ## QCB (QoreChain Bridge) Protokolü
 
-QCB protokolü, kuantum sonrası kriptografi ile güvence altına alınmış bir hub-and-spoke (merkez ve uçlar) mimarisi kullanır. QoreChain hub görevi görür; her harici zincir için bir spoke (uç) yapılandırması bulunur.
+QCB protokolü, kuantum sonrası kriptografi ile güvence altına alınmış bir hub-and-spoke (merkez ve uçlar) mimarisi kullanır. QoreChain hub görevi görür.
+
+v3.2.9'dan itibaren köprüleme **QCB rotaları** (Ethereum, Base, BSC ve Solana) etrafında tasarlanmıştır. Bunlar her iki ağda `pending` durumunda bulunur ve hiçbir rota açık değildir. Aşağıda anlatılan 37 zincir yapılandırması, 7/10 çoklu imza ve hafif istemci akışları önceki tasarımdır.
 
 ### Harici Zincir Yapılandırmaları (36)
 
@@ -118,7 +121,7 @@ Harici zincir olaylarını güvene dayanmadan doğrulamak için köprü, her kay
 
 ## Yatırma Akışı (Harici Zincirden QoreChain'e)
 
-Aşağıdaki dizi, tasarlanan QCB yatırma işlemini gösterir: varlıklar harici bir zincirde kilitlenir, QoreChain doğrulayıcıları PQC imzalı tasdikler gönderir (7/10 Dilithium-5) ve sarmalanmış (wrapped) tokenlar basılır. Cosmos SDK uyumlu zincirler bunun yerine paralel IBC yolunu kullanır (en fazla 8 kanal, bir IBC aktarıcısı tarafından taşınır). Her iki yol da etkin değildir; bugüne kadar hiçbir yatırma işlemi yapılmamıştır.
+Aşağıdaki dizi, önceki tasarımın QCB yatırma işlemini gösterir: varlıklar harici bir zincirde kilitlenir, QoreChain doğrulayıcıları PQC imzalı tasdikler gönderir (7/10 Dilithium-5) ve sarmalanmış (wrapped) tokenlar basılır. Cosmos SDK uyumlu zincirler bunun yerine paralel IBC yolunu kullanır (en fazla 8 kanal, bir IBC aktarıcısı tarafından taşınır). Her iki yol da etkin değildir; bugüne kadar hiçbir yatırma işlemi yapılmamıştır.
 
 ```mermaid
 sequenceDiagram
@@ -175,7 +178,7 @@ QoreChain               QoreChain Validators           External Chain
 2. **Tasdik** — Doğrulayıcılar, yakma olayını Dilithium-5 imzalarıyla tasdik eder (7/10 eşiği).
 3. **Kilit açma** — Eşik karşılandığında, orijinal varlıkların kilidi harici zincirde açılır.
 
-Çekme işlemleri sırasında toplanan tüm köprü ücretleri, `bridge_fee` yakma kanalı aracılığıyla `x/burn` modülüne yönlendirilir (köprü ücretlerinin %100'ü yakılır).
+QCB rotalarında her çekme ücretinin %20'si yakılır (`fee_burn_bps`). Her iki ağda da henüz hiçbir köprü ücreti alınmamıştır.
 
 ### L2 → L1 çekmeleri (rollup'lar)
 
@@ -185,14 +188,14 @@ Rollup çekmeleri köprüyü kullanmaz. Kesinleşmiş bir toplu işin (batch) ç
 
 ### PQC Çoklu İmza
 
-Tüm QCB köprü işlemleri, kayıtlı köprü doğrulayıcılarından Dilithium-5 kuantum sonrası imzaların **7/10 eşiğini** gerektirir. Her köprü doğrulayıcısı şunlarla kaydolur:
+Önceki tasarımda tüm QCB köprü işlemleri, kayıtlı köprü doğrulayıcılarından Dilithium-5 kuantum sonrası imzaların **7/10 eşiğini** gerektirir. Her köprü doğrulayıcısı şunlarla kaydolur:
 
 * Bir QoreChain doğrulayıcı adresi
 * Bir Dilithium-5 açık anahtarı (2.592 bayt)
 * Desteklenen zincirlerin listesi
 * Bir itibar puanı (`x/reputation` tarafından sürdürülür)
 
-v3.2.2'den beri modül, sıfır tutarları ve kendi yapılandırmasını her yolda tutarlı biçimde doğrular. **v3.2.4'ten itibaren (mainnet'te 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri):** bir köprü doğrulayıcısını kaydetmek ayrıca Dilithium-5 anahtarının sahiplik kanıtını gerektirir (PQC anahtar kaydıyla aynı `proof_of_possession` biçimi; bkz. [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security#proof-of-possession)) ve başka bir köprü doğrulayıcısının zaten kullandığı bir anahtarı reddeder. Önceki sürümlerde böyle bir kontrol yoktur ve hiçbir ağda kayıtlı köprü doğrulayıcısı bulunmamaktadır.
+v3.2.2'den beri modül, sıfır tutarları ve kendi yapılandırmasını her yolda tutarlı biçimde doğrular. **v3.2.4'ten itibaren (mainnet'te 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri):** bir köprü doğrulayıcısını kaydetmek ayrıca Dilithium-5 anahtarının sahiplik kanıtını gerektirir (PQC anahtar kaydıyla aynı `proof_of_possession` biçimi; bkz. [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security#proof-of-possession)) ve başka bir köprü doğrulayıcısının zaten kullandığı bir anahtarı reddeder. Önceki sürümlerde böyle bir kontrol yoktur ve 11 Aralık 2026'da mainnet'te kayıtlı bir köprü doğrulayıcısı yoktu (testnet'te üç tane vardır).
 
 ### Devre Kesiciler (Circuit Breakers)
 
@@ -227,20 +230,15 @@ Köprü modülü, rota optimizasyonu için AI alt sistemiyle entegre olur (REST 
 
 ## Köprü Yönetimi
 
-### Dağıtım sonrası zincir etkinleştirme (yönetişim olmadan)
+### Zincir etkinleştirme
 
-Zincir sürümü **v3.1.78** itibarıyla, bir köprü zinciri dağıtımdan sonra tek bir imzalı işlemle etkinleştirilebilir ve yeniden yapılandırılabilir — yönetişim önerisi ve zincir yükseltmesi olmadan. Bir `bridge_admin` anahtarı (genesis'te `BridgeConfig.BridgeAdmin` içinde ayarlanır) veya bir `qcb_bridge` lisansı sahibi şunları yapabilir:
-
-* **`tx bridge update-chain-config`** — bir zincirin sözleşme adresini, onay sayısını, mimarisini ve durumunu ayarlar (`MsgUpdateChainConfig`).
-* **`tx bridge set-verifier-bootstrap`** — bir zincir için etkin doğrulayıcıyı seçer ve güven kökünü kurar (`MsgSetVerifierBootstrap`).
-
-Bu, bir operatörün bağlı bir zincirin köprüsünü doğrudan çevrimiçi getirmesine — veya doğrulayıcısını döndürmesine — olanak tanır; yetkilendirme köprü yönetici anahtarına karşı kontrol edilir. Zincir sürümü **v3.2.0** itibarıyla köprü modülünün kendi modül hesabı da vardır (önceki sürümlerde yoktu, bu nedenle etkinleştirilmiş bir rotadaki ilk yatırma işlemi başarısız olurdu).
+v3.2.9'dan itibaren eski zincir yapılandırmaları etkinleştirilemez ve yapılandırmalarındaki ve doğrulayıcı güven köklerindeki değişiklikler yalnızca yönetişimle yapılır. Köprüleme, `pending` durumundaki QCB rotaları etrafında tasarlanmıştır; hiçbir rota açık değildir. (v3.1.78'den v3.2.9'a kadar bir `bridge_admin` anahtarı veya bir `qcb_bridge` lisansı sahibi bir zincir yapılandırmasını güncelleyebiliyor ve doğrulayıcısını doğrudan ayarlayabiliyordu.) Zincir sürümü **v3.2.0** itibarıyla köprü modülünün kendi modül hesabı vardır.
 
 `qcb_bridge` gibi lisanslar, lisans otoritesi hesabı tarafından verilir. v3.2.3'ten (mainnet) beri yönetişim, bu hesabı bir `MsgUpdateAuthority` önerisiyle değiştirebilir; modülün kendisi [Zincir Lisanslama](/architecture/chain-licensing) bölümünde anlatılmıştır.
 
 ### Bağlı ağları doğrulama
 
-Zincir sürümü **v3.1.79** itibarıyla, eşleşen `validator_<chain>` (veya `qcb_bridge`) lisansını elinde bulunduran bir doğrulayıcı, harici ağın istemcisini aynı düğümde çalıştırabilir; bu istemci, lisans etkinleştirildikten sonra QoreChain'in orkestrasyonu altında otomatik olarak hazırlanır. Sürücüler 37 köprü ağının tümü için sunulur ve katılım modeline göre sınıflandırılır (izin gerektirmeyen doğrulayıcı, sınırlı/seçilmiş/kabul, L2 tam düğüm ve staking yapmayan/güven listesi). Harici ağın stake ve imzalama anahtarları, ağ başına operatör tarafından sağlanır. Operatör adımları için [Bir Doğrulayıcı Çalıştırma](/developer-guide/running-a-validator#connected-networks) bölümüne bakın. Her zincir yapılandırması `pending` durumunda olduğundan, bugün köprü üzerinden doğrulanan bağlı bir ağ yoktur.
+Zincir sürümü **v3.1.79** itibarıyla, eşleşen `validator_<chain>` (veya `qcb_bridge`) lisansını elinde bulunduran bir doğrulayıcı, harici ağın istemcisini aynı düğümde çalıştırabilir; bu istemci, lisans etkinleştirildikten sonra QoreChain'in orkestrasyonu altında otomatik olarak hazırlanır. Sürücüler 37 köprü ağının tümü için sunulur ve katılım modeline göre sınıflandırılır (izin gerektirmeyen doğrulayıcı, sınırlı/seçilmiş/kabul, L2 tam düğüm ve staking yapmayan/güven listesi). Harici ağın stake ve imzalama anahtarları, ağ başına operatör tarafından sağlanır. Operatör adımları için [Bir Doğrulayıcı Çalıştırma](/developer-guide/running-a-validator#connected-networks) bölümüne bakın. Açık bir köprü rotası olmadığından, bugün köprü üzerinden doğrulanan bağlı bir ağ yoktur.
 
 ## REST API Uç Noktaları {#rest-api-endpoints}
 
@@ -276,4 +274,4 @@ Köprü modülü, aşağıdaki zincir üstü olayları yayar:
 
 * [Varlıkları Köprüleme](/user-guide/bridging-assets) — varlıkları zincirler arasında adım adım taşıyın.
 * [Babylon ile BTC Restaking](/architecture/btc-restaking-babylon) — Bitcoin destekli güvenlik.
-* [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security) — IBC paketlerinde PQC doğrulaması.
+* [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security) — yerel hatta zorunlu olan kuantum sonrası imzalar.

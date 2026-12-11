@@ -9,8 +9,9 @@ sidebar_position: 8
 
 ## Le mainnet est-il en ligne ?
 
-Oui. Le mainnet est **en ligne** (identifiant de chaîne `qorechain-vladi`, en
-production depuis le 7 juin 2026) et exécute la version de chaîne v3.2.9 (appliquée à la hauteur 4,420,000 le 26 novembre 2026, proposition de gouvernance 18 ; la v3.2.8 a été appliquée à la hauteur 4,273,000 le 18 novembre 2026, proposition 17 ; la v3.2.7 a été appliquée à la hauteur 4,164,600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4,020,000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3,906,833 le 29 octobre 2026 et la v3.2.4 à la hauteur 3,742,566 le 23 octobre 2026) ; le testnet exécute la v3.2.10 depuis le 24 novembre 2026 (hauteur 10,654,800 ; la v3.2.6 à partir du 27 octobre, la v3.2.7 à partir du 6 novembre, la v3.2.8 à partir du 12 novembre et la v3.2.9 à partir du 20 novembre). Le préréglage testnet (`qorechain-diana`) reste également
+Oui. Le mainnet est **en ligne** (identifiant de chaîne `qorechain-vladi`, lancé pour la
+première fois le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) et
+exécute la version de chaîne v3.2.10 (appliquée à la hauteur 4,653,500 le 9 décembre 2026, proposition de gouvernance 21 ; la v3.2.9 a été appliquée à la hauteur 4,420,000 le 26 novembre 2026, proposition 18 ; la v3.2.8 a été appliquée à la hauteur 4,273,000 le 18 novembre 2026, proposition 17 ; la v3.2.7 a été appliquée à la hauteur 4,164,600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4,020,000 le 4 novembre 2026, proposition 15 ; la v3.2.5 a été appliquée à la hauteur 3,906,833 le 29 octobre 2026 et la v3.2.4 à la hauteur 3,742,566 le 23 octobre 2026) ; le testnet exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11,529,500, proposition accélérée 73 du testnet ; la v3.2.10 à partir du 24 novembre à la hauteur 10,654,800, la v3.2.6 à partir du 27 octobre, la v3.2.7 à partir du 6 novembre, la v3.2.8 à partir du 12 novembre et la v3.2.9 à partir du 20 novembre). Le préréglage testnet (`qorechain-diana`) reste également
 disponible. Depuis le SDK 0.12.0, les deux préréglages utilisent par défaut les points de terminaison
 publics ; sélectionnez le réseau avec `createClient({ network: "mainnet" })`
 et remplacez `endpoints` uniquement pour votre propre nœud. Voir
@@ -96,14 +97,14 @@ décimales (convention EVM), ce qui est distinct de la base native `uqor` de
 
 ## Quels paquets sont publiés, et où ?
 
-Tous (vérifié le 12 novembre 2026). Le cœur TypeScript (`@qorechain/sdk`, 0.14.0),
-le kit React (`@qorechain/react`, 0.14.0), le générateur `create-qorechain-dapp`
-(0.14.0, qui reprend aussi les correctifs de modèles de la 0.13.1) et les adaptateurs EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.14.0)
+Tous (vérifié le 11 décembre 2026). Le cœur TypeScript (`@qorechain/sdk`, 0.15.0),
+le kit React (`@qorechain/react`, 0.15.0), le générateur `create-qorechain-dapp`
+(0.15.0) et les adaptateurs EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.15.0)
 sont sur npm ; le client Python est sur PyPI (`pip install qorechain-sdk` en
-version 0.14.0, import `qorsdk`) ; le client Go est sur le proxy de modules
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0`) ; le client Rust
-est sur crates.io (`cargo add qorechain-sdk`, 0.14.0) ; et le client Java est sur
-Maven Central (`io.github.qorechain:qorechain-sdk`, 0.14.0, JDK 17 ou ultérieur). Voir
+version 0.15.0, import `qorsdk`) ; le client Go est sur le proxy de modules
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`) ; le client Rust
+est sur crates.io (`cargo add qorechain-sdk`, 0.15.0) ; et le client Java est sur
+Maven Central (`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 ou ultérieur). Voir
 [Installation](/sdk/install) pour la liste complète des commandes par
 langage.
 
@@ -134,7 +135,7 @@ une tx hybride échoue avec le code `pqc` 21 (`hybrid_verify_failed`), la cause
 est la version des sign-bytes, le chain-id, une bibliothèque PQC obsolète ou une
 clé non enregistrée ou différente, jamais la signature hedged.
 Les deux réseaux vérifient la forme v2 des sign-bytes ; utilisez donc le SDK
-**0.8.1 ou ultérieur** (la 0.14.0 est la version actuelle) et passez `rest` (ou
+**0.8.1 ou ultérieur** (la 0.15.0 est la version actuelle, 0.15.1 pour Go et Java) et passez `rest` (ou
 `signBytesVersion`) : les builders lèvent une erreur sur `qorechain-vladi` /
 `qorechain-diana` sans l'un des deux.
 Voir
@@ -164,24 +165,27 @@ rejetées on-chain, sur toutes les voies (y compris eth-native).
 
 Le SDK **0.12.0** est la version cliente pour la chaîne **v3.2.5** (mainnet depuis
 le 29 octobre 2026 à la hauteur 3,906,833 ; testnet depuis le 26 octobre). Le mainnet
-exécute la v3.2.9 (depuis le 26 novembre ; la v3.2.8 à partir du 18 novembre) et le testnet la v3.2.10 (depuis le 24 novembre ; la v3.2.9 à partir du 20 novembre, la v3.2.8 à partir du 12 novembre, la v3.2.7 à partir du 6 novembre, la v3.2.6 à partir du 27 octobre) ; le format de signature n'a pas
+exécute la v3.2.10 (depuis le 9 décembre ; la v3.2.9 à partir du 26 novembre, la v3.2.8 à partir du 18 novembre) et le testnet la v3.3.0 (depuis le 8 décembre ; la v3.2.10 à partir du 24 novembre, la v3.2.9 à partir du 20 novembre, la v3.2.8 à partir du 12 novembre, la v3.2.7 à partir du 6 novembre, la v3.2.6 à partir du 27 octobre) ; le format de signature n'a pas
 changé jusqu'à la v3.2.7, et la 0.12.0 n'a pas été revérifiée sur la v3.2.8 (la 0.14.0 est le client de la v3.2.8). La 0.12.0 n'a pas de constructeurs pour les ajouts de la v3.2.7 (enregistrement du multisig PQC, le mode de signature textuel, l'APR, l'identité de cluster et les messages de clé de vérification), qui sont sur le mainnet depuis le 12 novembre 2026, et son chemin de signature n'a pas été revérifié sur la v3.2.7 ; utilisez la CLI pour ceux-ci. Elle ajoute la règle de gas exacte pour les transactions hybrides, les constructeurs et la
 lecture du registre de clés ML-KEM, les lectures de compte abstrait et les constructeurs
 de paramètres de gouvernance vérifiés (voir [Ce qu'ajoute la 0.12.0](/sdk/install#whats-new-0120)),
 en plus de ce qu'avait ajouté la 0.10.0 pour la v3.2.4 (les constructeurs et lectures de
 staking tiers, `fetchAuthNonce` et les lectures des fonctionnalités de protocole, voir
 [Ce qu'a ajouté la 0.10.0](/sdk/install#whats-new-0100)) et la 0.9.0 pour la v3.2.2 et la v3.2.3 : des constructeurs pour la preuve de
-possession facultative à l'enregistrement
+possession à l'enregistrement
 (jointe automatiquement par `ensurePqcRegistered` une fois que le réseau a
-appliqué la v3.2.3), les fenêtres EVM à portée limitée et les messages de
+appliqué la v3.2.3 ; le mainnet accepte un enregistrement sans elle, le testnet
+refuse un premier enregistrement sans elle), les fenêtres EVM à portée limitée et les messages de
 consentement EIP-7702. Le SDK **0.8.1 ou ultérieur** transige aussi sur les deux
 réseaux (la forme v2 des sign-bytes hybrides, l'enregistrement, les envois
-hybrides et la fenêtre EVM fonctionnent sans changement), mais n'a aucun de ces
+hybrides et la fenêtre EVM fonctionnent sans changement ; son enregistrement ne
+porte pas de preuve de possession, le testnet refuse donc un premier enregistrement
+effectué avec lui), mais n'a aucun de ces
 constructeurs : utilisez la CLI pour ceux-ci (voir
 [Versions antérieures à la 0.9.0](/sdk/install#before-090)). Le format de signature
-n'a pas changé dans la v3.2.4, la v3.2.5 ni la v3.2.6. Le mainnet exécute la v3.2.9 et le testnet la v3.2.10 (le testnet a appliqué la v3.2.5 le 26 octobre 2026,
-la v3.2.6 le 27 octobre, la v3.2.7 le 6 novembre, la v3.2.8 le 12 novembre, la v3.2.9 le 20 novembre et la v3.2.10 le 24 novembre ; le mainnet a appliqué la v3.2.5 le 29 octobre, la v3.2.6 le 4 novembre, la v3.2.7 le 12 novembre, la v3.2.8 le 18 novembre et la v3.2.9 le 26 novembre). Les SDK 0.10.0 et 0.9.0 ont continué de fonctionner à travers les mises à niveau jusqu'à la v3.2.8 mais n'ont pas de constructeurs pour les
-ajouts de la v3.2.5 (le registre de clés ML-KEM, la règle de gas exacte) ; avec ces versions, utilisez la CLI, ou passez à la 0.14.0. La 0.12.0 a été construite et vérifiée contre la v3.2.5.
+n'a pas changé dans la v3.2.4, la v3.2.5 ni la v3.2.6. Le mainnet exécute la v3.2.10 et le testnet la v3.3.0 (le testnet a appliqué la v3.2.5 le 26 octobre 2026,
+la v3.2.6 le 27 octobre, la v3.2.7 le 6 novembre, la v3.2.8 le 12 novembre, la v3.2.9 le 20 novembre, la v3.2.10 le 24 novembre et la v3.3.0 le 8 décembre ; le mainnet a appliqué la v3.2.5 le 29 octobre, la v3.2.6 le 4 novembre, la v3.2.7 le 12 novembre, la v3.2.8 le 18 novembre, la v3.2.9 le 26 novembre et la v3.2.10 le 9 décembre). Les SDK 0.10.0 et 0.9.0 ont continué de fonctionner à travers les mises à niveau jusqu'à la v3.2.8 mais n'ont pas de constructeurs pour les
+ajouts de la v3.2.5 (le registre de clés ML-KEM, la règle de gas exacte) ; avec ces versions, utilisez la CLI, ou passez à la version actuelle. La 0.12.0 a été construite et vérifiée contre la v3.2.5.
 
 ## Mon enregistrement de clé PQC a été refusé mais les frais ont été prélevés
 

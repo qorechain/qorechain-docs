@@ -37,8 +37,8 @@ en est dépourvue est refusée.
 
 La clé publique ML-DSA-87 doit être enregistrée pour le compte avec
 `MsgRegisterPQCKeyV2` avant que les transactions hybrides ne se vérifient (voir
-[Enregistrement](#registration)). Une transaction peut aussi inclure la clé
-publique dans l'extension (champ 3) pour l'enregistrer à la première utilisation.
+[Enregistrement](#registration)). Inclure la clé publique dans l'extension
+(champ 3) ne l'enregistre pas. La chaîne n'enregistre pas de clé à la première utilisation.
 
 ## L'extension {#extension}
 
@@ -73,8 +73,10 @@ Un réseau vérifie exactement une forme à une hauteur donnée. Les deux résea
 publics vérifient `v2` depuis leurs mises à niveau `v3.1.98` / `v3.2.0` (mainnet :
 `v3.2.0` à la hauteur 2,981,742) ; tout autre réseau vérifie `v2` dès la genèse.
 `v1` n'est nécessaire que pour reproduire des signatures faites avant ces
-hauteurs. Un client peut demander à un nœud quelle forme il vérifie en lisant
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}`.
+hauteurs. Un client lit d'abord la fonctionnalité de protocole
+`pqc-sign-bytes-v2` à `/qorechain/pqc/v1/protocol_features`. C'est seulement
+lorsque cette route ne peut pas être lue qu'il se rabat sur
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` pour `v3.2.0` et `v3.1.98`.
 
 La signature ML-DSA-87 est `ML-DSA.Sign(sk, signBytes, ctx = "")`. Le réseau
 accepte la variante déterministe comme la variante hedged ; QoreSign signe par

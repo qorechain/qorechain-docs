@@ -10,7 +10,7 @@ sidebar_position: 2
 Esta guía explica cómo delegar tokens QOR a validadores, redelegar entre validadores, retirar tu stake (unbonding), reclamar recompensas y entender qué partes del diseño de staking de QoreChain están activas hoy.
 
 :::note
-Los comandos a continuación usan la testnet **`qorechain-diana`** (chain ID EVM **9800**). La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) está activa desde el 7 de junio de 2026 y ejecuta la versión **v3.2.9** (aplicada el 26 de noviembre de 2026; la v3.2.8 el 18 de noviembre, la v3.2.7 el 12 de noviembre, la v3.2.6 el 4 de noviembre, la v3.2.5 el 29 de octubre y la v3.2.4 el 23 de octubre); la testnet ejecuta v3.2.10 desde el 24 de noviembre de 2026, después de v3.2.9 desde el 20 de noviembre (v3.2.8 desde el 12 de noviembre, v3.2.7 desde el 6 de noviembre, v3.2.6 desde el 27 de octubre). Sustituye el chain ID y los endpoints de mainnet desde la página **Conectando a Mainnet** al hacer staking en mainnet.
+Los comandos a continuación usan la testnet **`qorechain-diana`** (chain ID EVM **9800**). La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) se lanzó por primera vez el 7 de junio de 2026 (primer bloque de la cadena actual el 29 de junio de 2026) y ejecuta la versión **v3.2.10** (aplicada el 9 de diciembre de 2026; la v3.2.9 el 26 de noviembre, la v3.2.8 el 18 de noviembre, la v3.2.7 el 12 de noviembre, la v3.2.6 el 4 de noviembre, la v3.2.5 el 29 de octubre y la v3.2.4 el 23 de octubre); la testnet ejecuta v3.3.0 desde el 8 de diciembre de 2026, después de v3.2.10 desde el 24 de noviembre y v3.2.9 desde el 20 de noviembre (v3.2.8 desde el 12 de noviembre, v3.2.7 desde el 6 de noviembre, v3.2.6 desde el 27 de octubre). Sustituye el chain ID y los endpoints de mainnet desde la página **Conectando a Mainnet** al hacer staking en mainnet.
 :::
 
 :::caution Firma con `tx pqc cosign`
@@ -126,7 +126,7 @@ Las recompensas de staking se financian desde dos fuentes: el presupuesto de emi
 ## Staking con bloqueo temporal (v3.2.4) {#time-locked-staking}
 
 :::note Cuándo se aplica
-La versión v3.2.4 añade un módulo opcional de staking con bloqueo temporal, `x/stakingtier`. Está activo en la **testnet `qorechain-diana`** desde el 19 de octubre de 2026 y en **mainnet** desde el 23 de octubre de 2026 (aplicado en la altura 3,742,566 por la propuesta de gobernanza 13); la mainnet ejecuta la v3.2.5 desde el 29 de octubre de 2026, la v3.2.6 desde el 4 de noviembre de 2026, la v3.2.7 desde el 12 de noviembre de 2026 y la v3.2.8 desde el 18 de noviembre de 2026, que lo dejan sin cambios salvo por la comprobación de retirada de delegación descrita a continuación y las rutas APR añadidas en la v3.2.7. La mainnet ejecuta la v3.2.9 desde el 26 de noviembre de 2026. El bloqueo está disponible como opción y la delegación ordinaria sigue sin bloqueo (consulta [arriba](#lock-in-period)). El mecanismo descrito a continuación se comprobó con los parámetros en vivo de mainnet y testnet el 23 de octubre de 2026.
+La versión v3.2.4 añade un módulo opcional de staking con bloqueo temporal, `x/stakingtier`. Está activo en la **testnet `qorechain-diana`** desde el 19 de octubre de 2026 y en **mainnet** desde el 23 de octubre de 2026 (aplicado en la altura 3,742,566 por la propuesta de gobernanza 13); la mainnet ejecuta la v3.2.5 desde el 29 de octubre de 2026, la v3.2.6 desde el 4 de noviembre de 2026, la v3.2.7 desde el 12 de noviembre de 2026 y la v3.2.8 desde el 18 de noviembre de 2026, que lo dejan sin cambios salvo por la comprobación de retirada de delegación descrita a continuación y las rutas APR añadidas en la v3.2.7. La mainnet ejecuta la v3.2.9 desde el 26 de noviembre de 2026 y la v3.2.10 desde el 9 de diciembre de 2026. El bloqueo está disponible como opción y la delegación ordinaria sigue sin bloqueo (consulta [arriba](#lock-in-period)). El mecanismo descrito a continuación se comprobó con los parámetros en vivo de mainnet y testnet el 23 de octubre de 2026.
 :::
 
 Un delegador puede comprometer parte de una delegación existente a un validador durante un plazo fijo de 3, 6 o 12 meses. Los plazos y los montos son parámetros de la cadena; lee los actuales en `GET /qorechain/stakingtier/v1/params` en lugar de en esta página.
@@ -158,15 +158,15 @@ El chain ID anterior es el de la testnet; usa `qorechain-vladi` en mainnet. Como
 
 **Dónde funciona, comprobado el 27 de octubre de 2026 (la fila de la v3.2.6 para la mainnet procede de las notas de la versión y de la actualización del 4 de noviembre de 2026; los parámetros siguientes se volvieron a leer en la mainnet el 4 de noviembre de 2026).** Antes de la v3.2.6, la mainnet rechazaba la retirada de delegación solo cuando se ejecutaba la transacción, a través de la puerta de mensajes de staking.
 
-| | Mainnet `qorechain-vladi` (ahora v3.2.9) | Testnet `qorechain-diana` (ahora v3.2.10) |
+| | Mainnet `qorechain-vladi` (ahora v3.2.10) | Testnet `qorechain-diana` (ahora v3.3.0) |
 |---|---|---|
 | Módulo activo | Sí, desde la altura 3,742,566 | Sí, desde v3.2.4 (altura 8,337,253) |
-| Bloqueos abiertos | Ninguno todavía | 3 bloqueos de prueba |
+| Bloqueos abiertos (`lock_count` en `/qorechain/stakingtier/v1/pool`, 11 de diciembre de 2026) | 26 | 24 |
 | Retirar la delegación de stake bloqueado | Rechazado por el mempool antes de que se cobre comisión alguna (desde v3.2.6, aplicada en mainnet el 4 de noviembre de 2026) | Rechazado por el mempool antes de que se cobre comisión alguna |
 
 Ambas redes responden a `GET /qorechain/stakingtier/v1/params` con los mismos ajustes: tres plazos, un mínimo de 10 QOR (`min_lock_amount` `"10000000"` uqor), una penalización por desbloqueo anticipado de 500 puntos básicos (5%) y `enabled: true`. La respuesta también incluye los ajustes de bonificación en puntos básicos; este manual no los cita, porque una bonificación no es un rendimiento prometido y la gobernanza puede cambiar los ajustes. `GET /qorechain/stakingtier/v1/pool` muestra el pool que paga las recompensas de los bloqueos.
 
-**Clientes.** La línea de comandos (arriba) y `@qorechain/sdk` (0.10.0 o posterior; la 0.14.0 es la actual), que incluye los compositores `lockDelegation`, `unlockEarly` y `claimBonus` y las lecturas `fetchStakingTierParams`, `fetchStakingLocks` y `fetchStakingTierPool` (consulta [Instalación del SDK](/sdk/install)). Ninguna versión publicada de QoreX ni del Dashboard tiene hoy una pantalla de bloqueo, por lo que el bloqueo en mainnet se hace con la CLI o el SDK.
+**Clientes.** La línea de comandos (arriba) y `@qorechain/sdk` (0.10.0 o posterior; la 0.15.0 es la actual), que incluye los compositores `lockDelegation`, `unlockEarly` y `claimBonus` y las lecturas `fetchStakingTierParams`, `fetchStakingLocks` y `fetchStakingTierPool` (consulta [Instalación del SDK](/sdk/install)). Ninguna versión publicada de QoreX ni del Dashboard tiene hoy una pantalla de bloqueo, por lo que el bloqueo en mainnet se hace con la CLI o el SDK.
 
 **No lo confundas** con el [staking de xQORE](/user-guide/xqore-staking), que es un mecanismo diseñado que no está activo, ni con la clasificación Triple-Pool de más abajo, que no cambia lo que recibes.
 
@@ -218,7 +218,7 @@ El slashing en QoreChain sigue el módulo estándar de slashing del Cosmos SDK c
 
 | Evento               | Regla                                                                | Consecuencia                                 |
 | -------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
-| Inactividad (downtime) | Firmar menos del 5% de los últimos 10,000 bloques (unas 8.7 horas con los bloques de aproximadamente 3.1 segundos de la mainnet) | Encarcelado (jailed) durante 600 segundos; 1% del stake sancionado (slashed) |
+| Inactividad (downtime) | Firmar menos del 5% de los últimos 10,000 bloques (unas 13 horas con los bloques de aproximadamente 4.8 segundos de la mainnet) | Encarcelado (jailed) durante 600 segundos; 1% del stake sancionado (slashed) |
 | Doble firma (double-signing) | Firmar dos bloques distintos a la misma altura               | 5% del stake sancionado (slashed)            |
 
 El slashing se aplica al stake bonded total de un validador, por lo que los delegadores asumen su parte proporcional. También puede alcanzar el stake que ya está en unbonding desde un validador sancionado, razón por la cual el período de unbonding es una medida de seguridad y no solo un tiempo de espera.

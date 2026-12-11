@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## 관련 문서
 
 - 브리지 및 검증자 기능에 대한 라이선스는 [브리지 아키텍처](/architecture/bridge-architecture)에 설명된 기능을 뒷받침합니다.
-- 라이트 노드 라이선스는 **대시보드**(Tools → Light Node)에서 구매하며, 검증자 부여는 Validator Program(Tools → Validator Application)을 통해 받습니다.
+- 라이트 노드 라이선스는 **대시보드**(Nodes & Validators → Light Node)에서 구매하며, 검증자 부여는 Validator Program(Nodes & Validators → Validator Application)을 통해 받습니다.
 - 라이트 노드는 [등록 및 라이선싱](/light-node/registration-and-licensing) 중에 라이선스를 획득합니다.
 - [Tools Hub](/dashboard/tools-hub)에서 라이선스를 구매하고 관리하세요.

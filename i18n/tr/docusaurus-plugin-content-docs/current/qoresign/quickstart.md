@@ -103,7 +103,7 @@ node sign.mjs
 
 ## 4. Testnet'te gönderin (isteğe bağlı) {#send-on-testnet}
 
-Kendi testnet hesabınızı kullanın (betiklerde asla bir mainnet mnemonic'i kullanmayın). Hesabın testnet QOR'una ve kayıtlı bir ML-DSA-87 anahtarına ihtiyacı vardır; QoreChain cüzdanları bu anahtarı hesap oluşturulurken kaydeder ve [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) anahtarı QoreSign ile nasıl kaydedeceğinizi gösterir.
+Kendi testnet hesabınızı kullanın (betiklerde asla bir mainnet mnemonic'i kullanmayın). Hesabın testnet QOR'una ve kayıtlı bir ML-DSA-87 anahtarına ihtiyacı vardır; QoreChain cüzdanları bu anahtarı hesabın ilk işlemiyle kaydeder ve [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send) anahtarı QoreSign ile nasıl kaydedeceğinizi gösterir.
 
 ```js
 import { simulateTx, submitWithSignBytesFallback } from "@qorechain/qoresign/network";

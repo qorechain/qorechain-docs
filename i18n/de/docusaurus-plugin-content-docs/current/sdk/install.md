@@ -12,20 +12,22 @@ EVM- und SVM-Adapter (`@qorechain/evm`, `@qorechain/svm`), das React-Kit
 (`@qorechain/react`) sowie die Clients für Python, Go, Rust und Java sind allesamt
 in ihren jeweiligen Registries **veröffentlicht** und bieten vollständige Parität mit der
 nativen Chain (typisierte Nachrichten, Abfragen, der Tx-Lebenszyklus, hybride PQC-Transaktionen
-sowie WebSocket-Abonnements). Die aktuelle Release ist **0.14.0**, veröffentlicht am 12. November 2026
-(am 12. November 2026 gegen die Registries geprüft):
+sowie WebSocket-Abonnements). Die aktuelle Release ist **0.15.0**, veröffentlicht am 19. November 2026
+(die npm-Pakete am 9. Dezember 2026); die SDKs für Go und Java stehen bei **0.15.1**,
+veröffentlicht am 24. November 2026 (am 11. Dezember 2026 gegen die Registries geprüft):
 
 | Registry | Paket | Version |
 | --- | --- | --- |
-| npm | `@qorechain/sdk`, `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`, `create-qorechain-dapp` | 0.14.0 (auch `create-qorechain-dapp`; es enthält zudem die Vorlagen-Korrekturen von 0.13.1) |
-| PyPI | `qorechain-sdk` (Import `qorsdk`) | 0.14.0 |
-| crates.io | `qorechain-sdk` (Import `qorechain`) | 0.14.0 |
-| Go-Modul-Proxy | `github.com/qorechain/qorechain-sdk/packages/go` | v0.14.0 |
-| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.14.0 (JDK 17 oder neuer) |
+| npm | `@qorechain/sdk`, `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`, `create-qorechain-dapp` | 0.15.0 |
+| PyPI | `qorechain-sdk` (Import `qorsdk`) | 0.15.0 |
+| crates.io | `qorechain-sdk` (Import `qorechain`) | 0.15.0 |
+| Go-Modul-Proxy | `github.com/qorechain/qorechain-sdk/packages/go` | v0.15.1 |
+| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.15.1 (JDK 17 oder neuer) |
 
 Für Python, Rust, Go und Java gibt es kein 0.11.0: Die npm-Pakete hatten am
 29. Oktober 2026 ein 0.11.0 (das Chain Developer Kit, siehe unten), und jede Sprache wechselte
-gemeinsam von 0.10.0 auf 0.12.0. 0.13.0 folgte am 11. November 2026 und 0.14.0 am 12. November 2026 in jeder Sprache.
+gemeinsam von 0.10.0 auf 0.12.0. 0.13.0 folgte am 11. November 2026 und 0.14.0 am 12. November 2026 in jeder Sprache, danach
+0.15.0 und 0.15.1 (siehe [Was 0.15.0 und 0.15.1 ändern](#whats-new-0150)).
 
 Wählen Sie unten Ihre Sprache.
 
@@ -37,16 +39,32 @@ Beide öffentlichen Netzwerke verifizieren die Form der **hybriden v2-Sign-Bytes
 Jedes SDK-Release vor **0.8.0** signiert die alte Form, und **0.8.0** sucht die Umstellung
 nur unter einem der beiden Upgrade-Namen, die die Netzwerke verwendet haben (das Mainnet
 hat sie als `v3.2.0` verzeichnet, das Testnet als `v3.1.98` und später `v3.2.0`), und signiert
-daher auf dem Mainnet die falsche Form. Verwenden Sie in jeder Sprache **0.14.0** (oder mindestens
+daher auf dem Mainnet die falsche Form. Verwenden Sie in jeder Sprache das aktuelle Release (oder mindestens
 **0.8.1**); **0.8.2 oder neuer** wird benötigt, um ein
 [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window) zu öffnen. Hybride Builder
 akzeptieren die Option `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`); `"auto"` fragt das
 Netzwerk ab und benötigt daher den REST-Endpunkt (`rest`) auf
 `qorechain-vladi` / `qorechain-diana`: Es wirft einen Fehler, statt zu raten. Siehe
 [Welche Sign-Bytes-Form?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Die Form hat sich in Chain v3.2.3 oder v3.2.4 (v3.2.4 läuft im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026; v3.2.5 und v3.2.6 haben hier nichts geändert; das Mainnet lief ab dem 12. November 2026 mit v3.2.7, ab dem 18. November mit v3.2.8 und läuft seit dem 26. November 2026 mit v3.2.9) nicht geändert: `"auto"`
+Die Form hat sich in Chain v3.2.3 oder v3.2.4 (v3.2.4 läuft im Testnet seit dem 19. Oktober 2026 und im Mainnet seit dem 23. Oktober 2026; v3.2.5 und v3.2.6 haben hier nichts geändert; das Mainnet lief ab dem 12. November 2026 mit v3.2.7, ab dem 18. November mit v3.2.8, ab dem 26. November mit v3.2.9 und läuft seit dem 9. Dezember 2026 mit v3.2.10) nicht geändert: `"auto"`
 wird auf beiden Netzwerken zu v2 aufgelöst, weil beide das Upgrade angewendet haben, das darauf umgestellt hat.
 :::
+
+## Was 0.15.0 und 0.15.1 ändern {#whats-new-0150}
+
+SDK 0.15.0 (19. November 2026; die npm-Pakete am 9. Dezember 2026) ist ein Fix- und
+Härtungs-Release in allen fünf Sprachen:
+
+- Die Sign-Bytes-Form und der Besitznachweis bei der Registrierung werden zuerst anhand
+  der Schalter für Protokoll-Features gewählt.
+- Die kanonische PQC-Ableitung normalisiert die Mnemonic und lehnt eine ungültige ab.
+  In Rust liefert `derive_pqc_canonical` ein `Result` (inkompatible Änderung).
+- Cross-VM-Aufrufe setzen die Quell-VM standardmäßig korrekt.
+- Abonnements werden sauber geschlossen.
+- Die Beispiele `send-qor` und `cross-vm-call` signieren hybrid.
+
+0.15.1 (24. November 2026, nur Go und Java) behebt die Mnemonic-Normalisierung in Go und
+die Base58-Dekodierung in Java.
 
 ## Was 0.14.0 ändert {#whats-new-0140}
 
@@ -54,8 +72,8 @@ SDK 0.14.0 (12. November 2026) ist ein Release für alle Sprachen: TypeScript, P
 Go, Rust und Java, mit `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm` und
 `create-qorechain-dapp` (das auch die Vorlagen-Korrekturen von 0.13.1 enthält). Es bringt Client-Unterstützung
 für Chain **v3.2.8**. Die neuen Regeln gelten in einem Netzwerk, sobald es v3.2.8 betreibt:
-Das Testnet `qorechain-diana` läuft seit dem 12. November 2026 mit ihr; das Mainnet hat sie
-nicht angewendet. In früheren Netzwerken bleiben die neuen Felder optional.
+Das Testnet `qorechain-diana` läuft seit dem 12. November 2026 mit ihr; das Mainnet seit dem
+18. November 2026 (Höhe 4.273.000, Governance-Vorschlag 17). In früheren Netzwerken bleiben die neuen Felder optional.
 
 | Bereich | In 0.14.0 |
 | --- | --- |
@@ -66,7 +84,7 @@ nicht angewendet. In früheren Netzwerken bleiben die neuen Felder optional.
 | Ausführungsergebnisse | `MsgExecuteEVM` und `MsgExecuteCosmos` können mit `success=false` innerhalb einer Transaktion mit Code 0 fehlschlagen (die Nonce wird verbraucht). Neue Helfer dekodieren die Antworten und den Fehlergrund und werfen bei einer fehlgeschlagenen Ausführung einen Fehler |
 | Asynchrone Cross-VM-Aufrufe | Nehmen `async_gas_limit` und `async_max_factor` entgegen |
 | Umfang des EVM-Fensters | Neue Felder `validators`, `staking_validators` und `ibc_receivers` |
-| Gas | EVM-Transaktionen über 30.000.000 (aus `evm_limits` gelesen) und Cosmos-Transaktionen über 50.000.000 werden vor dem Signieren abgelehnt. CosmWasm- und Cross-VM-Transaktionen erhalten mindestens das 1,3-Fache des simulierten Gas und nie einen festen Ersatzwert |
+| Gas | EVM-Transaktionen über dem `tx_max_gas` des Netzwerks (aus `evm_limits` gelesen: 30.000.000 im Mainnet, 16.777.216 im Testnet) und Cosmos-Transaktionen über 50.000.000 werden vor dem Signieren abgelehnt. CosmWasm- und Cross-VM-Transaktionen erhalten mindestens das 1,3-Fache des simulierten Gas und nie einen festen Ersatzwert |
 | Minimaler Gaspreis | Opt-in-Helfer lesen den minimalen Gaspreis des Netzwerks; der Standard-Gaspreis bleibt unverändert |
 | Protos | Der generierte Code in allen fünf Sprachen folgt v3.2.8 |
 
@@ -141,7 +159,7 @@ Bewahren Sie den Wiederherstellungscode auf: Ein anderer Code ergibt einen ander
 
 SDK 0.12.0 ist das Client-Release für die Chain **v3.2.5**, die das Mainnet bei
 Höhe 3.906.833 am 29. Oktober 2026 angewendet hat (das Testnet hat sie am 26. Oktober angewendet). Das Mainnet
-lief ab dem 4. November mit v3.2.6, ab dem 12. November mit v3.2.7, ab dem 18. November mit v3.2.8 und läuft seit dem 26. November mit v3.2.9; das Testnet lief ab dem 27. Oktober mit v3.2.6, ab dem 6. November mit v3.2.7, ab dem 12. November mit v3.2.8, ab dem 20. November mit v3.2.9 und läuft seit dem 24. November mit v3.2.10; das
+lief ab dem 4. November mit v3.2.6, ab dem 12. November mit v3.2.7, ab dem 18. November mit v3.2.8, ab dem 26. November mit v3.2.9 und läuft seit dem 9. Dezember mit v3.2.10; das Testnet lief ab dem 27. Oktober mit v3.2.6, ab dem 6. November mit v3.2.7, ab dem 12. November mit v3.2.8, ab dem 20. November mit v3.2.9, ab dem 24. November mit v3.2.10 und läuft seit dem 8. Dezember mit v3.3.0; das
 hybride Signaturformat, Adressen, Dezimalstellen und Memos haben sich nicht geändert, sodass eine
 mit 0.10.0 erstellte Transaktion gültig bleibt. TypeScript, Python, Go, Rust und Java
 wechseln alle auf 0.12.0, ebenso `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -184,9 +202,9 @@ Sprache mit echten Transaktionen auf dem Testnet geprüft. Es hatte keine Builde
 was nach v3.2.4 eingeführt wurde; die Ergänzungen von v3.2.5 kamen mit
 [0.12.0](#whats-new-0120). Das Mainnet lief ab dem 12. November 2026 mit v3.2.7 (Höhe
 4.164.600, Governance-Vorschlag 16; v3.2.6 ab dem 4. November bei Höhe 4.020.000; davor v3.2.5, ab dem 29. Oktober bei Höhe
-3.906.833), lief ab dem 18. November 2026 mit v3.2.8 (Höhe 4.273.000, Vorschlag 17) und läuft seit dem 26. November 2026 mit v3.2.9 (Höhe 4.420.000, Vorschlag 18); 0.10.0 wurde für v3.2.4 gebaut, und das Signaturformat hat sich bis v3.2.7 nicht
-geändert. Das Testnet hat v3.2.5 und v3.2.6 am 26. und 27. Oktober 2026, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November und v3.2.10 am 24. November angewendet (kein SDK-Release hat Builder für die Nachrichten von v3.2.7, die seit dem 12. November 2026 im Mainnet sind). Was 0.10.0
-brachte (alles davon ist weiterhin in 0.14.0 enthalten):
+3.906.833), lief ab dem 18. November 2026 mit v3.2.8 (Höhe 4.273.000, Vorschlag 17), ab dem 26. November 2026 mit v3.2.9 (Höhe 4.420.000, Vorschlag 18) und läuft seit dem 9. Dezember 2026 mit v3.2.10 (Höhe 4.653.500, Vorschlag 21); 0.10.0 wurde für v3.2.4 gebaut, und das Signaturformat hat sich bis v3.2.7 nicht
+geändert. Das Testnet hat v3.2.5 und v3.2.6 am 26. und 27. Oktober 2026, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November, v3.2.10 am 24. November und v3.3.0 am 8. Dezember angewendet (kein SDK-Release hat Builder für die Nachrichten von v3.2.7, die seit dem 12. November 2026 im Mainnet sind). Was 0.10.0
+brachte (alles davon ist weiterhin in 0.15.0 enthalten):
 
 | Bereich | In 0.10.0 |
 | --- | --- |
@@ -200,12 +218,12 @@ brachte (alles davon ist weiterhin in 0.14.0 enthalten):
 | Ablehnungen bei der Gebührensimulation | Eine Ablehnung der Chain, die nur als Text eintrifft (zum Beispiel „no bonus to claim“), wird jetzt in jeder Sprache anhand der registrierten Fehlerbeschreibungen der Chain benannt: `decodeTxError` (TypeScript), `SimulationRefusedError` (Python), `tx.DecodeRefusalText` (Go), `tx::decode_refusal_text` (Rust), `TxError.decode` (Java) |
 
 `@qorechain/react` und `create-qorechain-dapp` sind damit auf 0.10.0 gewechselt; beide
-sind jetzt bei 0.14.0.
+sind jetzt bei 0.15.0.
 
 ## Was 0.9.0 brachte {#whats-new-090}
 
 SDK 0.9.0 war das Client-Release für die Chain-Versionen **v3.2.2** und **v3.2.3** (das Mainnet
-hat sie bei den Höhen 3,556,788 und 3,662,051 angewendet; das Mainnet lief seit dem 23. Oktober 2026 (Höhe 3.742.566) mit v3.2.4 und lief ab dem 29. Oktober mit v3.2.5, läuft seit dem 4. November mit v3.2.6, lief ab dem 12. November 2026 mit v3.2.7, lief ab dem 18. November mit v3.2.8 und läuft seit dem 26. November 2026 mit v3.2.9, und das Testnet läuft seit dem 19. Oktober 2026 mit v3.2.4 oder neuer). Signaturformat,
+hat sie bei den Höhen 3,556,788 und 3,662,051 angewendet; das Mainnet lief seit dem 23. Oktober 2026 (Höhe 3.742.566) mit v3.2.4 und lief ab dem 29. Oktober mit v3.2.5, läuft seit dem 4. November mit v3.2.6, lief ab dem 12. November 2026 mit v3.2.7, lief ab dem 18. November mit v3.2.8, ab dem 26. November mit v3.2.9 und läuft seit dem 9. Dezember 2026 mit v3.2.10, und das Testnet läuft seit dem 19. Oktober 2026 mit v3.2.4 oder neuer). Signaturformat,
 Adressen, Dezimalstellen, Memos und Gebühren haben sich nicht geändert, sodass die hybride
 v2-Sign-Bytes-Form, die 0.8.1 und neuer signieren, weiterhin die richtige ist.
 Neu ist Folgendes:
@@ -232,8 +250,9 @@ das Wiederherstellen eines bestehenden Legacy-Schlüssels oder das Wegrotieren v
 ## Versionen vor 0.9.0 {#before-090}
 
 Wenn Sie 0.8.x einsetzen, signiert es weiterhin die Form, die beide Netzwerke verifizieren, und funktioniert auf
-dem Mainnet und dem Testnet. Dies sind die Einschränkungen, die 0.9.0 beseitigt hat,
-und einige davon kosten eine Gebühr, wenn man sie nicht kennt:
+dem Mainnet und dem Testnet; das Testnet lehnt eine erstmalige Schlüsselregistrierung ohne
+Besitznachweis ab, registrieren Sie dort daher mit 0.9.0 oder neuer oder mit der CLI. Dies sind
+die Einschränkungen, die 0.9.0 beseitigt hat, und einige davon kosten eine Gebühr, wenn man sie nicht kennt:
 
 | Release vor 0.9.0 | Workaround |
 | --- | --- |
@@ -276,7 +295,7 @@ viem ist eine **Peer-Abhängigkeit** — installieren Sie es zusätzlich:
 npm i @qorechain/evm viem
 ```
 
-Veröffentlicht auf npm unter `0.14.0`. Es exportiert die viem-Chains `qorechain` (Chain-ID 9801) und `qorechainTestnet` (9800) sowie die Helfer für das [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window).
+Veröffentlicht auf npm unter `0.15.0`. Es exportiert die viem-Chains `qorechain` (Chain-ID 9801) und `qorechainTestnet` (9800) sowie die Helfer für das [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window).
 
 ### SVM-Adapter
 
@@ -288,7 +307,7 @@ Veröffentlicht auf npm unter `0.14.0`. Es exportiert die viem-Chains `qorechain
 npm i @qorechain/svm @solana/web3.js
 ```
 
-Veröffentlicht auf npm unter `0.14.0`.
+Veröffentlicht auf npm unter `0.15.0`.
 
 ### React-Kit
 
@@ -300,18 +319,18 @@ Provider, Hooks sowie die Komponenten `ConnectButton` / `PqcStatusBadge`.
 npm i @qorechain/react
 ```
 
-Veröffentlicht auf npm unter `0.14.0`; es hängt von `@qorechain/sdk` `^0.14.0` ab. Siehe den [React-Kit-Leitfaden](/sdk/guides/react).
+Veröffentlicht auf npm unter `0.15.0`; es hängt von `@qorechain/sdk` `^0.15.0` ab. Siehe den [React-Kit-Leitfaden](/sdk/guides/react).
 
 ### Scaffolder
 
-`create-qorechain-dapp` (npm, `0.14.0`) erzeugt eine sofort lauffähige dApp:
+`create-qorechain-dapp` (npm, `0.15.0`) erzeugt eine sofort lauffähige dApp:
 
 ```bash
 npm create qorechain-dapp@latest my-dapp
 ```
 
 Die generierten `package.json`-Dateien hängen von dem SDK-Release ab, mit dem der Scaffolder
-ausgeliefert wird (`@qorechain/sdk` `^0.14.0`; die EVM-Vorlagen verwenden `@qorechain/evm` `^0.14.0`). Version 0.13.1 änderte nur die Vorlagen und 0.14.0 enthält diese Korrekturen; siehe [Scaffolder und CLI](/developer-tools/scaffolders-and-cli#template-fixes-0131). Es hat außerdem die Vorlagen `foundry`, `hardhat`, `viem-wagmi` und `cosmwasm` für die Contract-Arbeit.
+ausgeliefert wird (`@qorechain/sdk` `^0.15.0`; die EVM-Vorlagen verwenden `@qorechain/evm` `^0.15.0`). Version 0.13.1 änderte nur die Vorlagen und spätere Versionen enthalten diese Korrekturen; siehe [Scaffolder und CLI](/developer-tools/scaffolders-and-cli#template-fixes-0131). Es hat außerdem die Vorlagen `foundry`, `hardhat`, `viem-wagmi` und `cosmwasm` für die Contract-Arbeit.
 Version 0.8.0 des Scaffolders schrieb Bereiche `^0.3.0`, die bei einer 0.x-Version
 innerhalb von 0.3 bleiben und für die Live-Netzwerke nicht signieren können; wenn Sie mit 0.8.0 ein Scaffolding durchgeführt haben, führen Sie
 `npm i @qorechain/sdk@latest` aus. Siehe die [CLI-Referenz](/sdk/reference/cli).
@@ -324,7 +343,7 @@ pip install qorechain-sdk
 
 Erfordert Python 3.10+. Das Paket liefert Type Hints und einen `py.typed`-Marker.
 
-> Die Distribution wird als `qorechain-sdk` installiert (veröffentlicht auf PyPI unter `0.14.0`),
+> Die Distribution wird als `qorechain-sdk` installiert (veröffentlicht auf PyPI unter `0.15.0`),
 > wird aber **als `qorsdk` importiert**:
 >
 > ```python
@@ -346,8 +365,8 @@ import (
 )
 ```
 
-Veröffentlicht als eigenständiges Go-Modul (getaggt als `packages/go/v0.14.0`). Pinnen Sie die Version
-explizit: `go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0`.
+Veröffentlicht als eigenständiges Go-Modul (getaggt als `packages/go/v0.15.1`). Pinnen Sie die Version
+explizit: `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`.
 
 ## Rust
 
@@ -366,7 +385,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 Erfordert Rust 1.74+. Die Lese-Clients sind asynchron (Tokio). Die Crate wird als
 `qorechain` importiert (`use qorechain;`).
 
-> Veröffentlicht auf crates.io als `qorechain-sdk` (0.14.0); `cargo add qorechain-sdk`
+> Veröffentlicht auf crates.io als `qorechain-sdk` (0.15.0); `cargo add qorechain-sdk`
 > installiert das neueste Release.
 
 ## Java
@@ -377,17 +396,17 @@ Maven (`pom.xml`):
 <dependency>
   <groupId>io.github.qorechain</groupId>
   <artifactId>qorechain-sdk</artifactId>
-  <version>0.14.0</version>
+  <version>0.15.1</version>
 </dependency>
 ```
 
 Oder Gradle:
 
 ```groovy
-implementation 'io.github.qorechain:qorechain-sdk:0.14.0'
+implementation 'io.github.qorechain:qorechain-sdk:0.15.1'
 ```
 
-> Veröffentlicht auf Maven Central als `io.github.qorechain:qorechain-sdk` (0.14.0 ist die aktuelle Version). Es braucht JDK 17 oder neuer. Central hat keinen Build
+> Veröffentlicht auf Maven Central als `io.github.qorechain:qorechain-sdk` (0.15.1 ist die aktuelle Version). Es braucht JDK 17 oder neuer. Central hat keinen Build
 > 0.8.0 oder 0.8.1, verwenden Sie daher auf den Live-Netzwerken 0.8.2 oder neuer. 0.9.1 war ein
 > reines Java-Release, das Bouncy Castle von 1.80 auf 1.85 hob, ohne API-Änderung.
 
@@ -395,17 +414,17 @@ implementation 'io.github.qorechain:qorechain-sdk:0.14.0'
 
 | Paket | Zweck | Version |
 | --- | --- | --- |
-| `@qorechain/wallet-adapter` | Wallet-seitige Helfer: Wallet-Erzeugung (`generateQoreWallet`), hybrides Signieren mit `eth_secp256k1` (`signHybridEth`, `QoreChainSigner`), MetaMask-Netzwerkregistrierung (`addQoreEvmToWallet`), Message-Builder für Authenticators und EVM-Fenster (sein `openEvmWindowMsg` baut nur die uneingeschränkte Form), der v2-Abstract-Account-Digest. Er hängt keinen Besitznachweis an. Peer-Abhängigkeiten: `@cosmjs/proto-signing` und `@cosmjs/stargate` `^0.32` (das SDK verwendet cosmjs 0.39, daher meldet npm bei der Installation beider in einem Projekt einen Peer-Konflikt, `ERESOLVE`; halten Sie sie in getrennten Projekten oder übergeben Sie `--legacy-peer-deps`) | 0.5.0 |
-| `@qorechain/chain-bridge` | Serverseitiger Worker für Backends: leitet den PQC-Schlüssel ab, signiert hybrid und sendet (`sendTokens`, `registerPqc` und mehr). Übergeben Sie `cosmosRest`: Damit trägt eine Registrierung den Besitznachweis, sobald das Netzwerk v3.2.3 angewendet hat, und eine PQC-artige Ablehnung wird vor jeder erneuten Registrierung gegen die Chain geprüft (ein anderer registrierter Schlüssel löst `pqc_key_mismatch` aus, statt eine zweite Registrierung zu bezahlen) | 0.2.3 |
+| `@qorechain/wallet-adapter` | Wallet-seitige Helfer: Wallet-Erzeugung (`generateQoreWallet`), hybrides Signieren mit `eth_secp256k1` (`signHybridEth`, `QoreChainSigner`), MetaMask-Netzwerkregistrierung (`addQoreEvmToWallet`), Message-Builder für Authenticators und EVM-Fenster (eingeschränkte Fenster seit 0.6.0), der v2-Abstract-Account-Digest. Er hängt keinen Besitznachweis an. Peer-Abhängigkeiten: `@cosmjs/proto-signing` und `@cosmjs/stargate` `^0.32` (das SDK verwendet cosmjs 0.39, daher meldet npm bei der Installation beider in einem Projekt einen Peer-Konflikt, `ERESOLVE`; halten Sie sie in getrennten Projekten oder übergeben Sie `--legacy-peer-deps`) | 0.6.1 |
+| `@qorechain/chain-bridge` | Serverseitiger Worker für Backends: leitet den PQC-Schlüssel ab, signiert hybrid und sendet (`sendTokens`, `registerPqc` und mehr). Übergeben Sie `cosmosRest`: Damit trägt eine Registrierung den Besitznachweis, sobald das Netzwerk v3.2.3 angewendet hat (das Testnet lehnt eine erstmalige Registrierung ohne ihn ab), und eine PQC-artige Ablehnung wird vor jeder erneuten Registrierung gegen die Chain geprüft (ein anderer registrierter Schlüssel löst `pqc_key_mismatch` aus, statt eine zweite Registrierung zu bezahlen) | 0.2.3 |
 | `@qorechain/pqc` | Rein standardbasierte Primitive für ML-DSA / ML-KEM / SHAKE-256 sowie `hybridSignBytes` (siehe [Post-Quantum Signing](/developer-guide/post-quantum-signing)); auch auf PyPI, crates.io, Maven Central und dem Go-Proxy (Go `v0.2.3`) in derselben Version | 0.2.3 |
 | `@qorechain/handles` | Verifizierte `@handle`-Auflösung (`HandleClient`): Sie liefern den öffentlichen Schlüssel der Registry und einen Pin-Speicher, und Sie pinnen, nachdem der Nutzer die Adresse gesehen hat; das Paket pinnt nie von selbst. Siehe [Chain Bridge und Handles](/developer-tools/chain-bridge#handles) | 0.1.0 |
-| `@qorechain/connect` | **Auf npm als veraltet markiert und nicht mehr gepflegt; verwenden Sie es nicht für neue Arbeiten. Verwenden Sie stattdessen [`@qorechain/wallet-adapter`](/developer-tools/wallet-adapter) (Ersatz für die QoreX-Verbindung steht in der [Übersicht der Entwickler-Tools](/developer-tools/overview#group-connect)).** Ein einziger Connector für EVM-, Cosmos- und SVM-Wallets, aufgebaut auf dem Wallet-Adapter (sein Peer-Bereich ist `@qorechain/wallet-adapter` `^0.2.1`, der 0.5.0 nicht einschließt). Er öffnet kein [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window), sodass ein EVM-Versand darüber abgelehnt wird, bis das Konto einen registrierten Schlüssel und ein offenes Fenster hat | 0.2.1 |
-| `@qorechain/rdk` | Client des Rollup Development Kit (siehe [Rollups](/rollups/why)). Ab 0.7.0 hängt er von `@qorechain/sdk` `^0.10.0` und `@qorechain/evm` `^0.8.0` ab (auf npm geprüft, 4. November 2026). Ein Caret auf eine 0.x-Version bleibt innerhalb dieser Minor-Version, sodass eine App mit dem SDK 0.13.0 für das Kit eine zweite, verschachtelte SDK-0.10.x-Kopie erhält; halten Sie die beiden getrennt (übergeben Sie keinen Client von einer Kopie an die andere), bis ein Kit-Release auf 0.13 wechselt. Signiert nur hybrid, wenn Sie ein `pqcKeypair` übergeben; Lesevorgänge funktionieren ohne. Auch als `qorechain-rdk` auf PyPI, crates.io und Maven Central sowie als Go-Modul veröffentlicht (pinnen Sie `@v0.8.0`); ab 0.8.0 signieren diese vier Clients ebenfalls hybrid (frühere Versionen signierten nur klassisch; Java benötigt Java 21). Siehe [RDK 0.8.0: Änderungen und Einschränkungen](/rollups/deploying-a-rollup#rdk-050-limits) | 0.9.0 |
-| `@qorechain/rdk-cli` | Die `qorollup`-Operator-CLI für das RDK. Seit 0.7.1 signieren ihre Transaktionsbefehle (`create`, `pause`, `resume`, `stop`, `withdraw`) hybrid (0.7.0 und früher signierten nur klassisch und wurden von den Netzwerken abgelehnt); von npm installiert läuft sie, und `--version` gibt die installierte Version aus (0.6.1 und früher gaben nichts aus) | 0.9.0 |
+| `@qorechain/connect` | **Auf npm als veraltet markiert und nicht mehr gepflegt; verwenden Sie es nicht für neue Arbeiten. Verwenden Sie stattdessen [`@qorechain/wallet-adapter`](/developer-tools/wallet-adapter) (Ersatz für die QoreX-Verbindung steht in der [Übersicht der Entwickler-Tools](/developer-tools/overview#group-connect)).** Ein einziger Connector für EVM-, Cosmos- und SVM-Wallets, aufgebaut auf dem Wallet-Adapter (sein Peer-Bereich ist `@qorechain/wallet-adapter` `^0.2.1`, der 0.6.1 nicht einschließt). Er öffnet kein [EVM-Autorisierungsfenster](/sdk/guides/evm#evm-window), sodass ein EVM-Versand darüber abgelehnt wird, bis das Konto einen registrierten Schlüssel und ein offenes Fenster hat | 0.2.1 |
+| `@qorechain/rdk` | Client des Rollup Development Kit (siehe [Rollups](/rollups/why)). Ab 0.7.0 hängt er von `@qorechain/sdk` `^0.10.0` und `@qorechain/evm` `^0.8.0` ab (auf npm geprüft, 4. November 2026). Ein Caret auf eine 0.x-Version bleibt innerhalb dieser Minor-Version, sodass eine App mit dem SDK 0.15.0 für das Kit eine zweite, verschachtelte SDK-0.10.x-Kopie erhält; halten Sie die beiden getrennt (übergeben Sie keinen Client von einer Kopie an die andere), bis ein Kit-Release auf ein aktuelles SDK wechselt. Signiert nur hybrid, wenn Sie ein `pqcKeypair` übergeben; Lesevorgänge funktionieren ohne. Auch als `qorechain-rdk` auf PyPI, crates.io und Maven Central sowie als Go-Modul veröffentlicht (pinnen Sie `@v0.9.1`); ab 0.8.0 signieren diese vier Clients ebenfalls hybrid (frühere Versionen signierten nur klassisch; Java benötigt Java 21). Siehe [RDK 0.8.0: Änderungen und Einschränkungen](/rollups/deploying-a-rollup#rdk-050-limits) | 0.9.1 |
+| `@qorechain/rdk-cli` | Die `qorollup`-Operator-CLI für das RDK. Seit 0.7.1 signieren ihre Transaktionsbefehle (`create`, `pause`, `resume`, `stop`, `withdraw`) hybrid (0.7.0 und früher signierten nur klassisch und wurden von den Netzwerken abgelehnt); von npm installiert läuft sie, und `--version` gibt die installierte Version aus (0.6.1 und früher gaben nichts aus) | 0.9.1 |
 | `@qorechain/qoreseal` | QoreSeal: verschlüsselt eine Nutzlast an die ML-KEM-1024-Schlüssel, die Konten im KEM-Register veröffentlichen (SDK 0.12.0 und später registrieren und lesen die Schlüssel; QoreSeal übernimmt die Verschlüsselung). Auch auf PyPI (`qorechain-qoreseal`; Wheels für macOS und Linux, das Windows-Wheel in der nächsten Version), crates.io, Maven Central (`io.github.qorechain:qoreseal` und `qoreseal-android`; Kotlin-Nutzer brauchen Kotlin 2.3 oder neuer), dem Go-Modul-Proxy (`github.com/qorechain/qoreseal/go`, Go `v0.1.0`) und als Swift-Paket. Siehe [QoreSeal](/developer-tools/qoreseal) | 0.1.0 |
 | `@qorechain/asset-kit` | Asset Kit: Werkzeuge für zugangsbeschränkte Real-World-Asset-Token auf der EVM Engine, mit Clients in TypeScript, Python, Java und Go sowie Solidity-Contracts (`forge install qorechain/qorechain-asset-kit@v0.1.0`). Apache-2.0, mit Ausnahme der ERC-3643-Skripte und -Tests (GPL-3.0-or-later). Die nativen Module, die es beschreibt, sind ein Vorschlag und nicht gebaut. Auch `qorechain-asset-kit` auf PyPI und `io.github.qorechain:asset-kit` auf Maven Central. Siehe [Asset Kit](/developer-tools/asset-kit) | 0.1.0 |
 | `@qorechain/qoresign` | QoreSign: Wallet- und Backend-Signierung sowie `inspectTransaction`, um die Post-Quanten-Ebene einer bestätigten Transaktion zu prüfen. Auch auf PyPI, crates.io und Maven Central. Siehe [QoreSign](/qoresign/overview) | 0.2.0 |
-| `create-qorechain-rollup` | Scaffolder für Rollup-Starter; seine Vorlagen hängen von `@qorechain/rdk` `^0.8.0` ab und signieren hybrid, wenn sie Ihren Post-Quanten-Schlüssel aus `QORE_MNEMONIC` oder `QORE_PQC_SEED_HEX` auflösen können | 0.9.0 |
+| `create-qorechain-rollup` | Scaffolder für Rollup-Starter; seine Vorlagen hängen von `@qorechain/rdk` `^0.9.0` ab und signieren hybrid, wenn sie Ihren Post-Quanten-Schlüssel aus `QORE_MNEMONIC` oder `QORE_PQC_SEED_HEX` auflösen können | 0.9.1 |
 
 ## Weiter
 

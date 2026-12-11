@@ -55,7 +55,7 @@ Wenn dieses Konto noch keinen Post-Quanten-Schlüssel hat, registriert QoreX ihn
 
 Die Ausgabenobergrenze zählt den Wert jeder Transaktion **plus ihre maximale Gebühr** (Gas-Limit mal Gebührenobergrenze), nicht nur das, was sie überträgt. Ein Contract-Deployment bewegt kein QOR, zählt aber dennoch seine maximale Gebühr: Ein von Hardhat gesendetes Deployment mit 3.000.000 Gas zählt etwa 0,64 QOR.
 
-Für eine Deployment-Sitzung sind die Standardwerte zu klein. Eine vernünftige Wahl sind 3.000 Blöcke (im Testnet etwa eine Stunde), 20 Transaktionen und eine Obergrenze von 10 QOR. Halten Sie sie so klein, wie Ihre Sitzung es erlaubt, und schließen Sie das Fenster, wenn Sie fertig sind.
+Für eine Deployment-Sitzung sind die Standardwerte zu klein. Eine vernünftige Wahl sind 3.000 Blöcke (im Testnet etwa 75 Minuten), 20 Transaktionen und eine Obergrenze von 10 QOR. Halten Sie sie so klein, wie Ihre Sitzung es erlaubt, und schließen Sie das Fenster, wenn Sie fertig sind.
 
 :::caution Öffnen Sie zuerst das Fenster
 Das Öffnen eines Fensters erhöht die Nonce des Kontos. Öffnen Sie es **bevor** Sie bereitstellen: Eine zuvor signierte Transaktion wird mit „nonce too low" abgelehnt.

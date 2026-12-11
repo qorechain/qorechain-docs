@@ -36,8 +36,8 @@ la clave ML-DSA-87 de la cuenta, una transacción sin ella es rechazada.
 
 La clave pública ML-DSA-87 debe registrarse para la cuenta con
 `MsgRegisterPQCKeyV2` antes de que las transacciones híbridas se verifiquen
-(consulta [Registro](#registration)). En cambio, una transacción puede incrustar
-la clave pública en la extensión (campo 3) para registrarla en el primer uso.
+(consulta [Registro](#registration)). Incrustar la clave pública en la extensión
+(campo 3) no la registra. La cadena no registra una clave en el primer uso.
 
 ## La extensión {#extension}
 
@@ -70,9 +70,10 @@ v2 = "qorechain-pqc-hybrid-v2" || BE64(len(chain_id)) || chain_id || v1
 Una red verifica exactamente una forma a una altura dada. Ambas redes públicas
 verifican `v2` desde sus actualizaciones `v3.1.98` / `v3.2.0` (mainnet: `v3.2.0`
 en la altura 2,981,742); cualquier otra red verifica `v2` desde el génesis. `v1`
-solo hace falta para reproducir firmas hechas antes de esas alturas. Un cliente
-puede preguntar a un nodo qué forma verifica leyendo
-`/cosmos/upgrade/v1beta1/applied_plan/{v3.1.98|v3.2.0}`.
+solo hace falta para reproducir firmas hechas antes de esas alturas. Un cliente lee primero
+la característica de protocolo `pqc-sign-bytes-v2` en
+`/qorechain/pqc/v1/protocol_features`. Solo cuando no se puede leer esa ruta recurre a
+`/cosmos/upgrade/v1beta1/applied_plan/{name}` para `v3.2.0` y `v3.1.98`.
 
 La firma ML-DSA-87 es `ML-DSA.Sign(sk, signBytes, ctx = "")`. La red acepta
 tanto la variante determinista como la hedged; QoreSign firma de forma

@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## Conexe
 
 - Licențele pentru funcțiile de punte și de validator susțin capabilitățile descrise în [Arhitectura punții](/architecture/bridge-architecture).
-- Licențele de light node se cumpără din **Dashboard (Tools → Light Node)**; acordările pentru validatori vin prin Validator Program (Tools → Validator Application).
+- Licențele de light node se cumpără din **Dashboard (Nodes & Validators → Light Node)**; acordările pentru validatori vin prin Validator Program (Nodes & Validators → Validator Application).
 - Nodurile ușoare obțin o licență în timpul [Înregistrării și licențierii](/light-node/registration-and-licensing).
 - Cumpărați și gestionați licențe din [Hub-ul de instrumente](/dashboard/tools-hub).

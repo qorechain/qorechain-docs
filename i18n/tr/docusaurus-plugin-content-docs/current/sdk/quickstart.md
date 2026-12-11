@@ -111,7 +111,7 @@ artı ML-DSA-87) imza taşımalıdır ve hesabın ML-DSA-87 anahtarı önce
 otomatik kayıt yoktur. Yalnızca klasik imzalanmış bir işlem canlı ağlar
 tarafından reddedilir; bu nedenle işlem istemcisine hesabın ML-DSA-87 anahtar
 çiftini verin, o da her işlemi hibrit imzalasın. Aşağıdaki iki adım **SDK 0.9.0
-veya üstünü** (güncel sürüm 0.14.0) ve bakiyesi olan bir hesabı gerektirir:
+veya üstünü** (güncel sürüm 0.15.0) ve bakiyesi olan bir hesabı gerektirir:
 
 ```bash
 npm i @qorechain/sdk
@@ -126,7 +126,7 @@ anahtar zaten kayıtlıysa işlemi atlar ve hesap *farklı* bir anahtar tutuyors
 sonra** reddedilir). Kayıt, zincirin anahtarı olmayan bir hesaptan kabul ettiği tek
 klasik imzalı işlemdir; bu nedenle hibrit istemci onu kendiliğinden klasik olarak
 gönderir. Ağ v3.2.3'ü uyguladıktan sonra (her iki ağ da uyguladı) yardımcı,
-isteğe bağlı sahiplik kanıtını da ekler. Zincir zayıf, dejenere veya yeniden
+sahiplik kanıtını da ekler (mainnet'te isteğe bağlıdır; testnet kanıtsız ilk kaydı reddeder). Zincir zayıf, dejenere veya yeniden
 kullanılmış anahtarları reddeder; `derivePqcCanonical`'dan gelen bir anahtar
 sorun çıkarmaz.
 

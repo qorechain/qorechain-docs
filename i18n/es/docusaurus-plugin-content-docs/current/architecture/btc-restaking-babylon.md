@@ -10,7 +10,7 @@ sidebar_position: 11
 El módulo `x/babylon` está diseñado para integrar QoreChain con el protocolo Babylon y heredar las garantías de finalidad de prueba de trabajo de Bitcoin. A través del restaking de BTC, QoreChain obtendría una capa de finalidad secundaria respaldada por el hashrate de Bitcoin, sin requerir ningún cambio en el propio protocolo de Bitcoin.
 
 :::caution Fase de diseño
-La integración con Babylon está especificada, pero sus transacciones **no están habilitadas en las redes activas**: el módulo está deshabilitado en la configuración de genesis (`enabled = false`), no tiene servicio de transacciones, servicio de consultas, CLI ni rutas REST, y no hay ningún canal IBC hacia Babylon abierto en ninguna de las dos redes. Esto no ha cambiado en la mainnet (v3.2.4) ni en la testnet (v3.2.6) (comprobado el 23 de octubre de 2026 en ambas, y de nuevo el 27 de octubre de 2026 para el estado IBC de la testnet: el nodo no responde a ninguna consulta `babylon`, el único canal IBC en cualquiera de las dos redes es el único canal de prueba de la testnet hacia una cadena con ID `provider`, y el método `qor_getBTCStakingPosition` no se sirve). Todo lo que sigue describe el diseño previsto; los nombres de los mensajes, las rutas REST y los comandos de la CLI no están disponibles hoy.
+La integración con Babylon está especificada, pero sus transacciones **no están habilitadas en las redes activas**: el módulo está deshabilitado en la configuración de genesis (`enabled = false`), no hay ninguna transacción habilitada y no hay ningún canal IBC hacia Babylon abierto en ninguna de las dos redes (la mainnet no tiene ningún canal IBC). Existe una consulta de posiciones de solo lectura (`GET /qorechain/babylon/v1/positions/{address}`) que devuelve una lista vacía; la testnet también sirve `qor_getBTCStakingPosition` (comprobado el 11 de diciembre de 2026, mainnet v3.2.10, testnet v3.3.0). Todo lo que sigue describe el diseño previsto; sus nombres de mensajes, rutas REST y comandos de la CLI no están disponibles hoy.
 :::
 
 ## Visión general
@@ -95,7 +95,7 @@ La integración de Babylon proporciona una **garantía de finalidad secundaria**
 
 | Capa de finalidad | Fuente                     | Velocidad        | Seguridad                                |
 | -------------- | -------------------------- | ------------ | --------------------------------------- |
-| **Primaria**    | Motor de consenso de QoreChain | \~3 segundos  | Respaldada por stake de QOR + firmas PQC    |
+| **Primaria**    | Motor de consenso de QoreChain | Unos 4,8 s en la mainnet, 1,5 s en la testnet | Respaldada por stake de QOR |
 | **Secundaria**  | Babylon + Bitcoin          | \~60 minutos | Respaldada por el hashrate acumulado de Bitcoin |
 
 La capa secundaria es especialmente valiosa para:
@@ -127,7 +127,7 @@ El módulo emite los siguientes eventos on-chain:
 
 ## Endpoints de la API (planificados)
 
-Ninguno de los endpoints ni comandos de esta sección se sirve ni está disponible hoy en las redes activas.
+Las rutas REST y los comandos de la CLI de esta sección no se sirven hoy en las redes activas. La única lectura en vivo es `GET /qorechain/babylon/v1/positions/{address}` (lista vacía), además de `qor_getBTCStakingPosition` en la testnet.
 
 ### REST
 

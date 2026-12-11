@@ -10,7 +10,7 @@ sidebar_position: 2
 Ce guide explique comment déléguer des tokens QOR à des validateurs, redéléguer entre validateurs, désengager votre mise, réclamer vos récompenses, et comprendre quelles parties de la conception du staking de QoreChain sont actives aujourd'hui.
 
 :::note
-Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) est actif depuis le 7 juin 2026 et exécute la version **v3.2.9** (appliquée le 26 novembre 2026 ; la v3.2.8 le 18 novembre, la v3.2.7 le 12 novembre, la v3.2.6 le 4 novembre, la v3.2.5 le 29 octobre et la v3.2.4 le 23 octobre) ; le testnet exécute la v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre (v3.2.8 depuis le 12 novembre, v3.2.7 depuis le 6 novembre, v3.2.6 depuis le 27 octobre). Substituez le chain ID et les endpoints du mainnet indiqués sur la page **Connexion au mainnet** lorsque vous staker sur le mainnet.
+Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) a été lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle le 29 juin 2026) et exécute la version **v3.2.10** (appliquée le 9 décembre 2026 ; la v3.2.9 le 26 novembre, la v3.2.8 le 18 novembre, la v3.2.7 le 12 novembre, la v3.2.6 le 4 novembre, la v3.2.5 le 29 octobre et la v3.2.4 le 23 octobre) ; le testnet exécute la v3.3.0 depuis le 8 décembre 2026, après la v3.2.10 du 24 novembre et la v3.2.9 du 20 novembre (v3.2.8 depuis le 12 novembre, v3.2.7 depuis le 6 novembre, v3.2.6 depuis le 27 octobre). Substituez le chain ID et les endpoints du mainnet indiqués sur la page **Connexion au mainnet** lorsque vous staker sur le mainnet.
 :::
 
 :::caution Signer avec `tx pqc cosign`
@@ -126,7 +126,7 @@ Les récompenses de staking sont financées par deux sources : le budget d'émis
 ## Staking à verrouillage temporel (v3.2.4) {#time-locked-staking}
 
 :::note Quand cela s'applique
-La version v3.2.4 ajoute un module optionnel de staking à verrouillage temporel, `x/stakingtier`. Il est en service sur le **testnet `qorechain-diana`** depuis le 19 octobre 2026 et sur le **mainnet** depuis le 23 octobre 2026 (appliqué à la hauteur 3,742,566 par la proposition de gouvernance 13) ; le mainnet exécute la v3.2.5 depuis le 29 octobre 2026, la v3.2.6 depuis le 4 novembre 2026, la v3.2.7 depuis le 12 novembre 2026 et la v3.2.8 depuis le 18 novembre 2026, qui le laissent inchangé, à part la vérification de l'undelegate décrite ci-dessous et les routes APR ajoutées par la v3.2.7. Le mainnet exécute la v3.2.9 depuis le 26 novembre 2026. Le verrouillage est disponible en option et la délégation ordinaire reste sans verrouillage (voir [ci-dessus](#lock-in-period)). Le mécanisme ci-dessous a été vérifié par rapport aux paramètres en service du mainnet et du testnet le 23 octobre 2026.
+La version v3.2.4 ajoute un module optionnel de staking à verrouillage temporel, `x/stakingtier`. Il est en service sur le **testnet `qorechain-diana`** depuis le 19 octobre 2026 et sur le **mainnet** depuis le 23 octobre 2026 (appliqué à la hauteur 3,742,566 par la proposition de gouvernance 13) ; le mainnet exécute la v3.2.5 depuis le 29 octobre 2026, la v3.2.6 depuis le 4 novembre 2026, la v3.2.7 depuis le 12 novembre 2026 et la v3.2.8 depuis le 18 novembre 2026, qui le laissent inchangé, à part la vérification de l'undelegate décrite ci-dessous et les routes APR ajoutées par la v3.2.7. Le mainnet exécute la v3.2.9 depuis le 26 novembre 2026 et la v3.2.10 depuis le 9 décembre 2026. Le verrouillage est disponible en option et la délégation ordinaire reste sans verrouillage (voir [ci-dessus](#lock-in-period)). Le mécanisme ci-dessous a été vérifié par rapport aux paramètres en service du mainnet et du testnet le 23 octobre 2026.
 :::
 
 Un délégant peut engager une partie d'une délégation existante auprès d'un validateur pour une durée fixe de 3, 6 ou 12 mois. Les durées et les montants sont des paramètres de la chaîne ; lisez les valeurs actuelles depuis `GET /qorechain/stakingtier/v1/params` plutôt que depuis cette page.
@@ -158,15 +158,15 @@ L'identifiant de chaîne ci-dessus est celui du testnet ; utilisez `qorechain-vl
 
 **Où cela fonctionne, vérifié le 27 octobre 2026 (la ligne v3.2.6 pour le mainnet provient des notes de version et de la mise à niveau du 4 novembre 2026 ; les paramètres ci-dessous ont été relus sur le mainnet le 4 novembre 2026).** Avant la v3.2.6, le mainnet ne refusait l'undelegate qu'à l'exécution de la transaction, par la barrière de messages de staking.
 
-| | Mainnet `qorechain-vladi` (actuellement v3.2.9) | Testnet `qorechain-diana` (actuellement v3.2.10) |
+| | Mainnet `qorechain-vladi` (actuellement v3.2.10) | Testnet `qorechain-diana` (actuellement v3.3.0) |
 |---|---|---|
 | Module actif | Oui, depuis la hauteur 3,742,566 | Oui, depuis la v3.2.4 (hauteur 8,337,253) |
-| Verrous ouverts | Aucun pour l'instant | 3 verrous de test |
+| Verrous ouverts (`lock_count` à `/qorechain/stakingtier/v1/pool`, 11 décembre 2026) | 26 | 24 |
 | Undelegate de stake verrouillé | Refusé par le mempool avant que des frais soient prélevés (depuis la v3.2.6, appliquée sur le mainnet le 4 novembre 2026) | Refusé par le mempool avant que des frais soient prélevés |
 
 Les deux réseaux répondent à `GET /qorechain/stakingtier/v1/params` avec les mêmes réglages : trois durées, un minimum de 10 QOR (`min_lock_amount` `"10000000"` uqor), une pénalité de sortie anticipée de 500 points de base (5 %) et `enabled: true`. La réponse contient aussi les réglages de bonus en points de base ; ce manuel ne les cite pas, car un bonus n'est pas un rendement promis et les réglages peuvent être modifiés par la gouvernance. `GET /qorechain/stakingtier/v1/pool` montre le pool qui paie les récompenses des verrous.
 
-**Clients.** La ligne de commande (ci-dessus) et `@qorechain/sdk` (0.10.0 ou ultérieur ; la 0.14.0 est la version actuelle), qui propose les composeurs `lockDelegation`, `unlockEarly` et `claimBonus` ainsi que les lectures `fetchStakingTierParams`, `fetchStakingLocks` et `fetchStakingTierPool` (voir [Installation du SDK](/sdk/install)). Aucune version publiée de QoreX ou du Dashboard n'a d'écran de verrouillage aujourd'hui : le verrouillage sur le mainnet se fait donc avec la CLI ou le SDK.
+**Clients.** La ligne de commande (ci-dessus) et `@qorechain/sdk` (0.10.0 ou ultérieur ; la 0.15.0 est la version actuelle), qui propose les composeurs `lockDelegation`, `unlockEarly` et `claimBonus` ainsi que les lectures `fetchStakingTierParams`, `fetchStakingLocks` et `fetchStakingTierPool` (voir [Installation du SDK](/sdk/install)). Aucune version publiée de QoreX ou du Dashboard n'a d'écran de verrouillage aujourd'hui : le verrouillage sur le mainnet se fait donc avec la CLI ou le SDK.
 
 **Ne confondez pas** avec le [staking xQORE](/user-guide/xqore-staking), qui est un mécanisme conçu mais non actif, ni avec la classification à triple pool ci-dessous, qui ne change pas ce que vous recevez.
 
@@ -218,7 +218,7 @@ Le slashing sur QoreChain suit le module de slashing standard du Cosmos SDK avec
 
 | Événement            | Règle                                                                | Conséquence                                  |
 | -------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
-| Indisponibilité      | Signer moins de 5% des 10,000 derniers blocs (environ 8,7 heures avec les blocs d'environ 3,1 secondes du mainnet) | Mise en prison (jailed) pendant 600 secondes ; 1% de la mise slashé |
+| Indisponibilité      | Signer moins de 5% des 10,000 derniers blocs (environ 13 heures avec les blocs d'environ 4,8 secondes du mainnet) | Mise en prison (jailed) pendant 600 secondes ; 1% de la mise slashé |
 | Double signature     | Signer deux blocs différents à la même hauteur                       | 5% de la mise slashé                         |
 
 Le slashing s'applique à la mise liée totale d'un validateur ; les délégants en supportent donc leur part proportionnelle. Il peut aussi toucher la mise déjà en cours de désengagement depuis un validateur slashé, c'est pourquoi la période de désengagement est une mesure de sécurité et pas seulement un temps d'attente.

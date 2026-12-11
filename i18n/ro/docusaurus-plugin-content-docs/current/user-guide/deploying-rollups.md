@@ -10,7 +10,7 @@ sidebar_position: 6
 Acest ghid este o scurtă orientare pentru lansarea unui rollup specific unei aplicații, care se decontează pe QoreChain, folosind Rollup Development Kit (RDK). Comenzile pas cu pas se găsesc în **[Implementarea unui Rollup](/rollups/deploying-a-rollup)**; această pagină acoperă ce ai nevoie înainte de a începe.
 
 :::caution Capabilitate în stadiu incipient
-Până acum nu a fost creat niciun rollup pe niciuna dintre rețele (verificat la 27 octombrie 2026 pe testnet și la 4 noiembrie 2026 pe mainnet). Mainnet-ul (**`qorechain-vladi`**, chain ID EVM **9801**) rulează versiunea de chain **v3.2.9** din 26 noiembrie 2026 (v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie, v3.2.6 din 4 noiembrie, v3.2.5 din 29 octombrie), care poartă regulile de decontare din [comportamentul lanțului v3.2.5](/rollups/overview#v325) (orice cont poate rezolva o contestare, loturile se finalizează în ordine); testnet-ul (**`qorechain-diana`**, chain ID EVM **9800**) rulează v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 înainte), iar fereastra sa de contestare implicită este de 1 oră, nu de 7 zile. Validează mai întâi pe testnet; comportamentul ferestrei de contestare este descris în [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement).
+Nu a fost creat niciun rollup pe mainnet. Testnet-ul are rollup-uri, inclusiv rollup-uri SNARK cu loturi finalizate (verificat la 11 decembrie 2026). Mainnet-ul (**`qorechain-vladi`**, chain ID EVM **9801**) rulează versiunea de chain **v3.2.10** din 9 decembrie 2026 (v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie, v3.2.6 din 4 noiembrie, v3.2.5 din 29 octombrie), care poartă regulile de decontare din [comportamentul lanțului v3.2.5](/rollups/overview#v325) (orice cont poate rezolva o contestare, loturile se finalizează în ordine) și [modificările din v3.2.8](/rollups/rdk-v328); testnet-ul (**`qorechain-diana`**, chain ID EVM **9800**) rulează v3.3.0 din 8 decembrie 2026, după v3.2.10 din 24 noiembrie, iar fereastra sa de contestare implicită este de 1 oră, nu de 7 zile. Validează mai întâi pe testnet; comportamentul ferestrei de contestare este descris în [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement).
 :::
 
 ---
@@ -29,11 +29,11 @@ RDK vine cu cinci profiluri predefinite, fiecare ajustat pentru o categorie comu
 | -------------- | ------------------- | --------- | --------------- | ------------ | -------- | ----------------- |
 | **defi**       | zk (SNARK)          | dedicated | native          | EIP-1559     | EVM      | Aplicații DeFi/AMM (lending, DEX-uri, derivate) |
 | **gaming**     | based               | based     | native          | flat         | custom   | Stare de joc cu debit ridicat și experiențe în timp real |
-| **nft**        | optimistic (fraud)  | dedicated | native (Celestia DA planificat) | standard | QoreChain Native | Sarcini de mint și marketplace pentru NFT-uri |
+| **nft**        | optimistic (fraud)  | based | native (Celestia DA planificat) | standard | QoreChain Native | Sarcini de mint și marketplace pentru NFT-uri |
 | **enterprise** | based               | based     | native          | subsidized   | EVM      | Implementări permisionate și de consorțiu cu taxe sponsorizate |
-| **custom**     | valori implicite: optimistic (fraud) | dedicated | native | standard | EVM | Valori implicite de pornire; ajustează ce permite mesajul |
+| **custom**     | valori implicite: optimistic (fraud) | based | native | standard | EVM | Valori implicite de pornire; ajustează ce permite mesajul |
 
-Vezi [Profiluri predefinite](/rollups/preset-profiles) pentru detalii și note despre maturitate (de exemplu, decontarea ZK, deci și profilul `defi`, nu poate fi folosită încă în niciuna dintre rețele, iar secvențierea `based` înseamnă în prezent că cel care l-a creat face trimiterea).
+Rollup-urile `nft` și `custom` noi au nevoie de `--execution-vm qledger-v1 --sequencing based` (din v3.2.8). Vezi [Profiluri predefinite](/rollups/preset-profiles) pentru detalii și note despre maturitate (de exemplu, niciun rollup ZK, deci niciun rollup `defi`, nu există pe mainnet, iar decontarea ZK nu este pregătită pentru producție).
 
 ---
 
@@ -51,12 +51,12 @@ Vezi [Profiluri predefinite](/rollups/preset-profiles) pentru detalii și note d
 
 ## Sfaturi {#tips}
 
-* Începe cu un profil predefinit. Profilurile predefinite setează modul de decontare, sequencer-ul, backend-ul de disponibilitate a datelor și VM-ul; `create-rollup` primește doar id-ul, profilul, stake-ul și un `--vm` opțional.
+* Începe cu un profil predefinit. Profilurile predefinite setează modul de decontare, sequencer-ul, backend-ul de disponibilitate a datelor și VM-ul; `create-rollup` primește id-ul, profilul și stake-ul, plus flag-urile opționale `--vm`, `--sequencing`, `--execution-vm`, `--privacy` și `--verification-key-file`.
 * Arderea de 1 % la creare se aplică stake-ului pe care îl furnizezi.
 * Loturile se decontează fără ancoră, cu excepția cazului în care trimiți odată cu ele semnătura post-cuantică a creatorului (`--anchor-signature` la `tx rdk submit-batch`, disponibil începând cu v3.2.2). Vezi [State Anchoring](/architecture/rollup-development-kit#state-anchoring).
-* Retragerile către L1 (`tx rdk execute-withdrawal`) sunt plătite din registrul de escrow al rollup-ului tău și funcționează pe mainnet începând cu v3.2.3; necesită un lot finalizat cu o rădăcină a retragerilor și folosesc doar `uqor`.
-* Cel care creează rollup-ul este în prezent cel care trimite loturile (niciun profil predefinit nu setează o adresă de sequencer), așa că păstrează cheia creatorului în siguranță: doar creatorul poate pune pe pauză, relua sau opri rollup-ul.
-* RDK este publicat în cinci limbaje (versiunea 0.8.0 pe npm, PyPI, crates.io, Maven Central și proxy-ul de module Go; verificat la 31 octombrie 2026). De la 0.8.0 toți cei cinci clienți semnează tranzacții hibride când le dai perechea ta de chei post-cuantice, iar CLI-ul `qorollup` o face de la 0.7.1; versiunile anterioare semnează doar clasic, ceea ce ambele rețele refuză. Java necesită Java 21. Vezi [Modificările și limitele RDK](/rollups/deploying-a-rollup#rdk-050-limits).
+* Retragerile către L1 (`tx rdk execute-withdrawal`) sunt plătite din registrul de escrow al rollup-ului tău și funcționează pe mainnet începând cu v3.2.3; necesită un lot finalizat cu o rădăcină a retragerilor și folosesc doar `uqor`. Pe rollup-urile `qledger-v1`, utilizatorii depun cu `MsgDepositToRollup`, iar retragerile sunt plătite din acel pool de depuneri, nu din escrow-ul creatorului.
+* Cine trimite loturile depinde de rollup. Pe un rollup `qledger-v1`, orice cont care deține un bond de submitter (1,000 QOR) poate trimite; vezi [Based sequencing](/rollups/rdk-v328#based-sequencing). Unde trimite doar sequencer-ul și nu este setat niciunul, acesta este creatorul, așa că păstrează cheia creatorului în siguranță. Un rollup based este pus pe pauză, reluat și oprit doar de guvernanță; pe celelalte rollup-uri face acest lucru creatorul.
+* RDK este publicat în cinci limbaje (versiunea 0.9.1 pe npm, PyPI, crates.io, Maven Central și proxy-ul de module Go; verificat la 11 decembrie 2026). De la 0.8.0 toți cei cinci clienți semnează tranzacții hibride când le dai perechea ta de chei post-cuantice, iar CLI-ul `qorollup` o face de la 0.7.1; versiunile anterioare semnează doar clasic, ceea ce ambele rețele refuză. Java necesită Java 21. Vezi [Modificările și limitele RDK](/rollups/deploying-a-rollup#rdk-050-limits).
 * Ajutorul `suggest-profile` returnează în prezent o variantă de rezervă fixă `defi` pe endpoint-urile publice, așa că alege din tabelul de profiluri.
 
 ---

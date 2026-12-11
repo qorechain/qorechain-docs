@@ -26,8 +26,8 @@ Güncel ikili dosya, genesis, eşler (peers), tohum düğümler (seeds) ve bir s
 Manifestonun alanları şunları içerir: `binary` (url + sha256), `genesis` (url + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (saatlik yenilenen bir güven noktası) ve `minCompatible`. Aşağıdaki kurulum ve katılım adımları bu manifestoyu alır ve güncel değerlerini kullanır.
 :::
 
-:::caution Manifestonun adını verdiği sürümü kullanın: mainnet'te v3.2.9, testnet'te v3.2.10
-Genesis'ten senkronize olan veya bir anlık görüntüden yeniden oynatma (replay) yapan bir düğüm, birkaç yönetişim (governance) yükseltmesinden geçer (aşağıdaki [Yükseltmeler](#upgrades) bölümüne bakın); bu nedenle her zaman manifestonun işaret ettiği ikili dosyayı kurun: bu dosya tüm yükseltme işleyicilerini (handler) taşır. **Mainnet**'te manifestodaki `version` ve `minCompatible` değerlerinin ikisi de `3.2.9`'dur (v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı, yönetişim önerisi 18); bu nedenle şimdi katılan bir düğüm v3.2.9 gerektirir: daha eski bir ikili dosya, bilmediği bir yükseltme yüksekliğinde durur. Sürüm, `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` paketidir (111.751.202 bayt, SHA-256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`, manifestodan 29 Kasım 2026'da okundu; asıl kaynak canlı manifestodur). Pakette `qorechaind` ve paylaşımlı kütüphanelerden oluşan bir `lib/` klasörü bulunur; klasörün tamamını kopyalayın. Yeni düğümler state sync ile katılmalıdır (bkz. [Hızlı Başlatma](#fast-bootstrap)). Hâlâ v3.2.8 üzerinde olan bir düğüm 4.420.000 yüksekliğinde `UPGRADE "v3.2.9" NEEDED` iletisiyle durdu: paketi kurun ve yeniden başlatın, durumu korunur. **Testnet**'te manifestodaki `version` ve `minCompatible` değerlerinin ikisi de `3.2.10`'dur (10.654.800 yüksekliğinde 24 Kasım 2026'da hızlandırılmış testnet önerisi 43 ile uygulandı); bu nedenle testnet'e katılan bir düğüm v3.2.10 gerektirir. Sürüm, `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` paketidir (111.890.694 bayt, SHA-256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`, 29 Kasım 2026'da okundu). Hâlâ v3.2.9 üzerinde olan bir testnet düğümü 10.654.800 yüksekliğinde `UPGRADE "v3.2.10" NEEDED` iletisiyle durur: `qorechaind` dosyasını değiştirin, paketin `lib/` klasörünün tamamını kopyalayın ve yeniden başlatın. [v3.2.8 düğüm ayarları](#v328-node) her iki ağdaki sonraki sürümler için de geçerlidir. Bir testnet ikili dosyasını mainnet'e karşı veya tersini çalıştırmayın: her dizin kendi sürümünü taşır (bkz. [Yükseltmeler](#upgrades)). `binary.url`'e güvenmeden önce manifestonun `version` değerini `minCompatible` ile karşılaştırarak kontrol edin.
+:::caution Manifestonun adını verdiği sürümü kullanın: mainnet'te v3.2.10, testnet'te v3.3.0
+Genesis'ten senkronize olan veya bir anlık görüntüden yeniden oynatma (replay) yapan bir düğüm, birkaç yönetişim (governance) yükseltmesinden geçer (aşağıdaki [Yükseltmeler](#upgrades) bölümüne bakın); bu nedenle her zaman manifestonun işaret ettiği ikili dosyayı kurun: bu dosya tüm yükseltme işleyicilerini (handler) taşır. **Mainnet**'te manifestodaki `version` değeri `3.2.10`, `minCompatible` değeri ise `3.2.9`'dur (v3.2.10, 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı, 21 numaralı hızlandırılmış yönetişim önerisi); bu nedenle şimdi katılan bir düğüm v3.2.10 gerektirir: daha eski bir ikili dosya, bilmediği bir yükseltme yüksekliğinde durur. Sürüm, `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` paketidir (111.889.348 bayt, SHA-256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`, manifestodan 11 Aralık 2026'da okundu; asıl kaynak canlı manifestodur). Pakette `qorechaind` ve paylaşımlı kütüphanelerden oluşan bir `lib/` klasörü bulunur; klasörün tamamını kopyalayın. Yeni düğümler state sync ile katılmalıdır (bkz. [Hızlı Başlatma](#fast-bootstrap)). Hâlâ v3.2.9 üzerinde olan bir düğüm 4.653.500 yüksekliğinde `UPGRADE "v3.2.10" NEEDED` iletisiyle durdu: `qorechaind` dosyasını ve `lib/` klasörünün tamamını değiştirip yeniden başlatın, durumu korunur. Hazırlanmış bir kopyayı devreye almadan önce denetlemek için, düğümün kullanıcısı olarak `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` komutunu çalıştırın. **Testnet**'te manifestodaki `version` ve `minCompatible` değerlerinin ikisi de `3.3.0`'dır (11.529.500 yüksekliğinde 8 Aralık 2026'da hızlandırılmış testnet önerisi 73 ile uygulandı); bu nedenle testnet'e katılan bir düğüm v3.3.0 gerektirir. Sürüm, `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` paketidir (109.289.458 bayt, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, 11 Aralık 2026'da okundu). Hâlâ v3.2.10 üzerinde olan bir testnet düğümü 11.529.500 yüksekliğinde `UPGRADE "v3.3.0" NEEDED` iletisiyle durur: `qorechaind` dosyasını değiştirin, paketin `lib/` klasörünün tamamını kopyalayın ve yeniden başlatın. [v3.2.8 düğüm ayarları](#v328-node) her iki ağdaki sonraki sürümler için de geçerlidir. Bir testnet ikili dosyasını mainnet'e karşı veya tersini çalıştırmayın: her dizin kendi sürümünü taşır (bkz. [Yükseltmeler](#upgrades)). `binary.url`'e güvenmeden önce manifestonun `version` değerini `minCompatible` ile karşılaştırarak kontrol edin.
 
 Genel kaynaktan derlenen bir ikili dosya (topluluk derlemesi) her iki genel ağda da başlamayı reddeder (v3.2.3 ve sonrası): kuantum sonrası imzaları doğrulayamaz ve ağların bloklarını sadık biçimde yeniden oynatamaz. Yalnızca sürüm arşivini kullanın.
 
@@ -46,14 +46,16 @@ v3.2.1'den itibaren iki ayar önem taşır: sistem saatini NTP ile senkronize tu
 | Temel amaç          | Entegrasyonlara RPC/REST/gRPC/EVM (ve SVM) sunmak | Ağı güvence altına almak (staking ödülleri geçerlidir) |
 | Genele açıklık      | RPC/EVM uç noktaları genellikle dışa açılır     | Doğrulayıcı, sentry düğümlerin arkasında gizlenir |
 
+Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren bir doğrulayıcı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır.
+
 ---
 
 ## Hedef Ağlar
 
 | Ağ       | Zincir kimliği      | EVM zincir kimliği   | Notlar                         |
 | -------- | ------------------- | -------------------- | ------------------------------ |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Birincil ağ — 7 Haziran 2026'dan beri canlı; düğüm sürümü v3.2.9 (26 Kasım 2026'dan beri) |
-| Testnet  | `qorechain-diana`   | `9800`               | Entegrasyonların provasını önce burada yapın; düğüm sürümü v3.2.10 (24 Kas 2026'dan beri) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Birincil ağ; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026; düğüm sürümü v3.2.10 (9 Aralık 2026'dan beri) |
+| Testnet  | `qorechain-diana`   | `9800`               | Entegrasyonların provasını önce burada yapın; düğüm sürümü v3.3.0 (8 Ara 2026'dan beri) |
 
 Bu kılavuz boyunca hedef ağınıza uygun `--chain-id` değerini kullanın. Örnekler varsayılan olarak mainnet'i kullanır.
 
@@ -75,7 +77,7 @@ NVMe SSD şiddetle önerilir: zincir durumu (state) ile EVM/SVM depoları yoğun
 
 ### Docker Compose
 
-Docker Compose ile yalnızca düğüm dağıtımı. Çekilebilecek genele açık, yayınlanmış bir `qorechaind` imajı yok (projenin Docker Hub organizasyonu altında hiçbir şey yayınlanmamıştır). Genel depodaki `Dockerfile`, **topluluk (community)** ikili dosyasını derler (kuantum sonrası kütüphane yok, stub keeper'lar): yerel geliştirme için uygundur, ancak mainnet'i veya testnet'i takip edemez ve v3.2.3'ten beri onlarda başlamayı reddeder. Bir ağ düğümü için, `latest.json` içinde belirtilen **sürüm arşivinden** kendi imajınızı derleyin, sürüm numarasıyla etiketleyin (mainnet'te **v3.2.9**, testnet'te **v3.2.10**; aşağıdaki örnek mainnet içindir), ardından zincir verisi için kalıcı bir volume bağlayın:
+Docker Compose ile yalnızca düğüm dağıtımı. Çekilebilecek genele açık, yayınlanmış bir `qorechaind` imajı yok (projenin Docker Hub organizasyonu altında hiçbir şey yayınlanmamıştır). Genel depodaki `Dockerfile`, **topluluk (community)** ikili dosyasını derler (kuantum sonrası kütüphane yok, stub keeper'lar): yerel geliştirme için uygundur, ancak mainnet'i veya testnet'i takip edemez ve v3.2.3'ten beri onlarda başlamayı reddeder. Bir ağ düğümü için, `latest.json` içinde belirtilen **sürüm arşivinden** kendi imajınızı derleyin, sürüm numarasıyla etiketleyin (mainnet'te **v3.2.10**, testnet'te **v3.3.0**; aşağıdaki örnek mainnet içindir), ardından zincir verisi için kalıcı bir volume bağlayın:
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -92,7 +94,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.9 release/
+docker build -t qorechain-node:v3.2.10 release/
 ```
 
 Arşiv, `qorechaind` dosyasını ve paylaşımlı kütüphanelerini (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` ve v3.2.8'den itibaren `libwasmvmqore_v1.x86_64.so`) içeren bir `lib/` dizinini barındırır. Tek tek dosyaları değil, `lib/` dizininin tamamını kopyalayın; yukarıdaki imaj, sürüm arşivi gibi yalnızca `linux/amd64` içindir.
@@ -101,7 +103,7 @@ Arşiv, `qorechaind` dosyasını ve paylaşımlı kütüphanelerini (`libqorepqc
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.9
+    image: qorechain-node:v3.2.10
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -120,6 +122,8 @@ services:
 volumes:
   qorechain-data:
 ```
+
+SVM RPC varsayılan olarak `127.0.0.1:8899` adresinde dinler, bu yüzden `app.toml` içinde `[svm-rpc]` altında `address = "0.0.0.0:8899"` ayarlayana kadar yayınlanan port yanıt vermez. Diğer dinleme adreslerini [Uç Noktaları Açığa Çıkarma](#exposing-endpoints-for-integration) bölümündeki gibi ayarlayın.
 
 Veri dizinini bir kez başlatın (örneğin `docker compose run --rm qorechain-node init my-node --chain-id qorechain-vladi --home /root/.qorechaind`; genesis ve eş/peer yapılandırması aşağıda anlatılmıştır), ardından başlatın:
 
@@ -248,6 +252,20 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync, güven noktasını **iki** RPC sunucusuna karşı çapraz kontrol eder. Manifestonun `stateSync.rpcServers` alanı mainnet'te `https://rpc.qore.host` adresini iki kez listeler (testnet'te ise `https://rpc-testnet.qore.host` adresini iki kez): iki özdeş girdi sayı koşulunu karşılar ama çapraz kontrolü boşa çıkarır. Bağımsız olarak çalıştırdığınız veya güvendiğiniz ikinci bir RPC ekleyin ve güven hash'ini ikinci bir kaynakla karşılaştırın, örneğin `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`; çıktı `$TRUST_HASH` değerine eşit olmalıdır.
 :::
 
+**Yalnızca test ağı: `trust_pq_hash` değerini de ayarlayın.** Test ağı 11.572.700 bloğundan itibaren kuantum sonrası doğrulayıcı imzalarını zorunlu kılar ve state sync ile katılan yeni bir test ağı düğümü `[statesync]` içinde `trust_pq_hash` olmadan başlamayı reddeder. Manifest bu değeri taşımaz ve genel katılım betiği bunu ayarlamaz, bu yüzden elle ekleyin. Güven yüksekliği 11.572.700 veya sonrası olmalıdır. Güven yüksekliğinizdeki `keys.binding` değerinin son 32 baytını alın ve 64 onaltılık karakter olarak yazın:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<64 HEX CHARACTERS>"
+```
+
+Bu satırı mevcut `[statesync]` bölümünüze ekleyin. Bu değer 11 Aralık 2026'da canlı uç noktadan okundu (`keys.binding`, base64 olarak 64 bayttır); bu sayfa için bu değerle bir düğüm başlatılmadı. Mainnet `trust_pq_hash` gerektirmez.
+
 Yedek/alternatif olarak, güvenilir bir yükseklik ve hash değerini genele açık RPC'den kendiniz türetebilirsiniz:
 
 ```bash
@@ -291,14 +309,15 @@ Konsensüs değişiklikleri **koordineli yönetişim yükseltmeleri** olarak gel
 | v3.2.7 | yükseklik 4.164.600 (12 Kas 2026, yönetişim önerisi 16) | yükseklik 9.594.600 (6 Kas 2026, yönetişim önerisi 33) |
 | v3.2.8 | yükseklik 4.273.000 (18 Kas 2026, yönetişim önerisi 17) | yükseklik 9.929.500 (12 Kas 2026, yönetişim önerisi 36) |
 | v3.2.9 | yükseklik 4.420.000 (26 Kas 2026, yönetişim önerisi 18) | yükseklik 10.424.000 (20 Kas 2026, yönetişim önerisi 39) |
-| v3.2.10 | uygulanmadı | yükseklik 10.654.800 (24 Kas 2026, hızlandırılmış yönetişim önerisi 43) |
+| v3.2.10 | yükseklik 4.653.500 (9 Ara 2026, hızlandırılmış yönetişim önerisi 21) | yükseklik 10.654.800 (24 Kas 2026, hızlandırılmış yönetişim önerisi 43) |
+| v3.3.0 | uygulanmadı | yükseklik 11.529.500 (8 Ara 2026, hızlandırılmış yönetişim önerisi 73) |
 
 **Bir düğüm operatörü v3.2.4 için ne yaptı (mainnet yüksekliği 3.742.566).** Yönetişim önerisi 13, planı 3.742.566 yüksekliğinde `v3.2.4` olarak adlandırdı (23 Ekim 2026'da uygulandı): düğümler o yüksekliğe kadar v3.2.3'te kaldı, orada durdu ve v3.2.4 ile yeniden başladı. Bir sonraki koordineli yükseltme için adımlar aynıdır:
 
 1. Manifestoyu (`https://download.qore.host/mainnet/latest.json`) izleyin: yeni sürümü adlandırana kadar kurulacak bir şey yoktur ve testnet dizinindeki bir ikili dosya mainnet sürümü değildir.
 2. Manifesto sürümü adlandırdığında, arşivi `binary.url` adresinden indirin, `sha256` değerini doğrulayın (öneri metni de ikili dosyanın sha256 değerini yayımlar) ve yükseklikten **önce** yerleştirin. Bekleyen plan (`name` ve `height`) için `GET /cosmos/upgrade/v1beta1/current_plan` adresini, mevcut yükseklik için RPC üzerinde `GET /status` adresini kontrol edin.
 3. Plan yüksekliğinde hâlâ eski ikili dosyada olan bir düğüm **durur** (bu, yükseltme modülünün amaçlanan davranışıdır, bir arıza değildir); zaten yeni ikili dosyayı çalıştıran bir düğüm yükseltme işleyicisini uygular ve devam eder. Sizinki önce durduysa, ikili dosyayı değiştirin ve yeniden başlatın. Yükseltmeden sonra `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` adresi `0` yerine yüksekliği döndürür (mainnet'te 3742566, testnet'te 8337253).
-4. Şimdi mainnet'e katılan bir düğüm manifestonun adlandırdığı sürümü kurar (29 Kasım 2026'da v3.2.9; `version` değerini `minCompatible` ile karşılaştırın).
+4. Şimdi mainnet'e katılan bir düğüm manifestonun adlandırdığı sürümü kurar (11 Aralık 2026'da v3.2.10; `version` değerini `minCompatible` ile karşılaştırın).
 
 İşlem imzalama, adresler, ondalık basamaklar, memolar ve ücretler v3.2.4 ile değişmez.
 
@@ -311,6 +330,8 @@ Konsensüs değişiklikleri **koordineli yönetişim yükseltmeleri** olarak gel
 **Mainnet'te v3.2.8 (yükseklik 4.273.000, 18 Kasım 2026, yönetişim önerisi 17).** Aynı adımlar uygulandı: manifesto `version` olarak `3.2.8` adlandırdı (`minCompatible` değeri `3.2.7`'dir) ve hâlâ v3.2.7 üzerinde olan bir düğüm plan yüksekliğinde `UPGRADE "v3.2.8" NEEDED` iletisiyle durdu; `lib/` klasörünün tamamı dahil v3.2.8 paketini kurun ve yeniden başlatın (bkz. [v3.2.8'de sözleşme çalışma zamanı](#v328-node) ve [v3.2.8 düğüm operatörü kontrol listesi](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` mainnet'te `{"height":"4273000"}` döndürür (19 Kasım 2026'da okundu). SVM şeridi mainnet'te kapalı kalır ve devre kesici cross-VM çağrısını ile CosmWasm yükleme ve örneklemeyi orada hâlâ duraklatır.
 
 **Mainnet'te v3.2.9 (yükseklik 4.420.000, 26 Kasım 2026, yönetişim önerisi 18).** Aynı adımlar uygulandı: manifesto hem `version` hem de `minCompatible` olarak `3.2.9` adlandırır ve hâlâ v3.2.8 üzerinde olan bir düğüm plan yüksekliğinde durdu; `lib/` klasörünün tamamı dahil v3.2.9 paketini kurun ve yeniden başlatın. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.9` mainnet'te `{"height":"4420000"}` döndürür. SVM şeridi mainnet'te kapalı kalır ve devre kesici cross-VM çağrısını ile CosmWasm yükleme ve örneklemeyi orada hâlâ duraklatır (29 Kasım 2026'da kontrol edildi).
+
+**Mainnet'te v3.2.10 (yükseklik 4.653.500, 9 Aralık 2026, 21 numaralı hızlandırılmış yönetişim önerisi).** Manifest `version` olarak `3.2.10` (`minCompatible` `3.2.9` ile) adlandırır ve hâlâ v3.2.9 üzerinde olan bir düğüm plan yüksekliğinde `UPGRADE "v3.2.10" NEEDED` ile durdu. `qorechaind` dosyasını ve `lib/` klasörünün tamamını değiştirip yeniden başlatın; düğümün durumu korunur. Hazırlanmış bir kopyayı önce `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` ile denetleyin. Mainnet'te `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.10`, `{"height":"4653500"}` döndürür.
 
 Canlı kaydı `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` ile (`0` = uygulanmadı) ve bekleyen herhangi bir planı `GET /cosmos/upgrade/v1beta1/current_plan` ile okuyun. v3.2.2; konsensüs motoru, Cosmos SDK (v0.53.8) ve IBC bağımlılıklarını yükseltti ve SDK'nın daha katı işlem kontrolleri, bu sürümün önceki ikili dosyayı düğüm düğüm değil yükseltme yüksekliğinde değiştirmesini sağlar. İşlem imzalama, adresler, ondalık basamaklar, memo'lar ve ücretler v3.2.2 veya v3.2.3'te değişmedi.
 
@@ -344,7 +365,7 @@ v3.2.8 veya sonraki bir sürümdeki bir düğüm (dolayısıyla bugün her iki a
 
 ### Düğüm sınırları (`app.toml`) {#node-limits}
 
-v3.2.1 düğüm sürümünden itibaren `init`, düğüme yerel üç sınır içeren bir `[qorechain]` bölümü yazar. Bu sınırlar yalnızca bu düğümün bellekte neyi tuttuğunu ve önerdiği bloklara neyi koyduğunu değiştirir; bir bloğun geçerli olması için neleri içermesi gerektiğini asla değiştirmez:
+v3.2.1 düğüm sürümünden itibaren `init`, düğüme yerel sınırlar içeren bir `[qorechain]` bölümü yazar. Bu sınırlar yalnızca bu düğümün bellekte neyi tuttuğunu ve önerdiği bloklara neyi koyduğunu değiştirir; bir bloğun geçerli olması için neleri içermesi gerektiğini asla değiştirmez:
 
 ```toml
 [qorechain]
@@ -357,6 +378,9 @@ prepare-proposal-budget = "1s"
 
 # Stop after this many candidates in a row that do not fit in the remaining block space (0 disables the cap).
 prepare-proposal-max-skips = 64
+
+# Longest a transaction simulation may run on this node ("0s" disables the limit).
+simulate-timeout = "5s"
 ```
 
 `init` ayrıca ağın EVM zincir kimliğini `app.toml` dosyasındaki `[evm]` bölümünün `evm-chain-id` ayarına yazar (`--chain-id qorechain-vladi` için `9801`, `qorechain-diana` için `9800`). `app.toml` dosyasında farklı bir değer taşıyan bir düğüm yine de başlar, ancak başlangıçta bir hata kaydeder ve dosyayı düzeltene kadar kendi JSON-RPC'si (`eth_chainId`, o düğüme karşı imzalama) yanlış zincir kimliğiyle yanıt verir; konsensüs etkilenmez. Eski ikili dosyalar `--chain-id` değerinden bağımsız olarak testnet değerini (`9800`) yazıyordu; bu yüzden uzun zaman önce başlatılmış bir mainnet düğümü bu ayarı kontrol etmelidir. `QORE_EVM_CHAIN_ID` değerini ağın değerinden farklı bir değere ayarlamayın: böyle bir düğüm başlamayı reddeder.
@@ -459,7 +483,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Operasyonel En İyi Uygulamalar
 
-1. **Zincir sürümünü sabitleyin.** Manifestonun önerdiği sürümü çalıştırın (29 Kasım 2026'da mainnet'te **v3.2.9**, testnet'te **v3.2.10**), koordineli yükseltmeler için resmi sürümleri takip edin ve sistem saatini NTP ile senkronize tutun.
+1. **Zincir sürümünü sabitleyin.** Manifestonun önerdiği sürümü çalıştırın (11 Aralık 2026'da mainnet'te **v3.2.10**, testnet'te **v3.3.0**), koordineli yükseltmeler için resmi sürümleri takip edin ve sistem saatini NTP ile senkronize tutun.
 
 2. **Yedekli düğümler çalıştırın.** Tek bir yeniden başlatma veya yeniden senkronizasyonun entegrasyon trafiğini kesintiye uğratmaması için bir yük dengeleyicinin (load balancer) arkasında en az iki düğüm işletin.
 
@@ -492,7 +516,7 @@ qorechaind rollback --home <HOME>
 systemctl restart <unit>
 ```
 
-Komut `qorechaind rollback`'tir (üst düzey bir alt komut) — bir `comet rollback` alt komutu yoktur ve bunun için bir `--hard` bayrağı bulunmaz.
+Komut `qorechaind rollback`'tir (üst düzey bir alt komut); bir `comet rollback` alt komutu yoktur. `--hard` ayrıca blok deposundaki son bloğu da kaldırır; buna ihtiyacınız yoksa eklemeyin.
 
 ### Eksik bir `priv_validator_state.json` nedeniyle anlık görüntü geri yükleme çökme döngüsüne giriyor
 

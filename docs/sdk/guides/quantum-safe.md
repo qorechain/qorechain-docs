@@ -79,7 +79,8 @@ Registration is classical-signed and exempt from the hybrid requirement, so a ne
 account can bootstrap its first key; since v3.2.3 that exemption covers only an
 account with no key (an account that already holds one must hybrid-sign a register
 or migrate, and the chain refuses weak, degenerate or reused keys). Once the network
-has applied v3.2.3 the helper signs the optional **proof of possession** with the
+has applied v3.2.3 the helper signs the **proof of possession** (optional on mainnet; the
+testnet refuses a first registration without it) with the
 new key and attaches it (it reads the chain id from `chainId` or from the node, and
 leaves the field off on a network that has not applied v3.2.3, because an older node
 refuses it). It signs through a CosmJS signer, that is, a coin-type-118 account

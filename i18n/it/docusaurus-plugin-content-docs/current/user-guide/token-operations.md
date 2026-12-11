@@ -10,7 +10,7 @@ sidebar_position: 1
 Questa guida illustra il token QOR, come inviare e ricevere token, interrogare i saldi e comprendere il modello di distribuzione delle commissioni su QoreChain.
 
 :::note
-I comandi seguenti utilizzano la testnet **`qorechain-diana`** (chain ID EVM **9800**). La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) è live dal 7 giugno 2026 ed esegue la release **v3.2.9** dal 26 novembre 2026 (la v3.2.8 dal 18 novembre, la v3.2.7 dal 12 novembre, la v3.2.6 dal 4 novembre, la v3.2.5 dal 29 ottobre, la v3.2.4 dal 23 ottobre); la testnet esegue la **v3.2.10** dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre (la v3.2.8 dal 12 novembre, la v3.2.7 dal 6 novembre, la v3.2.6 dal 27 ottobre). Sostituisci il chain ID e gli endpoint della mainnet indicati nella pagina **Connecting to Mainnet** quando effettui transazioni sulla mainnet.
+I comandi seguenti utilizzano la testnet **`qorechain-diana`** (chain ID EVM **9800**). La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) è stata lanciata per la prima volta il 7 giugno 2026 (primo blocco della chain attuale il 29 giugno 2026) ed esegue la release **v3.2.10** dal 9 dicembre 2026 (la v3.2.9 dal 26 novembre, la v3.2.8 dal 18 novembre, la v3.2.7 dal 12 novembre, la v3.2.6 dal 4 novembre, la v3.2.5 dal 29 ottobre, la v3.2.4 dal 23 ottobre); la testnet esegue la **v3.3.0** dall'8 dicembre 2026, dopo la v3.2.10 dal 24 novembre e la v3.2.9 dal 20 novembre (la v3.2.8 dal 12 novembre, la v3.2.7 dal 6 novembre, la v3.2.6 dal 27 ottobre). Sostituisci il chain ID e gli endpoint della mainnet indicati nella pagina **Connecting to Mainnet** quando effettui transazioni sulla mainnet.
 :::
 
 :::caution Firma con `tx pqc cosign`
@@ -94,18 +94,20 @@ Le commissioni di transazione su QoreChain vengono distribuite tra cinque destin
 | **Staker**        | 10%   | Distribuiti proporzionalmente a tutti i delegatori              |
 | **Light Node**    | 3%    | Ricompense dei light node (vedi la nota sotto) |
 
-La ripartizione si applica a tutto ciò che entra nel fee collector, che contiene le commissioni di transazione e l'emissione di staking coniata a ogni epoca. La quota dei light node si accumula nel pool di ricompense dei light node; la registrazione è aperta e vincolata a una licenza; il 27 ottobre 2026 è stato registrato un light node su ciascuna rete (vedi [Light Node](/light-node/overview#reward-program-status)). Dall'aggiornamento v3.2.0 la quota degli staker viene pagata come una normale ricompensa di staking (vedi [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+La ripartizione si applica a tutto ciò che entra nel fee collector, che contiene le commissioni di transazione e l'emissione di staking coniata a ogni epoca. La quota dei light node si accumula nel pool di ricompense dei light node; la registrazione è aperta e vincolata a una licenza; l'11 dicembre 2026 erano registrati quattro light node su ciascuna rete, tre dei quali attivi sulla mainnet (vedi [Light Node](/light-node/overview#reward-program-status)). Dall'aggiornamento v3.2.0 la quota degli staker viene pagata come una normale ricompensa di staking (vedi [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+
+La tabella mostra la ripartizione della mainnet. La testnet usa attualmente quote diverse: 40% ai validatori, 10% bruciato, 20% al treasury, 12% agli staker, 3% ai light node e 15% agli sviluppatori (letto l'11 dicembre 2026 da `/qorechain/burn/v1/params`).
 
 ## Canali di Burn
 
-Il modulo di burn di QoreChain definisce 12 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Sulla mainnet finora solo i canali delle gas fee e delle transazioni fallite hanno registrato burn; gli altri sono definiti ma non hanno registrato nulla. Dalla v3.2.4 (testnet dal 19 ottobre 2026, mainnet dal 23 ottobre 2026) esiste una tredicesima sorgente, `staking_tier_penalty`, per il modulo opzionale di staking con blocco temporale.
+Il modulo di burn di QoreChain definisce 14 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Sulla mainnet finora solo le sorgenti delle gas fee, delle transazioni fallite e della penalità per lo sblocco anticipato dello staking (`staking_tier_penalty`) hanno registrato burn; le altre non hanno registrato nulla (verificato l'11 dicembre 2026). Due sorgenti sono arrivate con release successive: `staking_tier_penalty` con la v3.2.4 e `rollup_slash` con la v3.2.8.
 
 | Canale                | Descrizione                                                         |
 | --------------------- | -------------------------------------------------------------------- |
 | `gas_fee`              | Il 30% di tutte le gas fee viene bruciato          |
 | `contract_create`      | Commissione fissa di 100 QOR bruciata per ogni creazione di contratto (inattivo: il caricamento di QoreChain Native è chiuso) |
 | `ai_service`           | Il 50% delle commissioni dei servizi AI viene bruciato (inattivo: le commissioni dei servizi AI non sono live) |
-| `bridge_fee`           | Il 100% delle commissioni del bridge viene bruciato (inattivo: il bridge non è live) |
+| `bridge_fee`           | Commissioni del bridge inviate al modulo di burn (inattivo: il bridge non è live; le route QCB prevedono che il 20% di ogni commissione di prelievo venga bruciato) |
 | `treasury_buyback`     | Buyback-and-burn periodico dalla tesoreria |
 | `failed_tx`            | Il 10% del gas delle transazioni fallite; applicato dalla chain dalla v3.2.2 |
 | `xqore_penalty`        | Penali di uscita anticipata xQORE instradate nel burn (xQORE non è live) |
@@ -113,7 +115,9 @@ Il modulo di burn di QoreChain definisce 12 sorgenti di burn. I QOR bruciati att
 | `tge`                  | Riservato; il burn del TGE è avvenuto prima del genesis e questo canale non registra nulla |
 | `rollup_create`        | L'1% dello stake di creazione del rollup viene bruciato |
 | `milestone`            | Burn programmati a numeri cumulativi fissi di transazioni (nessuno ancora attivato) |
-| `amm`                  | Riservato alle commissioni di protocollo dell'AMM (nessuna registrata) |
+| `amm`                  | Riservato alle commissioni di protocollo dell'AMM (nessuna registrata sulla mainnet) |
+| `staking_tier_penalty` | Penalità bruciata quando un blocco temporale viene terminato in anticipo (v3.2.4) |
+| `rollup_slash`         | Metà bruciata di un bond di submitter di rollup sottoposto a slashing (v3.2.8) |
 
 Il modulo di burn non ha una query CLI; leggi il burn cumulativo per sorgente da REST:
 

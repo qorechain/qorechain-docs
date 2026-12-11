@@ -9,8 +9,8 @@ sidebar_position: 10
 
 Le module `x/fairblock` est la conception retenue par QoreChain pour se défendre contre les attaques MEV (Maximal Extractable Value) à l'aide d'un chiffrement à seuil basé sur l'identité. Combinée à un système de priorisation des transactions à 5 voies, cette approche est destinée à former une architecture anti-MEV qui protège les utilisateurs contre le front-running, les attaques sandwich et d'autres formes d'extraction de valeur fondées sur le mempool.
 
-:::note État actuel (paramètres vérifiés le 20 octobre 2026 en v3.2.4 ; le mainnet exécute la v3.2.9 depuis le 26 novembre 2026 et le testnet exécute la v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre)
-FairBlock est **désactivé sur le mainnet comme sur le testnet** (`enabled = false`), et les définitions des 5 voies relèvent uniquement de la configuration : les voies d'espace de bloc ne sont pas appliquées par le mempool ni par le gestionnaire de propositions en production. Le nœud ne sert aucun service de transaction ni de requête FairBlock, et aucune version jusqu'à la v3.2.8 ne change quoi que ce soit à cela sur le mainnet (les routes REST FairBlock répondent aussi « non implémenté » sur le testnet, vérifié le 27 octobre 2026). Cette page décrit la conception visée.
+:::note État actuel (paramètres vérifiés le 20 octobre 2026 en v3.2.4 ; le mainnet exécute la v3.2.10 depuis le 9 décembre 2026 et le testnet exécute la v3.3.0 depuis le 8 décembre 2026)
+FairBlock est **désactivé sur le mainnet comme sur le testnet** (`enabled = false`), et les définitions des 5 voies relèvent uniquement de la configuration : les voies d'espace de bloc ne sont pas appliquées par le mempool ni par le gestionnaire de propositions en production. Il n'existe aucune transaction FairBlock ; la seule requête est la route de configuration (`GET /qorechain/fairblock/v1/config`, `enabled: false` sur les deux réseaux, vérifié le 11 décembre 2026). Cette page décrit la conception visée.
 
 Ce que font à la place les réseaux en production pour les swaps AMM est décrit dans [AMM et liquidité on-chain](/architecture/amm#swap-rules) : un plafond d'impact sur le prix et une vérification du prix à l'ouverture du bloc pour les swaps qui ne définissent aucune borne de slippage. Ce sont des règles de protocole appliquées au swap, et non un chiffrement des transactions.
 :::
@@ -30,10 +30,10 @@ Ces attaques extraient de la valeur des utilisateurs ordinaires et compromettent
 QoreChain traite le MEV au moyen du **chiffrement à seuil basé sur l'identité (tIBE)**, un schéma cryptographique dans lequel :
 
 1. **Chiffrement** : Les utilisateurs chiffrent leurs transactions avant de les diffuser. Les transactions chiffrées sont **opaques** — les proposants, les validateurs et les observateurs du mempool ne peuvent pas lire le contenu des transactions.
-2. **Inclusion** : Les proposants incluent les transactions chiffrées dans les blocs sans en connaître le contenu. Comme les données sont illisibles, l'asymétrie d'information est éliminée.
+2. **Inclusion** : Les proposants incluent les transactions chiffrées dans les blocs sans en connaître le contenu. À ce stade, les données leur sont illisibles.
 3. **Déchiffrement** : Une fois qu'une transaction est validée dans un bloc, un nombre seuil de validateurs fournissent des parts de déchiffrement. Une fois le seuil atteint, la transaction est déchiffrée et exécutée.
 
-Cette approche garantit qu'aucune partie ne peut déchiffrer une transaction avant qu'elle ne soit irréversiblement validée, éliminant le vecteur d'attaque MEV à la racine.
+Cette approche vise à limiter le front-running en masquant le contenu des transactions jusqu'à leur inclusion.
 
 ### Structure d'une transaction chiffrée
 
@@ -63,7 +63,7 @@ Sur les deux réseaux en production (mainnet et testnet), le module FairBlock es
 
 * L'ante handler `FairBlockDecorator` est branché dans le pipeline de traitement des transactions mais **laisse passer** toutes les transactions sans modification.
 * Lorsque `enabled` vaut `false` (la valeur par défaut), le décorateur délègue immédiatement au handler suivant de la chaîne.
-* L'activation complète du tIBE est prévue pour une version future, en attente d'une cérémonie de clés des validateurs pour établir les paramètres de chiffrement à seuil.
+* L'activation complète du tIBE n'est pas implémentée ; elle nécessiterait une cérémonie de clés des validateurs pour établir les paramètres de chiffrement à seuil.
 
 ### Configuration de FairBlock
 
@@ -107,7 +107,7 @@ Transactions à gas abstrait et sponsorisées. Cette voie permet des expérience
 
 ### État d'implémentation
 
-La configuration des voies est **purement déclarative (data-only)** sur les réseaux en production. Les définitions de voies (priorité, allocation d'espace de bloc) sont enregistrées à l'initialisation de l'application, mais le réordonnancement effectif du mempool via `PrepareProposal` et `ProcessProposal` est un jalon futur. Actuellement, toutes les transactions sont traitées dans l'ordre standard quelle que soit leur affectation de voie.
+La configuration des voies est **purement déclarative (data-only)** sur les réseaux en production. Les définitions de voies (priorité, allocation d'espace de bloc) sont enregistrées à l'initialisation de l'application, mais le réordonnancement du mempool via `PrepareProposal` et `ProcessProposal` n'est pas implémenté. Actuellement, toutes les transactions sont traitées dans l'ordre standard quelle que soit leur affectation de voie.
 
 ## Effet anti-MEV combiné (conception)
 
@@ -115,4 +115,4 @@ La configuration des voies est **purement déclarative (data-only)** sur les ré
 2. **Couche 2 : Priorisation (voies)** — Les transactions chiffrées de la voie MEV bénéficient de 20 % d'espace de bloc réservé. La priorité 90 garantit l'inclusion même en cas de congestion.
 3. **Couche 3 : Déchiffrement à seuil** — Ce n'est qu'après la validation du bloc que les validateurs révèlent les parts de déchiffrement. L'exigence de seuil empêche tout validateur isolé de procéder à un déchiffrement anticipé.
 
-Résultat visé : l'asymétrie d'information est éliminée à chaque étape du cycle de vie de la transaction, de la diffusion à l'exécution, une fois FairBlock activé. L'exigence de seuil répartit la confiance sur l'ensemble des validateurs, ce que ne font ni le déchiffrement temporisé ni les schémas commit-reveal à partie unique.
+Résultat visé, si FairBlock est activé : le front-running est limité parce que le contenu des transactions est masqué jusqu'à leur inclusion. L'exigence de seuil répartit la confiance sur l'ensemble des validateurs, ce que ne font ni le déchiffrement temporisé ni les schémas commit-reveal à partie unique.

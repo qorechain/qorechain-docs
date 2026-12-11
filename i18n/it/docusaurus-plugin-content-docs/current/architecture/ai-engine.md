@@ -21,7 +21,7 @@ Il motore QCAI (QoreChain AI) opera su tre livelli:
 
 Il livello di consenso è documentato separatamente in [Motore di Consenso PRISM](/architecture/prism-consensus-engine). Questa pagina copre i livelli di rete e applicazione.
 
-:::note Cosa viene applicato sulle reti attive (verificato il 23 ottobre 2026, mainnet e testnet allora entrambe sulla v3.2.4; la testnet è passata alla v3.2.6 il 27 ottobre 2026, alla v3.2.7 il 6 novembre 2026 e alla v3.2.8 il 12 novembre 2026; la mainnet è passata alla v3.2.6 il 4 novembre 2026, alla v3.2.7 il 12 novembre 2026, alla v3.2.8 il 18 novembre 2026 e alla v3.2.9 il 26 novembre 2026; la testnet è passata alla v3.2.9 il 20 novembre 2026 e alla v3.2.10 il 24 novembre 2026)
+:::note Cosa viene applicato sulle reti attive (verificato il 23 ottobre 2026, mainnet e testnet allora entrambe sulla v3.2.4; la testnet è passata alla v3.2.6 il 27 ottobre 2026, alla v3.2.7 il 6 novembre 2026 e alla v3.2.8 il 12 novembre 2026; la mainnet è passata alla v3.2.6 il 4 novembre 2026, alla v3.2.7 il 12 novembre 2026, alla v3.2.8 il 18 novembre 2026 e alla v3.2.9 il 26 novembre 2026; la testnet è passata alla v3.2.9 il 20 novembre 2026 e alla v3.2.10 il 24 novembre 2026; la mainnet è passata alla v3.2.10 il 9 dicembre 2026 e la testnet alla v3.3.0 l'8 dicembre 2026)
 Due parti di `x/ai` agiscono oggi sulle transazioni, sia sulla corsia Cosmos sia sulla corsia EVM:
 
 * Un **limite di frequenza per mittente**. Il limite attivo è di **600 transazioni al minuto per mittente** (`max_tx_per_minute`; la corsia EVM ha un proprio limite facoltativo, che non è impostato, quindi si applica lo stesso valore). Il "minuto" è contato su una finestra fissa di blocchi, non sul tempo reale, perché l'altezza del blocco è l'unico orologio condiviso da tutti i validatori. Un mittente che ha raggiunto il limite si vede rifiutare le transazioni successive finché quelle più vecchie non escono dalla finestra. Il limite è applicato sulla corsia Cosmos dalla v3.2.0 e su entrambe le corsie dalla v3.2.2.
@@ -177,10 +177,10 @@ Due contratti precompilati espongono le capacità di AI on-chain agli smart cont
 | `aiAnomalyCheck` | `0x0B02`  | Restituisce un flag booleano di anomalia e un punteggio di confidenza per una transazione |
 
 :::warning Non ancora attivo
-Questi due precompilati **non sono attivi** sulla mainnet (`qorechain-vladi`) né sulla testnet (`qorechain-diana`), verificato il 27 ottobre 2026; una chiamata restituisce dati vuoti. (Altri tre precompilati QoreChain, la coppia PQC e i parametri PRISM, sono attivi solo sulla testnet: il 4 novembre 2026 l'elenco `active_static_precompiles` della mainnet era ancora vuoto e una chiamata all'indirizzo dei parametri PRISM restituiva dati vuoti.) Verranno attivati solo dopo aver ottenuto un percorso di scoring in sola lettura e a virgola fissa. Vedi [Precompilati EVM: stato della rete](/developer-guide/evm-precompiles#network-status).
+Questi due precompilati **non sono attivi** sulla mainnet (`qorechain-vladi`) né sulla testnet (`qorechain-diana`), verificato il 27 ottobre 2026; una chiamata restituisce dati vuoti. (Altri quattro precompilati QoreChain, il bridge cross-VM, la coppia PQC e i parametri PRISM, sono attivi solo sulla testnet; l'11 dicembre 2026 l'elenco `active_static_precompiles` della mainnet era ancora vuoto.) Verranno attivati solo dopo aver ottenuto un percorso di scoring in sola lettura e a virgola fissa. Vedi [Precompilati EVM: stato della rete](/developer-guide/evm-precompiles#network-status).
 :::
 
-**Importante**: I precompilati EVM utilizzano **esclusivamente il motore euristico deterministico**. Non chiamano mai il sidecar, garantendo che tutta l'esecuzione EVM rimanga completamente deterministica e riproducibile. Dalla v3.2.3 il precompilato di controllo delle anomalie analizza una transazione senza scrivere stato; l'altro rafforzamento dei precompilati in quella release (il bridge CrossVM che rifiuta `STATICCALL`, misura la propria chiamata annidata sul gas del frame chiamante e raggiunge solo target QoreChain Native in allowlist) si applica una volta attivato il precompilato CrossVM. Al 27 ottobre 2026 l'elenco `active_static_precompiles` è vuoto sulla mainnet; sulla testnet contiene tre voci (PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` e PRISM Consensus Params `0x…0C01`), nessuna delle quali è un precompilato di IA.
+**Importante**: I precompilati EVM utilizzano **esclusivamente il motore euristico deterministico**. Non chiamano mai il sidecar, garantendo che tutta l'esecuzione EVM rimanga completamente deterministica e riproducibile. Dalla v3.2.3 il precompilato di controllo delle anomalie analizza una transazione senza scrivere stato; l'altro rafforzamento dei precompilati in quella release (il bridge CrossVM che rifiuta `STATICCALL`, misura la propria chiamata annidata sul gas del frame chiamante e raggiunge solo target in allowlist) si applica ovunque il precompilato CrossVM sia attivo. All'11 dicembre 2026 l'elenco `active_static_precompiles` è vuoto sulla mainnet; sulla testnet contiene quattro voci (bridge CrossVM `0x…0901`, PQC Verify `0x…0A01`, PQC Key Status `0x…0A02` e PRISM Consensus Params `0x…0C01`), nessuna delle quali è un precompilato di IA.
 
 ## Attestazione TEE
 
@@ -202,7 +202,7 @@ Il modulo AI definisce le interfacce per l'attestazione del **Trusted Execution 
 3. **Produci un report di attestazione** — L'enclave produce un report di attestazione che vincola l'hash del modello, l'hash dell'input e l'hash dell'output.
 4. **Verifica l'attestazione on-chain** — I validatori verificano l'attestazione on-chain prima di accettare i risultati dell'inferenza.
 
-L'attestazione TEE è attualmente nella fase di specifica dell'interfaccia. L'implementazione è prevista per una versione futura.
+L'attestazione TEE è attualmente nella fase di specifica dell'interfaccia; non è implementata.
 
 ## Apprendimento federato
 
@@ -225,11 +225,11 @@ Pending --> Training --> Aggregating --> Complete
 
 Ogni round è configurato con un numero minimo/massimo di partecipanti, timeout, learning rate, norma di clipping del gradiente e un moltiplicatore di rumore opzionale per la privacy differenziale. Tutti gli invii di gradiente sono firmati con firme PQC (Dilithium-5).
 
-L'apprendimento federato è attualmente nella fase di specifica dell'interfaccia. L'implementazione è prevista per una versione futura.
+L'apprendimento federato è attualmente nella fase di specifica dell'interfaccia; non è implementato.
 
 ## Query
 
-`qorechaind query ai config` e `qorechaind query ai stats` (gRPC) sono le query del modulo. Oggi il modulo non ha route REST: le route `/ai/v1/...` per stima delle commissioni, indagini sulle frodi, raccomandazioni di rete e circuit breaker non sono servite né sulla mainnet né sulla testnet.
+`qorechaind query ai config` e `qorechaind query ai stats` (gRPC) sono le query del modulo. Via REST entrambe le reti servono `/qorechain/ai/v1/config`, `/qorechain/ai/v1/stats` e `/qorechain/ai/v1/flagged/{tx_hash}`. Le route `/ai/v1/...` per stima delle commissioni, indagini sulle frodi, raccomandazioni di rete e circuit breaker non sono servite né sulla mainnet né sulla testnet.
 
 ## Correlati
 

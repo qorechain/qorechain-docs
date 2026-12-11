@@ -10,7 +10,7 @@ sidebar_position: 6
 Questa guida è una breve introduzione al lancio di un rollup specifico per applicazione che effettua il settlement su QoreChain con il Rollup Development Kit (RDK). I comandi passo passo si trovano in **[Distribuire un Rollup](/rollups/deploying-a-rollup)**; questa pagina copre ciò di cui hai bisogno prima di iniziare.
 
 :::caution Funzionalità in fase iniziale
-Nessun rollup è stato ancora creato su nessuna delle due reti (verificato il 27 ottobre 2026 sulla testnet e il 4 novembre 2026 sulla mainnet). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) esegue la versione della chain **v3.2.9** dal 26 novembre 2026 (la v3.2.8 dal 18 novembre, la v3.2.7 dal 12 novembre, la v3.2.6 dal 4 novembre, la v3.2.5 dal 29 ottobre), che porta le regole di settlement descritte in [comportamento della chain v3.2.5](/rollups/overview#v325) (qualsiasi account può risolvere una challenge, i batch si finalizzano in ordine); la testnet (**`qorechain-diana`**, EVM chain ID **9800**) esegue la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre (la v3.2.8 dal 12 novembre, la v3.2.7 dal 6 novembre, prima la v3.2.6), e la sua finestra di contestazione predefinita è di 1 ora anziché di 7 giorni. Convalida prima sulla testnet; il comportamento della finestra di contestazione è descritto in [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement).
+Nessun rollup è stato creato sulla mainnet. La testnet ha rollup, inclusi rollup SNARK con batch finalizzati (verificato l'11 dicembre 2026). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) esegue la versione della chain **v3.2.10** dal 9 dicembre 2026 (la v3.2.9 dal 26 novembre, la v3.2.8 dal 18 novembre, la v3.2.7 dal 12 novembre, la v3.2.6 dal 4 novembre, la v3.2.5 dal 29 ottobre), che porta le regole di settlement descritte in [comportamento della chain v3.2.5](/rollups/overview#v325) (qualsiasi account può risolvere una challenge, i batch si finalizzano in ordine) e le [modifiche della v3.2.8](/rollups/rdk-v328); la testnet (**`qorechain-diana`**, EVM chain ID **9800**) esegue la v3.3.0 dall'8 dicembre 2026, dopo la v3.2.10 dal 24 novembre, e la sua finestra di contestazione predefinita è di 1 ora anziché di 7 giorni. Convalida prima sulla testnet; il comportamento della finestra di contestazione è descritto in [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement).
 :::
 
 ---
@@ -29,11 +29,11 @@ L'RDK viene fornito con cinque profili preimpostati, ciascuno ottimizzato per un
 | -------------- | ------------------- | --------- | --------------- | ------------ | -------- | ----------------- |
 | **defi**       | zk (SNARK)          | dedicated | native          | EIP-1559     | EVM      | Applicazioni DeFi/AMM (lending, DEX, derivati) |
 | **gaming**     | based               | based     | native          | flat         | custom   | Stato di gioco ad alto throughput ed esperienze in tempo reale |
-| **nft**        | optimistic (fraud)  | dedicated | native (Celestia DA pianificato) | standard | QoreChain Native | Minting NFT e workload di marketplace |
+| **nft**        | optimistic (fraud)  | based | native (Celestia DA pianificato) | standard | QoreChain Native | Minting NFT e workload di marketplace |
 | **enterprise** | based               | based     | native          | subsidized   | EVM      | Distribuzioni permissioned e consortium con commissioni sponsorizzate |
-| **custom**     | default: optimistic (fraud) | dedicated | native | standard | EVM | Default di partenza; modifica ciò che il messaggio consente |
+| **custom**     | default: optimistic (fraud) | based | native | standard | EVM | Default di partenza; modifica ciò che il messaggio consente |
 
-Vedi [Profili Preimpostati](/rollups/preset-profiles) per i dettagli e le note sulla maturità (ad esempio, il settlement ZK, e quindi il profilo `defi`, non può ancora essere usato su nessuna delle due reti, e il sequencing `based` al momento significa che l'invio è a carico del creatore).
+I nuovi rollup `nft` e `custom` richiedono `--execution-vm qledger-v1 --sequencing based` (dalla v3.2.8). Vedi [Profili Preimpostati](/rollups/preset-profiles) per i dettagli e le note sulla maturità (ad esempio, sulla mainnet non esiste alcun rollup ZK, e quindi alcun rollup `defi`, e il settlement ZK non è pronto per la produzione).
 
 ---
 
@@ -51,12 +51,12 @@ Vedi [Profili Preimpostati](/rollups/preset-profiles) per i dettagli e le note s
 
 ## Suggerimenti {#tips}
 
-* Inizia con un profilo preimpostato. I preset impostano la modalità di settlement, il sequencer, il backend di disponibilità dei dati e la VM; `create-rollup` accetta solo l'id, il profilo, lo stake e un `--vm` facoltativo.
+* Inizia con un profilo preimpostato. I preset impostano la modalità di settlement, il sequencer, il backend di disponibilità dei dati e la VM; `create-rollup` accetta l'id, il profilo e lo stake, più i flag facoltativi `--vm`, `--sequencing`, `--execution-vm`, `--privacy` e `--verification-key-file`.
 * Il burn di creazione dell'1 % si applica allo stake che fornisci.
 * I batch vengono regolati senza un'ancora a meno che tu non invii con essi la firma post-quantum del creatore (`--anchor-signature` su `tx rdk submit-batch`, disponibile dalla v3.2.2). Vedi [State Anchoring](/architecture/rollup-development-kit#state-anchoring).
-* I prelievi verso L1 (`tx rdk execute-withdrawal`) vengono pagati dal registro di escrow del tuo rollup e funzionano sulla mainnet dalla v3.2.3; richiedono un batch finalizzato con una withdrawals root e usano solo `uqor`.
-* Oggi il creatore del rollup è chi invia i batch (nessun preset imposta un indirizzo di sequencer), quindi custodisci al sicuro la chiave del creatore: solo il creatore può mettere in pausa, riprendere o fermare il rollup.
-* L'RDK è pubblicato in cinque linguaggi (versione 0.8.0 su npm, PyPI, crates.io, Maven Central e sul proxy dei moduli Go; verificato il 31 ottobre 2026). Dalla 0.8.0 tutti e cinque i client firmano transazioni ibride quando gli fornisci la tua coppia di chiavi post-quantistiche, e la CLI `qorollup` lo fa dalla 0.7.1; le versioni precedenti firmano solo in modo classico, cosa che entrambe le reti rifiutano. Java richiede Java 21. Vedi [Modifiche e limiti dell'RDK](/rollups/deploying-a-rollup#rdk-050-limits).
+* I prelievi verso L1 (`tx rdk execute-withdrawal`) vengono pagati dal registro di escrow del tuo rollup e funzionano sulla mainnet dalla v3.2.3; richiedono un batch finalizzato con una withdrawals root e usano solo `uqor`. Sui rollup `qledger-v1` gli utenti depositano con `MsgDepositToRollup`, e i prelievi vengono pagati da quel pool di depositi, non dall'escrow del creatore.
+* Chi invia i batch dipende dal rollup. Su un rollup `qledger-v1` può inviare qualsiasi account che detenga un bond di submitter (1,000 QOR); vedi [Sequencing based](/rollups/rdk-v328#based-sequencing). Dove invia solo il sequencer e non ne è impostato nessuno, quello è il creatore, quindi custodisci al sicuro la chiave del creatore. Un rollup based viene messo in pausa, ripreso e fermato solo dalla governance; sugli altri rollup lo fa il creatore.
+* L'RDK è pubblicato in cinque linguaggi (versione 0.9.1 su npm, PyPI, crates.io, Maven Central e sul proxy dei moduli Go; verificato l'11 dicembre 2026). Dalla 0.8.0 tutti e cinque i client firmano transazioni ibride quando gli fornisci la tua coppia di chiavi post-quantistiche, e la CLI `qorollup` lo fa dalla 0.7.1; le versioni precedenti firmano solo in modo classico, cosa che entrambe le reti rifiutano. Java richiede Java 21. Vedi [Modifiche e limiti dell'RDK](/rollups/deploying-a-rollup#rdk-050-limits).
 * L'helper `suggest-profile` al momento restituisce un fallback fisso `defi` sugli endpoint pubblici, quindi scegli dalla tabella dei profili.
 
 ---

@@ -315,7 +315,7 @@ Bu paketlerden (`QorexIntegrationError.code`): `QOREX_NOT_INSTALLED`, `QOREX_USE
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Gezgin | `https://explore.qore.network` | aynı, test ağı seçili olarak |
 
-Bech32 öneki `qor` (doğrulayıcılar için `qorvaloper`), coin türü 118, yerel lane'de 6 ondalıklı `uqor` ve EVM'de 18 ondalıklı QOR birimi. Kullanıcılar gerçek kullanım için QoreX eklentisine (0.3.x) ihtiyaç duyar; testler yalnızca mock'a ihtiyaç duyar. Mock'tan gerçek yayınlar için hesabın [Musluk](/dashboard/faucet) üzerinden test ağı QOR'una ihtiyacı vardır (oturum açma gerekir); kendi anımsatıcı ifadenizi kullanın, asla herkese açık test ifadesini değil.
+Bech32 öneki `qor` (doğrulayıcılar için `qorvaloper`), coin türü 118, yerel lane'de 6 ondalıklı `uqor` ve EVM'de 18 ondalıklı QOR birimi. Kullanıcılar gerçek kullanım için QoreX eklentisine (0.4.x) ihtiyaç duyar; testler yalnızca mock'a ihtiyaç duyar. Mock'tan gerçek yayınlar için hesabın [Musluk](/dashboard/faucet) üzerinden test ağı QOR'una ihtiyacı vardır (oturum açma gerekir); kendi anımsatıcı ifadenizi kullanın, asla herkese açık test ifadesini değil.
 
 ## Güvenlik notları {#security}
 

@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain, `x/multilayer` modülü aracılığıyla **4 katmanlı hiyerarşik zincir mimarisi** uygular. Ana zincir, uzlaştırma ve güven kökü olarak hizmet ederken, alt katmanlar (yan zincirler, ödeme zincirleri ve rollup'lar) farklı performans ve güvenlik dengeleriyle özelleşmiş iş yüklerini ele alır.
 
 :::caution Erken aşama yeteneği
-Modül ana ağda (zincir sürümü 26 Kasım 2026'dan beri **v3.2.9**) ve test ağında (20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri **v3.2.10**) dağıtılmıştır, ancak **her iki ağda da henüz hiçbir katman ve hiçbir bağlantı (anchor) yoktur** (30 Ekim 2026'da her ikisinde ve tekrar 4 Kasım 2026'da v3.2.6 üzerinde ana ağda kontrol edildi: `GET /qorechain/multilayer/v1/layers` boş bir liste döndürür). Aşağıdakilerin tamamı modülü inşa edildiği şekliyle anlatır; parametreler canlı değerlerdir. Ana ağda `MsgUpdateLayerStatus` mesajı şu anda devre kesici tarafından kapatılmıştır (bkz. [Zincir Parametreleri](/appendix/chain-parameters#circuit-breaker)); test ağında kapatılmamıştır.
+Modül ana ağda (zincir sürümü 9 Aralık 2026'dan beri **v3.2.10**) ve test ağında (8 Aralık 2026'dan beri **v3.3.0**) dağıtılmıştır. **Ana ağda hiçbir katman ve hiçbir bağlantı (anchor) yoktur** (11 Aralık 2026'da kontrol edildi: `GET /qorechain/multilayer/v1/layers` orada boş bir liste döndürür). Test ağında katmanlar ve bağlantılar vardır; güncel liste için aynı rotayı sorgulayın. Aşağıdakilerin tamamı modülü inşa edildiği şekliyle anlatır; parametreler canlı değerlerdir. Ana ağda `MsgUpdateLayerStatus` mesajı şu anda devre kesici tarafından kapatılmıştır (bkz. [Zincir Parametreleri](/appendix/chain-parameters#circuit-breaker)); test ağında kapatılmamıştır.
 :::
 
 ---
@@ -21,7 +21,7 @@ Aşağıdaki 4 katmanlı hiyerarşi, ana zinciri uzlaştırma ve güven kökü o
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ Ana zincir, tüm QoreChain ekosisteminin güven köküdür.
 | Özellik    | Değer                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Uzlaşma    | QoreChain uzlaşması (bugün devrede olanlar için bkz. [Uzlaşma Mekanizması](/architecture/consensus-mechanism)) |
-| Güvenlik   | Dilithium-5 imzalarıyla PQC güvenceli                                          |
+| Güvenlik   | Kuantum sonrası hesap imzaları (Dilithium-5); ana ağ doğrulayıcıları blokları Ed25519 ile imzalar |
 | Rol        | Uzlaştırma katmanı, durum bağlantısı (anchor) depolama, QCAI yönlendirme motoru, güven kökü |
-| Blok süresi | Ağa bağlıdır: ana ağda yaklaşık 3.1 saniye, test ağında yaklaşık 1.3 saniye (27 Ekim 2026'da ölçülmüştür) |
+| Blok süresi | Ağa bağlıdır: ana ağda yaklaşık 4.8 saniye, test ağında yaklaşık 1.5 saniye (11 Aralık 2026'da ölçülmüştür) |
 
 Tüm alt katmanlar, durum köklerini Hiyerarşik Bağlılık Şemaları (HCS) aracılığıyla periyodik olarak ana zincire bağlar.
 
@@ -98,7 +98,7 @@ Rollup'lar, Rollup Geliştirme Kiti (`x/rdk`) aracılığıyla dağıtılan **uy
 | Parametre                  | Değer                                       |
 | -------------------------- | ------------------------------------------- |
 | Uzlaştırma modları         | 4 (optimistic, zk, based, sovereign)        |
-| Maksimum kayıtlı rollup    | 100 (`max_rollups`); ancak aynı anda yalnızca 10 yan zincir türünde katman bulunabilir (`max_sidechains`), dolayısıyla en fazla 10 rollup bağlanabilir (anchor alabilir) bir katmana sahip olabilir |
+| Maksimum kayıtlı rollup    | 100 (`max_rollups`; testnet 200); yan zincir türündeki katmanlar `max_sidechains` ile sınırlıdır (mainnet'te 10, testnet'te 64); bu sınır, kaç rollup'ın bağlanabilir (anchor alabilir) bir katmana sahip olabileceğini de sınırlar |
 | Minimum oluşturucu teminatı | Rollup için 10,000 QOR, artı 1,000 QOR katman kayıt teminatı (`min_sidechain_stake`) |
 | Katman türü                | RDK aracılığıyla kaydedilen rollup'lar `sidechain` katman türünü kullanır (`rollup` katman türü tanımlıdır ancak `x/rdk` tarafından henüz kullanılmamaktadır) |
 | Hedef alanlar              | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ Her bağlantı, katman oluşturucusunun Dilithium-5 (ML-DSA-87) imzasını taş�
 
 * **v3.2.2'den önce: v1** (`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`; uzunluk öneki ve zincir kimliği yoktur, dolayısıyla bir v1 imzası her zincirde geçerlidir). Zincir, v3.2.2 yüksekliğinden itibaren v1 bağlantısını kabul etmez.
 
-Mesaj sürümler arasında değişebileceğinden, bir istemci biçimi koda sabit yazmak yerine uygulanmış plan yüksekliğinden (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` uygulanmadığı anlamına gelir) seçmelidir. Bir RDK toplu işi için eşleme şöyledir: `layer_id` = rollup'ın katman kimliği, `layer_height` = toplu iş dizini, `state_root` = toplu işin durum kökü, `transaction_count` = toplu işin işlem sayısı ve boş bir `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` bu baytları çevrimdışı yazdırır. Bir imza, kayıtlı oluşturucu anahtarının bu baytları imzaladığını kanıtlar; bağlantının var olup olmadığı ise zincire sorulması gereken bir sorudur, dolayısıyla bir doğrulayıcı bağlantıyı güvendiği bir düğümden okumalıdır. Şu anda her iki ağda da hiçbir katman veya bağlantı yoktur. Bu, Rollup Geliştirme Kiti'nin [uzlaştırma makbuzlarının](/rollups/settlement-receipts) arkasındaki zincir üstü ilkeldir.
+Mesaj sürümler arasında değişebileceğinden, bir istemci biçimi koda sabit yazmak yerine uygulanmış plan yüksekliğinden (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` uygulanmadığı anlamına gelir) seçmelidir. Bir RDK toplu işi için eşleme şöyledir: `layer_id` = rollup'ın katman kimliği, `layer_height` = toplu iş dizini, `state_root` = toplu işin durum kökü, `transaction_count` = toplu işin işlem sayısı ve boş bir `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` bu baytları çevrimdışı yazdırır. Bir imza, kayıtlı oluşturucu anahtarının bu baytları imzaladığını kanıtlar; bağlantının var olup olmadığı ise zincire sorulması gereken bir sorudur, dolayısıyla bir doğrulayıcı bağlantıyı güvendiği bir düğümden okumalıdır. Mainnet'te hiçbir katman veya bağlantı yoktur (11 Aralık 2026'da kontrol edildi). Bu, Rollup Geliştirme Kiti'nin [uzlaştırma makbuzlarının](/rollups/settlement-receipts) arkasındaki zincir üstü ilkeldir.
 
 ---
 
@@ -263,7 +263,7 @@ Durum geçişleri keeper tarafından zorunlu kılınır. Geçersiz geçişler (�
 
 | Parametre                      | Tür    | Varsayılan      | Açıklama                                                |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | Maksimum aktif yan zincir sayısı                        |
+| `max_sidechains`               | uint64 | `10` (mainnet), `64` (testnet) | Maksimum aktif yan zincir sayısı                        |
 | `max_paychains`                | uint64 | `50`            | Maksimum aktif ödeme zinciri sayısı                     |
 | `min_anchor_interval`          | uint64 | `100`           | Durum bağlantıları arasındaki minimum blok sayısı       |
 | `max_anchor_interval`          | uint64 | `1,000`         | Durum bağlantıları arasındaki maksimum blok sayısı (zorunlu bağlantı) |
@@ -274,4 +274,4 @@ Durum geçişleri keeper tarafından zorunlu kılınır. Geçersiz geçişler (�
 | `routing_confidence_threshold` | string | `0.6`           | QCAI yönlendirme kararları için minimum güven           |
 | `cross_layer_fee_bundling`     | bool   | `true`          | Genel Katmanlar Arası Ücret Paketlemeyi etkinleştir     |
 
-Bunlar, 23 Ekim 2026'da mainnet ve testnet üzerinde `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) tarafından döndürülen değerlerdir. v3.2.2'den beri modülün `MsgUpdateParams` mesajı yönlendirilebilir, dolayısıyla bir yönetişim önerisi bunları değiştirebilir.
+Bunlar, 23 Ekim 2026'da mainnet ve testnet üzerinde `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) tarafından döndürülen değerlerdir; 11 Aralık 2026'da okunduğunda testnet'in `max_sidechains` değeri 64'tür. v3.2.2'den beri modülün `MsgUpdateParams` mesajı yönlendirilebilir, dolayısıyla bir yönetişim önerisi bunları değiştirebilir.

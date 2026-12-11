@@ -26,8 +26,8 @@ Le binaire actuel, le genesis, les pairs, les seeds et un point de confiance de 
 Les champs du manifeste incluent `binary` (url + sha256), `genesis` (url + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (un point de confiance actualisé toutes les heures) et `minCompatible`. Les étapes d'installation et de connexion ci-dessous récupèrent ce manifeste et utilisent ses valeurs actuelles.
 :::
 
-:::caution Utilisez la version que nomme le manifeste : v3.2.9 sur le mainnet, v3.2.10 sur le testnet
-Un nœud qui se synchronise depuis le genesis ou qui rejoue depuis un snapshot franchit plusieurs mises à niveau de gouvernance (voir [Mises à niveau](#upgrades) ci-dessous) : installez donc toujours le binaire vers lequel pointe le manifeste, car il porte tous les gestionnaires de mise à niveau. Sur le **mainnet**, `version` et `minCompatible` du manifeste valent tous deux `3.2.9` (la v3.2.9 a été appliquée à la hauteur 4,420,000 le 26 novembre 2026, proposition de gouvernance 18) ; un nœud qui rejoint le réseau maintenant a donc besoin de la v3.2.9 : un binaire plus ancien s'arrête à la hauteur de mise à niveau qu'il ne connaît pas. La version est le bundle `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` (111,751,202 octets, SHA-256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`, lu dans le manifeste le 29 novembre 2026 ; le manifeste en direct fait foi). Le bundle contient `qorechaind` et un répertoire `lib/` de bibliothèques partagées ; copiez le répertoire entier. Les nouveaux nœuds devraient rejoindre le réseau par synchronisation d'état (state sync, voir [Amorçage rapide](#fast-bootstrap)). Un nœud encore sur la v3.2.8 s'est arrêté à la hauteur 4,420,000 avec `UPGRADE "v3.2.9" NEEDED` : installez le bundle et redémarrez, et son état est conservé. Sur le **testnet**, `version` et `minCompatible` du manifeste valent tous deux `3.2.10` (appliquée à la hauteur 10,654,800 le 24 novembre 2026 par la proposition accélérée 43 du testnet) ; un nœud qui rejoint le testnet a donc besoin de la v3.2.10. La version est le bundle `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octets, SHA-256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`, lu le 29 novembre 2026). Un nœud de testnet encore sur la v3.2.9 s'arrête à la hauteur 10,654,800 avec `UPGRADE "v3.2.10" NEEDED` : remplacez `qorechaind`, copiez le répertoire `lib/` entier du bundle et redémarrez-le. Les [réglages de nœud v3.2.8](#v328-node) s'appliquent aux versions ultérieures sur les deux réseaux. N'exécutez pas un binaire de testnet sur le mainnet, ni l'inverse : chaque répertoire porte sa propre version (voir [Mises à niveau](#upgrades)). Vérifiez la `version` du manifeste par rapport à `minCompatible` avant de faire confiance à `binary.url`.
+:::caution Utilisez la version que nomme le manifeste : v3.2.10 sur le mainnet, v3.3.0 sur le testnet
+Un nœud qui se synchronise depuis le genesis ou qui rejoue depuis un snapshot franchit plusieurs mises à niveau de gouvernance (voir [Mises à niveau](#upgrades) ci-dessous) : installez donc toujours le binaire vers lequel pointe le manifeste, car il porte tous les gestionnaires de mise à niveau. Sur le **mainnet**, la `version` du manifeste est `3.2.10` et `minCompatible` est `3.2.9` (la v3.2.10 a été appliquée à la hauteur 4,653,500 le 9 décembre 2026, proposition de gouvernance accélérée 21) ; un nœud qui rejoint le réseau maintenant a donc besoin de la v3.2.10 : un binaire plus ancien s'arrête à une hauteur de mise à niveau qu'il ne connaît pas. La version est le bundle `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111,889,348 octets, SHA-256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`, lu dans le manifeste le 11 décembre 2026 ; le manifeste en direct fait foi). Le bundle contient `qorechaind` et un répertoire `lib/` de bibliothèques partagées ; copiez le répertoire entier. Les nouveaux nœuds devraient rejoindre le réseau par synchronisation d'état (state sync, voir [Amorçage rapide](#fast-bootstrap)). Un nœud encore sur la v3.2.9 s'est arrêté à la hauteur 4,653,500 avec `UPGRADE "v3.2.10" NEEDED` : remplacez `qorechaind` et l'intégralité du répertoire `lib/` et redémarrez, et son état est conservé. Pour vérifier une copie préparée avant de basculer, exécutez `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` avec l'utilisateur du nœud. Sur le **testnet**, `version` et `minCompatible` du manifeste valent tous deux `3.3.0` (appliquée à la hauteur 11,529,500 le 8 décembre 2026 par la proposition accélérée 73 du testnet) ; un nœud qui rejoint le testnet a donc besoin de la v3.3.0. La version est le bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 octets, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, lu le 11 décembre 2026). Un nœud de testnet encore sur la v3.2.10 s'arrête à la hauteur 11,529,500 avec `UPGRADE "v3.3.0" NEEDED` : remplacez `qorechaind`, copiez le répertoire `lib/` entier du bundle et redémarrez-le. Les [réglages de nœud v3.2.8](#v328-node) s'appliquent aux versions ultérieures sur les deux réseaux. N'exécutez pas un binaire de testnet sur le mainnet, ni l'inverse : chaque répertoire porte sa propre version (voir [Mises à niveau](#upgrades)). Vérifiez la `version` du manifeste par rapport à `minCompatible` avant de faire confiance à `binary.url`.
 
 Un binaire compilé à partir des sources publiques (la compilation communautaire) refuse de démarrer sur l'un ou l'autre des réseaux publics (v3.2.3 et ultérieures) : il ne peut pas vérifier les signatures post-quantiques ni rejouer fidèlement les blocs des réseaux. Utilisez uniquement l'archive de release.
 
@@ -46,14 +46,16 @@ Deux paramètres comptent à partir de la v3.2.1 : gardez l'horloge système syn
 | Objectif principal      | Servir RPC/REST/gRPC/EVM (et SVM) aux intégrations | Sécuriser le réseau (les récompenses de staking s'appliquent) |
 | Exposition publique     | Points de terminaison RPC/EVM généralement exposés | Validateur caché derrière des nœuds sentinelles |
 
+Les validateurs du mainnet signent avec Ed25519 uniquement. Sur le testnet, à partir du bloc 11,572,700 (9 décembre 2026), un validateur doit aussi signer avec ML-DSA-65 en plus d'Ed25519.
+
 ---
 
 ## Réseaux cibles
 
 | Réseau   | Chain ID            | EVM chain ID         | Notes                          |
 | -------- | ------------------- | -------------------- | ------------------------------ |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principal — en direct depuis le 7 juin 2026 ; version de nœud v3.2.9 (depuis le 26 nov. 2026) |
-| Testnet  | `qorechain-diana`   | `9800`               | Répétez d'abord vos intégrations ici ; version de nœud v3.2.10 (depuis le 24 nov. 2026) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principal ; premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026 ; version de nœud v3.2.10 (depuis le 9 déc. 2026) |
+| Testnet  | `qorechain-diana`   | `9800`               | Répétez d'abord vos intégrations ici ; version de nœud v3.3.0 (depuis le 8 déc. 2026) |
 
 Remplacez le `--chain-id` approprié pour votre réseau cible tout au long de ce guide. Les exemples utilisent le mainnet par défaut.
 
@@ -75,7 +77,7 @@ Un SSD NVMe est fortement recommandé : l'état de la chaîne et les stores EVM/
 
 ### Docker Compose
 
-Un déploiement nœud uniquement avec Docker Compose. Il n'existe aucune image `qorechaind` publiée publiquement à récupérer (rien n'est publié sous l'organisation Docker Hub du projet). Le `Dockerfile` du dépôt public construit le binaire **communautaire** (sans bibliothèque post-quantique, keepers factices) : il convient au développement local mais ne peut pas suivre le mainnet ni le testnet, et depuis la v3.2.3 il refuse de démarrer sur ceux-ci. Pour un nœud de réseau, construisez votre propre image à partir de l'**archive de release** indiquée dans `latest.json`, étiquetez-la avec la version de la release (**v3.2.9** sur le mainnet et **v3.2.10** sur le testnet ; l'exemple ci-dessous est pour le mainnet), puis montez un volume persistant pour les données de la chaîne :
+Un déploiement nœud uniquement avec Docker Compose. Il n'existe aucune image `qorechaind` publiée publiquement à récupérer (rien n'est publié sous l'organisation Docker Hub du projet). Le `Dockerfile` du dépôt public construit le binaire **communautaire** (sans bibliothèque post-quantique, keepers factices) : il convient au développement local mais ne peut pas suivre le mainnet ni le testnet, et depuis la v3.2.3 il refuse de démarrer sur ceux-ci. Pour un nœud de réseau, construisez votre propre image à partir de l'**archive de release** indiquée dans `latest.json`, étiquetez-la avec la version de la release (**v3.2.10** sur le mainnet et **v3.3.0** sur le testnet ; l'exemple ci-dessous est pour le mainnet), puis montez un volume persistant pour les données de la chaîne :
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -92,7 +94,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.9 release/
+docker build -t qorechain-node:v3.2.10 release/
 ```
 
 L'archive contient `qorechaind` et un répertoire `lib/` avec ses bibliothèques partagées (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` et, à partir de la v3.2.8, `libwasmvmqore_v1.x86_64.so`). Copiez le répertoire `lib/` entier, et non des fichiers isolés ; l'image ci-dessus est uniquement `linux/amd64`, comme l'archive de release.
@@ -101,7 +103,7 @@ L'archive contient `qorechaind` et un répertoire `lib/` avec ses bibliothèques
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.9
+    image: qorechain-node:v3.2.10
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -120,6 +122,8 @@ services:
 volumes:
   qorechain-data:
 ```
+
+La SVM RPC écoute par défaut sur `127.0.0.1:8899`, le port publié ne répond donc pas tant que vous n'avez pas défini `address = "0.0.0.0:8899"` sous `[svm-rpc]` dans `app.toml`. Définissez les autres adresses d'écoute comme indiqué dans [Exposer les points de terminaison](#exposing-endpoints-for-integration).
 
 Initialisez le répertoire de données une fois (par exemple `docker compose run --rm qorechain-node init my-node --chain-id qorechain-vladi --home /root/.qorechaind` ; le genesis et la configuration des pairs sont couverts ci-dessous), puis démarrez :
 
@@ -248,6 +252,20 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 Le state sync recoupe le point de confiance auprès de **deux** serveurs RPC. Le champ `stateSync.rpcServers` du manifeste liste deux fois `https://rpc.qore.host` sur le mainnet (et deux fois `https://rpc-testnet.qore.host` sur le testnet) : deux entrées identiques satisfont le décompte mais annulent le recoupement. Ajoutez un second RPC que vous exploitez ou en lequel vous avez confiance de manière indépendante, et comparez le hash de confiance avec une seconde source, par exemple `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, qui doit être égal à `$TRUST_HASH`.
 :::
 
+**Testnet uniquement : définissez aussi `trust_pq_hash`.** Le testnet exige des signatures de validateurs post-quantiques à partir du bloc 11,572,700, et un nouveau nœud de testnet qui rejoint le réseau par state sync refuse de démarrer sans `trust_pq_hash` dans `[statesync]`. Le manifeste ne contient pas cette valeur et le script public de connexion ne la définit pas ; ajoutez-la donc à la main. La hauteur de confiance doit être de 11,572,700 ou plus. Prenez les 32 derniers octets de `keys.binding` à votre hauteur de confiance et écrivez-les sous forme de 64 caractères hexadécimaux :
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<64 HEX CHARACTERS>"
+```
+
+Ajoutez la ligne à votre section `[statesync]` existante. Ceci a été lu sur le point de terminaison en direct le 11 décembre 2026 (`keys.binding` fait 64 octets en base64) ; aucun nœud n'a été démarré avec la valeur pour cette page. Le mainnet n'a besoin d'aucun `trust_pq_hash`.
+
 En solution de repli/alternative, vous pouvez dériver vous-même une hauteur et un hash de confiance depuis le RPC public :
 
 ```bash
@@ -291,14 +309,15 @@ Les changements de consensus arrivent sous forme de **mises à niveau de gouvern
 | v3.2.7 | hauteur 4,164,600 (12 nov. 2026, proposition de gouvernance 16) | hauteur 9,594,600 (6 nov. 2026, proposition de gouvernance 33) |
 | v3.2.8 | hauteur 4,273,000 (18 nov. 2026, proposition de gouvernance 17) | hauteur 9,929,500 (12 nov. 2026, proposition de gouvernance 36) |
 | v3.2.9 | hauteur 4,420,000 (26 nov. 2026, proposition de gouvernance 18) | hauteur 10,424,000 (20 nov. 2026, proposition de gouvernance 39) |
-| v3.2.10 | non appliquée | hauteur 10,654,800 (24 nov. 2026, proposition de gouvernance accélérée 43) |
+| v3.2.10 | hauteur 4,653,500 (9 déc. 2026, proposition de gouvernance accélérée 21) | hauteur 10,654,800 (24 nov. 2026, proposition de gouvernance accélérée 43) |
+| v3.3.0 | non appliquée | hauteur 11,529,500 (8 déc. 2026, proposition de gouvernance accélérée 73) |
 
 **Ce qu'a fait l'opérateur d'un nœud pour la v3.2.4 (hauteur mainnet 3,742,566).** La proposition de gouvernance 13 a nommé le plan `v3.2.4` à la hauteur 3,742,566 (appliqué le 23 octobre 2026) : les nœuds sont restés en v3.2.3 jusqu'à cette hauteur, s'y sont arrêtés, puis ont redémarré en v3.2.4. Pour la prochaine mise à niveau coordonnée, les étapes sont les mêmes :
 
 1. Surveillez le manifeste (`https://download.qore.host/mainnet/latest.json`) : tant qu'il ne nomme pas la nouvelle version, il n'y a rien à installer, et un binaire du répertoire testnet n'est pas la version du mainnet.
 2. Lorsque le manifeste nomme la version, téléchargez l'archive depuis son `binary.url`, vérifiez le `sha256` (le texte de la proposition publie aussi le sha256 du binaire) et préparez-la **avant** la hauteur. Consultez `GET /cosmos/upgrade/v1beta1/current_plan` pour le plan en attente (`name` et `height`) et la hauteur actuelle avec `GET /status` sur le RPC.
 3. À la hauteur du plan, un nœud encore sur l'ancien binaire **s'arrête** (c'est le comportement voulu du module de mise à niveau, pas une défaillance) ; un nœud déjà sur le nouveau binaire applique le gestionnaire de mise à niveau et continue. Si le vôtre s'est arrêté en premier, remplacez le binaire et redémarrez. Après la mise à niveau, `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` renvoie la hauteur au lieu de `0` (3742566 sur le mainnet, 8337253 sur le testnet).
-4. Un nœud qui rejoint le mainnet maintenant installe la version que nomme le manifeste (v3.2.9 le 29 novembre 2026 ; vérifiez `version` par rapport à `minCompatible`).
+4. Un nœud qui rejoint le mainnet maintenant installe la version que nomme le manifeste (v3.2.10 le 11 décembre 2026 ; vérifiez `version` par rapport à `minCompatible`).
 
 La signature des transactions, les adresses, les décimales, les memos et les frais ne changent pas avec la v3.2.4.
 
@@ -311,6 +330,8 @@ La signature des transactions, les adresses, les décimales, les memos et les fr
 **v3.2.8 sur le mainnet (hauteur 4,273,000, 18 novembre 2026, proposition de gouvernance 17).** Les mêmes étapes se sont appliquées : le manifeste nommait `3.2.8` comme `version` (avec `minCompatible` `3.2.7`), et un nœud encore sur la v3.2.7 s'est arrêté à la hauteur du plan avec `UPGRADE "v3.2.8" NEEDED` ; installez le bundle v3.2.8, y compris le répertoire `lib/` entier, et redémarrez (voir [Runtime des contrats en v3.2.8](#v328-node) et la [liste de contrôle v3.2.8 pour les opérateurs de nœuds](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` renvoie `{"height":"4273000"}` sur le mainnet (lu le 19 novembre 2026). La lane SVM reste désactivée sur le mainnet, et le coupe-circuit y suspend toujours l'appel inter-VM ainsi que le téléversement et l'instanciation CosmWasm.
 
 **v3.2.9 sur le mainnet (hauteur 4,420,000, 26 novembre 2026, proposition de gouvernance 18).** Les mêmes étapes se sont appliquées : le manifeste nomme `3.2.9` comme `version` et `minCompatible`, et un nœud encore sur la v3.2.8 s'est arrêté à la hauteur du plan ; installez le bundle v3.2.9, y compris le répertoire `lib/` entier, et redémarrez. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.9` renvoie `{"height":"4420000"}` sur le mainnet. La lane SVM reste désactivée sur le mainnet, et le coupe-circuit y suspend toujours l'appel inter-VM ainsi que le téléversement et l'instanciation CosmWasm (vérifié le 29 novembre 2026).
+
+**v3.2.10 sur le mainnet (hauteur 4,653,500, 9 décembre 2026, proposition de gouvernance accélérée 21).** Le manifeste nomme `3.2.10` comme `version` (avec `minCompatible` `3.2.9`), et un nœud encore sur la v3.2.9 s'est arrêté à la hauteur prévue avec `UPGRADE "v3.2.10" NEEDED`. Remplacez `qorechaind` et l'intégralité du dossier `lib/` et redémarrez ; l'état du nœud est conservé. Vérifiez d'abord une copie préparée avec `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs`. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.10` renvoie `{"height":"4653500"}` sur le mainnet.
 
 Lisez l'enregistrement en direct avec `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` (`0` = non appliquée) et tout plan en attente avec `GET /cosmos/upgrade/v1beta1/current_plan`. La v3.2.2 a relevé les dépendances du moteur de consensus, de Cosmos SDK (v0.53.8) et d'IBC, et les contrôles de transaction plus stricts du SDK font que cette version remplace le binaire précédent à la hauteur de mise à niveau plutôt que nœud par nœud. La signature des transactions, les adresses, les décimales, les memos et les frais n'ont pas changé dans la v3.2.2 ni dans la v3.2.3.
 
@@ -344,7 +365,7 @@ Un nœud en version v3.2.8 ou ultérieure (donc aujourd'hui tous les nœuds des 
 
 ### Limites du nœud (`app.toml`) {#node-limits}
 
-À partir de la version de nœud v3.2.1, `init` écrit une section `[qorechain]` avec trois limites locales au nœud. Elles ne changent que ce que ce nœud garde en mémoire et ce qu'il place dans les blocs qu'il propose, jamais ce qu'un bloc doit contenir pour être valide :
+À partir de la version de nœud v3.2.1, `init` écrit une section `[qorechain]` avec des limites locales au nœud. Elles ne changent que ce que ce nœud garde en mémoire et ce qu'il place dans les blocs qu'il propose, jamais ce qu'un bloc doit contenir pour être valide :
 
 ```toml
 [qorechain]
@@ -357,6 +378,9 @@ prepare-proposal-budget = "1s"
 
 # Stop after this many candidates in a row that do not fit in the remaining block space (0 disables the cap).
 prepare-proposal-max-skips = 64
+
+# Longest a transaction simulation may run on this node ("0s" disables the limit).
+simulate-timeout = "5s"
 ```
 
 `init` écrit aussi l'EVM chain id du réseau dans le paramètre `evm-chain-id` de la section `[evm]` de `app.toml` (`9801` pour `--chain-id qorechain-vladi`, `9800` pour `qorechain-diana`). Un nœud dont l'`app.toml` contient une autre valeur démarre quand même, mais consigne une erreur au démarrage, et son propre JSON-RPC (`eth_chainId`, signature auprès de ce nœud) répond avec un mauvais chain id tant que vous n'avez pas corrigé le fichier ; le consensus n'est pas affecté. Les anciens binaires écrivaient la valeur du testnet (`9800`) quel que soit `--chain-id`, de sorte qu'un nœud mainnet initialisé il y a longtemps doit vérifier ce paramètre. Ne définissez pas `QORE_EVM_CHAIN_ID` sur une valeur autre que celle du réseau : un tel nœud refuse de démarrer.
@@ -459,7 +483,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Bonnes pratiques opérationnelles
 
-1. **Épinglez la version de la chaîne.** Exécutez la version que recommande le manifeste (**v3.2.9** sur le mainnet et **v3.2.10** sur le testnet le 29 novembre 2026), suivez les versions officielles pour les mises à niveau coordonnées et gardez l'horloge système synchronisée via NTP.
+1. **Épinglez la version de la chaîne.** Exécutez la version que recommande le manifeste (**v3.2.10** sur le mainnet et **v3.3.0** sur le testnet le 11 décembre 2026), suivez les versions officielles pour les mises à niveau coordonnées et gardez l'horloge système synchronisée via NTP.
 
 2. **Faites tourner des nœuds redondants.** Faites fonctionner au moins deux nœuds derrière un répartiteur de charge afin qu'un simple redémarrage ou une resynchronisation n'interrompe pas le trafic d'intégration.
 
@@ -492,7 +516,7 @@ qorechaind rollback --home <HOME>
 systemctl restart <unit>
 ```
 
-La commande est `qorechaind rollback` (une sous-commande de premier niveau) — il n'existe pas de sous-commande `comet rollback` ni d'option `--hard` pour celle-ci.
+La commande est `qorechaind rollback` (une sous-commande de premier niveau) ; il n'existe pas de sous-commande `comet rollback`. `--hard` supprime aussi le dernier bloc du stockage de blocs ; ne l'ajoutez que si vous en avez besoin.
 
 ### La restauration d'un snapshot boucle en crash à cause d'un `priv_validator_state.json` manquant
 

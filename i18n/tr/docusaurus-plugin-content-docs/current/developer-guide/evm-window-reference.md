@@ -10,7 +10,7 @@ sidebar_position: 7
 Bir Ethereum işlemi yalnızca bir secp256k1 imzası taşır, başka hiçbir şey taşımaz; bu yüzden QoreChain'in diğer tüm işlemlerden istediği kuantum sonrası (ML-DSA-87) imzayı taşıyamaz. **EVM yetkilendirme penceresi** bu boşluğu kapatır. Hesap önce kuantum sonrası anahtarıyla imzalanmış **olan** bir QoreChain Native mesajıyla sınırlı bir pencere açar; EVM hattı da hesabın sıradan MetaMask, ethers.js, Hardhat veya Foundry işlemlerini yalnızca pencere onları kapsadığı sürece kabul eder. Bu sayfa, bir pencerenin **v3.2.8** sürümünde nasıl davrandığının eksiksiz başvurusudur.
 
 :::note v3.2.8 nerede çalışır
-**`qorechain-vladi`** ana ağı 26 Kasım 2026'dan beri **v3.2.9** çalıştırır (yönetişim önerisi 18, yükseklik 4.420.000); **`qorechain-diana`** test ağı 24 Kasım 2026'dan beri **v3.2.10** çalıştırır. Aşağıda "v3.2.8" olarak işaretlenen seçenekler ve kurallar her ikisinde de geçerlidir; "v3.2.9" olarak işaretlenen sorgu listeleri de öyle. v3.2.8'in altındaki bir düğüm, yeni listeleri ayarlayan bir pencere mesajını reddeder. Bu sayfadaki denetimler ve test çalıştırmaları test ağında yapıldı.
+**`qorechain-vladi`** ana ağı 9 Aralık 2026'dan beri **v3.2.10** çalıştırır (21 numaralı hızlandırılmış yönetişim önerisi, yükseklik 4.653.500); **`qorechain-diana`** test ağı 8 Aralık 2026'dan beri **v3.3.0** çalıştırır. Aşağıda "v3.2.8" olarak işaretlenen seçenekler ve kurallar her ikisinde de geçerlidir; "v3.2.9" olarak işaretlenen sorgu listeleri de öyle. v3.2.8'in altındaki bir düğüm, yeni listeleri ayarlayan bir pencere mesajını reddeder. Bu sayfadaki denetimler ve test çalıştırmaları test ağında yapıldı.
 :::
 
 ## Neden önemli {#why}
@@ -244,7 +244,7 @@ SDK sizin yerinize asla bir pencere açmaz. Bir pencere harcamayı yetkilendirir
 
 | Alan (CLI bayrağı) | Limit | Anlamı |
 | ---------------- | ----- | ------- |
-| `blocks` (ilk argüman) | 1 ile 17,280 arası | Pencere, açılış yüksekliği artı `blocks` değerinden sonra hiçbir şeyi kabul etmez. Bu bir süre değil, blok sayısıdır: bugünkü blok sürelerinde test ağında yaklaşık 5 saat, ana ağda yaklaşık 15 saat |
+| `blocks` (ilk argüman) | 1 ile 17,280 arası | Pencere, açılış yüksekliği artı `blocks` değerinden sonra hiçbir şeyi kabul etmez. Bu bir süre değil, blok sayısıdır: bugünkü blok sürelerinde test ağında yaklaşık 7 saat, ana ağda yaklaşık 23 saat |
 | `max_txs` (ikinci argüman) | 1 ile 1,000 arası | Kaç EVM işlemi kabul ettiği |
 | `max_value` (üçüncü argüman) | pozitif | Pencerenin hesaptan çıkmasına izin verdiği toplam uqor: aktarılan değer **artı** kabul edilen her işlemin azami ücreti (gaz limiti çarpı ücret tavanı) |
 | `native_only` (`--native-only`) | true veya false | Yalnızca düz QOR transferlerini kabul eder: calldata yok, sözleşme oluşturma yok, kod taşıyan alıcı yok, EIP-7702 yetkilendirmesi yok |
@@ -321,7 +321,7 @@ Test ağı 12 Kasım 2026'da `tx_max_gas` **30000000** ve `precompile_input_max_
 
 | Limit | Değer | Anlamı |
 | ----- | ----- | ------- |
-| `tx_max_gas` | 30,000,000 | Bir EVM işleminin isteyebileceği en fazla gaz; bunun üzerinde işlem çalışmadan önce reddedilir. Bir Native mesajın başlattığı EVM çalıştırmaları aynı bütçeyi paylaşır |
+| `tx_max_gas` | ana ağda 30,000,000; test ağında v3.3.0'dan itibaren 16,777,216 | Bir EVM işleminin isteyebileceği en fazla gaz; bunun üzerinde işlem çalışmadan önce reddedilir. Bir Native mesajın başlattığı EVM çalıştırmaları aynı bütçeyi paylaşır |
 | `precompile_input_max_bytes` | 16,384 | Korumalı durumlu bir precompile'ın kabul ettiği en büyük girdi |
 | Pencere `blocks` | 17,280 | En uzun pencere |
 | Pencere `max_txs` | 1,000 | Bir penceredeki en fazla işlem |

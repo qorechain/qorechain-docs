@@ -23,7 +23,7 @@ QoreChain'in ekonomik modeli yerel **QOR** token'ını merkeze alır ve **sonlu,
 | **Bech32 öneki**          | `qor` (hesaplar: `qor1...`, validatörler: `qorvaloper...`) |
 
 :::note
-Bu sayfadaki rakamlar, 7 Haziran 2026'dan bu yana canlı olan, 26 Kasım 2026'dan beri **v3.2.9** sürümünü çalıştıran (4.420.000 yüksekliği, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, öneri 16; v3.2.6, 4.020.000 yüksekliğinde 4 Kasım 2026'da, öneri 15, v3.2.5, 3.906.833 yüksekliğinde 29 Ekim 2026'da, öneri 14, ve v3.2.4, 3.742.566 yüksekliğinde 23 Ekim 2026'da uygulanmıştı) **mainnet**'i (`qorechain-vladi`, EVM zincir ID **9801**) tanımlar. İmzalama, adresler, ondalıklar, memolar ve ücretler v3.2.6 veya v3.2.7'de değişmedi. **`qorechain-diana`** testnet'inin (EVM zincir ID **9800**, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri sürüm **v3.2.10**) kendi emisyon ve arz geçmişi vardır (testnet arzı mainnet'inkinin çok üzerindedir ve emisyonu zaten üst sınırı aşmıştır), bu nedenle mainnet rakamlarını kullanın. Her blokla değişen tutarlar, okundukları tarihle işaretlenmiştir (23 Ekim 2026).
+Bu sayfadaki rakamlar, ilk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu: 29 Haziran 2026), 9 Aralık 2026'dan beri **v3.2.10** sürümünü çalıştıran (4.653.500 yüksekliği, yönetişim önerisi 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, öneri 16; v3.2.6, 4.020.000 yüksekliğinde 4 Kasım 2026'da, öneri 15, v3.2.5, 3.906.833 yüksekliğinde 29 Ekim 2026'da, öneri 14, ve v3.2.4, 3.742.566 yüksekliğinde 23 Ekim 2026'da uygulanmıştı) **mainnet**'i (`qorechain-vladi`, EVM zincir ID **9801**) tanımlar. İmzalama, adresler, ondalıklar, memolar ve ücretler v3.2.6 veya v3.2.7'de değişmedi. **`qorechain-diana`** testnet'inin (EVM zincir ID **9800**, 8 Aralık 2026'dan beri sürüm **v3.3.0**) kendi emisyon ve arz geçmişi vardır (testnet arzı mainnet'inkinin çok üzerindedir ve emisyonu zaten üst sınırı aşmıştır), bu nedenle mainnet rakamlarını kullanın. Her blokla değişen tutarlar, okundukları tarihle işaretlenmiştir (23 Ekim 2026).
 :::
 
 ---
@@ -41,7 +41,7 @@ QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.
 | --- | --- |
 | Emisyon modu | `fixed` (v3.1.94'ten beri, yükseklik 2.122.074 — 26 Ağustos 2026) |
 | Epoch başına emisyon | **86.000 QOR** (yönetişim önerisi 10'a kadar 16.239 QOR; 86.000 QOR'luk ilk epoch 3.672.000 numaralı blokta başlar) |
-| Epoch uzunluğu | 43.200 blok (şu anki ≈3,1 sn blok süresiyle yaklaşık 37,7 saat) |
+| Epoch uzunluğu | 43.200 blok (yaklaşık 4,8 sn'lik bir blok süresiyle yaklaşık 57,5 saat; 11 Aralık 2026'da ölçüldü) |
 | Kümülatif üst sınır (`max_total_emission`) | **590.000.000 QOR** (öneri 10'a kadar 114.285.714 QOR) |
 | Şimdiye kadar basılan (23 Ekim 2026, epoch 86) | 105.420.896,21 QOR (üst sınırın %17,87'si) |
 | Üst sınıra kalan | 484.579.103,79 QOR (epoch başına 86.000 QOR ile yaklaşık 5.635 epoch; sonuncusu kısmidir) |
@@ -56,7 +56,7 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 
 ## x/burn — Çok Kanallı Yakma Motoru
 
-`x/burn` modülü bugün mainnet'te **12 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te yalnızca `gas_fee` (23 Ekim 2026 itibarıyla 31.626.314,61 QOR) ve v3.2.2'den beri `failed_tx` (0,1355 QOR) için kayıtlı yakma vardır; diğerleri tanımlıdır ancak kayıtlı yakma yoktur. v3.2.4'ten itibaren on üçüncü bir kaynak olan `staking_tier_penalty` vardır; zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (testnet'te 19 Ekim 2026'dan beri ve mainnet'te 23 Ekim 2026'dan beri canlı; mainnet'te henüz erken açma kaydedilmedi; bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking)).
+`x/burn` modülü bugün mainnet'te **14 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te yalnızca `gas_fee`, `failed_tx` (v3.2.2'den beri) ve `staking_tier_penalty` için kayıtlı yakma vardır (11 Aralık 2026'da okundu: yaklaşık 32.193.998 QOR, 0,57 QOR ve 588,05 QOR); diğerlerinde kayıtlı yakma yoktur. `staking_tier_penalty`, zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (v3.2.4'ten beri; bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` v3.2.8'de eklendi ve yalnızca testnet'te kayıtlı yakmaları vardır.
 
 ### Yakma Kanalları
 
@@ -65,7 +65,7 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 | 1  | `gas_fee`           | İşlem ücretleri                | Tüm gas ücretlerinin %30'u yakılır              |
 | 2  | `contract_create`   | Akıllı kontrat dağıtımı        | Kontrat oluşturma başına sabit 100 QOR ücret yakılır |
 | 3  | `ai_service`        | AI modülü kullanım ücretleri   | AI hizmet ücretlerinin %50'si yakılır           |
-| 4  | `bridge_fee`        | Zincirler arası köprü ücretleri | Köprü ücretlerinin %100'ü yakılır               |
+| 4  | `bridge_fee`        | Zincirler arası köprü ücretleri | Her QCB çekme ücretinin %20'si yakılır; hiçbir köprü ücreti alınmamıştır |
 | 5  | `treasury_buyback`  | Hazine işlemleri                | Hazineden periyodik geri alım ve yakma          |
 | 6  | `failed_tx`         | Başarısız işlem gası            | Başarısız işlemlerden gelen gas'ın %10'u yakılır (zincir tarafından v3.2.2'den itibaren uygulanır) |
 | 7  | `xqore_penalty`     | xQORE erken çıkış cezaları      | Ceza tutarları yakma sürecinden geçirilir       |
@@ -73,7 +73,9 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 | 9  | `tge`               | Token üretim etkinliği          | 80.000.000 QOR'luk TGE yakması genesis'ten önce gerçekleşti (genesis arzı 4.420.000.000 QOR'dur); bu kanal ayrılmıştır ve 0 kaydeder |
 | 10 | `rollup_create`     | Rollup dağıtımı                 | Rollup oluşturma stake'inin %1'i yakılır        |
 | 11 | `milestone`         | İşlem sayısı kilometre taşları  | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz tetiklenen yok) |
-| 12 | `amm`               | AMM                             | AMM protokol ücretleri için ayrılmıştır (kayıt yok) |
+| 12 | `amm`               | AMM                             | AMM protokol ücretleri için ayrılmıştır (mainnet'te kayıt yok) |
+| 13 | `staking_tier_penalty` | Zaman kilitli bir delegasyonun erken açılması | Yakılan ceza (v3.2.4'ten beri) |
+| 14 | `rollup_slash`     | Rollup gönderici teminatları     | Kesilen bir teminatın yakılan payı (v3.2.8'den beri) |
 
 `contract_create`, `ai_service`, `bridge_fee` ve `auto_buyback` kanalları bugün etkin değildir: QoreChain Native yüklemesi kapalıdır, AI hizmet ücretleri ve köprü canlı değildir.
 
@@ -114,13 +116,15 @@ Bölüşüm, hem işlem ücretlerini hem de `x/inflation` tarafından basılan e
 | `gas_burn_rate`          | 0.30                          | Yakılan gas ücretlerinin oranı (%30)             |
 | `contract_create_fee`    | 100.000.000 uqor (100 QOR)    | Kontrat oluşturma için sabit yakma ücreti        |
 | `ai_service_burn_rate`   | 0.50                          | Yakılan AI hizmet ücretlerinin oranı (%50)       |
-| `bridge_burn_rate`       | 1.00                          | Yakılan köprü ücretlerinin oranı (%100)          |
+| `bridge_burn_rate`       | 1.00                          | Eski köprü ücreti yakma oranı (%100); QCB rotaları bir çekme ücretinin %20'sini yakar |
 | `failed_tx_burn_rate`    | 0.10                          | Yakılan başarısız işlem gas'ının oranı (%10)     |
 | `validator_share`        | 0.37                          | Ücret toplayıcının validatörlere giden payı      |
 | `treasury_share`         | 0.20                          | Hazineye giden pay                               |
 | `staker_share`           | 0.10                          | Stakerlara giden pay                             |
 | `light_node_share`       | 0.03                          | Light node'lara giden pay                        |
 | `enabled`                | true                          | Modül etkinleştirme bayrağı                      |
+
+Bunlar mainnet değerleridir. Testnet şu anda farklı paylar kullanır; `/qorechain/burn/v1/params` adresinden okuyun.
 
 Her yakma olayı; kaynağı, tutarı, blok yüksekliği ve ilişkili işlem hash'i ile birlikte zincir üzerinde kaydedilir. Toplu istatistikler kanal başına ve toplamda sorgulanabilir.
 
@@ -137,12 +141,12 @@ Her yakma olayı; kaynağı, tutarı, blok yüksekliği ve ilişkili işlem hash
 
 **Sıkışmış payın düzeltilmiş kalanı.** v3.2.3 yükseltmesinde (yükseklik 3.662.051, 20 Ekim 2026) zincir, sıkışmış pay kaydını yeniden hesapladı; kayıt o zaman 3.807.496,785528 QOR olarak duruyordu (`GET /qorechain/burn/v1/stranded_rewards` içindeki `reserved`; yanında `released`, 6.693.045,921330 QOR). Yönetişim önerisi 12 bu kalanı, 3.807.496,785528 QOR'u, vakfa serbest bıraktı: oylayan tüm bonded stake lehte oy vererek kabul edildi (oylama 21 Ekim 2026'da 20:01 UTC'de sona erdi). Kayıt `GET /qorechain/burn/v1/stranded_rewards` adresinden, öneri ise `GET /cosmos/gov/v1/proposals/12` adresinden kontrol edilebilir.
 
-**Light node havuzu şimdi.** v3.2.0 yükseltmesinden itibaren light node ödülleri yalnızca bir önceki dağıtım çalışmasından bu yana biriken tutardan, node başına bir tavanla ödenir. v3.2.3'ten beri tavan, **node başına 30 günde 2.000 QOR**'dur (`max_reward_per_month_per_node`); blok süresine ve node'un çalışma süresine göre orantılanır; blok başına değer (`max_reward_per_block_per_node`, 1.713 uqor) hâlâ bildirilir ancak artık kural değildir. Kazanılmayan her şey, yalnızca bir yönetişim oylamasının serbest bırakabileceği havuz rezervinde kalır. Öneri 8'den sonra rezerv yeniden birikir: 27 Ekim 2026'da mainnet havuzunun `reserved` değeri (`GET /qorechain/lightnode/v1/reward_pool` içinde) yaklaşık 13.380,9 QOR idi; 0,06 QOR ödenmemiş durumdaydı ve ödenebilir bir şey yoktu; o gün her ağda bir light node kayıtlıydı. Kayıt açıktır ve lisans kapılıdır (bkz. [Light Node](/light-node/overview#reward-program-status)). Yükseltme anlık görüntüsünden önceki, kayıtlı tutarı aşan veya geçersiz bir hedefe yönelik bir serbest bırakma reddedilir.
+**Light node havuzu şimdi.** v3.2.0 yükseltmesinden itibaren light node ödülleri yalnızca bir önceki dağıtım çalışmasından bu yana biriken tutardan, node başına bir tavanla ödenir. v3.2.3'ten beri tavan, **node başına 30 günde 2.000 QOR**'dur (`max_reward_per_month_per_node`); blok süresine ve node'un çalışma süresine göre orantılanır; blok başına değer (`max_reward_per_block_per_node`, 1.713 uqor) hâlâ bildirilir ancak artık kural değildir. Kazanılmayan her şey, yalnızca bir yönetişim oylamasının serbest bırakabileceği havuz rezervinde kalır. Öneri 8'den sonra rezerv yeniden birikir: 27 Ekim 2026'da mainnet havuzunun `reserved` değeri (`GET /qorechain/lightnode/v1/reward_pool` içinde) yaklaşık 13.380,9 QOR idi; 0,06 QOR ödenmemiş durumdaydı ve ödenebilir bir şey yoktu; o gün her ağda bir light node kayıtlıydı. 11 Aralık 2026'da `reserved` yaklaşık 10.326 QOR idi ve her ağda dört light node kayıtlıydı. Kayıt açıktır ve lisans kapılıdır (bkz. [Light Node](/light-node/overview#reward-program-status)). Yükseltme anlık görüntüsünden önceki, kayıtlı tutarı aşan veya geçersiz bir hedefe yönelik bir serbest bırakma reddedilir.
 
 ## x/xqore — Kilitli Staking ve Yönetişim Güçlendirmesi {#x-xqore}
 
 :::warning Henüz canlı değil
-xQORE modülünün muhasebesi mevcuttur ve genesis'te etkindir, ancak mainnet (`qorechain-vladi`) veya testnet (`qorechain-diana`) üzerinde **henüz kullanılamaz**. Düğümde bunun için bir işlem, sorgu, CLI veya RPC giriş noktası yoktur; bu nedenle `tx xqore lock` / `unlock`, `query xqore ...`, xQORE REST rotaları ve `qor_getXQOREPosition` çalışmaz ve kimse xQORE tutmaz. Gelecekteki bir zincir sürümü için planlanmıştır; bu sürüm, sahip sayısı ne olursa olsun kilit açmanın ucuz kalması için çıkış cezalarının yeniden dağıtılma biçimini de değiştirecektir. Sürüm yayımlandığında burada belirtilecektir.
+xQORE modülünün muhasebesi mevcuttur ve genesis'te etkindir, ancak mainnet (`qorechain-vladi`) veya testnet (`qorechain-diana`) üzerinde **henüz kullanılamaz**. Kilitleme veya kilit açma işlemi yoktur, bu nedenle kimse xQORE tutmaz. Salt okunur sorgular vardır ve sıfır döndürür (`/qorechain/xqore/v1/params`, `/totals` ve `/position/{address}`; testnet ayrıca `qor_getXQOREPosition` yöntemini sunar). Kilitleme ve kilit açma uygulanmamıştır.
 :::
 
 `x/xqore` modülü, devredilemez, kilitli-staking türevi olan **xQORE**'u tanıtır. Kullanıcılar, xQORE'u 1:1 oranında basmak için QOR kilitler. xQORE sahipleri, güçlendirilmiş yönetişim gücü ve yeniden dağıtılan çıkış cezalarından pay alır.
@@ -191,7 +195,7 @@ Bu, uzun vadeli sahipler için pozitif toplamlı bir dinamik yaratır: her erken
 
 ### Epoch Mekaniği
 
-* **Epoch uzunluğu**: 43.200 blok (blok başına ≈3,1 sn ile yaklaşık 37,7 saat).
+* **Epoch uzunluğu**: 43.200 blok (blok başına yaklaşık 4,8 sn ile yaklaşık 57,5 saat).
 * Her epoch sınırında modül epoch emisyonunu (veya üst sınıra kalan miktarı) basar, epoch kaydını günceller ve `total_minted` üst sınıra ulaştığında basmayı durdurur.
 * v3.2.3'ten beri emisyon yılı, sabit bir blok sayısı yerine epoch uzunluğundan türetilir.
 
@@ -211,7 +215,7 @@ Bu, uzun vadeli sahipler için pozitif toplamlı bir dinamik yaratır: her erken
 Modülün parametreleri ve epoch kaydı, v3.2.3'ten beri mainnet'te REST üzerinden sunulur (`/qorechain/inflation/v1/params` ve `/qorechain/inflation/v1/epoch_info`); ayrıca RPC `abci_query` ham depo arayüzüyle (depo `inflation`, anahtarlar `inflation/params` ve `inflation/epoch`) zincir durumundan da okunabilirler.
 
 :::note v3.2.4 ve testnet'in emisyonu
-`qorechain-diana` testnet'i test için ayarlanmıştır ve mainnet'ten farklıdır (27 Ekim 2026'da okundu): `target_apy` modundadır, `target_apy_bps` değeri `1667`'dir, `fixed_epoch_emission` hâlâ 16.239 QOR'dur ve `max_total_emission` 3.950.390.341.362.112.750 uqor'dur; bu, orada şimdiden basılmış miktara eşittir (`/qorechain/inflation/v1/epoch_info` içinde `remaining_emission` `0`'dır), dolayısıyla testnet artık daha fazla basmaz. Mainnet yukarıdaki değerleri kullanır. v3.2.4 sürümü, bir `target_apy_bps` parametresiyle üçüncü emisyon modu olan `target_apy`'yi ekler: testnet'te 19 Ekim 2026'dan beri ve mainnet'te 23 Ekim 2026'dan beri (yönetişim önerisi 13). Mainnet'te parametre `0`'dır ve emisyonu yönlendirmez. Mainnet'i bu moda geçirmek ayrı bir yönetişim oyudur ve önerilmemiştir; bir oy kabul edilene kadar mainnet, epoch başına 86.000 QOR ile `fixed` modunda kalır.
+`qorechain-diana` testnet'i test için ayarlanmıştır ve mainnet'ten farklıdır (27 Ekim 2026'da okundu): `target_apy` modundadır, `target_apy_bps` değeri `1667`'dir (11 Aralık 2026'da `2000`), `fixed_epoch_emission` hâlâ 16.239 QOR'dur ve `max_total_emission` 3.950.390.341.362.112.750 uqor'dur; bu, orada şimdiden basılmış miktara eşittir (`/qorechain/inflation/v1/epoch_info` içinde `remaining_emission` `0`'dır), dolayısıyla testnet artık daha fazla basmaz. Mainnet yukarıdaki değerleri kullanır. v3.2.4 sürümü, bir `target_apy_bps` parametresiyle üçüncü emisyon modu olan `target_apy`'yi ekler: testnet'te 19 Ekim 2026'dan beri ve mainnet'te 23 Ekim 2026'dan beri (yönetişim önerisi 13). Mainnet'te parametre `0`'dır ve emisyonu yönlendirmez. Mainnet'i bu moda geçirmek ayrı bir yönetişim oyudur ve önerilmemiştir; bir oy kabul edilene kadar mainnet, epoch başına 86.000 QOR ile `fixed` modunda kalır.
 :::
 
 ---

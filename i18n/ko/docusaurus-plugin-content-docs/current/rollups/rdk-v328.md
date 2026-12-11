@@ -15,7 +15,7 @@ v3.2.8은 2026년 11월 12일에 공개 테스트넷 `qorechain-diana`에, 2026�
 
 :::note 오늘 이를 할 수 있는 도구
 * **노드 명령줄(`qorechaind`)**: 이 페이지의 모든 메시지에는 명령이 있습니다. 이것은 Linux 노드 바이너리이며 패키지된 macOS 바이너리는 없으므로, Mac에서는 Linux 호스트에서 실행하거나 REST로 체인을 읽으세요.
-* **RDK 키트**: RDK 0.9.0이 v3.2.8을 지원합니다. 모든 레지스트리에 게시되어 있습니다. npm(`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI(`qorechain-rdk`), crates.io(`qorechain-rdk`), Maven(`io.github.qorechain:qorechain-rdk`), Go(`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). 릴리스 노트: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0.
+* **RDK 키트**: RDK 0.9.0이 v3.2.8을 지원합니다. 모든 레지스트리에 게시되어 있습니다. npm(`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI(`qorechain-rdk`), crates.io(`qorechain-rdk`), Maven(`io.github.qorechain:qorechain-rdk`), Go(`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). 릴리스 노트: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. 현재 릴리스는 0.9.1(2026년 11월 25일)이며, 수정 릴리스입니다.
 * **Python, Go, Rust, Java RDK 클라이언트**: 각각 버전 0.9.0이 v3.2.8을 지원합니다. 아래의 엔드 투 엔드 실행에는 TypeScript 클라이언트를 사용했습니다.
 :::
 

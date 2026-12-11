@@ -9,7 +9,7 @@ sidebar_position: 23
 
 Serverul MCP QoreChain oferă agenților AI și uneltelor pentru dezvoltatori acces de citire la QoreChain prin [Model Context Protocol](https://modelcontextprotocol.io): blocuri, tranzacții, conturi, validatori, niveluri de staking, starea semnăturii hibride secp256k1 plus ML-DSA-87 (FIPS 204), citiri de contracte EVM, simulare și estimări de taxă, precum și transferuri nesemnate pe care proprietarul contului le semnează în propriul portofel. Este pentru dezvoltatorii care conectează la QoreChain un client sau un agent compatibil MCP și pentru echipele care vor o vedere asupra lanțului scriptabilă, doar în citire, cu un format de ieșire stabil.
 
-Serverul nu semnează niciodată, nu ține chei și nu transmite nicio tranzacție în rețea. Rulează pe mașina ta prin stdio sau ca server Streamable HTTP, găzduit de tine sau de QoreChain. Versiunea **0.1.0**, publicată pe 27 octombrie 2026, Apache-2.0. Un geamăn în linie de comandă, [`qore`](/developer-tools/qore-cli), rulează aceleași unelte dintr-un terminal.
+Serverul nu semnează niciodată, nu ține chei și nu transmite nicio tranzacție în rețea. Rulează pe mașina ta prin stdio sau ca server Streamable HTTP, găzduit de tine sau de QoreChain. Versiunea **0.1.1**, publicată pe 15 noiembrie 2026 (0.1.0 pe 27 octombrie 2026), Apache-2.0. Un geamăn în linie de comandă, [`qore`](/developer-tools/qore-cli), rulează aceleași unelte dintr-un terminal.
 
 ## Inovații {#innovations}
 
@@ -245,9 +245,9 @@ Cost: serverul este gratuit. Citirile nu costă nimic. Dacă transmiți în reț
 
 | Registru | Pachet | Versiune | Rulare | Note |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.0 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio și Streamable HTTP. Node.js 20 sau mai nou |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.0 | `pip install qorechain-mcp` sau `uvx qorechain-mcp` | Doar stdio. Python 3.10 sau mai nou |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Comanda `qore`. Vezi [CLI-ul QoreChain](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio și Streamable HTTP. Node.js 20 sau mai nou |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` sau `uvx qorechain-mcp` | Doar stdio. Python 3.10 sau mai nou |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Comanda `qore`. Vezi [CLI-ul QoreChain](/developer-tools/qore-cli) |
 
 Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, verificat pe 27 octombrie 2026). Depozitul conține serverul, CLI-ul, pachetul Python, referința uneltelor, note de auto-găzduire, configurări exemplu de client și trei fișiere de skill pentru agenți. Nu are o imagine de container publicată; folosește `npx` sau `pip`.
 

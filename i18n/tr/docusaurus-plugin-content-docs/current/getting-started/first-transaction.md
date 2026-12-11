@@ -10,7 +10,7 @@ sidebar_position: 5
 Bu kılavuz, QOR token gönderme, işlemleri sorgulama ve QoreChain ile yerel, EVM ve SVM arayüzleri üzerinden etkileşim kurma adımlarını anlatır.
 
 :::note
-Aşağıdaki komutlar **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kullanır. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 7 Haziran 2026'dan beri canlıdır ve 26 Kasım 2026'dan beri v3.2.9 sürümünü çalıştırır (test ağı, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 çalıştırır) — ana ağda işlem yaparken **Ana Ağa Bağlanma** sayfasındaki ana ağ zincir kimliğini ve uç noktalarını kullanın.
+Aşağıdaki komutlar **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) kullanır. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve 9 Aralık 2026'dan beri v3.2.10 sürümünü çalıştırır (test ağı 8 Aralık 2026'dan beri v3.3.0 çalıştırmaktadır). Ana ağda işlem yaparken **Ana Ağa Bağlanma** sayfasındaki ana ağ zincir kimliğini ve uç noktalarını kullanın.
 :::
 
 ## Bakiyenizi Kontrol Etme
@@ -48,22 +48,17 @@ Kuantum sonrası bir anahtar, hesap başına bir kez **açıkça kaydedilir**. Z
 # generate the ML-DSA-87 key (stored under ~/.qorechaind/pqc/mypqc.dilithium, mode 0600, not encrypted)
 qorechaind tx pqc gen-key mypqc
 
-# register the printed public key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
-  --chain-id qorechain-diana --gas 600000 --fees 90000uqor
-```
-
-v3.2.3'ten beri zincir, kayıtla birlikte isteğe bağlı bir **sahiplik kanıtını** da kabul eder ve zayıf, dejenere veya daha önce kullanılmış anahtarları reddeder. Bir tane eklemek için `register-key-v2` ile kayıt yapın ve yerel anahtarınızı adlandırın:
-
-```bash
+# register the printed public key for your account, with a proof of possession
 qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --from mykey --pqc-key mypqc \
   --chain-id qorechain-diana --gas 600000 --fees 90000uqor
 ```
 
+`--pqc-key`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtarı adlandırır ve CLI bunu bir **sahiplik kanıtı** eklemek için kullanır. Bu komut her iki ağda da çalışır (v3.2.3'ten itibaren). Test ağı, kanıt olmadan yapılan ilk kaydı reddeder (`pqc` kodu 231, ücret alınmaz). Eski `tx pqc register-key` komutu kanıt taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder. Zaten kayıtlı bir anahtarı olan hesabın yapacağı bir şey yoktur. Zincir v3.2.3'ten beri zayıf, dejenere veya daha önce kullanılmış anahtarları da reddeder.
+
 PQC anahtar dosyasını kurtarma ifadeniz kadar dikkatle yedekleyin; `qorechaind tx pqc recover-key` ile ifadeden yeniden türetilebilir. [QoreX](/qorex/overview) ve QoreChain SDK'sı anahtar kaydını sizin yerinize yapar. Tam hibrit akış için [Cüzdan Kurulumu](/getting-started/wallet-setup) bölümüne bakın.
 
 :::caution Cosmos transferleri hibrit bir PQC imzası gerektirir
-Cosmos hattında ağ ayarı `hybrid_signature_mode = required`'dır (canlı ağlar v3.2 hattını çalıştırır). Yalnızca klasik imzalı bir işlem **reddedilir**. Hibrit imzayı CLI dışında üretmek için, açık kaynaklı [**qorechain-pqc**](/developer-guide/post-quantum-signing) kütüphanesi (`hybridSignBytes`) ve QoreChain SDK'sı bunun eşdeğerini kodda yapar.
+Cosmos hattında ağ ayarı `hybrid_signature_mode = required`'dır (her iki ağda da). Yalnızca klasik imzalı bir işlem **reddedilir**. Hibrit imzayı CLI dışında üretmek için, açık kaynaklı [**qorechain-pqc**](/developer-guide/post-quantum-signing) kütüphanesi (`hybridSignBytes`) ve QoreChain SDK'sı bunun eşdeğerini kodda yapar.
 :::
 
 Eş imzalı işlem kabul edildikten sonra CLI bir işlem karması (hash) döndürür.
@@ -223,7 +218,7 @@ EVM hattıyla ilgili geri kalan her şey aynıdır: MetaMask, ethers.js, Hardhat
 | `max-txs` | Kabul ettiği EVM işlemi sayısı | 1 – 1,000 |
 | `max-value` | Kabul ettiği toplam çıkış, uqor cinsinden: transfer edilen değer **artı** her işlemin ödeyebileceği azami ücret (gaz limiti × ücret üst sınırı), yukarı yuvarlanır | 0'dan büyük |
 
-* 17,280 blok, ana ağda yaklaşık 15 saat (blok başına yaklaşık 3.1 sn), test ağında ise yaklaşık 6 saattir (blok başına yaklaşık 1.3 sn).
+* 17,280 blok, ana ağda yaklaşık 23 saat (blok başına yaklaşık 4.8 sn), test ağında ise yaklaşık 7 saattir (blok başına yaklaşık 1.5 sn).
 * Kabul edilip sonra başarısız olan bir işlem de yuvasını ve değer bütçesini tüketir.
 * Yeni bir pencere açmak öncekinin **yerini alır**; tüketim sıfırdan yeniden başlar.
 * CLI, `max-value` değerini `uqor` veya `qor` cinsinden kabul eder (`1000qor` = 1,000,000,000 uqor).
@@ -234,7 +229,7 @@ EVM hattıyla ilgili geri kalan her şey aynıdır: MetaMask, ethers.js, Hardhat
 **Adım 2 — bir pencere açın.** Pencere açmak bir Cosmos hattı işlemidir; bu nedenle imzasız oluşturulur ve ardından eş imzalanır:
 
 ```bash
-# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 6.4 hours on mainnet)
+# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 9.6 hours on mainnet)
 qorechaind tx pqc open-evm-window 7200 20 1000qor --from mykey \
   --chain-id qorechain-diana --gas 400000 --fees 60000uqor --generate-only > window.json
 

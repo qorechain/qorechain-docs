@@ -50,7 +50,8 @@ del puente cross-VM** en `@qorechain/evm`.
 un `{ typeUrl,
 value }` ni codificar una carga útil por tu cuenta. El emisor del
 cliente es la dirección del `TxClient` conectado; `sourceVm` toma por defecto el
-valor `"evm"`.
+valor `"evm"`, o `"cosmwasm"` cuando el destino es la EVM (SDK 0.15.0; en
+versiones anteriores defínelo tú para un destino EVM).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

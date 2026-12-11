@@ -27,7 +27,7 @@ Prerequisites: signed in, header on **Mainnet**, the [acknowledgement](/dashboar
 Open [Validators](/dashboard/validators) to compare commission, voting power and status. The page is at `/validators` on the Dashboard: it needs you to be signed in, it has no sidebar link (type the address or follow the link here), and it follows the network selected in the header. Its APY column is read from the chain and carries the note "variable, not guaranteed, lock bonuses not included" (or reads "From fees"); no figure is promised. When picking one, consider:
 
 - **Commission:** a lower rate leaves more rewards for you, but sustainable operators need a reasonable cut.
-- **Status:** a validator is jailed when it signs fewer than 5% of the blocks in a 10,000-block window, which is about 8.3 hours of missed blocks on mainnet at roughly 3.1 seconds per block. A downtime jailing lasts a fixed **600 seconds** and costs the validator **1% of its stake**; double-signing is a separate, more serious infraction that slashes **5%**. These are the live chain parameters (checked 27 October 2026).
+- **Status:** a validator is jailed when it signs fewer than 5% of the blocks in a 10,000-block window, which is about 13 hours of missed blocks on mainnet at roughly 4.8 seconds per block. A downtime jailing lasts a fixed **600 seconds** and costs the validator **1% of its stake**; double-signing is a separate, more serious infraction that slashes **5%**. These are the live chain parameters (checked 27 October 2026).
 - **Voting power:** spreading stake across validators supports decentralization. The Delegate panel's ordering helps with that.
 
 ### Delegate {#delegate}

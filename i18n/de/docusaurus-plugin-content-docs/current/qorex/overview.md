@@ -40,7 +40,7 @@ QoreX ist nicht-verwahrend: Die QoreChain Association kann eine verlorene Wallet
 - **Mein Geld (App).** Sparziele, ein Geldkalender, Zahlungserinnerungen, die du selbst bestätigst, geteilte Ausgaben, eine Monatsübersicht, beobachtete Wallets und Hinweise, alles auf dem Telefon gespeichert. Siehe [Mein Geld](/qorex/my-money).
 - **Entwicklermodus.** Ein Schalter (standardmäßig aus), der 17 Werkzeuge hinzufügt: Inspektoren, einen Transaktionssimulator, Prüfung von Verträgen und Bereitstellungen, Rollup-Profile, Offline- und Multisig-Signieren und einen Ort, an dem KI-Agenten Transaktionen vorschlagen, die du freigibst. Nichts darin ändert eine Signierregel. Siehe [Entwicklermodus](/qorex/developer-mode).
 - **Netzwerkfunktionen nur im Testnet.** Das Senden an eine andere Chain über IBC, ein QoreChain-Bridge-Bildschirm und Solana auf QoreChain gibt es nur im Testnet. Siehe [Testnet-Funktionen](/qorex/testnet-features).
-- **Kleiner Fußabdruck.** Die Erweiterung verlangt vom Browser eine einzige API-Berechtigung, `storage`, und enthält keinen Analyse- oder Tracking-Code. Push teilt dem Server nur deine öffentlichen Adressen mit, und die Benachrichtigung sagt nur „QOR received“.
+- **Kleiner Fußabdruck.** Die Erweiterung verlangt `storage` sowie (in Chrome und Firefox) `nativeMessaging` für das optionale KI-Agenten-Tool und enthält keinen Analyse- oder Tracking-Code. Push teilt dem Server nur deine öffentlichen Adressen mit, und die Benachrichtigung sagt nur „QOR received“.
 
 ## So nutzt du es {#how-to-use}
 
@@ -255,7 +255,7 @@ Highlights seit 1.0.9 / 0.2.6:
 - Freigabe-Bildschirme, die jede Nachricht, die Gebühr, Ausgabenlimits und den Ablauf anzeigen und ablehnen, was QoreX nicht darstellen kann; **`signAndBroadcast`** für dApps; **Verbundene Websites** mit Widerrufen (Erweiterung); das **EVM-Zugriffsfenster** - siehe [Sicherheit & Wiederherstellung](/qorex/security-and-recovery) und die [Browser-Erweiterung](/qorex/browser-extension).
 - Korrekturen: Ein finanziertes Konto konnte kurzzeitig aus „Deine Konten“ verschwinden (1.0.9); die Android-Hardware-Zurück-Taste geht jetzt einen Bildschirm zurück (1.1.1); die Wiederherstellungsphrase wird unter Android 14 und neuer Nicht-Bedienungshilfen-Diensten vorenthalten (1.1.6).
 
-QoreX arbeitet auf dem Mainnet `qorechain-vladi` (live seit dem 7. Juni 2026), das seit dem 26. November 2026 mit Chain **v3.2.9** läuft (v3.2.8 seit dem 18. November 2026, v3.2.7 seit dem 12. November 2026, v3.2.6 seit dem 4. November 2026, v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Signaturformat, Adressen, Dezimalstellen und Memos haben sich bei den Upgrades bis v3.2.8 nicht geändert. QoreX 1.2.4 / 0.4.3 hat die Behandlung der v3.2.8-Regeln ergänzt (Reichweite des EVM-Fensters, Gaslimits und Gaspreis des Netzwerks), halte QoreX also aktuell.
+QoreX arbeitet auf dem Mainnet `qorechain-vladi` (erstmals am 7. Juni 2026 gestartet; erster Block der aktuellen Chain am 29. Juni 2026), das seit dem 9. Dezember 2026 mit Chain **v3.2.10** läuft (v3.2.9 seit dem 26. November 2026, v3.2.8 seit dem 18. November 2026, v3.2.7 seit dem 12. November 2026, v3.2.6 seit dem 4. November 2026, v3.2.5 seit dem 29. Oktober 2026, v3.2.4 seit dem 23. Oktober 2026). Signaturformat, Adressen, Dezimalstellen und Memos haben sich bei den Upgrades bis v3.2.8 nicht geändert. QoreX 1.2.4 / 0.4.3 hat die Behandlung der v3.2.8-Regeln ergänzt (Reichweite des EVM-Fensters, Gaslimits und Gaspreis des Netzwerks), halte QoreX also aktuell.
 
 ## Für Entwickler {#developers}
 

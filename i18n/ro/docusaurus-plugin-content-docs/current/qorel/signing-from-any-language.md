@@ -70,7 +70,7 @@ Crate-ul `qorel-signer` împarte munca în trei interfețe:
 - `SignBytesFramer`: regulile unui lanț (`check_body`, `frame`, `pack`).
 - `TxExtensionSigner`: ce apelează relayer-ul. `PqExtensionSigner` combină o primitivă și un framer.
 
-Relayer-ul construiește o tranzacție în această ordine: codifică corpul fără nicio extensie de co-semnatar (`B0`); codifică auth info finală (`A`); cere co-semnatarului opțiunile de extensie de adăugat; recodifică corpul cu ele; face semnătura clasică peste documentul de semnare al corpului final. Pentru a folosi crate-ul din Rust:
+Relayer-ul construiește o tranzacție în această ordine: codifică corpul fără nicio extensie de co-semnatar (`B0`); codifică auth info finală (`A`); cere co-semnatarului opțiunile de extensie de adăugat; recodifică corpul cu ele; face semnătura clasică peste documentul de semnare al corpului final. Pentru a folosi crate-ul din Rust, adăugați-l de pe crates.io:
 
 ```toml
 [dependencies]

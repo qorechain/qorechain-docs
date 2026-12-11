@@ -24,7 +24,7 @@ Deschide [dashboard.qorechain.io/developers](https://dashboard.qorechain.io/deve
 
 ### SDKs {#sdks}
 
-**Ce face.** Listează fiecare bibliotecă QoreChain, grupată pe produs. Manifestul din 30 octombrie 2026 conține 60 de pachete în TypeScript, Python, Go, Rust, Java, Kotlin, Swift și Solidity. 59 sunt stabile și 1 este depreciat; niciunul nu este marcat **Not published yet** (QoreSeal pentru npm, care era, este publicat la 0.1.0). Produsele, în ordinea afișată, sunt: QoreChain SDK (core, hook-uri React, EVM, SVM, starterul dApp și portările Python, Rust, Go și Java, toate la 0.12.0 în acel manifest; SDK-ul este la 0.13.0 din 11 noiembrie 2026), QoreSign (inclusiv QoreSign pentru Python), QoreSeal (criptare către conturi cu ML-KEM-1024, testnet; vezi [QoreSeal](/developer-tools/qoreseal), în TypeScript, Rust, Go, Python, Swift, Kotlin și Android), Asset Kit ([Asset Kit](/developer-tools/asset-kit)), clientul light PQ, kitul de custodie, QoreScan, RDK (kitul de dezvoltare pentru rollup-uri, instrumentul său în linie de comandă, starterul de rollup și portările Python, Rust, Go și Java), biblioteca PQC, wallet adapter, chain bridge, Handles, integrările QoreX, precum și MCP și CLI-ul `qore`.
+**Ce face.** Listează fiecare bibliotecă QoreChain, grupată pe produs. Manifestul din 30 octombrie 2026 conține 60 de pachete în TypeScript, Python, Go, Rust, Java, Kotlin, Swift și Solidity. 59 sunt stabile și 1 este depreciat; niciunul nu este marcat **Not published yet** (QoreSeal pentru npm, care era, este publicat la 0.1.0). Produsele, în ordinea afișată, sunt: QoreChain SDK (core, hook-uri React, EVM, SVM, starterul dApp și portările Python, Rust, Go și Java, toate la 0.12.0 în acel manifest; SDK-ul este la 0.15.0 pe npm și PyPI, verificat la 11 decembrie 2026), QoreSign (inclusiv QoreSign pentru Python), QoreSeal (criptare către conturi cu ML-KEM-1024, testnet; vezi [QoreSeal](/developer-tools/qoreseal), în TypeScript, Rust, Go, Python, Swift, Kotlin și Android), Asset Kit ([Asset Kit](/developer-tools/asset-kit)), clientul light PQ, kitul de custodie, QoreScan, RDK (kitul de dezvoltare pentru rollup-uri, instrumentul său în linie de comandă, starterul de rollup și portările Python, Rust, Go și Java), biblioteca PQC, wallet adapter, chain bridge, Handles, integrările QoreX, precum și MCP și CLI-ul `qore`.
 
 **Cum funcționează.** Fiecare produs este o cartelă. Dacă produsul apare în mai multe limbaje, un selector de limbaj (pastile) schimbă pachetul afișat. Fiecare pachet arată:
 
@@ -153,7 +153,7 @@ Ai nevoie mai întâi de octeți semnați: construiește și semnează cu un SDK
 
 **Ce face.** Arată starea serverului MCP QoreChain (un server Model Context Protocol care permite unui client MCP să citească date din lanțul QoreChain și să folosească uneltele pentru dezvoltatori) și cum îl configurezi într-un client MCP.
 
-**Cum funcționează.** Când deschizi tab-ul, pagina interoghează live registrul de pachete și afișează starea (**Published**) cu versiunea curentă (`@qorechain/mcp`, 0.1.0 la momentul scrierii, care se găsește și pe PyPI ca `qorechain-mcp`). Apoi afișează configurarea pentru un client MCP, ca blocuri de copiat:
+**Cum funcționează.** Când deschizi tab-ul, pagina interoghează live registrul de pachete și afișează starea (**Published**) cu versiunea curentă (`@qorechain/mcp`, 0.1.1 la momentul scrierii, care se găsește și pe PyPI ca `qorechain-mcp`). Apoi afișează configurarea pentru un client MCP, ca blocuri de copiat:
 
 - **Local (stdio), opțiunea principală.** Adaugă `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` în configurația de servere a clientului tău MCP. Nu necesită nicio cheie.
 - **Auto-găzduit (Streamable HTTP).** Rulează `qorechain-mcp serve --port 8787` și îndreaptă clientul către `http://localhost:8787/mcp`.
@@ -187,7 +187,7 @@ Limite: o cheie activă pe cont, 10 cereri pe secundă (rafală de 20) și 100.0
 | Biblioteca de semnare | npm `@qorechain/qoresign` (`inspectTransaction` de la 0.1.1), PyPI QoreSign pentru Python, sursa `github.com/qorechain/qoresign`, vezi [QoreSign](/qoresign/overview) | n/a |
 | Pachetul de portofel de test | npm `@qorechain/qorex-wallet-mock`, sursa `github.com/qorechain/qorex-integrations` | Testnet |
 | Indexul de pachete | [Pachete pentru dezvoltatori](/developer-tools/overview) | n/a |
-| Server MCP | npm `@qorechain/mcp` 0.1.0 și `@qorechain/qore-cli` 0.1.0, PyPI `qorechain-mcp` 0.1.0; ghid: [Serverul MCP QoreChain](/developer-tools/mcp) | Implicit testnet |
+| Server MCP | npm `@qorechain/mcp` 0.1.1 și `@qorechain/qore-cli` 0.1.1, PyPI `qorechain-mcp` 0.1.1; ghid: [Serverul MCP QoreChain](/developer-tools/mcp) | Implicit testnet |
 
 Versiunile pachetelor se schimbă; citește-le pe cele curente în tab-ul **SDKs** sau în registre.
 

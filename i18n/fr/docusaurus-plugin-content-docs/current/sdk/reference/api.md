@@ -60,8 +60,7 @@ Les exports délibérés et pris en charge de `@qorechain/sdk` :
   (`permissionSchema`), ainsi que les requêtes d'ancrage d'état
   `Anchor`/`Anchors` du module `multilayer`. Sur les points de terminaison
   publics, certains assistants REST typés appellent des routes que la passerelle
-  ne sert pas : `getAiStats`, `getFeeEstimate`, `getXqorePosition`,
-  `getInflationRate` et `getReputation`.
+  ne sert pas : `getFeeEstimate` et `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema` et (depuis
   la 0.9.0, qui a corrigé son chemin `accounts` au pluriel vers la route servie au singulier
   `/qorechain/pqc/v1/account/{address}`) `getPqcAccount` fonctionnent.
@@ -154,10 +153,10 @@ constantes d'identifiants de programmes.
 
 | Langage | Documentation générée | Installation |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstrings sur l'API publique | `pip install qorechain-sdk` en `0.14.0` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (tag `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0 ; import `qorechain`) |
-| Java | Javadoc sur Maven Central | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), docstrings sur l'API publique | `pip install qorechain-sdk` en `0.15.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (tag `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0 ; import `qorechain`) |
+| Java | Javadoc sur Maven Central | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Chaque package reflète la même surface (préréglages réseau, utilitaires
 denom/adresses, dérivation HD — y compris les comptes unifiés eth-native —

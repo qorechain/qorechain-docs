@@ -10,7 +10,7 @@ sidebar_position: 11
 The `x/babylon` module is designed to integrate QoreChain with the Babylon Protocol to inherit Bitcoin's proof-of-work finality guarantees. Through BTC restaking, QoreChain would gain a secondary finality layer backed by Bitcoin's hashrate — without requiring any changes to the Bitcoin protocol itself.
 
 :::caution Design stage
-The Babylon integration is specified, but its transactions are **not enabled on the live networks**: the module is disabled in the genesis configuration (`enabled = false`), has no transaction service, query service, CLI or REST routes, and no IBC channel to Babylon is open on either network. This is unchanged on mainnet (v3.2.4) and testnet (v3.2.6) (checked 23 October 2026 on both, and again on 27 October 2026 for the testnet's IBC state: the node answers no `babylon` query, the only IBC channel on either network is the testnet's single test channel to a chain with ID `provider`, and the `qor_getBTCStakingPosition` method is not served). Everything below describes the intended design; the message names, REST paths and CLI commands are not available today.
+The Babylon integration is specified, but its transactions are **not enabled on the live networks**: the module is disabled in the genesis configuration (`enabled = false`), no transaction is enabled, and no IBC channel to Babylon is open on either network (mainnet has no IBC channel at all). A read-only positions query exists (`GET /qorechain/babylon/v1/positions/{address}`) and returns an empty list; the testnet also serves `qor_getBTCStakingPosition` (checked 11 December 2026, mainnet v3.2.10, testnet v3.3.0). Everything below describes the intended design; its message names, REST paths and CLI commands are not available today.
 :::
 
 ## Overview
@@ -95,7 +95,7 @@ The Babylon integration provides a **secondary finality guarantee** that complem
 
 | Finality Layer | Source                     | Speed        | Security                                |
 | -------------- | -------------------------- | ------------ | --------------------------------------- |
-| **Primary**    | QoreChain Consensus Engine | \~3 seconds  | Backed by QOR stake + PQC signatures    |
+| **Primary**    | QoreChain Consensus Engine | About 4.8 s on mainnet, 1.5 s on testnet | Backed by QOR stake |
 | **Secondary**  | Babylon + Bitcoin          | \~60 minutes | Backed by Bitcoin's cumulative hashrate |
 
 The secondary layer is particularly valuable for:
@@ -127,7 +127,7 @@ The module emits the following on-chain events:
 
 ## API Endpoints (planned)
 
-None of the endpoints or commands in this section is served or available on the live networks today.
+The REST paths and CLI commands in this section are not served on the live networks today. The one live read is `GET /qorechain/babylon/v1/positions/{address}` (empty list), plus `qor_getBTCStakingPosition` on the testnet.
 
 ### REST
 

@@ -14,7 +14,7 @@ qorechaind query <module> <command> [args] [flags]
 ```
 
 :::note
-Le query vengono eseguite sul nodo indicato da `--node`. Usa un endpoint RPC mainnet **`qorechain-vladi`** per i dati live (ad esempio `--node https://rpc.qore.host:443`), oppure un endpoint testnet **`qorechain-diana`** (`--node https://rpc-testnet.qore.host:443`) per i test. Il valore predefinito `tcp://localhost:26657` punta a un nodo eseguito da te. La mainnet esegue la release del nodo v3.2.9 dal 26 novembre 2026 (applicata all'altezza 4.420.000 dalla proposta di governance 18; la v3.2.8 era stata applicata all'altezza 4.273.000 il 18 novembre 2026; la v3.2.7 era stata applicata all'altezza 4.164.600 il 12 novembre 2026; la v3.2.6 era stata applicata all'altezza 4.020.000 il 4 novembre 2026; la v3.2.5 era stata applicata all'altezza 3.906.833 il 29 ottobre 2026 e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026); la testnet esegue la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre e la v3.2.8 dal 12 novembre (v3.2.4 dal 19 ottobre 2026, v3.2.5 dal 26 ottobre, v3.2.6 dal 27 ottobre, v3.2.7 dal 6 novembre). La release v3.2.4 aggiunge alcune route e comandi (contrassegnati come **v3.2.4** più sotto): funzionano su entrambe le reti, mentre un nodo ancora su una release precedente risponde con `Not Implemented`. La release v3.2.6 aggiunge due comandi (contrassegnati come **v3.2.6**, su entrambe le reti). I comandi di questa pagina sono stati verificati con il binario della release v3.2.3, eseguito su `https://rpc.qore.host:443`; le route v3.2.4 sono state verificate tramite REST il 23 ottobre 2026 e i comandi v3.2.6 rispetto al sorgente v3.2.6; le route REST corrispondenti sono state verificate su entrambe le reti (mainnet il 4 novembre 2026).
+Le query vengono eseguite sul nodo indicato da `--node`. Usa un endpoint RPC mainnet **`qorechain-vladi`** per i dati live (ad esempio `--node https://rpc.qore.host:443`), oppure un endpoint testnet **`qorechain-diana`** (`--node https://rpc-testnet.qore.host:443`) per i test. Il valore predefinito `tcp://localhost:26657` punta a un nodo eseguito da te. La mainnet esegue la release del nodo v3.2.10 dal 9 dicembre 2026 (applicata all'altezza 4.653.500 dalla proposta di governance accelerata 21; la v3.2.9 era stata applicata all'altezza 4.420.000 il 26 novembre 2026; la v3.2.8 era stata applicata all'altezza 4.273.000 il 18 novembre 2026; la v3.2.7 era stata applicata all'altezza 4.164.600 il 12 novembre 2026; la v3.2.6 era stata applicata all'altezza 4.020.000 il 4 novembre 2026; la v3.2.5 era stata applicata all'altezza 3.906.833 il 29 ottobre 2026 e la v3.2.4 all'altezza 3.742.566 il 23 ottobre 2026); la testnet esegue la v3.3.0 dall'8 dicembre 2026, dopo la v3.2.10 dal 24 novembre, la v3.2.9 dal 20 novembre e la v3.2.8 dal 12 novembre (v3.2.4 dal 19 ottobre 2026, v3.2.5 dal 26 ottobre, v3.2.6 dal 27 ottobre, v3.2.7 dal 6 novembre). La release v3.2.4 aggiunge alcune route e comandi (contrassegnati come **v3.2.4** più sotto): funzionano su entrambe le reti, mentre un nodo ancora su una release precedente risponde con `Not Implemented`. La release v3.2.6 aggiunge due comandi (contrassegnati come **v3.2.6**, su entrambe le reti). I comandi di questa pagina sono stati verificati con il binario della release v3.2.3, eseguito su `https://rpc.qore.host:443`; le route v3.2.4 sono state verificate tramite REST il 23 ottobre 2026 e i comandi v3.2.6 rispetto al sorgente v3.2.6; le route REST corrispondenti sono state verificate su entrambe le reti (mainnet il 4 novembre 2026).
 :::
 
 Flag comuni si applicano a ogni sottocomando `query`:
@@ -169,7 +169,7 @@ qorechaind query reputation params
 qorechaind query qca config
 ```
 
-Non esistono query di reputazione per singolo validatore né di classificazione dei pool.
+La CLI non ha una query di reputazione per singolo validatore; usa `GET /qorechain/reputation/v1/validator/{address}`. Non esiste una query di classificazione dei pool.
 
 `query reputation params` (REST `GET /qorechain/reputation/v1/params`) risponde su entrambe le reti dalla v3.2.6 (verificato sulla mainnet il 4 novembre 2026: `200`, con `alpha` 0.3, `beta` 0.35, `gamma` 0.2, `delta` 0.15, `lambda` 1000 e `min_score` 0.1). Un nodo precedente alla v3.2.6 risponde `Not Implemented`.
 
@@ -324,7 +324,7 @@ qorechaind query amm quote-exact-in <pool_id> <denom_in> <amount_in>
 qorechaind query amm quote-exact-out <pool_id> <denom_out> <amount_out>
 ```
 
-Al momento della stesura non esiste alcun pool su nessuna delle due reti. Sulla testnet i tre token di test Fest sono disponibili come seconda denominazione di un pool (vedi [Token di test della testnet](/api-reference/rest-grpc-endpoints#fest-tokens)).
+La mainnet non ha alcun pool; la testnet ha pool (7 l'11 dicembre 2026). Sulla testnet i tre token di test Fest sono disponibili come seconda denominazione di un pool (vedi [Token di test della testnet](/api-reference/rest-grpc-endpoints#fest-tokens)).
 
 ---
 
@@ -351,7 +351,7 @@ qorechaind query upgrade applied <upgrade_name>
 qorechaind query upgrade module-versions
 ```
 
-`query upgrade applied <name>` è il modo per leggere quando un upgrade è entrato in vigore: sulla mainnet `v3.2.2` è stato applicato all'altezza 3.556.788, `v3.2.3` all'altezza 3.662.051 e `v3.2.4` all'altezza 3.742.566, `v3.2.5` all'altezza 3.906.833 e `v3.2.6` all'altezza 4.020.000, `v3.2.7` all'altezza 4.164.600 e `v3.2.8` all'altezza 4.273.000 e `v3.2.9` all'altezza 4.420.000; sulla testnet `v3.2.2` a 6.905.034, `v3.2.3` a 8.003.746, `v3.2.4` a 8.337.253, `v3.2.5` a 8.890.800, `v3.2.6` a 8.970.638, `v3.2.7` a 9.594.600, `v3.2.8` a 9.929.500, `v3.2.9` a 10.424.000 e `v3.2.10` a 10.654.800 (`0` significa non applicato). L'elenco del circuit breaker della mainnet (`disabled-list`) contiene attualmente `MsgGrant` di authz, i messaggi di creazione degli account in vesting, lo store e l'istanziazione di QoreChain Native, la pausa e la ripresa dei pool AMM, la chiamata cross-VM, l'aggiornamento dello stato dei layer multilayer, la deprecazione e la disabilitazione degli algoritmi PQC e i messaggi di governance del consenso PRISM; quello della testnet contiene solo il messaggio QoreChain Native `MsgStoreCode` (entrambi gli elenchi letti il 29 novembre 2026; l'istanziazione è stata consentita dalla governance della testnet).
+`query upgrade applied <name>` è il modo per leggere quando un upgrade è entrato in vigore: sulla mainnet `v3.2.2` è stato applicato all'altezza 3.556.788, `v3.2.3` all'altezza 3.662.051 e `v3.2.4` all'altezza 3.742.566, `v3.2.5` all'altezza 3.906.833 e `v3.2.6` all'altezza 4.020.000, `v3.2.7` all'altezza 4.164.600 e `v3.2.8` all'altezza 4.273.000 e `v3.2.9` all'altezza 4.420.000 e `v3.2.10` all'altezza 4.653.500; sulla testnet `v3.2.2` a 6.905.034, `v3.2.3` a 8.003.746, `v3.2.4` a 8.337.253, `v3.2.5` a 8.890.800, `v3.2.6` a 8.970.638, `v3.2.7` a 9.594.600, `v3.2.8` a 9.929.500, `v3.2.9` a 10.424.000, `v3.2.10` a 10.654.800 e `v3.3.0` a 11.529.500 (`0` significa non applicato). L'elenco del circuit breaker della mainnet (`disabled-list`) contiene attualmente `MsgGrant` di authz, i messaggi di creazione degli account in vesting, lo store e l'istanziazione di QoreChain Native, la pausa e la ripresa dei pool AMM, la chiamata cross-VM, l'aggiornamento dello stato dei layer multilayer, la deprecazione e la disabilitazione degli algoritmi PQC e i messaggi di governance del consenso PRISM; quello della testnet contiene solo il messaggio QoreChain Native `MsgStoreCode` (entrambi gli elenchi letti il 29 novembre 2026; l'istanziazione è stata consentita dalla governance della testnet).
 
 ---
 
@@ -370,10 +370,10 @@ qorechaind query wasm contract <contract_address>
 qorechaind query wasm contract-state smart <contract_address> '<json_query>'
 ```
 
-`query erc20 token-pairs` è vuoto sulla mainnet; sulla testnet elenca i tre token di test Fest (fUSD, fETH, fBTC) e un token IBC. Le loro denominazioni bank sono `erc20:` seguito dall'indirizzo del contratto EIP-55 e sono sensibili alle maiuscole; vedi [Token di test Fest della testnet](/developer-guide/evm-development#fest-tokens). Sulla testnet, `query wasm params` mostra `code_upload_access` `Nobody` e `instantiate_default_permission` `Everybody`; sulla mainnet entrambi sono `Nobody` (vedi [Sviluppo con QoreChain Native](/developer-guide/cosmwasm-development)).
+`query erc20 token-pairs` è vuoto sulla mainnet; sulla testnet elenca i tre token di test Fest (fUSD, fETH, fBTC) più altri token ERC-20 e IBC (15 coppie l'11 dicembre 2026). Le denominazioni bank dei token Fest sono `erc20:` seguito dall'indirizzo del contratto EIP-55 e sono sensibili alle maiuscole; vedi [Token di test Fest della testnet](/developer-guide/evm-development#fest-tokens). Sulla testnet, `query wasm params` mostra `code_upload_access` `Nobody` e `instantiate_default_permission` `Everybody`; sulla mainnet entrambi sono `Nobody` (vedi [Sviluppo con QoreChain Native](/developer-guide/cosmwasm-development)).
 
 ---
 
 ## Moduli senza CLI
 
-`xqore`, `babylon` e `fairblock` non hanno comandi di transazione né di query. Al momento non sono utilizzabili dalla CLI né da alcuna API pubblica.
+`xqore` ha solo comandi di query (`position`, `totals`, `params`). `babylon` e `fairblock` non hanno comandi CLI. Nessuno dei tre ha un comando di transazione.

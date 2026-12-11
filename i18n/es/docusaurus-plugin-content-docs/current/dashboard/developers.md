@@ -24,7 +24,7 @@ Abre [dashboard.qorechain.io/developers](https://dashboard.qorechain.io/develope
 
 ### SDKs {#sdks}
 
-**Qué hace.** Lista todas las bibliotecas de QoreChain, agrupadas por producto. El manifiesto del 30 de octubre de 2026 contiene 60 paquetes en TypeScript, Python, Go, Rust, Java, Kotlin, Swift y Solidity. 59 son estables y 1 está obsoleto; ninguno se marca como **Not published yet** (QoreSeal para npm, que lo estaba, está publicado en la 0.1.0). Los productos, en el orden mostrado, son: QoreChain SDK (core, hooks de React, EVM, SVM, el starter de dApps y los ports a Python, Rust, Go y Java, todos en la 0.12.0 en ese manifiesto; el SDK está en la 0.13.0 desde el 11 de noviembre de 2026), QoreSign (incluido QoreSign para Python), QoreSeal (cifrado hacia cuentas con ML-KEM-1024, testnet; consulta [QoreSeal](/developer-tools/qoreseal), en TypeScript, Rust, Go, Python, Swift, Kotlin y Android), el Asset Kit ([Asset Kit](/developer-tools/asset-kit)), el cliente ligero PQ, el kit de custodia, QoreScan, RDK (el kit de desarrollo de rollups, su herramienta de línea de comandos, el starter de rollups y los ports a Python, Rust, Go y Java), la biblioteca PQC, el wallet adapter, el chain bridge, Handles, las integraciones de QoreX, y MCP y la CLI `qore`.
+**Qué hace.** Lista todas las bibliotecas de QoreChain, agrupadas por producto. El manifiesto del 30 de octubre de 2026 contiene 60 paquetes en TypeScript, Python, Go, Rust, Java, Kotlin, Swift y Solidity. 59 son estables y 1 está obsoleto; ninguno se marca como **Not published yet** (QoreSeal para npm, que lo estaba, está publicado en la 0.1.0). Los productos, en el orden mostrado, son: QoreChain SDK (core, hooks de React, EVM, SVM, el starter de dApps y los ports a Python, Rust, Go y Java, todos en la 0.12.0 en ese manifiesto; el SDK está en la 0.15.0 en npm y PyPI, comprobado el 11 de diciembre de 2026), QoreSign (incluido QoreSign para Python), QoreSeal (cifrado hacia cuentas con ML-KEM-1024, testnet; consulta [QoreSeal](/developer-tools/qoreseal), en TypeScript, Rust, Go, Python, Swift, Kotlin y Android), el Asset Kit ([Asset Kit](/developer-tools/asset-kit)), el cliente ligero PQ, el kit de custodia, QoreScan, RDK (el kit de desarrollo de rollups, su herramienta de línea de comandos, el starter de rollups y los ports a Python, Rust, Go y Java), la biblioteca PQC, el wallet adapter, el chain bridge, Handles, las integraciones de QoreX, y MCP y la CLI `qore`.
 
 **Cómo funciona.** Cada producto es una tarjeta. Si el producto se distribuye en varios lenguajes, un selector de lenguaje (pills) cambia el paquete mostrado. Cada paquete muestra:
 
@@ -153,7 +153,7 @@ Primero necesitas los bytes firmados: construye y firma con un SDK o `qorechaind
 
 **Qué hace.** Muestra el estado del servidor MCP de QoreChain (un servidor Model Context Protocol que permite a un cliente MCP leer datos de la cadena de QoreChain y usar las herramientas para desarrolladores) y cómo configurarlo en un cliente MCP.
 
-**Cómo funciona.** Al abrir la pestaña, la página consulta el registro de paquetes en vivo y muestra el estado (**Published**) con la versión actual (`@qorechain/mcp`, 0.1.0 en el momento de escribir esto, que también está en PyPI como `qorechain-mcp`). A continuación muestra la configuración para un cliente MCP, en bloques copiables:
+**Cómo funciona.** Al abrir la pestaña, la página consulta el registro de paquetes en vivo y muestra el estado (**Published**) con la versión actual (`@qorechain/mcp`, 0.1.1 en el momento de escribir esto, que también está en PyPI como `qorechain-mcp`). A continuación muestra la configuración para un cliente MCP, en bloques copiables:
 
 - **Local (stdio), la opción principal.** Añade `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` a la configuración de servidores de tu cliente MCP. No necesita clave.
 - **Autoalojado (Streamable HTTP).** Ejecuta `qorechain-mcp serve --port 8787` y apunta el cliente a `http://localhost:8787/mcp`.
@@ -187,7 +187,7 @@ Límites: una clave activa por cuenta, 10 solicitudes por segundo (ráfaga de 20
 | Biblioteca de firma | npm `@qorechain/qoresign` (`inspectTransaction` desde la 0.1.1), PyPI QoreSign para Python, código fuente `github.com/qorechain/qoresign`, consulta [QoreSign](/qoresign/overview) | n/a |
 | Paquete de la test wallet | npm `@qorechain/qorex-wallet-mock`, código fuente `github.com/qorechain/qorex-integrations` | Testnet |
 | Índice de paquetes | [Paquetes para desarrolladores](/developer-tools/overview) | n/a |
-| Servidor MCP | npm `@qorechain/mcp` 0.1.0 y `@qorechain/qore-cli` 0.1.0, PyPI `qorechain-mcp` 0.1.0; guía: [Servidor MCP de QoreChain](/developer-tools/mcp) | Testnet por defecto |
+| Servidor MCP | npm `@qorechain/mcp` 0.1.1 y `@qorechain/qore-cli` 0.1.1, PyPI `qorechain-mcp` 0.1.1; guía: [Servidor MCP de QoreChain](/developer-tools/mcp) | Testnet por defecto |
 
 Las versiones de los paquetes cambian; consulta las actuales en la pestaña **SDKs** o en los registros.
 

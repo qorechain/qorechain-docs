@@ -29,9 +29,9 @@ Smart-Contract-Laufzeitumgebungen auf einer einzigen Chain:
 
 Konten, Guthaben und Token werden über die Laufzeitumgebungen hinweg geteilt,
 und die Chain enthält das IBC-Modul für Cross-Chain-Interoperabilität (im
-Mainnet ist kein IBC-Channel geöffnet; das Testnet hat einen geöffneten `transfer`-Channel zu einer Test-Chain, geprüft am 27. Oktober 2026).
+Mainnet ist kein IBC-Channel geöffnet; das Testnet hat zehn geöffnete `transfer`-Channels zu Test-Chains, geprüft am 11. Dezember 2026).
 
-:::note Was heute auf den Live-Netzwerken funktioniert (das Mainnet läuft mit v3.2.9, das Testnet mit v3.2.10)
+:::note Was heute auf den Live-Netzwerken funktioniert (das Mainnet läuft mit v3.2.10, das Testnet mit v3.3.0)
 **Funktioniert:** Lesezugriffe auf jeder Lane, hybrid-signierte Native-Transaktionen,
 vereinheitlichte Konten, EVM-Transaktionen innerhalb eines
 [Autorisierungsfensters](/sdk/guides/evm#evm-window) und SVM-Lesezugriffe.
@@ -50,16 +50,16 @@ normalen Konten nicht offen (im Testnet ist die Instanziierung offen, der Upload
 xQORE und Gas-Abstraktion sind nicht verfügbar. Jeder Leitfaden wiederholt den Vorbehalt dort,
 wo er zutrifft.
 
-Das veröffentlichte SDK (0.14.0, 12. November 2026) signiert in der Form, die beide
+Das veröffentlichte SDK (0.15.0; Go und Java 0.15.1) signiert in der Form, die beide
 Netzwerke verifizieren (v2-Hybrid-Sign-Bytes, aus dem Chain-Zustand aufgelöst),
 und das Signaturformat, die Adressen, Dezimalstellen, Memos und Gebühren haben
-sich in v3.2.3, v3.2.4, v3.2.5 oder v3.2.6 nicht geändert (das Mainnet lief ab dem 12. November 2026 mit v3.2.7, Höhe 4.164.600, Governance-Vorschlag 16, nach v3.2.6 am 4. November, lief ab dem 18. November 2026 mit v3.2.8, Höhe 4.273.000, Governance-Vorschlag 17, und läuft seit dem 26. November 2026 mit v3.2.9, Höhe 4.420.000, Governance-Vorschlag 18; das Testnet hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November und v3.2.9 am 20. November angewendet und läuft seit dem 24. November 2026 mit v3.2.10; SDK 0.14.0 hat Builder für die Ergänzungen von v3.2.8, und die neuen Regeln von v3.2.8 gelten auf beiden Netzwerken; die Nachrichten von v3.2.7 sind seit dem 12. November 2026 im Mainnet). Es enthält die Client-Seite der
+sich in v3.2.3, v3.2.4, v3.2.5 oder v3.2.6 nicht geändert (das Mainnet lief ab dem 12. November 2026 mit v3.2.7, Höhe 4.164.600, Governance-Vorschlag 16, nach v3.2.6 am 4. November, lief ab dem 18. November 2026 mit v3.2.8, Höhe 4.273.000, Governance-Vorschlag 17, lief ab dem 26. November 2026 mit v3.2.9, Höhe 4.420.000, Governance-Vorschlag 18, und läuft seit dem 9. Dezember 2026 mit v3.2.10, Höhe 4.653.500, Governance-Vorschlag 21; das Testnet hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November und v3.2.9 am 20. November sowie v3.2.10 am 24. November angewendet und läuft seit dem 8. Dezember 2026 mit v3.3.0, Höhe 11.529.500, beschleunigter Testnet-Vorschlag 73; SDK 0.14.0 hat Builder für die Ergänzungen von v3.2.8, und die neuen Regeln von v3.2.8 gelten auf beiden Netzwerken; die Nachrichten von v3.2.7 sind seit dem 12. November 2026 im Mainnet). Es enthält die Client-Seite der
 späteren Post-Quanten-Regeln (den Besitznachweis bei der Schlüsselregistrierung,
 EVM-Fenster mit Gültigkeitsbereich, EIP-7702-Einwilligungsnachrichten) und von v3.2.4 (Staking-
 Stufen, die Authenticator-Nonce, Schalter für Protokollfunktionen) und v3.2.5 (exaktes Gas für
 Hybrid-Transaktionen, das ML-KEM-Schlüsselregister); Versionen
 vor 0.9.0 enthalten die erste Gruppe nicht, siehe [Versionen vor 0.9.0](/sdk/install#before-090),
-[Was 0.12.0 neu bringt](/sdk/install#whats-new-0120) [Was 0.13.0 ändert](/sdk/install#whats-new-0130) und [Was 0.14.0 ändert](/sdk/install#whats-new-0140).
+[Was 0.12.0 neu bringt](/sdk/install#whats-new-0120) [Was 0.13.0 ändert](/sdk/install#whats-new-0130), [Was 0.14.0 ändert](/sdk/install#whats-new-0140) und [Was 0.15.0 und 0.15.1 ändern](/sdk/install#whats-new-0150).
 
 Wallet- und Backend-Signierung: siehe [QoreSign](/qoresign/overview).
 :::
@@ -130,15 +130,15 @@ Ableitungsschemata, Denominations-Arithmetik und Lese-Schnittstellen.
 
 | Paket | Sprache | Installation | Status |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Veröffentlicht (npm, v0.14.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (Import `qorsdk`) | Veröffentlicht (PyPI, v0.14.0) |
-| `qorechain-sdk` (Go-Modul) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Veröffentlicht (Go-Proxy, Tag `packages/go/v0.14.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (Import `qorechain`) | Veröffentlicht (crates.io, v0.14.0) |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.14.0` | Veröffentlicht (Maven Central, v0.14.0; JDK 17+) |
-| `@qorechain/evm` | TypeScript (EVM-Adapter) | `npm i @qorechain/evm viem` | Veröffentlicht (npm, v0.14.0) |
-| `@qorechain/svm` | TypeScript (SVM-Adapter) | `npm i @qorechain/svm @solana/web3.js` | Veröffentlicht (npm, v0.14.0) |
-| `@qorechain/react` | TypeScript (React-Kit) | `npm i @qorechain/react` | Veröffentlicht (npm, v0.14.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Veröffentlicht (npm, v0.14.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Veröffentlicht (npm, v0.15.0) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (Import `qorsdk`) | Veröffentlicht (PyPI, v0.15.0) |
+| `qorechain-sdk` (Go-Modul) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Veröffentlicht (Go-Proxy, Tag `packages/go/v0.15.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (Import `qorechain`) | Veröffentlicht (crates.io, v0.15.0) |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | Veröffentlicht (Maven Central, v0.15.1; JDK 17+) |
+| `@qorechain/evm` | TypeScript (EVM-Adapter) | `npm i @qorechain/evm viem` | Veröffentlicht (npm, v0.15.0) |
+| `@qorechain/svm` | TypeScript (SVM-Adapter) | `npm i @qorechain/svm @solana/web3.js` | Veröffentlicht (npm, v0.15.0) |
+| `@qorechain/react` | TypeScript (React-Kit) | `npm i @qorechain/react` | Veröffentlicht (npm, v0.15.0) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Veröffentlicht (npm, v0.15.0) |
 
 > Die Python-Distribution wird als `qorechain-sdk` installiert, aber **als
 > `qorsdk` importiert**. Alle Clients sind in ihren Registries veröffentlicht —
@@ -153,17 +153,17 @@ Standard-Cosmos-Module, typisierte Query-Clients, den kompletten
 Transaktionslebenszyklus (Auto-Gas, Fehlerdecodierung, Tx-Tracking,
 Block-/Tx-Suche), hybride Post-Quanten-Transaktionen und
 WebSocket-Subscriptions. Alle diese Clients sind **veröffentlicht**: TypeScript
-auf npm (`@qorechain/sdk` 0.14.0), Python auf PyPI (`qorechain-sdk` 0.14.0,
-Import `qorsdk`), Go auf dem Modul-Proxy (Tag `packages/go/v0.14.0`), Rust auf
-crates.io (`qorechain-sdk` 0.14.0) und Java auf Maven Central
-(`io.github.qorechain:qorechain-sdk` 0.14.0). Die
-EVM-/SVM-Ausführungsadapter (`@qorechain/evm`, `@qorechain/svm`, beide 0.14.0),
-das `@qorechain/react`-Kit (0.14.0) und die
-`create-qorechain-dapp`-Scaffolding-CLI (0.14.0, die auch die Vorlagen-Korrekturen von 0.13.1 enthält) sind reine TypeScript-Pakete
+auf npm (`@qorechain/sdk` 0.15.0), Python auf PyPI (`qorechain-sdk` 0.15.0,
+Import `qorsdk`), Go auf dem Modul-Proxy (Tag `packages/go/v0.15.1`), Rust auf
+crates.io (`qorechain-sdk` 0.15.0) und Java auf Maven Central
+(`io.github.qorechain:qorechain-sdk` 0.15.1). Die
+EVM-/SVM-Ausführungsadapter (`@qorechain/evm`, `@qorechain/svm`, beide 0.15.0),
+das `@qorechain/react`-Kit (0.15.0) und die
+`create-qorechain-dapp`-Scaffolding-CLI (0.15.0) sind reine TypeScript-Pakete
 und ebenfalls auf npm veröffentlicht. Die Begleitpakete finden Sie unter
 [Installation](/sdk/install#related-packages).
 
-## Neu in 0.6 bis 0.14 {#whats-new-in-06-07-08-09-and-010}
+## Neu in 0.6 bis 0.15 {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — vereinheitlichte eth-native Konten (Chain v3.1.83).** Ein
 `eth_secp256k1`-Schlüssel ist eine 20-Byte-Identität, dargestellt in allen drei
@@ -267,6 +267,12 @@ ergänzt, und `migrateToHybrid` meldet `keyVerified`. Siehe
 
 **0.14.0, Client-Unterstützung für Chain v3.2.8.** Das Verknüpfen eines Schlüssels braucht einen Besitznachweis, Schlüssel, die Werte bewegen, brauchen eine Ausgabenregel (ein Helfer baut das Paar), Aktualisierungen der Governance-Parameter brauchen jedes Feld, fehlgeschlagene autorisierte Ausführungen lassen sich lesen, und das EVM-Fenster nimmt drei weitere Listen entgegen. Die neuen Regeln gelten, sobald ein Netzwerk v3.2.8 betreibt: das Testnet seit dem 12. November 2026 und das Mainnet seit dem 18. November 2026. Siehe
 [Was 0.14.0 ändert](/sdk/install#whats-new-0140).
+
+**0.15.0 und 0.15.1, Fixes und Härtung.** Die Sign-Bytes-Form und der Besitznachweis
+werden zuerst anhand der Schalter für Protokollfunktionen gewählt, die kanonische
+PQC-Ableitung liest die Mnemonic in einer einzigen Form und lehnt eine ungültige ab, und
+Cross-VM-Aufrufe setzen die Quell-VM standardmäßig korrekt. Siehe
+[Was 0.15.0 und 0.15.1 ändern](/sdk/install#whats-new-0150).
 
 ## Nächste Schritte
 

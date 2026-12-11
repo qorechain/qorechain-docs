@@ -49,7 +49,7 @@ sidebar_position: 4
 | `getTokenAccountsByOwner`           | `owner`، مرشّح          | تُعيد حسابات الرموز الخاصة بمالك                               |
 | `getTokenAccountsByDelegate`        | `delegate`، مرشّح       | تُعيد حسابات الرموز الخاصة بمفوَّض                             |
 
-يسبق هذا الجدول والفحوص أدناه الإصدار v3.2.9؛ ولطرق المعاملات على شبكة الاختبار انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329). في تلك الفحوص، أعادت الطرق الواقعة خارج هذه القائمة، مثل `getEpochInfo`، القيمة `-32601 method not found` (جرى التحقق منها مقابل `https://svm.qore.host` و`https://svm-testnet.qore.host`، في 23 أكتوبر 2026، ومن `getEpochInfo` مجددًا على شبكة الاختبار في 7 نوفمبر 2026). **شبكة الاختبار، v3.2.7:** يُردّ على `getGenesisHash` (أعادت `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj` في 7 نوفمبر 2026) وتُبلغ `getVersion` أيضًا عن `qorechain-chain-id` و`qorechain-cluster` (معرّف سلسلة Wallet Standard، أي `solana:` متبوعًا بأول 32 حرفًا من genesis hash) و`qorechain-genesis-hash`. وتُخدَّم الهوية نفسها عبر REST في `GET /qorechain/svm/v1/cluster_info` (انظر [نقاط نهاية REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). وعلى الشبكة الرئيسية (v3.2.6) ما زالت `getGenesisHash` تردّ `-32601` وليس في `getVersion` سوى `solana-core` و`feature-set` (جرى التحقق في 7 نوفمبر 2026). وعلى الشبكة الرئيسية يبقى مسار SVM متوقفًا: فهناك تتيح هذه الهوية للمحفظة التعرّف على الكتلة (cluster)، ولا تفعّل المعاملات. ومنذ v3.2.2 يجب أن تكون عناوين base58 في استعلامات RPC وgRPC قانونية (canonical) ومحدودة الطول؛ ويُرفض العنوان المشوَّه. تُقبل الطريقة `getTransaction` لكنها تردّ حاليًا بغلاف لا يحتوي على الحقل `result`، فلا تعتمد عليها. وتتبع الفتحة (slot) التي تُبلغ عنها `getSlot` ارتفاع كتل السلسلة.
+الجدول أعلاه ليس القائمة الكاملة. فمن v3.2.9 ينفّذ الخادم مجموعة طرق Solana الأوسع، ومنها `getEpochInfo` و`getTransaction` و`getSignatureStatuses` و`getBlock` و`getSupply` و`simulateTransaction` و`sendTransaction`، واشتراكات websocket؛ ولإرسال المعاملات على شبكة الاختبار انظر [SVM على شبكة الاختبار](/developer-guide/svm-testnet-v329). وعلى الشبكة الرئيسية يكون المسار مغلقًا ونقطة النهاية العامة للقراءة فقط. وتعيد `getGenesisHash` و`getVersion` هوية الكتلة (cluster) على الشبكتين: وتُبلغ `getVersion` أيضًا عن `qorechain-chain-id` و`qorechain-cluster` (معرّف سلسلة Wallet Standard، أي `solana:` متبوعًا بأول 32 حرفًا من genesis hash) و`qorechain-genesis-hash`. وتُخدَّم الهوية نفسها عبر REST في `GET /qorechain/svm/v1/cluster_info` (انظر [نقاط نهاية REST / gRPC](/api-reference/rest-grpc-endpoints#svm-cluster-info)). وعلى الشبكة الرئيسية تتيح هذه الهوية للمحفظة التعرّف على الكتلة (cluster)؛ ولا تفعّل المعاملات. ومنذ v3.2.2 يجب أن تكون عناوين base58 في استعلامات RPC وgRPC قانونية (canonical) ومحدودة الطول؛ ويُرفض العنوان المشوَّه. وتتبع الفتحة (slot) التي تُبلغ عنها `getSlot` ارتفاع كتل السلسلة.
 
 ---
 
@@ -166,7 +166,10 @@ curl -X POST http://localhost:8899 \
   "id": 3,
   "result": {
     "solana-core": "1.18.0-qorechain",
-    "feature-set": 0
+    "feature-set": 4067254875,
+    "qorechain-chain-id": "qorechain-vladi",
+    "qorechain-cluster": "solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi",
+    "qorechain-genesis-hash": "4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er"
   }
 }
 ```

@@ -76,7 +76,7 @@ Dies erstellt die Standardkonfiguration und die Datenverzeichnisse unter `~/.qor
 Der Knoten startet mit den Standardeinstellungen. Siehe [Verbindung zum Testnet](/getting-started/connecting-to-testnet) für den Beitritt zum aktiven Netzwerk mit korrekter Genesis- und Peer-Konfiguration.
 
 :::note
-Die Beispiele auf dieser Seite zielen auf das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) ab. Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) ist seit dem 7. Juni 2026 aktiv (Release v3.2.9 seit dem 26. November 2026; das Testnet läuft seit dem 24. November 2026 auf v3.2.10, nach v3.2.9 ab dem 20. November) und hat seine eigene dedizierte Seite **Verbindung zum Mainnet**.
+Die Beispiele auf dieser Seite zielen auf das **`qorechain-diana`**-Testnet (EVM-Chain-ID **9800**) ab. Das Mainnet (**`qorechain-vladi`**, EVM-Chain-ID **9801**) wurde erstmals am 7. Juni 2026 gestartet (erster Block der aktuellen Chain am 29. Juni 2026), läuft seit dem 9. Dezember 2026 auf Release v3.2.10 (das Testnet läuft seit dem 8. Dezember 2026 auf v3.3.0) und hat seine eigene dedizierte Seite **Verbindung zum Mainnet**.
 :::
 
 ---

@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Sie sollten in der ersten Antwort `code_id` als Ihre und `admin` leer sehen, und in der zweiten Ihr Ziel `cosmwasm:qor1...` mit seinem Pin (`code_id`, `history_len` von `"1"`). Am 22. November 2026 enthielt die Liste vier Ziele (seitdem hat sie sich geändert: Am 29. November 2026 enthielt sie fünf `cosmwasm:`-Einträge und einen `svm:`-Eintrag, lesen Sie sie daher live); das vierte am 22. November war `qday-receipts` unter `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, gepinnt auf Code 865.
+Sie sollten in der ersten Antwort `code_id` als Ihre und `admin` leer sehen, und in der zweiten Ihr Ziel `cosmwasm:qor1...` mit seinem Pin (`code_id`, `history_len` von `"1"`). Am 22. November 2026 enthielt die Liste vier Ziele (seitdem hat sie sich geändert: Am 11. Dezember 2026 enthielt sie acht `cosmwasm:`-Einträge und einen `svm:`-Eintrag, lesen Sie sie daher live); das vierte am 22. November war `qday-receipts` unter `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, gepinnt auf Code 865.
 
 ## Schritt 8: Aus einem EVM-Vertrag aufrufen {#call}
 

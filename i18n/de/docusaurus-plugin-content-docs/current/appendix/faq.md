@@ -11,7 +11,7 @@ Allgemeine Fragen zu QoreChain, beantwortet anhand der Dokumentation. Jede Antwo
 
 ### Ist das Mainnet live?
 
-Ja. Das QoreChain-Mainnet (Chain `qorechain-vladi`, EVM-Chain-ID 9801) ist seit dem 7. Juni 2026 live und läuft mit Release v3.2.9 (angewendet auf Höhe 4.420.000 am 26. November 2026 durch Governance-Vorschlag 18; v3.2.8 war auf Höhe 4.273.000 am 18. November 2026 durch Vorschlag 17 angewendet worden); das Testnet `qorechain-diana` läuft seit dem 24. November 2026 mit v3.2.10, nach v3.2.9 ab dem 20. November (v3.2.10 auf Höhe 10.654.800; v3.2.9 auf Höhe 10.424.000). Siehe [Netzwerke](/appendix/networks) und [Verbindung mit dem Mainnet](/getting-started/connecting-to-mainnet).
+Ja. Das QoreChain-Mainnet (Chain `qorechain-vladi`, EVM-Chain-ID 9801) ist live (erstmals öffentlich gestartet am 7. Juni 2026; die Chain wurde später neu gestartet, und Block 1 der aktuellen Chain ist auf den 29. Juni 2026 datiert). Es läuft mit Release v3.2.10 (angewendet auf Höhe 4.653.500 am 9. Dezember 2026 durch den beschleunigten Governance-Vorschlag 21; v3.2.9 war auf Höhe 4.420.000 am 26. November 2026 durch Vorschlag 18 angewendet worden). Das Testnet `qorechain-diana` läuft seit dem 8. Dezember 2026 mit v3.3.0 (Höhe 11.529.500; v3.2.10 ab dem 24. November auf Höhe 10.654.800). Siehe [Netzwerke](/appendix/networks) und [Verbindung mit dem Mainnet](/getting-started/connecting-to-mainnet).
 
 ### Welche Chain-IDs und EVM-Chain-IDs gibt es?
 
@@ -19,7 +19,7 @@ Das Mainnet ist die Cosmos-Chain `qorechain-vladi` mit der EVM-Chain-ID **9801**
 
 ### Wie werden Transaktionsgebühren verteilt?
 
-Die eingenommenen Gebühren werden aufgeteilt: **37% an Validatoren, 30% verbrannt, 20% an die Community-Treasury, 10% an Staker und 3% an Light Nodes**. Die Aufteilung gilt für alles im Fee Collector, einschließlich der Epochen-Emission. Siehe [Tokenomics](/architecture/tokenomics#fee-distribution).
+Im Mainnet werden die eingenommenen Gebühren aufgeteilt: **37% an Validatoren, 30% verbrannt, 20% an die Community-Treasury, 10% an Staker und 3% an Light Nodes**. Die Aufteilung gilt für alles im Fee Collector, einschließlich der Epochen-Emission. Das Testnet verwendet derzeit andere Anteile (40 Validatoren, 10 Burn, 20 Treasury, 12 Staker, 3 Light Nodes, 15 Entwickler, gelesen am 11. Dezember 2026). Siehe [Tokenomics](/architecture/tokenomics#fee-distribution).
 
 ### Was ist PRISM?
 
@@ -27,7 +27,7 @@ PRISM ist die Reinforcement-Learning-Optimierungsschicht, die in die QoreChain C
 
 ### Ist die Cross-Chain-Bridge live?
 
-Nein. Das Bridge-Modul ist bereitgestellt, aber alle 37 Chain-Konfigurationen stehen noch aus, es sind keine Bridge-Validatoren registriert, und im Mainnet existiert kein IBC-Channel (das Testnet hat einen einzelnen ICS-20-Transfer-Channel zu einer Test-Chain, der für IBC-Tests geöffnet wurde, und keinen zu den geplanten Gegenparteien). Sie ist um 37 Chain-Konfigurationen und bis zu 8 IBC-Gegenparteien herum konzipiert; behandeln Sie diese Zielwerte als Design-Absicht. Siehe [Bridge-Architektur](/architecture/bridge-architecture).
+Nein. Das Bridge-Modul ist bereitgestellt, aber alle 37 Chain-Konfigurationen stehen noch aus, und es wurde keine Bridge-Operation erstellt. Das Mainnet hat keinen Bridge-Validator und keinen IBC-Channel. Im Testnet sind zum Testen drei Bridge-Validatoren registriert und zehn ICS-20-Transfer-Channels zu öffentlichen Testnetzwerken offen (geprüft am 11. Dezember 2026). Die Bridge ist um 37 Chain-Konfigurationen und bis zu 8 IBC-Gegenparteien herum konzipiert; behandeln Sie diese Zielwerte als Design-Absicht. Siehe [Bridge-Architektur](/architecture/bridge-architecture).
 
 ### Wie verbinde ich ein Wallet?
 
@@ -43,11 +43,13 @@ Reine Testnet-Test-Token (FestUSD, FestETH und FestBTC, mit 6, 18 und 8 Dezimals
 
 ### Wie betreibe ich einen Node, Validator oder Light Node?
 
-Für einen Full Node siehe [Einen Node betreiben](/developer-guide/running-a-node). Für einen Validator siehe [Einen Validator betreiben](/developer-guide/running-a-validator). Für einen Light Node siehe [Light Node](/light-node/overview); die Registrierung für das Light-Node-Belohnungsprogramm ist offen und lizenzpflichtig, und am 27. Oktober 2026 wurde in jedem Netzwerk ein Light Node registriert ([Status](/light-node/overview#reward-program-status)).
+Für einen Full Node siehe [Einen Node betreiben](/developer-guide/running-a-node). Für einen Validator siehe [Einen Validator betreiben](/developer-guide/running-a-validator). Für einen Light Node siehe [Light Node](/light-node/overview); die Registrierung für das Light-Node-Belohnungsprogramm ist offen und lizenzpflichtig, und am 11. Dezember 2026 waren in jedem Netzwerk vier Light Nodes registriert, drei davon im Mainnet aktiv ([Status](/light-node/overview#reward-program-status)).
 
 ### Welches Signaturverfahren verwendet QoreChain?
 
 QoreChain verwendet ein Post-Quantum-Hybridverfahren, das klassisches **secp256k1 (ECDSA)** mit Post-Quantum-**ML-DSA-87 (Dilithium-5)** kombiniert. Dieses Hybridverfahren ist auf dem Cosmos-Transaktionspfad standardmäßig erforderlich, wobei der Durchsetzungsmodus per Governance gesteuert wird. Auf der EVM-Lane bleibt die Signatur secp256k1, und ein Konto muss zusätzlich einen registrierten ML-DSA-Schlüssel und ein offenes Autorisierungsfenster besitzen (seit v3.2.0). Ein Konto ist erst dann Post-Quantum-geschützt, wenn es seinen ML-DSA-87-Schlüssel registriert hat; diese erste Registrierung wird nur mit dem klassischen Schlüssel signiert (der dokumentierte Bootstrap), registrieren Sie ihn also, bevor das Konto nennenswerte Guthaben hält. Siehe [Post-Quantum-Sicherheit](/architecture/post-quantum-security).
+
+Das Signieren von Blöcken ist davon getrennt. Mainnet-Validatoren signieren Blöcke nur mit Ed25519. Im Testnet muss ab Block 11.572.700 (9. Dezember 2026) jeder Validator neben Ed25519 auch mit ML-DSA-65 signieren.
 
 ### Warum wird meine EVM-Transaktion mit „no open EVM authorisation window“ abgelehnt?
 
@@ -55,11 +57,11 @@ Seit v3.2.0 lässt die EVM-Lane eine Transaktion nur von einem Konto zu, das ein
 
 ### Wie viele Validatoren hat das Mainnet?
 
-Acht gebondete Validatoren am 27. Oktober 2026, mit etwa 60,3 Millionen gebondeten QOR (das aktive Set kann bis zu 100 umfassen). Das Testnet hat vier. Das aktuelle Set können Sie unter `GET /cosmos/staking/v1beta1/validators` auf `https://api.qore.host` auslesen.
+Acht gebondete Validatoren am 11. Dezember 2026, mit etwa 68,3 Millionen gebondeten QOR (das aktive Set kann bis zu 100 umfassen). Das Testnet hat vier. Das aktuelle Set können Sie unter `GET /cosmos/staking/v1beta1/validators` auf `https://api.qore.host` auslesen.
 
 ### Welche Blockzeit kann ich erwarten?
 
-Etwa 3,1 Sekunden im Mainnet und etwa 1,3 Sekunden im Testnet (gemessene Durchschnittswerte, 27. Oktober 2026). Die Blockzeit wird durch die Node-Konfiguration der Validatoren festgelegt.
+Etwa 4,8 Sekunden im Mainnet und etwa 1,5 Sekunden im Testnet (gemessene Durchschnittswerte, 11. Dezember 2026). Die Blockzeit wird durch die Node-Konfiguration der Validatoren festgelegt.
 
 ### Ist xQORE verfügbar?
 

@@ -55,7 +55,7 @@ Bu hesabın henüz kuantum sonrası anahtarı yoksa QoreX bu adımda onu sizin y
 
 Harcama sınırı, her işlemin değerini **artı azami ücretini** (gaz limiti çarpı ücret üst sınırı) sayar; yalnızca aktardığı tutarı değil. Bir sözleşme dağıtımı hiç QOR taşımaz ama yine de azami ücretini sayar: Hardhat'in gönderdiği 3,000,000 gazlık bir dağıtım yaklaşık 0.64 QOR sayılır.
 
-Bir dağıtım oturumu için varsayılanlar çok küçüktür. Makul bir seçim 3,000 blok (test ağında yaklaşık bir saat), 20 işlem ve 10 QOR sınırıdır. Bunları oturumunuzun izin verdiği kadar küçük tutun ve işiniz bitince pencereyi kapatın.
+Bir dağıtım oturumu için varsayılanlar çok küçüktür. Makul bir seçim 3,000 blok (test ağında yaklaşık 75 dakika), 20 işlem ve 10 QOR sınırıdır. Bunları oturumunuzun izin verdiği kadar küçük tutun ve işiniz bitince pencereyi kapatın.
 
 :::caution Önce pencereyi açın
 Pencere açmak hesap nonce'unu ilerletir. Dağıtımdan **önce** açın: daha önce imzalanmış bir işlem "nonce too low" ile reddedilir.

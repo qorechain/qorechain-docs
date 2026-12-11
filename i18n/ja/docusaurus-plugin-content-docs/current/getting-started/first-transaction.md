@@ -10,7 +10,7 @@ sidebar_position: 5
 このガイドでは、QORトークンの送信、トランザクションの照会、そしてQoreChainのネイティブ、EVM、SVMの各インターフェースとの対話について説明します。
 
 :::note
-以下のコマンドは<strong>`qorechain-diana`</strong>テストネット(EVMチェーンID **9800**)を使用しています。メインネット(**`qorechain-vladi`**、EVMチェーンID **9801**)は2026年6月7日から稼働しており、2026年11月26日からリリースv3.2.9を実行しています(テストネットは2026年11月24日からv3.2.10を、その前は11月20日からv3.2.9を実行しています) — メインネット上で取引する場合は、**メインネットへの接続**ページに記載のメインネットのチェーンIDとエンドポイントに置き換えてください。
+以下のコマンドは<strong>`qorechain-diana`</strong>テストネット(EVMチェーンID **9800**)を使用しています。メインネット(**`qorechain-vladi`**、EVMチェーンID **9801**)は2026年6月7日に初めてローンチされ(現行チェーンの最初のブロックは2026年6月29日)、2026年12月9日からリリースv3.2.10を実行しています(テストネットは2026年12月8日からv3.3.0を実行しています)。メインネット上で取引する場合は、**メインネットへの接続**ページに記載のメインネットのチェーンIDとエンドポイントに置き換えてください。
 :::
 
 ## 残高の確認
@@ -48,22 +48,17 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorecha
 # generate the ML-DSA-87 key (stored under ~/.qorechaind/pqc/mypqc.dilithium, mode 0600, not encrypted)
 qorechaind tx pqc gen-key mypqc
 
-# register the printed public key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
-  --chain-id qorechain-diana --gas 600000 --fees 90000uqor
-```
-
-v3.2.3以降、チェーンは登録時にオプションの**所有証明**も受け付け、脆弱な鍵、縮退した鍵、すでに使用済みの鍵を拒否します。所有証明を添付するには、`register-key-v2`で登録し、ローカルの鍵を指定します。
-
-```bash
+# register the printed public key for your account, with a proof of possession
 qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --from mykey --pqc-key mypqc \
   --chain-id qorechain-diana --gas 600000 --fees 90000uqor
 ```
 
+`--pqc-key` は `gen-key` または `recover-key` のローカル鍵を指定し、CLI はそれを使って<strong>所有証明</strong>を添付します。このコマンドは両ネットワークで動作します（v3.2.3 から）。テストネットは、所有証明のない初回登録を拒否します（`pqc` コード 231、手数料はかかりません）。レガシーの `tx pqc register-key` コマンドは所有証明を添付できないため、テストネットは初回登録でこれを拒否します。登録済みの鍵があるアカウントは、何もする必要はありません。v3.2.3 以降、チェーンは脆弱な鍵、縮退した鍵、すでに使用済みの鍵も拒否します。
+
 PQC鍵ファイルは、リカバリーフレーズと同じくらい慎重にバックアップしてください。リカバリーフレーズから`qorechaind tx pqc recover-key`で再導出できます。[QoreX](/qorex/overview)とQoreChain SDKは、鍵の登録を代行します。ハイブリッドフローの全体については、[ウォレットのセットアップ](/getting-started/wallet-setup)を参照してください。
 
 :::caution Cosmos送金にはハイブリッドPQC署名が必要です
-Cosmosレーンでは、ネットワークの設定は`hybrid_signature_mode = required`です(稼働中のネットワークはv3.2ラインを実行しています)。クラシック署名のみのトランザクションは**拒否されます**。CLIを使わずにハイブリッド署名を生成する場合は、オープンソースの[**qorechain-pqc**](/developer-guide/post-quantum-signing)ライブラリ(`hybridSignBytes`)およびQoreChain SDKが同等の処理をコードで行います。
+Cosmosレーンでは、ネットワークの設定は`hybrid_signature_mode = required`です(両ネットワーク共通)。クラシック署名のみのトランザクションは**拒否されます**。CLIを使わずにハイブリッド署名を生成する場合は、オープンソースの[**qorechain-pqc**](/developer-guide/post-quantum-signing)ライブラリ(`hybridSignBytes`)およびQoreChain SDKが同等の処理をコードで行います。
 :::
 
 共署名されたトランザクションが受理されると、CLIはトランザクションハッシュを返します。
@@ -223,7 +218,7 @@ EVMレーンのそれ以外の点は変わりません。引き続きMetaMask、
 | `max-txs` | 受け付けるEVMトランザクションの数 | 1 – 1,000 |
 | `max-value` | 受け付ける総流出額(uqor単位): 送金額**に加えて**、各トランザクションが支払い得る最大手数料(ガス上限 × 手数料上限)を切り上げたもの | 0より大きい値 |
 
-* 17,280ブロックは、メインネットでは約15時間(1ブロックあたり約3.1秒)、テストネットでは約6時間(1ブロックあたり約1.3秒)です。
+* 17,280ブロックは、メインネットでは約23時間(1ブロックあたり約4.8秒)、テストネットでは約7時間(1ブロックあたり約1.5秒)です。
 * 受け付けられた後に失敗したトランザクションも、スロットと金額の枠を消費します。
 * 新しいウィンドウを開くと、前のウィンドウは**置き換えられ**、消費量はゼロから再開します。
 * CLIは`max-value`を`uqor`または`qor`で受け付けます(`1000qor` = 1,000,000,000 uqor)。
@@ -234,7 +229,7 @@ EVMレーンのそれ以外の点は変わりません。引き続きMetaMask、
 **ステップ2 — ウィンドウを開く。** ウィンドウを開くのはCosmosレーンのトランザクションなので、未署名で生成してから共署名します。
 
 ```bash
-# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 6.4 hours on mainnet)
+# at most 1000 QOR in total, at most 20 transactions, for 7,200 blocks (about 9.6 hours on mainnet)
 qorechaind tx pqc open-evm-window 7200 20 1000qor --from mykey \
   --chain-id qorechain-diana --gas 400000 --fees 60000uqor --generate-only > window.json
 

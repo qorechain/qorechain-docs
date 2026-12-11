@@ -55,7 +55,7 @@ Dacă acest cont nu are încă o cheie post-cuantică, QoreX o înregistrează p
 
 Plafonul de cheltuieli numără valoarea fiecărei tranzacții **plus comisionul ei maxim** (limita de gaz înmulțită cu plafonul comisionului), nu doar ce transferă. O implementare de contract nu mută niciun QOR, dar tot își numără comisionul maxim: o implementare de 3,000,000 de gaz trimisă de Hardhat numără aproximativ 0.64 QOR.
 
-Pentru o sesiune de implementare, valorile implicite sunt prea mici. O alegere rezonabilă este 3,000 de blocuri (aproximativ o oră pe testnet), 20 de tranzacții și un plafon de 10 QOR. Păstrați-le cât mai mici permite sesiunea dumneavoastră și închideți fereastra când ați terminat.
+Pentru o sesiune de implementare, valorile implicite sunt prea mici. O alegere rezonabilă este 3,000 de blocuri (aproximativ 75 de minute pe testnet), 20 de tranzacții și un plafon de 10 QOR. Păstrați-le cât mai mici permite sesiunea dumneavoastră și închideți fereastra când ați terminat.
 
 :::caution Deschideți mai întâi fereastra
 Deschiderea unei ferestre avansează nonce-ul contului. Deschideți-o **înainte** de a implementa: o tranzacție semnată mai devreme este refuzată cu „nonce too low".

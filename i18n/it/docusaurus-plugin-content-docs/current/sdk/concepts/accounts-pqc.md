@@ -216,9 +216,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -321,7 +322,7 @@ protezione post-quantistica. La parte post-quantistica viaggia come
 estensione `PQCHybridSignature` sulla transazione.
 
 :::caution La firma ibrida è obbligatoria sul percorso Native
-A partire dalla versione **v3.2.0** della chain (la mainnet esegue la v3.2.9 e la testnet la v3.2.10), il valore predefinito di rete è
+A partire dalla versione **v3.2.0** della chain (la mainnet esegue la v3.2.10 e la testnet la v3.3.0), il valore predefinito di rete è
 `hybrid_signature_mode = required` con `allow_classical_fallback = false`. La
 firma ibrida tramite `buildHybridTx` / `signAndBroadcastHybrid` (passa `rest`),
 oppure `signHybridEth` / `EthNativeSigner` per gli account unificati
@@ -423,16 +424,20 @@ pubblica PQC del firmatario deve essere **registrata** con
 `MsgRegisterPQCKeyV2` (firmata in modo classico, esente dalla regola ibrida per
 un account che non ha ancora alcuna chiave).
 Se ne occupano `ensurePqcRegistered` / `buildRegisterPqcKeyMsg` dell'SDK,
-`qorechaind tx pqc register-key` o un wallet QoreChain. `includePqcPublicKey:
+`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(`<name>` è la chiave locale creata con `gen-key` o `recover-key`; il comando funziona dalla
+v3.2.3) o un wallet QoreChain. Il vecchio comando `tx pqc register-key` è
+legacy e non può trasportare una prova di possesso, quindi la testnet rifiuta una prima
+registrazione fatta con esso. `includePqcPublicKey:
 true` si limita a incorporare la chiave nell'estensione; **non** la registra, e
 la chain non registra una chiave al primo utilizzo. Dalla v3.2.3 la chain
-rifiuta chiavi deboli, degeneri e riutilizzate e accetta una prova di possesso
-facoltativa (vedi
+rifiuta chiavi deboli, degeneri e riutilizzate e accetta una prova di possesso,
+facoltativa sulla mainnet e richiesta dalla testnet per una prima registrazione (codice `pqc` 231, nessuna fee addebitata; vedi
 [Regole di integrità delle chiavi](/architecture/post-quantum-security#key-integrity)).
 Nell'SDK 0.9.0 `ensurePqcRegistered` allega la prova da sé una volta che la rete
 ha applicato la v3.2.3, e `signProofOfPossession` / `verifyProofOfPossession`
 sono esportate per le registrazioni costruite a mano; i builder 0.8.x
-registrano senza prova, il che è consentito.
+registrano senza prova, il che la mainnet consente mentre la testnet lo rifiuta per una prima registrazione.
 
 ### Quale forma dei sign-bytes? {#sign-bytes-versions}
 
@@ -447,9 +452,11 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0` è il corpo della transazione senza l'estensione PQC e `A` i byte di
 `AuthInfo`. `qorechain-vladi` e `qorechain-diana` verificano entrambe la forma
 **v2**. Il passaggio è stato registrato con il nome di upgrade `v3.2.0` sulla
-mainnet e con `v3.1.98` (poi `v3.2.0`) sulla testnet, quindi un client deve
-interrogare `GET /cosmos/upgrade/v1beta1/applied_plan/{name}` per **entrambi**
-i nomi e usare v2 se una delle due altezze è maggiore di zero. L'SDK lo fa per
+mainnet e con `v3.1.98` (poi `v3.2.0`) sulla testnet. Un client legge prima la
+protocol feature `pqc-sign-bytes-v2` a
+`GET /qorechain/pqc/v1/protocol_features`. Solo quando quella route non può essere letta
+interroga `GET /cosmos/upgrade/v1beta1/applied_plan/{name}` per **entrambi** i nomi e
+usa v2 se una delle due altezze è maggiore di zero (la SDK 0.13.0 e successive funzionano così). L'SDK lo fa per
 te: ogni builder ibrido accetta `signBytesVersion` (`"auto"` per impostazione
 predefinita, oppure `"v1"` / `"v2"`), e `"auto"` richiede l'URL REST della rete
 (`rest`) su queste due chain: genera un errore invece di tirare a indovinare. I

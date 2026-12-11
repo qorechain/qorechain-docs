@@ -17,7 +17,7 @@ QoreChain implémente une interface JSON-RPC compatible EVM, de sorte que les ou
 | WebSocket | `ws://localhost:8546`   |
 
 :::note
-L'interface JSON-RPC EVM est servie par le mainnet **`qorechain-vladi`** (chain ID EVM **9801**, hexadécimal `0x2649`, version de nœud **v3.2.9** depuis le 26 novembre 2026 à la hauteur 4 420 000, proposition de gouvernance 18, en production depuis le 7 juin 2026) et le testnet **`qorechain-diana`** (chain ID EVM **9800**, hexadécimal `0x2648`, version de nœud **v3.2.10** depuis le 24 novembre 2026 à la hauteur 10 654 800 ; la v3.2.9 y tournait depuis le 20 novembre 2026 à la hauteur 10 424 000 et la v3.2.8 depuis le 12 novembre 2026 à la hauteur 9 929 500). À partir de la v3.2.7 (testnet depuis le 6 novembre 2026, mainnet depuis le 12 novembre 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` et `eth_feeHistory` répondent de façon plus fiable, y compris pour les blocs qui contiennent une transaction EVM en échec. Les adresses locales ci-dessus s'appliquent à un nœud que vous exécutez vous-même. Les points de terminaison HTTP publics sont `https://evm.qore.host` (mainnet) et `https://evm-testnet.qore.host` (testnet), listés dans [Réseaux](/appendix/networks#public-endpoints). Le seul WebSocket EVM public est celui du testnet (`wss://evm-ws-testnet.qore.host`) ; il n'existe pas de WebSocket EVM public pour le mainnet.
+L'interface JSON-RPC EVM est servie par le mainnet **`qorechain-vladi`** (chain ID EVM **9801**, hexadécimal `0x2649`, version de nœud **v3.2.10** depuis le 9 décembre 2026 à la hauteur 4 653 500, proposition de gouvernance accélérée 21 ; premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) et le testnet **`qorechain-diana`** (chain ID EVM **9800**, hexadécimal `0x2648`, version de nœud **v3.3.0** depuis le 8 décembre 2026 à la hauteur 11 529 500 ; la v3.2.10 y tournait depuis le 24 novembre 2026 à la hauteur 10 654 800, la v3.2.9 y tournait depuis le 20 novembre 2026 à la hauteur 10 424 000 et la v3.2.8 depuis le 12 novembre 2026 à la hauteur 9 929 500). À partir de la v3.2.7 (testnet depuis le 6 novembre 2026, mainnet depuis le 12 novembre 2026), `eth_getBlockByNumber`, `eth_getBlockReceipts` et `eth_feeHistory` répondent de façon plus fiable, y compris pour les blocs qui contiennent une transaction EVM en échec. Les adresses locales ci-dessus s'appliquent à un nœud que vous exécutez vous-même. Les points de terminaison HTTP publics sont `https://evm.qore.host` (mainnet) et `https://evm-testnet.qore.host` (testnet), listés dans [Réseaux](/appendix/networks#public-endpoints). Le seul WebSocket EVM public est celui du testnet (`wss://evm-ws-testnet.qore.host`) ; il n'existe pas de WebSocket EVM public pour le mainnet.
 :::
 
 ## Espaces de noms pris en charge
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## Limites des points de terminaison publics {#public-limits}
 
 :::note
-- `eth_getLogs` accepte au plus **10 000 blocs** entre `fromBlock` et `toBlock`. Une plage plus large renvoie `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Interrogez par fenêtres de 10 000 blocs ou moins. Le paramètre distinct `filter-cap` limite le nombre de journaux renvoyés.
-- `txpool_status` fonctionne sur les points de terminaison publics. `txpool_content` et `txpool_inspect` sont désactivés à la fois sur le point de terminaison mainnet public et sur le point de terminaison testnet public (ils fonctionnent sur un nœud que vous exécutez vous-même, avec `txpool` dans sa liste `api`).
+- `eth_getLogs` accepte au plus **10 000 blocs** entre `fromBlock` et `toBlock`. Une plage plus large renvoie `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Interrogez par fenêtres de 10 000 blocs ou moins. Le paramètre distinct `logs-cap` limite le nombre de journaux renvoyés.
+- `txpool_status` fonctionne sur les points de terminaison publics. `txpool_content` et `txpool_inspect` sont désactivés à la fois sur le point de terminaison mainnet public et sur le point de terminaison testnet public (sur votre propre nœud, ajoutez `txpool` à la liste `api` et définissez `txpool-content-enabled = true` sous `[json-rpc]`).
 - Les méthodes `debug_*` et `eth_signTransaction` ne sont pas disponibles.
 - `eth_subscribe` nécessite une connexion WebSocket. Via HTTP, il renvoie `-32601 notifications not supported`. Voir [Événements WebSocket](/api-reference/websocket-events).
 - L'état aux hauteurs anciennes est élagué sur les points de terminaison publics ; un `eth_call` sur un bloc historique lointain peut donc échouer avec une erreur de version d'état.
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - L'ID de chaîne est renvoyé sous forme de chaîne hexadécimale. Convertissez-le en décimal pour la configuration du portefeuille — `0x2649` correspond à **9801** (mainnet), `0x2648` correspond à **9800** (testnet).
 - La tarification du gas suit le modèle EIP-1559. Utilisez `eth_feeHistory` pour estimer les frais de base et les frais de priorité.
 - Tags de bloc acceptés : `"latest"`, `"earliest"`, `"pending"`, ou un numéro de bloc hexadécimal.
-- Limitations de filtrage : `eth_getLogs` est plafonné à `filter-cap` résultats par requête (10 000 par défaut), et les points de terminaison publics rejettent les plages de plus de 10 000 blocs. Utilisez des plages de blocs plus étroites pour les jeux de données volumineux.
+- Limitations de filtrage : `eth_getLogs` est plafonné à `logs-cap` résultats par requête (10 000 par défaut), et les points de terminaison publics rejettent les plages de plus de 10 000 blocs. Utilisez des plages de blocs plus étroites pour les jeux de données volumineux.
 
 :::

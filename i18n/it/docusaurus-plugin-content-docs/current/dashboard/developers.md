@@ -24,7 +24,7 @@ Apri [dashboard.qorechain.io/developers](https://dashboard.qorechain.io/develope
 
 ### SDKs {#sdks}
 
-**Cosa fa.** Elenca ogni libreria QoreChain, raggruppata per prodotto. Il manifest del 30 ottobre 2026 contiene 60 pacchetti tra TypeScript, Python, Go, Rust, Java, Kotlin, Swift e Solidity. 59 sono stabili e 1 è deprecato; nessuno è contrassegnato **Not published yet** (QoreSeal per npm, che lo era, è pubblicato alla 0.1.0). I prodotti, nell'ordine mostrato, sono: QoreChain SDK (core, hook React, EVM, SVM, lo starter dApp e i port Python, Rust, Go e Java, tutti alla 0.12.0 in quel manifest; l'SDK è alla 0.13.0 dall'11 novembre 2026), QoreSign (incluso QoreSign per Python), QoreSeal (cifratura verso gli account con ML-KEM-1024, testnet; vedi [QoreSeal](/developer-tools/qoreseal), in TypeScript, Rust, Go, Python, Swift, Kotlin e Android), l'Asset Kit ([Asset Kit](/developer-tools/asset-kit)), il light client PQ, il custody kit, QoreScan, RDK (il kit di sviluppo dei rollup, il suo strumento a riga di comando, lo starter per rollup e i port Python, Rust, Go e Java), la libreria PQC, il wallet adapter, il chain bridge, Handles, le integrazioni QoreX e MCP e la CLI `qore`.
+**Cosa fa.** Elenca ogni libreria QoreChain, raggruppata per prodotto. Il manifest del 30 ottobre 2026 contiene 60 pacchetti tra TypeScript, Python, Go, Rust, Java, Kotlin, Swift e Solidity. 59 sono stabili e 1 è deprecato; nessuno è contrassegnato **Not published yet** (QoreSeal per npm, che lo era, è pubblicato alla 0.1.0). I prodotti, nell'ordine mostrato, sono: QoreChain SDK (core, hook React, EVM, SVM, lo starter dApp e i port Python, Rust, Go e Java, tutti alla 0.12.0 in quel manifest; l'SDK è alla 0.15.0 su npm e PyPI, verificato l'11 dicembre 2026), QoreSign (incluso QoreSign per Python), QoreSeal (cifratura verso gli account con ML-KEM-1024, testnet; vedi [QoreSeal](/developer-tools/qoreseal), in TypeScript, Rust, Go, Python, Swift, Kotlin e Android), l'Asset Kit ([Asset Kit](/developer-tools/asset-kit)), il light client PQ, il custody kit, QoreScan, RDK (il kit di sviluppo dei rollup, il suo strumento a riga di comando, lo starter per rollup e i port Python, Rust, Go e Java), la libreria PQC, il wallet adapter, il chain bridge, Handles, le integrazioni QoreX e MCP e la CLI `qore`.
 
 **Come funziona.** Ogni prodotto è una scheda. Se il prodotto è distribuito in più linguaggi, un selettore di linguaggio (pillole) cambia il pacchetto mostrato. Ogni pacchetto mostra:
 
@@ -153,7 +153,7 @@ Servono prima i byte firmati: costruisci e firma con un SDK o con `qorechaind` (
 
 **Cosa fa.** Mostra lo stato del server MCP di QoreChain (un server Model Context Protocol che permette a un client MCP di leggere i dati della chain QoreChain e di usare gli strumenti per sviluppatori) e come configurarlo in un client MCP.
 
-**Come funziona.** Quando apri la scheda, la pagina interroga il registry dei pacchetti in tempo reale e mostra lo stato (**Published**) con la versione attuale (`@qorechain/mcp`, 0.1.0 al momento della stesura, disponibile anche su PyPI come `qorechain-mcp`). Poi mostra la configurazione per un client MCP, come blocchi copiabili:
+**Come funziona.** Quando apri la scheda, la pagina interroga il registry dei pacchetti in tempo reale e mostra lo stato (**Published**) con la versione attuale (`@qorechain/mcp`, 0.1.1 al momento della stesura, disponibile anche su PyPI come `qorechain-mcp`). Poi mostra la configurazione per un client MCP, come blocchi copiabili:
 
 - **Locale (stdio), l'opzione principale.** Aggiungi `{ "mcpServers": { "qorechain": { "command": "npx", "args": ["-y", "@qorechain/mcp"] } } }` alla configurazione dei server del tuo client MCP. Non richiede alcuna chiave.
 - **Self-hosted (Streamable HTTP).** Esegui `qorechain-mcp serve --port 8787` e punta il client a `http://localhost:8787/mcp`.
@@ -187,7 +187,7 @@ Limiti: una chiave attiva per account, 10 richieste al secondo (burst 20) e 100.
 | Libreria di firma | npm `@qorechain/qoresign` (`inspectTransaction` dalla 0.1.1), PyPI QoreSign per Python, sorgente `github.com/qorechain/qoresign`, vedi [QoreSign](/qoresign/overview) | n/d |
 | Pacchetto del test wallet | npm `@qorechain/qorex-wallet-mock`, sorgente `github.com/qorechain/qorex-integrations` | Testnet |
 | Indice dei pacchetti | [Pacchetti per sviluppatori](/developer-tools/overview) | n/d |
-| Server MCP | npm `@qorechain/mcp` 0.1.0 e `@qorechain/qore-cli` 0.1.0, PyPI `qorechain-mcp` 0.1.0; guida: [Server MCP di QoreChain](/developer-tools/mcp) | Testnet per impostazione predefinita |
+| Server MCP | npm `@qorechain/mcp` 0.1.1 e `@qorechain/qore-cli` 0.1.1, PyPI `qorechain-mcp` 0.1.1; guida: [Server MCP di QoreChain](/developer-tools/mcp) | Testnet per impostazione predefinita |
 
 Le versioni dei pacchetti cambiano; leggi quelle attuali nella scheda **SDKs** o sui registry.
 

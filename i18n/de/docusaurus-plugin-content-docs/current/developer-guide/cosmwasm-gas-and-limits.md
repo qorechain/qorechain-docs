@@ -10,7 +10,7 @@ sidebar_position: 6
 QoreChain-Native-Contracts (QoreChains Name für seine CosmWasm-Laufzeitumgebung) werden danach bepreist, was ihre Ausführung einen Validator kostet. Ab dem Release **v3.2.8** hängt der Preis eines Contract-Aufrufs von drei Dingen ab: ob der Contract-Code für den aktuellen Block bereits im Speicher geladen ist, wie stark der Block mit Contract-Arbeit ausgelastet ist und wie viel Speicher der Aufruf berührt. Code-Uploads sind in Größe und Form begrenzt.
 
 :::note Wo diese Regeln gelten
-v3.2.8 erreichte das **`qorechain-diana`**-Testnet am 12. November 2026 und das Mainnet (`qorechain-vladi`) am 18. November 2026, und die Releases, die die Netzwerke heute ausführen (v3.2.10 im Testnet, v3.2.9 im Mainnet), folgen darauf. Die folgenden Werte wurden im Testnet gemessen. Alle Befehle verwenden `--chain-id qorechain-diana`. Code-Upload und Instanziierung bleiben im Mainnet geschlossen.
+v3.2.8 erreichte das **`qorechain-diana`**-Testnet am 12. November 2026 und das Mainnet (`qorechain-vladi`) am 18. November 2026, und die Releases, die die Netzwerke heute ausführen (v3.3.0 im Testnet, v3.2.10 im Mainnet), folgen darauf. Die folgenden Werte wurden im Testnet gemessen. Alle Befehle verwenden `--chain-id qorechain-diana`. Code-Upload und Instanziierung bleiben im Mainnet geschlossen.
 :::
 
 ## Warum das wichtig ist {#why}

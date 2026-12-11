@@ -201,7 +201,7 @@ Referința API: într-o clonă a depozitului, rulați `pnpm -C packages/ts docs`
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Sign-bytes verificați | v2 | v2 |
 
-- **Lane-ul nativ:** rețeaua cere implicit semnătura ML-DSA-87. Sunt exceptate: înregistrarea cheii ML-DSA-87 a unui cont și deblocarea (unjail) de către un cont fără cheie. Contul trebuie să-și aibă cheia înregistrată (`MsgRegisterPQCKeyV2`) înainte ca tranzacțiile hibride să se verifice; portofelele QoreChain o înregistrează la crearea contului.
+- **Lane-ul nativ:** rețeaua cere implicit semnătura ML-DSA-87. Sunt exceptate: înregistrarea cheii ML-DSA-87 a unui cont și deblocarea (unjail) de către un cont fără cheie. Contul trebuie să-și aibă cheia înregistrată (`MsgRegisterPQCKeyV2`) înainte ca tranzacțiile hibride să se verifice; portofelele QoreChain o înregistrează cu prima tranzacție a contului.
 - **Lane-ul EVM:** un cont cu o cheie ML-DSA-87 înregistrată deschide o fereastră de autorizare limitată (înălțime de expirare, număr maxim de tranzacții, valoare maximă, contracte permise opțional) printr-o tranzacție de pe lane-ul nativ semnată hibrid. În afara unei ferestre active, rețeaua refuză tranzacțiile EVM ale contului. Citirile și estimarea gas-ului nu au nevoie de fereastră.
 - **Taxe:** denom `uqor` (6 zecimale), preț minim al gas-ului 0,1 uqor per gas.
 - **Valori de înregistrare Keplr:** prefix bech32 `qor`, coin type `118`.

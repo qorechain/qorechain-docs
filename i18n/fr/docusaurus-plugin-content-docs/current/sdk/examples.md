@@ -63,33 +63,46 @@ const burn = await client.rest.getBurnStats(); // GET /qorechain/burn/v1/stats
 ## send-qor
 
 Dérivez un compte natif (`qor1...`) à partir d'une phrase mnémonique et diffusez
-un transfert de QOR : dériver → signer → simuler → estimer les frais → `bankSend`.
+un transfert de QOR : dériver, enregistrer une fois la clé post-quantique, envoyer.
 Nécessite un RPC de consensus accessible ainsi que le REST et un compte approvisionné.
-Cet exemple signe uniquement avec la signature **classique** ; il fonctionne donc
-contre un nœud local ou de développement, mais est refusé par le mainnet et le
-testnet, qui exigent la signature hybride sur chaque transaction de la voie
-Native. Pour les réseaux publics, connectez-vous avec la paire de clés du compte,
-`client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ou ultérieur), comme dans le
-[Démarrage rapide](/sdk/quickstart#send-qor).
+Cet exemple enregistre une fois la clé ML-DSA-87 du compte (`ensurePqcRegistered`)
+et signe en hybride avec `client.connectTx(signer, { pqcKeypair })`, comme l'exigent
+le mainnet et le testnet. L'exemple du dépôt signe ainsi depuis le SDK 0.15.0.
 
 ```ts
 import {
   createClient,
   deriveNativeAccount,
+  derivePqcCanonical,
   directSignerFromPrivateKey,
+  ensurePqcRegistered,
   toBase,
 } from "@qorechain/sdk";
 
+const rest = process.env.QORE_REST_URL ?? "http://localhost:1317";
+const client = createClient({
+  network: "testnet",
+  endpoints: { rpc: process.env.QORE_RPC_URL ?? "http://localhost:26657", rest },
+});
+const prefix = client.network.bech32.account; // "qor"
+const baseDenom = client.network.coin.base; // "uqor"
+
 const account = await deriveNativeAccount(mnemonic);
+const pqcKeypair = derivePqcCanonical(account.address, mnemonic);
 const signer = await directSignerFromPrivateKey(account.privateKey, prefix);
 
 const amount = [{ denom: baseDenom, amount: toBase("1.5") }]; // "1500000" uqor
 
-const tx = await client.connectTx(signer);
-const gasEstimate = await tx.simulate(messages);
-const fee = await client.fees.estimate("normal");
-const result = await tx.bankSend(recipient, amount, { fee });
+// Register the PQC key once (nothing is sent when it already is).
+const classical = await client.connectTx(signer);
+await ensurePqcRegistered(classical, { pqcKeypair, rest });
+classical.disconnect();
+
+// Every transaction of this client is signed hybrid; the default fee is "auto".
+const tx = await client.connectTx(signer, { pqcKeypair });
+const result = await tx.bankSend(recipient, amount);
 console.log(result.transactionHash);
+tx.disconnect();
 ```
 
 [Source](https://github.com/qorechain/qorechain-sdk/tree/main/examples/send-qor)

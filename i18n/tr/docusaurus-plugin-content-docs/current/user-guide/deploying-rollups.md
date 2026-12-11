@@ -10,7 +10,7 @@ sidebar_position: 6
 Bu kılavuz, Rollup Development Kit (RDK) ile QoreChain üzerinde uzlaşan (settle olan) uygulamaya özel bir rollup'ı başlatmaya yönelik kısa bir yönlendirmedir. Adım adım komutlar **[Bir Rollup Dağıtma](/rollups/deploying-a-rollup)** sayfasında yer alır; bu sayfa ise başlamadan önce neye ihtiyacınız olduğunu kapsar.
 
 :::caution Erken aşama yeteneği
-Henüz hiçbir ağda rollup oluşturulmamıştır (test ağında 27 Ekim 2026'da, mainnet'te 4 Kasım 2026'da kontrol edildi). Mainnet (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 26 Kasım 2026'dan beri **v3.2.9** zincir sürümünü çalıştırır (v3.2.8, 18 Kasım'dan, v3.2.7, 12 Kasım'dan, v3.2.6, 4 Kasım'dan, v3.2.5, 29 Ekim'den beri); bu sürüm [zincir v3.2.5 davranışı](/rollups/overview#v325) sayfasındaki uzlaşma kurallarını getirir (herhangi bir hesap bir itirazı sonuçlandırabilir, batch'ler sırayla sonlandırılır); test ağı (**`qorechain-diana`**, EVM zincir kimliği **9800**) 24 Kasım 2026'dan beri v3.2.10 çalıştırır, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, öncesinde v3.2.6) ve varsayılan itiraz penceresi 7 gün değil 1 saattir. Önce test ağında doğrulayın; itiraz penceresi davranışı [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement) sayfasında açıklanmıştır.
+Mainnet'te hiçbir rollup oluşturulmamıştır. Test ağında, sonlandırılmış toplu işlere sahip SNARK rollup'ları dahil rollup'lar vardır (11 Aralık 2026'da kontrol edildi). Mainnet (**`qorechain-vladi`**, EVM zincir kimliği **9801**) 9 Aralık 2026'dan beri **v3.2.10** zincir sürümünü çalıştırır (v3.2.9, 26 Kasım'dan, v3.2.8, 18 Kasım'dan, v3.2.7, 12 Kasım'dan, v3.2.6, 4 Kasım'dan, v3.2.5, 29 Ekim'den beri); bu sürüm [zincir v3.2.5 davranışı](/rollups/overview#v325) sayfasındaki uzlaşma kurallarını (herhangi bir hesap bir itirazı sonuçlandırabilir, batch'ler sırayla sonlandırılır) ve [v3.2.8 değişikliklerini](/rollups/rdk-v328) taşır; test ağı (**`qorechain-diana`**, EVM zincir kimliği **9800**) 24 Kasım'dan itibaren çalışan v3.2.10'un ardından 8 Aralık 2026'dan beri v3.3.0 çalıştırır ve varsayılan itiraz penceresi 7 gün değil 1 saattir. Önce test ağında doğrulayın; itiraz penceresi davranışı [Rollup Development Kit](/architecture/rollup-development-kit#optimistic-settlement) sayfasında açıklanmıştır.
 :::
 
 ---
@@ -29,11 +29,11 @@ RDK, her biri yaygın bir uygulama kategorisi için ayarlanmış beş hazır pro
 | -------------- | --------------------- | ---------- | --------------- | ------------ | -------- | ----------------- |
 | **defi**       | zk (SNARK)            | dedicated  | native          | EIP-1559     | EVM      | DeFi/AMM uygulamaları (borç verme, DEX'ler, türev ürünler) |
 | **gaming**     | based                 | based      | native          | flat         | custom   | Yüksek işlem hacimli oyun durumu ve gerçek zamanlı deneyimler |
-| **nft**        | optimistic (fraud)    | dedicated  | native (Celestia DA planlanıyor) | standard | QoreChain Native | NFT basımı ve pazar yeri iş yükleri |
+| **nft**        | optimistic (fraud)    | based  | native (Celestia DA planlanıyor) | standard | QoreChain Native | NFT basımı ve pazar yeri iş yükleri |
 | **enterprise** | based                 | based      | native          | subsidized   | EVM      | Sponsorlu ücretlerle izinli ve konsorsiyum dağıtımları |
-| **custom**     | varsayılanlar: optimistic (fraud) | dedicated | native | standard | EVM | Başlangıç varsayılanları; mesajın izin verdiklerini ayarlayın |
+| **custom**     | varsayılanlar: optimistic (fraud) | based | native | standard | EVM | Başlangıç varsayılanları; mesajın izin verdiklerini ayarlayın |
 
-Ayrıntılar ve olgunluk notları için [Hazır Profiller](/rollups/preset-profiles) sayfasına bakın (örneğin ZK uzlaşması ve dolayısıyla `defi` profili henüz her iki ağda da kullanılamaz ve `based` sıralama şu anda göndermeyi oluşturucunun yaptığı anlamına gelir).
+Yeni `nft` ve `custom` rollup'ları `--execution-vm qledger-v1 --sequencing based` gerektirir (v3.2.8'den beri). Ayrıntılar ve olgunluk notları için [Hazır Profiller](/rollups/preset-profiles) sayfasına bakın (örneğin mainnet'te hiçbir ZK rollup'ı, dolayısıyla hiçbir `defi` rollup'ı yoktur ve ZK uzlaşması üretime hazır değildir).
 
 ---
 
@@ -51,12 +51,12 @@ Ayrıntılar ve olgunluk notları için [Hazır Profiller](/rollups/preset-profi
 
 ## İpuçları {#tips}
 
-* Hazır bir profille başlayın. Hazır profiller uzlaşma modunu, sıralayıcıyı, veri kullanılabilirliği arka ucunu ve VM'i belirler; `create-rollup` yalnızca kimliği, profili, stake'i ve isteğe bağlı bir `--vm` değerini alır.
+* Hazır bir profille başlayın. Hazır profiller uzlaşma modunu, sıralayıcıyı, veri kullanılabilirliği arka ucunu ve VM'i belirler; `create-rollup` kimliği, profili ve stake'i, ayrıca isteğe bağlı `--vm`, `--sequencing`, `--execution-vm`, `--privacy` ve `--verification-key-file` bayraklarını alır.
 * %1'lik oluşturma yakımı, sağladığınız stake'e uygulanır.
 * Toplu işlemler, oluşturucunun kuantum sonrası imzasını yanlarında göndermediğiniz sürece çapa olmadan uzlaşır (`tx rdk submit-batch` üzerinde `--anchor-signature`, v3.2.2'den beri mevcut). Bkz. [Durum Çapalama](/architecture/rollup-development-kit#state-anchoring).
-* L1'e çekimler (`tx rdk execute-withdrawal`) rollup'ınızın emanet defterinden ödenir ve v3.2.3'ten beri mainnet'te çalışır; çekim kökü olan kesinleşmiş bir toplu işlem gerektirir ve yalnızca `uqor` kullanır.
-* Rollup oluşturucusu bugün toplu işlem göndericisidir (hiçbir hazır profil bir sıralayıcı adresi belirlemez); bu yüzden oluşturucu anahtarını güvende tutun: rollup'ı yalnızca oluşturucu duraklatabilir, sürdürebilir veya durdurabilir.
-* RDK beş dilde yayımlanmıştır (npm, PyPI, crates.io, Maven Central ve Go modül proxy'sinde sürüm 0.8.0; 31 Ekim 2026'da kontrol edildi). 0.8.0'dan itibaren beş istemcinin hepsi, onlara kuantum sonrası anahtar çiftinizi verdiğinizde hibrit işlemleri imzalar; `qorollup` CLI'ı bunu 0.7.1'den itibaren yapar; önceki sürümler yalnızca klasik imzalar, ki her iki ağ da bunu reddeder. Java için Java 21 gerekir. Bkz. [RDK değişiklikleri ve sınırları](/rollups/deploying-a-rollup#rdk-050-limits).
+* L1'e çekimler (`tx rdk execute-withdrawal`) rollup'ınızın emanet defterinden ödenir ve v3.2.3'ten beri mainnet'te çalışır; çekim kökü olan kesinleşmiş bir toplu işlem gerektirir ve yalnızca `uqor` kullanır. `qledger-v1` rollup'larında kullanıcılar `MsgDepositToRollup` ile para yatırır ve çekimler oluşturucunun emanetinden değil, bu yatırma havuzundan ödenir.
+* Toplu işleri kimin gönderdiği rollup'a bağlıdır. Bir `qledger-v1` rollup'ında gönderici teminatı (1,000 QOR) olan herhangi bir hesap gönderebilir; bkz. [Based sıralama](/rollups/rdk-v328#based-sequencing). Yalnızca sıralayıcının gönderdiği ve hiçbirinin ayarlanmadığı durumda bu oluşturucudur, bu yüzden oluşturucu anahtarını güvende tutun. Based bir rollup yalnızca yönetişim tarafından duraklatılır, sürdürülür ve durdurulur; diğer rollup'larda bunu oluşturucu yapar.
+* RDK beş dilde yayımlanmıştır (npm, PyPI, crates.io, Maven Central ve Go modül proxy'sinde sürüm 0.9.1; 11 Aralık 2026'da kontrol edildi). 0.8.0'dan itibaren beş istemcinin hepsi, onlara kuantum sonrası anahtar çiftinizi verdiğinizde hibrit işlemleri imzalar; `qorollup` CLI'ı bunu 0.7.1'den itibaren yapar; önceki sürümler yalnızca klasik imzalar, ki her iki ağ da bunu reddeder. Java için Java 21 gerekir. Bkz. [RDK değişiklikleri ve sınırları](/rollups/deploying-a-rollup#rdk-050-limits).
 * `suggest-profile` yardımcısı şu anda genel uç noktalarda sabit bir `defi` yedeği döndürür; bu yüzden profil tablosundan seçim yapın.
 
 ---

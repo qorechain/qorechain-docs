@@ -67,7 +67,7 @@ Die Erweiterung 0.4.x ergänzt die [automatische Sperre](#unlock), eine [Prüfan
 
 Seit 0.2.6 hat die Erweiterung außerdem hinzugewonnen: [mehrere Wallets mit einem Passwort](#wallets), ein [Ethereum-artiges Konto, das Sie von Hand hinzufügen](#coin60), [Claim & restake](#stake), eine Liste **Unstaking läuft**, das [Hinzufügen eines Tokens per Vertrag](#custom-tokens), [Empfangen auf jedem Netzwerk](#receive), [Verbundene Websites mit Widerrufen](#connected-sites), das [EVM-Zugriffsfenster](#evm-window), [`signAndBroadcast` für dApps](#sign-and-broadcast) sowie Genehmigungsbildschirme, die jede Nachricht, Gebühr und Ablaufzeit anzeigen.
 
-**Die Berechtigungsoberfläche hat sich seit 0.1.3 nicht geändert.** Siehe [Welche Berechtigungen QoreX anfragt](#permissions).
+**Seit 0.4.5 deklarieren die Chrome- und Firefox-Builds außerdem `nativeMessaging`.** Siehe [Welche Berechtigungen QoreX anfragt](#permissions).
 
 :::note
 Unter Safari öffnen sich Genehmigungen in einem Browser-Tab statt in einem Popup-Fenster. Die Erweiterung wird mit Apples Safari-Web-Extension-Wrapper aus derselben Codebasis verpackt. Das Entwicklermodus-Werkzeug **KI-Agenten** ist in Safari nicht verfügbar.

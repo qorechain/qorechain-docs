@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Wallet adapter (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` aggiunge QoreChain ai wallet Cosmos che espongono `signDirect` (Keplr, Leap, Cosmostation) e costruisce le transazioni richieste dalla chain: una transazione sulla lane nativa deve portare una firma ML-DSA-87 (FIPS 204) accanto alla firma classica secp256k1 dell'account, e un wallet standard non può produrre quella ML-DSA-87. L'adapter la produce, la inserisce nel corpo della transazione e poi chiede al wallet invariato una firma ordinaria. È pensato per sviluppatori di dApp e wallet, e per chi costruisce strumenti che hanno bisogno in JavaScript di wallet QoreChain unificati, messaggi della finestra di autorizzazione EVM o messaggi per chiavi collegate (authenticator). La versione attuale è la 0.6.0 (12 novembre 2026).
+`@qorechain/wallet-adapter` aggiunge QoreChain ai wallet Cosmos che espongono `signDirect` (Keplr, Leap, Cosmostation) e costruisce le transazioni richieste dalla chain: una transazione sulla lane nativa deve portare una firma ML-DSA-87 (FIPS 204) accanto alla firma classica secp256k1 dell'account, e un wallet standard non può produrre quella ML-DSA-87. L'adapter la produce, la inserisce nel corpo della transazione e poi chiede al wallet invariato una firma ordinaria. È pensato per sviluppatori di dApp e wallet, e per chi costruisce strumenti che hanno bisogno in JavaScript di wallet QoreChain unificati, messaggi della finestra di autorizzazione EVM o messaggi per chiavi collegate (authenticator). La versione attuale è la 0.6.1 (9 dicembre 2026).
 
 Se ti serve solo che una dApp invii una transazione dal wallet QoreX di un utente, la strada più breve è [`qorexSignAndBroadcast`](#qorex) in questo pacchetto, oppure i pacchetti QoreX elencati nell'indice [Pacchetti per sviluppatori](/developer-tools/overview#group-qorex). Se stai scrivendo un wallet e vuoi una libreria di firma completa in cinque linguaggi, leggi prima [QoreSign](/qoresign/overview).
 
@@ -167,7 +167,7 @@ L'ordine conta: apri la finestra, poi leggi il nonce EVM, poi firma la transazio
 
 ## Cosa cambia la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 novembre 2026) aggiunge il supporto per la chain v3.2.8 (la testnet la esegue dal 12 novembre 2026, la mainnet dal 18 novembre 2026). Le nuove regole valgono su una rete una volta che esegue la v3.2.8, cosa che ora fanno entrambe le reti (oggi entrambe eseguono release successive, la mainnet la v3.2.9 e la testnet la v3.2.10, per la quale il wallet-adapter 0.6.0 non è stato scritto).
+La 0.6.0 (12 novembre 2026) aggiunge il supporto per la chain v3.2.8 (la testnet la esegue dal 12 novembre 2026, la mainnet dal 18 novembre 2026). Le nuove regole valgono su una rete una volta che esegue la v3.2.8, cosa che ora fanno entrambe le reti (oggi entrambe eseguono release successive, la mainnet la v3.2.10 e la testnet la v3.3.0, per la quale il wallet-adapter 0.6.x non è stato scritto).
 
 **Modifiche incompatibili.**
 
@@ -234,9 +234,9 @@ La 0.5.0 (11 novembre 2026) ha una modifica incompatibile. `walletFromSeed(seed,
 
 | Registry | Pacchetto | Versione | Link |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.0 (pubblicato il 12 novembre 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.1 (pubblicato il 9 dicembre 2026; la 0.6.0 il 12 novembre) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Sorgente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (pubblico, tag `v0.6.0`, Apache-2.0). Non è pubblicato su PyPI, crates.io, Maven Central né sul Go proxy. Correlati: [Pacchetti per sviluppatori](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma Post-Quantistica](/developer-guide/post-quantum-signing), [Guida per exchange e integratori](/developer-guide/exchange-integration).
+Sorgente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (pubblico, tag `v0.6.1`, Apache-2.0). Non è pubblicato su PyPI, crates.io, Maven Central né sul Go proxy. Correlati: [Pacchetti per sviluppatori](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma Post-Quantistica](/developer-guide/post-quantum-signing), [Guida per exchange e integratori](/developer-guide/exchange-integration).
 
 ## Limiti e problemi noti {#limits}
 

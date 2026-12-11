@@ -10,7 +10,7 @@ sidebar_position: 4
 The **Trade** page (titled "QoreChain DEX") is a test-token swap screen with four tabs: **Swap**, **Pools**, **Add Liquidity** and **My Positions**. It is for trying a swap flow end to end with test tokens before real pools exist. For the design of QoreChain's native automated market maker, see [AMM & On-Chain Liquidity](/architecture/amm).
 
 :::caution Test tokens only, for now
-Everything on this page runs on **testnet**, whatever network the header shows. On mainnet the page is still gated by sign-in and the acknowledgement, but it shows `qorechain-diana` and testnet tokens. Only five QoreSwap test tokens settle on chain; everything else here is a practice area. QoreChain's native AMM module is live, but no pools have been created on either network yet (`GET /qorechain/amm/v1/pools` returns an empty list on both, checked 27 October 2026).
+Everything on this page runs on **testnet**, whatever network the header shows. On mainnet the page is still gated by sign-in and the acknowledgement, but it shows `qorechain-diana` and testnet tokens. Only five QoreSwap test tokens settle on chain; everything else here is a practice area. QoreChain's native AMM module is live. Mainnet has no pool; the testnet has pools (`GET /qorechain/amm/v1/pools`, checked 11 December 2026), and the Trade page does not use them.
 :::
 
 ## Innovations {#innovations}
@@ -67,13 +67,13 @@ Each entry shows the token pair, the amount of each token, your share and fees e
 | --- | --- | --- | --- |
 | Swap of WQOR, QUSDC, QUSDT, QWETH, QWBTC | `dashboard.qorechain.io/trade` | Testnet EVM, chain ID 9800 | Yes |
 | Other pairs, Pools, Add Liquidity, My Positions | `dashboard.qorechain.io/trade` | Testnet | No, practice ledger |
-| Native AMM | See [AMM](/architecture/amm) | Both networks | No pools exist yet |
+| Native AMM | See [AMM](/architecture/amm) | Both networks | No pool on mainnet; pools on the testnet, not used by this page |
 
 ## Limits and known issues {#limits}
 
 - **No mainnet trading.** The page ignores the network switch and shows testnet content on mainnet too.
 - **Only five tokens settle on chain.** The fest tokens from the [Faucet](/dashboard/faucet#fest-tokens) are not on this page.
-- **The native AMM has no pools** on either network. Real pools will be described when they exist.
+- **Mainnet has no native AMM pool.** The testnet has pools, which the Trade page does not use.
 - **Pool figures** are practice data, not market data.
 - **Testnet tokens have no value** and cannot be exchanged for anything.
 

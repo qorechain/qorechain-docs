@@ -12,7 +12,7 @@ Una chiamata cross-VM permette al codice di una macchina virtuale di eseguire un
 Questa pagina è il riferimento di campi, costi e limiti per la release v3.2.8, con esempi completi. Non tutte le direzioni esistono: vedi [Chi può chiamare cosa](/developer-guide/cross-vm-interoperability#who-can-call-what). I concetti, il ciclo di vita e il comportamento precedente sono in [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability); la guida passo passo all'SDK è nella [guida Cross-VM](/sdk/guides/cross-vm).
 
 :::note Dove gira la v3.2.8
-La mainnet **`qorechain-vladi`** esegue la **v3.2.9** dal 26 novembre 2026 (proposta di governance 18, altezza 4.420.000); la testnet **`qorechain-diana`** esegue la **v3.2.10** dal 24 novembre 2026 (altezza 10.654.800). Entrambe applicano le regole della v3.2.8 descritte qui (la testnet ha eseguito la v3.2.8 dal 12 novembre, la mainnet dal 18 novembre). Sulla testnet le chiamate dall'EVM verso l'SVM esistono dalla v3.2.10 (vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM. Gli esempi e i controlli qui sotto sono stati eseguiti sulla testnet con le release indicate accanto a ciascuno.
+La mainnet **`qorechain-vladi`** esegue la **v3.2.10** dal 9 dicembre 2026 (proposta di governance accelerata 21, altezza 4.653.500); la testnet **`qorechain-diana`** esegue la **v3.3.0** dall'8 dicembre 2026 (altezza 11.529.500). Entrambe applicano le regole della v3.2.8 descritte qui (la testnet ha eseguito la v3.2.8 dal 12 novembre, la mainnet dal 18 novembre). Sulla testnet le chiamate dall'EVM verso l'SVM esistono dalla v3.2.10 (vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM. Gli esempi e i controlli qui sotto sono stati eseguiti sulla testnet con le release indicate accanto a ciascuno.
 :::
 
 :::caution Il messaggio di chiamata è disponibile adesso?
@@ -59,9 +59,9 @@ Quale dei due modi una chiamata può usare dipende da chi la invia.
 | Account con indirizzo di 20 byte (testnet) | SVM | Sì, come messaggio dell'account stesso, senza fondi | Non trattata in questa pagina |
 | Contratto QoreChain Native, che invia `MsgCrossVMCall` come se stesso | EVM | Sì (`async` false, il valore predefinito) | Sì |
 | Contratto QoreChain Native, che invia `MsgCrossVMCall` come se stesso | QoreChain Native | Rifiutata (la tua stessa lane) | Rifiutata (la tua stessa lane) |
-| Contratto QoreChain Native | SVM | Non possibile | Non possibile |
-| Contratto QoreChain Native raggiunto tramite `0x0901` | EVM | Rifiutata | Rifiutata |
-| Programma SVM | EVM, QoreChain Native | Non possibile | Non possibile |
+| Contratto QoreChain Native | SVM | Sì sulla testnet dalla v3.3.0, firmando come un indirizzo derivato per il contratto | Non trattato in questa pagina |
+| Contratto QoreChain Native raggiunto tramite `0x0901` | EVM | Sì sulla testnet dalla v3.3.0 | Non trattato in questa pagina |
+| Programma SVM | EVM, QoreChain Native | Solo i programmi elencati dalla governance (testnet, dalla v3.3.0); nessuno elencato l'11 dicembre 2026 | Non trattato in questa pagina |
 
 La tabella riguarda `MsgCrossVMCall`. I contratti e gli account EVM chiamano invece tramite la precompile del bridge `0x0901`, all'interno della transazione EVM: vedi [Chi può chiamare cosa](/developer-guide/cross-vm-interoperability#who-can-call-what). Sulla mainnet non è possibile effettuare alcuna chiamata cross-VM.
 
@@ -141,7 +141,7 @@ Ha risposto `200` il 12 novembre 2026 con questi campi:
 | `max_message_size` | `65536` | Payload più grande in byte. |
 | `max_queue_size` | `1000` | Massimo di chiamate in coda contemporaneamente. |
 | `queue_timeout_blocks` | `100` | Blocchi prima che una chiamata non eseguita scada. |
-| `bridge_allowed_targets` | cinque voci `cosmwasm:qor1...` e una voce `svm:` (il programma System) sulla testnet (29 novembre 2026; cambia con la governance, quindi leggilo in tempo reale), vuoto sulla mainnet | I contratti QoreChain Native e i programmi SVM che il bridge `0x0901` può chiamare. Se vuoto, il bridge resta chiuso. |
+| `bridge_allowed_targets` | otto voci `cosmwasm:qor1...` e una voce `svm:` (il programma System) sulla testnet (11 dicembre 2026; cambia con la governance, quindi leggilo in tempo reale), vuoto sulla mainnet | I contratti QoreChain Native e i programmi SVM che il bridge `0x0901` può chiamare. Se vuoto, il bridge resta chiuso. |
 | `bridge_target_pins` | per un target QoreChain Native vincolato: `target`, `code_id`, `history_len` | Il codice che un target vincolato deve ancora eseguire perché il bridge lo chiami. Per i vincoli sui programmi SVM vedi [Da EVM a SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Chiamate in coda che un mittente può avere. |
 | `max_cosmos_tx_gas` | `"50000000"` | Massimo gas che una transazione Native può dichiarare. |
@@ -357,7 +357,7 @@ Cose da sapere prima di farci affidamento:
 - L'EVM vede il contratto come gli **ultimi 20 byte** del suo indirizzo di 32 byte. Assicurati che il contratto EVM non dipenda dal fatto che `msg.sender` sia un account normale.
 - Dalla v3.2.8 una chiamata che lascerebbe quel chiamante con più QOR nativo di quanto ne avesse all'inizio fallisce (e viene addebitata). I contratti EVM pensati per questa direzione dovrebbero pagare con un token ERC-20, o con un account di 20 byte indicato nella chiamata, non con QOR nativo a `msg.sender`.
 - Un contratto che agisce come se stesso non è limitato da una finestra EVM. Una chiamata inviata sotto un grant authz di un account lo è; vedi sotto.
-- Un contratto QoreChain Native raggiunto tramite `0x0901` non può richiamare l'EVM. Sotto il bridge, un `MsgExec` authz non può portare un `MsgCrossVMCall` per conto di un altro account.
+- Dalla v3.3.0 sulla testnet un contratto QoreChain Native raggiunto tramite `0x0901` può richiamare l'EVM. Sotto il bridge, un `MsgExec` authz non può portare un `MsgCrossVMCall` per conto di un altro account.
 
 Entrambi i modi sono stati eseguiti in precedenza sulla testnet (sincrono all'altezza 9.795.779, asincrono all'altezza 9.795.783). Il codice Rust lato contratto che invia questo messaggio non è stato eseguito per questa pagina.
 

@@ -12,8 +12,8 @@ sidebar_position: 1
 | Alan | Değer |
 | --- | --- |
 | Ağ ön ayarı | `mainnet` |
-| Chain id | `qorechain-vladi` (7 Haziran 2026'dan beri yayında) |
-| Zincir sürümü | v3.2.9 (4.420.000 yüksekliğinden beri, 26 Kasım 2026, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim'de 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim'de 3.742.566 yüksekliğinde uygulanmıştı). SDK 0.14.0 v3.2.8 için istemcidir; SDK 0.12.0 v3.2.5 için istemcidir ve v3.2.6 ile v3.2.7 üzerinde çalışır (imzalama biçimi değişmedi); 0.10.0, v3.2.4 için istemciydi |
+| Chain id | `qorechain-vladi` (ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) |
+| Zincir sürümü | v3.2.10 (4.653.500 yüksekliğinden beri, 9 Aralık 2026, yönetişim önerisi 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim'de 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim'de 3.742.566 yüksekliğinde uygulanmıştı). SDK 0.14.0 v3.2.8 için istemci desteği ekledi (güncel sürüm 0.15.0, Go ve Java 0.15.1); SDK 0.12.0 v3.2.5 için istemcidir ve v3.2.6 ile v3.2.7 üzerinde çalışır (imzalama biçimi değişmedi); 0.10.0, v3.2.4 için istemciydi |
 | EVM zincir kimliği | `9801` |
 | Görünen token | `QOR` |
 | Temel denominasyon | `uqor` |
@@ -27,7 +27,7 @@ sidebar_position: 1
 | --- | --- |
 | Ağ ön ayarı | `testnet` |
 | Chain id | `qorechain-diana` (yayında) |
-| Zincir sürümü | v3.2.10 (10.654.800 yüksekliğinden beri, 24 Kasım 2026, yönetişim önerisi 43 ile uygulandı; yalnızca testnet, mainnet v3.2.9 çalıştırır). v3.2.9, 20 Kasım 2026'da 10.424.000 yüksekliğinde uygulandı (öneri 39; mainnet v3.2.9'u 26 Kasım 2026'da uyguladı). v3.2.8, 12 Kasım 2026'da 9.929.500 yüksekliğinde uygulandı (mainnet v3.2.8'i 18 Kasım 2026'da uyguladı). v3.2.7 6 Kasım'da 9.594.600 yüksekliğinde uygulandı; v3.2.6 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.5 26 Ekim'de 8.890.800 yüksekliğinde ve v3.2.4 19 Ekim'de 8.337.253 yüksekliğinde uygulandı) |
+| Zincir sürümü | v3.3.0 (11.529.500 yüksekliğinden beri, 8 Aralık 2026, hızlandırılmış testnet önerisi 73; yalnızca testnet, mainnet v3.2.10 çalıştırır). v3.2.10, 24 Kasım 2026'da 10.654.800 yüksekliğinde uygulandı (öneri 43; mainnet v3.2.10'u 9 Aralık 2026'da uyguladı). v3.2.9, 20 Kasım 2026'da 10.424.000 yüksekliğinde uygulandı (öneri 39; mainnet v3.2.9'u 26 Kasım 2026'da uyguladı). v3.2.8, 12 Kasım 2026'da 9.929.500 yüksekliğinde uygulandı (mainnet v3.2.8'i 18 Kasım 2026'da uyguladı). v3.2.7 6 Kasım'da 9.594.600 yüksekliğinde uygulandı; v3.2.6 27 Ekim'de 8.970.638 yüksekliğinde, v3.2.5 26 Ekim'de 8.890.800 yüksekliğinde ve v3.2.4 19 Ekim'de 8.337.253 yüksekliğinde uygulandı) |
 | EVM zincir kimliği | `9800` |
 | Görünen token | `QOR` |
 | Temel denominasyon | `uqor` |

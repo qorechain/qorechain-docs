@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implementează o **arhitectură ierarhică de lanțuri pe 4 niveluri** prin modulul `x/multilayer`. Lanțul principal servește drept rădăcină de decontare și de încredere, în timp ce straturile subsidiare (sidechain-uri, paychain-uri și rollup-uri) gestionează sarcini de lucru specializate, cu compromisuri diferite de performanță și securitate.
 
 :::caution Capabilitate în stadiu incipient
-Modulul este implementat pe mainnet (versiunea de lanț **v3.2.9** din 26 noiembrie 2026) și pe testnet (**v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie), dar **încă nu există niciun strat și nicio ancoră în niciuna dintre rețele** (verificat la 30 octombrie 2026 pe ambele și din nou pe mainnet la 4 noiembrie 2026, pe v3.2.6: `GET /qorechain/multilayer/v1/layers` returnează o listă goală). Tot ce urmează descrie modulul așa cum a fost construit; parametrii sunt valorile live. Pe mainnet, mesajul `MsgUpdateLayerStatus` este în prezent oprit de circuit breaker (vezi [Parametrii lanțului](/appendix/chain-parameters#circuit-breaker)); pe testnet nu este.
+Modulul este implementat pe mainnet (versiunea de lanț **v3.2.10** din 9 decembrie 2026) și pe testnet (**v3.3.0** din 8 decembrie 2026). **Pe mainnet nu există niciun strat și nicio ancoră** (verificat la 11 decembrie 2026: `GET /qorechain/multilayer/v1/layers` returnează acolo o listă goală). Testnet-ul are straturi și ancore; interogați aceeași rută pentru lista curentă. Tot ce urmează descrie modulul așa cum a fost construit; parametrii sunt valorile live. Pe mainnet, mesajul `MsgUpdateLayerStatus` este în prezent oprit de circuit breaker (vezi [Parametrii lanțului](/appendix/chain-parameters#circuit-breaker)); pe testnet nu este.
 :::
 
 ---
@@ -21,7 +21,7 @@ Ierarhia pe 4 niveluri de mai jos prezintă lanțul principal ca rădăcină de 
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ Lanțul principal este rădăcina de încredere pentru întregul ecosistem QoreC
 | Proprietate | Valoare                                                                          |
 | ----------- | ------------------------------------------------------------------------------- |
 | Consens     | Consens QoreChain (vezi [Mecanismul de consens](/architecture/consensus-mechanism) pentru ce este conectat astăzi) |
-| Securitate  | Securizat cu PQC, prin semnături Dilithium-5                                     |
+| Securitate  | Semnături post-cuantice ale conturilor (Dilithium-5); validatorii de pe mainnet semnează blocurile cu Ed25519 |
 | Rol         | Strat de decontare, stocarea ancorelor de stare, motorul de rutare QCAI, rădăcina de încredere |
-| Timp de bloc | Depinde de rețea: aproximativ 3,1 secunde pe mainnet, aproximativ 1,3 secunde pe testnet (măsurat la 27 octombrie 2026) |
+| Timp de bloc | Depinde de rețea: aproximativ 4,8 secunde pe mainnet, aproximativ 1,5 secunde pe testnet (măsurat la 11 decembrie 2026) |
 
 Toate straturile subsidiare își ancorează periodic rădăcinile de stare la lanțul principal prin Scheme de Angajament Ierarhic (HCS).
 
@@ -98,7 +98,7 @@ Rollup-urile sunt **lanțuri specifice aplicațiilor** implementate prin Rollup 
 | Parametru               | Valoare                                     |
 | ----------------------- | ------------------------------------------- |
 | Moduri de decontare     | 4 (optimistic, zk, based, sovereign)        |
-| Rollup-uri înregistrate maxime | 100 (`max_rollups`); dar pot exista simultan doar 10 straturi de tip sidechain (`max_sidechains`), deci cel mult 10 rollup-uri pot avea un strat ancorabil |
+| Rollup-uri înregistrate maxime | 100 (`max_rollups`; testnet 200); straturile de tip sidechain sunt limitate de `max_sidechains` (10 pe mainnet, 64 pe testnet), ceea ce limitează și câte rollup-uri pot avea un strat ancorabil |
 | Stake minim al creatorului | 10,000 QOR pentru rollup, plus 1,000 QOR stake de înregistrare a stratului (`min_sidechain_stake`) |
 | Tip de strat            | Rollup-urile înregistrate prin RDK folosesc tipul de strat `sidechain` (tipul de strat `rollup` este definit, dar încă nefolosit de `x/rdk`) |
 | Domenii vizate          | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ Fiecare ancoră poartă o semnătură Dilithium-5 (ML-DSA-87) a creatorului stra
 
 * **Sub v3.2.2: v1** (`layer_id ‖ layer_height (8-byte big-endian) ‖ state_root ‖ validator_set_hash`, fără prefixe de lungime și fără id de lanț, deci o semnătură v1 este valabilă pe orice lanț). Lanțul nu acceptă o ancoră v1 începând cu înălțimea v3.2.2.
 
-Deoarece mesajul se poate schimba între versiuni, un client ar trebui să aleagă forma pe baza înălțimii planului aplicat (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` înseamnă neaplicat), în loc să o codifice fix în cod. Pentru un lot RDK corespondența este: `layer_id` = id-ul stratului rollup-ului, `layer_height` = indexul lotului, `state_root` = rădăcina de stare a lotului, `transaction_count` = numărul de tranzacții al lotului și un `compressed_state_proof` gol. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` afișează acești octeți offline. O semnătură dovedește că cheia înregistrată a creatorului a semnat acei octeți; dacă ancora există este o întrebare pentru lanț, așa că un verificator ar trebui să citească ancora de la un nod în care are încredere. În prezent nu există niciun strat și nicio ancoră în niciuna dintre rețele. Aceasta este primitiva on-chain din spatele [chitanțelor de decontare](/rollups/settlement-receipts) ale Rollup Development Kit.
+Deoarece mesajul se poate schimba între versiuni, un client ar trebui să aleagă forma pe baza înălțimii planului aplicat (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` înseamnă neaplicat), în loc să o codifice fix în cod. Pentru un lot RDK corespondența este: `layer_id` = id-ul stratului rollup-ului, `layer_height` = indexul lotului, `state_root` = rădăcina de stare a lotului, `transaction_count` = numărul de tranzacții al lotului și un `compressed_state_proof` gol. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` afișează acești octeți offline. O semnătură dovedește că cheia înregistrată a creatorului a semnat acei octeți; dacă ancora există este o întrebare pentru lanț, așa că un verificator ar trebui să citească ancora de la un nod în care are încredere. Pe mainnet nu există niciun strat sau nicio ancoră (verificat la 11 decembrie 2026). Aceasta este primitiva on-chain din spatele [chitanțelor de decontare](/rollups/settlement-receipts) ale Rollup Development Kit.
 
 ---
 
@@ -263,7 +263,7 @@ Tranzițiile de status sunt impuse de keeper. Tranzițiile invalide (de ex., de 
 
 | Parametru                      | Tip    | Implicit        | Descriere                                              |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | Numărul maxim de sidechain-uri active                  |
+| `max_sidechains`               | uint64 | `10` (mainnet), `64` (testnet) | Numărul maxim de sidechain-uri active                  |
 | `max_paychains`                | uint64 | `50`            | Numărul maxim de paychain-uri active                   |
 | `min_anchor_interval`          | uint64 | `100`           | Numărul minim de blocuri între ancorele de stare       |
 | `max_anchor_interval`          | uint64 | `1,000`         | Numărul maxim de blocuri între ancorele de stare (ancoră forțată) |
@@ -274,4 +274,4 @@ Tranzițiile de status sunt impuse de keeper. Tranzițiile invalide (de ex., de 
 | `routing_confidence_threshold` | string | `0.6`           | Încrederea minimă pentru deciziile de rutare QCAI      |
 | `cross_layer_fee_bundling`     | bool   | `true`          | Activează la nivel global Cross-Layer Fee Bundling     |
 
-Acestea sunt valorile returnate de `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) pe mainnet și testnet la 23 octombrie 2026. Începând cu v3.2.2, `MsgUpdateParams` al modulului poate fi rutat, deci o propunere de guvernanță le poate schimba.
+Acestea sunt valorile returnate de `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) pe mainnet și testnet la 23 octombrie 2026; citit la 11 decembrie 2026, `max_sidechains` de pe testnet este 64. Începând cu v3.2.2, `MsgUpdateParams` al modulului poate fi rutat, deci o propunere de guvernanță le poate schimba.

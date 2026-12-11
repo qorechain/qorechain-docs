@@ -108,7 +108,7 @@ node sign.mjs
 ## 4. 테스트넷으로 전송(선택 사항) {#send-on-testnet}
 
 본인의 테스트넷 계정을 사용하세요(스크립트에 메인넷 니모닉을 절대 사용하지 마세요). 계정에는 테스트넷 QOR와
-등록된 ML-DSA-87 키가 필요합니다. QoreChain 지갑은 계정을 만들 때 키를 등록하며,
+등록된 ML-DSA-87 키가 필요합니다. QoreChain 지갑은 계정의 첫 트랜잭션에서 키를 등록하며,
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)에서
 QoreSign으로 키를 등록하는 방법을 볼 수 있습니다.
 

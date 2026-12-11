@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-Setzen Sie `--chain-id qorechain-vladi`, um gegen das Live-Mainnet zu broadcasten, oder `--chain-id qorechain-diana` für das Testnet. Beide Netzwerke laufen auf der v3.2-Linie: Node-Release des Mainnets **v3.2.9** (angewendet bei Höhe 4.420.000 am 26. November 2026 durch Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 wurde bei Höhe 3.742.566 am 23. Oktober 2026 angewendet und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026), Testnet **v3.2.10** (angewendet bei Höhe 10.654.800 am 24. November 2026, nach v3.2.9 bei Höhe 10.424.000 am 20. November 2026, v3.2.8 bei Höhe 9.929.500 am 12. November 2026, v3.2.7 bei Höhe 9.594.600 am 6. November, v3.2.6 bei Höhe 8.970.638 am 27. Oktober, v3.2.5 bei Höhe 8.890.800 am 26. Oktober und v3.2.4 bei Höhe 8.337.253 am 19. Oktober). Das aktuelle Release finden Sie in `latest.json` unter [download.qore.host](https://download.qore.host). Wird `--chain-id` weggelassen, verwendet der Client die `chain-id` aus Ihrer lokalen Client-Konfiguration.
+Setzen Sie `--chain-id qorechain-vladi`, um gegen das Live-Mainnet zu broadcasten, oder `--chain-id qorechain-diana` für das Testnet. Die Netzwerke laufen mit folgenden Releases: Node-Release des Mainnets **v3.2.10** (angewendet bei Höhe 4.653.500 am 9. Dezember 2026 durch den beschleunigten Governance-Vorschlag 21; v3.2.9 wurde bei Höhe 4.420.000 am 26. November 2026 angewendet; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 wurde bei Höhe 3.742.566 am 23. Oktober 2026 angewendet und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026), Testnet **v3.3.0** (angewendet bei Höhe 11.529.500 am 8. Dezember 2026, nach v3.2.10 bei Höhe 10.654.800 am 24. November 2026, v3.2.9 bei Höhe 10.424.000 am 20. November 2026, v3.2.8 bei Höhe 9.929.500 am 12. November 2026, v3.2.7 bei Höhe 9.594.600 am 6. November, v3.2.6 bei Höhe 8.970.638 am 27. Oktober, v3.2.5 bei Höhe 8.890.800 am 26. Oktober und v3.2.4 bei Höhe 8.337.253 am 19. Oktober). Das aktuelle Release finden Sie in `latest.json` unter [download.qore.host](https://download.qore.host). Wird `--chain-id` weggelassen, verwendet der Client die `chain-id` aus Ihrer lokalen Client-Konfiguration.
 
 Die Befehle und Flags auf dieser Seite wurden gegen die Release-Binary v3.2.3 sowie die Ergänzungen von v3.2.4 geprüft. Alles, was erst ab v3.2.4 existiert (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026), ist entsprechend gekennzeichnet. Die Quelle von v3.2.6 fügt keinen neuen `tx`-Befehl hinzu; sie ändert den Zustand des Testnets (Testtoken, ein aktiviertes Abstract-Account-Modul, offene Instanziierung von QoreChain Native), was die folgenden Abschnitte dort erwähnen, wo es relevant ist.
 :::
@@ -55,13 +55,13 @@ Eine hybride Signatur fügt einer Transaktion etwa 4,7 KB hinzu, die mit 10 Gas 
 
 `hybrid_signature_mode` steht in beiden Netzwerken auf `required` (`qorechaind query pqc hybrid-mode`). Jede Transaktion auf dem Cosmos-Pfad muss neben der secp256k1-Signatur eine ML-DSA-87-Signatur (Dilithium-5) tragen; ein einfaches `tx bank send ... -y` wird abgelehnt (Codespace `pqc`, Code 20). Die einzigen Ausnahmen sind seit Mainnet v3.2.3:
 
-- die **erste** Registrierung eines PQC-Schlüssels für ein Konto, das noch keinen Schlüssel hat (`register-key` oder `register-key-v2`), damit ein neues Konto sich selbst einrichten kann;
+- die **erste** Registrierung eines PQC-Schlüssels für ein Konto, das noch keinen Schlüssel hat (`register-key-v2`; das ältere `register-key` wird im Testnet abgelehnt), damit ein neues Konto sich selbst einrichten kann;
 - die Reparatur eines Kontodatensatzes, der keinen nutzbaren Schlüssel enthält, mit `register-key-v2`;
 - `tx slashing unjail` für ein Konto ohne registrierten PQC-Schlüssel.
 
 Ein Konto, das bereits einen PQC-Schlüssel besitzt, muss alles hybrid signieren, **einschließlich** `register-key-v2` und `migrate-key` (ein Versuch nur mit klassischer Signatur wird mit Code 234 abgelehnt). Ein Konto ohne Schlüssel kann ebenfalls keine hybride Signatur anfügen: Es hat nichts, wogegen verifiziert werden könnte, daher registriert es zuerst.
 
-Jeder Befehl auf dieser Seite außer der ersten Registrierung (`pqc register-key` / `pqc register-key-v2` bei einem Konto ohne Schlüssel) wird deshalb in zwei Schritten ausgeführt: Erstellen Sie die Transaktion mit `--generate-only` und signieren und broadcasten Sie sie dann mit `tx pqc cosign`. `pqc rotate-key` übernimmt Cosignierung und Broadcast selbst; `pqc gen-key` und `pqc recover-key` erzeugen nur lokal eine Schlüsseldatei:
+Jeder Befehl auf dieser Seite außer der ersten Registrierung (`pqc register-key-v2` oder das ältere `pqc register-key` bei einem Konto ohne Schlüssel) wird deshalb in zwei Schritten ausgeführt: Erstellen Sie die Transaktion mit `--generate-only` und signieren und broadcasten Sie sie dann mit `tx pqc cosign`. `pqc rotate-key` übernimmt Cosignierung und Broadcast selbst; `pqc gen-key` und `pqc recover-key` erzeugen nur lokal eine Schlüsseldatei:
 
 ```bash
 qorechaind tx bank send mykey qor1recipient... 1000000uqor \
@@ -233,10 +233,10 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Einen öffentlichen PQC-Schlüssel für Ihr Konto registrieren (Legacy-Befehl: der Algorithmus ist Dilithium-5). Eine Erstregistrierung wird nur mit dem klassischen Schlüssel signiert; dies ist die Bootstrap-Ausnahme. Ein Konto, das bereits einen Schlüssel hat, muss sie hybrid signieren (`--generate-only`, dann `tx pqc cosign`).
+Einen öffentlichen PQC-Schlüssel für Ihr Konto registrieren (Legacy-Befehl: der Algorithmus ist Dilithium-5). Der Legacy-Befehl kann keinen Besitznachweis transportieren, daher lehnt das Testnet ihn für eine erstmalige Registrierung ab (`pqc`-Code 231, keine Gebühr); verwenden Sie auf beiden Netzwerken das unten beschriebene `register-key-v2`. Eine Erstregistrierung wird nur mit dem klassischen Schlüssel signiert; dies ist die Bootstrap-Ausnahme. Ein Konto, das bereits einen Schlüssel hat, muss sie hybrid signieren (`--generate-only`, dann `tx pqc cosign`).
 
 ```bash
-qorechaind tx pqc register-key <pubkey_hex> <key_type> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
+qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
 `key_type` ist `hybrid` (empfohlen) oder `pqc_only`. `classical_only` wird abgelehnt (Code 230): Es registriert keinen Post-Quanten-Schlüssel, sodass das Konto nie wieder signieren könnte. Der 2.592 Byte große öffentliche Schlüssel macht die Registrierung teurer als eine Überweisung; deshalb ist das höhere Gas-Limit nötig.
@@ -252,9 +252,9 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
   --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
-`algorithm` ist `dilithium5` (oder `1`) oder `mlkem1024` (oder `2`); `key_type` ist `hybrid` oder `pqc_only`.
+`algorithm` ist `dilithium5` (oder `1`). `mlkem1024` kann nicht signieren, daher lehnt die Chain es als Kontoschlüssel ab (Code 10); veröffentlichen Sie einen ML-KEM-Verschlüsselungsschlüssel mit `tx pqc register-kem-key`. `key_type` ist `hybrid` oder `pqc_only`.
 
-**Besitznachweis (optional).** Mit `--pqc-key <name>` (ein mit `gen-key` oder `recover-key` erzeugter Schlüssel) fügt der Befehl einen Besitznachweis (Proof of Possession) an: die eigene Signatur des neuen Schlüssels über `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Die Chain verifiziert ihn, wenn er vorhanden ist, und lehnt die Registrierung ab, wenn er nicht verifiziert werden kann (Code 231); eine Registrierung ohne ihn wird weiterhin akzeptiert. Der Nachweis benennt die Chain, den Algorithmus, das Konto und den Schlüssel, beweist also nichts für ein anderes Konto oder Netzwerk. Er fügt der Transaktion eine 4.627 Byte große Signatur hinzu, behalten Sie das Gas-Limit daher bei `600000`. Der Nachweis wird im Feld `proof_of_possession` der Nachricht übertragen. Das TypeScript-SDK 0.9.0 fügt über `ensurePqcRegistered` selbst einen an, sobald das Netzwerk v3.2.3 angewendet hat; frühere SDK-Releases und `@qorechain/wallet-adapter` tun das nicht, sodass eine damit vorgenommene Registrierung keinen Nachweis trägt (wird weiterhin akzeptiert).
+**Besitznachweis.** Mit `--pqc-key <name>` (ein mit `gen-key` oder `recover-key` erzeugter Schlüssel) fügt der Befehl einen Besitznachweis (Proof of Possession) an: die eigene Signatur des neuen Schlüssels über `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Die Chain verifiziert ihn, wenn er vorhanden ist, und lehnt die Registrierung ab, wenn er nicht verifiziert werden kann (Code 231); im Mainnet wird eine Registrierung ohne ihn akzeptiert, während das Testnet eine erstmalige Registrierung ohne ihn ablehnt (Code 231, keine Gebühr). Bereits registrierte Konten müssen nichts tun. Der Nachweis benennt die Chain, den Algorithmus, das Konto und den Schlüssel, beweist also nichts für ein anderes Konto oder Netzwerk. Er fügt der Transaktion eine 4.627 Byte große Signatur hinzu, behalten Sie das Gas-Limit daher bei `600000`. Der Nachweis wird im Feld `proof_of_possession` der Nachricht übertragen. Das TypeScript-SDK 0.9.0 fügt über `ensurePqcRegistered` selbst einen an, sobald das Netzwerk v3.2.3 angewendet hat; frühere SDK-Releases und `@qorechain/wallet-adapter` tun das nicht, sodass eine damit vorgenommene Registrierung keinen Nachweis trägt, sofern Sie ihn nicht hinzufügen.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex
@@ -348,6 +348,8 @@ Das Öffnen eines Fensters ersetzt ein eventuell bestehendes. Prüfen Sie es mit
 | `--native-only`     | Nur einfache QOR-Überweisungen zulassen: keine Calldata, keine Contract-Erstellung, kein Empfänger mit Code, keine EIP-7702-Autorisierung |
 | `--allowed-targets` | Nur diese Empfänger zulassen (kommagetrennte `0x`-Adressen); Contract-Erstellung wird abgelehnt                             |
 
+Ab v3.2.8 gibt es außerdem `--validators`, `--staking-validators` und `--ibc-receivers`; siehe [Referenz zum EVM-Autorisierungsfenster](/developer-guide/evm-window-reference).
+
 ```bash
 qorechaind tx pqc open-evm-window 7200 20 1000qor --native-only --from mykey \
   --gas 400000 --fees 40000uqor --chain-id qorechain-vladi --generate-only > w.json
@@ -399,7 +401,7 @@ Seit v3.2.3 ist die Belohnung, die ein Node ansammeln kann, **pro Monat** begren
 
 ## bridge
 
-Die Bridge ist nicht in Produktion: In beiden Netzwerken befindet sich jede konfigurierte Chain im Status `pending`, und es sind keine Bridge-Validatoren registriert (`query bridge chains`, `query bridge validators`).
+Die Bridge ist nicht in Produktion: In beiden Netzwerken befindet sich jede konfigurierte Chain im Status `pending`; das Mainnet hat keine Bridge-Validatoren und das Testnet hat drei (`query bridge chains`, `query bridge validators`).
 
 ### withdraw
 
@@ -417,7 +419,7 @@ qorechaind tx bridge deposit <source_chain> <source_tx_hash> <asset> <amount> [f
 
 ### register-validator / attest
 
-Nachrichten für Bridge-Validatoren. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` registriert einen Validator für die Attestierungsaufgabe, und `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` reicht eine Attestierung ein. In keinem der beiden Netzwerke ist ein Bridge-Validator registriert. Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) benötigt die Registrierung eines Bridge-Validators außerdem einen Besitznachweis und einen Schlüssel, den kein anderer Bridge-Validator verwendet.
+Nachrichten für Bridge-Validatoren. `register-validator <pqc_pubkey_hex> <supported_chains_csv>` registriert einen Validator für die Attestierungsaufgabe, und `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` reicht eine Attestierung ein. Das Mainnet hat keinen Bridge-Validator; das Testnet hat drei (11. Dezember 2026). Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) benötigt die Registrierung eines Bridge-Validators außerdem einen Besitznachweis und einen Schlüssel, den kein anderer Bridge-Validator verwendet.
 
 ### update-chain-config / set-verifier-bootstrap / update-circuit-breaker-limits
 
@@ -439,13 +441,13 @@ Limits werden in Basiseinheiten angegeben, und `0` bedeutet unbegrenzt. Nur eine
 qorechaind tx ibc-transfer transfer transfer <channel> <receiver> <amount> [flags]
 ```
 
-Das erste `transfer` ist der Unterbefehl, das zweite der Quell-Port. Zum Zeitpunkt der Erstellung ist im Mainnet kein IBC-Kanal geöffnet; das Testnet hat einen offenen Transferkanal (`channel-0`), geprüft am 27. Oktober 2026 mit `query ibc channel channels`.
+Das erste `transfer` ist der Unterbefehl, das zweite der Quell-Port. Zum Zeitpunkt der Erstellung ist im Mainnet kein IBC-Kanal geöffnet; das Testnet hat zehn offene Transferkanäle (`channel-0` bis `channel-9`), geprüft am 11. Dezember 2026 mit `query ibc channel channels`.
 
 ---
 
 ## amm
 
-Native AMM-Nachrichten. Zum Zeitpunkt der Erstellung existiert in keinem der beiden Netzwerke ein Pool, daher haben diese Befehle noch nichts, worauf sie wirken könnten.
+Native AMM-Nachrichten. Das Mainnet hat keinen Pool, daher haben diese Befehle dort nichts, worauf sie wirken könnten; das Testnet hat Pools (7 am 11. Dezember 2026).
 
 ```bash
 qorechaind tx amm create-pool <pool_type> <deposit_a> <deposit_b> [flags]     # pool_type: constant_product | stable_swap; deposits as coins, e.g. 1000000uqor
@@ -457,7 +459,7 @@ qorechaind tx amm swap-exact-out <pool_id> <denom_in> <token_out> <max_in> [flag
 
 Seit v3.2.2 muss ein Swap beide Denominationen des Pools nennen, `max_swap_impact_bps` wird durchgesetzt und die Protokollgebühr wird über das Burn-Modul geleitet.
 
-Im Testnet kann ein Pool `uqor` mit einem der drei Fest-Testtoken (ohne Wert; nur Testnet) paaren. Die Einlage und die Swap-Beträge verwenden die Bank-Denomination `erc20:<EIP-55 0x address>`, bei der die Groß-/Kleinschreibung beachtet wird, zum Beispiel `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (danach `tx pqc cosign`). Ein auf der EVM-Seite gehaltener Token muss zuerst mit `MsgConvertERC20` in eine Bank-Coin umgewandelt werden, deren Sender eine `qor1`-Adresse ist; der CLI-Befehl `qorechaind tx erc20 convert-erc20` des Node-Releases v3.2.6 schreibt den Sender als `0x`-Adresse, und die Chain lehnt ihn ab (`decoding bech32 failed`); bauen Sie diese Nachricht daher stattdessen mit dem `qor1`-Sender. Details: [Fest-Testtoken im Testnet](/developer-guide/evm-development#fest-tokens). Das Erstellen eines Pools kostet zusätzlich zu den Einlagen die Pool-Erstellungsgebühr (`pool_creation_fee` in `query amm params`).
+Im Testnet kann ein Pool `uqor` mit einem der drei Fest-Testtoken (ohne Wert; nur Testnet) paaren. Die Einlage und die Swap-Beträge verwenden die Bank-Denomination `erc20:<EIP-55 0x address>`, bei der die Groß-/Kleinschreibung beachtet wird, zum Beispiel `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (danach `tx pqc cosign`). Ein auf der EVM-Seite gehaltener Token muss zuerst mit `MsgConvertERC20` in eine Bank-Coin umgewandelt werden, deren Sender eine `qor1`-Adresse ist. `qorechaind tx erc20 convert-erc20` schreibt den Sender in dieser Form (Releases vor v3.2.7 schrieben `0x`, was die Chain ablehnte).
 
 ---
 
@@ -502,8 +504,9 @@ Die Sperre wird vom Staking-Message-Server durchgesetzt und erfasst daher auch d
 ## rdk
 
 ```bash
-qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [flags]
-qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [flags]
+qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [--sequencing based] [--execution-vm qledger-v1] [--privacy encapsulated] [--verification-key-file <file>] [flags]
+qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [--inbox-end <n>] [flags]
+qorechaind tx rdk post-data <rollup_id> <data-hex | @file> [flags]
 qorechaind tx rdk challenge-batch <rollup_id> <batch_index> --proof <hex> [flags]
 qorechaind tx rdk pause-rollup <rollup_id> <reason> [flags]
 qorechaind tx rdk resume-rollup <rollup_id> [flags]
@@ -511,11 +514,11 @@ qorechaind tx rdk stop-rollup <rollup_id> [flags]
 qorechaind tx rdk execute-withdrawal <rollup_id> <batch_index> <withdrawal_index> <recipient> <denom> <amount> --proof <hex,hex,...> [flags]
 ```
 
-`profile` ist `defi`, `gaming`, `nft`, `enterprise` oder `custom`; `stake_amount` wird in uqor angegeben (das aktuelle Minimum steht in `query rdk config`). Die Voreinstellung des Profils liefert Settlement, Sequencer, DA und Gas-Modell; nur die VM lässt sich auf der Kommandozeile überschreiben. Einen Befehl `finalize-batch` gibt es nicht.
+`profile` ist `defi`, `gaming`, `nft`, `enterprise` oder `custom`; `stake_amount` wird in uqor angegeben (das aktuelle Minimum steht in `query rdk config`). Die Voreinstellung des Profils liefert Settlement, Sequencer, DA und Gas-Modell; `--vm`, `--sequencing`, `--execution-vm`, `--privacy` und `--verification-key-file` ändern die Voreinstellung. Ab v3.2.8 benötigt ein neues Optimistic Rollup `--sequencing based --execution-vm qledger-v1`. Einen Befehl `finalize-batch` gibt es nicht.
 
-Bei einem Rollup, dessen Data Availability `native` (oder `both`) ist, lassen Sie `--data-hash` leer: Keine Transaktion veröffentlicht einen Data-Availability-Blob, und die Chain lehnt einen Batch ab, der für ein solches Rollup einen Datenhash angibt (so verhält sich das Node-Release v3.2.4, das zum Zeitpunkt der Erstellung aktuelle Mainnet-Release). Für ein optimistisches Rollup setzt der Client `@qorechain/rdk` (0.8.0) den State Root eines Batches auf den kanonischen Übergangs-Root der Chain (`batchTransitionRoot` im RDK); siehe [Rollups](/rollups/overview).
+Ab v3.2.8 werden Daten mit `tx rdk post-data` veröffentlicht. Bei einem Based-Rollup nimmt `submit-batch` `--inbox-end` entgegen, und `--data-hash` ist der Hash des Inbox-Bereichs (`query rdk inbox`). Für ein optimistisches Rollup setzt der Client `@qorechain/rdk` (0.8.0) den State Root eines Batches auf den kanonischen Übergangs-Root der Chain (`batchTransitionRoot` im RDK); siehe [Rollups](/rollups/overview).
 
-`--anchor-signature` ist die ML-DSA-Signatur des Rollup-Erstellers über die **v2-Anchor-Sign-Bytes**; damit wird der Batch zusätzlich im Multilayer-Modul verankert. Die genauen zu signierenden Bytes gibt `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>` aus; die Werte müssen mit den Flags von `submit-batch` übereinstimmen. Seit v3.2.3 führt das Modul ein **Escrow-Hauptbuch pro Rollup**: Eine Auszahlung wird nur aus dem bezahlt, was das Hauptbuch dieses Rollups enthält, und sie wird auf Denomination, einen positiven Betrag, Beweistiefe und Geschwistergröße geprüft; das Stoppen eines Rollups erstattet nur, was in seinem Hauptbuch übrig ist, und ein gestopptes Rollup zahlt keine weiteren Auszahlungen. Zum Zeitpunkt der Erstellung existiert in keinem der beiden Netzwerke ein Rollup.
+`--anchor-signature` ist die ML-DSA-Signatur des Rollup-Erstellers über die **v2-Anchor-Sign-Bytes**; damit wird der Batch zusätzlich im Multilayer-Modul verankert. Die genauen zu signierenden Bytes gibt `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>` aus; die Werte müssen mit den Flags von `submit-batch` übereinstimmen. Seit v3.2.3 führt das Modul ein **Escrow-Hauptbuch pro Rollup**: Eine Auszahlung wird nur aus dem bezahlt, was das Hauptbuch dieses Rollups enthält, und sie wird auf Denomination, einen positiven Betrag, Beweistiefe und Geschwistergröße geprüft; das Stoppen eines Rollups erstattet nur, was in seinem Hauptbuch übrig ist, und ein gestopptes Rollup zahlt keine weiteren Auszahlungen. Das Mainnet hat kein Rollup; das Testnet hatte am 11. Dezember 2026 30.
 
 ---
 

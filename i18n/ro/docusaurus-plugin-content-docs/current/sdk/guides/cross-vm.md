@@ -48,7 +48,8 @@ inițiate *din interiorul EVM-ului* rulează on-chain prin
 manual un `{ typeUrl,
 value }` și să nu codifici tu însuți un payload. Expeditorul
 clientului este adresa `TxClient`-ului conectat; `sourceVm` are valoarea implicită
-`"evm"`.
+`"evm"`, sau `"cosmwasm"` când ținta este EVM (SDK
+0.15.0; setați-o singur pe versiunile anterioare pentru o țintă EVM).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

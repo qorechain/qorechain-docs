@@ -12,7 +12,7 @@ Un appel inter-VM permet à du code exécuté sur une machine virtuelle de lance
 Cette page est la référence des champs, des coûts et des limites pour la version v3.2.8, avec des exemples détaillés. Tous les sens n'existent pas : voir [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what). Les concepts, le cycle de vie et le comportement des versions antérieures se trouvent dans [Interopérabilité inter-VM](/developer-guide/cross-vm-interoperability) ; le pas-à-pas côté SDK se trouve dans le [guide inter-VM](/sdk/guides/cross-vm).
 
 :::note Où la v3.2.8 est en service
-Le mainnet **`qorechain-vladi`** exécute la **v3.2.9** depuis le 26 novembre 2026 (proposition de gouvernance 18, hauteur 4,420,000) ; le testnet **`qorechain-diana`** exécute la **v3.2.10** depuis le 24 novembre 2026 (hauteur 10,654,800). Les deux portent les règles de la v3.2.8 décrites ici (le testnet a exécuté la v3.2.8 à partir du 12 novembre, le mainnet à partir du 18 novembre). Sur le testnet, les appels de l'EVM vers la SVM existent depuis la v3.2.10 (voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Sur le mainnet, aucun appel inter-VM ne peut être effectué. Les exemples et les vérifications ci-dessous ont été exécutés sur le testnet, avec les versions indiquées à côté d'eux.
+Le mainnet **`qorechain-vladi`** exécute la **v3.2.10** depuis le 9 décembre 2026 (proposition de gouvernance accélérée 21, hauteur 4,653,500) ; le testnet **`qorechain-diana`** exécute la **v3.3.0** depuis le 8 décembre 2026 (hauteur 11,529,500). Les deux portent les règles de la v3.2.8 décrites ici (le testnet a exécuté la v3.2.8 à partir du 12 novembre, le mainnet à partir du 18 novembre). Sur le testnet, les appels de l'EVM vers la SVM existent depuis la v3.2.10 (voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Sur le mainnet, aucun appel inter-VM ne peut être effectué. Les exemples et les vérifications ci-dessous ont été exécutés sur le testnet, avec les versions indiquées à côté d'eux.
 :::
 
 :::caution Le message d'appel est-il disponible en ce moment ?
@@ -59,9 +59,9 @@ Le mode (l'un ou l'autre) qu'un appel peut utiliser dépend de qui l'envoie.
 | Compte avec une adresse de 20 octets (testnet) | SVM | Oui, en tant que propre message du compte, sans fonds | Non traité sur cette page |
 | Contrat QoreChain Native, envoyant `MsgCrossVMCall` en son propre nom | EVM | Oui (`async` à false, la valeur par défaut) | Oui |
 | Contrat QoreChain Native, envoyant `MsgCrossVMCall` en son propre nom | QoreChain Native | Refusé (votre propre lane) | Refusé (votre propre lane) |
-| Contrat QoreChain Native | SVM | Impossible | Impossible |
-| Contrat QoreChain Native atteint via `0x0901` | EVM | Refusé | Refusé |
-| Programme SVM | EVM, QoreChain Native | Impossible | Impossible |
+| Contrat QoreChain Native | SVM | Oui sur le testnet à partir de la v3.3.0, en signant sous une adresse dérivée pour le contrat | Non traité sur cette page |
+| Contrat QoreChain Native atteint via `0x0901` | EVM | Oui sur le testnet à partir de la v3.3.0 | Non traité sur cette page |
+| Programme SVM | EVM, QoreChain Native | Seuls les programmes listés par la gouvernance (testnet, à partir de la v3.3.0) ; aucun listé au 11 décembre 2026 | Non traité sur cette page |
 
 Le tableau couvre `MsgCrossVMCall`. Les contrats et comptes EVM appellent plutôt via le précompilé de pont `0x0901`, à l'intérieur de la transaction EVM : voir [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what). Sur le mainnet, aucun appel inter-VM ne peut être effectué.
 
@@ -141,7 +141,7 @@ Réponse `200` le 12 novembre 2026 avec ces champs :
 | `max_message_size` | `65536` | Plus grand payload, en octets. |
 | `max_queue_size` | `1000` | Nombre maximal d'appels en file à la fois. |
 | `queue_timeout_blocks` | `100` | Nombre de blocs avant qu'un appel non exécuté n'expire. |
-| `bridge_allowed_targets` | cinq entrées `cosmwasm:qor1...` et une entrée `svm:` (le System program) sur le testnet (29 novembre 2026 ; elle évolue avec la gouvernance, lisez-la donc en direct), vide sur le mainnet | Les contrats QoreChain Native et les programmes SVM que le pont `0x0901` peut appeler. Vide, il garde le pont fermé. |
+| `bridge_allowed_targets` | huit entrées `cosmwasm:qor1...` et une entrée `svm:` (le System program) sur le testnet (11 décembre 2026 ; elle évolue avec la gouvernance, lisez-la donc en direct), vide sur le mainnet | Les contrats QoreChain Native et les programmes SVM que le pont `0x0901` peut appeler. Vide, il garde le pont fermé. |
 | `bridge_target_pins` | pour une cible QoreChain Native épinglée : `target`, `code_id`, `history_len` | Le code qu'une cible épinglée doit toujours exécuter pour que le pont l'appelle. Pour l'épinglage des programmes SVM, voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Appels en file qu'un expéditeur peut détenir. |
 | `max_cosmos_tx_gas` | `"50000000"` | Gas maximal qu'une transaction Native peut déclarer. |
@@ -357,7 +357,7 @@ Un contrat QoreChain Native effectue l'appel en envoyant un `MsgCrossVMCall` com
 - L'EVM voit le contrat comme les **20 derniers octets** de son adresse de 32 octets. Assurez-vous que le contrat EVM ne dépend pas du fait que `msg.sender` soit un compte ordinaire.
 - Depuis la v3.2.8, un appel qui laisserait cet appelant avec plus de QOR natif qu'au départ échoue (et est facturé). Les contrats EVM destinés à cette direction doivent payer un jeton ERC-20, ou un compte de 20 octets nommé dans l'appel, et non du QOR natif à `msg.sender`.
 - Un contrat agissant en son propre nom n'est pas borné par une fenêtre EVM. Un appel envoyé sous un octroi authz d'un compte l'est ; voir ci-dessous.
-- Un contrat QoreChain Native atteint via `0x0901` ne peut pas rappeler l'EVM. En dessous du pont, un `MsgExec` authz ne peut pas porter un `MsgCrossVMCall` pour un autre compte.
+- À partir de la v3.3.0 sur le testnet, un contrat QoreChain Native atteint via `0x0901` peut rappeler l'EVM. En dessous du pont, un `MsgExec` authz ne peut pas porter un `MsgCrossVMCall` pour un autre compte.
 
 Les deux modes ont déjà été exécutés sur le testnet (synchrone à la hauteur 9 795 779, asynchrone à la hauteur 9 795 783). Le code Rust côté contrat qui envoie ce message n'a pas été exécuté pour cette page.
 

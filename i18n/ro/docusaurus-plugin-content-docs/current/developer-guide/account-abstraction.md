@@ -14,7 +14,7 @@ Modulul de conturi abstracte este **oprit pe mainnet-ul `qorechain-vladi`** la m
 :::
 
 :::note
-Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`** (activ din 7 iunie 2026), care rulează versiunea de nod **v3.2.9** (aplicată la înălțimea 4,420,000 pe 26 noiembrie 2026, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3,906,833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.2.10 (din 24 noiembrie 2026; v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
+Comenzile de mai jos folosesc mainnet-ul **`qorechain-vladi`** (lansat prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026), care rulează versiunea de nod **v3.2.10** (aplicată la înălțimea 4,653,500 pe 9 decembrie 2026, propunerea de guvernanță expedited 21; v3.2.9 a fost aplicată la înălțimea 4,420,000 pe 26 noiembrie 2026, propunerea de guvernanță 18; v3.2.8 a fost aplicată la înălțimea 4,273,000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4,164,600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4,020,000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3,906,833 pe 29 octombrie 2026, propunerea 14, iar v3.2.4 la înălțimea 3,742,566 pe 23 octombrie 2026). Înlocuiți cu `--chain-id qorechain-diana` pentru testnet, care rulează v3.3.0 (din 8 decembrie 2026; v3.2.10 din 24 noiembrie, v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.4 din 19 octombrie 2026).
 :::
 
 :::caution Fiecare tranzacție pe lane-ul Cosmos necesită cosemnătura hibridă post-cuantică
@@ -285,12 +285,12 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## Legarea unei chei în v3.2.8: exemplu lucrat {#link-example-v328}
 
-Această secțiune parcurge o legare completă pe testnet-ul **`qorechain-diana`**, care rulează v3.2.10 din 24 noiembrie 2026 (parcurgerea datează de la v3.2.8, pe care testnet-ul a rulat-o din 12 noiembrie). Mainnet-ul rulează v3.2.9 (din 26 noiembrie 2026; v3.2.8 din 18 noiembrie), dar modulul său abstract-account era oprit la ultima verificare (27 octombrie 2026), deci nimic din toate acestea nu se aplica acolo la acea verificare. Pe scurt: cheia pe care o legați trebuie să semneze un text scurt prin care arată că este de acord să fie legată, o cheie care poate muta valoare are nevoie de o regulă de cheltuieli pe cont, iar când o cheie legată cheltuiește ulterior, o cheltuială eșuată este raportată în interiorul unei tranzacții reușite.
+Această secțiune parcurge o legare completă pe testnet-ul **`qorechain-diana`**, care rulează v3.3.0 din 8 decembrie 2026 (parcurgerea datează de la v3.2.8, pe care testnet-ul a rulat-o din 12 noiembrie). Mainnet-ul rulează v3.2.10 (din 9 decembrie 2026), dar modulul său abstract-account era oprit la ultima verificare (11 decembrie 2026), deci nimic din toate acestea nu se aplica acolo la acea verificare. Pe scurt: cheia pe care o legați trebuie să semneze un text scurt prin care arată că este de acord să fie legată, o cheie care poate muta valoare are nevoie de o regulă de cheltuieli pe cont, iar când o cheie legată cheltuiește ulterior, o cheltuială eșuată este raportată în interiorul unei tranzacții reușite.
 
 De ce contează: din v3.2.8, deținătorul cheii participă la legare, deci o cheie poate fi legată doar de cineva care o deține cu adevărat, iar o cheie care poate muta valoare este întotdeauna limitată de o limită pe cont.
 
 :::note Ce puteți rula astăzi
-Textul de legare și cele trei scheme de semnare de mai jos funcționează cu `node:crypto` și `@noble` simplu, așa cum se arată. Pachetele publicate (SDK 0.13.0 și wallet-adapter 0.5.0) nu pot încă pune dovada în `MsgRegisterAuthenticator`: `registerAuthenticator` și `registerEthAuthenticatorMsg` ale lor construiesc mesajul fără câmpul dovezii, pe care testnet-ul v3.2.8 îl refuză. O versiune ulterioară a SDK-ului și a wallet-adapter adaugă helpere care construiesc textul de legare, cer portofelului să îl semneze și atașează dovada; până atunci folosiți linia de comandă (pasul 3) sau mesajul brut. Aici `qorechaind` înseamnă CLI-ul de nod pentru Linux; nu există un binar macOS împachetat.
+Textul de legare și cele trei scheme de semnare de mai jos funcționează cu `node:crypto` și `@noble` simplu, așa cum se arată. SDK 0.14.0 și wallet-adapter 0.6.0 și ulterioare atașează dovada la `MsgRegisterAuthenticator`; SDK 0.13.0, wallet-adapter 0.5.0 și versiunile anterioare nu o fac și sunt refuzate. Aici `qorechaind` înseamnă CLI-ul de nod pentru Linux; nu există un binar macOS împachetat.
 :::
 
 ### 1. Textul de legare și cum îl semnează fiecare schemă {#link-text}
@@ -485,7 +485,7 @@ qorechaind query abstractaccount account <address>
 qorechaind query abstractaccount accounts --page-limit 10
 ```
 
-Pe mainnet lista de conturi este goală. Testnet-ul listează câteva conturi (patru la 27 octombrie 2026), unele create înainte ca indicatorul de activare să fie aplicat pe fiecare cale.
+Pe mainnet lista de conturi este goală. Testnet-ul listează multe conturi (280 la 11 decembrie 2026), unele create înainte ca indicatorul de activare să fie aplicat pe fiecare cale.
 
 ### JSON-RPC
 

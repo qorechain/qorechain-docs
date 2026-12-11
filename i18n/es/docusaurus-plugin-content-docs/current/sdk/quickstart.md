@@ -112,7 +112,7 @@ debe estar **registrada primero on-chain**. El registro es explícito: no hay
 autorregistro en la primera transacción. Una transacción firmada solo de forma
 clásica es rechazada por las redes en producción, así que entrega al cliente de
 transacciones el keypair ML-DSA-87 de la cuenta y firmará cada transacción de forma
-híbrida. Los dos pasos siguientes requieren **SDK 0.9.0 o posterior** (la 0.14.0 es la actual) y una cuenta
+híbrida. Los dos pasos siguientes requieren **SDK 0.9.0 o posterior** (la 0.15.0 es la actual) y una cuenta
 con fondos:
 
 ```bash
@@ -129,7 +129,7 @@ unos 600.000. `ensurePqcRegistered` lee primero el estado de la clave por REST
 la única transacción de firma clásica que la cadena acepta de una cuenta sin clave,
 por lo que el cliente híbrido la envía de forma clásica por sí mismo. Una vez que la
 red ha aplicado la v3.2.3 (ambas redes la han aplicado), el asistente también adjunta
-la prueba de posesión opcional. La cadena rechaza las claves débiles, degeneradas o
+la prueba de posesión (opcional en la mainnet; la testnet rechaza un primer registro sin ella). La cadena rechaza las claves débiles, degeneradas o
 reutilizadas; una clave de `derivePqcCanonical` es válida.
 
 ```ts

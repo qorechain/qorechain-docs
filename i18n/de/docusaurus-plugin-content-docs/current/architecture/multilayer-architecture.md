@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implementiert über das Modul `x/multilayer` eine **hierarchische 4-Schichten-Chain-Architektur**. Die Hauptchain dient als Settlement- und Trust-Root, während die untergeordneten Schichten (Sidechains, Paychains und Rollups) spezialisierte Workloads mit unterschiedlichen Kompromissen zwischen Performance und Sicherheit verarbeiten.
 
 :::caution Frühe Entwicklungsphase
-Das Modul ist im Mainnet (Chain-Version **v3.2.9** seit dem 26. November 2026) und im Testnet (**v3.2.10** seit dem 24. November 2026, nach v3.2.9 ab dem 20. November) bereitgestellt, aber **bisher existiert in keinem der beiden Netzwerke eine Schicht oder ein Anchor** (geprüft am 30. Oktober 2026 in beiden und erneut am 4. November 2026 im Mainnet, auf v3.2.6: `GET /qorechain/multilayer/v1/layers` liefert eine leere Liste). Alles Folgende beschreibt das Modul so, wie es gebaut ist; die Parameter sind die aktuell gültigen Werte. Im Mainnet ist die Nachricht `MsgUpdateLayerStatus` derzeit durch den Circuit Breaker abgeschaltet (siehe [Chain-Parameter](/appendix/chain-parameters#circuit-breaker)); im Testnet nicht.
+Das Modul ist im Mainnet (Chain-Version **v3.2.10** seit dem 9. Dezember 2026) und im Testnet (**v3.3.0** seit dem 8. Dezember 2026) bereitgestellt. **Im Mainnet existiert keine Schicht und kein Anchor** (geprüft am 11. Dezember 2026: `GET /qorechain/multilayer/v1/layers` liefert dort eine leere Liste). Das Testnet hat Schichten und Anchors; die aktuelle Liste fragen Sie über dieselbe Route ab. Alles Folgende beschreibt das Modul so, wie es gebaut ist; die Parameter sind die aktuell gültigen Werte. Im Mainnet ist die Nachricht `MsgUpdateLayerStatus` derzeit durch den Circuit Breaker abgeschaltet (siehe [Chain-Parameter](/appendix/chain-parameters#circuit-breaker)); im Testnet nicht.
 :::
 
 ---
@@ -21,7 +21,7 @@ Die nachfolgende 4-Schichten-Hierarchie zeigt die Hauptchain als Settlement- und
 
 ```mermaid
 flowchart TD
-    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, PQC (Dilithium-5)<br/>QCAI routing engine"]
+    M["MAIN CHAIN<br/>Settlement + Routing<br/>Full CPoS, post-quantum<br/>account signatures<br/>QCAI routing engine"]
     M --> S["SIDECHAINS<br/>Compute<br/>3-10 validators<br/>1,000 QOR min"]
     M --> P["PAYCHAINS<br/>MicroTX<br/>500ms blocks<br/>100 QOR min"]
     M --> R["ROLLUPS<br/>App-Specific<br/>4 settlement modes<br/>10,000 QOR min"]
@@ -35,7 +35,7 @@ flowchart TD
                     |       MAIN CHAIN          |
                     |  (Settlement + Routing)   |
                     |  Full CPoS consensus      |
-                    |  PQC-secured (Dilithium-5)|
+                    |  Dilithium-5 account sigs |
                     |  QCAI routing engine       |
                     +------+------+------+------+
                            |      |      |
@@ -62,9 +62,9 @@ Die Hauptchain ist der Trust-Root für das gesamte QoreChain-Ökosystem.
 | Eigenschaft | Wert                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Konsens    | QoreChain-Konsens (siehe [Konsensmechanismus](/architecture/consensus-mechanism), was heute verdrahtet ist) |
-| Sicherheit | PQC-gesichert mit Dilithium-5-Signaturen                                        |
+| Sicherheit | Post-Quanten-Kontosignaturen (Dilithium-5); Mainnet-Validatoren signieren Blöcke mit Ed25519 |
 | Rolle      | Settlement-Schicht, Speicherung von State-Anchors, QCAI-Routing-Engine, Trust-Root |
-| Blockzeit  | Netzwerkabhängig: etwa 3,1 Sekunden im Mainnet, etwa 1,3 Sekunden im Testnet (gemessen am 27. Oktober 2026) |
+| Blockzeit  | Netzwerkabhängig: etwa 4,8 Sekunden im Mainnet, etwa 1,5 Sekunden im Testnet (gemessen am 11. Dezember 2026) |
 
 Alle untergeordneten Schichten verankern ihre State-Roots periodisch über Hierarchical Commitment Schemes (HCS) an der Hauptchain.
 
@@ -98,7 +98,7 @@ Rollups sind **anwendungsspezifische Chains**, die über das Rollup Development 
 | Parameter              | Wert                                        |
 | ---------------------- | ------------------------------------------- |
 | Settlement-Modi        | 4 (optimistic, zk, based, sovereign)        |
-| Maximal registrierte Rollups | 100 (`max_rollups`); es können jedoch nur 10 Schichten vom Typ Sidechain gleichzeitig existieren (`max_sidechains`), sodass höchstens 10 Rollups eine verankerbare Schicht haben können |
+| Maximal registrierte Rollups | 100 (`max_rollups`; Testnet 200); Schichten vom Typ Sidechain sind durch `max_sidechains` begrenzt (10 im Mainnet, 64 im Testnet), was auch begrenzt, wie viele Rollups eine verankerbare Schicht haben können |
 | Mindest-Stake des Erstellers | 10,000 QOR für das Rollup, zuzüglich 1,000 QOR Stake für die Schichtregistrierung (`min_sidechain_stake`) |
 | Schichttyp             | Über das RDK registrierte Rollups verwenden den Schichttyp `sidechain` (der Schichttyp `rollup` ist definiert, wird von `x/rdk` aber noch nicht verwendet) |
 | Zieldomänen            | DeFi, Gaming, NFT, Enterprise               |
@@ -204,7 +204,7 @@ Jeder Anchor trägt eine Dilithium-5-Signatur (ML-DSA-87) des Schicht-Erstellers
 
 * **Vor v3.2.2: v1** (`layer_id ‖ layer_height (8-Byte Big-Endian) ‖ state_root ‖ validator_set_hash`, ohne Längenpräfixe und ohne Chain-ID, sodass eine v1-Signatur auf jeder Chain gültig ist). Die Chain akzeptiert ab der Höhe von v3.2.2 keinen v1-Anchor mehr.
 
-Weil sich die Nachricht zwischen Releases ändern kann, sollte ein Client die Form anhand der Höhe des angewendeten Plans wählen (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` bedeutet nicht angewendet), statt sie fest zu codieren. Für einen RDK-Batch gilt folgende Zuordnung: `layer_id` = die Schicht-ID des Rollups, `layer_height` = der Batch-Index, `state_root` = der State-Root des Batches, `transaction_count` = die Transaktionsanzahl des Batches und ein leerer `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` gibt diese Bytes offline aus. Eine Signatur belegt, dass der registrierte Schlüssel des Erstellers diese Bytes signiert hat; ob der Anchor existiert, ist eine Frage an die Chain, daher sollte ein Verifizierer den Anchor von einem Node lesen, dem er vertraut. In keinem der beiden Netzwerke existiert bisher eine Schicht oder ein Anchor. Dies ist das On-Chain-Primitiv hinter den [Settlement-Receipts](/rollups/settlement-receipts) des Rollup Development Kits.
+Weil sich die Nachricht zwischen Releases ändern kann, sollte ein Client die Form anhand der Höhe des angewendeten Plans wählen (`GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.2`; `"height":"0"` bedeutet nicht angewendet), statt sie fest zu codieren. Für einen RDK-Batch gilt folgende Zuordnung: `layer_id` = die Schicht-ID des Rollups, `layer_height` = der Batch-Index, `state_root` = der State-Root des Batches, `transaction_count` = die Transaktionsanzahl des Batches und ein leerer `compressed_state_proof`. `qorechaind query rdk anchor-sign-bytes <layer-id> <batch-index> <state-root-hex> --chain-id <id>` gibt diese Bytes offline aus. Eine Signatur belegt, dass der registrierte Schlüssel des Erstellers diese Bytes signiert hat; ob der Anchor existiert, ist eine Frage an die Chain, daher sollte ein Verifizierer den Anchor von einem Node lesen, dem er vertraut. Im Mainnet existiert keine Schicht und kein Anchor (geprüft am 11. Dezember 2026). Dies ist das On-Chain-Primitiv hinter den [Settlement-Receipts](/rollups/settlement-receipts) des Rollup Development Kits.
 
 ---
 
@@ -263,7 +263,7 @@ Statusübergänge werden vom Keeper durchgesetzt. Ungültige Übergänge (z. B. 
 
 | Parameter                      | Typ    | Standard        | Beschreibung                                           |
 | ------------------------------ | ------ | --------------- | ------------------------------------------------------- |
-| `max_sidechains`               | uint64 | `10`            | Maximale Anzahl aktiver Sidechains                      |
+| `max_sidechains`               | uint64 | `10` (Mainnet), `64` (Testnet) | Maximale Anzahl aktiver Sidechains                      |
 | `max_paychains`                | uint64 | `50`            | Maximale Anzahl aktiver Paychains                       |
 | `min_anchor_interval`          | uint64 | `100`           | Mindestanzahl Blöcke zwischen State-Anchors             |
 | `max_anchor_interval`          | uint64 | `1,000`         | Maximalanzahl Blöcke zwischen State-Anchors (erzwungener Anchor) |
@@ -274,4 +274,4 @@ Statusübergänge werden vom Keeper durchgesetzt. Ungültige Übergänge (z. B. 
 | `routing_confidence_threshold` | string | `0.6`           | Mindestkonfidenz für QCAI-Routing-Entscheidungen        |
 | `cross_layer_fee_bundling`     | bool   | `true`          | Globales Cross-Layer Fee Bundling aktivieren            |
 
-Dies sind die Werte, die `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) am 23. Oktober 2026 in Mainnet und Testnet zurückgibt. Seit v3.2.2 kann `MsgUpdateParams` des Moduls geroutet werden, sodass ein Governance-Vorschlag sie ändern kann.
+Dies sind die Werte, die `qorechaind query multilayer params` (REST: `/qorechain/multilayer/v1/params`) am 23. Oktober 2026 in Mainnet und Testnet zurückgibt; am 11. Dezember 2026 gelesen, beträgt `max_sidechains` im Testnet 64. Seit v3.2.2 kann `MsgUpdateParams` des Moduls geroutet werden, sodass ein Governance-Vorschlag sie ändern kann.

@@ -16,7 +16,7 @@ qorechaind tx rdk create-rollup [rollup-id] [profile] [stake-amount]
 ```
 
 :::note
-The per-preset values below match the shipped **`@qorechain/rdk`** profile defaults, which mirror the network's published profile table. No rollup has been created on either network yet. Query the live module parameters with `qorechaind query rdk config` (or `rdk.params()` from `@qorechain/rdk`, which reads `GET /qorechain/rdk/v1/params`, served on both networks) for the authoritative configuration, and validate on the **`qorechain-diana`** testnet before mainnet.
+The per-preset values below match the shipped **`@qorechain/rdk`** profile defaults, which mirror the network's published profile table. No rollup has been created on mainnet. The testnet has rollups, including SNARK rollups with finalized batches (checked 11 December 2026). Query the live module parameters with `qorechaind query rdk config` (or `rdk.params()` from `@qorechain/rdk`, which reads `GET /qorechain/rdk/v1/params`, served on both networks) for the authoritative configuration, and validate on the **`qorechain-diana`** testnet before mainnet.
 :::
 
 ---
@@ -27,13 +27,13 @@ Each preset bundles a settlement paradigm (and the proof system its settlement r
 
 | Profile | Settlement (proof) | Sequencer | DA | Gas model | VM | Intended use case |
 | ------- | ------------------ | --------- | -- | --------- | -- | ----------------- |
-| **`defi`** | zk (SNARK); **not usable yet, see below** | dedicated | native | EIP-1559 | EVM | DeFi and AMM-style applications — lending markets, DEXs, and derivatives where fast finality and predictable fees matter |
+| **`defi`** | zk (SNARK); **not production ready, see below** | dedicated | native | EIP-1559 | EVM | DeFi and AMM-style applications — lending markets, DEXs, and derivatives where fast finality and predictable fees matter |
 | **`gaming`** | based | based | native | flat | custom | High-throughput, low-latency game state and in-game economies |
-| **`nft`** | optimistic (fraud) | dedicated | native (Celestia DA planned) | standard | QoreChain Native (`native`) | NFT minting, marketplaces, and digital collectibles |
+| **`nft`** | optimistic (fraud) | based | native (Celestia DA planned) | standard | QoreChain Native (`native`) | NFT minting, marketplaces, and digital collectibles |
 | **`enterprise`** | based | based | native | subsidized | EVM | Permissioned and consortium deployments with sponsored (subsidized) fees |
-| **`custom`** | fully parameterized (defaults: optimistic / fraud) | fully parameterized | fully parameterized | fully parameterized | fully parameterized (default: EVM) | Every field is user-defined — start from scratch and set each option yourself |
+| **`custom`** | fully parameterized (defaults: optimistic / fraud) | fully parameterized (new optimistic rollups: based) | fully parameterized | fully parameterized | fully parameterized (default: EVM) | Every field is user-defined — start from scratch and set each option yourself |
 
-A few constraints follow from the [settlement → proof matrix](/rollups/overview): `optimistic` settlement uses `fraud` proofs, `zk` uses `snark` (or `stark`), and `based` and `sovereign` carry no proof. `based` settlement always pairs with the `based` sequencer mode. The `nft` preset settles natively today with **Celestia DA planned**.
+A few constraints follow from the [settlement → proof matrix](/rollups/overview): `optimistic` settlement uses `fraud` proofs, `zk` uses `snark` (STARK keys and batches are refused since v3.2.8), and `based` and `sovereign` carry no proof. `based` settlement always pairs with the `based` sequencer mode. Since v3.2.8 a new `nft` or `custom` (optimistic) rollup must be created with `--execution-vm qledger-v1 --sequencing based`; see [RDK on v3.2.8](/rollups/rdk-v328#qledger-v1). The `nft` preset settles natively today with **Celestia DA planned**.
 
 As of RDK v0.4.2, the Wasm VM option (the runtime that executes QoreChain Native contracts) is named **`native`** — QoreChain Native. `cosmwasm` remains an accepted legacy alias, and both map to `cosmwasm` on the wire, so the chain, explorer, and Dashboard are unchanged.
 
@@ -51,9 +51,9 @@ The [`create-qorechain-rollup`](/rollups/deploying-a-rollup#scaffold-a-project-w
 
 Some details are easy to assume and are worth knowing before you pick a profile:
 
-* **`defi` has not been tried on either network.** It settles with a ZK proof, which needs a verification key registered for the rollup. The verification-key messages are enabled on mainnet since chain v3.2.7 (12 November 2026) and on the testnet since 6 November 2026, but no ZK rollup has been tried. The template's demo circuit also cannot verify against the chain's public inputs, and from RDK 0.7.0 the template stops before sending a batch so that no fee is wasted. For now choose `nft` or `custom` (optimistic settlement); see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals).
-* **`nft` and `custom`** settle optimistically with a 1,000 QOR challenge bond and a challenge window of 100,800 blocks on mainnet before v3.2.4 (the default 604,800 "seconds" converted at a fixed 6 seconds per block; about 3.7 days at mainnet's current ≈3.1 s blocks). From v3.2.4 a batch gets a window measured in seconds of block time instead: on the testnet from height 8,337,253 (19 October 2026), on mainnet from height 3,742,566 (23 October 2026). The module's default window is 604,800 seconds on mainnet and 3,600 seconds on the testnet (read on 27 October 2026), so check `GET /qorechain/rdk/v1/params` on the network you target.
-* **`gaming` and `enterprise`** use `based` sequencing, which today means the rollup's creator submits batches.
+* **`defi` is not production ready.** It settles with a ZK proof, which needs a verification key registered for the rollup (`MsgSetVerificationKey`; enabled on mainnet since chain v3.2.7). SNARK batches have been finalized on the testnet; no ZK rollup exists on mainnet. The template's demo circuit does not pass the chain's proof check, and from RDK 0.7.0 the template stops before sending a batch so that no fee is wasted. See [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals).
+* **`nft` and `custom`** settle optimistically with a 1,000 QOR challenge bond and a challenge window of 100,800 blocks on mainnet before v3.2.4 (the default 604,800 "seconds" converted at a fixed 6 seconds per block; about 5.6 days at mainnet's current ≈4.8 s blocks). From v3.2.4 a batch gets a window measured in seconds of block time instead: on the testnet from height 8,337,253 (19 October 2026), on mainnet from height 3,742,566 (23 October 2026). The module's default window is 604,800 seconds on mainnet and 3,600 seconds on the testnet (read on 27 October 2026), so check `GET /qorechain/rdk/v1/params` on the network you target.
+* **`gaming` and `enterprise`** use `based` settlement, where only the rollup's sequencer (its creator when none is set) submits batches.
 * **Block time and transaction limits** (for example `defi` 500 ms, `gaming` 200 ms, `nft` 2,000 ms, `enterprise` and `custom` 1,000 ms) are stored in the on-chain record. They describe the rollup's own chain and are not enforced by the host chain.
 
 ---

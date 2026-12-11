@@ -55,7 +55,7 @@ Se questo account non ha ancora una chiave post-quantistica, QoreX la registra p
 
 Il tetto di spesa conta il valore di ogni transazione **più la sua commissione massima** (limite di gas per tetto della commissione), non solo ciò che trasferisce. Una distribuzione di contratto non sposta QOR ma conta comunque la sua commissione massima: una distribuzione da 3,000,000 di gas inviata da Hardhat conta circa 0,64 QOR.
 
-Per una sessione di distribuzione i valori predefiniti sono troppo piccoli. Una scelta ragionevole è 3,000 blocchi (circa un'ora sulla testnet), 20 transazioni e un tetto di 10 QOR. Tienili il più piccoli possibile per la tua sessione e chiudi la finestra quando hai finito.
+Per una sessione di distribuzione i valori predefiniti sono troppo piccoli. Una scelta ragionevole è 3,000 blocchi (circa 75 minuti sulla testnet), 20 transazioni e un tetto di 10 QOR. Tienili il più piccoli possibile per la tua sessione e chiudi la finestra quando hai finito.
 
 :::caution Apri prima la finestra
 L'apertura di una finestra fa avanzare il nonce dell'account. Aprila **prima** di distribuire: una transazione firmata prima viene rifiutata con "nonce too low".

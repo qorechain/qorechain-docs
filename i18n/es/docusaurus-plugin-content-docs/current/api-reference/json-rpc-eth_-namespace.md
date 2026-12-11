@@ -17,7 +17,7 @@ QoreChain implementa una interfaz JSON-RPC compatible con EVM, de modo que las h
 | WebSocket  | `ws://localhost:8546`    |
 
 :::note
-La interfaz JSON-RPC de la EVM la sirven la mainnet **`qorechain-vladi`** (ID de cadena EVM **9801**, hex `0x2649`, versión de nodo **v3.2.9** desde el 26 de noviembre de 2026 en la altura 4.420.000, propuesta de gobernanza 18, en funcionamiento desde el 7 de junio de 2026) y la testnet **`qorechain-diana`** (ID de cadena EVM **9800**, hex `0x2648`, versión de nodo **v3.2.10** desde el 24 de noviembre de 2026 en la altura 10.654.800; v3.2.9 se ejecutó allí desde el 20 de noviembre de 2026 en la altura 10.424.000 y v3.2.8 desde el 12 de noviembre de 2026 en la altura 9.929.500). Desde v3.2.7 (testnet desde el 6 de noviembre de 2026, mainnet desde el 12 de noviembre de 2026) `eth_getBlockByNumber`, `eth_getBlockReceipts` y `eth_feeHistory` responden con más fiabilidad, también para bloques que contienen una transacción EVM fallida. Las direcciones locales anteriores se aplican a un nodo que ejecutes tú mismo. Los endpoints HTTP públicos son `https://evm.qore.host` (mainnet) y `https://evm-testnet.qore.host` (testnet), que figuran en [Redes](/appendix/networks#public-endpoints). El único WebSocket EVM público es el de la testnet (`wss://evm-ws-testnet.qore.host`); no hay un WebSocket EVM público en la mainnet.
+La interfaz JSON-RPC de la EVM la sirven la mainnet **`qorechain-vladi`** (ID de cadena EVM **9801**, hex `0x2649`, versión de nodo **v3.2.10** desde el 9 de diciembre de 2026 en la altura 4.653.500, propuesta de gobernanza acelerada 21; lanzada por primera vez el 7 de junio de 2026; primer bloque de la cadena actual el 29 de junio de 2026) y la testnet **`qorechain-diana`** (ID de cadena EVM **9800**, hex `0x2648`, versión de nodo **v3.3.0** desde el 8 de diciembre de 2026 en la altura 11.529.500; v3.2.10 se ejecutó allí desde el 24 de noviembre de 2026 en la altura 10.654.800, v3.2.9 se ejecutó allí desde el 20 de noviembre de 2026 en la altura 10.424.000 y v3.2.8 desde el 12 de noviembre de 2026 en la altura 9.929.500). Desde v3.2.7 (testnet desde el 6 de noviembre de 2026, mainnet desde el 12 de noviembre de 2026) `eth_getBlockByNumber`, `eth_getBlockReceipts` y `eth_feeHistory` responden con más fiabilidad, también para bloques que contienen una transacción EVM fallida. Las direcciones locales anteriores se aplican a un nodo que ejecutes tú mismo. Los endpoints HTTP públicos son `https://evm.qore.host` (mainnet) y `https://evm-testnet.qore.host` (testnet), que figuran en [Redes](/appendix/networks#public-endpoints). El único WebSocket EVM público es el de la testnet (`wss://evm-ws-testnet.qore.host`); no hay un WebSocket EVM público en la mainnet.
 :::
 
 ## Espacios de nombres compatibles
@@ -99,8 +99,11 @@ ws-address = "0.0.0.0:8546"
 # txpool is opt-in because it publishes the node's pending transactions)
 api = "eth,web3,net,txpool"
 
+# Maximum number of filters
+filter-cap = 200
+
 # Maximum number of logs returned by eth_getLogs
-filter-cap = 10000
+logs-cap = 10000
 
 # Maximum gas for eth_call and eth_estimateGas
 gas-cap = 25000000
@@ -111,15 +114,18 @@ evm-timeout = "5s"
 # Transaction fee cap (in QOR)
 txfee-cap = 1
 
+# Maximum open HTTP connections (zero or missing also means 1000)
+max-open-connections = 1000
+
 # Maximum open WebSocket connections
-max-open-connections = 0
+ws-max-connections = 1000
 ```
 
 ## Límites de los endpoints públicos {#public-limits}
 
 :::note
-- `eth_getLogs` acepta como máximo **10,000 bloques** entre `fromBlock` y `toBlock`. Un rango más amplio devuelve `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Consulta en ventanas de 10,000 bloques o menos. El ajuste independiente `filter-cap` limita el número de logs devueltos.
-- `txpool_status` funciona en los endpoints públicos. `txpool_content` y `txpool_inspect` están deshabilitados tanto en el endpoint público de la mainnet como en el de la testnet (funcionan en un nodo que ejecutes tú mismo, con `txpool` en su lista `api`).
+- `eth_getLogs` acepta como máximo **10,000 bloques** entre `fromBlock` y `toBlock`. Un rango más amplio devuelve `{"code":-32000,"message":"maximum [from, to] blocks distance: 10000"}`. Consulta en ventanas de 10,000 bloques o menos. El ajuste independiente `logs-cap` limita el número de logs devueltos.
+- `txpool_status` funciona en los endpoints públicos. `txpool_content` y `txpool_inspect` están deshabilitados tanto en el endpoint público de la mainnet como en el de la testnet (en tu propio nodo, añade `txpool` a la lista `api` y establece `txpool-content-enabled = true` en `[json-rpc]`).
 - Los métodos `debug_*` y `eth_signTransaction` no están disponibles.
 - `eth_subscribe` necesita una conexión WebSocket. Por HTTP devuelve `-32601 notifications not supported`. Consulta [Eventos WebSocket](/api-reference/websocket-events).
 - El estado en alturas antiguas se poda en los endpoints públicos, por lo que `eth_call` contra un bloque histórico lejano puede fallar con un error de versión de estado.
@@ -239,6 +245,6 @@ console.log("Balance:", ethers.formatEther(balance), "QOR");
 - El ID de cadena se devuelve como una cadena hexadecimal. Conviértelo a decimal para la configuración de la wallet — `0x2649` es **9801** (mainnet), `0x2648` es **9800** (testnet).
 - La fijación del precio del gas sigue el modelo EIP-1559. Usa `eth_feeHistory` para estimar la tarifa base y la tarifa de prioridad.
 - Etiquetas de bloque aceptadas: `"latest"`, `"earliest"`, `"pending"`, o un número de bloque en hex.
-- Limitaciones de filtro: `eth_getLogs` está limitado a `filter-cap` resultados por consulta (predeterminado 10,000), y los endpoints públicos rechazan rangos de más de 10,000 bloques. Usa rangos de bloques más estrechos para conjuntos de datos grandes.
+- Limitaciones de filtro: `eth_getLogs` está limitado a `logs-cap` resultados por consulta (predeterminado 10,000), y los endpoints públicos rechazan rangos de más de 10,000 bloques. Usa rangos de bloques más estrechos para conjuntos de datos grandes.
 
 :::

@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Ist das Mainnet live?
 
 Ja. Das Mainnet ist **live** (Chain-ID `qorechain-vladi`, live seit dem 7. Juni 2026)
-und läuft mit der Chain-Version v3.2.9 (angewendet bei Höhe 4.420.000 am 26. November 2026, Governance-Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026); das Testnet läuft seit dem 24. November 2026 mit v3.2.10 (Höhe 10.654.800; v3.2.6 ab dem 27. Oktober, v3.2.7 ab dem 6. November, v3.2.8 ab dem 12. November und v3.2.9 ab dem 20. November). Das Testnet-Preset
+und läuft mit der Chain-Version v3.2.10 (angewendet bei Höhe 4.653.500 am 9. Dezember 2026, Governance-Vorschlag 21; v3.2.9 wurde bei Höhe 4.420.000 am 26. November 2026 angewendet, Vorschlag 18; v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet, Vorschlag 17; v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet, Vorschlag 16; v3.2.6 wurde bei Höhe 4.020.000 am 4. November 2026 angewendet, Vorschlag 15; v3.2.5 wurde bei Höhe 3.906.833 am 29. Oktober 2026 angewendet und v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026); das Testnet läuft seit dem 8. Dezember 2026 mit v3.3.0 (Höhe 11.529.500, beschleunigter Testnet-Vorschlag 73; v3.2.10 ab dem 24. November auf Höhe 10.654.800, v3.2.6 ab dem 27. Oktober, v3.2.7 ab dem 6. November, v3.2.8 ab dem 12. November und v3.2.9 ab dem 20. November). Das Testnet-Preset
 (`qorechain-diana`) bleibt ebenfalls verfügbar. Ab SDK 0.12.0 verwenden beide Presets standardmäßig die öffentlichen Endpoints; wählen Sie das Netzwerk mit
 `createClient({ network: "mainnet" })` und überschreiben Sie `endpoints` nur für
 Ihren eigenen Node. Siehe
@@ -94,14 +94,14 @@ unterscheidet.
 
 ## Welche Pakete sind veröffentlicht, und wo?
 
-Alle (geprüft am 12. November 2026). Der TypeScript-Core (`@qorechain/sdk`, 0.14.0),
-das React-Kit (`@qorechain/react`, 0.14.0), der `create-qorechain-dapp`-Scaffolder
-(0.14.0, der auch die Vorlagen-Korrekturen von 0.13.1 enthält) und die EVM/SVM-Adapter (`@qorechain/evm`, `@qorechain/svm`, 0.14.0) sind auf
-npm; der Python-Client ist auf PyPI (`pip install qorechain-sdk` in Version 0.14.0,
+Alle (geprüft am 11. Dezember 2026). Der TypeScript-Core (`@qorechain/sdk`, 0.15.0),
+das React-Kit (`@qorechain/react`, 0.15.0), der `create-qorechain-dapp`-Scaffolder
+(0.15.0) und die EVM/SVM-Adapter (`@qorechain/evm`, `@qorechain/svm`, 0.15.0) sind auf
+npm; der Python-Client ist auf PyPI (`pip install qorechain-sdk` in Version 0.15.0,
 Import `qorsdk`); der Go-Client ist über den Module-Proxy verfügbar
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0`); der Rust-Client ist
-auf crates.io (`cargo add qorechain-sdk`, 0.14.0); und der Java-Client ist auf Maven
-Central (`io.github.qorechain:qorechain-sdk`, 0.14.0, JDK 17 oder neuer). Siehe [Installation](/sdk/install)
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`); der Rust-Client ist
+auf crates.io (`cargo add qorechain-sdk`, 0.15.0); und der Java-Client ist auf Maven
+Central (`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 oder neuer). Siehe [Installation](/sdk/install)
 für die vollständigen Befehle pro Sprache.
 
 ## Meine Mnemonic wird abgelehnt
@@ -130,7 +130,7 @@ eine hybride Tx mit `pqc`-Code 21 (`hybrid_verify_failed`) fehlschlägt, liegt e
 an der Sign-Bytes-Version, der Chain-ID, einer veralteten PQC-Bibliothek oder
 einem nicht registrierten Schlüssel, nie an hedged Signierung.
 Beide Netzwerke verifizieren die Sign-Bytes-Form v2; verwenden Sie daher SDK
-**0.8.1 oder neuer** (0.14.0 ist aktuell) und übergeben Sie `rest` (oder `signBytesVersion`): Die
+**0.8.1 oder neuer** (0.15.0 ist aktuell, Go und Java 0.15.1) und übergeben Sie `rest` (oder `signBytesVersion`): Die
 Builder werfen auf `qorechain-vladi` / `qorechain-diana` einen Fehler, wenn
 keines von beiden angegeben ist. Siehe
 [Fehlerbehebung für Code 21](/developer-guide/post-quantum-signing#code-21) und
@@ -157,24 +157,24 @@ werden on-chain abgelehnt, und zwar in jeder Lane (einschließlich eth-native).
 ## Mit welchen Chain-Versionen funktioniert das SDK?
 
 SDK **0.12.0** ist das Client-Release für die Chain **v3.2.5** (Mainnet seit dem 29. Oktober
-2026 auf Höhe 3.906.833; das Testnet seit dem 26. Oktober). Das Mainnet läuft mit v3.2.9
-(seit dem 26. November; v3.2.8 ab dem 18. November) und das Testnet mit v3.2.10 (seit dem 24. November; v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.7 ab dem 6. November, v3.2.6 ab dem 27. Oktober); das Signaturformat hat sich bis v3.2.7 nicht
+2026 auf Höhe 3.906.833; das Testnet seit dem 26. Oktober). Das Mainnet läuft mit v3.2.10
+(seit dem 9. Dezember; v3.2.9 ab dem 26. November, v3.2.8 ab dem 18. November) und das Testnet mit v3.3.0 (seit dem 8. Dezember; v3.2.10 ab dem 24. November, v3.2.9 ab dem 20. November, v3.2.8 ab dem 12. November, v3.2.7 ab dem 6. November, v3.2.6 ab dem 27. Oktober); das Signaturformat hat sich bis v3.2.7 nicht
 geändert, und 0.12.0 wurde nicht erneut gegen v3.2.8 geprüft (0.14.0 ist der Client für v3.2.8). 0.12.0 hat keine Builder für die Ergänzungen von v3.2.7 (Registrierung von PQC-Multisig, den Textual-Signiermodus, die APR, die Cluster-Identität und die Nachrichten für Verifikationsschlüssel), die seit dem 12. November 2026 im Mainnet sind, und sein Signierpfad wurde nicht erneut gegen v3.2.7 geprüft; verwenden Sie dafür die CLI. Es fügt die exakte Gas-Regel für Hybrid-Transaktionen,
 die Builder und den Lesezugriff des ML-KEM-Schlüsselregisters, die Lesezugriffe für Abstract Accounts und die geprüften
 Builder für Governance-Parameter hinzu (siehe [Was 0.12.0 hinzufügt](/sdk/install#whats-new-0120)),
 zusätzlich zu dem, was 0.10.0 für v3.2.4 hinzugefügt hat (die Staking-Tier-Builder und -Lesezugriffe,
 `fetchAuthNonce` und die Protocol-Feature-Lesezugriffe, siehe
-[Was 0.10.0 hinzugefügt hat](/sdk/install#whats-new-0100)) und 0.9.0 für v3.2.2 und v3.2.3: Builder für den optionalen Besitznachweis (Proof of Possession) bei der Registrierung (automatisch
-angefügt von `ensurePqcRegistered`, sobald das Netzwerk v3.2.3 angewendet hat),
+[Was 0.10.0 hinzugefügt hat](/sdk/install#whats-new-0100)) und 0.9.0 für v3.2.2 und v3.2.3: Builder für den Besitznachweis (Proof of Possession) bei der Registrierung (automatisch
+angefügt von `ensurePqcRegistered`, sobald das Netzwerk v3.2.3 angewendet hat; das Mainnet akzeptiert eine Registrierung ohne ihn, das Testnet lehnt eine erstmalige Registrierung ohne ihn ab),
 EVM-Fenster mit Gültigkeitsbereich und die EIP-7702-Einwilligungsnachrichten.
 SDK **0.8.1 oder neuer** transagiert ebenfalls auf beiden Netzwerken (die
 Sign-Bytes-Form v2 für Hybrid, die Registrierung, hybride Sendungen und das
-EVM-Fenster funktionieren unverändert), hat aber keinen dieser Builder: Verwenden Sie
+EVM-Fenster funktionieren unverändert; seine Registrierung führt keinen Besitznachweis mit, sodass das Testnet eine erstmalige Registrierung darüber ablehnt), hat aber keinen dieser Builder: Verwenden Sie
 dafür die CLI (siehe
 [Versionen vor 0.9.0](/sdk/install#before-090)). Das Signaturformat hat sich in v3.2.4,
-v3.2.5 oder v3.2.6 nicht geändert. Das Mainnet läuft mit v3.2.9 und das Testnet mit v3.2.10 (das Testnet hat v3.2.5 am 26. Oktober 2026,
-v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November und v3.2.10 am 24. November angewendet; das Mainnet v3.2.5 am 29. Oktober, v3.2.6 am 4. November, v3.2.7 am 12. November, v3.2.8 am 18. November und v3.2.9 am 26. November). SDK 0.10.0 und 0.9.0 funktionierten durch die Upgrades bis v3.2.8 weiter, haben aber keine Builder für die
-Ergänzungen von v3.2.5 (das ML-KEM-Schlüsselregister, die exakte Gas-Regel); verwenden Sie mit diesen Releases die CLI oder aktualisieren Sie auf 0.14.0. 0.12.0 wurde gegen v3.2.5 gebaut und geprüft.
+v3.2.5 oder v3.2.6 nicht geändert. Das Mainnet läuft mit v3.2.10 und das Testnet mit v3.3.0 (das Testnet hat v3.2.5 am 26. Oktober 2026,
+v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November, v3.2.10 am 24. November und v3.3.0 am 8. Dezember angewendet; das Mainnet v3.2.5 am 29. Oktober, v3.2.6 am 4. November, v3.2.7 am 12. November, v3.2.8 am 18. November, v3.2.9 am 26. November und v3.2.10 am 9. Dezember). SDK 0.10.0 und 0.9.0 funktionierten durch die Upgrades bis v3.2.8 weiter, haben aber keine Builder für die
+Ergänzungen von v3.2.5 (das ML-KEM-Schlüsselregister, die exakte Gas-Regel); verwenden Sie mit diesen Releases die CLI oder aktualisieren Sie auf das aktuelle Release. 0.12.0 wurde gegen v3.2.5 gebaut und geprüft.
 
 ## Meine PQC-Schlüsselregistrierung wurde abgelehnt, aber die Gebühr wurde abgebucht
 

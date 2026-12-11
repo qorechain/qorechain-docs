@@ -111,7 +111,7 @@ node sign.mjs
 
 Use your own testnet account (never a mainnet mnemonic in scripts). The account
 needs testnet QOR and a registered ML-DSA-87 key; QoreChain wallets register it
-when the account is created, and
+with the account's first transaction, and
 [`examples/register-and-send`](https://github.com/qorechain/qoresign/tree/main/examples/register-and-send)
 shows how to register it with QoreSign.
 

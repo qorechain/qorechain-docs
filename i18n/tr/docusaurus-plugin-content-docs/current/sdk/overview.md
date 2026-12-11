@@ -28,9 +28,9 @@ ortamına sahip bir Katman 1 blokzinciridir:
 
 Hesaplar, bakiyeler ve token'lar çalışma ortamları arasında paylaşılır ve
 zincir, zincirler arası birlikte çalışabilirlik için IBC modülünü içerir
-(mainnet üzerinde açık bir IBC kanalı yoktur; testnet'te test zincirine giden açık bir `transfer` kanalı vardır, 27 Ekim 2026'da kontrol edildi).
+(mainnet üzerinde açık bir IBC kanalı yoktur; testnet'te test zincirlerine giden on açık `transfer` kanalı vardır, 11 Aralık 2026'da kontrol edildi).
 
-:::note Canlı ağlarda bugün çalışanlar (mainnet v3.2.9, testnet v3.2.10 çalıştırır)
+:::note Canlı ağlarda bugün çalışanlar (mainnet v3.2.10, testnet v3.3.0 çalıştırır)
 **Çalışır:** her şeritte okumalar, hibrit imzalı Native işlemler, birleşik
 hesaplar, bir [yetkilendirme penceresi](/sdk/guides/evm#evm-window) içindeki EVM
 işlemleri ve SVM okumaları.
@@ -49,16 +49,16 @@ hesaplara açık değildir (testnet'te instantiate açıktır, yükleme değildi
 gaz soyutlaması kullanılamaz. Her kılavuz, geçerli olduğu yerde bu uyarıyı
 yineler.
 
-Yayımlanan SDK (0.14.0, 12 Kasım 2026), her iki ağın doğruladığı biçimde imzalar
+Yayımlanan SDK (0.15.0; Go ve Java 0.15.1), her iki ağın doğruladığı biçimde imzalar
 (v2 hibrit sign-bytes, zincir durumundan çözümlenir); imzalama biçimi, adresler,
 ondalık basamaklar, memo'lar ve ücretler v3.2.3, v3.2.4, v3.2.5 veya v3.2.6'da değişmedi (mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı,
-yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, ve 26 Kasım 2026'dan beri v3.2.9 çalıştırır, yükseklik 4.420.000, yönetişim önerisi 18; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da uyguladı ve 24 Kasım 2026'dan beri v3.2.10 çalıştırır; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
+yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı, yükseklik 4.420.000, yönetişim önerisi 18, ve 9 Aralık 2026'dan beri v3.2.10 çalıştırır, yükseklik 4.653.500, yönetişim önerisi 21; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da uyguladı ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 11.529.500, hızlandırılmış testnet önerisi 73; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
 kuantum sonrası kuralların istemci tarafını (anahtar kaydında sahiplik
 kanıtı, kapsamlı EVM pencereleri, EIP-7702 onay mesajları) ve v3.2.4'ün istemci tarafını (staking
 katmanları, authenticator nonce'u, protokol özelliği anahtarları) ve v3.2.5'in (hibrit işlemler için kesin gas,
 ML-KEM anahtar kayıt defteri) istemci tarafını taşır; 0.9.0 öncesi
 sürümler ilk grubu taşımaz, bkz. [0.9.0 öncesi sürümler](/sdk/install#before-090),
-[0.12.0 neler ekliyor](/sdk/install#whats-new-0120), [0.13.0 neyi değiştiriyor](/sdk/install#whats-new-0130) ve [0.14.0 neyi değiştiriyor](/sdk/install#whats-new-0140).
+[0.12.0 neler ekliyor](/sdk/install#whats-new-0120), [0.13.0 neyi değiştiriyor](/sdk/install#whats-new-0130), [0.14.0 neyi değiştiriyor](/sdk/install#whats-new-0140) ve [0.15.0 ve 0.15.1 neyi değiştiriyor](/sdk/install#whats-new-0150).
 
 Cüzdan ve arka uç imzalama: bkz. [QoreSign](/qoresign/overview).
 :::
@@ -129,15 +129,15 @@ birim (denominasyon) matematiğini ve okuma yüzeylerini paylaşır.
 
 | Paket | Dil | Kurulum | Durum |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Yayında (npm, v0.14.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Yayında (PyPI, v0.14.0) |
-| `qorechain-sdk` (Go modülü) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Yayında (Go proxy, etiket `packages/go/v0.14.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Yayında (crates.io, v0.14.0) |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.14.0` | Yayımlandı (Maven Central, v0.14.0; JDK 17+) |
-| `@qorechain/evm` | TypeScript (EVM adaptörü) | `npm i @qorechain/evm viem` | Yayında (npm, v0.14.0) |
-| `@qorechain/svm` | TypeScript (SVM adaptörü) | `npm i @qorechain/svm @solana/web3.js` | Yayında (npm, v0.14.0) |
-| `@qorechain/react` | TypeScript (React kiti) | `npm i @qorechain/react` | Yayında (npm, v0.14.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Yayında (npm, v0.14.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Yayında (npm, v0.15.0) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Yayında (PyPI, v0.15.0) |
+| `qorechain-sdk` (Go modülü) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Yayında (Go proxy, etiket `packages/go/v0.15.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Yayında (crates.io, v0.15.0) |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | Yayımlandı (Maven Central, v0.15.1; JDK 17+) |
+| `@qorechain/evm` | TypeScript (EVM adaptörü) | `npm i @qorechain/evm viem` | Yayında (npm, v0.15.0) |
+| `@qorechain/svm` | TypeScript (SVM adaptörü) | `npm i @qorechain/svm @solana/web3.js` | Yayında (npm, v0.15.0) |
+| `@qorechain/react` | TypeScript (React kiti) | `npm i @qorechain/react` | Yayında (npm, v0.15.0) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Yayında (npm, v0.15.0) |
 
 > Python dağıtımı `qorechain-sdk` olarak kurulur ancak **`qorsdk` olarak
 > import edilir**. Tüm istemciler kendi kayıt defterlerinde yayınlanmıştır —
@@ -151,17 +151,17 @@ ve standart Cosmos modülleri için tipli mesaj oluşturucular, tipli sorgu
 istemcileri, eksiksiz işlem yaşam döngüsü (otomatik gaz, hata çözümleme,
 işlem takibi, blok/işlem arama), hibrit post-kuantum işlemler ve WebSocket
 abonelikleri. Bu istemcilerin tümü **yayınlanmıştır**: TypeScript npm'de
-(`@qorechain/sdk` 0.14.0), Python PyPI'da (`qorechain-sdk` 0.14.0, import
-`qorsdk`), Go modül proxy'sinde (etiket `packages/go/v0.14.0`), Rust
-crates.io'da (`qorechain-sdk` 0.14.0) ve Java Maven
-Central'da (`io.github.qorechain:qorechain-sdk` 0.14.0). EVM/SVM yürütme
-adaptörleri (`@qorechain/evm`, `@qorechain/svm`, ikisi de 0.14.0),
-`@qorechain/react` kiti (0.14.0) ve `create-qorechain-dapp` iskele oluşturma
-CLI'si (0.14.0, 0.13.1 şablon düzeltmelerini de taşır) yalnızca TypeScript içindir ve aynı şekilde npm'de
+(`@qorechain/sdk` 0.15.0), Python PyPI'da (`qorechain-sdk` 0.15.0, import
+`qorsdk`), Go modül proxy'sinde (etiket `packages/go/v0.15.1`), Rust
+crates.io'da (`qorechain-sdk` 0.15.0) ve Java Maven
+Central'da (`io.github.qorechain:qorechain-sdk` 0.15.1). EVM/SVM yürütme
+adaptörleri (`@qorechain/evm`, `@qorechain/svm`, ikisi de 0.15.0),
+`@qorechain/react` kiti (0.15.0) ve `create-qorechain-dapp` iskele oluşturma
+CLI'si (0.15.0) yalnızca TypeScript içindir ve aynı şekilde npm'de
 yayınlanmıştır. Yardımcı paketler için
 [Kurulum](/sdk/install#related-packages) sayfasına bakın.
 
-## 0.6'dan 0.14'e yenilikler {#whats-new-in-06-07-08-09-and-010}
+## 0.6'dan 0.15'e yenilikler {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — birleşik eth-native hesaplar (zincir v3.1.83).** Tek bir
 `eth_secp256k1` anahtarı, üç adres kodlamasının tümü olarak gösterilen ve
@@ -260,6 +260,12 @@ npm dışında 0.11.0 yoktu; diğer diller 0.10.0'dan 0.12.0'a geçti. Bkz.
 
 **0.14.0, zincir v3.2.8 için istemci desteği.** Bir anahtarı bağlamak sahiplik kanıtı gerektirir, değer taşıyan anahtarlar bir harcama kuralı gerektirir (bir yardımcı çifti oluşturur), yönetişim parametresi güncellemeleri her alanı gerektirir, başarısız yetkilendirilmiş yürütmeler okunabilir ve EVM penceresi üç liste daha alır. Yeni kurallar, bir ağ v3.2.8 çalıştırdığında geçerli olur: test ağı 12 Kasım 2026'dan beri ve ana ağ 18 Kasım 2026'dan beri. Bkz.
 [0.14.0 neyi değiştiriyor](/sdk/install#whats-new-0140).
+
+**0.15.0 ve 0.15.1, düzeltmeler ve sağlamlaştırma.** Sign-bytes biçimi ve sahiplik
+kanıtı önce protokol özelliği anahtarlarından seçilir, kanonik PQC türetmesi
+mnemonic'i tek bir biçimde okur ve geçersiz olanı reddeder, VM'ler arası çağrılar
+da kaynak VM için doğru varsayılanı kullanır. Bkz.
+[0.15.0 ve 0.15.1 neyi değiştiriyor](/sdk/install#whats-new-0150).
 
 ## Sonraki adımlar
 

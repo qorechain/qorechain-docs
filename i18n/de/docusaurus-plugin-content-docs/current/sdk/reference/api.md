@@ -58,8 +58,7 @@ Die bewusst gewählten, unterstützten Exporte von `@qorechain/sdk`:
   Modul, einschließlich `amm`, `license`, `abstractaccount`
   (`permissionSchema`) sowie der `multilayer`-State-Anchor-Abfragen
   `Anchor`/`Anchors`. Auf den öffentlichen Endpunkten rufen einige typisierte
-  REST-Helfer Routen auf, die das Gateway nicht bereitstellt: `getAiStats`,
-  `getFeeEstimate`, `getXqorePosition`, `getInflationRate` und `getReputation`.
+  REST-Helfer Routen auf, die das Gateway nicht bereitstellt: `getFeeEstimate` und `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema` und (seit
   0.9.0, das seinen Pfad mit Plural `accounts` auf die bereitgestellte Singular-Route
   `/qorechain/pqc/v1/account/{address}` korrigiert hat) `getPqcAccount`
@@ -153,10 +152,10 @@ Program-ID-Konstanten.
 
 | Sprache | Generierte Dokumentation | Installation |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — Docstrings auf der öffentlichen API | `pip install qorechain-sdk` in Version `0.14.0` (Import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (Tag `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; Import `qorechain`) |
-| Java | Maven-Central-Javadoc | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), Docstrings auf der öffentlichen API | `pip install qorechain-sdk` in Version `0.15.0` (Import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (Tag `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; Import `qorechain`) |
+| Java | Maven-Central-Javadoc | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Jedes Paket spiegelt dieselbe Oberfläche wider (Netzwerk-Presets,
 Denom-/Adress-Hilfsfunktionen, HD-Ableitung — einschließlich unified

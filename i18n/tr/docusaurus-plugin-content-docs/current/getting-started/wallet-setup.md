@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain; native, EVM ve SVM yürütme ortamlarında birden fazla cüzdan türünü destekler. Kullanım senaryonuza uygun cüzdanı seçin.
 
 :::note
-Aşağıdaki değerler hem **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**, 7 Haziran 2026'dan beri yayında, 26 Kasım 2026'dan beri v3.2.9 sürümü) hem de **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 sürümü) kapsar. Her iki ağın herkese açık uç noktaları [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir.
+Aşağıdaki değerler hem **`qorechain-vladi`** ana ağını (EVM zincir kimliği **9801**, ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026; 9 Aralık 2026'dan beri v3.2.10 sürümü) hem de **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**, 8 Aralık 2026'dan beri v3.3.0 sürümü) kapsar. Her iki ağın herkese açık uç noktaları [Ağlar](/appendix/networks#public-endpoints) sayfasında listelenmiştir.
 :::
 
 ## QoreX (önerilir) {#qorex}
@@ -138,7 +138,7 @@ Herkese açık ana ağ SVM uç noktası **salt okunurdur**. Test ağındaki SVM 
 
 ## PQC Destekli Cüzdanlar (Cosmos Yolunda Zorunlu)
 
-QoreChain, cosmos işlem yolunda hibrit kuantum sonrası kriptografi (PQC) gerektirir. Canlı ağlarda (v3.2.x) ağ varsayılanı, `allow_classical_fallback = false` ile birlikte `hybrid_signature_mode = required` olarak ayarlıdır — yani **cosmos yolundaki her işlem, standart secp256k1 (ECDSA) imzasının yanı sıra bir ML-DSA-87 (Dilithium-5) imzası taşımak zorundadır**. Bir PQC hesabından gönderilen yalnızca klasik imzalı cosmos işlemleri reddedilir.
+QoreChain, cosmos işlem yolunda hibrit kuantum sonrası kriptografi (PQC) gerektirir. Canlı ağlarda ağ varsayılanı, `allow_classical_fallback = false` ile birlikte `hybrid_signature_mode = required` olarak ayarlıdır — yani **cosmos yolundaki her işlem, standart secp256k1 (ECDSA) imzasının yanı sıra bir ML-DSA-87 (Dilithium-5) imzası taşımak zorundadır**. Bir PQC hesabından gönderilen yalnızca klasik imzalı cosmos işlemleri reddedilir.
 
 :::caution Cosmos işlemleri hibrit PQC uzantısını gerektirir
 Cosmos yolunda düz bir klasik işlem göndermek reddedilecektir. Dilithium-5 imzasını bir `PQCHybridSignature` işlem uzantısı olarak eklemeniz gerekir. Standart CosmJS / Keplr araçları bu uzantıyı kendi başına üretmez — `qorechaind tx pqc cosign` CLI komutunu, QoreChain SDK'nın hibrit imzalamasını (aşağıya bakın) veya kendi kodunuzda oluşturmak için açık kaynaklı [**qorechain-pqc**](/developer-guide/post-quantum-signing) kütüphanesini (`hybridSignBytes`) kullanın. Tek istisnalar genesis gentx'leri, PQC anahtar kaydı/taşıma işlemleri ve kayıtlı anahtarı olmayan bir operatör hesabından yapılan unjail işlemidir.
@@ -163,12 +163,12 @@ Komut bir anahtar adı alır ve anahtarı `~/.qorechaind/pqc/<name>.dilithium` a
 Kuantum sonrası bir anahtar, hesap başına bir kez, bir anahtar kayıt işlemiyle **açıkça kaydedilir**. Bu işlem (ve anahtar taşıma) klasik olarak imzalanabilir; böylece yepyeni bir hesap kendini başlatabilir; bundan sonra her Cosmos hattı işlemi hibrit imzayı taşımak zorundadır.
 
 ```bash
-# register the public key printed by gen-key for your account
-qorechaind tx pqc register-key <public_key_hex> hybrid --from mykey \
+# register the public key printed by gen-key for your account, with a proof of possession
+qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey \
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-v3.2.3'ten beri `qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key mypqc --from mykey ...` ile kayıt yaparak isteğe bağlı bir sahiplik kanıtı ekleyebilirsiniz; zincir ayrıca zayıf, dejenere veya daha önce kullanılmış anahtarları reddeder. PQC anahtar dosyasını anımsatıcı ifadeniz kadar dikkatle yedekleyin. (Bir anahtar, anımsatıcı ifadeden `qorechaind tx pqc recover-key` ile yeniden türetilebilir ve `tx pqc rotate-key` ile değiştirilebilir.) QoreX ve QoreChain SDK anahtarı sizin yerinize kaydeder. İmzalanmış eksiksiz bir gönderim için [İlk İşlem](/getting-started/first-transaction#register-pqc-key) sayfasına bakın.
+`--pqc-key`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtarı adlandırır ve CLI bunu bir sahiplik kanıtı eklemek için kullanır. Bu komut her iki ağda da çalışır (v3.2.3'ten itibaren). Test ağı, kanıt olmadan yapılan ilk kaydı reddeder (`pqc` kodu 231, ücret alınmaz); bu yüzden kanıt taşıyamayan eski `tx pqc register-key` komutu orada ilk kaydı yapamaz. Zaten kayıtlı bir anahtarı olan hesabın yapacağı bir şey yoktur. Zincir ayrıca zayıf, dejenere veya daha önce kullanılmış anahtarları reddeder. PQC anahtar dosyasını anımsatıcı ifadeniz kadar dikkatle yedekleyin. (Bir anahtar, anımsatıcı ifadeden `qorechaind tx pqc recover-key` ile yeniden türetilebilir ve `tx pqc rotate-key` ile değiştirilebilir.) QoreX ve QoreChain SDK anahtarı sizin yerinize kaydeder. İmzalanmış eksiksiz bir gönderim için [İlk İşlem](/getting-started/first-transaction#register-pqc-key) sayfasına bakın.
 
 ### SDK ile Hibrit İmzalama
 

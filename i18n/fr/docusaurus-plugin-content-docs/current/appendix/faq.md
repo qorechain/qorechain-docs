@@ -11,7 +11,7 @@ Questions générales sur QoreChain, répondues à partir de la documentation. C
 
 ### Le mainnet est-il en ligne ?
 
-Oui. Le mainnet de QoreChain (chaîne `qorechain-vladi`, EVM chain ID 9801) est en ligne depuis le 7 juin 2026 et exécute la version v3.2.9 (appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition de gouvernance 18 ; la v3.2.8 avait été appliquée à la hauteur 4 273 000 le 18 novembre 2026 par la proposition 17) ; le testnet, `qorechain-diana`, exécute la v3.2.10 depuis le 24 novembre 2026, après la v3.2.9 du 20 novembre (v3.2.10 à la hauteur 10 654 800 ; v3.2.9 à la hauteur 10 424 000). Voir [Réseaux](/appendix/networks) et [Se connecter au mainnet](/getting-started/connecting-to-mainnet).
+Oui. Le mainnet de QoreChain (chaîne `qorechain-vladi`, EVM chain ID 9801) est en ligne (premier lancement public le 7 juin 2026 ; la chaîne a ensuite été redémarrée et le bloc 1 de la chaîne actuelle est daté du 29 juin 2026). Il exécute la version v3.2.10 (appliquée à la hauteur 4 653 500 le 9 décembre 2026 par la proposition de gouvernance accélérée 21 ; la v3.2.9 avait été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18). Le testnet, `qorechain-diana`, exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11 529 500 ; la v3.2.10 à partir du 24 novembre à la hauteur 10 654 800). Voir [Réseaux](/appendix/networks) et [Se connecter au mainnet](/getting-started/connecting-to-mainnet).
 
 ### Quels sont les chain IDs et les EVM chain IDs ?
 
@@ -19,7 +19,7 @@ Le mainnet est la chaîne Cosmos `qorechain-vladi` avec l'EVM chain ID **9801** 
 
 ### Comment les frais de transaction sont-ils distribués ?
 
-Les frais collectés sont répartis à hauteur de **37 % aux validateurs, 30 % brûlés, 20 % à la trésorerie communautaire, 10 % aux stakers et 3 % aux nœuds légers**. Cette répartition s'applique à tout ce qui se trouve dans le collecteur de frais, y compris l'émission d'époque. Voir [Tokenomics](/architecture/tokenomics#fee-distribution).
+Sur le mainnet, les frais collectés sont répartis à hauteur de **37 % aux validateurs, 30 % brûlés, 20 % à la trésorerie communautaire, 10 % aux stakers et 3 % aux nœuds légers**. Cette répartition s'applique à tout ce qui se trouve dans le collecteur de frais, y compris l'émission d'époque. Le testnet utilise actuellement d'autres parts (40 validateurs, 10 burn, 20 trésorerie, 12 stakers, 3 nœuds légers, 15 développeurs, lues le 11 décembre 2026). Voir [Tokenomics](/architecture/tokenomics#fee-distribution).
 
 ### Qu'est-ce que PRISM ?
 
@@ -27,7 +27,7 @@ PRISM est la couche d'optimisation par apprentissage par renforcement intégrée
 
 ### Le bridge inter-chaînes est-il en ligne ?
 
-Non. Le module de bridge est déployé, mais les 37 configurations de chaînes sont toutes en attente, aucun validateur de bridge n'est enregistré et aucun canal IBC n'existe sur le mainnet (le testnet dispose d'un unique canal de transfert ICS-20 vers une chaîne de test, ouvert pour tester l'IBC, et d'aucun vers les contreparties prévues). Il est conçu autour de 37 configurations de chaînes et jusqu'à 8 contreparties IBC ; considérez ces objectifs comme une intention de conception. Voir [Architecture du bridge](/architecture/bridge-architecture).
+Non. Le module de bridge est déployé, mais les 37 configurations de chaînes sont toutes en attente et aucune opération de bridge n'a été créée. Le mainnet n'a aucun validateur de bridge ni aucun canal IBC. Le testnet a trois validateurs de bridge enregistrés à des fins de test et dix canaux de transfert ICS-20 ouverts vers des réseaux de test publics (vérifié le 11 décembre 2026). Le bridge est conçu autour de 37 configurations de chaînes et jusqu'à 8 contreparties IBC ; considérez ces objectifs comme une intention de conception. Voir [Architecture du bridge](/architecture/bridge-architecture).
 
 ### Comment connecter un portefeuille ?
 
@@ -43,11 +43,13 @@ Des jetons de test réservés au testnet (FestUSD, FestETH et FestBTC, avec 6, 1
 
 ### Comment exécuter un nœud, un validateur ou un nœud léger ?
 
-Pour un nœud complet, voir [Exécuter un nœud](/developer-guide/running-a-node). Pour un validateur, voir [Exécuter un validateur](/developer-guide/running-a-validator). Pour un nœud léger, voir [Nœud léger](/light-node/overview) ; l'enregistrement au programme de récompenses des nœuds légers est ouvert et soumis à licence, et le 27 octobre 2026 un nœud léger était enregistré sur chaque réseau ([statut](/light-node/overview#reward-program-status)).
+Pour un nœud complet, voir [Exécuter un nœud](/developer-guide/running-a-node). Pour un validateur, voir [Exécuter un validateur](/developer-guide/running-a-validator). Pour un nœud léger, voir [Nœud léger](/light-node/overview) ; l'enregistrement au programme de récompenses des nœuds légers est ouvert et soumis à licence, et le 11 décembre 2026 quatre nœuds légers étaient enregistrés sur chaque réseau, dont trois actifs sur le mainnet ([statut](/light-node/overview#reward-program-status)).
 
 ### Quel schéma de signature QoreChain utilise-t-il ?
 
 QoreChain utilise un schéma hybride post-quantique combinant le **secp256k1 (ECDSA)** classique avec le **ML-DSA-87 (Dilithium-5)** post-quantique. Ce schéma hybride est requis par défaut sur le chemin de transaction Cosmos, le mode d'application étant contrôlé par la gouvernance. Sur la lane EVM, la signature reste secp256k1, et un compte doit en outre détenir une clé ML-DSA enregistrée et une fenêtre d'autorisation ouverte (depuis v3.2.0). Un compte n'est protégé de façon post-quantique qu'après avoir enregistré sa clé ML-DSA-87 ; cette première inscription est signée avec la seule clé classique (l'amorçage documenté), enregistrez-la donc avant que le compte ne détienne des fonds significatifs. Voir [Sécurité post-quantique](/architecture/post-quantum-security).
+
+La signature des blocs est distincte. Les validateurs du mainnet signent les blocs avec Ed25519 uniquement. Sur le testnet, à partir du bloc 11 572 700 (9 décembre 2026), chaque validateur doit aussi signer avec ML-DSA-65 en plus d'Ed25519.
 
 ### Pourquoi ma transaction EVM est-elle refusée avec « no open EVM authorisation window » ?
 
@@ -55,11 +57,11 @@ Depuis la v3.2.0, la lane EVM n'admet une transaction que si elle provient d'un 
 
 ### Combien de validateurs le mainnet compte-t-il ?
 
-Huit validateurs bonded le 27 octobre 2026, avec environ 60,3 millions de QOR bonded (l'ensemble actif peut en contenir jusqu'à 100). Le testnet en compte quatre. Consultez l'ensemble en direct à `GET /cosmos/staking/v1beta1/validators` sur `https://api.qore.host`.
+Huit validateurs bonded le 11 décembre 2026, avec environ 68,3 millions de QOR bonded (l'ensemble actif peut en contenir jusqu'à 100). Le testnet en compte quatre. Consultez l'ensemble en direct à `GET /cosmos/staking/v1beta1/validators` sur `https://api.qore.host`.
 
 ### Quel temps de bloc dois-je attendre ?
 
-Environ 3,1 secondes sur le mainnet et environ 1,3 seconde sur le testnet (moyennes mesurées, 27 octobre 2026). Le temps de bloc est défini par la configuration des nœuds des validateurs.
+Environ 4,8 secondes sur le mainnet et environ 1,5 seconde sur le testnet (moyennes mesurées, 11 décembre 2026). Le temps de bloc est défini par la configuration des nœuds des validateurs.
 
 ### xQORE est-il disponible ?
 

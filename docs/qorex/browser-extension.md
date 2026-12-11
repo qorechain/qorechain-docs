@@ -67,7 +67,7 @@ Extension 0.4.x adds [auto-lock](#unlock), a [review before every transfer](#sen
 
 Since 0.2.6 the extension also gained: [several wallets with one password](#wallets), an [Ethereum-style account you add by hand](#coin60), [Claim & restake](#stake), an **Unstaking in progress** list, [adding a token by contract](#custom-tokens), [Receive on any network](#receive), [Connected sites with Revoke](#connected-sites), the [EVM access window](#evm-window), [`signAndBroadcast` for dApps](#sign-and-broadcast), and approval screens that show every message, fee and expiry.
 
-**The permission surface has not changed since 0.1.3.** See [What permissions QoreX asks for](#permissions).
+**Since 0.4.5 the Chrome and Firefox builds also declare `nativeMessaging`.** See [What permissions QoreX asks for](#permissions).
 
 :::note
 On Safari, approvals open in a browser tab rather than a popup window. The extension is packaged with Apple's Safari web-extension wrapper from the same codebase. The Developer mode **AI agents** tool is not available in Safari.

@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore`, QoreChain'i terminalden okur. Kod yazmadan bir işlemi aramak, kuantum sonrası imzasının doğrulanıp doğrulanmadığını denetlemek, bir hesabı veya doğrulayıcı kümesini okumak, bir işlemi simüle etmek ya da imzasız bir transfer hazırlamak isteyen geliştiriciler, operatörler ve betikler içindir. Her komut, [QoreChain MCP sunucusunun](/developer-tools/mcp) bir aracını çalıştırır ve `--json`, aracın döndürdüğü JSON'un aynısını yazdırır; böylece bir betik ve bir yapay zeka ajanı aynı veriyi görür.
 
-Hiçbir şey asla imzalanmaz veya yayınlanmaz ve CLI anahtar tutmaz. Sürüm **0.1.0**, 27 Ekim 2026'da yayınlandı, Apache-2.0, Node.js 20 veya üzeri.
+Hiçbir şey asla imzalanmaz veya yayınlanmaz ve CLI anahtar tutmaz. Sürüm **0.1.1**, 15 Kasım 2026'da yayınlandı (0.1.0 27 Ekim 2026'da), Apache-2.0, Node.js 20 veya üzeri.
 
 ## Yenilikler {#innovations}
 
@@ -149,7 +149,7 @@ Genel seçenekler: `--network testnet|mainnet` (varsayılan `testnet`), `--json`
 
 | Kayıt defteri | Paket | Sürüm | Kurulum | Notlar |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 veya üzeri |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 veya üzeri |
 
 Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), `packages/cli` klasörü (genel, Apache-2.0, 27 Ekim 2026'da kontrol edildi). CLI'ın Python veya Rust derlemesi yoktur; sunucunun kendisi ayrıca PyPI'da [`qorechain-mcp`](/developer-tools/mcp#where-published) olarak bulunur.
 
@@ -162,7 +162,7 @@ Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorech
 - **Çıktı sınırları.** Blok başına en fazla 100 işlem karması, işlem başına 50 mesaj, hesap başına 100 bakiye, çağrı başına 200 doğrulayıcı. Her isteğin varsayılan 10 saniyelik bir zaman aşımı, 4 MiB'lık bir yanıt sınırı vardır ve yeniden deneme yoktur.
 - **Gizli bilgiler reddedilir.** Kurtarma ifadesine veya çıplak bir özel anahtara benzeyen girdi `INVALID_INPUT` ile reddedilir. Birini komut satırına koymayın: kabuk geçmişi onu saklar.
 - **EVM kuantum sonrası precompile'ları** `0x...0A01` ve `0x...0A02` yalnızca testnet'te etkindir.
-- **İlk sürüm.** 0.1.0: komut adları ve seçenekler sonraki sürümlerde değişebilir. Betikler için `--json` ve çıkış kodlarını kullanın ve sürümü sabitleyin.
+- **Erken sürümler.** 0.1.x: komut adları ve seçenekler sonraki sürümlerde değişebilir. Betikler için `--json` ve çıkış kodlarını kullanın ve sürümü sabitleyin.
 
 ## İlgili sayfalar {#related}
 

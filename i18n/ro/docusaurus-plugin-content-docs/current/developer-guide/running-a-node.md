@@ -26,8 +26,8 @@ Binarul curent, genesis-ul, peers, seeds și un punct de încredere pentru state
 Câmpurile manifestului includ `binary` (url + sha256), `genesis` (url + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (un punct de încredere actualizat orar) și `minCompatible`. Pașii de instalare și conectare de mai jos preiau acest manifest și folosesc valorile lui curente.
 :::
 
-:::caution Folosiți versiunea indicată de manifest: v3.2.9 pe mainnet, v3.2.10 pe testnet
-Un nod care se sincronizează de la genesis sau reface starea dintr-un instantaneu trece prin mai multe upgrade-uri de guvernanță (consultați [Upgrade-uri](#upgrades) mai jos), așa că instalați întotdeauna binarul indicat de manifest: acesta conține toate handler-ele de upgrade. Pe **mainnet**, `version` și `minCompatible` din manifest sunt ambele `3.2.9` (v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, propunerea de guvernanță 18), deci un nod care se alătură acum are nevoie de v3.2.9: un binar mai vechi se oprește la o înălțime de upgrade pe care nu o cunoaște. Versiunea este pachetul `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` (111.751.202 de octeți, SHA-256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`, citit din manifest pe 29 noiembrie 2026; manifestul live este sursa de adevăr). Pachetul conține `qorechaind` și un folder `lib/` cu biblioteci partajate; copiați întregul folder. Nodurile noi ar trebui să se alăture prin state sync (vezi [Bootstrap rapid](#fast-bootstrap)). Un nod rămas pe v3.2.8 s-a oprit la înălțimea 4.420.000 cu `UPGRADE "v3.2.9" NEEDED`: instalați pachetul și reporniți, iar starea sa este păstrată. Pe **testnet**, `version` și `minCompatible` din manifest sunt ambele `3.2.10` (aplicată la înălțimea 10.654.800 pe 24 noiembrie 2026 prin propunerea accelerată 43 a testnet-ului), deci un nod care se alătură testnet-ului are nevoie de v3.2.10. Versiunea este pachetul `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 de octeți, SHA-256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`, citit pe 29 noiembrie 2026). Un nod de testnet rămas pe v3.2.9 se oprește la înălțimea 10.654.800 cu `UPGRADE "v3.2.10" NEEDED`: înlocuiți `qorechaind`, copiați întregul folder `lib/` din pachet și porniți-l din nou. [Setările de nod v3.2.8](#v328-node) se aplică versiunilor ulterioare pe ambele rețele. Nu rulați un binar de testnet împotriva mainnet-ului sau invers: fiecare director conține propria versiune (consultați [Upgrade-uri](#upgrades)). Verificați `version` din manifest în raport cu `minCompatible` înainte de a avea încredere în `binary.url`.
+:::caution Folosiți versiunea indicată de manifest: v3.2.10 pe mainnet, v3.3.0 pe testnet
+Un nod care se sincronizează de la genesis sau reface starea dintr-un instantaneu trece prin mai multe upgrade-uri de guvernanță (consultați [Upgrade-uri](#upgrades) mai jos), așa că instalați întotdeauna binarul indicat de manifest: acesta conține toate handler-ele de upgrade. Pe **mainnet**, `version` din manifest este `3.2.10`, iar `minCompatible` este `3.2.9` (v3.2.10 a fost aplicată la înălțimea 4.653.500 pe 9 decembrie 2026, propunerea de guvernanță expedited 21), deci un nod care se alătură acum are nevoie de v3.2.10: un binar mai vechi se oprește la o înălțime de upgrade pe care nu o cunoaște. Versiunea este pachetul `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111.889.348 de octeți, SHA-256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`, citit din manifest pe 11 decembrie 2026; manifestul live este sursa de adevăr). Pachetul conține `qorechaind` și un folder `lib/` cu biblioteci partajate; copiați întregul folder. Nodurile noi ar trebui să se alăture prin state sync (vezi [Bootstrap rapid](#fast-bootstrap)). Un nod rămas pe v3.2.9 s-a oprit la înălțimea 4.653.500 cu `UPGRADE "v3.2.10" NEEDED`: înlocuiți `qorechaind` și întregul folder `lib/` și reporniți, iar starea sa este păstrată. Pentru a verifica o copie pregătită înainte de a o înlocui, rulați `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` ca utilizator al nodului. Pe **testnet**, `version` și `minCompatible` din manifest sunt ambele `3.3.0` (aplicată la înălțimea 11.529.500 pe 8 decembrie 2026 prin propunerea expedited de testnet 73), deci un nod care se alătură testnet-ului are nevoie de v3.3.0. Versiunea este pachetul `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 de octeți, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, citit pe 11 decembrie 2026). Un nod de testnet rămas pe v3.2.10 se oprește la înălțimea 11.529.500 cu `UPGRADE "v3.3.0" NEEDED`: înlocuiți `qorechaind`, copiați întregul folder `lib/` din pachet și porniți-l din nou. [Setările de nod v3.2.8](#v328-node) se aplică versiunilor ulterioare pe ambele rețele. Nu rulați un binar de testnet împotriva mainnet-ului sau invers: fiecare director conține propria versiune (consultați [Upgrade-uri](#upgrades)). Verificați `version` din manifest în raport cu `minCompatible` înainte de a avea încredere în `binary.url`.
 
 Un binar compilat din sursa publică (build-ul comunitar) refuză să pornească pe oricare dintre rețelele publice (v3.2.3 și mai nou): nu poate verifica semnăturile post-cuantice și nu poate reda fidel blocurile rețelelor. Folosiți doar arhiva de release.
 
@@ -46,14 +46,16 @@ Două setări contează începând cu v3.2.1: mențineți ceasul sistemului sinc
 | Scop principal         | Servește RPC/REST/gRPC/EVM (și SVM) pentru integrări | Securizează rețeaua (se aplică recompense de staking) |
 | Expunere publică       | Endpoint-urile RPC/EVM sunt de obicei expuse    | Validatorul este ascuns în spatele nodurilor sentry |
 
+Validatorii de pe mainnet semnează doar cu Ed25519. Pe testnet, începând cu blocul 11.572.700 (9 decembrie 2026), un validator trebuie să semneze și cu ML-DSA-65, alături de Ed25519.
+
 ---
 
 ## Rețele țintă
 
 | Rețea    | Chain ID            | Chain ID EVM          | Note                          |
 | -------- | ------------------- | ---------------------- | ------------------------------ |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principală — live din 7 iun 2026; versiunea de nod v3.2.9 (din 26 nov 2026) |
-| Testnet  | `qorechain-diana`   | `9800`                 | Testați integrările aici mai întâi; versiunea de nod v3.2.10 (din 24 nov 2026) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principală; lansată prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026; versiunea de nod v3.2.10 (din 9 dec 2026) |
+| Testnet  | `qorechain-diana`   | `9800`                 | Testați integrările aici mai întâi; versiunea de nod v3.3.0 (din 8 dec 2026) |
 
 Înlocuiți `--chain-id`-ul corespunzător pentru rețeaua țintă pe parcursul acestui ghid. Exemplele folosesc implicit mainnet.
 
@@ -75,7 +77,7 @@ Un SSD NVMe este puternic recomandat: starea lanțului și magaziile EVM/SVM sun
 
 ### Docker Compose
 
-O implementare doar-nod cu Docker Compose. Nu există o imagine `qorechaind` publicată public de descărcat (nu este publicat nimic sub organizația Docker Hub a proiectului). `Dockerfile`-ul din repository-ul public construiește binarul **community** (fără bibliotecă post-cuantică, keepers de tip stub): este potrivit pentru dezvoltare locală, dar nu poate urmări mainnet-ul sau testnet-ul, iar începând cu v3.2.3 refuză să pornească pe ele. Pentru un nod de rețea, construiți-vă propria imagine din **arhiva de release** indicată în `latest.json`, etichetați-o cu versiunea de release (**v3.2.9** pe mainnet și **v3.2.10** pe testnet; exemplul de mai jos este pentru mainnet), apoi montați un volum persistent pentru datele lanțului:
+O implementare doar-nod cu Docker Compose. Nu există o imagine `qorechaind` publicată public de descărcat (nu este publicat nimic sub organizația Docker Hub a proiectului). `Dockerfile`-ul din repository-ul public construiește binarul **community** (fără bibliotecă post-cuantică, keepers de tip stub): este potrivit pentru dezvoltare locală, dar nu poate urmări mainnet-ul sau testnet-ul, iar începând cu v3.2.3 refuză să pornească pe ele. Pentru un nod de rețea, construiți-vă propria imagine din **arhiva de release** indicată în `latest.json`, etichetați-o cu versiunea de release (**v3.2.10** pe mainnet și **v3.3.0** pe testnet; exemplul de mai jos este pentru mainnet), apoi montați un volum persistent pentru datele lanțului:
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -92,7 +94,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.9 release/
+docker build -t qorechain-node:v3.2.10 release/
 ```
 
 Arhiva conține `qorechaind` și un director `lib/` cu bibliotecile sale partajate (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` și, începând cu v3.2.8, `libwasmvmqore_v1.x86_64.so`). Copiați întregul director `lib/`, nu fișiere individuale; imaginea de mai sus este doar `linux/amd64`, ca și arhiva de release.
@@ -101,7 +103,7 @@ Arhiva conține `qorechaind` și un director `lib/` cu bibliotecile sale partaja
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.9
+    image: qorechain-node:v3.2.10
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -120,6 +122,8 @@ services:
 volumes:
   qorechain-data:
 ```
+
+RPC-ul SVM ascultă implicit pe `127.0.0.1:8899`, așa că portul publicat nu răspunde până când setați `address = "0.0.0.0:8899"` sub `[svm-rpc]` în `app.toml`. Setați celelalte adrese de ascultare ca în [Expunerea endpoint-urilor](#exposing-endpoints-for-integration).
 
 Inițializați directorul de date o singură dată (de exemplu `docker compose run --rm qorechain-node init my-node --chain-id qorechain-vladi --home /root/.qorechaind`; genesis-ul și configurarea peer-ilor sunt acoperite mai jos), apoi porniți:
 
@@ -248,6 +252,20 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync verifică prin încrucișare punctul de încredere față de **două** servere RPC. Câmpul `stateSync.rpcServers` al manifestului listează `https://rpc.qore.host` de două ori pe mainnet (și `https://rpc-testnet.qore.host` de două ori pe testnet): două intrări identice satisfac numărul cerut, dar anulează verificarea încrucișată. Adăugați un al doilea RPC pe care îl rulați sau în care aveți încredere independent și comparați hash-ul de încredere cu o a doua sursă, de exemplu `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, care trebuie să fie egal cu `$TRUST_HASH`.
 :::
 
+**Doar testnet: setați și `trust_pq_hash`.** Testnet-ul cere semnături post-cuantice ale validatorilor de la blocul 11.572.700, iar un nod nou de testnet care se alătură prin state sync refuză să pornească fără `trust_pq_hash` în `[statesync]`. Manifestul nu conține această valoare, iar scriptul public de alăturare nu o setează, așa că adăugați-o manual. Înălțimea de încredere trebuie să fie 11.572.700 sau mai mare. Luați ultimii 32 de octeți din `keys.binding` la înălțimea voastră de încredere și scrieți-i ca 64 de caractere hexazecimale:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<64 HEX CHARACTERS>"
+```
+
+Adăugați linia în secțiunea voastră `[statesync]` existentă. Aceasta a fost citită de la endpoint-ul live la 11 decembrie 2026 (`keys.binding` are 64 de octeți în base64); pentru această pagină nu a fost pornit niciun nod cu această valoare. Mainnet-ul nu are nevoie de `trust_pq_hash`.
+
 Ca alternativă/rezervă, puteți deriva singuri o înălțime și un hash de încredere din RPC-ul public:
 
 ```bash
@@ -291,14 +309,15 @@ Schimbările de consens sosesc ca **upgrade-uri de guvernanță coordonate**: o 
 | v3.2.7 | înălțimea 4.164.600 (12 nov 2026, propunerea de guvernanță 16) | înălțimea 9.594.600 (6 nov 2026, propunerea de guvernanță 33) |
 | v3.2.8 | înălțimea 4.273.000 (18 nov 2026, propunerea de guvernanță 17) | înălțimea 9.929.500 (12 nov 2026, propunerea de guvernanță 36) |
 | v3.2.9 | înălțimea 4.420.000 (26 nov 2026, propunerea de guvernanță 18) | înălțimea 10.424.000 (20 nov 2026, propunerea de guvernanță 39) |
-| v3.2.10 | neaplicată | înălțimea 10.654.800 (24 nov 2026, propunerea de guvernanță accelerată 43) |
+| v3.2.10 | înălțimea 4.653.500 (9 dec 2026, propunerea de guvernanță expedited 21) | înălțimea 10.654.800 (24 nov 2026, propunerea de guvernanță expedited 43) |
+| v3.3.0 | neaplicată | înălțimea 11.529.500 (8 dec 2026, propunerea de guvernanță expedited 73) |
 
 **Ce a făcut un operator de nod pentru v3.2.4 (înălțimea mainnet 3.742.566).** Propunerea de guvernanță 13 a numit planul `v3.2.4` la înălțimea 3.742.566 (aplicat pe 23 octombrie 2026): nodurile au rămas pe v3.2.3 până la acea înălțime, s-au oprit acolo și au repornit pe v3.2.4. Pentru următorul upgrade coordonat pașii sunt aceiași:
 
 1. Urmăriți manifestul (`https://download.qore.host/mainnet/latest.json`): până când indică noua versiune nu aveți nimic de instalat, iar un binar din directorul de testnet nu este versiunea de mainnet.
 2. Când manifestul indică versiunea, descărcați arhiva de la `binary.url`, verificați `sha256` (textul propunerii publică și el sha256-ul binarului) și pregătiți-o **înainte** de acea înălțime. Verificați planul în așteptare cu `GET /cosmos/upgrade/v1beta1/current_plan` (`name` și `height`) și înălțimea curentă cu `GET /status` pe RPC.
 3. La înălțimea planului, un nod aflat încă pe binarul vechi **se oprește** (acesta este comportamentul intenționat al modulului de upgrade, nu o defecțiune); un nod care rulează deja noul binar aplică handler-ul de upgrade și continuă. Dacă al dumneavoastră s-a oprit primul, înlocuiți binarul și reporniți. După upgrade, `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` returnează înălțimea în loc de `0` (3742566 pe mainnet, 8337253 pe testnet).
-4. Un nod care se alătură acum mainnet-ului instalează versiunea pe care o indică manifestul (v3.2.9 la 29 noiembrie 2026; verificați `version` în raport cu `minCompatible`).
+4. Un nod care se alătură acum mainnet-ului instalează versiunea pe care o indică manifestul (v3.2.10 la 11 decembrie 2026; verificați `version` în raport cu `minCompatible`).
 
 Semnarea tranzacțiilor, adresele, zecimalele, memo-urile și taxele nu sunt schimbate de v3.2.4.
 
@@ -311,6 +330,8 @@ Semnarea tranzacțiilor, adresele, zecimalele, memo-urile și taxele nu sunt sch
 **v3.2.8 pe mainnet (înălțimea 4.273.000, 18 noiembrie 2026, propunerea de guvernanță 17).** Au fost aplicați aceiași pași: manifestul indica `3.2.8` ca `version` (cu `minCompatible` `3.2.7`), iar un nod rămas pe v3.2.7 s-a oprit la înălțimea planului cu `UPGRADE "v3.2.8" NEEDED`; instalați pachetul v3.2.8, inclusiv întregul folder `lib/`, și reporniți (vedeți [Runtime-ul de contracte în v3.2.8](#v328-node) și [lista de verificare pentru operatorii de noduri v3.2.8](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` returnează `{"height":"4273000"}` pe mainnet (citit la 19 noiembrie 2026). Lane-ul SVM rămâne oprit pe mainnet, iar circuit breaker-ul încă pune în pauză acolo apelul cross-VM și încărcarea și instanțierea CosmWasm.
 
 **v3.2.9 pe mainnet (înălțimea 4.420.000, 26 noiembrie 2026, propunerea de guvernanță 18).** Au fost aplicați aceiași pași: manifestul indică `3.2.9` atât ca `version`, cât și ca `minCompatible`, iar un nod rămas pe v3.2.8 s-a oprit la înălțimea planului; instalați pachetul v3.2.9, inclusiv întregul folder `lib/`, și reporniți. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.9` returnează `{"height":"4420000"}` pe mainnet. Lane-ul SVM rămâne oprit pe mainnet, iar circuit breaker-ul încă pune în pauză acolo apelul cross-VM și încărcarea și instanțierea CosmWasm (verificat la 29 noiembrie 2026).
+
+**v3.2.10 pe mainnet (înălțimea 4.653.500, 9 decembrie 2026, propunerea de guvernanță expedited 21).** Manifestul numește `3.2.10` ca `version` (cu `minCompatible` `3.2.9`), iar un nod aflat încă pe v3.2.9 s-a oprit la înălțimea planului cu `UPGRADE "v3.2.10" NEEDED`. Înlocuiți `qorechaind` și întregul folder `lib/` și reporniți; starea nodului este păstrată. Verificați mai întâi o copie pregătită cu `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs`. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.10` returnează `{"height":"4653500"}` pe mainnet.
 
 Citiți înregistrarea live cu `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` (`0` = neaplicat) și orice plan în așteptare cu `GET /cosmos/upgrade/v1beta1/current_plan`. v3.2.2 a ridicat versiunile dependențelor motorului de consens, Cosmos SDK (v0.53.8) și IBC, iar verificările mai stricte ale tranzacțiilor din SDK fac ca această versiune să înlocuiască binarul anterior la înălțimea de upgrade, nu nod cu nod. Semnarea tranzacțiilor, adresele, zecimalele, memo-urile și taxele nu s-au schimbat în v3.2.2 sau v3.2.3.
 
@@ -344,7 +365,7 @@ Un nod pe release-ul v3.2.8 sau ulterior (deci orice nod de pe oricare rețea as
 
 ### Limitele nodului (`app.toml`) {#node-limits}
 
-Începând cu versiunea de nod v3.2.1, `init` scrie o secțiune `[qorechain]` cu trei limite locale ale nodului. Acestea schimbă doar ce păstrează acest nod în memorie și ce include în blocurile pe care le propune, niciodată ce trebuie să conțină un bloc pentru a fi valid:
+Începând cu versiunea de nod v3.2.1, `init` scrie o secțiune `[qorechain]` cu limite locale ale nodului. Acestea schimbă doar ce păstrează acest nod în memorie și ce include în blocurile pe care le propune, niciodată ce trebuie să conțină un bloc pentru a fi valid:
 
 ```toml
 [qorechain]
@@ -357,6 +378,9 @@ prepare-proposal-budget = "1s"
 
 # Stop after this many candidates in a row that do not fit in the remaining block space (0 disables the cap).
 prepare-proposal-max-skips = 64
+
+# Longest a transaction simulation may run on this node ("0s" disables the limit).
+simulate-timeout = "5s"
 ```
 
 `init` scrie de asemenea chain id-ul EVM al rețelei în setarea `evm-chain-id` din secțiunea `[evm]` a fișierului `app.toml` (`9801` pentru `--chain-id qorechain-vladi`, `9800` pentru `qorechain-diana`). Un nod al cărui `app.toml` conține o altă valoare pornește totuși, dar înregistrează o eroare la pornire, iar propriul său JSON-RPC (`eth_chainId`, semnarea față de acel nod) răspunde cu un chain id greșit până când corectați fișierul; consensul nu este afectat. Binarele mai vechi scriau valoarea de testnet (`9800`) indiferent de `--chain-id`, așa că un nod de mainnet inițializat cu mult timp în urmă ar trebui să-și verifice această setare. Nu setați `QORE_EVM_CHAIN_ID` la o valoare diferită de cea a rețelei: un astfel de nod refuză să pornească.
@@ -459,7 +483,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Bune practici operaționale
 
-1. **Fixați versiunea de lanț.** Rulați versiunea recomandată de manifest (**v3.2.9** pe mainnet și **v3.2.10** pe testnet la 29 noiembrie 2026), urmăriți versiunile oficiale pentru upgrade-uri coordonate și mențineți ceasul sistemului sincronizat prin NTP.
+1. **Fixați versiunea de lanț.** Rulați versiunea recomandată de manifest (**v3.2.10** pe mainnet și **v3.3.0** pe testnet la 11 decembrie 2026), urmăriți versiunile oficiale pentru upgrade-uri coordonate și mențineți ceasul sistemului sincronizat prin NTP.
 
 2. **Rulați noduri redundante.** Operați cel puțin două noduri în spatele unui load balancer, astfel încât o singură repornire sau resincronizare să nu întrerupă traficul de integrare.
 
@@ -492,7 +516,7 @@ qorechaind rollback --home <HOME>
 systemctl restart <unit>
 ```
 
-Comanda este `qorechaind rollback` (o subcomandă de nivel superior) — nu există o subcomandă `comet rollback` și nici un flag `--hard` pentru ea.
+Comanda este `qorechaind rollback` (o subcomandă de nivel superior); nu există o subcomandă `comet rollback`. `--hard` elimină și ultimul bloc din block store; nu îl adăugați decât dacă aveți nevoie de asta.
 
 ### Restaurarea din instantaneu intră în buclă de eșec (crash-loop) din cauza lipsei `priv_validator_state.json`
 

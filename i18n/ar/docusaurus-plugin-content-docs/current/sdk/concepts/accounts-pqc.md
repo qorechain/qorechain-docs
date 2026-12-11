@@ -212,9 +212,10 @@ await classical.signAndBroadcast(transport, {
     buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
-      // Optional since v3.2.3 (SDK 0.9.0+): the new key signs a proof that its owner
-      // holds the secret. Leave it out on a network that has not applied v3.2.3,
-      // because an older node refuses the whole transaction when the field is set.
+      // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
+      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
         account: account.cosmos,
@@ -309,7 +310,7 @@ const ok = pqcVerify(keypair.publicKey, message, signature);
 الجزء ما بعد الكمومي كامتداد `PQCHybridSignature` على المعاملة.
 
 :::caution التوقيع الهجين مطلوب على مسار Native
-اعتبارًا من إصدار السلسلة **v3.2.0** (تعمل الشبكة الرئيسية بالإصدار v3.2.9 وشبكة الاختبار بالإصدار v3.2.10)،
+اعتبارًا من إصدار السلسلة **v3.2.0** (تعمل الشبكة الرئيسية بالإصدار v3.2.10 وشبكة الاختبار بالإصدار v3.3.0)،
 الإعداد الافتراضي للشبكة هو
 `hybrid_signature_mode = required` مع `allow_classical_fallback = false`.
 التوقيع الهجين عبر `buildHybridTx` / `signAndBroadcastHybrid` (مرِّر `rest`)،
@@ -409,14 +410,18 @@ const result = await signAndBroadcastHybrid({
 الهجين لحساب لا يملك مفتاحًا بعد). وتقوم بذلك الدالتان
 `ensurePqcRegistered` / `buildRegisterPqcKeyMsg` في SDK، أو الأمر
 `qorechaind tx pqc
-register-key`، أو محفظة QoreChain. أما `includePqcPublicKey: true` فتضمّن
+register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
+(حيث `<name>` هو المفتاح المحلي الناتج من `gen-key` أو `recover-key`؛ ويعمل الأمر
+منذ v3.2.3)، أو محفظة QoreChain. والأمر الأقدم `tx pqc register-key` قديم
+ولا يستطيع حمل إثبات حيازة، لذا ترفض شبكة الاختبار التسجيل الأول به. أما `includePqcPublicKey: true` فتضمّن
 المفتاح في الامتداد فقط؛ وهي **لا** تسجّله، والسلسلة لا تسجّل مفتاحًا عند أول
 استخدام. منذ الإصدار v3.2.3 ترفض السلسلة المفاتيح الضعيفة والمنحلّة والمُعاد
-استخدامها، وتقبل إثبات حيازة (proof of possession) اختياريًا (راجع
+استخدامها، وتقبل إثبات حيازة (proof of possession)، وهو اختياري على الشبكة الرئيسية وتشترطه
+شبكة الاختبار للتسجيل الأول (الرمز 231 في `pqc`، دون خصم رسوم؛ راجع
 [قواعد سلامة المفاتيح](/architecture/post-quantum-security#key-integrity))؛
 وفي SDK 0.9.0 تُرفق `ensurePqcRegistered` الإثبات تلقائيًا متى طبّقت الشبكة v3.2.3، وتُصدَّر
 `signProofOfPossession` / `verifyProofOfPossession` لعمليات التسجيل المبنية يدويًا؛ أما أدوات
-البناء في 0.8.x فتسجّل دون إثبات، وهذا مسموح.
+البناء في 0.8.x فتسجّل دون إثبات، وهذا تسمح به الشبكة الرئيسية وترفضه شبكة الاختبار في التسجيل الأول.
 
 ### أي صيغة لبايتات التوقيع؟ {#sign-bytes-versions}
 
@@ -431,9 +436,10 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `B0` هو جسم المعاملة دون امتداد PQC، و`A` هي بايتات `AuthInfo`.
 تتحقق كل من `qorechain-vladi` و`qorechain-diana` من الصيغة **v2**. سُجّل التبديل
 تحت اسم الترقية `v3.2.0` على الشبكة الرئيسية وتحت `v3.1.98` (ثم
-`v3.2.0`) على الشبكة التجريبية، لذا يجب على العميل أن يستعلم
-`GET /cosmos/upgrade/v1beta1/applied_plan/{name}` عن **كلا** الاسمين وأن يستخدم v2 إذا
-كان ارتفاع أي منهما أكبر من الصفر. تفعل حزمة SDK ذلك نيابةً عنك: يقبل كل
+`v3.2.0`) على الشبكة التجريبية. يقرأ العميل أولًا ميزة البروتوكول `pqc-sign-bytes-v2`
+على المسار `GET /qorechain/pqc/v1/protocol_features`. وفقط عندما تتعذر قراءة ذلك المسار
+يستعلم `GET /cosmos/upgrade/v1beta1/applied_plan/{name}` عن **كلا** الاسمين ويستخدم v2 إذا
+كان ارتفاع أي منهما أكبر من الصفر (يعمل SDK 0.13.0 وما بعده بهذه الطريقة). تفعل حزمة SDK ذلك نيابةً عنك: يقبل كل
 مُنشئ هجين المعامل
 `signBytesVersion` (القيمة الافتراضية `"auto"`، أو `"v1"` / `"v2"`)، وتتطلب
 `"auto"` عنوان REST الخاص بالشبكة (`rest`) على هاتين السلسلتين: فهي ترمي خطأ

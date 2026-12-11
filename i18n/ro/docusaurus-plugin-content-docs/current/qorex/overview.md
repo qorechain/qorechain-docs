@@ -40,7 +40,7 @@ QoreX este non-custodial: QoreChain Association nu poate recupera, reseta sau re
 - **Banii mei (aplicație).** Obiective de economisire, un calendar al banilor, mementouri de plată pe care le confirmi tu, cheltuieli împărțite, un rezumat lunar, portofele urmărite și alerte, toate păstrate pe telefon. Vezi [Banii mei](/qorex/my-money).
 - **Mod dezvoltator.** Un comutator (dezactivat implicit) care adaugă 17 unelte: inspectoare, un simulator de tranzacții, verificarea contractelor și a implementărilor, profiluri de rollup, semnare offline și multisig și un loc în care agenții AI pot propune tranzacții pe care le aprobi tu. Nimic din el nu schimbă vreo regulă de semnare. Vezi [Modul dezvoltator](/qorex/developer-mode).
 - **Funcții de rețea doar pe testnet.** Trimiterea pe alt lanț prin IBC, un ecran QoreChain Bridge și Solana pe QoreChain există doar pe testnet. Vezi [Funcții de testnet](/qorex/testnet-features).
-- **Amprentă mică.** Extensia cere browserului o singură permisiune API, `storage`, și nu include niciun cod de analiză sau de urmărire. Notificările push comunică serverului doar adresele tale publice, iar notificarea spune doar „QOR received".
+- **Amprentă mică.** Extensia cere `storage`, plus (în Chrome și Firefox) `nativeMessaging` pentru instrumentul opțional pentru agenți AI, și nu include niciun cod de analiză sau de urmărire. Notificările push comunică serverului doar adresele tale publice, iar notificarea spune doar „QOR received".
 
 ## Cum se folosește {#how-to-use}
 
@@ -255,7 +255,7 @@ Noutăți principale față de 1.0.9 / 0.2.6:
 - Ecrane de aprobare care arată fiecare mesaj, comisionul, limitele de cheltuire și expirarea, și refuză ceea ce QoreX nu poate afișa; **`signAndBroadcast`** pentru dApp-uri; **Site-uri conectate** cu Revocare (extensia); **fereastra de acces EVM** - vezi [Securitate și recuperare](/qorex/security-and-recovery) și [Extensia de browser](/qorex/browser-extension).
 - Remedieri: un cont alimentat putea dispărea momentan din „Conturile tale" (1.0.9); butonul hardware Înapoi de pe Android revine acum cu un ecran (1.1.1); fraza de recuperare este ascunsă serviciilor care nu sunt de accesibilitate pe Android 14 și versiunile ulterioare (1.1.6).
 
-QoreX funcționează pe mainnet `qorechain-vladi` (activ din 7 iunie 2026), care rulează chain **v3.2.9** din 26 noiembrie 2026 (v3.2.8 din 18 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Formatul de semnare, adresele, zecimalele și memo-urile nu s-au schimbat în actualizările până la v3.2.8. QoreX 1.2.4 / 0.4.3 a adăugat gestionarea regulilor v3.2.8 (domeniul ferestrei EVM, limitele de gaz și prețul gazului din rețea), așa că ține QoreX actualizat.
+QoreX funcționează pe mainnet `qorechain-vladi` (lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026), care rulează chain **v3.2.10** din 9 decembrie 2026 (v3.2.9 din 26 noiembrie 2026, v3.2.8 din 18 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.5 din 29 octombrie 2026, v3.2.4 din 23 octombrie 2026). Formatul de semnare, adresele, zecimalele și memo-urile nu s-au schimbat în actualizările până la v3.2.8. QoreX 1.2.4 / 0.4.3 a adăugat gestionarea regulilor v3.2.8 (domeniul ferestrei EVM, limitele de gaz și prețul gazului din rețea), așa că ține QoreX actualizat.
 
 ## Pentru dezvoltatori {#developers}
 

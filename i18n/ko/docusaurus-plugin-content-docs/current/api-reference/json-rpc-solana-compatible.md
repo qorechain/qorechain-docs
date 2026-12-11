@@ -49,7 +49,7 @@ JSON-RPC 서버는 **`qorechaind start`에 의해 시작**되며 **기본적으�
 | `getTokenAccountsByOwner`           | `owner`, 필터          | 소유자의 토큰 계정을 반환                                      |
 | `getTokenAccountsByDelegate`        | `delegate`, 필터       | 위임자의 토큰 계정을 반환                                      |
 
-이 표와 아래의 확인 결과는 릴리스 v3.2.9 이전의 것입니다. 테스트넷의 트랜잭션 메서드는 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참조하십시오. 해당 확인에서 `getEpochInfo` 같이 이 목록에 없는 메서드는 `-32601 method not found`를 반환했습니다(`https://svm.qore.host`와 `https://svm-testnet.qore.host`에서 2026년 10월 23일에 확인했고, `getEpochInfo`는 2026년 11월 7일 테스트넷에서 다시 확인). **테스트넷, v3.2.7:** `getGenesisHash`가 응답하며(2026년 11월 7일에 `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj`를 반환), `getVersion`은 `qorechain-chain-id`, `qorechain-cluster`(Wallet Standard 체인 id로, `solana:` 뒤에 제네시스 해시의 첫 32자가 붙음), `qorechain-genesis-hash`도 함께 보고합니다. 같은 식별 정보가 REST의 `GET /qorechain/svm/v1/cluster_info`로도 제공됩니다([REST / gRPC 엔드포인트](/api-reference/rest-grpc-endpoints#svm-cluster-info) 참조). 메인넷(v3.2.6)에서는 `getGenesisHash`가 여전히 `-32601`로 응답하고 `getVersion`에는 `solana-core`와 `feature-set`만 있습니다(2026년 11월 7일 확인). 메인넷에서는 SVM 레인이 계속 꺼져 있습니다. 그곳에서 이 식별 정보는 지갑이 클러스터를 인식하게 해줄 뿐 트랜잭션을 활성화하지는 않습니다. v3.2.2부터 RPC 및 gRPC 쿼리의 base58 주소는 정규 형식이어야 하며 길이가 제한됩니다. 형식이 잘못된 주소는 거부됩니다. `getTransaction`은 허용되지만 현재 `result` 필드가 없는 엔벨로프로 응답하므로 의존하지 마십시오. `getSlot`이 보고하는 슬롯은 체인의 블록 높이를 따라갑니다.
+위 표가 전체 목록은 아닙니다. v3.2.9부터 서버는 `getEpochInfo`, `getTransaction`, `getSignatureStatuses`, `getBlock`, `getSupply`, `simulateTransaction`, `sendTransaction`을 포함한 더 넓은 Solana 메서드 집합과 WebSocket 구독을 구현합니다. 테스트넷에서 트랜잭션을 전송하는 방법은 [테스트넷의 SVM](/developer-guide/svm-testnet-v329)을 참조하십시오. 메인넷에서는 레인이 닫혀 있으며 공개 엔드포인트는 읽기 전용입니다. `getGenesisHash`와 `getVersion`은 두 네트워크 모두에서 클러스터 식별 정보를 반환합니다. `getVersion`은 `qorechain-chain-id`, `qorechain-cluster`(Wallet Standard 체인 id로, `solana:` 뒤에 제네시스 해시의 첫 32자가 붙음), `qorechain-genesis-hash`도 함께 보고합니다. 같은 식별 정보가 REST의 `GET /qorechain/svm/v1/cluster_info`로도 제공됩니다([REST / gRPC 엔드포인트](/api-reference/rest-grpc-endpoints#svm-cluster-info) 참조). 메인넷에서 이 식별 정보는 지갑이 클러스터를 인식하게 해줄 뿐 트랜잭션을 활성화하지는 않습니다. v3.2.2부터 RPC 및 gRPC 쿼리의 base58 주소는 정규 형식이어야 하며 길이가 제한됩니다. 형식이 잘못된 주소는 거부됩니다. `getSlot`이 보고하는 슬롯은 체인의 블록 높이를 따라갑니다.
 
 ---
 
@@ -166,7 +166,10 @@ curl -X POST http://localhost:8899 \
   "id": 3,
   "result": {
     "solana-core": "1.18.0-qorechain",
-    "feature-set": 0
+    "feature-set": 4067254875,
+    "qorechain-chain-id": "qorechain-vladi",
+    "qorechain-cluster": "solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi",
+    "qorechain-genesis-hash": "4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er"
   }
 }
 ```

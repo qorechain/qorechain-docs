@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Mimari Genel Bakış
 
-QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. Ana ağ (`qorechain-vladi`, EVM chain ID **9801**), **v3.2.9** sürümü üzerinde (4.420.000 yüksekliğinde, 26 Kasım 2026'da uygulandı; v3.2.8, 18 Kasım'da 4.273.000 yüksekliğinde uygulanmıştı) 7 Haziran 2026'dan beri yayında; paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 üzerinde, ana ağın bir sürüm önünde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
+QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. İlk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu 29 Haziran 2026) ana ağ (`qorechain-vladi`, EVM chain ID **9801**) **v3.2.10** sürümünü çalıştırır (4,653,500 yüksekliğinde, 9 Aralık 2026'da uygulandı); paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 8 Aralık 2026'dan beri v3.3.0 üzerinde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
 
 Aşağıdaki işlem yaşam döngüsü, gönderilen bir işlemin düğüm boyunca nasıl aktığını özetler — AnteHandler dekoratör zincirinden (güvenlik ve ücret kontrolleri) VM yürütmesine ve zincir üzerinde nihai uzlaşıya kadar:
 
@@ -47,7 +47,7 @@ flowchart LR
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
 │  │  ┌──────┐   ┌───────┐   ┌───────────┐                    │           │
 │  │  │x/burn│   │x/xqore│   │x/inflation│                    │           │
-│  │  │12 src│   │lock/  │   │capped     │                    │           │
+│  │  │14 src│   │lock/  │   │capped     │                    │           │
 │  │  │37/30/│   │unlock │   │emission   │                    │           │
 │  │  │20/10/│   │PvP    │   │emission   │                    │           │
 │  │  │3     │   │       │   │590M cap   │                    │           │
@@ -60,8 +60,8 @@ flowchart LR
 │  │  │37 QCB    │  │BTC re-   │  │ account   │  │abstract. │ │           │
 │  │  │configs   │  │staking   │  │session key│  │multi-tok │ │           │
 │  │  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────┘ │           │
-│  │  QCB Bridge     Babylon IBC   ERC-4337-like   ibc/USDC    │           │
-│  │  PQC-signed     BTC finality  social recov.   ibc/ATOM    │           │
+│  │  QCB Bridge     Babylon IBC   ERC-4337-like   QOR only    │           │
+│  │  PQC-signed     BTC finality  social recov.   accepted    │           │
 │  │  36 ext chains  checkpoint    spending rules  fee convert  │           │
 │  │  ┌──────────┐                                              │           │
 │  │  │x/fair    │  Lane config (not enforced): PQC|MEV|AI|... │           │
@@ -162,13 +162,13 @@ QoreChain, işleve göre gruplandırılmış olarak **48 genesis modülü kayded
 
 **Sanal Makineler**
 
-* `x/vm` — VM yönlendirme ve yaşam döngüsü yönetimi
+* `x/vm` — EVM modülü (EVM çerçevesinden)
 * `x/svm` — SVM çalışma zamanı: BPF dağıtımı/yürütmesi, kira toplama, Solana uyumlu RPC
 * `x/crossvm` — Köprü precompile'ı (EVM'den) ve `MsgCrossVMCall` üzerinden VM'ler arası iletişim; her yön mevcut değildir ve bugün ana ağda hiçbir VM'ler arası çağrı yapılamaz (bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what))
 
 **Tokenomik ve Likidite**
 
-* `x/burn` — 12 yakım kaynağı (v3.2.4'ten itibaren 13), EndBlocker ücret dağıtımı (37/30/20/10/3 bölüşümü)
+* `x/burn` — 14 yakım kaynağı, EndBlocker ücret dağıtımı (37/30/20/10/3 bölüşümü)
 * `x/xqore` — Yönetişimle güçlendirilmiş stake tasarımı: kilitle/aç, kademeli çıkış cezaları, PvP yeniden tabanlama (rebase) (yalnızca muhasebe; kilitleme ve açma işlemleri canlı ağlara henüz bağlanmamıştır)
 * `x/inflation` — Sınırlı emisyon: sabit bir katı kümülatif üst sınıra (590,000,000 QOR) ulaşılana kadar her dönemde (epoch) basılan sabit bir miktar
 * `x/amm` — Zincir üzeri likidite / otomatik piyasa yapıcı
@@ -183,8 +183,13 @@ QoreChain, işleve göre gruplandırılmış olarak **48 genesis modülü kayded
 
 * `x/abstractaccount` — Akıllı hesaplar: çoklu imza (multisig), sosyal kurtarma, oturum anahtarları, harcama kuralları (ana ağda kapalı, `enabled = false`; test ağında etkin)
 * `x/fairblock` — MEV koruması: eşikli IBE şifreli mempool çerçevesi (her iki ağda da devre dışı)
-* `x/gasabstraction` — Çoklu token gaz ödemesi tasarımı: ibc/USDC, ibc/ATOM ücret dönüşümü (henüz kabul edilen bir IBC ücret tokenı yok, bu yüzden ücretler QOR ile ödenir)
+* `x/gasabstraction` — Çoklu token gaz ödemesi tasarımı (kabul edilen token listesi yalnızca `uqor` içerir, bu yüzden ücretler QOR ile ödenir)
 * `x/license` — Zincir lisanslama
+
+**Hafif Düğümler ve Staking**
+
+* `x/lightnode`: hafif düğüm kaydı, kalp atışları ve %3 ödül payı
+* `x/stakingtier`: isteğe bağlı süre kilitli staking (daha sonraki bir yükseltmeyle, v3.2.4 ile eklendi; genesis modüllerinden biri değildir)
 
 **Rollup'lar**
 
@@ -196,7 +201,7 @@ Her işlem, yürütmeden önce bir dekoratör zincirinden geçer; herhangi bir d
 
 **Cosmos şeridi (lane)** (sırayla): `RejectMessages` (bu şeritte `MsgEthereumTx` yok) → `AuthzLimiter` (authz içinde EVM veya vesting oluşturma mesajı yok, v3.2.3'ten itibaren de kuantum sonrası anahtar yönetimi mesajı yok) → `SetUpContext` → mempool ve multisig derinliği korumaları → QoreChain Native simülasyon gazı, işlem sayacı, gaz kaydı ve sözleşme dekoratörleri → `CircuitBreaker` → uzantı seçeneği kontrolü → `ValidateBasic` → `TxTimeout` → `Memo` → doğrulayıcı lisans geçidi (`MsgCreateValidator`) → `PQCVerify` → `PQCHybridVerify` → `PQCReplayGuard` → `AIAnomaly` (gönderen başına hız sınırını içerir) → `FairBlock` → `SVMComputeBudget` → `SVMDeductFee` → `MinGasPrice` → `ConsumeTxSize` → `GasAbstraction` → `DeductFee` → `SetPubKey` → `ValidateSigCount` → `SigGasConsume` → `SigVerify` → `IncrementSequence` → yakım işlem sayacı → IBC gereksiz aktarım kontrolü → talep edilen gaz takibi.
 
-**EVM şeridi (lane)** (Ethereum uzantı seçeneğini taşıyan işlemler): `CircuitBreaker` → EVM mono dekoratörü (imza, nonce, ücret ve bakiye kontrolleri) → `EVMWindowDecorator` (kayıtlı kuantum sonrası anahtar ve canlı bir yetkilendirme penceresi; bkz. [EVM yetkilendirme penceresi](/getting-started/first-transaction#evm-window)).
+**EVM şeridi (lane)** (Ethereum uzantı seçeneğini taşıyan işlemler): `CircuitBreaker` → tekrar (replay) koruması → EVM mono dekoratörü (imza, nonce, ücret ve bakiye kontrolleri) → `EVMWindowDecorator` (kayıtlı kuantum sonrası anahtar ve canlı bir yetkilendirme penceresi; bkz. [EVM yetkilendirme penceresi](/getting-started/first-transaction#evm-window)) → AI anomali ve hız sınırı → yakım işlem sayacı.
 
 Cosmos şeridindeki anahtar dekoratörler:
 

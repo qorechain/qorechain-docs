@@ -66,7 +66,7 @@ Hacer ambas cosas es la opción más segura: la frase te protege si cambias de d
 
 La pantalla de Seguridad muestra el estado en cadena en vivo de tu clave ML-DSA-87: **"Se registra con tu primera transferencia"** → **"Registrada en cadena ✓"**. El algoritmo es **ML-DSA-87** (determinista, híbrido con secp256k1).
 
-Los sitios web no pueden pedirle a QoreX que registre, migre o rote tu clave ML-DSA-87. El registro se hace por sí solo con tu primera transferencia y no requiere nada de ti - desde v3.2.3 la cadena también acepta una *prueba de posesión* opcional junto con el registro, que QoreX gestiona de forma invisible en las compilaciones actuales de las tiendas. También puedes [rotar la clave](#pqc-rotation) tú mismo, o [reparar](#pqc-repair) un registro que ya no puede firmar. Consulta [Rotación de clave](/developer-guide/post-quantum-signing#key-rotation) para ver el mecanismo subyacente.
+Los sitios web no pueden pedirle a QoreX que registre, migre o rote tu clave ML-DSA-87. El registro se hace por sí solo con tu primera transferencia y no requiere nada de ti - desde v3.2.3 la cadena también acepta una *prueba de posesión* junto con el registro (opcional en la mainnet; la testnet rechaza un primer registro sin ella), que QoreX gestiona de forma invisible en las compilaciones actuales de las tiendas. También puedes [rotar la clave](#pqc-rotation) tú mismo, o [reparar](#pqc-repair) un registro que ya no puede firmar. Consulta [Rotación de clave](/developer-guide/post-quantum-signing#key-rotation) para ver el mecanismo subyacente.
 
 ### Reparar una clave que ya no puede firmar {#pqc-repair}
 
@@ -171,11 +171,11 @@ Después eliges:
 
 | Campo | Significado | Límite |
 |---|---|---|
-| **Duración (bloques, máx. 17280)** | cuánto tiempo permanece abierta la ventana | hasta 17,280 bloques (unas 15 horas en mainnet) |
+| **Duración (bloques, máx. 17280)** | cuánto tiempo permanece abierta la ventana | hasta 17,280 bloques (unas 23 horas en mainnet con el tiempo de bloque actual) |
 | **Cuántas transacciones (máx. 1000)** | cuántas transacciones EVM admite | hasta 1,000 |
 | **Límite de gasto, QOR** | los QOR máximos que deja salir | cuenta **todos los QOR que salen de esta cuenta, más cada comisión máxima**; los tokens no cuentan |
 
-En esta pantalla no puedes nombrar contratos concretos; las ventanas limitadas a contratos específicos las abre QoreX para una sola transacción (más abajo). Los valores por defecto son 300 bloques (unos 16 minutos en mainnet), 5 transacciones y 1 QOR. Abrirla cuesta una comisión de red normal y se firma con la firma híbrida habitual (secp256k1 y ML-DSA-87), y una ventana nueva **sustituye** a cualquier ventana que ya esté abierta. Abrirla también avanza el nonce de tu cuenta, así que abre la ventana **primero** y luego envía desde MetaMask - una transacción preparada antes será rechazada con "nonce too low". **Cerrar la ventana** solo se ofrece mientras hay una ventana activa.
+En esta pantalla no puedes nombrar contratos concretos; las ventanas limitadas a contratos específicos las abre QoreX para una sola transacción (más abajo). Los valores por defecto son 300 bloques (unos 24 minutos en mainnet con el tiempo de bloque actual), 5 transacciones y 1 QOR. Abrirla cuesta una comisión de red normal y se firma con la firma híbrida habitual (secp256k1 y ML-DSA-87), y una ventana nueva **sustituye** a cualquier ventana que ya esté abierta. Abrirla también avanza el nonce de tu cuenta, así que abre la ventana **primero** y luego envía desde MetaMask - una transacción preparada antes será rechazada con "nonce too low". **Cerrar la ventana** solo se ofrece mientras hay una ventana activa.
 
 **Una ventana abierta dice exactamente qué admite:** *Admite: solo transferencias de QOR*, *Admite: cualquier contrato (los tokens no cuentan para el límite)* o *Admits: only \{targets\}* (admite solo esos destinos). En el último caso, QoreX añade que **un contrato incluido en la lista todavía puede actuar por la cuenta**, incluido mover tokens que tenga o que se le hayan aprobado, y que el límite de QOR no cubre eso.
 

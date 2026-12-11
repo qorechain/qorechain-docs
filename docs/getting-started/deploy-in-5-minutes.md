@@ -55,7 +55,7 @@ If this account has no post-quantum key yet, QoreX registers it for you at this 
 
 The spending cap counts the value of each transaction **plus its maximum fee** (gas limit times the fee cap), not only what it transfers. A contract deploy moves no QOR but still counts its maximum fee: a 3,000,000 gas deploy sent by Hardhat counts about 0.64 QOR.
 
-For a deploy session the defaults are too small. A reasonable choice is 3,000 blocks (about an hour on the testnet), 20 transactions and a cap of 10 QOR. Keep them as small as your session allows, and close the window when you are done.
+For a deploy session the defaults are too small. A reasonable choice is 3,000 blocks (about 75 minutes on the testnet), 20 transactions and a cap of 10 QOR. Keep them as small as your session allows, and close the window when you are done.
 
 :::caution Open the window first
 Opening a window advances the account nonce. Open it **before** you deploy: a transaction signed earlier is refused with "nonce too low".

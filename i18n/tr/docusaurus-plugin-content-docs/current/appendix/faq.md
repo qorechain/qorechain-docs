@@ -11,7 +11,7 @@ QoreChain hakkında dokümantasyondan yanıtlanan genel sorular. Her yanıt, ayr
 
 ### Ana ağ canlı mı?
 
-Evet. QoreChain ana ağı (zincir `qorechain-vladi`, EVM zincir kimliği 9801) 7 Haziran 2026'dan beri canlıdır ve v3.2.9 sürümünü çalıştırır (26 Kasım 2026'da 4.420.000 numaralı yükseklikte yönetişim önerisi 18 ile uygulandı; v3.2.8, 18 Kasım 2026'da 4.273.000 numaralı yükseklikte öneri 17 ile uygulanmıştı); test ağı `qorechain-diana` 24 Kasım 2026'dan beri v3.2.10 çalıştırır, 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (v3.2.10 10.654.800 numaralı yükseklikte; v3.2.9 10.424.000 numaralı yükseklikte). Bkz. [Ağlar](/appendix/networks) ve [Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet).
+Evet. QoreChain ana ağı (zincir `qorechain-vladi`, EVM zincir kimliği 9801) canlıdır (ilk olarak 7 Haziran 2026'da herkese açık olarak başlatıldı; zincir daha sonra yeniden başlatıldı ve mevcut zincirin 1. bloğu 29 Haziran 2026 tarihlidir). v3.2.10 sürümünü çalıştırır (9 Aralık 2026'da 4.653.500 numaralı yükseklikte 21 numaralı hızlandırılmış yönetişim önerisiyle uygulandı; v3.2.9, 26 Kasım 2026'da 4.420.000 numaralı yükseklikte öneri 18 ile uygulanmıştı). Test ağı `qorechain-diana` 8 Aralık 2026'dan beri (11.529.500 numaralı yükseklik) v3.3.0 çalıştırır; 24 Kasım'dan itibaren 10.654.800 numaralı yükseklikte v3.2.10 çalışıyordu. Bkz. [Ağlar](/appendix/networks) ve [Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet).
 
 ### Zincir kimlikleri ve EVM zincir kimlikleri nelerdir?
 
@@ -19,7 +19,7 @@ Ana ağ, EVM zincir kimliği **9801** (hex `0x2649`) olan Cosmos zinciri `qorech
 
 ### İşlem ücretleri nasıl dağıtılır?
 
-Toplanan ücretler **%37 doğrulayıcılara, %30 yakmaya, %20 topluluk hazinesine, %10 stake edenlere ve %3 hafif düğümlere** bölünür. Bölüşüm, dönem (epoch) emisyonu dahil ücret toplayıcısındaki her şeye uygulanır. Bkz. [Tokenomics](/architecture/tokenomics#fee-distribution).
+Ana ağda toplanan ücretler **%37 doğrulayıcılara, %30 yakmaya, %20 topluluk hazinesine, %10 stake edenlere ve %3 hafif düğümlere** bölünür. Bölüşüm, dönem (epoch) emisyonu dahil ücret toplayıcısındaki her şeye uygulanır. Test ağı şu anda farklı paylar kullanır (40 doğrulayıcılar, 10 yakım, 20 hazine, 12 stake edenler, 3 hafif düğümler, 15 geliştiriciler, 11 Aralık 2026'da okundu). Bkz. [Tokenomics](/architecture/tokenomics#fee-distribution).
 
 ### PRISM nedir?
 
@@ -27,7 +27,7 @@ PRISM, QoreChain Konsensüs Motoruna gömülü pekiştirmeli öğrenme optimizas
 
 ### Çapraz zincir köprüsü canlı mı?
 
-Hayır. Köprü modülü dağıtılmıştır, ancak 37 zincir yapılandırmasının tümü beklemededir, hiçbir köprü doğrulayıcısı kayıtlı değildir ve ana ağda IBC kanalı yoktur (test ağında, IBC testi için açılmış, bir test zincirine giden tek bir ICS-20 transfer kanalı vardır; planlanan karşı taraflara giden kanal yoktur). 37 zincir yapılandırması ve en fazla 8 IBC karşı tarafı etrafında tasarlanmıştır; hedefleri tasarım niyeti olarak ele alın. Bkz. [Köprü Mimarisi](/architecture/bridge-architecture).
+Hayır. Köprü modülü dağıtılmıştır, ancak 37 zincir yapılandırmasının tümü beklemededir ve hiçbir köprü işlemi oluşturulmamıştır. Ana ağda köprü doğrulayıcısı ve IBC kanalı yoktur. Test ağında test amacıyla kaydedilmiş üç köprü doğrulayıcısı ve genel test ağlarına giden on açık ICS-20 transfer kanalı vardır (11 Aralık 2026'da kontrol edildi). Köprü, 37 zincir yapılandırması ve en fazla 8 IBC karşı tarafı etrafında tasarlanmıştır; hedefleri tasarım niyeti olarak ele alın. Bkz. [Köprü Mimarisi](/architecture/bridge-architecture).
 
 ### Bir cüzdanı nasıl bağlarım?
 
@@ -43,11 +43,13 @@ Yalnızca test ağında bulunan test tokenları (6, 18 ve 8 ondalıklı FestUSD,
 
 ### Bir düğümü, doğrulayıcıyı veya hafif düğümü nasıl çalıştırırım?
 
-Tam düğüm için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node). Doğrulayıcı için bkz. [Bir Doğrulayıcı Çalıştırma](/developer-guide/running-a-validator). Hafif düğüm için bkz. [Hafif Düğüm](/light-node/overview); hafif düğüm ödül programına kayıt açıktır ve lisansa bağlıdır, ayrıca 27 Ekim 2026'da her ağda birer hafif düğüm kayıtlıydı ([durum](/light-node/overview#reward-program-status)).
+Tam düğüm için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node). Doğrulayıcı için bkz. [Bir Doğrulayıcı Çalıştırma](/developer-guide/running-a-validator). Hafif düğüm için bkz. [Hafif Düğüm](/light-node/overview); hafif düğüm ödül programına kayıt açıktır ve lisansa bağlıdır, ayrıca 11 Aralık 2026'da her ağda dört hafif düğüm kayıtlıydı; ana ağda bunların üçü etkindi ([durum](/light-node/overview#reward-program-status)).
 
 ### QoreChain hangi imza şemasını kullanır?
 
 QoreChain, klasik **secp256k1 (ECDSA)** ile kuantum sonrası **ML-DSA-87 (Dilithium-5)**'i birleştiren bir kuantum sonrası hibrit şema kullanır. Bu hibrit şema, Cosmos işlem yolunda varsayılan olarak zorunludur ve uygulama modu yönetişim tarafından kontrol edilir. EVM hattında imza secp256k1 olarak kalır ve bir hesabın ayrıca kayıtlı bir ML-DSA anahtarına ve açık bir yetkilendirme penceresine sahip olması gerekir (v3.2.0'dan beri). Bir hesap, ancak ML-DSA-87 anahtarını kaydettikten sonra kuantum sonrası korunur; bu ilk kayıt yalnızca klasik anahtarla imzalanır (belgelenmiş önyükleme), bu yüzden hesap önemli miktarda fon tutmadan önce kaydedin. Bkz. [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security).
+
+Blok imzalama ayrıdır. Ana ağ doğrulayıcıları blokları yalnızca Ed25519 ile imzalar. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren her doğrulayıcı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır.
 
 ### EVM işlemim neden "no open EVM authorisation window" ile reddediliyor?
 
@@ -55,11 +57,11 @@ v3.2.0'dan itibaren EVM hattı, bir işlemi yalnızca kayıtlı bir kuantum sonr
 
 ### Ana ağda kaç doğrulayıcı var?
 
-27 Ekim 2026'da sekiz bağlı (bonded) doğrulayıcı vardı ve yaklaşık 60,3 milyon QOR bağlanmıştı (aktif küme en fazla 100 doğrulayıcı alabilir). Test ağında dört tane var. Canlı kümeyi `https://api.qore.host` üzerinde `GET /cosmos/staking/v1beta1/validators` adresinden okuyun.
+11 Aralık 2026'da sekiz bağlı (bonded) doğrulayıcı vardı ve yaklaşık 68,3 milyon QOR bağlanmıştı (aktif küme en fazla 100 doğrulayıcı alabilir). Test ağında dört tane var. Canlı kümeyi `https://api.qore.host` üzerinde `GET /cosmos/staking/v1beta1/validators` adresinden okuyun.
 
 ### Ne kadar blok süresi beklemeliyim?
 
-Ana ağda yaklaşık 3,1 saniye, test ağında yaklaşık 1,3 saniye (ölçülmüş ortalamalar, 27 Ekim 2026). Blok süresi, doğrulayıcıların node yapılandırması tarafından belirlenir.
+Ana ağda yaklaşık 4,8 saniye, test ağında yaklaşık 1,5 saniye (ölçülmüş ortalamalar, 11 Aralık 2026). Blok süresi, doğrulayıcıların node yapılandırması tarafından belirlenir.
 
 ### xQORE kullanılabilir mi?
 

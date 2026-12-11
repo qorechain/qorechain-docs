@@ -9,8 +9,8 @@ sidebar_position: 10
 
 Il modulo `x/fairblock` è il progetto di QoreChain per difendersi dagli attacchi MEV (Maximal Extractable Value) utilizzando la crittografia a soglia basata sull'identità. Combinato con un sistema di prioritizzazione delle transazioni a 5 corsie, è pensato per costituire un'architettura anti-MEV che protegge gli utenti da front-running, attacchi sandwich e altre forme di estrazione di valore basate sul mempool.
 
-:::note Stato attuale (impostazioni verificate il 20 ottobre 2026 sulla v3.2.4; la mainnet esegue la v3.2.9 dal 26 novembre 2026 e la testnet esegue la v3.2.10 dal 24 novembre 2026, dopo la v3.2.9 dal 20 novembre)
-FairBlock è **disabilitato sia sulla mainnet sia sulla testnet** (`enabled = false`), e le definizioni delle 5 corsie sono solo configurazione: le corsie di spazio nel blocco non sono applicate dal mempool né dal gestore delle proposte in produzione. Il nodo non serve alcun servizio di transazioni o di query FairBlock, e nessuna release fino alla v3.2.8 cambia nulla di tutto ciò sulla mainnet (anche le route REST di FairBlock rispondono "non implementato" sulla testnet, verificato il 27 ottobre 2026). Questa pagina descrive il progetto previsto.
+:::note Stato attuale (impostazioni verificate il 20 ottobre 2026 sulla v3.2.4; la mainnet esegue la v3.2.10 dal 9 dicembre 2026 e la testnet esegue la v3.3.0 dall'8 dicembre 2026)
+FairBlock è **disabilitato sia sulla mainnet sia sulla testnet** (`enabled = false`), e le definizioni delle 5 corsie sono solo configurazione: le corsie di spazio nel blocco non sono applicate dal mempool né dal gestore delle proposte in produzione. Non esiste alcuna transazione FairBlock; l'unica query è la route di configurazione (`GET /qorechain/fairblock/v1/config`, `enabled: false` su entrambe le reti, verificato l'11 dicembre 2026). Questa pagina descrive il progetto previsto.
 
 Ciò che le reti attive fanno invece per gli swap AMM è descritto in [AMM e liquidità on-chain](/architecture/amm#swap-rules): un tetto all'impatto sul prezzo e un controllo del prezzo all'apertura del blocco per gli swap che non impostano alcun limite di slippage. Sono regole di protocollo sullo swap, non crittografia delle transazioni.
 :::
@@ -30,10 +30,10 @@ Questi attacchi estraggono valore dagli utenti comuni e minano l'equità nella D
 QoreChain affronta il MEV attraverso la **crittografia a soglia basata sull'identità (tIBE)**, uno schema crittografico in cui:
 
 1. **Crittografia**: Gli utenti crittografano le proprie transazioni prima della trasmissione. Le transazioni crittografate sono **opache** — proponenti, validatori e osservatori del mempool non possono leggerne il contenuto.
-2. **Inclusione**: I proponenti includono le transazioni crittografate nei blocchi senza conoscerne il contenuto. Poiché i dati sono illeggibili, l'asimmetria informativa viene eliminata.
+2. **Inclusione**: I proponenti includono le transazioni crittografate nei blocchi senza conoscerne il contenuto. In questa fase i dati sono per loro illeggibili.
 3. **Decrittografia**: Dopo che una transazione è stata committata in un blocco, un numero soglia di validatori contribuisce con quote di decrittografia. Una volta raggiunta la soglia, la transazione viene decrittografata ed eseguita.
 
-Questo approccio garantisce che nessuna singola parte possa decrittografare una transazione prima che sia stata committata in modo irreversibile, eliminando il vettore di attacco MEV alla radice.
+Questo approccio mira a limitare il front-running nascondendo il contenuto delle transazioni fino all'inclusione.
 
 ### Struttura della transazione crittografata
 
@@ -63,7 +63,7 @@ Su entrambe le reti in produzione (mainnet e testnet), il modulo FairBlock è un
 
 * L'ante handler `FairBlockDecorator` è collegato alla pipeline di elaborazione delle transazioni ma **lascia passare** tutte le transazioni senza modifiche.
 * Quando `enabled` è `false` (il valore predefinito), il decorator delega immediatamente al gestore successivo nella catena.
-* L'attivazione completa di tIBE è prevista per una release futura, in attesa di una cerimonia di chiavi dei validatori per stabilire i parametri di crittografia a soglia.
+* L'attivazione completa di tIBE non è implementata; richiederebbe una cerimonia di chiavi dei validatori per stabilire i parametri di crittografia a soglia.
 
 ### Configurazione di FairBlock
 
@@ -107,7 +107,7 @@ Transazioni con gas astratto e sponsorizzate. Questa corsia abilita esperienze u
 
 ### Stato dell'implementazione
 
-La configurazione delle corsie è **solo dati** sulle reti in produzione. Le definizioni delle corsie (priorità, allocazione di spazio nel blocco) vengono registrate all'inizializzazione dell'applicazione, ma il riordinamento effettivo del mempool tramite `PrepareProposal` e `ProcessProposal` è una milestone futura. Attualmente, tutte le transazioni vengono elaborate in ordine standard indipendentemente dall'assegnazione della corsia.
+La configurazione delle corsie è **solo dati** sulle reti in produzione. Le definizioni delle corsie (priorità, allocazione di spazio nel blocco) vengono registrate all'inizializzazione dell'applicazione, ma il riordinamento del mempool tramite `PrepareProposal` e `ProcessProposal` non è implementato. Attualmente, tutte le transazioni vengono elaborate in ordine standard indipendentemente dall'assegnazione della corsia.
 
 ## Effetto anti-MEV combinato (progetto)
 
@@ -115,4 +115,4 @@ La configurazione delle corsie è **solo dati** sulle reti in produzione. Le def
 2. **Livello 2: Prioritizzazione (corsie)** — Le transazioni crittografate della corsia MEV ottengono il 20% di spazio nel blocco riservato. La priorità 90 garantisce l'inclusione anche durante la congestione.
 3. **Livello 3: Decrittografia a soglia** — Solo dopo il commit del blocco i validatori rivelano le quote di decrittografia. Il requisito della soglia impedisce a qualsiasi singolo validatore la decrittografia anticipata.
 
-Risultato previsto: una volta attivato FairBlock, l'asimmetria informativa viene eliminata in ogni fase del ciclo di vita della transazione, dalla trasmissione all'esecuzione. Il requisito della soglia distribuisce la fiducia sull'intero insieme dei validatori, cosa che non fanno né la decrittografia con ritardo temporale né gli schemi di commit-reveal a singola parte.
+Risultato previsto, se FairBlock viene attivato: il front-running è limitato perché il contenuto delle transazioni resta nascosto fino all'inclusione. Il requisito della soglia distribuisce la fiducia sull'intero insieme dei validatori, cosa che non fanno né la decrittografia con ritardo temporale né gli schemi di commit-reveal a singola parte.

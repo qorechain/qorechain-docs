@@ -66,7 +66,7 @@ Cel mai sigur este să faci ambele - fraza te acoperă dacă schimbi dispozitivu
 
 Ecranul Security afișează starea live, on-chain, a cheii tale ML-DSA-87: **„Se înregistrează la primul transfer"** → **„Înregistrată on-chain ✓"**. Algoritmul este **ML-DSA-87** (determinist, hibrid cu secp256k1).
 
-Site-urile web nu pot cere QoreX să îți înregistreze, să îți migreze sau să îți rotească cheia ML-DSA-87. Înregistrarea se face de la sine la primul tău transfer și nu necesită nimic din partea ta - începând cu v3.2.3, lanțul acceptă și o *dovadă de posesie* opțională la înregistrare, pe care QoreX o gestionează invizibil în versiunile curente din magazine. Poți, de asemenea, să [rotești cheia](#pqc-rotation) chiar tu sau să [repari](#pqc-repair) o înregistrare care nu mai poate semna. Vezi [Rotația cheii](/developer-guide/post-quantum-signing#key-rotation) pentru mecanismul care stă la bază.
+Site-urile web nu pot cere QoreX să îți înregistreze, să îți migreze sau să îți rotească cheia ML-DSA-87. Înregistrarea se face de la sine la primul tău transfer și nu necesită nimic din partea ta - începând cu v3.2.3, lanțul acceptă și o *dovadă de posesie* la înregistrare (opțională pe mainnet; testnet-ul refuză o primă înregistrare fără ea), pe care QoreX o gestionează invizibil în versiunile curente din magazine. Poți, de asemenea, să [rotești cheia](#pqc-rotation) chiar tu sau să [repari](#pqc-repair) o înregistrare care nu mai poate semna. Vezi [Rotația cheii](/developer-guide/post-quantum-signing#key-rotation) pentru mecanismul care stă la bază.
 
 ### Repară o cheie care nu mai poate semna {#pqc-repair}
 
@@ -171,11 +171,11 @@ Apoi alegi:
 
 | Câmp | Semnificație | Limită |
 |---|---|---|
-| **Cât timp (blocuri, max 17280)** | cât timp rămâne deschisă fereastra | până la 17.280 de blocuri (aproximativ 15 ore pe mainnet) |
+| **Cât timp (blocuri, max 17280)** | cât timp rămâne deschisă fereastra | până la 17.280 de blocuri (aproximativ 23 de ore pe mainnet la timpul de bloc actual) |
 | **Câte tranzacții (max 1000)** | câte tranzacții EVM admite | până la 1.000 |
 | **Plafon de cheltuieli, QOR** | cel mai mult QOR pe care îl lasă să plece | numără **tot QOR care părăsește acest cont, plus fiecare comision maxim**; tokenii nu sunt numărați |
 
-Pe acest ecran nu poți numi contracte anume; ferestrele limitate la contracte specifice sunt deschise de QoreX pentru o singură tranzacție (mai jos). Valorile implicite sunt 300 de blocuri (aproximativ 16 minute pe mainnet), 5 tranzacții și 1 QOR. Deschiderea costă un comision de rețea normal și este semnată cu semnătura hibridă obișnuită (secp256k1 și ML-DSA-87), iar o fereastră nouă o **înlocuiește** pe cea deja deschisă. Deschiderea avansează și nonce-ul contului tău, așa că deschide fereastra **mai întâi**, apoi trimite din MetaMask - o tranzacție pregătită mai devreme va fi refuzată cu "nonce too low". **Închide fereastra** este oferit doar cât timp o fereastră este activă.
+Pe acest ecran nu poți numi contracte anume; ferestrele limitate la contracte specifice sunt deschise de QoreX pentru o singură tranzacție (mai jos). Valorile implicite sunt 300 de blocuri (aproximativ 24 de minute pe mainnet la timpul de bloc actual), 5 tranzacții și 1 QOR. Deschiderea costă un comision de rețea normal și este semnată cu semnătura hibridă obișnuită (secp256k1 și ML-DSA-87), iar o fereastră nouă o **înlocuiește** pe cea deja deschisă. Deschiderea avansează și nonce-ul contului tău, așa că deschide fereastra **mai întâi**, apoi trimite din MetaMask - o tranzacție pregătită mai devreme va fi refuzată cu "nonce too low". **Închide fereastra** este oferit doar cât timp o fereastră este activă.
 
 **O fereastră deschisă spune exact ce admite:** *Admite: doar transferuri QOR*, *Admite: orice contract (tokenii nu intră în plafon)* sau *Admite: doar \{targets\}*. În ultimul caz, QoreX adaugă că **un contract listat poate totuși acționa pentru cont**, inclusiv să mute tokeni pe care contul îi deține sau i-a aprobat lui, iar limita de QOR nu acoperă asta.
 

@@ -12,7 +12,7 @@ Die SVM-Lane ist der Solana-kompatible Teil von QoreChain: Sie deployen kompilie
 Diese Seite erklärt, wie man den Zustand der Lane liest, wie Programme, Accounts und Rent funktionieren, wie ein SVM-Wallet einen Post-Quanten-Schlüssel registriert, was die Verwahrungslimits bedeuten und welche Beispiele heute laufen können.
 
 :::note Zuerst das Testnet, und die Lane ist dort seit Vorschlag 37 offen
-v3.2.8 erreichte das Testnet **`qorechain-diana`** am 12. November 2026 und das Mainnet **`qorechain-vladi`** am 18. November 2026 (Governance-Vorschlag 17, Höhe 4,273,000). Heute führt das Testnet v3.2.10 und das Mainnet v3.2.9 aus. **Die Lane ist im Mainnet aus** (`GET /qorechain/svm/v1/params` zeigte dort `enabled` `false`, geprüft am 29. November 2026). Das Upgrade hat die Lane im Testnet geschlossen (SVM-Schreibzugriffe schlugen fehl, `MsgRegisterSVMPQCKey` wurde abgelehnt). **Der Governance-Vorschlag 37 wurde angenommen und hat sie auf `qorechain-diana` geöffnet**: Er setzte `enabled: true`, ließ die übrigen Parameter unverändert und hob die Circuit-Breaker-Pause für `MsgExecuteProgram` und für Cross-VM-Aufrufe auf. Bei der Prüfung am 12. November 2026 nach der Abstimmung zeigte `GET /qorechain/svm/v1/params` `enabled: true`, und die Circuit-Breaker-Liste enthielt nur `/cosmwasm.wasm.v1.MsgStoreCode`. Lesen Sie immer zuerst den aktuellen Zustand (nächster Abschnitt) und nehmen Sie ihn nicht als gegeben an.
+v3.2.8 erreichte das Testnet **`qorechain-diana`** am 12. November 2026 und das Mainnet **`qorechain-vladi`** am 18. November 2026 (Governance-Vorschlag 17, Höhe 4,273,000). Heute führt das Testnet v3.3.0 und das Mainnet v3.2.10 aus. **Die Lane ist im Mainnet aus** (`GET /qorechain/svm/v1/params` zeigte dort `enabled` `false`, geprüft am 29. November 2026). Das Upgrade hat die Lane im Testnet geschlossen (SVM-Schreibzugriffe schlugen fehl, `MsgRegisterSVMPQCKey` wurde abgelehnt). **Der Governance-Vorschlag 37 wurde angenommen und hat sie auf `qorechain-diana` geöffnet**: Er setzte `enabled: true`, ließ die übrigen Parameter unverändert und hob die Circuit-Breaker-Pause für `MsgExecuteProgram` und für Cross-VM-Aufrufe auf. Bei der Prüfung am 12. November 2026 nach der Abstimmung zeigte `GET /qorechain/svm/v1/params` `enabled: true`, und die Circuit-Breaker-Liste enthielt nur `/cosmwasm.wasm.v1.MsgStoreCode`. Lesen Sie immer zuerst den aktuellen Zustand (nächster Abschnitt) und nehmen Sie ihn nicht als gegeben an.
 :::
 
 ## Warum das wichtig ist {#why}
@@ -53,7 +53,7 @@ if (!params.enabled) {
 console.log("compute units per instruction:", params.compute_budget_max);
 ```
 
-Ein typisierter Helfer für diese Parameter (und ein sicherer Builder für einen Parametervorschlag) ist Teil des SDK-Entwurfs für v3.2.8, der noch nicht veröffentlicht ist. Ein späteres SDK-Release ergänzt dies; verwenden Sie bis dahin die Kommandozeile oder die REST-Route.
+SDK 0.15.0 enthält Helfer für diese Parameter und für einen Parametervorschlag: `fetchSvmUpdateParams` und `validateSvmUpdateParams` in TypeScript.
 
 ### Cluster-Identität {#cluster-info}
 
@@ -213,7 +213,7 @@ Der Python-Composer ist `msg.svm.register_svm_pqc_key(sender=, ...)`, und der Go
 
 ## Verwahrungslimits {#custody}
 
-Jedes Lamport, das ein Programm, eine programmabgeleitete Adresse oder ein Datenaccount hält, ist durch uqor gedeckt, das das SVM-Modul in einem Pool hält, der Verwahrung genannt wird. Drei per Governance festgelegte Parameter begrenzen ihn. Alle drei sind in uqor angegeben; 1 QOR sind 1,000,000 uqor. Die Governance ändert sie mit einem Parametervorschlag, und ein Vorschlag muss alle zwölf Felder senden, weil er den Satz als Ganzes ersetzt.
+Jedes Lamport, das ein Programm, eine programmabgeleitete Adresse oder ein Datenaccount hält, ist durch uqor gedeckt, das das SVM-Modul in einem Pool hält, der Verwahrung genannt wird. Drei per Governance festgelegte Parameter begrenzen ihn. Alle drei sind in uqor angegeben; 1 QOR sind 1,000,000 uqor. Die Governance ändert sie mit einem Parametervorschlag, und ein Vorschlag muss jedes Feld senden, das die Antwort der Live-Parameterabfrage zeigt (zwölf im Mainnet, im Testnet ab v3.3.0 mehr),, weil er den Satz als Ganzes ersetzt.
 
 | Parameter | Live-Wert | In einfachen Worten |
 | --------- | ---------- | -------------- |
@@ -272,7 +272,7 @@ Nicht ausgeführt (noch nicht gegen das Live-Netzwerk getestet): Programm-Deploy
 
 ## Mainnet {#mainnet}
 
-Das Mainnet führt v3.2.9 aus (seit dem 26. November 2026), mit ausgeschalteter SVM-Lane, und sein öffentlicher SVM-Endpunkt ist schreibgeschützt. Bauen Sie im Mainnet nicht gegen die Lane; planen Sie nur gegen das Testnet.
+Das Mainnet führt v3.2.10 aus (seit dem 9. Dezember 2026), mit ausgeschalteter SVM-Lane, und sein öffentlicher SVM-Endpunkt ist schreibgeschützt. Bauen Sie im Mainnet nicht gegen die Lane; planen Sie nur gegen das Testnet.
 
 ## Siehe auch {#see-also}
 

@@ -10,7 +10,7 @@ sidebar_position: 4
 Alăturați-vă rețelei de test active QoreChain Diana configurând nodul cu fișierul genesis, partenerii și setările de rețea corecte.
 
 :::note
-Această pagină acoperă rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) este activă din 7 iunie 2026 (versiunea **v3.2.9** din 26 noiembrie 2026; testnet-ul este cu o versiune înainte, pe v3.2.10) și are propria pagină dedicată **Conectarea la rețeaua principală**, cu genesis, parteneri și detalii de conectare separate. Rețeaua de test rulează **v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (a rulat v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie și v3.2.6 din 27 octombrie; mainnet-ul a aplicat v3.2.6 pe 4 noiembrie 2026, v3.2.7 pe 12 noiembrie 2026, v3.2.8 pe 18 noiembrie 2026 și v3.2.9 pe 26 noiembrie 2026); manifestul său de lansare se află la [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
+Această pagină acoperă rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**; lansată prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026) rulează versiunea **v3.2.10** din 9 decembrie 2026 și are propria pagină dedicată **Conectarea la rețeaua principală**, cu genesis, parteneri și detalii de conectare separate. Rețeaua de test este cu o versiune înainte: rulează **v3.3.0** din 8 decembrie 2026 (înălțimea 11,529,500), după v3.2.10 din 24 noiembrie (a rulat v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie și v3.2.6 din 27 octombrie); manifestul său de lansare se află la [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json).
 :::
 
 ## Puncte finale publice
@@ -56,7 +56,7 @@ export LD_LIBRARY_PATH=/opt/qorechain/lib
 qorechaind init my-node --chain-id qorechain-diana
 ```
 
-Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță, așa că manifestul său conține un `upgradeHeight`, iar `minCompatible` este egal cu versiunea curentă. Un nod care se alătură acum are nevoie de versiunea din manifest, care este **v3.2.10**. Din 24 noiembrie 2026 versiunea testnet-ului este v3.2.10 (înălțimea 10,654,800, propunerea accelerată de guvernanță 43 a testnet-ului; v3.2.9 a rulat de la înălțimea 10,424,000, pe 20 noiembrie). Citit la 29 noiembrie 2026, manifestul avea `version` 3.2.10, `minCompatible` 3.2.10 și `upgradeHeight` 10654800, iar binarul său era `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octeți, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Copiați întregul folder `lib/` al pachetului și citiți `version`, `minCompatible`, `upgradeHeight` și numele pachetului, dimensiunea și sha256 din manifest. Pe 12 noiembrie 2026 (v3.2.8) manifestul arăta `version` 3.2.8, `minCompatible` 3.2.8 și `upgradeHeight` 9929500, iar binarul său era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 octeți, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`; verificați sha256 înainte de a rula binarul). Pentru referință, pe 7 noiembrie 2026 (v3.2.7) manifestul arăta `version` 3.2.7, `minCompatible` 3.2.7 și `upgradeHeight` 9594600, iar binarul său era `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octeți, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`; citiți din nou valorile din manifest și verificați sha256 înainte de a rula binarul). Nota lui spune că versiunea include multisig post-cuantic, gaz calibrat pentru verificarea post-cuantică, îmbunătățiri cross-VM și citiri mai fiabile ale blocurilor prin JSON-RPC. Păstrați ceasul sistemului sincronizat prin NTP.
+Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță, așa că manifestul său conține un `upgradeHeight`, iar `minCompatible` este egal cu versiunea curentă. Un nod care se alătură acum are nevoie de versiunea din manifest, care este **v3.3.0** (înălțimea 11,529,500, propunerea accelerată de guvernanță 73 a testnet-ului, 8 decembrie 2026). Citit la 11 decembrie 2026, manifestul avea `version` 3.3.0, `minCompatible` 3.3.0 și `upgradeHeight` 11529500, iar binarul său era `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 octeți, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`). Copiați întregul folder `lib/` al pachetului și citiți `version`, `minCompatible`, `upgradeHeight` și numele pachetului, dimensiunea și sha256 din manifest. Pe 29 noiembrie 2026 (v3.2.10) manifestul arăta `version` 3.2.10, `minCompatible` 3.2.10 și `upgradeHeight` 10654800, iar binarul său era `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111,890,694 octeți, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`). Pe 12 noiembrie 2026 (v3.2.8) manifestul arăta `version` 3.2.8, `minCompatible` 3.2.8 și `upgradeHeight` 9929500, iar binarul său era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz` (107,091,599 octeți, sha256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`). Pentru referință, pe 7 noiembrie 2026 (v3.2.7) manifestul arăta `version` 3.2.7, `minCompatible` 3.2.7 și `upgradeHeight` 9594600, iar binarul său era `qorechaind-v3.2.7-b3-linux-amd64.tar.gz` (99,472,930 octeți, sha256 `d4b2f166a75900d2354759b067b3e21c6fbd96003ac056163791cf4b7fb242b5`). Păstrați ceasul sistemului sincronizat prin NTP.
 
 **Nod aflat încă pe v3.2.7.** Se oprește la înălțimea 9,929,500. Înlocuiți `qorechaind` și copiați întregul folder `lib/` din pachetul v3.2.8 (adaugă o bibliotecă lângă cele existente), apoi porniți-l din nou: starea se păstrează și nu este nevoie de resincronizare.
 
@@ -71,8 +71,9 @@ Rețeaua de test primește upgrade-uri coordonate prin propuneri de guvernanță
 | v3.2.8 | 9,929,500 | 12 noiembrie 2026 (în jur de 03:35 UTC) |
 | v3.2.9 | 10,424,000 | 20 noiembrie 2026 (în jur de 08:58 UTC) |
 | v3.2.10 | 10,654,800 | 24 noiembrie 2026 (în jurul orei 07:32 UTC) |
+| v3.3.0 | 11,529,500 | 8 decembrie 2026 (în jurul 22:33 UTC) |
 
-Rețeaua de test primește fiecare versiune înaintea mainnet-ului. Rețeaua principală a aplicat v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026 (propunerea de guvernanță 14), v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026 (propunerea de guvernanță 15), v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026 (propunerea de guvernanță 16), v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026 (propunerea de guvernanță 17), și v3.2.9 la înălțimea 4.420.000, pe 26 noiembrie 2026 (propunerea de guvernanță 18). Mainnet-ul rulează v3.2.9 din 26 noiembrie 2026. Testnet-ul este cu o versiune înainte: rulează v3.2.10 din 24 noiembrie 2026 (v3.2.9 acolo din 20 noiembrie 2026). Manifestele sunt separate, așa că nu copiați niciodată un binar de pe o rețea pe cealaltă (adăugirile sunt listate în [Istoric versiuni](/appendix/version-history#v3210)).
+Rețeaua de test primește fiecare versiune înaintea mainnet-ului. Rețeaua principală a aplicat v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026 (propunerea de guvernanță 14), v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026 (propunerea de guvernanță 15), v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026 (propunerea de guvernanță 16), v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026 (propunerea de guvernanță 17), v3.2.9 la înălțimea 4.420.000, pe 26 noiembrie 2026 (propunerea de guvernanță 18), și v3.2.10 la înălțimea 4.653.500, pe 9 decembrie 2026 (propunerea de guvernanță 21). Testnet-ul este cu o versiune înainte: rulează v3.3.0 din 8 decembrie 2026. De la blocul 11,572,700 (9 decembrie 2026), un validator de testnet trebuie să semneze cu ML-DSA-65 alături de Ed25519; validatorii de mainnet semnează doar cu Ed25519. Manifestele sunt separate, așa că nu copiați niciodată un binar de pe o rețea pe cealaltă (adăugirile sunt listate în [Istoric versiuni](/appendix/version-history#v330)).
 
 ---
 
@@ -126,7 +127,7 @@ minimum-gas-prices = "0.1uqor"
 
 ### Setări recomandate
 
-Un nod complet nu alege timpul de bloc — validatorii o fac (rețeaua de test produce în prezent un bloc aproximativ la fiecare 1,3 secunde). Lăsați timeout-urile de consens la valorile implicite, cu excepția cazului în care operați un validator și v-au fost date valori de către grupul de validatori. O setare utilă de mempool pentru un nod RPC public, în `config.toml`:
+Un nod complet nu alege timpul de bloc — validatorii o fac (rețeaua de test produce în prezent un bloc aproximativ la fiecare 1,5 secunde). Lăsați timeout-urile de consens la valorile implicite, cu excepția cazului în care operați un validator și v-au fost date valori de către grupul de validatori. O setare utilă de mempool pentru un nod RPC public, în `config.toml`:
 
 ```toml
 [mempool]
@@ -144,7 +145,23 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
-Setați secțiunea `[statesync]` din `config.toml` cu aceste valori și cu `rpcServers` din manifest — vedeți [Rularea unui nod](/developer-guide/running-a-node) pentru fluxul complet.
+Setați secțiunea `[statesync]` din `config.toml` cu aceste valori și cu `rpcServers` din manifest. Vedeți [Rularea unui nod](/developer-guide/running-a-node) pentru fluxul complet.
+
+### Setați `trust_pq_hash` {#trust-pq-hash}
+
+Pe testnet, state sync are nevoie și de `trust_pq_hash` în `[statesync]`: fără el, un nod nou refuză să pornească. Manifestul nu conține această valoare, iar scriptul public de alăturare nu o setează, așa că adăugați-o manual. Înălțimea de încredere trebuie să fie 11,572,700 sau ulterioară. Valoarea este formată din ultimii 32 de octeți ai `keys.binding` (base64 a 64 de octeți) din ruta `pq_commit` la înălțimea dumneavoastră de încredere, scriși ca 64 de caractere hexazecimale:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=${TRUST_HEIGHT}" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<the 64 hex characters>"
+```
+
+Ruta și forma răspunsului său au fost citite de la endpoint-ul live la 11 decembrie 2026. Pentru această pagină nu a fost pornit un nod cu această valoare.
 
 ---
 

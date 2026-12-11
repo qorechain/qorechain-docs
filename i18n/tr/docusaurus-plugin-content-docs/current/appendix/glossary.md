@@ -39,11 +39,11 @@ QoreChain dokümantasyonu boyunca kullanılan terimlerin, kısaltmaların ve akr
 
 **IBC** — Inter-Blockchain Communication (Zincirler Arası İletişim). Bağımsız blok zincirleri arasında kimliği doğrulanmış mesaj iletimi için bir protokol. QoreChain, çapraz zincir token transferleri ve veri aktarımı için IBC kanallarını destekler.
 
-**Light Node** — Tam durumu tutmadan, blok başlıklarını bir veya daha fazla RPC uç noktasıyla çapraz kontrol ederek zinciri takip eden, kaynak açısından hafif bir istemci. Başkalarına sorgu hizmeti vermez. Protokol ücret bölüşümü, hafif düğüm ödül programı için **%3** pay ayırır. Programa kayıt açıktır ve bir `lightnode_operator` lisansına (50 $, Dashboard'dan satın alınır) bağlıdır; 27 Ekim 2026 itibarıyla ana ağda yedi lisans verilmişti ve her ağda bir hafif düğüm kayıtlıydı. Bir düğüm çalıştırmak lisans gerektirmez. Bkz. [Hafif Düğüm](/light-node/overview) ve [ödül programı durumu](/light-node/overview#reward-program-status).
+**Light Node** — Tam durumu tutmadan, blok başlıklarını bir veya daha fazla RPC uç noktasıyla çapraz kontrol ederek zinciri takip eden, kaynak açısından hafif bir istemci. Başkalarına sorgu hizmeti vermez. Protokol ücret bölüşümü, hafif düğüm ödül programı için **%3** pay ayırır. Programa kayıt açıktır ve bir `lightnode_operator` lisansına (50 $, Dashboard'dan satın alınır) bağlıdır; 11 Aralık 2026 itibarıyla her ağda on iki lisans verilmişti ve her ağda dört hafif düğüm kayıtlıydı (ana ağda bunların üçü etkindi). Bir düğüm çalıştırmak lisans gerektirmez. Bkz. [Hafif Düğüm](/light-node/overview) ve [ödül programı durumu](/light-node/overview#reward-program-status).
 
 **MEV** — Maximal Extractable Value (Maksimum Çıkarılabilir Değer). Bir blok içindeki işlemleri yeniden sıralayarak, ekleyerek veya sansürleyerek elde edilebilecek kâr. QoreChain'in FairBlock modülü (tIBE şifrelemesi) MEV çıkarımını azaltmak üzere tasarlanmıştır; henüz etkin değildir.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (güvenlik düzeyi 5). QoreChain'in yerel şeritte secp256k1 ile birlikte hibrit işlem imzaları için kullandığı NIST tarafından standartlaştırılmış kuantum sonrası dijital imza şeması. 2.592 baytlık genel anahtarlarla 4.627 baytlık imzalar üretir.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (güvenlik düzeyi 5). QoreChain'in yerel şeritte secp256k1 ile birlikte hibrit işlem imzaları için kullandığı NIST tarafından standartlaştırılmış kuantum sonrası dijital imza şeması. 2.592 baytlık genel anahtarlarla 4.627 baytlık imzalar üretir. Bu, hesap imzalarını kapsar: ana ağ doğrulayıcıları blokları yalnızca Ed25519 ile imzalarken, test ağı 11.572.700 bloğundan beri ayrıca bir ML-DSA-65 doğrulayıcı imzası zorunlu kılar.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism (güvenlik düzeyi 5). QoreChain'in PQC algoritma kayıt defterinde gelecekteki şifreli iletişim kanalları için mevcut olan, NIST tarafından standartlaştırılmış kuantum sonrası bir anahtar kapsülleme şeması.
 
@@ -55,7 +55,7 @@ QoreChain dokümantasyonu boyunca kullanılan terimlerin, kısaltmaların ve akr
 
 **PRISM** — Policy-driven Reinforcement-learning for Intelligent State Machines. QoreChain Konsensüs Motoruna (`x/rlconsensus` modülü aracılığıyla) gömülü pekiştirmeli öğrenme optimizasyon katmanı. PRISM, ağ metriklerini gözlemler ve devre kesici güvenlik kontrolleri altında deterministik konsensüs parametresi ayarlamaları önermek üzere tasarlanmıştır; bugün gözlem modunda çalışır. Bkz. [PRISM Konsensüs Motoru](/architecture/prism-consensus-engine).
 
-**Proof of possession (PoP) (sahiplik kanıtı)** — Bir kuantum sonrası anahtarın kendi kayıt ayrıntıları üzerinde attığı ve kaydeden tarafın özel anahtarı elinde tuttuğunu kanıtlayan imza. v3.2.3'ten beri hesap anahtarı kaydında isteğe bağlıdır (`tx pqc register-key-v2 ... --pqc-key <name>`); v3.2.4'ten itibaren köprü doğrulayıcı anahtarları için zorunludur (test ağında 19 Ekim 2026'dan beri ve ana ağda 23 Ekim 2026'dan beri).
+**Proof of possession (PoP) (sahiplik kanıtı)** — Bir kuantum sonrası anahtarın kendi kayıt ayrıntıları üzerinde attığı ve kaydeden tarafın özel anahtarı elinde tuttuğunu kanıtlayan imza. v3.2.3'ten beri hesap anahtarı kaydında kullanılabilir (`tx pqc register-key-v2 ... --pqc-key <name>`): ana ağda isteğe bağlıdır, test ağında ise ilk kayıt için zorunludur; v3.2.4'ten itibaren köprü doğrulayıcı anahtarları için zorunludur (test ağında 19 Ekim 2026'dan beri ve ana ağda 23 Ekim 2026'dan beri).
 
 **Protocol feature (protokol özelliği)** — Bir sürümün yükseltme işleyicisinin her düğümde tek bir blok yüksekliğinde açtığı davranış anahtarı (örneğin `pqc-sign-bytes-v2`, `evm-pqc-authorisation-window`); böylece bu yüksekliğin altındaki geçmiş değişmeden yeniden oynatılır.
 
@@ -79,7 +79,7 @@ QoreChain dokümantasyonu boyunca kullanılan terimlerin, kısaltmaların ve akr
 
 **SNARK** — Succinct Non-interactive Argument of Knowledge. Küçük bir kanıt boyutuyla hızlıca doğrulanabilen bir tür sıfır bilgi kanıtı. RDK modülünde zk-rollup'lar için bir mutabakat paradigması olarak desteklenir.
 
-**STARK** — Scalable Transparent Argument of Knowledge. Güvenilir kurulum gerektirmeyen ve eliptik eğriler yerine özet fonksiyonları üzerine kurulu bir sıfır bilgi kanıt sistemi. RDK'da zk-rollup mutabakatı için alternatif bir kanıt sistemi olarak mevcuttur.
+**STARK** — Scalable Transparent Argument of Knowledge. Güvenilir kurulum gerektirmeyen ve eliptik eğriler yerine özet fonksiyonları üzerine kurulu bir sıfır bilgi kanıt sistemi. RDK'da bir kanıt sistemi olarak tanımlıdır, ancak STARK anahtarları ve batch'leri v3.2.8'den beri reddedilir.
 
 **Stranded staker share / reward-pool reserve (sıkışmış staker payı / ödül havuzu rezervi)** — v3.2.0 yükseltmesinde kaydedilen ve yalnızca bir yönetişim oyuyla hareket eden tutarlar; yönetişim bunları Ekim 2026'da serbest bıraktı (sıkışmış payın v3.2.3'te yeniden hesaplanan düzeltilmiş kalanı, öneri 12 ile serbest bırakıldı). Bkz. [Tokenomics](/architecture/tokenomics#stranded-and-reserve).
 

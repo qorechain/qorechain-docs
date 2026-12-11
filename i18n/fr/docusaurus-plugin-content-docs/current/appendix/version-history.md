@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Historique des versions
 
-Historique public des versions de QoreChain. Le mainnet **`qorechain-vladi`** (EVM chain ID **9801**, en production depuis le 7 juin 2026) exécute **v3.2.9** (appliquée par la proposition de gouvernance 18 à la hauteur 4 420 000 le 26 novembre 2026 ; la version précédente, v3.2.8, a été appliquée à la hauteur 4 273 000 le 18 novembre 2026 par la proposition 17, v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026 par la proposition 16, v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026). Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute **v3.2.10** depuis le 24 novembre 2026 (appliquée par la proposition de gouvernance 43 du testnet à la hauteur 10 654 800 ; voir [v3.2.10](#v3210)). Auparavant, le testnet exécutait la v3.2.9 à partir du 20 novembre 2026 (hauteur 10 424 000 ; voir [v3.2.9](#v329)) et la v3.2.8 à partir du 12 novembre 2026 (hauteur 9 929 500 ; voir [v3.2.8](#v328)) ; v3.2.4 l'a atteint à la hauteur 8 337 253 (19 octobre 2026), v3.2.5 à la hauteur 8 890 800 (26 octobre 2026), v3.2.6 à la hauteur 8 970 638 (27 octobre 2026) et v3.2.7 à la hauteur 9 594 600 (6 novembre 2026, voir [v3.2.7](#v327)).
+Historique public des versions de QoreChain. Le mainnet **`qorechain-vladi`** (EVM chain ID **9801**, premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) exécute **v3.2.10** (appliquée par la proposition de gouvernance accélérée 21 à la hauteur 4 653 500 le 9 décembre 2026 ; voir [v3.2.10](#v3210)). La version précédente, v3.2.9, a été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18, v3.2.8 à la hauteur 4 273 000 le 18 novembre 2026 par la proposition 17, v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026 par la proposition 16, v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026. Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute **v3.3.0** depuis le 8 décembre 2026 (appliquée par la proposition de gouvernance accélérée 73 du testnet à la hauteur 11 529 500 ; voir [v3.3.0](#v330)). Auparavant, le testnet exécutait la v3.2.10 à partir du 24 novembre 2026 (hauteur 10 654 800), la v3.2.9 à partir du 20 novembre 2026 (hauteur 10 424 000 ; voir [v3.2.9](#v329)) et la v3.2.8 à partir du 12 novembre 2026 (hauteur 9 929 500 ; voir [v3.2.8](#v328)) ; v3.2.4 l'a atteint à la hauteur 8 337 253 (19 octobre 2026), v3.2.5 à la hauteur 8 890 800 (26 octobre 2026), v3.2.6 à la hauteur 8 970 638 (27 octobre 2026) et v3.2.7 à la hauteur 9 594 600 (6 novembre 2026, voir [v3.2.7](#v327)).
 
 :::note
 Les entrées ci-dessous sont des résumés de capacités de haut niveau. Les entrées `v1.x` antérieures sont conservées comme trace historique de la lignée de versions testnet qui a précédé le mainnet. Le manifeste de version ([Se connecter au mainnet](/getting-started/connecting-to-mainnet)) est promu séparément du tag et peut avoir un certain décalage par rapport à celui-ci — vérifiez-le directement pour savoir ce qu'une nouvelle installation télécharge réellement.
@@ -15,7 +15,7 @@ Les entrées ci-dessous sont des résumés de capacités de haut niveau. Les ent
 
 ## Chronologie de gouvernance du mainnet {#governance-timeline}
 
-Propositions qui ont modifié le mainnet en production depuis le 14 octobre 2026. Les propositions 7 à 14, 16 et 17 étaient accélérées (période de vote d'un jour) ; les propositions 15 et 18 ont utilisé la période de vote normale de deux jours. Les douze ont été adoptées avec tout le stake bonded votant en faveur. La liste complète se trouve à `GET /cosmos/gov/v1/proposals` sur `https://api.qore.host`.
+Propositions de gouvernance du mainnet sur la chaîne en cours depuis le 14 octobre 2026. Les propositions 7 à 14, 16, 17, 19 et 21 étaient accélérées (période de vote d'un jour) ; les propositions 15, 18 et 20 ont utilisé la période de vote normale de deux jours. Quatorze ont été adoptées avec tout le stake bondé votant en faveur ; la proposition 20 a été rejetée. La liste complète se trouve à `GET /cosmos/gov/v1/proposals` sur `https://api.qore.host`.
 
 | Proposition | Ce qu'elle fait | Vote | Résultat |
 | --- | --- | --- | --- |
@@ -31,21 +31,43 @@ Propositions qui ont modifié le mainnet en production depuis le 14 octobre 2026
 | 16 | Mise à niveau coordonnée vers v3.2.7 (build 3) à la hauteur 4 164 600 (les nœuds sont restés sur v3.2.6 jusqu'à cette hauteur, s'y sont arrêtés et ont redémarré sur v3.2.7 ; la signature des transactions est inchangée). Le contenu est listé sous [v3.2.7](#v327) | 9 novembre 2026 à 23:08 UTC jusqu'au 10 novembre 2026 à 23:08 UTC | Adoptée ; appliquée le 12 novembre 2026 à la hauteur 4 164 600 |
 | 17 | Mise à niveau coordonnée vers v3.2.8 (build 3) à la hauteur 4 273 000 (les nœuds sont restés sur v3.2.7 jusqu'à cette hauteur, s'y sont arrêtés et ont redémarré sur v3.2.8 ; la signature des transactions est inchangée). Le contenu est listé sous [v3.2.8](#v328) | 15 novembre 2026 à 20:23 UTC jusqu'au 16 novembre 2026 à 20:23 UTC | Adoptée ; appliquée le 18 novembre 2026 à la hauteur 4 273 000 |
 | 18 | Mise à niveau coordonnée vers v3.2.9 à la hauteur 4 420 000. Le contenu est listé sous [v3.2.9](#v329) | 24 novembre 2026 à 18:15 UTC jusqu'au 26 novembre 2026 à 18:15 UTC | Adoptée ; appliquée le 26 novembre 2026 à la hauteur 4 420 000 |
+| 19 | Fixe une limite de gas par bloc de 500,000,000 (auparavant, la limite était illimitée) | 5 décembre 2026 à 21:53 UTC jusqu'au 6 décembre 2026 à 21:53 UTC | Adoptée |
+| 20 | Mise à niveau coordonnée vers v3.2.10 à la hauteur 4 652 000 | 6 décembre 2026 à 01:20 UTC jusqu'au 8 décembre 2026 à 01:20 UTC | Rejetée (aucun vote n'a été exprimé) |
+| 21 | Mise à niveau coordonnée vers v3.2.10 à la hauteur 4 653 500. Le contenu est listé sous [v3.2.10](#v3210) | 8 décembre 2026 à 09:45 UTC jusqu'au 9 décembre 2026 à 09:45 UTC | Adoptée ; appliquée le 9 décembre 2026 à la hauteur 4 653 500 |
 
 Voir [Tokenomics](/architecture/tokenomics#stranded-and-reserve) pour la signification de ces libérations et [Gouvernance](/user-guide/governance) pour savoir comment voter.
 
 ---
 
-## v3.2.10 : appels cross-VM de l'EVM vers la SVM (testnet uniquement) {#v3210}
+## v3.3.0 : signatures post-quantiques des validateurs (testnet uniquement) {#v330}
 
 :::note Testnet uniquement
-La v3.2.10 s'exécute sur le testnet `qorechain-diana` depuis le 24 novembre 2026. Le mainnet `qorechain-vladi` exécute la v3.2.9, où les appels cross-VM et la voie SVM sont fermés.
+La v3.3.0 s'exécute sur le testnet `qorechain-diana` depuis le 8 décembre 2026. Le mainnet `qorechain-vladi` exécute la v3.2.10.
 :::
 
-Testnet : appliquée par la proposition de gouvernance accélérée 43 du testnet à la hauteur 10 654 800 le 24 novembre 2026 (heure de bloc vers 07:32 UTC). Le manifeste du testnet (`https://download.qore.host/testnet/latest.json`, lu le 29 novembre 2026) fixe `version` et `minCompatible` à 3.2.10 et `upgradeHeight` à 10654800, avec le bundle `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111 890 694 octets, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+Testnet : appliquée par la proposition de gouvernance accélérée 73 du testnet à la hauteur 11 529 500 le 8 décembre 2026 (heure de bloc vers 22:33 UTC). Le manifeste du testnet (`https://download.qore.host/testnet/latest.json`, lu le 11 décembre 2026) fixe `version` et `minCompatible` à 3.3.0 et `upgradeHeight` à 11529500, avec le bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109 289 458 octets, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
+* **Signatures des validateurs.** À partir du bloc 11 572 700 (9 décembre 2026, 15:56 UTC), chaque validateur doit signer avec ML-DSA-65 en plus d'Ed25519. Les validateurs du mainnet signent avec Ed25519 uniquement.
+* **Appels cross-VM.** Un contrat QoreChain Native peut appeler la SVM, un contrat atteint via `0x0901` peut rappeler l'EVM, des QOR peuvent être joints à un appel du pont vers un contrat QoreChain Native, et les programmes SVM listés par la gouvernance peuvent appeler les autres voies (aucun n'était listé le 11 décembre 2026). Voir [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what).
+* **State sync.** Un nouveau nœud qui utilise le state sync doit aussi définir `trust_pq_hash`. Voir [Se connecter au testnet](/getting-started/connecting-to-testnet#trust-pq-hash).
+* **Enregistrement de clé.** Un premier enregistrement de clé post-quantique sans preuve de possession est refusé (code `pqc` 231, aucun frais). Utilisez `tx pqc register-key-v2` avec `--pqc-key`.
+* **Limites et frais.** Le plafond de gas EVM par transaction est de 16,777,216 (mainnet : 30,000,000) et les frais de base SVM sont de 0.05 QOR par signature (mainnet : 0.045 QOR).
+
+---
+
+## v3.2.10 : appels cross-VM de l'EVM vers la SVM (mainnet et testnet) {#v3210}
+
+:::note En production sur le mainnet et le testnet
+La v3.2.10 a atteint le testnet `qorechain-diana` le 24 novembre 2026 et le mainnet `qorechain-vladi` le 9 décembre 2026. Sur le mainnet, la voie SVM et les appels cross-VM restent désactivés ; le chemin de l'EVM vers la SVM ne peut donc pas y être utilisé.
+:::
+
+Mainnet : appliquée par la proposition de gouvernance accélérée 21 à la hauteur 4 653 500 le 9 décembre 2026 (heure de bloc vers 17:43 UTC). Une proposition antérieure pour la même version à la hauteur 4 652 000 (proposition 20) a été rejetée. Le manifeste du mainnet (`https://download.qore.host/mainnet/latest.json`, lu le 11 décembre 2026) fixe `version` à 3.2.10, `minCompatible` à 3.2.9 et `upgradeHeight` à 4653500, avec le bundle `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111 889 348 octets, sha256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`). Les opérateurs de nœuds remplacent `qorechaind` et l'intégralité du dossier `lib/` ; l'état est conservé. `qorechaind check-libs` vérifie un nœud préparé.
+
+Testnet : appliquée par la proposition de gouvernance accélérée 43 du testnet à la hauteur 10 654 800 le 24 novembre 2026 (heure de bloc vers 07:32 UTC). Le manifeste du testnet, lu le 29 novembre 2026, fixait `version` et `minCompatible` à 3.2.10 et `upgradeHeight` à 10654800, avec le bundle `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111 890 694 octets, sha256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`).
+
+* **Durcissement.** La mise à niveau active un durcissement du protocole pour l'enregistrement et la vérification des clés post-quantiques, les retraits et les données des rollups, les limites des comptes abstraits, l'abstraction de gas, le prix de gas EVM minimal et le chemin cross-VM vers la voie SVM, corrige la façon dont les propositions de limitation de débit IBC sont affichées via REST, et ajoute un délai maximal de vérification des transactions local au nœud. Le gas des types de transactions existants est inchangé.
 * **De l'EVM vers la SVM.** Un contrat ou un compte EVM peut appeler un programme SVM de la liste d'autorisation de la gouvernance via le pont `0x0901`, dans la même transaction. Un compte sans code a besoin à la fois d'une fenêtre EVM et d'une fenêtre SVM avec un budget de pont. Voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm).
-* **Qui peut appeler quoi.** Les sens qui existent entre les trois machines virtuelles sont listés dans [Interopérabilité cross-VM](/developer-guide/cross-vm-interoperability#who-can-call-what). Un contrat QoreChain Native ne peut pas appeler la SVM, et les programmes SVM ne font aucun appel vers les deux autres voies.
+* **Qui peut appeler quoi.** Les sens qui existent entre les trois machines virtuelles sont listés dans [Interopérabilité cross-VM](/developer-guide/cross-vm-interoperability#who-can-call-what). Dans la v3.2.10, un contrat QoreChain Native ne peut pas appeler la SVM, et les programmes SVM ne font aucun appel vers les deux autres voies.
 
 ---
 
@@ -421,7 +443,7 @@ Les full nodes doivent exécuter **v3.1.83+**. Un nœud antérieur à 3.1.83 ne 
 
 * **Double signature secp256k1 (ECDSA) + ML-DSA-87** — Chaque transaction porte à la fois une signature classique et une signature post-quantique, vérifiées dans la chaîne AnteHandler
 * **3 modes d'application** — Application configurable des signatures hybrides : désactivée (mode 0), permissive (mode 1, PQC facultative), obligatoire (mode 2, PQC requise)
-* **Enregistrement de clé** — Les premières versions enregistraient automatiquement une clé publique PQC lors de la première transaction hybride ; ce comportement a été supprimé, et une clé est désormais enregistrée explicitement avec `MsgRegisterPQCKey` (voir [Première transaction](/getting-started/first-transaction#register-pqc-key))
+* **Enregistrement de clé** — Les premières versions enregistraient automatiquement une clé publique PQC lors de la première transaction hybride ; ce comportement a été supprimé, et une clé est désormais enregistrée explicitement avec `MsgRegisterPQCKeyV2` (voir [Première transaction](/getting-started/first-transaction#register-pqc-key))
 * **Fondation de hachage SHAKE-256** — Toutes les opérations de hachage liées à la PQC utilisent SHAKE-256 (famille SHA-3) pour la dérivation d'adresse
 * **Interfaces d'attestation TEE** — Prise en charge de l'attestation par environnement d'exécution de confiance (Trusted Execution Environment) pour prouver l'intégrité de la génération de clé PQC
 * **Framework d'agilité algorithmique** — Registre d'algorithmes enfichables permettant d'ajouter de futurs algorithmes PQC via la gouvernance sans mise à niveau de chaîne

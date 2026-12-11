@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # アーキテクチャ概要
 
-QoreChainは、チェーンノード、AIサイドカー、ブロックインデクサーという3つの主要プロセスで構成されたモジュール型ブロックチェーンノードであり、Postgresデータベースを裏側に持ち、PrometheusおよびGrafanaによって監視されています。メインネット（`qorechain-vladi`、EVMチェーンID **9801**）は2026年6月7日以降、リリース **v3.2.9**（2026年11月26日に高さ4,420,000で適用。v3.2.8 は11月18日に高さ4,273,000で適用されていました）で稼働しており、並行してテストネット（`qorechain-diana`、EVMチェーンID **9800**、2026年11月24日から v3.2.10、その前は11月20日から v3.2.9。メインネットより1リリース先行）も運用されています。チェーンはCosmos SDK v0.53上に構築されています。以下の図はコンポーネントの高レベルな配置を示しています。
+QoreChainは、チェーンノード、AIサイドカー、ブロックインデクサーという3つの主要プロセスで構成されたモジュール型ブロックチェーンノードであり、Postgresデータベースを裏側に持ち、PrometheusおよびGrafanaによって監視されています。メインネット（`qorechain-vladi`、EVMチェーンID **9801**。2026年6月7日に初回ローンチ。現行チェーンの最初のブロックは2026年6月29日）はリリース **v3.2.10**（2026年12月9日に高さ4,653,500で適用）で稼働しており、並行してテストネット（`qorechain-diana`、EVMチェーンID **9800**、2026年12月8日から v3.3.0）も運用されています。チェーンはCosmos SDK v0.53上に構築されています。以下の図はコンポーネントの高レベルな配置を示しています。
 
 以下のトランザクションライフサイクルは、送信されたトランザクションがAnteHandlerデコレータチェーン（セキュリティおよび手数料チェック）からVM実行、オンチェーンでの確定に至るまで、ノードをどのように流れていくかを要約したものです。
 
@@ -47,7 +47,7 @@ flowchart LR
 │  ┌────────────────────── Tokenomics ─────────────────────────┐           │
 │  │  ┌──────┐   ┌───────┐   ┌───────────┐                    │           │
 │  │  │x/burn│   │x/xqore│   │x/inflation│                    │           │
-│  │  │12 src│   │lock/  │   │capped     │                    │           │
+│  │  │14 src│   │lock/  │   │capped     │                    │           │
 │  │  │37/30/│   │unlock │   │emission   │                    │           │
 │  │  │20/10/│   │PvP    │   │emission   │                    │           │
 │  │  │3     │   │       │   │590M cap   │                    │           │
@@ -60,8 +60,8 @@ flowchart LR
 │  │  │37 QCB    │  │BTC re-   │  │ account   │  │abstract. │ │           │
 │  │  │configs   │  │staking   │  │session key│  │multi-tok │ │           │
 │  │  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────┘ │           │
-│  │  QCB Bridge     Babylon IBC   ERC-4337-like   ibc/USDC    │           │
-│  │  PQC-signed     BTC finality  social recov.   ibc/ATOM    │           │
+│  │  QCB Bridge     Babylon IBC   ERC-4337-like   QOR only    │           │
+│  │  PQC-signed     BTC finality  social recov.   accepted    │           │
 │  │  36 ext chains  checkpoint    spending rules  fee convert  │           │
 │  │  ┌──────────┐                                              │           │
 │  │  │x/fair    │  Lane config (not enforced): PQC|MEV|AI|... │           │
@@ -162,13 +162,13 @@ QoreChainは **48のジェネシスモジュール（うち20がQoreChain固有�
 
 **仮想マシン**
 
-* `x/vm` — VMルーティングとライフサイクル管理
+* `x/vm` — EVMモジュール（EVMフレームワーク由来）
 * `x/svm` — SVMランタイム：BPFのデプロイ/実行、レント徴収、Solana互換RPC
 * `x/crossvm` — ブリッジプリコンパイル（EVM から）と `MsgCrossVMCall` によるクロスVM通信。すべての方向が存在するわけではなく、現在メインネットではクロスVM呼び出しは一切行えません（[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)を参照）
 
 **トークノミクスと流動性**
 
-* `x/burn` — 12のバーンソース(v3.2.4からは13)、EndBlockerでの手数料分配（37/30/20/10/3の配分）
+* `x/burn` — 14のバーンソース、EndBlockerでの手数料分配（37/30/20/10/3の配分）
 * `x/xqore` — ガバナンスブーストステーキングの設計：ロック/アンロック、段階的な出口ペナルティ、PvPリベース（会計処理のみ。ロックおよびアンロックのトランザクションは、稼働中のネットワークではまだ接続されていません）
 * `x/inflation` — 上限付き発行：厳格な累積上限（590,000,000 QOR）に達するまで、エポックごとに固定量をミントします
 * `x/amm` — オンチェーン流動性 / 自動マーケットメーカー
@@ -183,8 +183,13 @@ QoreChainは **48のジェネシスモジュール（うち20がQoreChain固有�
 
 * `x/abstractaccount` — スマートアカウント：マルチシグ、ソーシャルリカバリー、セッションキー、支出ルール（メインネットでは無効：`enabled = false`、テストネットでは有効）
 * `x/fairblock` — MEV保護：しきい値IBE暗号化メンプールフレームワーク（両ネットワークで無効）
-* `x/gasabstraction` — マルチトークンガス支払いの設計：ibc/USDC、ibc/ATOMの手数料変換（受け入れられるIBC手数料トークンはまだないため、手数料はQORで支払われます）
+* `x/gasabstraction` — マルチトークンガス支払いの設計（受け入れトークンの一覧には `uqor` のみが含まれるため、手数料はQORで支払われます）
 * `x/license` — チェーンライセンス
+
+**ライトノードとステーキング**
+
+* `x/lightnode`：ライトノードの登録、ハートビート、3% の報酬配分
+* `x/stakingtier`：任意のタイムロックステーキング（後のアップグレード v3.2.4 で追加されたもので、ジェネシスモジュールには含まれません）
 
 **ロールアップ**
 
@@ -196,7 +201,7 @@ QoreChainは **48のジェネシスモジュール（うち20がQoreChain固有�
 
 **Cosmosレーン**（順序どおり）：`RejectMessages`（このレーンでは `MsgEthereumTx` を許可しない）→ `AuthzLimiter`（authz内でEVMメッセージやベスティング作成メッセージを許可せず、v3.2.3以降はポスト量子鍵管理メッセージも許可しない）→ `SetUpContext` → メンプールおよびマルチシグ深度のガード → QoreChain Nativeのシミュレーションガス、トランザクションカウンター、ガスレジスター、コントラクトの各デコレータ → `CircuitBreaker` → 拡張オプションのチェック → `ValidateBasic` → `TxTimeout` → `Memo` → バリデータライセンスのゲート（`MsgCreateValidator`）→ `PQCVerify` → `PQCHybridVerify` → `PQCReplayGuard` → `AIAnomaly`（送信者ごとのレート制限を含む）→ `FairBlock` → `SVMComputeBudget` → `SVMDeductFee` → `MinGasPrice` → `ConsumeTxSize` → `GasAbstraction` → `DeductFee` → `SetPubKey` → `ValidateSigCount` → `SigGasConsume` → `SigVerify` → `IncrementSequence` → バーントランザクションカウンター → IBC冗長リレーのチェック → 要求ガスの追跡。
 
-**EVMレーン**（Ethereum拡張オプションを持つトランザクション）：`CircuitBreaker` → EVMモノデコレータ（署名、ノンス、手数料、残高のチェック）→ `EVMWindowDecorator`（登録済みのポスト量子鍵と有効な認可ウィンドウ。[EVM authorisation window](/getting-started/first-transaction#evm-window) を参照）。
+**EVMレーン**（Ethereum拡張オプションを持つトランザクション）：`CircuitBreaker` → リプレイガード → EVMモノデコレータ（署名、ノンス、手数料、残高のチェック）→ `EVMWindowDecorator`（登録済みのポスト量子鍵と有効な認可ウィンドウ。[EVM authorisation window](/getting-started/first-transaction#evm-window) を参照）→ AI異常検知とレート制限 → バーントランザクションカウンター。
 
 Cosmosレーンの主要なデコレータ：
 

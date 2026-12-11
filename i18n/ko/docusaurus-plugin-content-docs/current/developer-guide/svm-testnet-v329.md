@@ -12,7 +12,7 @@ sidebar_position: 11
 이 페이지는 개발자를 빈 컴퓨터에서 시작해 테스트넷에 프로그램을 배포하고 호출하는 데까지 안내합니다. 새로운 점, 도구, 키 증명을 직접 만드는 방법, 윈도우 열기와 닫기, 배포자 키 충전, `solana` 또는 `anchor`로 배포, 프로그램 호출, 결과 읽기, 그리고 실제 오류 문구 표를 다룹니다.
 
 :::note 테스트넷 전용, 2026년 11월 22일에 확인
-여기서 설명하는 모든 것은 **`qorechain-diana`** 테스트넷에서 동작합니다. 테스트넷은 2026년 11월 20일에 v3.2.9를 받았으며(거버넌스 제안 39, 높이 10,424,000) 2026년 11월 24일부터 v3.2.10을 실행합니다. Solana 호환(SVM) 레인은 거버넌스 제안 37 이후 그곳에서 열려 있습니다. **메인넷에서는 아무것도 동작하지 않습니다.** 메인넷은 2026년 11월 26일부터 v3.2.9를 실행하지만, `qorechain-vladi`에서는 SVM 레인이 꺼져 있고, 크로스 VM 호출은 일시 중지된 상태이며, CosmWasm 컨트랙트 업로드는 거버넌스 전용입니다. 테스트넷만을 대상으로 빌드하세요. 테스트 QOR에는 가치가 없습니다. 일회용 키를 사용하세요.
+여기서 설명하는 모든 것은 **`qorechain-diana`** 테스트넷에서 동작합니다. 테스트넷은 2026년 11월 20일에 v3.2.9를 받았으며(거버넌스 제안 39, 높이 10,424,000) 2026년 12월 8일부터 v3.3.0을 실행합니다. Solana 호환(SVM) 레인은 거버넌스 제안 37 이후 그곳에서 열려 있습니다. **메인넷에서는 아무것도 동작하지 않습니다.** 메인넷은 2026년 12월 9일부터 v3.2.10을 실행하지만, `qorechain-vladi`에서는 SVM 레인이 꺼져 있고, 크로스 VM 호출은 일시 중지된 상태이며, CosmWasm 컨트랙트 업로드는 거버넌스 전용입니다. 테스트넷만을 대상으로 빌드하세요. 테스트 QOR에는 가치가 없습니다. 일회용 키를 사용하세요.
 
 이 페이지의 읽기 호출, 수수료 견적, 논스 경로, 키 증명 예시는 2026년 11월 22일에 실제 테스트넷에서 실행했습니다. 전체 흐름(윈도우, 충전, 배포, 호출, 업그레이드, 닫기)은 릴리스 전에 수정하지 않은 `solana-cli` 4.0.2와 `anchor-cli` 1.2.2로 로컬 테스트 네트워크에서 실행했습니다. 정확한 구분은 [확인한 내용](#tested)을 참고하세요.
 :::
@@ -48,7 +48,7 @@ Solana 수수료는 릴레이어에게 가므로 릴레이어가 손해를 보�
 
 | 제한 | 의미 | 한도 |
 | ----- | ------------- | ----- |
-| 블록 | 윈도우가 이 블록 수 이후에 만료됩니다. 테스트넷에서 블록은 약 1.4초가 걸리므로(2026년 11월 22일 확인) 3,600블록은 약 85분입니다 | 1에서 17,280 |
+| 블록 | 윈도우가 이 블록 수 이후에 만료됩니다. 테스트넷에서 블록은 약 1.5초가 걸리므로(2026년 12월 11일 측정) 3,600블록은 약 90분입니다 | 1에서 17,280 |
 | 트랜잭션 | 승인된 Solana 트랜잭션은 이후 실패하더라도 각각 하나로 계산됩니다 | 1에서 1,000 |
 | 가치 | 승인된 트랜잭션 때문에 계정의 네이티브 QOR가 감소한 모든 양이 수수료를 포함해 계산됩니다. 가치를 초과하게 될 트랜잭션은 거부되고 되돌려집니다. 가치는 uqor 또는 QOR로 지정하며, 예를 들면 `25qor`입니다 | 0보다 큼 |
 | 프로그램(선택) | 승인된 트랜잭션의 모든 명령은 나열된 프로그램 중 하나를 호출해야 합니다 | 최대 16 |
@@ -77,8 +77,8 @@ Solana 수수료는 릴레이어에게 가므로 릴레이어가 손해를 보�
 
 | 항목 | 값(테스트넷, 2026년 11월 22일) |
 | ---- | --------------------------------- |
-| 서명당 기본 수수료 | 0.045 QOR(45,000 uqor, 45,000,000 lamport). 가스당 최소 가스 가격 0.1 uqor에서 450,000 가스의 가격이며, `getFeeForMessage`가 이를 보고합니다 |
-| 화면의 단위 | `solana`는 금액을 **SOL**로 표시합니다. QoreChain에서 1 "SOL"은 1 QOR입니다. 1 uqor가 1,000 lamport이고 1 QOR가 1,000,000 uqor이기 때문입니다. "0.045 SOL"은 0.045 QOR로 읽으세요 |
+| 서명당 기본 수수료 | 테스트넷에서 v3.3.0부터 0.05 QOR(50,000 uqor, 50,000,000 lamport). 가스당 최소 가스 가격 0.1 uqor에서 500,000 가스의 가격이며, `getFeeForMessage`가 이를 보고합니다 |
+| 화면의 단위 | `solana`는 금액을 **SOL**로 표시합니다. QoreChain에서 1 "SOL"은 1 QOR입니다. 1 uqor가 1,000 lamport이고 1 QOR가 1,000,000 uqor이기 때문입니다. "0.05 SOL"은 0.05 QOR로 읽으세요 |
 | 우선 수수료 | 트랜잭션이 기본 수수료가 감당하는 것보다 많은 가스를 필요로 할 때만 적용됩니다. ComputeBudget 가격에 단위 한도를 곱한 값입니다 |
 | 배포 | 쓰기 트랜잭션마다 기본 수수료 하나, 그리고 프로그램을 닫으면 돌려받는 렌트 |
 
@@ -89,7 +89,7 @@ Solana 수수료는 릴레이어에게 가므로 릴레이어가 손해를 보�
 ```json
 {
   "code": -32002,
-  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 45000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
+  "message": "Transaction simulation failed: insufficient priority fee: the transaction pays 50000000 lamports, its carrier costs ... uqor ... set ComputeBudget SetComputeUnitPrice to <price> micro-lamports per compute unit, which covers it for a compute unit limit of <limit> or more ...",
   "data": {
     "computeUnitPrice": 0,
     "computeUnitLimit": 0,
@@ -133,7 +133,7 @@ Solana 수수료는 릴레이어에게 가므로 릴레이어가 손해를 보�
 | 논스 | Solana 키별 카운터로, 증명과 함께 윈도우를 열 때마다 증가합니다. 다음 증명은 현재 값에 서명해야 합니다 |
 | 운반 트랜잭션 | Solana 트랜잭션 하나를 블록으로 실어 나르는 Native 트랜잭션 |
 | 릴레이어 | 운반 트랜잭션에 서명하고 전송하는 계정. Solana 수수료로 비용을 보전받습니다 |
-| 블록해시 | Solana 트랜잭션의 기반이 되는 최근 블록 해시. 150슬롯, 여기서는 약 3.5분 동안 유효합니다 |
+| 블록해시 | Solana 트랜잭션의 기반이 되는 최근 블록 해시. 150슬롯, 여기서는 약 4분 동안 유효합니다 |
 
 ## 시작하기 전에 {#prerequisites}
 
@@ -157,7 +157,7 @@ anchor --version
 node -v
 ```
 
-**`qorechaind`에 대해.** 윈도우를 여는 것은 ML-DSA-87 서명이 필요한 Native 메시지이며, `tx pqc open-svm-window` 명령은 v3.2.9 이상에 포함되어 있습니다. 테스트넷 릴리스 매니페스트(`https://download.qore.host/testnet/latest.json`)에 명시된 번들을 받으세요. 매니페스트에는 버전 3.2.10이 올라 있습니다(2026년 11월 29일 확인). 릴리스 바이너리는 Linux용으로 빌드되며, 패키지된 macOS 바이너리는 없습니다. 윈도우를 위한 SDK 헬퍼는 아직 게시되지 않았습니다. 이 가이드의 나머지는 노드가 필요하지 않습니다.
+**`qorechaind`에 대해.** 윈도우를 여는 것은 ML-DSA-87 서명이 필요한 Native 메시지이며, `tx pqc open-svm-window` 명령은 v3.2.9 이상에 포함되어 있습니다. 테스트넷 릴리스 매니페스트(`https://download.qore.host/testnet/latest.json`)에 명시된 번들을 받으세요. 매니페스트에는 버전 3.3.0이 올라 있습니다(2026년 12월 11일 확인). 릴리스 바이너리는 Linux용으로 빌드되며, 패키지된 macOS 바이너리는 없습니다. 윈도우를 위한 SDK 헬퍼는 아직 게시되지 않았습니다. 이 가이드의 나머지는 노드가 필요하지 않습니다.
 
 테스트 QOR가 있는 QoreChain 계정([페이시](/dashboard/faucet)에서 받으세요)과 등록된 포스트 퀀텀 키도 필요합니다. 아직 하지 않았다면 먼저 [키 등록](/developer-guide/post-quantum-signing#pqc-key-registration)을 따르세요. 아래 명령은 계정 키를 `mykey`, 그 포스트 퀀텀 키를 `mykey-mldsa`라고 부릅니다.
 
@@ -195,7 +195,7 @@ curl -s https://api-testnet.qore.host/qorechain/svm/v1/params
 
 `"enabled":true`와 실시간 테스트넷의 한도가 보여야 합니다. `max_program_size` 10,485,760, `compute_budget_max` 1,400,000, `lamports_per_byte` 3,480, `max_cpi` 4입니다. `enabled`가 `false`이면 레인이 닫힌 것이며 아래의 어떤 것도 동작할 수 없습니다.
 
-공개 엔드포인트는 웹소켓을 제공하지 않으므로(2026년 11월 22일 웹소켓 업그레이드는 HTTP 405로 응답했습니다), 트랜잭션을 확인하는 명령(`solana program deploy`, `write-buffer`)에는 `--use-rpc`를 주어 도구가 일반 HTTP로 폴링하게 하세요. Anchor는 이중 대시 뒤에서 이를 받아들입니다.
+공개 엔드포인트는 웹소켓 연결을 수락하므로(2026년 12월 11일 확인) `--use-rpc`는 선택 사항입니다. 이를 지정하면 트랜잭션을 확인하는 명령(`solana program deploy`, `write-buffer`)이 일반 HTTP로 폴링합니다. Anchor는 이중 대시 뒤에서 이를 받아들입니다.
 
 ### 2단계: Solana 키페어 두 개 만들기 {#step-keys}
 
@@ -319,7 +319,7 @@ node keyproof.mjs window.json <your qor address>
 
 ### 5단계: 윈도우 열기 {#step-open}
 
-트랜잭션을 만든 다음 포스트 퀀텀 서명을 추가합니다. 이 예시는 3,600블록(약 85분), 최대 10개 트랜잭션, 총 10 QOR(가치와 수수료 합계)의 윈도우를 열고, System 프로그램(전송)과 로더(배포)로 한정합니다.
+트랜잭션을 만든 다음 포스트 퀀텀 서명을 추가합니다. 이 예시는 3,600블록(약 90분), 최대 10개 트랜잭션, 총 10 QOR(가치와 수수료 합계)의 윈도우를 열고, System 프로그램(전송)과 로더(배포)로 한정합니다.
 
 ```bash
 export QNODE=https://rpc-testnet.qore.host:443
@@ -362,7 +362,7 @@ qsol transfer <DEPLOYER_PUBKEY> 5 --keypair ~/qore-svm/window.json --allow-unfun
 qsol balance <DEPLOYER_PUBKEY>
 ```
 
-첫 줄은 윈도우 키가 보는 사용자의 네이티브 잔액을 보여 줍니다("SOL"은 QOR로 읽으세요). 두 번째는 5 QOR를 보냅니다. `--keypair` 플래그는 이 명령 하나에서 윈도우 키를 서명자로 만들며, 배포자가 아직 아무것도 보유하지 않으므로 `--allow-unfunded-recipient`가 필요합니다. 세 번째는 `5 SOL`, 즉 5 QOR를 보여야 합니다. 이 전송은 사용자의 계정에 총 5.045 QOR가 듭니다. 5 QOR에 기본 수수료 0.045 QOR를 더한 값이며, 윈도우 카운터(`used_txs` 1, `used_value` 5,045,000)가 이를 보여 줍니다.
+첫 줄은 윈도우 키가 보는 사용자의 네이티브 잔액을 보여 줍니다("SOL"은 QOR로 읽으세요). 두 번째는 5 QOR를 보냅니다. `--keypair` 플래그는 이 명령 하나에서 윈도우 키를 서명자로 만들며, 배포자가 아직 아무것도 보유하지 않으므로 `--allow-unfunded-recipient`가 필요합니다. 세 번째는 `5 SOL`, 즉 5 QOR를 보여야 합니다. 이 전송은 사용자의 계정에 총 5.05 QOR가 듭니다. 5 QOR에 기본 수수료 0.05 QOR를 더한 값이며, 윈도우 카운터(`used_txs` 1, `used_value` 5,050,000)가 이를 보여 줍니다.
 
 공개 게이트웨이 없이 전송하려면 [공개 게이트웨이 없이 전송하기](#relay)를 보세요.
 
@@ -414,7 +414,7 @@ ls -l target/deploy
 qsol program deploy target/deploy/hello.so --program-id target/deploy/hello-keypair.json --use-rpc
 ```
 
-이는 프로그램을 약 20개의 작은 트랜잭션으로 쓴 다음 배포합니다. `solana`는 먼저 비용을 추정하고 잔액을 확인합니다. 18,896바이트 빌드의 경우 2026년 11월 22일에 지출 0.133 QOR(렌트)와 수수료 1.035 QOR를 출력했으며, 이는 0.045 QOR의 트랜잭션 23개입니다. 마지막에 `Program Id: <address>`가 보여야 합니다. 확인하세요.
+이는 프로그램을 약 20개의 작은 트랜잭션으로 쓴 다음 배포합니다. `solana`는 먼저 비용을 추정하고 잔액을 확인합니다. 18,896바이트 빌드의 경우 2026년 11월 22일에 지출 0.133 QOR(렌트)와 수수료 1.035 QOR를 출력했으며, 이는 당시의 0.045 QOR 수수료(v3.3.0부터 0.05 QOR)로 트랜잭션 23개였습니다. 마지막에 `Program Id: <address>`가 보여야 합니다. 확인하세요.
 
 ```bash
 qsol program show <program id>
@@ -434,7 +434,7 @@ anchor deploy --provider.cluster https://svm-testnet.qore.host \
   --provider.wallet ~/qore-svm/deployer.json -- --use-rpc
 ```
 
-`anchor build`는 템플릿 프로그램을 컴파일하고 `anchor deploy`는 `declare_id!`의 프로그램 id로 배포합니다. 템플릿 프로그램은 약 130 KB이며 0.045 QOR의 쓰기 트랜잭션 약 130개에 해당하므로, 먼저 배포자에게 최소 10 QOR를 충전하세요. 릴리스 전 실행에서 128 KB 프로그램은 약 6.8 QOR가 들었고, 대부분은 쓰기 수수료이며 렌트는 닫을 때 돌아옵니다. 코드를 바꾼 뒤 두 번째 `anchor deploy`를 하면 프로그램이 업그레이드됩니다. Anchor는 로컬 주소에 대한 IDL 업로드를 건너뛰며, 테스트넷으로의 IDL 업로드는 테스트하지 않았습니다.
+`anchor build`는 템플릿 프로그램을 컴파일하고 `anchor deploy`는 `declare_id!`의 프로그램 id로 배포합니다. 템플릿 프로그램은 약 130 KB이며 0.05 QOR의 쓰기 트랜잭션 약 130개에 해당하므로, 먼저 배포자에게 최소 10 QOR를 충전하세요. 릴리스 전 실행에서 128 KB 프로그램은 약 6.8 QOR가 들었고, 대부분은 쓰기 수수료이며 렌트는 닫을 때 돌아옵니다. 코드를 바꾼 뒤 두 번째 `anchor deploy`를 하면 프로그램이 업그레이드됩니다. Anchor는 로컬 주소에 대한 IDL 업로드를 건너뛰며, 테스트넷으로의 IDL 업로드는 테스트하지 않았습니다.
 
 ### 9단계: 프로그램 호출 {#step-call}
 
@@ -468,7 +468,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const signature = await conn.sendRawTransaction(tx.serialize()); // preflight runs on the gateway
   console.log("signature:", signature);
 
-  // The public endpoint serves no websocket, so poll instead of confirmTransaction.
+  // Poll for the status over plain HTTP.
   for (;;) {
     const { value } = await conn.getSignatureStatuses([signature]);
     if (value[0]) { console.log("status:", value[0].confirmationStatus, "err:", JSON.stringify(value[0].err)); break; }
@@ -485,7 +485,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 node call.cjs ~/qore-svm/deployer.json <program id> "hello"
 ```
 
-스크립트는 프로그램에 대한 명령 하나를 만들고, 배포자 키로 서명하고, 전송하고, 서명에 상태가 생길 때까지 폴링한 다음 프로그램의 로그를 출력합니다. 수수료 지불자는 배포자이므로 윈도우가 필요하지 않습니다. 서명, `status: finalized err: null`, `fee (lamports): 45000000`, 그리고 다음과 같은 로그가 보여야 합니다(형태는 릴리스 전 실행에서 가져왔으며, 메시지는 프로그램 자체의 것입니다).
+스크립트는 프로그램에 대한 명령 하나를 만들고, 배포자 키로 서명하고, 전송하고, 서명에 상태가 생길 때까지 폴링한 다음 프로그램의 로그를 출력합니다. 수수료 지불자는 배포자이므로 윈도우가 필요하지 않습니다. 서명, `status: finalized err: null`, `fee (lamports): 50000000`, 그리고 다음과 같은 로그가 보여야 합니다(형태는 릴리스 전 실행에서 가져왔으며, 메시지는 프로그램 자체의 것입니다).
 
 ```text
 Program <program id> invoke [1]
@@ -541,7 +541,7 @@ qorechaind tx pqc cosign window-close.json --from mykey --pqc-key mykey-mldsa \
 
 공개 게이트웨이 없이 Solana 트랜잭션을 전송하는 방법은 두 가지입니다.
 
-**명령줄로 트랜잭션 하나.** QOR를 보유하고 등록된 포스트 퀀텀 키가 있는 모든 네이티브 계정은 사용자가 서명한 Solana 트랜잭션을 운반할 수 있습니다. 먼저 예를 들어 web3.js로 Solana 트랜잭션을 만들고 서명한 다음 base64로 출력하세요(`tx.serialize().toString("base64")`). 트랜잭션은 사용한 블록해시 이후 약 3.5분 동안 유효합니다. 그다음:
+**명령줄로 트랜잭션 하나.** QOR를 보유하고 등록된 포스트 퀀텀 키가 있는 모든 네이티브 계정은 사용자가 서명한 Solana 트랜잭션을 운반할 수 있습니다. 먼저 예를 들어 web3.js로 Solana 트랜잭션을 만들고 서명한 다음 base64로 출력하세요(`tx.serialize().toString("base64")`). 트랜잭션은 사용한 블록해시 이후 약 4분 동안 유효합니다. 그다음:
 
 ```bash
 qorechaind tx svm solana-tx <base64 transaction> --from mykey \
@@ -552,11 +552,11 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas`와 `--fees`는 드라이 런으로 정하세요. 먼저 `tx pqc cosign`을 `--dry-run`과 함께 실행해(가스 추정치를 출력하고 아무것도 전송하지 않습니다) 추정치에 30%를 더한 값을 `<GAS>`로, `<GAS>`에 0.1 uqor를 곱한 금액 이상을 `<FEES>`로 사용합니다. 단순 전송은 대략 30만~40만 가스가 필요하고, 배포나 코드를 담은 제안은 훨씬 더 많이 필요합니다.
 
-테스트넷 실측: 이 방식으로 중계한 단순 전송은 327,570 가스를 사용했으므로 `--gas 400000 --fees 40000uqor`를 쓰세요. 300,000이면 가스가 부족합니다. 지불자에게는 서명한 Solana 수수료(45,000,000 lamports, 0.045 QOR)도 부과됩니다.
+테스트넷 실측: 이 방식으로 중계한 단순 전송은 327,570 가스를 사용했으므로 `--gas 400000 --fees 40000uqor`를 쓰세요. 300,000이면 가스가 부족합니다. 지불자에게는 서명한 Solana 수수료(테스트넷에서 v3.3.0부터 50,000,000 lamports, 0.05 QOR)도 부과됩니다.
 
-`--from`의 계정이 릴레이어입니다. 운반 트랜잭션에 서명하고 가스를 지불하며, Solana 수수료 지불자가 이를 보전합니다. 릴레이어는 Solana 트랜잭션에 대한 어떤 권한도 얻지 않습니다. 운반 트랜잭션의 수수료는 Solana 트랜잭션이 지불하는 것으로 충당되어야 하며, 서명 하나에 45,000 uqor입니다. 이는 전송이나 호출에는 실용적이지만, 쓰기 트랜잭션이 많은 배포에는 그렇지 않습니다. 이 경로는 이 페이지를 위해 실제 테스트넷에서 실행하지 않았습니다.
+`--from`의 계정이 릴레이어입니다. 운반 트랜잭션에 서명하고 가스를 지불하며, Solana 수수료 지불자가 이를 보전합니다. 릴레이어는 Solana 트랜잭션에 대한 어떤 권한도 얻지 않습니다. 운반 트랜잭션의 수수료는 Solana 트랜잭션이 지불하는 것으로 충당되어야 하며, 서명 하나에 50,000 uqor입니다. 이는 전송이나 호출에는 실용적이지만, 쓰기 트랜잭션이 많은 배포에는 그렇지 않습니다. 이 경로는 이 페이지를 위해 실제 테스트넷에서 실행하지 않았습니다.
 
-**자체 게이트웨이.** 테스트넷을 따르고 현재 릴리스(v3.2.10)를 실행하는 노드는 포트 8899에서 Solana JSON-RPC를 제공하며, `app.toml`의 `[svm-rpc]` 섹션에 릴레이어를 지정하면 릴레이합니다. `relayer-key`(노드 키링에 있는 충전된 계정, 또는 쉼표로 구분한 여러 개), `relayer-pqc-key`(노드의 `pqc` 폴더 아래 그 ML-DSA-87 키), `relayer-keyring-backend`입니다. `relayer-key`가 비어 있으면 `sendTransaction`이 거부됩니다. `relayer-fee`는 비워 두세요. 그러면 릴레이어가 Solana 트랜잭션이 지불하는 것에서 각 운반 트랜잭션의 가격을 정하므로 손해를 보지 않습니다. 릴리스 번들의 `lib/` 폴더 전체를 복사하세요. 이 설정은 이 페이지를 위해 실행하지 않았습니다. 노드 자체는 [노드 실행하기](/developer-guide/running-a-node)를 참고하세요.
+**자체 게이트웨이.** 테스트넷을 따르고 현재 릴리스(v3.3.0)를 실행하는 노드는 포트 8899에서 Solana JSON-RPC를 제공하며, `app.toml`의 `[svm-rpc]` 섹션에 릴레이어를 지정하면 릴레이합니다. `relayer-key`(노드 키링에 있는 충전된 계정, 또는 쉼표로 구분한 여러 개), `relayer-pqc-key`(노드의 `pqc` 폴더 아래 그 ML-DSA-87 키), `relayer-keyring-backend`입니다. `relayer-key`가 비어 있으면 `sendTransaction`이 거부됩니다. `relayer-fee`는 비워 두세요. 그러면 릴레이어가 Solana 트랜잭션이 지불하는 것에서 각 운반 트랜잭션의 가격을 정하므로 손해를 보지 않습니다. 릴리스 번들의 `lib/` 폴더 전체를 복사하세요. 이 설정은 이 페이지를 위해 실행하지 않았습니다. 노드 자체는 [노드 실행하기](/developer-guide/running-a-node)를 참고하세요.
 
 ## 계획해야 할 한도 {#limits}
 
@@ -579,7 +579,6 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 | `Error: Account <key> has insufficient funds for spend (X SOL) + fee (Y SOL)`(live, `solana`에서) | 키가 아무것도 보유하지 않습니다. SOL은 QOR로 읽으세요 | 윈도우를 열고 키를 충전하거나, 윈도우를 열고 윈도우 키를 서명자로 사용하세요 |
 | 시뮬레이션 `InsufficientFundsForFee`, 로그 `fee payer ... has no account: insufficient fee`(live) | 같은 원인을 시뮬레이션에서 본 것입니다 | 같은 해결 방법 |
 | `invalid solana transaction: no signatures`, `truncated: need 2 bytes at 1`(코드 `-32602`, live) | 바이트가 서명된 Solana 트랜잭션이 아닙니다 | 서명된 전체 와이어 트랜잭션을 base64 또는 base58로 보내세요 |
-| 웹소켓 업그레이드에 HTTP 405(live) | 공개 엔드포인트는 웹소켓을 제공하지 않습니다 | `solana program deploy`와 `write-buffer`에 `--use-rpc`를 추가하고, 스크립트에서는 `getSignatureStatuses`로 폴링하세요 |
 | `-32002 ... insufficient priority fee ...` | 트랜잭션이 운반 트랜잭션의 비용보다 적게 지불합니다 | 오류 `data`의 ComputeBudget 가격과 단위 한도를 설정하세요. [수수료](#fees) 참조 |
 | `-32002 ... SVM authorisation window exhausted` | 윈도우의 블록, 트랜잭션, 가치가 소진되었거나 트랜잭션이 가치를 초과하게 됩니다 | 윈도우를 읽고, 더 높은 가치나 더 많은 트랜잭션으로 새로 여세요 |
 | `no open SVM authorisation window`(코드스페이스 `pqc`, 코드 341) | 키에 활성 윈도우가 없습니다 | 하나 여세요(5단계) |
@@ -619,7 +618,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 ## 메인넷 {#mainnet}
 
-메인넷은 2026년 11월 26일부터 v3.2.9를 실행하지만, 이 중 어느 것도 그곳에서 사용할 수 없습니다. SVM 레인은 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용이며, 크로스 VM 호출은 일시 중지된 상태이고, 컨트랙트 업로드는 거버넌스 전용입니다. 메인넷을 상대로 윈도우를 열거나, 배포하거나, Solana 트랜잭션을 보내지 마세요. 테스트넷만을 대상으로 계획하세요.
+메인넷은 2026년 12월 9일부터 v3.2.10을 실행하지만, 이 중 어느 것도 그곳에서 사용할 수 없습니다. SVM 레인은 꺼져 있고, 공개 SVM 엔드포인트는 읽기 전용이며, 크로스 VM 호출은 일시 중지된 상태이고, 컨트랙트 업로드는 거버넌스 전용입니다. 메인넷을 상대로 윈도우를 열거나, 배포하거나, Solana 트랜잭션을 보내지 마세요. 테스트넷만을 대상으로 계획하세요.
 
 ## 함께 보기 {#see-also}
 

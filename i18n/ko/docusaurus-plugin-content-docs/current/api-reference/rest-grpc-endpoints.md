@@ -18,7 +18,7 @@ QoreChain은 프로그래밍 방식 접근을 위해 세 가지 기본 인터페
 모든 REST 엔드포인트는 JSON을 반환합니다. gRPC 엔드포인트는 Protocol Buffers를 사용하며 어떤 gRPC 클라이언트로도 사용할 수 있습니다. RPC 인터페이스는 합의 수준의 조회와 트랜잭션 브로드캐스트를 제공합니다.
 
 :::note
-이 인터페이스들은 **`qorechain-vladi`** 메인넷(2026년 6월 7일부터 가동 중)과 **`qorechain-diana`** 테스트넷 모두에서 사용할 수 있습니다. 테스트넷은 노드 릴리스 **v3.2.10**(2026년 11월 24일 높이 10,654,800에서 테스트넷 거버넌스가 적용. 그에 앞서 v3.2.9는 2026년 11월 20일 높이 10,424,000에서, v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 2026년 11월 6일 높이 9,594,600에서 적용)을, 메인넷은 2026년 11월 26일부터 **v3.2.9**를 실행합니다(거버넌스 제안 18, 높이 4,420,000). 그 전에는 2026년 11월 18일부터 v3.2.8이었습니다(거버넌스 제안 17, 높이 4,273,000). 메인넷은 2026년 11월 12일 높이 4,164,600에서 v3.2.7을 적용했으며(거버넌스 제안 16. 그에 앞서 v3.2.6은 2026년 11월 4일 높이 4,020,000에서 거버넌스 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다), 테스트넷은 2026년 10월 26일 높이 8,890,800에서 v3.2.5를, 2026년 10월 27일 높이 8,970,638에서 v3.2.6을, 높이 9,594,600에서 v3.2.7을, 높이 9,929,500에서 v3.2.8을, 높이 10,424,000에서 v3.2.9를, 높이 10,654,800에서 v3.2.10을 적용했습니다. 릴리스가 추가한 라우트와 필드는 해당 네트워크가 그 릴리스를 적용한 뒤에야 나타납니다. 아래에서 2026년 11월 4일로 표시된 라우트 확인은 v3.2.6 업그레이드 이후 공개 메인넷 호스트를 대상으로 수행했습니다. **v3.2.7**로 표시된 라우트는 2026년 11월 7일 공개 테스트넷 호스트에서, 그리고 메인넷이 v3.2.7을 적용한 뒤인 2026년 11월 12일 공개 메인넷 호스트에서 확인했습니다(모두 라우팅됨. 각 라우트의 설명 참조). 아래의 기본 URL은 로컬에서 실행 중인 노드를 기준으로 합니다. 공개 호스팅 엔드포인트는 `https://api.qore.host` / `https://api-testnet.qore.host`(REST)와 `https://rpc.qore.host` / `https://rpc-testnet.qore.host`(RPC)이며, [네트워크](/appendix/networks#public-endpoints)에 정리되어 있습니다. **공개 gRPC 엔드포인트는 없습니다**: 호스트 이름 `grpc.qore.host`와 `grpc-testnet.qore.host`는 존재하지 않으므로, gRPC가 필요하면 직접 노드를 실행하십시오.
+이 인터페이스들은 **`qorechain-vladi`** 메인넷(최초 출시 2026년 6월 7일, 현재 체인의 첫 블록 2026년 6월 29일)과 **`qorechain-diana`** 테스트넷 모두에서 사용할 수 있습니다. 테스트넷은 노드 릴리스 **v3.3.0**(2026년 12월 8일 높이 11,529,500에서 테스트넷 거버넌스가 적용. 그에 앞서 v3.2.10은 2026년 11월 24일 높이 10,654,800에서, v3.2.9는 2026년 11월 20일 높이 10,424,000에서, v3.2.8은 2026년 11월 12일 높이 9,929,500에서, v3.2.7은 2026년 11월 6일 높이 9,594,600에서 적용)을, 메인넷은 2026년 12월 9일부터 **v3.2.10**을 실행합니다(긴급 거버넌스 제안 21, 높이 4,653,500). 그 전에는 2026년 11월 26일부터 v3.2.9(거버넌스 제안 18, 높이 4,420,000), 2026년 11월 18일부터 v3.2.8이었습니다(거버넌스 제안 17, 높이 4,273,000). 메인넷은 2026년 11월 12일 높이 4,164,600에서 v3.2.7을 적용했으며(거버넌스 제안 16. 그에 앞서 v3.2.6은 2026년 11월 4일 높이 4,020,000에서 거버넌스 제안 15로, v3.2.5는 2026년 10월 29일 높이 3,906,833에서 제안 14로, v3.2.4는 2026년 10월 23일 높이 3,742,566에서 적용되었습니다), 테스트넷은 2026년 10월 26일 높이 8,890,800에서 v3.2.5를, 2026년 10월 27일 높이 8,970,638에서 v3.2.6을, 높이 9,594,600에서 v3.2.7을, 높이 9,929,500에서 v3.2.8을, 높이 10,424,000에서 v3.2.9를, 높이 10,654,800에서 v3.2.10을, 높이 11,529,500에서 v3.3.0을 적용했습니다. 릴리스가 추가한 라우트와 필드는 해당 네트워크가 그 릴리스를 적용한 뒤에야 나타납니다. 아래에서 2026년 11월 4일로 표시된 라우트 확인은 v3.2.6 업그레이드 이후 공개 메인넷 호스트를 대상으로 수행했습니다. **v3.2.7**로 표시된 라우트는 2026년 11월 7일 공개 테스트넷 호스트에서, 그리고 메인넷이 v3.2.7을 적용한 뒤인 2026년 11월 12일 공개 메인넷 호스트에서 확인했습니다(모두 라우팅됨. 각 라우트의 설명 참조). 아래의 기본 URL은 로컬에서 실행 중인 노드를 기준으로 합니다. 공개 호스팅 엔드포인트는 `https://api.qore.host` / `https://api-testnet.qore.host`(REST)와 `https://rpc.qore.host` / `https://rpc-testnet.qore.host`(RPC)이며, [네트워크](/appendix/networks#public-endpoints)에 정리되어 있습니다. **공개 gRPC 엔드포인트는 없습니다**: 호스트 이름 `grpc.qore.host`와 `grpc-testnet.qore.host`는 존재하지 않으므로, gRPC가 필요하면 직접 노드를 실행하십시오.
 :::
 
 ## 기본 URL
@@ -43,7 +43,7 @@ QoreChain 전용 모듈은 REST에서 `/qorechain/<module>/v1/...` 접두사 아
 | ------ | ---------------------------------------- | --------------------------------------------------------------------------- |
 | GET    | `/qorechain/pqc/v1/account/{address}`    | 계정의 포스트 양자 키 등록 정보(`found`, 키 유형, 알고리즘) |
 | GET    | `/qorechain/pqc/v1/evm_window/{address}` | 계정의 EVM 레인 승인 윈도우와 그 잔여 한도          |
-| GET    | `/qorechain/pqc/v1/evm_limits`           | 적용 중인 EVM 가스 한도(트랜잭션당 30,000,000), v3.2.8부터 두 네트워크에서 제공됩니다(메인넷은 2026년 11월 18일부터이며, 2026년 11월 19일 읽기에서는 `tx_max_gas` 30,000,000, `precompile_input_max_bytes` 16,384). v3.2.8 이전 노드는 `501`로 응답합니다 |
+| GET    | `/qorechain/pqc/v1/evm_limits`           | 적용 중인 EVM 가스 한도(트랜잭션당 메인넷은 30,000,000, 테스트넷은 v3.3.0부터 16,777,216), v3.2.8부터 두 네트워크에서 제공됩니다(메인넷은 2026년 11월 18일부터이며, 2026년 11월 19일 읽기에서는 `tx_max_gas` 30,000,000, `precompile_input_max_bytes` 16,384). v3.2.8 이전 노드는 `501`로 응답합니다 |
 | GET    | `/qorechain/pqc/v1/evm_delegation_consent/{address}` | 계정의 EIP-7702 위임 동의, 현재 위임 및 EVM 논스(v3.2.2부터) |
 | GET    | `/qorechain/pqc/v1/protocol_features`    | **v3.2.4**(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터이며 이전 릴리스 노드에서는 `501`). 바이너리가 알고 있는 모든 프로토콜 기능과 `enabled`, `known`, `staged` 플래그 |
 | GET    | `/qorechain/pqc/v1/kem/{address}`        | **v3.2.5**(메인넷은 2026년 10월 29일부터, 테스트넷은 10월 26일부터 두 네트워크 모두 제공하며 이전 노드에서는 `501`). 네이티브 키 레지스트리에서 주소에 등록된 ML-KEM 암호화 키: 등록된 것이 없으면 `{"found":false,"key":null}` |
@@ -168,7 +168,7 @@ curl -s https://api.qore.host/qorechain/bridge/v1/config
 `chains/{chain_id}`는 `{"chain": {"chain_id": "ethereum", "name": "Ethereum", "chain_type": "evm", "bridge_contract": "0x000…0", "status": "pending", "min_confirmations": 12, ...}}`와 같은 항목 하나를 반환합니다.
 
 :::caution 브리지는 아직 가동되지 않았습니다
-구성된 37개의 브리지 체인은 두 네트워크 모두에서 `"status": "pending"`으로 보고되며, `validators`와 `operations`는 빈 목록입니다. 이 라우트들은 모듈의 구성을 보여 줄 뿐, 오늘 자산을 브리지할 수 있다는 의미가 아닙니다. [브리지 아키텍처](/architecture/bridge-architecture)를 참조하십시오.
+구성된 37개의 브리지 체인은 두 네트워크 모두에서 `"status": "pending"`으로 보고되며, `operations`는 두 네트워크 모두에서 빈 목록입니다. `validators`는 메인넷에서는 비어 있고, 테스트넷에는 세 개가 등록되어 있습니다(2026년 12월 11일). 이 라우트들은 모듈의 구성을 보여 줄 뿐, 오늘 자산을 브리지할 수 있다는 의미가 아닙니다. [브리지 아키텍처](/architecture/bridge-architecture)를 참조하십시오.
 :::
 
 ## 멀티레이어 모듈 {#multilayer-module}
@@ -207,11 +207,11 @@ curl -s https://api.qore.host/qorechain/multilayer/v1/params
 }
 ```
 
-작성 시점 기준으로 `layers`는 두 네트워크 모두에서 빈 목록입니다. 샘플은 메인넷 응답이며, 테스트넷에서는 `max_sidechains`가 `64`입니다(빌더 이벤트를 위해 거버넌스 제안 16으로 상향, 2026년 10월 25일 통과).
+`layers`는 메인넷에서는 빈 목록이고, 테스트넷에는 33개가 있습니다(2026년 12월 11일). 샘플은 메인넷 응답이며, 테스트넷에서는 `max_sidechains`가 `64`입니다(빌더 이벤트를 위해 거버넌스 제안 16으로 상향, 2026년 10월 25일 통과).
 
 ## 소각 모듈 {#burn-module}
 
-소각 모듈의 읽기 전용 상태는 `/qorechain/burn/v1/...` 아래에서 REST로 노출됩니다. 소각 `params`에는 예를 들어 `gas_burn_rate=0.30`이 포함됩니다.
+소각 모듈의 읽기 전용 상태는 `/qorechain/burn/v1/...` 아래에서 REST로 노출됩니다. 소각 `params`에는 예를 들어 `gas_burn_rate`(메인넷 0.30, 테스트넷 0.10)가 포함됩니다.
 
 | 메서드 | 엔드포인트                              | 설명                                                    |
 | ------ | ------------------------------------- | -------------------------------------------------------------- |
@@ -308,7 +308,7 @@ curl -s https://api.qore.host/qorechain/amm/v1/params
 }
 ```
 
-일곱 개의 AMM 라우트 모두 두 네트워크에서 응답합니다(2026년 10월 27일 확인). 작성 시점 기준으로 두 네트워크 모두에 풀이 없습니다(`{"pools": []}`). 일치하는 항목이 없는 입력에 대한 응답은 다음과 같습니다. 알 수 없는 ID의 `pools/{pool_id}`는 HTTP `404`(`{"code":5,"message":"pool 1 not found"}`)를, 해당 쌍의 풀이 없는 `pool_by_denoms`는 `404`(`no pool for uqor/foo`)를, 알 수 없는 풀에 대한 견적은 HTTP `400`과 `{"code":3,"message":"pool not found"}`를 반환합니다. `pools/{pool_id}/lp/{address}`는 LP 포지션이 없는 주소에 대해 `{"balance":"0"}`을 반환합니다(주소는 유효한 `qor1` bech32 주소여야 하며, 그렇지 않으면 `400`). 두 견적 라우트와 `pool_by_denoms`는 쿼리 문자열에서 입력을 읽으므로 파라미터가 필요합니다. `amount_in` / `amount_out` 없이는 `400`(`invalid amount_in` / `invalid amount_out`)으로 응답합니다.
+일곱 개의 AMM 라우트 모두 두 네트워크에서 응답합니다(2026년 10월 27일 확인). 메인넷에는 풀이 없으며(`{"pools": []}`), 테스트넷에는 풀이 있습니다(2026년 12월 11일 기준 7개). 일치하는 항목이 없는 입력에 대한 응답은 다음과 같습니다. 알 수 없는 ID의 `pools/{pool_id}`는 HTTP `404`(`{"code":5,"message":"pool 1 not found"}`)를, 해당 쌍의 풀이 없는 `pool_by_denoms`는 `404`(`no pool for uqor/foo`)를, 알 수 없는 풀에 대한 견적은 HTTP `400`과 `{"code":3,"message":"pool not found"}`를 반환합니다. `pools/{pool_id}/lp/{address}`는 LP 포지션이 없는 주소에 대해 `{"balance":"0"}`을 반환합니다(주소는 유효한 `qor1` bech32 주소여야 하며, 그렇지 않으면 `400`). 두 견적 라우트와 `pool_by_denoms`는 쿼리 문자열에서 입력을 읽으므로 파라미터가 필요합니다. `amount_in` / `amount_out` 없이는 `400`(`invalid amount_in` / `invalid amount_out`)으로 응답합니다.
 
 테스트넷에서는 풀에 필요한 두 번째 디노미네이션을 사용할 수 있습니다. 거버넌스로 등록된 세 가지 테스트 토큰이며, [테스트넷 테스트 토큰(Fest)](#fest-tokens)을 참조하십시오. 메인넷에는 이에 해당하는 것이 없으며, 메인넷의 뱅크 디노미네이션은 `uqor` 하나뿐입니다.
 
@@ -395,7 +395,7 @@ curl -s https://api.qore.host/qorechain/lightnode/v1/reward_pool
 `reserved`는 풀에서 따로 보류되어 거버넌스 투표로만 이동할 수 있는 부분입니다. 노드별 한도는 `uqor` 단위입니다. `max_reward_per_block_per_node`는 블록당 상한이며, v3.2.3부터 `max_reward_per_month_per_node`(`2000000000` uqor = 30일당 2,000 QOR)는 월 상한으로서 블록 시간과 가동 시간에 비례해 산정되므로 더 이상 블록 생성 속도에 좌우되지 않습니다. 상한은 약속된 금액이 아닙니다. 이 샘플은 거버넌스가 이전 적립금을 해제한 뒤(제안 8, 2026년 10월 19일) 2026년 10월 23일에 읽은 실제 메인넷 응답입니다. v3.2.4부터(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터) 응답에 `monthly_cap_active`, `last_distribution_time`, `last_distribution_height`도 포함되며, 노드의 한도는 해당 노드 자신의 등록 시점부터 시작됩니다.
 
 :::note 등록에는 라이선스가 필요합니다
-체인은 유효한 `lightnode_operator` 라이선스 부여 없이는 라이트 노드 등록을 거부합니다(`holders/lightnode_operator`가 부여 목록을 보여 줍니다). 2026년 10월 27일 기준으로 `stats`는 메인넷과 테스트넷 모두에서 `"total_registered": "1"`을 보고합니다. 프로그램 상태는 [라이트 노드](/light-node/overview)를 참조하십시오.
+체인은 유효한 `lightnode_operator` 라이선스 부여 없이는 라이트 노드 등록을 거부합니다(`holders/lightnode_operator`가 부여 목록을 보여 줍니다). 2026년 12월 11일 기준으로 `stats`는 메인넷과 테스트넷 모두에서 `"total_registered": "4"`을 보고합니다. 프로그램 상태는 [라이트 노드](/light-node/overview)를 참조하십시오.
 :::
 
 ## RDK 모듈 {#rdk-module}
@@ -430,9 +430,9 @@ curl -s https://api.qore.host/qorechain/rdk/v1/params
 }
 ```
 
-작성 시점 기준으로 `rollups`는 두 네트워크 모두에서 빈 목록이므로, 롤업별 라우트는 `404`로 응답합니다(예: `{"code":5,"message":"rollup foo not found"}`). `default_challenge_window`는 초 단위(`604800`)로 표현됩니다. v3.2.4부터 새로 제출된 배치의 낙관적 챌린지 윈도우는 블록 시간으로 측정됩니다. 테스트넷에서는 높이 8,337,253(2026년 10월 19일)부터, 메인넷에서는 높이 3,742,566(2026년 10월 23일)부터입니다. 업그레이드 이전에는 체인이 초 값을 블록당 6초로 고정하여 블록 수로 환산했습니다. 테스트넷에서는 거버넌스 제안 17(2026년 10월 27일 통과)이 빌더 이벤트를 위해 `default_challenge_window`를 `3600`(1시간)으로, `max_rollups`를 `200`으로 설정했으므로, 위 샘플(메인넷)은 이 부분에서 테스트넷과 다릅니다. 작성 시점에 테스트넷의 `rollups`는 여전히 빈 목록입니다.
+메인넷에서는 `rollups`가 빈 목록이므로, 그곳에서 롤업별 라우트는 `404`로 응답합니다(예: `{"code":5,"message":"rollup foo not found"}`). `default_challenge_window`는 초 단위(`604800`)로 표현됩니다. v3.2.4부터 새로 제출된 배치의 낙관적 챌린지 윈도우는 블록 시간으로 측정됩니다. 테스트넷에서는 높이 8,337,253(2026년 10월 19일)부터, 메인넷에서는 높이 3,742,566(2026년 10월 23일)부터입니다. 업그레이드 이전에는 체인이 초 값을 블록당 6초로 고정하여 블록 수로 환산했습니다. 테스트넷에서는 거버넌스 제안 17(2026년 10월 27일 통과)이 빌더 이벤트를 위해 `default_challenge_window`를 `3600`(1시간)으로, `max_rollups`를 `200`으로 설정했으므로, 위 샘플(메인넷)은 이 부분에서 테스트넷과 다릅니다. 2026년 12월 11일 기준으로 테스트넷에는 롤업이 30개 있었습니다.
 
-**v3.2.7(테스트넷은 2026년 11월 6일부터. `rdk-zk-verification-key` 스위치는 메인넷에서 2026년 11월 12일부터 켜져 있음):** ZK 롤업은 `MsgSetVerificationKey`로 검증 키를 등록할 수 있으며(이후 `MsgUpdateVerificationKey`로 변경), 키가 없는 롤업의 ZK 배치는 수수료가 지불되기 전에 거부됩니다. 이들은 쿼리가 아니라 메시지입니다. 등록된 키를 읽는 REST 라우트는 없으며(명백한 경로들은 2026년 11월 7일에 `501`로 응답했습니다), 테스트넷에는 등록된 ZK 롤업이 없으므로(`rollups`가 비어 있음. 메인넷도 2026년 11월 4일 마지막으로 확인했을 때 없었음) 등록은 여기서 끝까지 실행해 보지 못했습니다. [버전 이력](/appendix/version-history#v327)을 참조하십시오.
+**v3.2.7(테스트넷은 2026년 11월 6일부터. `rdk-zk-verification-key` 스위치는 메인넷에서 2026년 11월 12일부터 켜져 있음):** ZK 롤업은 `MsgSetVerificationKey`로 검증 키를 등록할 수 있으며(이후 `MsgUpdateVerificationKey`로 변경), 키가 없는 롤업의 ZK 배치는 수수료가 지불되기 전에 거부됩니다. 이들은 쿼리가 아니라 메시지입니다. 등록된 키를 읽는 REST 라우트는 없으며(명백한 경로들은 2026년 11월 7일에 `501`로 응답했습니다), 이 페이지를 위해 등록을 실행해 보지는 않았습니다. 2026년 12월 11일 기준으로 테스트넷의 롤업 목록에는 ZK(SNARK) 롤업이 포함되어 있었고, 메인넷에는 롤업이 없었습니다. [버전 이력](/appendix/version-history#v327)을 참조하십시오.
 
 ## 인플레이션 모듈 {#inflation-module}
 
@@ -532,7 +532,7 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 
 **APR 라우트(v3.2.7).** 2026년 11월 12일 메인넷 라우트는 `source` `emission`, `bonus_enabled` `true`, `max_total_apy_bps` `2500`과 함께 `200`으로 응답했고, 위임자 라우트는 유효하지 않은 주소에 `400`으로 응답했습니다. `GET /qorechain/stakingtier/v1/apr`는 `base`(`gross_base_apr_bps`, `source`, `computed_height`, `bonus_enabled`, `max_total_apy_bps`), `base_apr_bps`, `tiers` 목록(3개월, 6개월, 12개월에 대해 `bonus_bps` 150, 300, 500과 유효 값), 그리고 라이트 노드 및 검증자 보너스(`light_node_bonus_bps` 200, `validator_bonus_bps` 300)를 반환합니다. 2026년 11월 7일 테스트넷의 기본 이율은 `0`(`source`는 `fees_only`)으로 읽혔으므로 티어 보너스만 0이 아니었으며, 풀 라우트는 보너스 풀을 보고합니다. 위임이 없는 주소에 대해 위임자 라우트는 빈 `delegations` 목록과 `0`의 유효 이율로 `200`을 응답합니다. 모든 수치는 체인이 마지막 정산에서 계산한 값을 베이시스 포인트로 읽은 것입니다. 이는 **보장되지 않으며**, 수수료와 자금에 따라 변하고, 어떤 수익에 대한 약속도 아닙니다.
 
-## SVM 클러스터 식별 정보 (v3.2.7) {#reputation-module}
+## SVM 클러스터 식별 정보 (v3.2.7) {#svm-cluster-info}
 
 | 메서드 | 엔드포인트                       | 설명 |
 | ------ | -------------------------------- | ----------- |
@@ -540,7 +540,7 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 
 2026년 11월 7일 테스트넷은 `genesis_hash` `6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zRw31gQVnF4Czj`, `caip2_chain_id` `solana:6Z9pa53SwiprqiAoNCqqUdj5c3C4P1zR`, `execution_enabled` `false`로 응답했습니다. 제네시스 해시는 체인 ID에서 도출되므로(고정 레이블과 체인 ID의 SHA-256을 base58로 인코딩) 안정적입니다. 같은 값이 SVM JSON-RPC의 `getGenesisHash`와 `getVersion`에도 있습니다([JSON-RPC Solana 호환](/api-reference/json-rpc-solana-compatible) 참조). 해당 테스트넷 응답에서 `execution_enabled`는 `false`였으며, 현재 테스트넷 SVM 레인은 열려 있습니다(2026년 11월 29일 `GET /qorechain/svm/v1/params`는 `enabled` `true`를 표시). 2026년 11월 12일 메인넷은 `chain_id` `qorechain-vladi`, `genesis_hash` `4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSiFN9YGJNwu3er`, `caip2_chain_id` `solana:4LQ9znKk8J3C8YBz2unNdqRCC35ZXvSi`, `execution_enabled` `false`로 `200` 응답했으며, 메인넷에서도 SVM 레인은 아직 꺼져 있습니다.
 
-## 평판 모듈 {#svm-cluster-info}
+## 평판 모듈 {#reputation-module}
 
 평판 모듈의 REST 라우트는 체인 v3.2.6과 함께 도입되었으며 두 네트워크 모두에서 제공됩니다(테스트넷은 2026년 10월 27일부터, 메인넷은 2026년 11월 4일부터). 2026년 11월 4일 공개 메인넷 호스트에서 확인한 결과 `/qorechain/reputation/v1/params`, `/validators`, `/validator/{address}`가 모두 `200`으로 응답했습니다. v3.2.6 이전에는 모든 라우트가 HTTP `501`(`{"code":12,"message":"Not Implemented"}`)로 응답했고 이 모듈은 gRPC로만 접근할 수 있었습니다.
 
@@ -554,12 +554,11 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 
 ## gRPC 전용 모듈 {#grpc-only-modules}
 
-메인넷(노드 릴리스 v3.2.9는 2026년 11월 26일부터이며, 모듈 목록은 `svm` 행을 제외하고 v3.2.6에서 2026년 11월 4일에 확인)에서 이 모듈들은 gRPC `Query` 서비스는 있지만, 표에 있는 예외를 제외하면 **REST 라우트는 없습니다**. 서비스 이름은 `qorechain.<module>.v1.Query` 형식을 따릅니다.
+메인넷(노드 릴리스 v3.2.10은 2026년 12월 9일부터이며, 모듈 목록은 `svm` 행을 제외하고 v3.2.6에서 2026년 11월 4일에 확인)에서 이 모듈들은 gRPC `Query` 서비스는 있지만, 표에 있는 예외를 제외하면 **REST 라우트는 없습니다**. 서비스 이름은 `qorechain.<module>.v1.Query` 형식을 따릅니다.
 
 | 모듈        | gRPC 쿼리 메서드(메인넷)     |
 | ------------- | ------------------------------------------------------ |
-| `ai`          | `Config`, `Stats`                                      |
-| `crossvm`     | `PendingMessages` (v3.2.5부터 REST로 제공: `Params`는 `/qorechain/crossvm/v1/params`, `Message`는 `/qorechain/crossvm/v1/message/{id}`) |
+| `crossvm`     | gRPC 전용 항목 없음: `PendingMessages`, `Message`, `Params`는 REST로 제공됩니다(`/qorechain/crossvm/v1/pending`, `/message/{id}`, `/params`) |
 | `reputation`  | `Params` (v3.2.6부터 REST로도 제공, [평판 모듈](#reputation-module) 참조) |
 | `rlconsensus` | `AgentStatus`, `Params`, `Observation`, `Reward`, `Policy`, `AppliedParams`, `LastAction` (v3.2.6부터 REST로도 제공) |
 | `svm`         | `Slot`, `Account`, `Program` (v3.2.7은 두 네트워크 모두에 `ClusterInfo`를 추가하며 REST로도 제공, [SVM 클러스터 식별 정보](#svm-cluster-info) 참조) |
@@ -567,7 +566,7 @@ curl -s https://api-testnet.qore.host/qorechain/rlconsensus/v1/last_action
 
 `rlconsensus` 쿼리는 v3.2.6부터 두 네트워크 모두에서 REST로 제공됩니다(`AppliedParams`와 `LastAction` 두 메서드가 추가됨). [RL 합의 모듈](#rlconsensus-module)을 참조하십시오. 직접 실행하는 노드에 `grpcurl`을 사용하거나 [CLI 쿼리 명령](/cli-reference/query-commands)을 사용하십시오. `rdk` 쿼리는 REST로도 사용할 수 있으며([RDK 모듈](#rdk-module) 참조), v3.2.2 이전에는 gRPC 전용이었습니다.
 
-xQORE, BTC 리스테이킹(Babylon), FairBlock 모듈은 현재 릴리스에서 REST와 gRPC 모두 쿼리 서비스가 전혀 없습니다. v3.2.2 이전에는 쿼리 서비스가 없었던 인플레이션 및 가스 추상화 모듈은 REST로 제공됩니다([인플레이션 모듈](#inflation-module) 및 [가스 추상화 모듈](#gas-abstraction-module) 참조).
+`ai` 모듈은 `GET /qorechain/ai/v1/config`와 `/stats`를 REST로 제공합니다. xQORE와 FairBlock은 읽기 쿼리에 응답하며(`GET /qorechain/xqore/v1/params`, `/totals`, `/position/{address}`와 `GET /qorechain/fairblock/v1/config`, 여기서 FairBlock은 `enabled: false`를 보고), BTC 리스테이킹은 `GET /qorechain/babylon/v1/positions/{address}`에 빈 목록으로 응답합니다. v3.2.2 이전에는 쿼리 서비스가 없었던 인플레이션 및 가스 추상화 모듈은 REST로 제공됩니다([인플레이션 모듈](#inflation-module) 및 [가스 추상화 모듈](#gas-abstraction-module) 참조).
 
 ## 표준 라우트 {#standard-routes}
 
@@ -593,7 +592,7 @@ xQORE, BTC 리스테이킹(Babylon), FairBlock 모듈은 현재 릴리스에서 
 | `/ibc/apps/transfer/v1/params`                        | IBC 전송 파라미터                       |
 | `/ibc/core/client/v2/counterparty_info/{client_id}`   | **v3.2.6**. 클라이언트에 등록된 IBC v2 카운터파티(없으면 `404`) |
 | `/ibc/core/client/v2/config/{client_id}`              | **v3.2.6**. IBC v2 클라이언트 구성(`allowed_relayers`) |
-| `/cosmos/evm/erc20/v1/token_pairs`, `/token_pairs/{token}` | ERC20 토큰 쌍(테스트넷: 세 가지 Fest 테스트 토큰과 IBC 토큰 하나, 메인넷: 없음) |
+| `/cosmos/evm/erc20/v1/token_pairs`, `/token_pairs/{token}` | ERC20 토큰 쌍(테스트넷: 2026년 12월 11일 기준 15개 쌍으로, 세 가지 Fest 테스트 토큰, 다른 ERC-20 토큰 두 개, IBC 토큰 열 개. 메인넷: 없음) |
 
 QoreChain Native 접두사는 `/cosmwasm/wasm/v1/...`이며, `/cosmos/wasm/v1/...`은 제공되지 않습니다.
 
@@ -607,7 +606,7 @@ IBC v2 클라이언트 쿼리 서비스는 이전에도 gRPC로 제공되었지�
 | `/ibc/core/client/v2/config/{client_id}` | `200`, `{"config":{"allowed_relayers":[]}}`(빈 목록은 모든 릴레이어를 허용한다는 뜻) | `200`, `{"config":{"allowed_relayers":[]}}` |
 | `/ibc/core/channel/v2/clients/{client_id}/next_sequence_send`, `/packet_commitments` 및 그 밖의 IBC v2 채널 라우트 | 응답함(클라이언트에 기록된 것이 없으면 `404`, 커밋먼트는 빈 목록과 함께 `200`) | 응답함, 같은 형태(2026년 11월 4일 확인) |
 
-IBC v1 라우트(`/ibc/core/client/v1/...`, `/ibc/core/channel/v1/...`)는 두 네트워크 모두에서 응답합니다. 작성 시점에 테스트넷에는 IBC 클라이언트 하나와 열린 전송 채널 하나(`channel-0`, IBC 디노미네이션 토큰 하나)가 있으며, 메인넷에는 IBC 클라이언트, 채널, IBC 디노미네이션 토큰이 없습니다. 레이트 리밋 모듈은 `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits`에서, 08-wasm 체크섬 목록은 `/ibc/lightclients/wasm/v1/checksums`에서 응답합니다. 두 네트워크 모두에서 첫 번째는 빈 `rate_limits` 목록(설정된 한도 없음)을, 두 번째는 빈 `checksums` 목록을 반환합니다. 메인넷은 2026년 11월 4일 둘 다 `200`으로 응답했습니다(v3.2.6 이전에는 `501`로 응답). 패킷 포워딩 쿼리 라우트 `/ibc/apps/packetforward/v1/params`는 메인넷에서 `501`로 응답했습니다. 이에 대한 공개 라우트는 찾지 못했으므로, 그 설정은 그곳에서 REST로 읽을 수 없습니다.
+IBC v1 라우트(`/ibc/core/client/v1/...`, `/ibc/core/channel/v1/...`)는 두 네트워크 모두에서 응답합니다. 2026년 12월 11일 기준으로 테스트넷에는 열린 전송 채널 10개(`channel-0`부터 `channel-9`까지)와 해당 클라이언트 및 IBC 디노미네이션 토큰이 있었고, 메인넷에는 IBC 클라이언트, 채널, IBC 디노미네이션 토큰이 없었습니다. 레이트 리밋 모듈은 `/Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits`에서, 08-wasm 체크섬 목록은 `/ibc/lightclients/wasm/v1/checksums`에서 응답합니다. 메인넷에서 첫 번째는 빈 `rate_limits` 목록(설정된 한도 없음)을 반환하고, 테스트넷에는 채널별 한도가 설정되어 있습니다. 두 번째는 두 네트워크 모두에서 빈 `checksums` 목록을 반환합니다. 메인넷은 2026년 11월 4일 둘 다 `200`으로 응답했습니다(v3.2.6 이전에는 `501`로 응답). 패킷 포워딩 쿼리 라우트 `/ibc/apps/packetforward/v1/params`는 메인넷에서 `501`로 응답했습니다. 이에 대한 공개 라우트는 찾지 못했으므로, 그 설정은 그곳에서 REST로 읽을 수 없습니다.
 
 ### 테스트넷 테스트 토큰 (Fest) {#fest-tokens}
 

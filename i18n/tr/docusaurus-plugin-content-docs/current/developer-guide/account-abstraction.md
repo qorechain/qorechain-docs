@@ -14,7 +14,7 @@ Soyut hesap modülü, yazım sırasında **`qorechain-vladi` ana ağında kapal�
 :::
 
 :::note
-Aşağıdaki komutlar, 7 Haziran 2026'dan beri canlı olan ve düğüm sürümü **v3.2.9**'u çalıştıran (26 Kasım 2026'da 4.420.000 yüksekliğinde uygulandı, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, öneri 14, ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını kullanır. v3.2.10 çalıştıran (24 Kasım 2026'dan beri; v3.2.9 20 Kasım'dan, v3.2.8 12 Kasım'dan, v3.2.4 19 Ekim 2026'dan itibaren) test ağı için `--chain-id qorechain-diana` ile değiştirin.
+Aşağıdaki komutlar, ilk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu 29 Haziran 2026) ve düğüm sürümü **v3.2.10**'u çalıştıran (9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı, 21 numaralı hızlandırılmış yönetişim önerisi; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı, yönetişim önerisi 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, öneri 14, ve v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı) **`qorechain-vladi`** ana ağını kullanır. v3.3.0 çalıştıran (8 Aralık 2026'dan beri; v3.2.10 24 Kasım'dan, v3.2.9 20 Kasım'dan, v3.2.8 12 Kasım'dan, v3.2.4 19 Ekim 2026'dan itibaren) test ağı için `--chain-id qorechain-diana` ile değiştirin.
 :::
 
 :::caution Her Cosmos hattı işlemi hibrit kuantum sonrası eş imza gerektirir
@@ -285,12 +285,12 @@ GET /qorechain/abstractaccount/v1/permission_schema
 
 ## v3.2.8'de Bir Anahtarı Bağlama: Çalışan Örnek {#link-example-v328}
 
-Bu bölüm, 24 Kasım 2026'dan beri v3.2.10 çalıştıran **`qorechain-diana` test ağında** tek bir eksiksiz bağlantıyı adım adım gösterir (adım adım anlatım, test ağının 12 Kasım'dan itibaren çalıştırdığı v3.2.8 dönemine aittir). Ana ağ v3.2.9 çalıştırıyor (26 Kasım 2026'dan beri; 18 Kasım'dan itibaren v3.2.8), ancak soyut hesap modülü son kontrolde (27 Ekim 2026) orada kapalıydı; bu yüzden bunların hiçbiri o kontrolde orada geçerli değildi. Kısacası: bağladığınız anahtarın bağlanmayı kabul ettiğini göstermek için kısa bir metni imzalaması gerekir, değer taşıyabilen bir anahtarın hesapta bir harcama kuralına ihtiyacı vardır ve bağlı bir anahtar daha sonra harcama yaptığında başarısız bir harcama başarılı bir işlemin içinde bildirilir.
+Bu bölüm, 8 Aralık 2026'dan beri v3.3.0 çalıştıran **`qorechain-diana` test ağında** tek bir eksiksiz bağlantıyı adım adım gösterir (adım adım anlatım, test ağının 12 Kasım'dan itibaren çalıştırdığı v3.2.8 dönemine aittir). Ana ağ v3.2.10 çalıştırıyor (9 Aralık 2026'dan beri), ancak soyut hesap modülü son kontrolde (11 Aralık 2026) orada kapalıydı; bu yüzden bunların hiçbiri o kontrolde orada geçerli değildi. Kısacası: bağladığınız anahtarın bağlanmayı kabul ettiğini göstermek için kısa bir metni imzalaması gerekir, değer taşıyabilen bir anahtarın hesapta bir harcama kuralına ihtiyacı vardır ve bağlı bir anahtar daha sonra harcama yaptığında başarısız bir harcama başarılı bir işlemin içinde bildirilir.
 
 Neden önemli: v3.2.8'den itibaren anahtarın sahibi bağlantıya katılır; böylece bir anahtar yalnızca onu gerçekten elinde tutan biri tarafından bağlanabilir ve değer taşıyabilen bir anahtar her zaman hesap üzerindeki bir limitle sınırlanır.
 
 :::note Bugün neler çalıştırabilirsiniz
-Aşağıdaki bağlantı metni ve üç imzalama şeması, gösterildiği gibi düz `node:crypto` ve `@noble` ile çalışır. Yayımlanmış paketler (SDK 0.13.0 ve wallet-adapter 0.5.0) kanıtı henüz `MsgRegisterAuthenticator` içine koyamaz: `registerAuthenticator` ve `registerEthAuthenticatorMsg` işlevleri mesajı kanıt alanı olmadan oluşturur ve v3.2.8 test ağı bunu reddeder. Daha sonraki bir SDK ve wallet-adapter sürümü, bağlantı metnini oluşturan, cüzdandan imzalamasını isteyen ve kanıtı ekleyen yardımcılar ekleyecek; o zamana kadar komut satırını (adım 3) veya ham mesajı kullanın. Burada `qorechaind`, Linux düğüm CLI'sı demektir; paketlenmiş bir macOS ikili dosyası yoktur.
+Aşağıdaki bağlantı metni ve üç imzalama şeması, gösterildiği gibi düz `node:crypto` ve `@noble` ile çalışır. SDK 0.14.0 ve wallet-adapter 0.6.0 ve sonrası kanıtı `MsgRegisterAuthenticator` mesajına ekler; SDK 0.13.0, wallet-adapter 0.5.0 ve önceki sürümler eklemez ve reddedilir. Burada `qorechaind`, Linux düğüm CLI'sı demektir; paketlenmiş bir macOS ikili dosyası yoktur.
 :::
 
 ### 1. Bağlantı metni ve her şemanın onu nasıl imzaladığı {#link-text}
@@ -485,7 +485,7 @@ qorechaind query abstractaccount account <address>
 qorechaind query abstractaccount accounts --page-limit 10
 ```
 
-Ana ağda hesap listesi boştur. Test ağı birkaç hesap listeler (27 Ekim 2026'da dört), bazıları etkin bayrağı her yolda uygulanmadan önce oluşturulmuştur.
+Ana ağda hesap listesi boştur. Test ağı birçok hesap listeler (11 Aralık 2026'da 280), bazıları etkin bayrağı her yolda uygulanmadan önce oluşturulmuştur.
 
 ### JSON-RPC
 

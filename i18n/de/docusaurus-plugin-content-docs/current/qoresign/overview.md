@@ -201,7 +201,7 @@ API-Referenz: Führen Sie in einem Klon des Repositorys `pnpm -C packages/ts doc
 | EVM | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
 | Geprüfte Sign-Bytes | v2 | v2 |
 
-- **Native Lane:** Das Netzwerk verlangt standardmäßig die ML-DSA-87-Signatur. Ausgenommen: die Registrierung des ML-DSA-87-Schlüssels eines Kontos und ein Unjail durch ein Konto ohne Schlüssel. Das Konto muss seinen Schlüssel registriert haben (`MsgRegisterPQCKeyV2`), bevor Hybridtransaktionen gültig sind; QoreChain-Wallets registrieren ihn bei der Erstellung des Kontos.
+- **Native Lane:** Das Netzwerk verlangt standardmäßig die ML-DSA-87-Signatur. Ausgenommen: die Registrierung des ML-DSA-87-Schlüssels eines Kontos und ein Unjail durch ein Konto ohne Schlüssel. Das Konto muss seinen Schlüssel registriert haben (`MsgRegisterPQCKeyV2`), bevor Hybridtransaktionen gültig sind; QoreChain-Wallets registrieren ihn mit der ersten Transaktion des Kontos.
 - **EVM-Lane:** Ein Konto mit registriertem ML-DSA-87-Schlüssel öffnet mit einer hybrid signierten Transaktion der nativen Lane ein begrenztes Autorisierungsfenster (Ablaufhöhe, maximale Transaktionen, maximaler Wert, optional erlaubte Verträge). Außerhalb eines aktiven Fensters lehnt das Netzwerk die EVM-Transaktionen des Kontos ab. Lesezugriffe und Gasschätzung brauchen kein Fenster.
 - **Gebühren:** Denom `uqor` (6 Dezimalstellen), minimaler Gaspreis 0,1 uqor pro Gas.
 - **Werte für die Keplr-Registrierung:** Bech32-Präfix `qor`, Coin-Type `118`.

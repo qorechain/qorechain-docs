@@ -110,6 +110,6 @@ qorechaind query license holders bridge_ethereum
 ## Correlati
 
 - Le licenze per le feature di bridge e validatore supportano le capacità descritte in [Architettura del bridge](/architecture/bridge-architecture).
-- Le licenze light node si acquistano sulla **Dashboard (Tools → Light Node)**; le concessioni per validatori arrivano tramite il Validator Program (Tools → Validator Application).
+- Le licenze light node si acquistano sulla **Dashboard (Nodes & Validators → Light Node)**; le concessioni per validatori arrivano tramite il Validator Program (Nodes & Validators → Validator Application).
 - I light node ottengono una licenza durante [Registrazione e Licensing](/light-node/registration-and-licensing).
 - Acquista e gestisci le licenze dal [Tools Hub](/dashboard/tools-hub).

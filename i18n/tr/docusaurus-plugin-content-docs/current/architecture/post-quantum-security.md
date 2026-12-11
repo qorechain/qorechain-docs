@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QoreChain, **kuantum sonrası kriptografi (post-quantum cryptography, PQC) ile genesis'te** inşa edilmiştir — sonradan bir yükseltme olarak eklenmemiştir. `x/pqc` modülü, uzun vadeli dayanıklılık için yönetişim kontrollü bir algoritma çevikliği çerçevesiyle birlikte birincil kriptografik ilkeller olarak kafes tabanlı dijital imzalar ve anahtar kapsülleme sağlar.
 
-Tam PQC temeli — **Dilithium-5 (imzalar) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — artık tamamlandı ve ağ varsayılanıdır. Canlı ağlarda (v3.2.x), hibrit imzalar cosmos işlem yolunda **varsayılan olarak gereklidir**: `hybrid_signature_mode = required` ve `allow_classical_fallback = false`. Her cosmos yolu işlemi, klasik secp256k1 imzasının yanında bir Dilithium-5 imzası taşımalıdır; bir PQC hesabından gelen yalnızca klasik işlemler reddedilir ve klasik geri dönüş (downgrade) yolu kapalıdır. Bir hesap, ancak ML-DSA-87 anahtarını kaydettikten sonra kuantum sonrası korunur; bu ilk kayıt yalnızca klasik anahtarla imzalanır (belgelenmiş önyükleme), bu yüzden hesap önemli miktarda fon tutmadan önce kaydedin. Mainnet 26 Kasım 2026'dan beri v3.2.9, testnet ise 20 Kasım'dan itibaren çalışan v3.2.9'un ardından 24 Kasım 2026'dan beri v3.2.10 çalıştırır (aşağıdaki değerler testnet'te 27 Ekim'de ve mainnet'te 4 Kasım 2026'da, v3.2.6 üzerinde okundu); v3.2.2 ve v3.2.3 sürümlerinin kuantum sonrası kurallara eklediği şeyler (anahtar bütünlüğü, isteğe bağlı sahiplik kanıtı, kapsamlı EVM pencereleri, EIP-7702 onayı) [Anahtar bütünlüğü kuralları](#key-integrity), [Sahiplik kanıtı](#proof-of-possession) ve [EIP-7702 delegasyonları](#eip-7702) bölümlerinde açıklanmıştır.
+Tam PQC temeli — **Dilithium-5 (imzalar) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — artık tamamlandı ve ağ varsayılanıdır. Canlı ağlarda, hibrit imzalar cosmos işlem yolunda **varsayılan olarak gereklidir**: `hybrid_signature_mode = required` ve `allow_classical_fallback = false`. Her cosmos yolu işlemi, klasik secp256k1 imzasının yanında bir Dilithium-5 imzası taşımalıdır; bir PQC hesabından gelen yalnızca klasik işlemler reddedilir ve klasik geri dönüş (downgrade) yolu kapalıdır. Bir hesap, ancak ML-DSA-87 anahtarını kaydettikten sonra kuantum sonrası korunur; bu ilk kayıt yalnızca klasik anahtarla imzalanır (belgelenmiş önyükleme), bu yüzden hesap önemli miktarda fon tutmadan önce kaydedin. Mainnet 9 Aralık 2026'dan beri v3.2.10, testnet ise 8 Aralık 2026'dan beri v3.3.0 çalıştırır (aşağıdaki değerler testnet'te 27 Ekim'de ve mainnet'te 4 Kasım 2026'da, v3.2.6 üzerinde okundu); v3.2.2 ve v3.2.3 sürümlerinin kuantum sonrası kurallara eklediği şeyler (anahtar bütünlüğü, sahiplik kanıtı, kapsamlı EVM pencereleri, EIP-7702 onayı) [Anahtar bütünlüğü kuralları](#key-integrity), [Sahiplik kanıtı](#proof-of-possession) ve [EIP-7702 delegasyonları](#eip-7702) bölümlerinde açıklanmıştır.
 
 ## Tasarım İlkeleri
 
@@ -51,12 +51,12 @@ Bu aynı ilkeller — ML-DSA (FIPS-204), ML-KEM (FIPS-203) ve SHAKE-256 (FIPS-20
 
 ## Anahtar Kaydı {#key-registration}
 
-Hesaplar, PQC anahtarlarını `MsgRegisterPQCKey` (eski, varsayılan olarak Dilithium-5) veya `MsgRegisterPQCKeyV2` (algoritmaya duyarlı) aracılığıyla açıkça kaydeder; zincir hiçbir zaman kendi başına bir anahtar kaydetmez ve CLI akışı `qorechaind tx pqc gen-key <name>` ve ardından `qorechaind tx pqc register-key <public_key_hex> hybrid --from <key>` şeklindedir (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key)). Her mesaj şunları içerir:
+Hesaplar, PQC anahtarlarını `MsgRegisterPQCKey` (eski, varsayılan olarak Dilithium-5) veya `MsgRegisterPQCKeyV2` (algoritmaya duyarlı) aracılığıyla açıkça kaydeder; zincir hiçbir zaman kendi başına bir anahtar kaydetmez ve CLI akışı `qorechaind tx pqc gen-key <name>` ve ardından `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>` şeklindedir; burada `<name>`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtardır. Eski `register-key` komutu (`MsgRegisterPQCKey`) sahiplik kanıtı taşıyamaz ve test ağı bunu ilk kayıt için reddeder. Zaten kayıtlı hesapların hiçbir şey yapması gerekmez (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key)). Her mesaj şunları içerir:
 
 * **Sender**: Anahtarı kaydeden hesap adresi.
 * **PublicKey**: PQC genel anahtar baytları.
 * **AlgorithmID**: PQC algoritma tanımlayıcısı (yalnızca v2).
-* **ProofOfPossession**: Yeni anahtarın attığı isteğe bağlı imza (yalnızca v2, v3.2.3'ten itibaren); bkz. [Sahiplik kanıtı](#proof-of-possession).
+* **ProofOfPossession**: Yeni anahtarın attığı imza (yalnızca v2, v3.2.3'ten itibaren); test ağında ilk kayıt için zorunlu, ana ağda isteğe bağlıdır; bkz. [Sahiplik kanıtı](#proof-of-possession).
 * **KeyType**: `hybrid` veya `pqc_only` değerlerinden biri (üçüncü bir değer olan `classical_only` şemada hâlâ vardır ancak v3.2.3'ten beri reddedilir):
 
 | Anahtar Türü     | Açıklama                                                                 |
@@ -83,9 +83,9 @@ v3.2.2, ilgili bir kontrol ekledi: bir kayıt, taşıdığı klasik `ecdsa_pubke
 
 Düğümler bu durumları ayrıca mempool'da eler, bu nedenle yalnızca başarısız olabilecek bir işlem aktarılmaz ve ücrete mal olmaz.
 
-### Sahiplik kanıtı (isteğe bağlı) {#proof-of-possession}
+### Sahiplik kanıtı {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` mesajının isteğe bağlı bir `proof_of_possession` alanı vardır. Mevcut olduğunda zincir bunu doğrular; yoksa kayıt eskisi gibi ilerler (kanıt **gerekli değildir**). Kanıt, kaydedilen anahtarın şu veri üzerinde attığı bir imzadır
+`MsgRegisterPQCKeyV2` mesajının bir `proof_of_possession` alanı vardır ve mevcut olan bir kanıt doğrulanır. **Test ağı bunu ilk kayıt için zorunlu kılar** ve kanıtsız bir kaydı reddeder (`ErrInvalidProofOfPossession`, `pqc` modülünde kod 231, ücret alınmaz). Ana ağda isteğe bağlıdır: kanıtsız bir kayıt kabul edilir. Kanıt, kaydedilen anahtarın şu veri üzerinde attığı bir imzadır
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>
@@ -131,7 +131,7 @@ Uyumlu bir cosmos işlemi üretmek için, klasik secp256k1 imzası standart imza
 
 * `qorechaind tx pqc gen-key <name>` — bir Dilithium-5 anahtarı üret.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — `--generate-only` ile oluşturulmuş bir işleme Dilithium-5 eş imzasını ekle.
-* QoreChain SDK'sının hibrit imzalaması — `buildHybridTx`. Hesabın anahtarı daha önce `MsgRegisterPQCKey` ile kaydedilmiş olmalıdır.
+* QoreChain SDK'sının hibrit imzalaması — `buildHybridTx`. Hesabın anahtarı daha önce `MsgRegisterPQCKeyV2` ile kaydedilmiş olmalıdır.
 * Her ikisini de sizin için yapan [QoreX](/qorex/overview).
 
 *secp256k1 (ECDSA) artı ML-DSA-87 (Dilithium-5) ile imzalanmış, zincir genelinde uygulama modu altında ante işleyici tarafından doğrulanan bir işlem.*
@@ -230,7 +230,7 @@ active --> migrating --> deprecated --> disabled
 
 ### Çift İmza Geçişi
 
-Bir algoritma kullanımdan kaldırıldığında, bir **geçiş süresi** başlar (varsayılan: 1,000,000 blok — mainnet'in mevcut ≈3.1 s blok süresinde yaklaşık 36 gün). Bu süre boyunca:
+Bir algoritma kullanımdan kaldırıldığında, bir **geçiş süresi** başlar (varsayılan: 1,000,000 blok — mainnet'in yaklaşık 4,8 sn'lik blok süresinde (11 Aralık 2026'da ölçüldü) yaklaşık 55 gün). Bu süre boyunca:
 
 1. Kullanımdan kaldırılan algoritmayı kullanan anahtarlara sahip hesaplar, yedeğe geçmelidir.
 2. Geçiş, çift imza gerektirir (`MsgMigratePQCKey`): biri eski anahtardan, biri yeni anahtardan, her ikisinin de sahipliğini kanıtlar.
@@ -256,7 +256,7 @@ Bir algoritma eklemek, onu birleşik imzalama ve doğrulama arayüzünün arkas�
 
 ## SHAKE-256 Hash
 
-v3.1.73 itibarıyla, **SHAKE-256** (SHA-3 genişletilebilir çıktı fonksiyonu), `qorehash` paketi tarafından sağlanan, QoreChain genelinde **varsayılan uygulama hash'idir** — Dilithium-5 imzaları ve ML-KEM-1024 anahtar kapsüllemenin yanında kriptografik temeli tamamlar. `x/pqc` modülü saf Go SHAKE-256 yardımcı programları sağlar:
+v3.1.73 itibarıyla, **SHAKE-256** (SHA-3 genişletilebilir çıktı fonksiyonu), `qorehash` paketi tarafından sağlanan, QoreChain'in kendisinin ürettiği ve doğruladığı taahhütler (durum ve geçiş kökleri, çekim ve veri erişilebilirliği taahhütleri, cross-VM ve SVM tanımlayıcıları) için varsayılan hash'tir. Temel çerçevelerden gelen blok, işlem ve durum ağacı hash'lemesi ile EVM keccak256 değişmemiştir. SHAKE-256, Dilithium-5 imzaları ve ML-KEM-1024 anahtar kapsüllemenin yanında kriptografik temeli tamamlar. `x/pqc` modülü saf Go SHAKE-256 yardımcı programları sağlar:
 
 | Fonksiyon                          | Açıklama                          | Çıktı            |
 | ---------------------------------- | --------------------------------- | ---------------- |
@@ -265,9 +265,9 @@ v3.1.73 itibarıyla, **SHAKE-256** (SHA-3 genişletilebilir çıktı fonksiyonu)
 | `SHAKE256ConcatHash(left, right)`  | Birleştirilmiş girdilerin hash'i  | 32 bayt          |
 | `SHAKE256DomainHash(domain, data)` | Alan ayrımlı hash                 | 32 bayt          |
 
-Bu yardımcı programlar, varsayılan uygulama hash'ini destekler ve şunlar için kullanılır:
+Bu yardımcı programlar bu varsayılanı destekler ve şunlar için kullanılır:
 
-* Merkle ağacı düğümü hash'leme
+* QoreChain'in kendi modüllerinin oluşturduğu Merkle kökleri
 * Katmanlar arası kanıtlamalarda hash taahhütleri
 * Farklı hash bağlamları için alan ayrımı (örneğin, `"leaf:"` ile `"node:"` karşılaştırması)
 

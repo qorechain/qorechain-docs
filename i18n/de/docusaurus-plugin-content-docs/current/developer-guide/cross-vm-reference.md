@@ -12,7 +12,7 @@ Ein Cross-VM-Aufruf lässt Code auf einer virtuellen Maschine einen Contract auf
 Diese Seite ist die Referenz zu Feldern, Kosten und Limits für Release v3.2.8, mit durchgespielten Beispielen. Nicht jede Richtung existiert: Siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Die Konzepte, der Lebenszyklus und das ältere Verhalten stehen in [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability); die SDK-Anleitung steht im [Cross-VM-Leitfaden](/sdk/guides/cross-vm).
 
 :::note Wo v3.2.8 läuft
-Das Mainnet **`qorechain-vladi`** führt seit dem 26. November 2026 **v3.2.9** aus (Governance-Vorschlag 18, Höhe 4,420,000); das Testnet **`qorechain-diana`** führt seit dem 24. November 2026 **v3.2.10** aus (Höhe 10,654,800). Beide enthalten die hier beschriebenen Regeln von v3.2.8 (das Testnet führte v3.2.8 ab dem 12. November aus, das Mainnet ab dem 18. November). Im Testnet gibt es seit v3.2.10 Aufrufe von der EVM in die SVM (siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden. Die folgenden Beispiele und Prüfungen wurden im Testnet auf den jeweils daneben genannten Releases ausgeführt.
+Das Mainnet **`qorechain-vladi`** führt seit dem 9. Dezember 2026 **v3.2.10** aus (beschleunigter Governance-Vorschlag 21, Höhe 4,653,500); das Testnet **`qorechain-diana`** führt seit dem 8. Dezember 2026 **v3.3.0** aus (Höhe 11,529,500). Beide enthalten die hier beschriebenen Regeln von v3.2.8 (das Testnet führte v3.2.8 ab dem 12. November aus, das Mainnet ab dem 18. November). Im Testnet gibt es seit v3.2.10 Aufrufe von der EVM in die SVM (siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden. Die folgenden Beispiele und Prüfungen wurden im Testnet auf den jeweils daneben genannten Releases ausgeführt.
 :::
 
 :::caution Ist die Aufrufnachricht gerade verfügbar?
@@ -59,9 +59,9 @@ Welchen der beiden Modi ein Aufruf nutzen darf, hängt davon ab, wer ihn absetzt
 | Konto mit 20-Byte-Adresse (Testnet) | SVM | Ja, als eigene Nachricht des Kontos, ohne Gelder | Auf dieser Seite nicht behandelt |
 | QoreChain Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt | EVM | Ja (`async` false, der Standard) | Ja |
 | QoreChain Native-Contract, der `MsgCrossVMCall` als sich selbst absetzt | QoreChain Native | Abgelehnt (eigene Lane) | Abgelehnt (eigene Lane) |
-| QoreChain-Native-Contract | SVM | Nicht möglich | Nicht möglich |
-| QoreChain-Native-Contract, der über `0x0901` erreicht wurde | EVM | Abgelehnt | Abgelehnt |
-| SVM-Programm | EVM, QoreChain Native | Nicht möglich | Nicht möglich |
+| QoreChain-Native-Contract | SVM | Ja im Testnet ab v3.3.0, mit Signatur als eine für den Contract abgeleitete Adresse | Auf dieser Seite nicht behandelt |
+| QoreChain-Native-Contract, der über `0x0901` erreicht wurde | EVM | Ja im Testnet ab v3.3.0 | Auf dieser Seite nicht behandelt |
+| SVM-Programm | EVM, QoreChain Native | Nur von der Governance aufgelistete Programme (Testnet, ab v3.3.0); am 11. Dezember 2026 keines aufgelistet | Auf dieser Seite nicht behandelt |
 
 Die Tabelle behandelt `MsgCrossVMCall`. EVM-Contracts und -Konten rufen stattdessen über das Bridge-Precompile `0x0901` innerhalb der EVM-Transaktion auf: Siehe [Wer was aufrufen kann](/developer-guide/cross-vm-interoperability#who-can-call-what). Im Mainnet kann kein Cross-VM-Aufruf ausgeführt werden.
 
@@ -141,7 +141,7 @@ Am 12. November 2026 mit `200` beantwortet, mit diesen Feldern:
 | `max_message_size` | `65536` | Größte Payload in Bytes. |
 | `max_queue_size` | `1000` | Höchstzahl gleichzeitig eingereihter Aufrufe. |
 | `queue_timeout_blocks` | `100` | Blöcke, bevor ein nicht ausgeführter Aufruf abläuft. |
-| `bridge_allowed_targets` | im Testnet fünf Einträge `cosmwasm:qor1...` und ein Eintrag `svm:` (das System-Programm) (29. November 2026; er ändert sich per Governance, lesen Sie ihn daher live), im Mainnet leer | Die QoreChain-Native-Contracts und SVM-Programme, die die Bridge `0x0901` aufrufen darf. Leer hält die Bridge geschlossen. |
+| `bridge_allowed_targets` | im Testnet acht Einträge `cosmwasm:qor1...` und ein Eintrag `svm:` (das System-Programm) (11. Dezember 2026; er ändert sich per Governance, lesen Sie ihn daher live), im Mainnet leer | Die QoreChain-Native-Contracts und SVM-Programme, die die Bridge `0x0901` aufrufen darf. Leer hält die Bridge geschlossen. |
 | `bridge_target_pins` | für ein fixiertes QoreChain-Native-Ziel: `target`, `code_id`, `history_len` | Der Code, den ein fixiertes Ziel weiterhin ausführen muss, damit die Bridge es aufrufen kann. Zu den SVM-Programm-Pins siehe [EVM zu SVM](/developer-guide/cross-vm-interoperability#evm-to-svm). |
 | `max_pending_per_sender` | `100` | Aufrufe in der Warteschlange, die ein Absender halten darf. |
 | `max_cosmos_tx_gas` | `"50000000"` | Das meiste Gas, das eine Native-Transaktion angeben darf. |
@@ -357,7 +357,7 @@ Was Sie wissen sollten, bevor Sie sich darauf verlassen:
 - Die EVM sieht den Contract als die **letzten 20 Bytes** seiner 32-Byte-Adresse. Stellen Sie sicher, dass der EVM-Contract nicht davon abhängt, dass `msg.sender` ein normaler Account ist.
 - Ab v3.2.8 schlägt ein Aufruf fehl (und wird berechnet), wenn der Aufrufer danach mehr native QOR hielte als zu Beginn. EVM-Contracts für diese Richtung sollten einen ERC-20-Token zahlen oder ein im Aufruf genanntes 20-Byte-Konto, nicht native QOR an `msg.sender`.
 - Ein Contract, der als er selbst handelt, wird nicht durch ein EVM-Fenster begrenzt. Ein unter einem Authz-Grant eines Accounts abgesetzter Aufruf wird es; siehe unten.
-- Ein QoreChain-Native-Contract, der über `0x0901` erreicht wurde, kann nicht zurück in die EVM aufrufen. Unterhalb der Bridge kann ein Authz-`MsgExec` keinen `MsgCrossVMCall` für ein anderes Konto tragen.
+- Ab v3.3.0 kann im Testnet ein QoreChain-Native-Contract, der über `0x0901` erreicht wurde, zurück in die EVM aufrufen. Unterhalb der Bridge kann ein Authz-`MsgExec` keinen `MsgCrossVMCall` für ein anderes Konto tragen.
 
 Beide Modi wurden zuvor im Testnet ausgeführt (synchron bei Blockhöhe 9,795,779, asynchron bei Blockhöhe 9,795,783). Der Rust-Code auf Contract-Seite, der diese Nachricht absetzt, wurde für diese Seite nicht ausgeführt.
 

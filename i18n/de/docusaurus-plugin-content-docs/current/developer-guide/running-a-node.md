@@ -26,8 +26,8 @@ Das aktuelle Binary, Genesis, Peers, Seeds und ein State-Sync-Trust-Point werden
 Die Felder des Manifests umfassen `binary` (URL + sha256), `genesis` (URL + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (ein stündlich aktualisierter Trust-Point) und `minCompatible`. Die Installations- und Beitrittsschritte unten rufen dieses Manifest ab und verwenden dessen aktuelle Werte.
 :::
 
-:::caution Verwenden Sie das Release, das das Manifest nennt: v3.2.9 im Mainnet, v3.2.10 im Testnet
-Ein Node, der ab Genesis synchronisiert oder aus einem Snapshot repliziert, durchläuft mehrere Governance-Upgrades (siehe [Upgrades](#upgrades) unten). Installieren Sie daher immer das Binary, auf das das Manifest verweist: Es enthält jeden Upgrade-Handler. Im **Mainnet** sind `version` und `minCompatible` des Manifests beide `3.2.9` (v3.2.9 wurde auf Höhe 4,420,000 am 26. November 2026 angewendet, Governance-Vorschlag 18), ein jetzt beitretender Node benötigt also v3.2.9: Ein älteres Binary stoppt auf einer Upgrade-Höhe, die es nicht kennt. Das Release ist das Bundle `qorechaind-v3.2.9-final-r26-linux-amd64.tar.gz` (111.751.202 Bytes, SHA-256 `58bf0894010e3bab77a373b723aa7bf50cf93bfa9f5ce49ade4bdb06dbafc1a2`, am 29. November 2026 aus dem Manifest gelesen; das Live-Manifest ist die maßgebliche Quelle). Das Bundle enthält `qorechaind` und einen Ordner `lib/` mit gemeinsam genutzten Bibliotheken; kopieren Sie den gesamten Ordner. Neue Nodes sollten per State Sync beitreten (siehe [Fast Bootstrap](#fast-bootstrap)). Ein Node, der noch auf v3.2.8 lief, hielt auf Höhe 4,420,000 mit `UPGRADE "v3.2.9" NEEDED` an: Installieren Sie das Bundle und starten Sie neu, sein State bleibt erhalten. Im **Testnet** sind `version` und `minCompatible` des Manifests beide `3.2.10` (angewendet auf Höhe 10,654,800 am 24. November 2026 durch den beschleunigten Testnet-Vorschlag 43), ein dem Testnet beitretender Node benötigt also v3.2.10. Das Release ist das Bundle `qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz` (111.890.694 Bytes, SHA-256 `05bf891db98538dce1d9a710f93e5102c0e9ace79f57b4cbf10ae688c63fecb4`, gelesen am 29. November 2026). Ein Testnet-Node, der noch auf v3.2.9 läuft, hält auf Höhe 10,654,800 mit `UPGRADE "v3.2.10" NEEDED` an: Ersetzen Sie `qorechaind`, kopieren Sie den gesamten Ordner `lib/` des Bundles und starten Sie ihn erneut. Die [Node-Einstellungen für v3.2.8](#v328-node) gelten für spätere Releases auf beiden Netzwerken. Betreiben Sie kein Testnet-Binary gegen das Mainnet oder umgekehrt: Jedes Verzeichnis führt sein eigenes Release (siehe [Upgrades](#upgrades)). Prüfen Sie `version` des Manifests gegen `minCompatible`, bevor Sie `binary.url` vertrauen.
+:::caution Verwenden Sie das Release, das das Manifest nennt: v3.2.10 im Mainnet, v3.3.0 im Testnet
+Ein Node, der ab Genesis synchronisiert oder aus einem Snapshot repliziert, durchläuft mehrere Governance-Upgrades (siehe [Upgrades](#upgrades) unten). Installieren Sie daher immer das Binary, auf das das Manifest verweist: Es enthält jeden Upgrade-Handler. Im **Mainnet** ist die `version` des Manifests `3.2.10` und `minCompatible` ist `3.2.9` (v3.2.10 wurde auf Höhe 4,653,500 am 9. Dezember 2026 angewendet, beschleunigter Governance-Vorschlag 21), ein jetzt beitretender Node benötigt also v3.2.10: Ein älteres Binary stoppt auf einer Upgrade-Höhe, die es nicht kennt. Das Release ist das Bundle `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111.889.348 Bytes, SHA-256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`, am 11. Dezember 2026 aus dem Manifest gelesen; das Live-Manifest ist die maßgebliche Quelle). Das Bundle enthält `qorechaind` und einen Ordner `lib/` mit gemeinsam genutzten Bibliotheken; kopieren Sie den gesamten Ordner. Neue Nodes sollten per State Sync beitreten (siehe [Fast Bootstrap](#fast-bootstrap)). Ein Node, der noch auf v3.2.9 lief, hielt auf Höhe 4,653,500 mit `UPGRADE "v3.2.10" NEEDED` an: Ersetzen Sie `qorechaind` und den gesamten Ordner `lib/` und starten Sie neu, sein State bleibt erhalten. Um eine vorbereitete Kopie vor dem Einsetzen zu prüfen, führen Sie `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` als Benutzer des Nodes aus. Im **Testnet** sind `version` und `minCompatible` des Manifests beide `3.3.0` (angewendet auf Höhe 11,529,500 am 8. Dezember 2026 durch den beschleunigten Testnet-Vorschlag 73), ein dem Testnet beitretender Node benötigt also v3.3.0. Das Release ist das Bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 Bytes, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, gelesen am 11. Dezember 2026). Ein Testnet-Node, der noch auf v3.2.10 läuft, hält auf Höhe 11,529,500 mit `UPGRADE "v3.3.0" NEEDED` an: Ersetzen Sie `qorechaind`, kopieren Sie den gesamten Ordner `lib/` des Bundles und starten Sie ihn erneut. Die [Node-Einstellungen für v3.2.8](#v328-node) gelten für spätere Releases auf beiden Netzwerken. Betreiben Sie kein Testnet-Binary gegen das Mainnet oder umgekehrt: Jedes Verzeichnis führt sein eigenes Release (siehe [Upgrades](#upgrades)). Prüfen Sie `version` des Manifests gegen `minCompatible`, bevor Sie `binary.url` vertrauen.
 
 Ein aus dem öffentlichen Quellcode gebautes Binary (der Community-Build) verweigert den Start in beiden öffentlichen Netzwerken (v3.2.3 und später): Es kann keine Post-Quanten-Signaturen verifizieren und die Blöcke der Netzwerke nicht originalgetreu replizieren. Verwenden Sie ausschließlich das Release-Archiv.
 
@@ -46,14 +46,16 @@ Ab v3.2.1 sind zwei Einstellungen wichtig: Halten Sie die Systemuhr per NTP sync
 | Hauptzweck          | RPC/REST/gRPC/EVM (und SVM) für Integrationen bereitstellen | Netzwerk sichern (Staking-Rewards fallen an) |
 | Öffentliche Erreichbarkeit | RPC/EVM-Endpunkte typischerweise exponiert | Validator hinter Sentry-Nodes verborgen       |
 
+Mainnet-Validatoren signieren nur mit Ed25519. Im Testnet muss ein Validator ab Block 11.572.700 (9. Dezember 2026) neben Ed25519 auch mit ML-DSA-65 signieren.
+
 ---
 
 ## Zielnetzwerke
 
 | Netzwerk | Chain-ID            | EVM-Chain-ID         | Hinweise                          |
 | -------- | ------------------- | -------------------- | ------------------------------ |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Primär — live seit 7. Juni 2026; Node-Release v3.2.9 (seit 26. Nov. 2026) |
-| Testnet  | `qorechain-diana`   | `9800`               | Integrationen zuerst hier erproben; Node-Release v3.2.10 (seit 24. Nov. 2026) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Primär; erstmals gestartet am 7. Juni 2026; erster Block der aktuellen Chain am 29. Juni 2026; Node-Release v3.2.10 (seit 9. Dez. 2026) |
+| Testnet  | `qorechain-diana`   | `9800`               | Integrationen zuerst hier erproben; Node-Release v3.3.0 (seit 8. Dez. 2026) |
 
 Setzen Sie in diesem Leitfaden durchgehend die passende `--chain-id` für Ihr Zielnetzwerk ein. Die Beispiele verwenden standardmäßig das Mainnet.
 
@@ -75,7 +77,7 @@ Eine NVMe-SSD wird dringend empfohlen: Der Chain-State und die EVM-/SVM-Stores s
 
 ### Docker Compose
 
-Ein reines Node-Deployment mit Docker Compose. Es gibt kein öffentlich veröffentlichtes `qorechaind`-Image zum Herunterladen (unter der Docker-Hub-Organisation des Projekts ist nichts veröffentlicht). Das `Dockerfile` im öffentlichen Repository baut das **Community**-Binary (keine Post-Quanten-Bibliothek, Stub-Keeper): Das eignet sich für die lokale Entwicklung, kann aber weder dem Mainnet noch dem Testnet folgen, und seit v3.2.3 verweigert es dort den Start. Bauen Sie für einen Netzwerk-Node ein eigenes Image aus dem in `latest.json` genannten **Release-Archiv**, taggen Sie es auf die Release-Version (**v3.2.9** im Mainnet und **v3.2.10** im Testnet; das folgende Beispiel gilt für das Mainnet) und mounten Sie dann ein persistentes Volume für die Chain-Daten:
+Ein reines Node-Deployment mit Docker Compose. Es gibt kein öffentlich veröffentlichtes `qorechaind`-Image zum Herunterladen (unter der Docker-Hub-Organisation des Projekts ist nichts veröffentlicht). Das `Dockerfile` im öffentlichen Repository baut das **Community**-Binary (keine Post-Quanten-Bibliothek, Stub-Keeper): Das eignet sich für die lokale Entwicklung, kann aber weder dem Mainnet noch dem Testnet folgen, und seit v3.2.3 verweigert es dort den Start. Bauen Sie für einen Netzwerk-Node ein eigenes Image aus dem in `latest.json` genannten **Release-Archiv**, taggen Sie es auf die Release-Version (**v3.2.10** im Mainnet und **v3.3.0** im Testnet; das folgende Beispiel gilt für das Mainnet) und mounten Sie dann ein persistentes Volume für die Chain-Daten:
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -92,7 +94,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.9 release/
+docker build -t qorechain-node:v3.2.10 release/
 ```
 
 Das Archiv enthält `qorechaind` und ein Verzeichnis `lib/` mit den zugehörigen Shared Libraries (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` und, ab v3.2.8, `libwasmvmqore_v1.x86_64.so`). Kopieren Sie das gesamte Verzeichnis `lib/`, nicht einzelne Dateien; das obige Image ist, wie das Release-Archiv, nur für `linux/amd64`.
@@ -101,7 +103,7 @@ Das Archiv enthält `qorechaind` und ein Verzeichnis `lib/` mit den zugehörigen
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.9
+    image: qorechain-node:v3.2.10
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -120,6 +122,8 @@ services:
 volumes:
   qorechain-data:
 ```
+
+Der SVM-RPC lauscht standardmäßig auf `127.0.0.1:8899`, daher antwortet der veröffentlichte Port erst, wenn Sie `address = "0.0.0.0:8899"` unter `[svm-rpc]` in `app.toml` setzen. Setzen Sie die anderen Listen-Adressen wie unter [Endpunkte exponieren](#exposing-endpoints-for-integration).
 
 Initialisieren Sie das Datenverzeichnis einmalig (zum Beispiel `docker compose run --rm qorechain-node init my-node --chain-id qorechain-vladi --home /root/.qorechaind`; Genesis- und Peer-Konfiguration werden weiter unten behandelt) und starten Sie dann:
 
@@ -248,6 +252,20 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State Sync gleicht den Trust Point mit **zwei** RPC-Servern ab. Die Liste `stateSync.rpcServers` des Manifests nennt im Mainnet `https://rpc.qore.host` zweimal (und im Testnet `https://rpc-testnet.qore.host` zweimal): Zwei identische Einträge erfüllen die Anzahl, machen den Abgleich aber wirkungslos. Fügen Sie einen zweiten RPC hinzu, den Sie selbst betreiben oder dem Sie unabhängig vertrauen, und vergleichen Sie den Trust-Hash mit einer zweiten Quelle, zum Beispiel `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, was `$TRUST_HASH` entsprechen muss.
 :::
 
+**Nur Testnet: Setzen Sie auch `trust_pq_hash`.** Das Testnet verlangt ab Block 11.572.700 Post-Quanten-Signaturen der Validatoren, und ein neuer Testnet-Node, der per State Sync beitritt, verweigert ohne `trust_pq_hash` in `[statesync]` den Start. Das Manifest enthält diesen Wert nicht, und das öffentliche Join-Skript setzt ihn nicht; fügen Sie ihn daher von Hand hinzu. Die Trust Height muss 11.572.700 oder höher sein. Nehmen Sie die letzten 32 Bytes von `keys.binding` an Ihrer Trust Height und schreiben Sie sie als 64 Hexadezimalzeichen:
+
+```bash
+curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+  | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
+```
+
+```toml
+[statesync]
+trust_pq_hash = "<64 HEX CHARACTERS>"
+```
+
+Fügen Sie die Zeile in Ihren vorhandenen Abschnitt `[statesync]` ein. Dies wurde am 11. Dezember 2026 vom Live-Endpunkt gelesen (`keys.binding` sind 64 Bytes in base64); für diese Seite wurde kein Node mit dem Wert gestartet. Das Mainnet benötigt kein `trust_pq_hash`.
+
 Als Fallback/Alternative können Sie eine vertrauenswürdige Höhe und deren Hash selbst über den öffentlichen RPC ableiten:
 
 ```bash
@@ -291,14 +309,15 @@ Konsensänderungen kommen als **koordinierte Governance-Upgrades**: Ein angenomm
 | v3.2.7 | Höhe 4,164,600 (12. Nov. 2026, Governance-Vorschlag 16) | Höhe 9,594,600 (6. Nov. 2026, Governance-Vorschlag 33) |
 | v3.2.8 | Höhe 4,273,000 (18. Nov. 2026, Governance-Vorschlag 17) | Höhe 9,929,500 (12. Nov. 2026, Governance-Vorschlag 36) |
 | v3.2.9 | Höhe 4,420,000 (26. Nov. 2026, Governance-Vorschlag 18) | Höhe 10,424,000 (20. Nov. 2026, Governance-Vorschlag 39) |
-| v3.2.10 | nicht angewendet | Höhe 10,654,800 (24. Nov. 2026, beschleunigter Governance-Vorschlag 43) |
+| v3.2.10 | Höhe 4,653,500 (9. Dez. 2026, beschleunigter Governance-Vorschlag 21) | Höhe 10,654,800 (24. Nov. 2026, beschleunigter Governance-Vorschlag 43) |
+| v3.3.0 | nicht angewendet | Höhe 11,529,500 (8. Dez. 2026, beschleunigter Governance-Vorschlag 73) |
 
 **Was ein Node-Betreiber für v3.2.4 getan hat (Mainnet-Höhe 3,742,566).** Der Governance-Vorschlag 13 nannte den Plan `v3.2.4` bei Höhe 3,742,566 (angewendet am 23. Oktober 2026): Nodes blieben bis zu dieser Höhe auf v3.2.3, hielten dort an und starteten auf v3.2.4 neu. Für das nächste koordinierte Upgrade sind die Schritte dieselben:
 
 1. Beobachten Sie das Manifest (`https://download.qore.host/mainnet/latest.json`): Solange es das neue Release nicht nennt, gibt es nichts zu installieren, und ein Binary aus dem Testnet-Verzeichnis ist nicht das Mainnet-Release.
 2. Wenn das Manifest das Release nennt, laden Sie das Archiv von dessen `binary.url` herunter, verifizieren Sie den `sha256` (der Vorschlagstext veröffentlicht ebenfalls den sha256 des Binarys) und stellen Sie es **vor** der Höhe bereit. Prüfen Sie mit `GET /cosmos/upgrade/v1beta1/current_plan` den anstehenden Plan (`name` und `height`) und mit `GET /status` auf dem RPC die aktuelle Höhe.
 3. Auf der Plan-Höhe **hält** ein Node, der noch das alte Binary nutzt, **an** (das ist das beabsichtigte Verhalten des Upgrade-Moduls, kein Fehler); ein Node, der bereits das neue Binary nutzt, wendet den Upgrade-Handler an und läuft weiter. Falls Ihrer zuvor angehalten hat, tauschen Sie das Binary aus und starten Sie neu. Nach dem Upgrade liefert `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` die Höhe statt `0` (3742566 im Mainnet, 8337253 im Testnet).
-4. Ein Node, der dem Mainnet jetzt beitritt, installiert das Release, das das Manifest nennt (v3.2.9 am 29. November 2026; prüfen Sie `version` gegen `minCompatible`).
+4. Ein Node, der dem Mainnet jetzt beitritt, installiert das Release, das das Manifest nennt (v3.2.10 am 11. Dezember 2026; prüfen Sie `version` gegen `minCompatible`).
 
 Transaktionssignierung, Adressen, Dezimalstellen, Memos und Gebühren bleiben durch v3.2.4 unverändert.
 
@@ -311,6 +330,8 @@ Transaktionssignierung, Adressen, Dezimalstellen, Memos und Gebühren bleiben du
 **v3.2.8 im Mainnet (Höhe 4,273,000, 18. November 2026, Governance-Vorschlag 17).** Es galten dieselben Schritte: Das Manifest nannte `3.2.8` als `version` (mit `minCompatible` `3.2.7`), und ein Node, der noch auf v3.2.7 lief, hielt auf der Plan-Höhe mit `UPGRADE "v3.2.8" NEEDED` an; installieren Sie das v3.2.8-Bundle samt dem gesamten Ordner `lib/` und starten Sie neu (siehe [Contract-Runtime in v3.2.8](#v328-node) und die [Checkliste für Node-Betreiber zu v3.2.8](/developer-guide/node-operators-v328)). `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.8` liefert im Mainnet `{"height":"4273000"}` (gelesen am 19. November 2026). Die SVM-Lane bleibt im Mainnet aus, und der Circuit Breaker pausiert dort weiterhin den Cross-VM-Aufruf sowie CosmWasm-Upload und -Instanziierung.
 
 **v3.2.9 im Mainnet (Höhe 4,420,000, 26. November 2026, Governance-Vorschlag 18).** Es galten dieselben Schritte: Das Manifest nennt `3.2.9` als `version` und als `minCompatible`, und ein Node, der noch auf v3.2.8 lief, hielt auf der Plan-Höhe an; installieren Sie das v3.2.9-Bundle samt dem gesamten Ordner `lib/` und starten Sie neu. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.9` liefert im Mainnet `{"height":"4420000"}`. Die SVM-Lane bleibt im Mainnet aus, und der Circuit Breaker pausiert dort weiterhin den Cross-VM-Aufruf sowie CosmWasm-Upload und -Instanziierung (geprüft am 29. November 2026).
+
+**v3.2.10 im Mainnet (Höhe 4,653,500, 9. Dezember 2026, beschleunigter Governance-Vorschlag 21).** Das Manifest nennt `3.2.10` als `version` (mit `minCompatible` `3.2.9`), und ein Node, der noch auf v3.2.9 lief, hielt auf der Plan-Höhe mit `UPGRADE "v3.2.10" NEEDED` an. Ersetzen Sie `qorechaind` und den gesamten Ordner `lib/` und starten Sie neu; der State des Nodes bleibt erhalten. Prüfen Sie zuerst eine vorbereitete Kopie mit `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs`. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.10` liefert im Mainnet `{"height":"4653500"}`.
 
 Lesen Sie den Live-Stand mit `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` (`0` = nicht angewendet) und einen anstehenden Plan mit `GET /cosmos/upgrade/v1beta1/current_plan`. v3.2.2 hat die Abhängigkeiten der Konsens-Engine, des Cosmos SDK (v0.53.8) und von IBC angehoben, und die strengeren Transaktionsprüfungen des SDK führen dazu, dass dieses Release das vorherige Binary auf der Upgrade-Höhe ersetzt und nicht Node für Node. Transaktionssignierung, Adressen, Dezimalstellen, Memos und Gebühren haben sich in v3.2.2 und v3.2.3 nicht geändert.
 
@@ -344,7 +365,7 @@ Ein Node mit Release v3.2.8 oder neuer (also heute jeder Node in beiden Netzwerk
 
 ### Node-Limits (`app.toml`) {#node-limits}
 
-Ab Node-Release v3.2.1 schreibt `init` einen Abschnitt `[qorechain]` mit drei node-lokalen Limits. Sie ändern nur, was dieser Node im Speicher hält und was er in die von ihm vorgeschlagenen Blöcke aufnimmt, niemals aber, was ein Block enthalten muss, um gültig zu sein:
+Ab Node-Release v3.2.1 schreibt `init` einen Abschnitt `[qorechain]` mit node-lokalen Limits. Sie ändern nur, was dieser Node im Speicher hält und was er in die von ihm vorgeschlagenen Blöcke aufnimmt, niemals aber, was ein Block enthalten muss, um gültig zu sein:
 
 ```toml
 [qorechain]
@@ -357,6 +378,9 @@ prepare-proposal-budget = "1s"
 
 # Stop after this many candidates in a row that do not fit in the remaining block space (0 disables the cap).
 prepare-proposal-max-skips = 64
+
+# Longest a transaction simulation may run on this node ("0s" disables the limit).
+simulate-timeout = "5s"
 ```
 
 `init` schreibt außerdem die EVM-Chain-ID des Netzwerks in die Einstellung `evm-chain-id` im Abschnitt `[evm]` von `app.toml` (`9801` für `--chain-id qorechain-vladi`, `9800` für `qorechain-diana`). Ein Node, dessen `app.toml` einen anderen Wert enthält, startet zwar, protokolliert beim Start aber einen Fehler, und sein eigenes JSON-RPC (`eth_chainId`, Signieren gegen diesen Node) antwortet mit der falschen Chain-ID, bis Sie die Datei korrigieren; der Konsens ist davon nicht betroffen. Ältere Binaries schrieben unabhängig von `--chain-id` den Testnet-Wert (`9800`), daher sollte ein vor langer Zeit initialisierter Mainnet-Node diese Einstellung prüfen. Setzen Sie `QORE_EVM_CHAIN_ID` nicht auf einen anderen Wert als den des Netzwerks: Ein solcher Node verweigert den Start.
@@ -459,7 +483,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Bewährte Betriebspraktiken
 
-1. **Pinnen Sie die Chain-Version.** Betreiben Sie das vom Manifest empfohlene Release (**v3.2.9** im Mainnet und **v3.2.10** im Testnet am 29. November 2026), verfolgen Sie offizielle Releases für koordinierte Upgrades und halten Sie die Systemuhr per NTP synchronisiert.
+1. **Pinnen Sie die Chain-Version.** Betreiben Sie das vom Manifest empfohlene Release (**v3.2.10** im Mainnet und **v3.3.0** im Testnet am 11. Dezember 2026), verfolgen Sie offizielle Releases für koordinierte Upgrades und halten Sie die Systemuhr per NTP synchronisiert.
 
 2. **Betreiben Sie redundante Nodes.** Betreiben Sie mindestens zwei Nodes hinter einem Load Balancer, damit ein einzelner Neustart oder Resync den Integrationsverkehr nicht unterbricht.
 
@@ -492,7 +516,7 @@ qorechaind rollback --home <HOME>
 systemctl restart <unit>
 ```
 
-Der Befehl lautet `qorechaind rollback` (ein Top-Level-Subcommand) — es gibt kein Subcommand `comet rollback` und keine `--hard`-Flag dafür.
+Der Befehl lautet `qorechaind rollback` (ein Top-Level-Subcommand); es gibt kein Subcommand `comet rollback`. `--hard` entfernt zusätzlich den letzten Block aus dem Block Store; fügen Sie es nicht hinzu, wenn Sie das nicht benötigen.
 
 ### Snapshot-Wiederherstellung landet in einer Crash-Loop wegen einer fehlenden `priv_validator_state.json`
 

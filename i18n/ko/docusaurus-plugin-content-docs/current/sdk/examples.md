@@ -60,32 +60,46 @@ const burn = await client.rest.getBurnStats(); // GET /qorechain/burn/v1/stats
 ## send-qor
 
 니모닉에서 네이티브(`qor1...`) 계정을 파생하고 QOR 전송을 브로드캐스트합니다:
-파생 → 서명 → 시뮬레이션 → 수수료 추정 → `bankSend`. 연결 가능한 합의 RPC와
-REST, 그리고 자금이 있는 계정이 필요합니다. 이 예제는 **클래식** 서명만으로
-서명하므로 로컬 또는 개발 노드에서는 동작하지만, 모든 Native 경로 트랜잭션에
-하이브리드 서명을 요구하는 메인넷과 테스트넷에서는 거부됩니다. 공개
-네트워크에서는 [퀵스타트](/sdk/quickstart#send-qor)와 같이 계정의
-키페어로 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상)를 사용해
-연결하세요.
+파생하고, 포스트 퀀텀 키를 한 번 등록한 뒤, 전송합니다. 연결 가능한 합의 RPC와
+REST, 그리고 자금이 있는 계정이 필요합니다. 이 예제는 계정의 ML-DSA-87 키를
+한 번 등록하고(`ensurePqcRegistered`), 메인넷과 테스트넷이 요구하는 대로
+`client.connectTx(signer, { pqcKeypair })`로 하이브리드 서명합니다. 리포지토리
+예제는 SDK 0.15.0부터 이 방식으로 서명합니다.
 
 ```ts
 import {
   createClient,
   deriveNativeAccount,
+  derivePqcCanonical,
   directSignerFromPrivateKey,
+  ensurePqcRegistered,
   toBase,
 } from "@qorechain/sdk";
 
+const rest = process.env.QORE_REST_URL ?? "http://localhost:1317";
+const client = createClient({
+  network: "testnet",
+  endpoints: { rpc: process.env.QORE_RPC_URL ?? "http://localhost:26657", rest },
+});
+const prefix = client.network.bech32.account; // "qor"
+const baseDenom = client.network.coin.base; // "uqor"
+
 const account = await deriveNativeAccount(mnemonic);
+const pqcKeypair = derivePqcCanonical(account.address, mnemonic);
 const signer = await directSignerFromPrivateKey(account.privateKey, prefix);
 
 const amount = [{ denom: baseDenom, amount: toBase("1.5") }]; // "1500000" uqor
 
-const tx = await client.connectTx(signer);
-const gasEstimate = await tx.simulate(messages);
-const fee = await client.fees.estimate("normal");
-const result = await tx.bankSend(recipient, amount, { fee });
+// Register the PQC key once (nothing is sent when it already is).
+const classical = await client.connectTx(signer);
+await ensurePqcRegistered(classical, { pqcKeypair, rest });
+classical.disconnect();
+
+// Every transaction of this client is signed hybrid; the default fee is "auto".
+const tx = await client.connectTx(signer, { pqcKeypair });
+const result = await tx.bankSend(recipient, amount);
 console.log(result.transactionHash);
+tx.disconnect();
 ```
 
 [소스](https://github.com/qorechain/qorechain-sdk/tree/main/examples/send-qor)

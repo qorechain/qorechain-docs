@@ -45,7 +45,8 @@ QoreChain은 **EVM, SVM, QoreChain Native을 나란히** 실행하며, `x/crossv
 `/qorechain.crossvm.v1.MsgCrossVMCall`)을 래핑하므로, `{ typeUrl,
 value }`를 직접
 손으로 빌드하거나 페이로드를 직접 인코딩할 필요가 없습니다. 클라이언트의 sender는 연결된
-`TxClient`의 주소이며, `sourceVm`은 기본적으로 `"evm"`입니다.
+`TxClient`의 주소이며, `sourceVm`은 기본적으로 `"evm"`이며, 대상이 EVM이면 `"cosmwasm"`입니다(SDK
+0.15.0. 이전 릴리스에서 EVM을 대상으로 할 때는 직접 설정하세요).
 
 ```ts
 import { createClient, createCrossVMClient } from "@qorechain/sdk";

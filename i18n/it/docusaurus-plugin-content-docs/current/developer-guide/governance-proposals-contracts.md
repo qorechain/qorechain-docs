@@ -290,7 +290,7 @@ curl -s https://api-testnet.qore.host/cosmwasm/wasm/v1/contract/<CONTRACT_ADDRES
 curl -s https://api-testnet.qore.host/qorechain/crossvm/v1/params | jq '{bridge_allowed_targets, bridge_target_pins}'
 ```
 
-Dovresti vedere `code_id` come il tuo e `admin` vuoto nella prima risposta, e il tuo target `cosmwasm:qor1...` con il suo vincolo (`code_id`, `history_len` di `"1"`) nella seconda. Il 22 novembre 2026 l'elenco conteneva quattro target (da allora è cambiato: il 29 novembre 2026 conteneva cinque voci `cosmwasm:` e una voce `svm:`, quindi leggilo in tempo reale); il quarto il 22 novembre era `qday-receipts` a `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, vincolato al codice 865.
+Dovresti vedere `code_id` come il tuo e `admin` vuoto nella prima risposta, e il tuo target `cosmwasm:qor1...` con il suo vincolo (`code_id`, `history_len` di `"1"`) nella seconda. Il 22 novembre 2026 l'elenco conteneva quattro target (da allora è cambiato: il 11 dicembre 2026 conteneva otto voci `cosmwasm:` e una voce `svm:`, quindi leggilo in tempo reale); il quarto il 22 novembre era `qday-receipts` a `qor1xjayq5ev55tkzpml9klxwyshr7gdrha0nurha9jhm0f0gdckksgs3gltw8`, vincolato al codice 865.
 
 ## Passaggio 8: chiamalo da un contratto EVM {#call}
 

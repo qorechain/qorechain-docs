@@ -10,7 +10,7 @@ sidebar_position: 4
 La page **Trade** (intitulée « QoreChain DEX ») est un écran d'échange de jetons de test, avec quatre onglets : **Swap**, **Pools**, **Add Liquidity** et **My Positions**. Elle sert à essayer un flux d'échange de bout en bout avec des jetons de test avant que de vrais pools n'existent. Pour la conception du teneur de marché automatisé (AMM) natif de QoreChain, voir [AMM et liquidité on-chain](/architecture/amm).
 
 :::caution Jetons de test uniquement, pour le moment
-Tout ce qui se trouve sur cette page s'exécute sur le **testnet**, quel que soit le réseau affiché dans l'en-tête. Sur le mainnet, la page reste protégée par la connexion et la reconnaissance, mais elle affiche `qorechain-diana` et des jetons de testnet. Seuls cinq jetons de test QoreSwap sont réglés on-chain ; tout le reste ici est un espace d'entraînement. Le module AMM natif de QoreChain est actif, mais aucun pool n'a encore été créé sur l'un ou l'autre réseau (`GET /qorechain/amm/v1/pools` renvoie une liste vide sur les deux, vérifié le 27 octobre 2026).
+Tout ce qui se trouve sur cette page s'exécute sur le **testnet**, quel que soit le réseau affiché dans l'en-tête. Sur le mainnet, la page reste protégée par la connexion et la reconnaissance, mais elle affiche `qorechain-diana` et des jetons de testnet. Seuls cinq jetons de test QoreSwap sont réglés on-chain ; tout le reste ici est un espace d'entraînement. Le module AMM natif de QoreChain est actif. Le mainnet n'a aucun pool ; le testnet a des pools (`GET /qorechain/amm/v1/pools`, vérifié le 11 décembre 2026), et la page Trade ne les utilise pas.
 :::
 
 ## Innovations {#innovations}
@@ -67,13 +67,13 @@ Chaque entrée affiche la paire de jetons, le montant de chaque jeton, votre par
 | --- | --- | --- | --- |
 | Échange de WQOR, QUSDC, QUSDT, QWETH, QWBTC | `dashboard.qorechain.io/trade` | EVM du testnet, chain ID 9800 | Oui |
 | Autres paires, Pools, Add Liquidity, My Positions | `dashboard.qorechain.io/trade` | Testnet | Non, registre d'entraînement |
-| AMM natif | Voir [AMM](/architecture/amm) | Les deux réseaux | Aucun pool n'existe encore |
+| AMM natif | Voir [AMM](/architecture/amm) | Les deux réseaux | Aucun pool sur le mainnet ; des pools sur le testnet, non utilisés par cette page |
 
 ## Limites et problèmes connus {#limits}
 
 - **Pas de trading sur le mainnet.** La page ignore le sélecteur de réseau et affiche aussi le contenu du testnet sur le mainnet.
 - **Seuls cinq jetons sont réglés on-chain.** Les jetons du fest du [Faucet](/dashboard/faucet#fest-tokens) ne figurent pas sur cette page.
-- **L'AMM natif n'a aucun pool** sur l'un ou l'autre réseau. Les vrais pools seront décrits lorsqu'ils existeront.
+- **Le mainnet n'a aucun pool AMM natif.** Le testnet a des pools, que la page Trade n'utilise pas.
 - **Les chiffres des pools** sont des données d'entraînement, pas des données de marché.
 - **Les jetons de testnet n'ont aucune valeur** et ne peuvent être échangés contre rien.
 

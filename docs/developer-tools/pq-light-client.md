@@ -39,7 +39,7 @@ Everything in this section is the proposed design, and all of it requires chain 
 3. A light client accepts a checkpoint signed by more than two thirds of the power of the set its last trusted checkpoint named.
 4. Two different checkpoints for one epoch, each with a quorum, are misbehaviour; the evidence names the double signers.
 
-Per-block consensus would be unchanged. Heights inside an epoch stay classical until the next checkpoint; a client that needs the post-quantum guarantee uses checkpoint heights and accepts up to one epoch of latency.
+The checkpoint design leaves per-block consensus unchanged. Under that design, heights inside an epoch are covered only from the next checkpoint; a client that needs the post-quantum guarantee uses checkpoint heights and accepts up to one epoch of latency.
 
 **Formats** (all integers big-endian, version byte `0x01`):
 
@@ -208,11 +208,11 @@ Source: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Limits and known issues {#limits}
 
-- **It does not make QoreChain, any IBC channel, bridge or relayer post-quantum.** Validator consensus keys are not post-quantum today, and no upgrade to change that is scheduled.
+- **It does not make QoreChain, any IBC channel, bridge or relayer post-quantum.** Mainnet validator signatures are not post-quantum today. The package does not read or verify the ML-DSA-65 block signatures of the testnet.
 - **It cannot follow a live network.** `fetchCheckpoint` always fails with `REQUIRES_CHAIN_SUPPORT`. It works on simulated validator sets and the shared vectors.
 - **The specification is a draft, open for review.** Nothing in it is a commitment.
 - **Design notes without code:** the IBC client type (section 14) and the EVM and Solana verifiers (section 15).
-- **Heights inside an epoch stay classical.** Even with checkpoints, post-quantum verification would apply at checkpoint heights.
+- **Heights inside an epoch are not covered by a checkpoint.** Under this design, checkpoint verification applies at checkpoint heights.
 - **What may be called a post-quantum route.** A route may be called post-quantum when both ends verify post-quantum-signed state of the other end, in both directions, with no classical step: no classical light client at either end, no pairing-based SNARK wrapper, no classical attestor committee. Post-quantum account signatures alone do not make a route post-quantum. QoreChain accounts sign with ML-DSA-87 and secp256k1; describe that as "post-quantum account signatures", not as a post-quantum route.
 - **Trust roots are subjective.** The protocol cannot protect a client that starts from a wrong one.
 - **Pre-1.0.** Minor versions may change the API.

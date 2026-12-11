@@ -14,7 +14,7 @@ qorechaind tx <module> <command> [args] [flags]
 ```
 
 :::note
-اضبط `--chain-id qorechain-vladi` للبث على الشبكة الرئيسية الحية، أو `--chain-id qorechain-diana` لشبكة الاختبار. تعمل الشبكتان على خط الإصدارات v3.2: إصدار عقدة الشبكة الرئيسية **v3.2.9** (طُبّق عند الارتفاع 4,420,000 في 26 نوفمبر 2026 بمقترح الحوكمة 18؛ وطُبّق v3.2.8 عند الارتفاع 4,273,000 في 18 نوفمبر 2026؛ وطُبّق v3.2.7 عند الارتفاع 4,164,600 في 12 نوفمبر 2026؛ وطُبّق v3.2.6 عند الارتفاع 4,020,000 في 4 نوفمبر 2026؛ وطُبّق v3.2.5 عند الارتفاع 3,906,833 في 29 أكتوبر 2026 وطُبّق v3.2.4 عند الارتفاع 3,742,566 في 23 أكتوبر 2026 وv3.2.3 عند الارتفاع 3,662,051 في 20 أكتوبر 2026)، وشبكة الاختبار **v3.2.10** (طُبّق عند الارتفاع 10,654,800 في 24 نوفمبر 2026، بعد v3.2.9 عند الارتفاع 10,424,000 في 20 نوفمبر 2026، وv3.2.8 عند الارتفاع 9,929,500 في 12 نوفمبر 2026 وv3.2.7 عند الارتفاع 9,594,600 في 6 نوفمبر، وv3.2.6 عند الارتفاع 8,970,638 في 27 أكتوبر وv3.2.5 عند الارتفاع 8,890,800 في 26 أكتوبر وv3.2.4 عند الارتفاع 8,337,253 في 19 أكتوبر). راجع `latest.json` ضمن [download.qore.host](https://download.qore.host) لمعرفة الإصدار الحالي. إذا تم حذف `--chain-id`، يستخدم العميل `chain-id` من إعدادات العميل المحلية لديك.
+اضبط `--chain-id qorechain-vladi` للبث على الشبكة الرئيسية الحية، أو `--chain-id qorechain-diana` لشبكة الاختبار. تعمل الشبكتان على هذه الإصدارات: إصدار عقدة الشبكة الرئيسية **v3.2.10** (طُبّق عند الارتفاع 4,653,500 في 9 ديسمبر 2026 بمقترح الحوكمة المعجَّل 21؛ وطُبّق v3.2.9 عند الارتفاع 4,420,000 في 26 نوفمبر 2026؛ وطُبّق v3.2.8 عند الارتفاع 4,273,000 في 18 نوفمبر 2026؛ وطُبّق v3.2.7 عند الارتفاع 4,164,600 في 12 نوفمبر 2026؛ وطُبّق v3.2.6 عند الارتفاع 4,020,000 في 4 نوفمبر 2026؛ وطُبّق v3.2.5 عند الارتفاع 3,906,833 في 29 أكتوبر 2026 وطُبّق v3.2.4 عند الارتفاع 3,742,566 في 23 أكتوبر 2026 وv3.2.3 عند الارتفاع 3,662,051 في 20 أكتوبر 2026)، وشبكة الاختبار **v3.3.0** (طُبّق عند الارتفاع 11,529,500 في 8 ديسمبر 2026، بعد v3.2.10 عند الارتفاع 10,654,800 في 24 نوفمبر 2026، وv3.2.9 عند الارتفاع 10,424,000 في 20 نوفمبر 2026، وv3.2.8 عند الارتفاع 9,929,500 في 12 نوفمبر 2026 وv3.2.7 عند الارتفاع 9,594,600 في 6 نوفمبر، وv3.2.6 عند الارتفاع 8,970,638 في 27 أكتوبر وv3.2.5 عند الارتفاع 8,890,800 في 26 أكتوبر وv3.2.4 عند الارتفاع 8,337,253 في 19 أكتوبر). راجع `latest.json` ضمن [download.qore.host](https://download.qore.host) لمعرفة الإصدار الحالي. إذا تم حذف `--chain-id`، يستخدم العميل `chain-id` من إعدادات العميل المحلية لديك.
 
 جرى التحقق من الأوامر والأعلام في هذه الصفحة مقابل الملف الثنائي للإصدار v3.2.3، إضافة إلى ما استُحدث في v3.2.4. وكل ما هو موجود فقط منذ v3.2.4 (الشبكة الرئيسية منذ 23 أكتوبر 2026، وشبكة الاختبار منذ 19 أكتوبر 2026) موسوم بذلك. ولا يضيف مصدر v3.2.6 أي أمر `tx` جديد؛ لكنه يغيّر حالة شبكة الاختبار (رموز اختبار، ووحدة حساب مجرّد مفعّلة، وإنشاء نسخ QoreChain Native مفتوح)، وتشير الأقسام أدناه إلى ذلك حيث يهمّ.
 :::
@@ -55,13 +55,13 @@ qorechaind tx <module> <command> [args] [flags]
 
 قيمة `hybrid_signature_mode` هي `required` على الشبكتين (`qorechaind query pqc hybrid-mode`). يجب أن تحمل كل معاملة على مسار Cosmos توقيع ML-DSA-87 (Dilithium-5) إلى جانب توقيع secp256k1؛ ويُرفض الأمر العادي `tx bank send ... -y` (فضاء الأكواد `pqc`، الرمز 20). الاستثناءات الوحيدة، منذ v3.2.3 على الشبكة الرئيسية، هي:
 
-- **أول** تسجيل لمفتاح PQC لحساب لا يملك مفتاحاً بعد (`register-key` أو `register-key-v2`)، حتى يتمكن الحساب الجديد من التمهيد (bootstrap)؛
+- **أول** تسجيل لمفتاح PQC لحساب لا يملك مفتاحاً بعد (`register-key-v2`؛ أما `register-key` القديم فترفضه شبكة الاختبار)، حتى يتمكن الحساب الجديد من التمهيد (bootstrap)؛
 - إصلاح سجل حساب لا يحتوي على مفتاح صالح للاستخدام، باستخدام `register-key-v2`؛
 - `tx slashing unjail` لحساب ليس لديه مفتاح PQC مسجّل.
 
 يجب على الحساب الذي يملك مفتاح PQC بالفعل أن يوقّع هجيناً كل شيء، **بما في ذلك** `register-key-v2` و`migrate-key` (تُرفض المحاولة الكلاسيكية فقط بالرمز 234). ولا يستطيع الحساب الذي بلا مفتاح إرفاق توقيع هجين أيضاً: فليس لديه ما يُتحقَّق منه، لذا يسجّل أولاً.
 
-لذلك يُنفَّذ كل أمر في هذه الصفحة، باستثناء التسجيل الأول (`pqc register-key` / `pqc register-key-v2` على حساب بلا مفتاح)، على خطوتين: ابنِ المعاملة باستخدام `--generate-only`، ثم وقّعها وابثّها باستخدام `tx pqc cosign`. أما `pqc rotate-key` فيتولى التوقيع المشترك والبث بنفسه؛ ولا يقوم `pqc gen-key` و`pqc recover-key` إلا بإنشاء ملف مفتاح محلياً:
+لذلك يُنفَّذ كل أمر في هذه الصفحة، باستثناء التسجيل الأول (`pqc register-key-v2`، أو الأمر القديم `pqc register-key`، على حساب بلا مفتاح)، على خطوتين: ابنِ المعاملة باستخدام `--generate-only`، ثم وقّعها وابثّها باستخدام `tx pqc cosign`. أما `pqc rotate-key` فيتولى التوقيع المشترك والبث بنفسه؛ ولا يقوم `pqc gen-key` و`pqc recover-key` إلا بإنشاء ملف مفتاح محلياً:
 
 ```bash
 qorechaind tx bank send mykey qor1recipient... 1000000uqor \
@@ -233,10 +233,10 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-تسجيل مفتاح عام PQC لحسابك (أمر قديم: الخوارزمية هي Dilithium-5). يُوقَّع التسجيل الأول بالمفتاح الكلاسيكي وحده؛ وهذا هو استثناء التمهيد (bootstrap). أما الحساب الذي يملك مفتاحاً بالفعل فعليه أن يوقّعه هجيناً (`--generate-only`، ثم `tx pqc cosign`).
+تسجيل مفتاح عام PQC لحسابك (أمر قديم: الخوارزمية هي Dilithium-5). ولا يمكن للأمر القديم حمل إثبات حيازة، ولذلك ترفضه شبكة الاختبار في التسجيل الأول (`pqc` رمز 231، دون رسوم)؛ استخدم `register-key-v2` أدناه على الشبكتين. يُوقَّع التسجيل الأول بالمفتاح الكلاسيكي وحده؛ وهذا هو استثناء التمهيد (bootstrap). أما الحساب الذي يملك مفتاحاً بالفعل فعليه أن يوقّعه هجيناً (`--generate-only`، ثم `tx pqc cosign`).
 
 ```bash
-qorechaind tx pqc register-key <pubkey_hex> <key_type> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
+qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
 قيمة `key_type` هي `hybrid` (الموصى بها) أو `pqc_only`. وتُرفض `classical_only` (الرمز 230): فهي لا تسجّل أي مفتاح ما بعد كمومي، فلن يتمكن الحساب من التوقيع مجدداً أبداً. يجعل المفتاح العام البالغ 2,592 بايت التسجيل أكثر كلفة من التحويل، ولهذا يحتاج إلى حد غاز أكبر.
@@ -252,9 +252,9 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
   --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
 ```
 
-قيمة `algorithm` هي `dilithium5` (أو `1`) أو `mlkem1024` (أو `2`)؛ وقيمة `key_type` هي `hybrid` أو `pqc_only`.
+قيمة `algorithm` هي `dilithium5` (أو `1`). أما `mlkem1024` فلا يمكنه التوقيع، ولذلك ترفضه السلسلة مفتاحَ حساب (الرمز 10)؛ انشر مفتاح تشفير ML-KEM باستخدام `tx pqc register-kem-key`. وقيمة `key_type` هي `hybrid` أو `pqc_only`.
 
-**إثبات الحيازة (اختياري).** مع `--pqc-key <name>` (مفتاح أنشأه `gen-key` أو `recover-key`) يُرفق الأمر إثبات حيازة: توقيع المفتاح الجديد نفسه على `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. تتحقق منه السلسلة عند وجوده وترفض التسجيل إن لم يتحقق (الرمز 231)؛ ويظل التسجيل دونه مقبولاً. يسمّي الإثبات السلسلة والخوارزمية والحساب والمفتاح، لذا لا يثبت شيئاً لحساب أو شبكة أخرى. ويضيف توقيعاً واحداً بحجم 4,627 بايت إلى المعاملة، فأبقِ حد الغاز عند `600000`. يسافر الإثبات في الحقل `proof_of_possession` من الرسالة. تُرفقه حزمة TypeScript SDK 0.9.0 تلقائياً عبر `ensurePqcRegistered` متى طبّقت الشبكة v3.2.3؛ أما إصدارات SDK السابقة و`@qorechain/wallet-adapter` فلا تُرفقه، لذا فالتسجيل المُجرى عبرها لا يحمل إثباتاً (ويظل مقبولاً).
+**إثبات الحيازة.** مع `--pqc-key <name>` (مفتاح أنشأه `gen-key` أو `recover-key`) يُرفق الأمر إثبات حيازة: توقيع المفتاح الجديد نفسه على `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. تتحقق منه السلسلة عند وجوده وترفض التسجيل إن لم يتحقق (الرمز 231)؛ وعلى الشبكة الرئيسية يُقبل التسجيل دونه، أما شبكة الاختبار فترفض التسجيل الأول بدونه (الرمز 231، دون رسوم). ولا تحتاج الحسابات المسجَّلة سلفًا إلى فعل أي شيء. يسمّي الإثبات السلسلة والخوارزمية والحساب والمفتاح، لذا لا يثبت شيئاً لحساب أو شبكة أخرى. ويضيف توقيعاً واحداً بحجم 4,627 بايت إلى المعاملة، فأبقِ حد الغاز عند `600000`. يسافر الإثبات في الحقل `proof_of_possession` من الرسالة. تُرفقه حزمة TypeScript SDK 0.9.0 تلقائياً عبر `ensurePqcRegistered` متى طبّقت الشبكة v3.2.3؛ أما إصدارات SDK السابقة و`@qorechain/wallet-adapter` فلا تُرفقه، لذا فالتسجيل المُجرى عبرها لا يحمل إثباتاً ما لم تضفه أنت.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex
@@ -348,6 +348,8 @@ qorechaind tx pqc cosign w.json --from mykey --pqc-key mypqc --chain-id qorechai
 | `--native-only`     | قبول تحويلات QOR العادية فقط: بلا calldata، ولا إنشاء عقود، ولا مستلم يحمل شيفرة، ولا تفويض EIP-7702 |
 | `--allowed-targets` | قبول هؤلاء المستلمين فقط (عناوين `0x` مفصولة بفواصل)؛ ويُرفض إنشاء العقود                                  |
 
+ومن v3.2.8 تتوفر أيضًا `--validators` و`--staking-validators` و`--ibc-receivers`؛ انظر [مرجع نافذة EVM](/developer-guide/evm-window-reference).
+
 ```bash
 qorechaind tx pqc open-evm-window 7200 20 1000qor --native-only --from mykey \
   --gas 400000 --fees 40000uqor --chain-id qorechain-vladi --generate-only > w.json
@@ -399,7 +401,7 @@ qorechaind tx pqc cosign register.json --from operator --pqc-key <name> --chain-
 
 ## bridge
 
-الجسر ليس في مرحلة الإنتاج: على الشبكتين تكون كل سلسلة مضبوطة في حالة `pending` ولا يوجد مدقّقو جسر مسجّلون (`query bridge chains` و`query bridge validators`).
+الجسر ليس في مرحلة الإنتاج: على الشبكتين تكون كل سلسلة مضبوطة في حالة `pending`؛ وليس في الشبكة الرئيسية أي مدقّقي جسر، أما شبكة الاختبار فلديها ثلاثة (`query bridge chains` و`query bridge validators`).
 
 ### withdraw
 
@@ -417,7 +419,7 @@ qorechaind tx bridge deposit <source_chain> <source_tx_hash> <asset> <amount> [f
 
 ### register-validator / attest
 
-رسائل مدقّقي الجسر. يسجّل `register-validator <pqc_pubkey_hex> <supported_chains_csv>` مدقّقاً لمهمة الإشهاد، ويرسل `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` إشهاداً. لا يوجد مدقّق جسر مسجّل على أي من الشبكتين. ومن v3.2.4 (الشبكة الرئيسية منذ 23 أكتوبر 2026، وشبكة الاختبار منذ 19 أكتوبر 2026) يحتاج تسجيل مدقّق الجسر أيضاً إلى إثبات حيازة ومفتاح لا يستخدمه أي مدقّق جسر آخر.
+رسائل مدقّقي الجسر. يسجّل `register-validator <pqc_pubkey_hex> <supported_chains_csv>` مدقّقاً لمهمة الإشهاد، ويرسل `attest <chain> <event_type> <operation_id> <tx_hash> <amount> <asset> [--pqc-signature <hex>] [--proof <hex>]` إشهاداً. ليس في الشبكة الرئيسية أي مدقّق جسر؛ أما شبكة الاختبار فلديها ثلاثة (11 ديسمبر 2026). ومن v3.2.4 (الشبكة الرئيسية منذ 23 أكتوبر 2026، وشبكة الاختبار منذ 19 أكتوبر 2026) يحتاج تسجيل مدقّق الجسر أيضاً إلى إثبات حيازة ومفتاح لا يستخدمه أي مدقّق جسر آخر.
 
 ### update-chain-config / set-verifier-bootstrap / update-circuit-breaker-limits
 
@@ -439,13 +441,13 @@ qorechaind tx bridge update-circuit-breaker-limits <chain_id> <max_single_transf
 qorechaind tx ibc-transfer transfer transfer <channel> <receiver> <amount> [flags]
 ```
 
-الأمر `transfer` الأول هو الأمر الفرعي والثاني هو المنفذ المصدر. لا توجد قناة IBC مفتوحة على الشبكة الرئيسية وقت كتابة هذا المستند؛ ولدى شبكة الاختبار قناة تحويل واحدة مفتوحة (`channel-0`)، جرى التحقق في 27 أكتوبر 2026 عبر `query ibc channel channels`.
+الأمر `transfer` الأول هو الأمر الفرعي والثاني هو المنفذ المصدر. لا توجد قناة IBC مفتوحة على الشبكة الرئيسية وقت كتابة هذا المستند؛ ولدى شبكة الاختبار عشر قنوات تحويل مفتوحة (من `channel-0` إلى `channel-9`)، جرى التحقق في 11 ديسمبر 2026 عبر `query ibc channel channels`.
 
 ---
 
 ## amm
 
-رسائل AMM الأصلية. لا يوجد أي مجمّع (pool) على أي من الشبكتين وقت كتابة هذا المستند، لذا ليس لدى هذه الأوامر ما تعمل عليه بعد.
+رسائل AMM الأصلية. لا يوجد أي مجمّع على الشبكة الرئيسية، لذا ليس لدى هذه الأوامر ما تعمل عليه هناك؛ أما شبكة الاختبار ففيها مجمّعات (7 في 11 ديسمبر 2026).
 
 ```bash
 qorechaind tx amm create-pool <pool_type> <deposit_a> <deposit_b> [flags]     # pool_type: constant_product | stable_swap; deposits as coins, e.g. 1000000uqor
@@ -457,7 +459,7 @@ qorechaind tx amm swap-exact-out <pool_id> <denom_in> <token_out> <max_in> [flag
 
 منذ v3.2.2 يجب أن تسمّي المبادلة (swap) فئتَي المجمّع كلتيهما، ويُفرض `max_swap_impact_bps`، وتُوجَّه رسوم البروتوكول عبر وحدة الحرق.
 
-على شبكة الاختبار يمكن لمجمّع أن يقرن `uqor` بأحد رموز اختبار Fest الثلاثة (بلا قيمة؛ شبكة الاختبار فقط). يستخدم الإيداع ومبالغ المبادلة فئة bank بالصيغة `erc20:<EIP-55 0x address>`، وهي حساسة لحالة الأحرف، مثال ذلك `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (ثم `tx pqc cosign`). ويجب أولًا تحويل الرمز المحتفَظ به في جانب EVM إلى عملة bank باستخدام `MsgConvertERC20` التي يكون مرسلها عنوان `qor1`؛ أما أمر سطر الأوامر `qorechaind tx erc20 convert-erc20` في إصدار العقدة v3.2.6 فيكتب المرسل بصيغة عنوان `0x` وترفضه السلسلة (`decoding bech32 failed`)، لذا ابنِ تلك الرسالة بمرسل `qor1` بدلًا من ذلك. التفاصيل: [رموز اختبار Fest على شبكة الاختبار](/developer-guide/evm-development#fest-tokens). ويكلّف إنشاء المجمّع رسم إنشاء المجمّع إضافة إلى الإيداعات (`pool_creation_fee` في `query amm params`).
+على شبكة الاختبار يمكن لمجمّع أن يقرن `uqor` بأحد رموز اختبار Fest الثلاثة (بلا قيمة؛ شبكة الاختبار فقط). يستخدم الإيداع ومبالغ المبادلة فئة bank بالصيغة `erc20:<EIP-55 0x address>`، وهي حساسة لحالة الأحرف، مثال ذلك `qorechaind tx amm create-pool constant_product 1000000000uqor 2000000000erc20:0x97143B771D34ddb9130b807b135Ae675A5a963CA --from mykey --generate-only > tx.json` (ثم `tx pqc cosign`). ويجب أولًا تحويل الرمز المحتفَظ به في جانب EVM إلى عملة bank باستخدام `MsgConvertERC20` التي يكون مرسلها عنوان `qor1`؛ ويكتب الأمر `qorechaind tx erc20 convert-erc20` المرسل بتلك الصيغة (أما الإصدارات السابقة لـ v3.2.7 فكانت تكتبه بصيغة `0x` التي كانت السلسلة ترفضها).
 
 ---
 
@@ -502,8 +504,9 @@ qorechaind tx stakingtier claim [flags]
 ## rdk
 
 ```bash
-qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [flags]
-qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [flags]
+qorechaind tx rdk create-rollup <rollup_id> <profile> <stake_amount> [--vm evm|cosmwasm|svm|custom] [--sequencing based] [--execution-vm qledger-v1] [--privacy encapsulated] [--verification-key-file <file>] [flags]
+qorechaind tx rdk submit-batch <rollup_id> <batch_index> <state_root_hex> [--prev-state-root <hex>] [--tx-count <n>] [--data-hash <hex>] [--withdrawals-root <hex>] [--validator-set-hash <hex>] [--anchor-signature <hex>] [--inbox-end <n>] [flags]
+qorechaind tx rdk post-data <rollup_id> <data-hex | @file> [flags]
 qorechaind tx rdk challenge-batch <rollup_id> <batch_index> --proof <hex> [flags]
 qorechaind tx rdk pause-rollup <rollup_id> <reason> [flags]
 qorechaind tx rdk resume-rollup <rollup_id> [flags]
@@ -511,11 +514,11 @@ qorechaind tx rdk stop-rollup <rollup_id> [flags]
 qorechaind tx rdk execute-withdrawal <rollup_id> <batch_index> <withdrawal_index> <recipient> <denom> <amount> --proof <hex,hex,...> [flags]
 ```
 
-قيمة `profile` هي `defi` أو `gaming` أو `nft` أو `enterprise` أو `custom`؛ و`stake_amount` بوحدة uqor (الحد الأدنى الحالي في `query rdk config`). يوفّر الإعداد المسبق للملف التسوية والمُرتِّب (sequencer) وتوفّر البيانات (DA) ونموذج الغاز؛ ولا يمكن تجاوز سوى الجهاز الافتراضي (VM) من سطر الأوامر. لا يوجد أمر `finalize-batch`.
+قيمة `profile` هي `defi` أو `gaming` أو `nft` أو `enterprise` أو `custom`؛ و`stake_amount` بوحدة uqor (الحد الأدنى الحالي في `query rdk config`). يوفّر الإعداد المسبق للملف التسوية والمُرتِّب (sequencer) وتوفّر البيانات (DA) ونموذج الغاز؛ وتغيّر `--vm` و`--sequencing` و`--execution-vm` و`--privacy` و`--verification-key-file` الإعداد المسبق. ومن v3.2.8 يحتاج rollup التفاؤلي الجديد إلى `--sequencing based --execution-vm qledger-v1`. لا يوجد أمر `finalize-batch`.
 
-على رول-أب يكون توفّر البيانات فيه `native` (أو `both`)، اترك `--data-hash` فارغًا: لا توجد معاملة تنشر كتلة بيانات توفّر البيانات (DA)، وترفض السلسلة دفعة تدّعي وجود تجزئة بيانات لرول-أب كهذا (هكذا يتصرف إصدار العقدة v3.2.4، وهو إصدار الشبكة الرئيسية وقت كتابة هذا). وبالنسبة إلى رول-أب متفائل (optimistic)، يضبط عميل `@qorechain/rdk` (0.8.0) جذر حالة الدفعة على جذر الانتقال المعتمد في السلسلة (`batchTransitionRoot` في RDK)؛ راجع [Rollups](/rollups/overview).
+منذ v3.2.8 تُنشر البيانات بالأمر `tx rdk post-data`. وبالنسبة إلى rollup مبني (based)، يأخذ `submit-batch` الخيار `--inbox-end`، وتكون `--data-hash` هي تجزئة نطاق صندوق الوارد (`query rdk inbox`). وبالنسبة إلى رول-أب متفائل (optimistic)، يضبط عميل `@qorechain/rdk` (0.8.0) جذر حالة الدفعة على جذر الانتقال المعتمد في السلسلة (`batchTransitionRoot` في RDK)؛ راجع [Rollups](/rollups/overview).
 
-`--anchor-signature` هو توقيع ML-DSA لمنشئ الرول-أب على **بايتات توقيع الإرساء (anchor) بالإصدار v2**؛ وبه تُرسَّخ الدفعة أيضاً في وحدة multilayer. اطبع البايتات الدقيقة المراد توقيعها باستخدام `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`؛ ويجب أن تطابق القيم أعلام `submit-batch`. منذ v3.2.3 تحتفظ الوحدة بـ**دفتر ضمان (escrow) لكل رول-أب**: لا يُدفع السحب إلا مما يحتويه دفتر ذلك الرول-أب، ويُفحص فيه الفئة (denomination) وكون المبلغ موجباً وعمق الإثبات وحجم العقد الشقيقة؛ ويردّ إيقاف الرول-أب ما تبقّى في دفتره فقط، ولا يدفع الرول-أب الموقَف أي سحوبات أخرى. وقت كتابة هذا المستند لا يوجد أي رول-أب على أي من الشبكتين.
+`--anchor-signature` هو توقيع ML-DSA لمنشئ الرول-أب على **بايتات توقيع الإرساء (anchor) بالإصدار v2**؛ وبه تُرسَّخ الدفعة أيضاً في وحدة multilayer. اطبع البايتات الدقيقة المراد توقيعها باستخدام `qorechaind query rdk anchor-sign-bytes <layer_id> <batch_index> <state_root_hex> --tx-count <n> --validator-set-hash <hex>`؛ ويجب أن تطابق القيم أعلام `submit-batch`. منذ v3.2.3 تحتفظ الوحدة بـ**دفتر ضمان (escrow) لكل رول-أب**: لا يُدفع السحب إلا مما يحتويه دفتر ذلك الرول-أب، ويُفحص فيه الفئة (denomination) وكون المبلغ موجباً وعمق الإثبات وحجم العقد الشقيقة؛ ويردّ إيقاف الرول-أب ما تبقّى في دفتره فقط، ولا يدفع الرول-أب الموقَف أي سحوبات أخرى. ليس في الشبكة الرئيسية أي رول-أب؛ أما شبكة الاختبار فكان لديها 30 في 11 ديسمبر 2026.
 
 ---
 

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go 모듈 프록시, Maven Central, Swift Package Manager)에 작은 패키지로 게시합니다. 이 페이지는 색인입니다. 각 패키지의 용도, 정확한 레지스트리 이름, 언어, 현재 버전, 설치 명령, 상태, 그리고 사용법을 읽을 수 있는 위치를 안내합니다. QoreChain 위에서 dApp, 지갑, 백엔드, 롤업을 만들며 가이드를 읽기 전에 알맞은 패키지를 고르려는 개발자를 위한 페이지입니다.
 
-표의 버전은 2026년 11월 4일에 레지스트리에서 읽은 값입니다. 메인넷 `qorechain-vladi`는 v3.2.9를 실행합니다(2026년 11월 26일 높이 4,420,000에서 거버넌스 제안 18로 적용, v3.2.8은 11월 18일, v3.2.7은 11월 12일, v3.2.6은 11월 4일, v3.2.5는 10월 29일). 테스트넷 `qorechain-diana`는 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를, 2026년 11월 24일에 v3.2.10을 적용했으므로 테스트넷은 메인넷보다 한 릴리스 앞서 있습니다. 해당 페이지에 명시되어 있지 않은 한, 이 표의 어떤 패키지에도 v3.2.7 메시지용 빌더는 없습니다. 게시된 것으로 표시된 모든 패키지는 Apache-2.0 라이선스입니다.
+표의 버전은 2026년 12월 11일에 레지스트리에서 읽은 값입니다. 메인넷 `qorechain-vladi`는 v3.2.10을 실행합니다(2026년 12월 9일 높이 4,653,500에서 거버넌스 제안 21로 적용, v3.2.9는 11월 26일, v3.2.8은 11월 18일, v3.2.7은 11월 12일, v3.2.6은 11월 4일, v3.2.5는 10월 29일). 테스트넷 `qorechain-diana`는 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를, 2026년 11월 24일에 v3.2.10을, 2026년 12월 8일에 v3.3.0을(높이 11,529,500, 테스트넷 제안 73) 적용했으므로 테스트넷은 메인넷보다 한 릴리스 앞서 있습니다. 해당 페이지에 명시되어 있지 않은 한, 이 표의 어떤 패키지에도 v3.2.7 메시지용 빌더는 없습니다. 게시된 것으로 표시된 모든 패키지는 Apache-2.0 라이선스입니다.
 
 ## 혁신 {#innovations}
 
@@ -40,7 +40,7 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 | QoreChain을 수탁 기관이나 거래소로서 통합(주소 검사, 출금 검증, 입금 반영) | 커스터디 키트 | [커스터디 키트](/developer-tools/custody-kit) |
 | 노드, 네트워크, Solidity 소스의 암호화 자산을 CycloneDX CBOM으로 목록화 | QoreScan | [QoreScan](/developer-tools/qorescan) |
 | 테스트넷에서 허가형 실물 자산 토큰 프로토타입 제작(ERC-3643, CMTAT, 지분 제한 볼트, 포스트 퀀텀 보유자 검사) | Asset Kit | [Asset Kit](/developer-tools/asset-kit) |
-| Foundry, Hardhat, viem으로 QoreChain에서 Solidity 또는 CosmWasm 프로젝트를 빌드하고 테스트 | 체인 개발자 키트(SDK 0.14.0에 포함) | [체인 개발자 키트](/developer-tools/chain-dev-sdk) |
+| Foundry, Hardhat, viem으로 QoreChain에서 Solidity 또는 CosmWasm 프로젝트를 빌드하고 테스트 | 체인 개발자 키트(SDK 0.15.0에 포함) | [체인 개발자 키트](/developer-tools/chain-dev-sdk) |
 
 패키지 하나를 설치하고 먼저 공개 테스트넷에서 퀵스타트를 실행해 보세요. 읽기에는 계정도, 키도, 수수료도 필요하지 않습니다.
 
@@ -84,17 +84,17 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 
 | 패키지 | 언어 | 버전 | 설치 | 상태 |
 |---|---|---|---|---|
-| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.14.0 | `npm install @qorechain/sdk` | Published |
-| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.14.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton`, PQC 상태 배지(`PqcStatusBadge`, 그리고 0.10.0부터 유지되는 `QuantumSafeBadge`) |
-| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.14.0 | `npm install @qorechain/evm viem` | Published. viem 체인 정의와 EVM 윈도우 헬퍼 포함([체인 개발자 키트](#group-chain-dev-sdk) 참조) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.14.0 | `npm install @qorechain/svm @solana/web3.js` | Published. SVM 레인은 메인넷에서 닫혀 있고(그곳에서는 읽기만 가능) 테스트넷에서는 열려 있음 |
-| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.14.0 | `npx create-qorechain-dapp my-dapp` | Published. 템플릿 일곱 가지 |
-| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.14.0 | `pip install qorechain-sdk` | Published |
-| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.14.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
-| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.14.0 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0` | Published |
-| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.14.0 | `implementation("io.github.qorechain:qorechain-sdk:0.14.0")` | Published (Maven Central, v0.14.0; JDK 17+) |
+| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.15.0 | `npm install @qorechain/sdk` | Published |
+| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.15.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton`, PQC 상태 배지(`PqcStatusBadge`, 그리고 0.10.0부터 유지되는 `QuantumSafeBadge`) |
+| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.15.0 | `npm install @qorechain/evm viem` | Published. viem 체인 정의와 EVM 윈도우 헬퍼 포함([체인 개발자 키트](#group-chain-dev-sdk) 참조) |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.15.0 | `npm install @qorechain/svm @solana/web3.js` | Published. SVM 레인은 메인넷에서 닫혀 있고(그곳에서는 읽기만 가능) 테스트넷에서는 열려 있음 |
+| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.15.0 | `npx create-qorechain-dapp my-dapp` | Published. 템플릿 일곱 가지 |
+| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.15.0 | `pip install qorechain-sdk` | Published |
+| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.15.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
+| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.15.1 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1` | Published |
+| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.15.1 | `implementation("io.github.qorechain:qorechain-sdk:0.15.1")` | Published (Maven Central, v0.15.1; JDK 17+) |
 
-SDK 0.14.0은 2026년 11월 12일부터 현재 릴리스입니다(체인 v3.2.8 클라이언트 지원: 키 연결의 소유 증명, 가치를 이동하는 키의 지출 규칙, 전체 필드 거버넌스 파라미터 업데이트, 실행 결과, 새 EVM 윈도우 범위 필드, 가스 한도. [0.14.0의 변경 사항](/sdk/install#whats-new-0140) 참조). SDK 0.13.0(2026년 11월 11일)은 시드 경로 계정 헬퍼를 바꾸었으며, 이제 `QRC1` 복구 코드 또는 독립적인 32바이트 PQC 비밀이 필요합니다. 니모닉 계정, 서명, 체인 동작은 그대로입니다. [0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조). SDK 0.12.0은 2026년 10월 30일부터 현재 릴리스였습니다. 0.10.0과 비교하면 프리셋이 기본값으로 공개 엔드포인트를 사용하고(메인넷 `api.qore.host`, `rpc.qore.host`, `evm.qore.host`, 테스트넷은 `-testnet` 호스트이며, 이전의 기본값은 localhost였습니다), 로컬 프리셋의 체인 ID는 `qorechain-devnet`이고, 가스는 v3.2.5 이상 노드에서 정확하며(시뮬레이션 값에 1.02를 곱하고 2,000을 더함. 이전 노드에는 기존 경로가 유지됨), ML-KEM-1024 키 레지스트리를 지원하고(등록, 삭제, 그리고 `/qorechain/pqc/v1/kem/\{address\}` 조회), [체인 개발자 키트](#group-chain-dev-sdk)가 포함됩니다. 하이브리드 서명은 변경되지 않았습니다. Python, Rust, Go, Java 패키지는 0.10.0에서 곧바로 0.12.0이 되었고, npm 패키지 다섯 개에는 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있었으나 0.12.0이 이를 대체합니다.
+SDK 0.15.0이 현재 릴리스이며(2026년 11월 19일. npm 패키지는 2026년 12월 9일), Go와 Java SDK는 0.15.1(2026년 11월 24일)입니다. 0.15.0은 다섯 언어 모두에 대한 수정 및 보안 강화 릴리스이며, Rust에서는 `derive_pqc_canonical`이 이제 `Result`를 반환합니다(호환성이 깨지는 변경). 0.15.1(Go와 Java)은 Go의 니모닉 정규화와 Java의 Base58 디코딩을 수정합니다. SDK 0.14.0(2026년 11월 12일)은 체인 v3.2.8 클라이언트 지원을 추가했습니다: 키 연결의 소유 증명, 가치를 이동하는 키의 지출 규칙, 전체 필드 거버넌스 파라미터 업데이트, 실행 결과, 새 EVM 윈도우 범위 필드, 가스 한도. [0.14.0의 변경 사항](/sdk/install#whats-new-0140)을 참조하세요. SDK 0.13.0(2026년 11월 11일)은 시드 경로 계정 헬퍼를 바꾸었으며, 이제 `QRC1` 복구 코드 또는 독립적인 32바이트 PQC 비밀이 필요합니다. 니모닉 계정, 서명, 체인 동작은 그대로입니다. [0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조). SDK 0.12.0은 2026년 10월 30일부터 현재 릴리스였습니다. 0.10.0과 비교하면 프리셋이 기본값으로 공개 엔드포인트를 사용하고(메인넷 `api.qore.host`, `rpc.qore.host`, `evm.qore.host`, 테스트넷은 `-testnet` 호스트이며, 이전의 기본값은 localhost였습니다), 로컬 프리셋의 체인 ID는 `qorechain-devnet`이고, 가스는 v3.2.5 이상 노드에서 정확하며(시뮬레이션 값에 1.02를 곱하고 2,000을 더함. 이전 노드에는 기존 경로가 유지됨), ML-KEM-1024 키 레지스트리를 지원하고(등록, 삭제, 그리고 `/qorechain/pqc/v1/kem/\{address\}` 조회), [체인 개발자 키트](#group-chain-dev-sdk)가 포함됩니다. 하이브리드 서명은 변경되지 않았습니다. Python, Rust, Go, Java 패키지는 0.10.0에서 곧바로 0.12.0이 되었고, npm 패키지 다섯 개에는 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있었으나 0.12.0이 이를 대체합니다.
 
 ### QoreSign {#group-qoresign}
 
@@ -170,11 +170,11 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 | [`@qorechain/asset-kit`](https://www.npmjs.com/package/@qorechain/asset-kit) | TypeScript (제안용 클라이언트) | 0.1.0 | `npm install @qorechain/asset-kit` | Published |
 | [`qorechain-asset-kit`](https://pypi.org/project/qorechain-asset-kit/) | Python 3.10+ (제안용 클라이언트, `qorechain_asset_kit`로 import) | 0.1.0 | `pip install qorechain-asset-kit` | Published |
 
-### 체인 개발자 키트 (SDK 0.14.0) {#group-chain-dev-sdk}
+### 체인 개발자 키트 (SDK 0.15.0) {#group-chain-dev-sdk}
 
 페이지: [체인 개발자 키트](/developer-tools/chain-dev-sdk). 소스: [qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk). Solidity 및 스마트 컨트랙트 팀을 위한 QoreChain SDK의 일부입니다. `@qorechain/evm`의 viem 체인 정의와 EVM 인가 윈도우 헬퍼, `create-qorechain-dapp` 템플릿 네 가지(Foundry, Hardhat 3, wagmi를 쓰는 viem, QoreChain Native 토큰), EVM 퀵스타트, 그리고 QoreChain EVM이 Ethereum과 어떻게 다른지 설명하는 페이지로 구성됩니다.
 
-**라이브이며 SDK 0.14.0에 포함되어 있습니다**(0.12.0부터): 별도의 패키지는 없습니다. [SDK 표](#group-sdk)의 패키지를 설치하세요(체인 정의와 윈도우 헬퍼는 `@qorechain/evm` 0.14.0, 템플릿은 `create-qorechain-dapp` 0.14.0). 키트 내용은 npm에 0.11.0(2026년 10월 29일)으로 처음 나타났으며, 0.12.0이 이를 대체합니다.
+**라이브이며 SDK 0.15.0에 포함되어 있습니다**(0.12.0부터): 별도의 패키지는 없습니다. [SDK 표](#group-sdk)의 패키지를 설치하세요(체인 정의와 윈도우 헬퍼는 `@qorechain/evm` 0.15.0, 템플릿은 `create-qorechain-dapp` 0.15.0). 키트 내용은 npm에 0.11.0(2026년 10월 29일)으로 처음 나타났으며, 0.12.0이 이를 대체합니다.
 
 ### 롤업 개발 키트 (RDK) {#group-rdk}
 
@@ -182,13 +182,13 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 
 | 패키지 | 언어 | 버전 | 설치 | 상태 |
 |---|---|---|---|---|
-| [`@qorechain/rdk`](https://www.npmjs.com/package/@qorechain/rdk) | TypeScript | 0.9.0 | `npm install @qorechain/rdk` | Published. `pqcKeypair`를 전달하면 하이브리드로 서명하며, 읽기에는 키가 필요 없음 |
-| [`@qorechain/rdk-cli`](https://www.npmjs.com/package/@qorechain/rdk-cli) | TypeScript (CLI `qorollup`) | 0.9.0 | `npm install -g @qorechain/rdk-cli` | Published. 0.6.2부터 npm bin 링크를 통해 실행됨(0.6.1 이전은 아무것도 출력하지 않았음). 0.7.1부터 트랜잭션 명령은 사용자의 포스트 퀀텀 키를 확인하면 하이브리드로 서명함(0.7.0 이전은 클래식 서명만 했고 네트워크가 이를 거부함) |
-| [`create-qorechain-rollup`](https://www.npmjs.com/package/create-qorechain-rollup) | TypeScript (CLI) | 0.9.0 | `npx create-qorechain-rollup my-rollup` | Published |
-| [`qorechain-rdk`](https://pypi.org/project/qorechain-rdk/) | Python (3.10+, `qorrdk`로 import) | 0.9.0 | `pip install qorechain-rdk` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
-| [`qorechain-rdk`](https://crates.io/crates/qorechain-rdk) | Rust | 0.9.0 | `cargo add qorechain-rdk` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
-| [`github.com/qorechain/qorechain-rdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) | Go | v0.9.0 | `go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.0` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
-| [`io.github.qorechain:qorechain-rdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) | Java (Java 21+) | 0.9.0 | `implementation("io.github.qorechain:qorechain-rdk:0.9.0")` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했고 Java 17이 필요했음) |
+| [`@qorechain/rdk`](https://www.npmjs.com/package/@qorechain/rdk) | TypeScript | 0.9.1 | `npm install @qorechain/rdk` | Published. `pqcKeypair`를 전달하면 하이브리드로 서명하며, 읽기에는 키가 필요 없음 |
+| [`@qorechain/rdk-cli`](https://www.npmjs.com/package/@qorechain/rdk-cli) | TypeScript (CLI `qorollup`) | 0.9.1 | `npm install -g @qorechain/rdk-cli` | Published. 0.6.2부터 npm bin 링크를 통해 실행됨(0.6.1 이전은 아무것도 출력하지 않았음). 0.7.1부터 트랜잭션 명령은 사용자의 포스트 퀀텀 키를 확인하면 하이브리드로 서명함(0.7.0 이전은 클래식 서명만 했고 네트워크가 이를 거부함) |
+| [`create-qorechain-rollup`](https://www.npmjs.com/package/create-qorechain-rollup) | TypeScript (CLI) | 0.9.1 | `npx create-qorechain-rollup my-rollup` | Published |
+| [`qorechain-rdk`](https://pypi.org/project/qorechain-rdk/) | Python (3.10+, `qorrdk`로 import) | 0.9.1 | `pip install qorechain-rdk` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
+| [`qorechain-rdk`](https://crates.io/crates/qorechain-rdk) | Rust | 0.9.1 | `cargo add qorechain-rdk` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
+| [`github.com/qorechain/qorechain-rdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) | Go | v0.9.1 | `go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했음) |
+| [`io.github.qorechain:qorechain-rdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) | Java (Java 21+) | 0.9.1 | `implementation("io.github.qorechain:qorechain-rdk:0.9.1")` | Published. 읽기는 동작하며, 0.8.0부터 트랜잭션은 포스트 퀀텀 키 쌍을 전달하면 하이브리드로 서명함(이전 버전은 클래식 서명만 했고 Java 17이 필요했음) |
 
 ### 포스트 퀀텀 프리미티브 (`qorechain-pqc`) {#group-pqc}
 
@@ -209,7 +209,7 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 
 | 패키지 | 언어 | 버전 | 설치 | 상태 |
 |---|---|---|---|---|
-| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES module, 타입 정의가 포함된 순수 JavaScript) | 0.6.0 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Published. 테스트된 퀵스타트 없음 |
+| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES module, 타입 정의가 포함된 순수 JavaScript) | 0.6.1 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Published. 테스트된 퀵스타트 없음 |
 
 ### 체인 브리지 {#group-chain-bridge}
 
@@ -247,7 +247,7 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 | [`@qorechain/connect`](https://www.npmjs.com/package/@qorechain/connect) | TypeScript | 0.2.1 | 없음 | **지원 중단되었으며 더 이상 유지보수되지 않습니다.** 새 작업에는 사용하지 마세요. 아래 표와 같이 교체하세요 |
 
 :::caution @qorechain/connect는 지원 중단되었습니다
-`@qorechain/connect`는 npm에서 deprecated로 표시되어 있습니다. peer 범위가 `@qorechain/wallet-adapter` `^0.2.1`이어서 0.6.0을 포함하지 않으며, [EVM 인가 윈도우](/sdk/guides/evm#evm-window)를 열지 않으므로, 계정에 등록된 키와 열려 있는 윈도우가 생길 때까지 이를 통한 EVM 전송은 거부됩니다. 레지스트리 메타데이터에 나열된 저장소는 공개적으로 접근할 수 없습니다.
+`@qorechain/connect`는 npm에서 deprecated로 표시되어 있습니다. peer 범위가 `@qorechain/wallet-adapter` `^0.2.1`이어서 0.6.x를 포함하지 않으며, [EVM 인가 윈도우](/sdk/guides/evm#evm-window)를 열지 않으므로, 계정에 등록된 키와 열려 있는 윈도우가 생길 때까지 이를 통한 EVM 전송은 거부됩니다. 레지스트리 메타데이터에 나열된 저장소는 공개적으로 접근할 수 없습니다.
 :::
 
 | 필요한 것 | 대신 사용할 것 |
@@ -269,9 +269,9 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 
 | 패키지 | 언어 | 버전 | 설치 | 상태 |
 |---|---|---|---|---|
-| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js 서버, bin `qorechain-mcp`) | 0.1.0 | `npx -y @qorechain/mcp` | Published. stdio와 Streamable HTTP. 호스팅 엔드포인트 `https://mcp.qorechain.io/mcp`에는 대시보드에서 요청하는 API 키가 필요함 |
-| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.0 | `pip install qorechain-mcp` (또는 `uvx qorechain-mcp`) | Published. npm 패키지와 같은 도구. stdio 전용 |
-| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.0 | `npm install -g @qorechain/qore-cli` | Published. `--json` 출력은 MCP 도구 출력과 동일 |
+| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js 서버, bin `qorechain-mcp`) | 0.1.1 | `npx -y @qorechain/mcp` | Published. stdio와 Streamable HTTP. 호스팅 엔드포인트 `https://mcp.qorechain.io/mcp`에는 대시보드에서 요청하는 API 키가 필요함 |
+| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.1 | `pip install qorechain-mcp` (또는 `uvx qorechain-mcp`) | Published. npm 패키지와 같은 도구. stdio 전용 |
+| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Published. `--json` 출력은 MCP 도구 출력과 동일 |
 
 ### 아직 제공되지 않는 것 {#planned}
 
@@ -300,15 +300,15 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **두 라이브 네트워크, 두 체인 버전.** 메인넷은 v3.2.9를(2026년 11월 26일부터), 테스트넷은 v3.2.10을(2026년 11월 24일부터) 실행합니다. 테스트넷에만 있는 기능(예: EVM PQC 프리컴파일)은 해당 페이지에 표시됩니다.
+- **두 라이브 네트워크, 두 체인 버전.** 메인넷은 v3.2.10을(2026년 12월 9일부터), 테스트넷은 v3.3.0을(2026년 12월 8일부터) 실행합니다. 테스트넷에만 있는 기능(예: EVM PQC 프리컴파일)은 해당 페이지에 표시됩니다.
 - **아직 라이브가 아닌 것:** Asset Kit 네이티브 모듈(일정이 잡혀 있지 않은 제안), QoreSign 및 QoreSeal Python 패키지의 Windows 휠, 메인넷의 SVM 트랜잭션(레인은 테스트넷에서 열려 있음), 메인넷의 EVM 프리컴파일(테스트넷에서만 활성. 레인별 목록은 [SDK 개요](/sdk/overview) 참조).
 - **QoreSeal 레지스트리와 PQ 라이트 클라이언트.** 체인에서 읽은 주소로 암호화하려면 KEM 키 레지스트리가 필요하며, 이는 테스트넷에서 라이브이며 읽기 라우트는 v3.2.5부터 메인넷에서도 응답합니다(2026년 11월 4일에 다시 확인: 메인넷에 게시된 키는 없었습니다). PQ 라이트 클라이언트는 어느 네트워크에도 연결되지 않으며, 해당 체크포인트에 대한 체인 지원은 예정되어 있지 않습니다.
 - **Kotlin 2.3 이상.** QoreSign과 QoreSeal의 Kotlin 및 Android 아티팩트에는 Kotlin 2.3 이상 컴파일러가 필요합니다. Kotlin 2.1은 이를 대상으로 컴파일에 실패합니다.
 - **Windows wheel 없음.** QoreSign과 QoreSeal Python 패키지의 wheel은 macOS와 Linux용만 있으며, 다른 플랫폼은 소스 배포본에서 빌드하고 이때 Rust가 필요합니다.
 - **실행하지 않은 예제:** 매니페스트의 45개 퀵스타트 항목 중 43개가 실행되어 통과했습니다(2026년 10월 27일부터 29일). 두 Android 예제(QoreSign과 QoreSeal)는 JVM 아티팩트 예제와 코드를 공유하며 기기에서 실행하지 않았습니다. 지갑 어댑터, 체인 브리지, handles, MCP 서버, CLI에는 퀵스타트 항목이 없으므로, 이 매뉴얼의 해당 예제는 패키지 타입 정의와 소스에서 가져온 것이며 끝까지 실행하지 않았습니다.
-- **0.6.2 이전의 `@qorechain/rdk-cli`**는 npm bin 링크로 시작하면 아무것도 출력하지 않았고, `--version`은 0.4.1을 출력했습니다. **0.7.0 이전의 `@qorechain/rdk`**는 체인에서 한 번도 검증되지 않는 출금 증명을 만들었습니다. 0.9.0을 사용하세요.
+- <strong>0.6.2 이전의 `@qorechain/rdk-cli`</strong>는 npm bin 링크로 시작하면 아무것도 출력하지 않았고, `--version`은 0.4.1을 출력했습니다. <strong>0.7.0 이전의 `@qorechain/rdk`</strong>는 체인에서 한 번도 검증되지 않는 출금 증명을 만들었습니다. 0.9.1을 사용하세요.
 - **cosmjs 버전 충돌.** `@qorechain/wallet-adapter`와 `@qorechain/chain-bridge`는 cosmjs 0.32를 사용하고, SDK는 cosmjs 0.39를 사용합니다. 한 프로젝트에 어댑터를 SDK와 함께 설치하면 npm이 `ERESOLVE`를 보고합니다. 별도의 프로젝트로 유지하거나 `--legacy-peer-deps`를 전달하세요.
-- **이전 RDK 릴리스의 중첩된 SDK 사본.** `@qorechain/rdk` 0.6.2 이하는 `@qorechain/sdk` `^0.9.0`에 의존했으므로, SDK 0.10.0을 쓰는 앱에는 두 번째로 중첩된 SDK 0.9.x 사본이 생겼습니다. 0.7.0부터 키트는 `@qorechain/sdk` `^0.10.0`에 의존하며 하나의 사본을 공유합니다. **`@qorechain/rdk` 0.8.0은 여전히 `@qorechain/sdk` `^0.10.0`에 의존하므로**, SDK 0.12.0을 쓰는 앱이 이를 설치하면 중첩된 SDK 0.10.0(그리고 `@qorechain/evm` 0.8.0)도 함께 설치됩니다. 0.x 버전의 캐럿 범위는 더 새로운 마이너 버전을 받지 않습니다(2026년 11월 4일 `npm ls`로 확인).
+- **이전 RDK 릴리스의 중첩된 SDK 사본.** `@qorechain/rdk` 0.6.2 이하는 `@qorechain/sdk` `^0.9.0`에 의존했으므로, SDK 0.10.0을 쓰는 앱에는 두 번째로 중첩된 SDK 0.9.x 사본이 생겼습니다. 0.7.0부터 키트는 `@qorechain/sdk` `^0.10.0`에 의존하며 하나의 사본을 공유합니다. **`@qorechain/rdk` 0.8.0부터 0.9.1까지는 여전히 `@qorechain/sdk` `^0.10.0`에 의존하므로**, SDK 0.12.0 이상을 쓰는 앱이 그중 하나를 설치하면 중첩된 SDK 0.10.x(그리고 `@qorechain/evm` 0.8.x)도 함께 설치됩니다. 0.x 버전의 캐럿 범위는 더 새로운 마이너 버전을 받지 않습니다(2026년 12월 11일에 0.9.1 패키지 메타데이터 확인).
 - **0.8.0 이전의 클래식 서명 전용 RDK 클라이언트.** 0.8.0 이전의 Python, Rust, Go, Java RDK 클라이언트는 클래식 서명만 하며, 네이티브 레인은 두 네트워크 모두에서 이를 거부합니다(`qorollup`도 0.7.1 이전에는 그랬습니다). 포스트 퀀텀 키 쌍을 전달하면 다섯 가지 언어 모두에서 하이브리드로 서명하는 0.8.0 이상으로 업그레이드하세요.
 - **공개 소스 저장소가 없는 패키지.** `@qorechain/chain-bridge`와 `@qorechain/handles`는 레지스트리 메타데이터에 소스 저장소가 나열되어 있지 않습니다. 게시된 패키지 내용은 npm에서 읽을 수 있습니다.
-- **Python `qorechain-pqc`**는 0.2.3에서 시드 기반 키 생성이 없으며 liboqs가 필요합니다.
+- <strong>Python `qorechain-pqc`</strong>는 0.2.3에서 시드 기반 키 생성이 없으며 liboqs가 필요합니다.

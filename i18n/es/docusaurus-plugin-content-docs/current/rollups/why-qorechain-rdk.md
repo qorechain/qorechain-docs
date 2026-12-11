@@ -17,8 +17,8 @@ construidas en torno a la Layer 1 de QoreChain y no en torno a las herramientas:
 - un runtime de **triple VM**, con llamadas entre VMs en [algunas direcciones](/developer-guide/cross-vm-interoperability#who-can-call-what) (solo testnet; ninguna en la mainnet).
 
 :::caution Etapa temprana: lee la columna de estado
-Todavía no se ha creado ningún rollup en ninguna de las dos redes (comprobado el
-27 de octubre de 2026). La tabla siguiente indica lo que funciona hoy; lo que
+No se ha creado ningún rollup en la mainnet; la testnet tiene rollups (comprobado
+el 11 de diciembre de 2026). La tabla siguiente indica lo que funciona hoy; lo que
 cambiaron los clientes 0.6.x publicados y los límites que persisten se recogen en
 [RDK 0.8.0: cambios y límites](/rollups/deploying-a-rollup#rdk-050-limits). Si solo
 necesitas un rollup genérico optimista/zk, cualquier kit te sirve; las
@@ -28,7 +28,7 @@ Go, Rust y Java.
 
 | Capacidad | Estado | De qué depende |
 | --- | --- | --- |
-| **Recibos de liquidación** | 🟡 Etapa temprana | Los anclajes se firman con ML-DSA-87, el esquema post-cuántico de la Main Chain; todavía no existen anclajes, así que el verificador actual (que comprueba contra la cadena) nunca se ha ejecutado con un anclaje real |
+| **Recibos de liquidación** | 🟡 Etapa temprana | Los anclajes se firman con ML-DSA-87, el esquema post-cuántico de la Main Chain; existen anclajes en la testnet, pero ninguno en la mainnet; el verificador actual no se ejecutó con ellos para esta página |
 | **QCAI Rollup Copilot** | 🟡 Todavía no disponible en los endpoints públicos | Servicios de asesoría de IA/RL on-chain que los endpoints públicos no exponen hoy |
 | **Llamadas entre VMs multi-VM** | 🟡 No utilizable en la mainnet | Un precompile entre VMs que no está activado en la mainnet y está activo con una lista de permitidos en la testnet (el codificador desde la 0.6.0 coincide con el formato de la cadena), y la subida de QoreChain Native está cerrada |
 
@@ -38,8 +38,8 @@ Go, Rust y Java.
 
 > 🟡 **Diseño construido sobre la capa base post-cuántica de QoreChain.** Los
 > anclajes de liquidación se firman con ML-DSA-87 (Dilithium-5, FIPS-204), el
-> mismo esquema que usa la Main Chain. Etapa temprana: todavía no existen
-> anclajes en ninguna de las dos redes.
+> mismo esquema que usa la Main Chain. Etapa temprana: no existen
+> anclajes en la mainnet.
 
 Cuando el creador de tu rollup ancla un lote de liquidación, el anclaje se firma
 con una clave post-cuántica registrada on-chain. El RDK puede empaquetar ese
@@ -59,8 +59,8 @@ console.log(result.valid);
 `verifySettlementReceipt` comprueba contra la cadena y se niega a decir `valid`
 sin un `client`. En 0.5.0 su comprobación contra la cadena no podía completarse
 en las redes en vivo (fallaba de forma cerrada en lugar de informar de que un
-recibo genuino es válido); la 0.6.0 lo corrigió y la 0.6.1 (y todas las versiones posteriores) compara todos los campos del recibo, pero todavía no existe ningún
-anclaje, así que ninguna de las dos se ha ejecutado con uno real. Consulta
+recibo genuino es válido); la 0.6.0 lo corrigió y la 0.6.1 (y todas las versiones posteriores) compara todos los campos del recibo; ninguna de las dos se ejecutó con un
+anclaje en vivo para esta página. Consulta
 [Recibos de liquidación](/rollups/settlement-receipts)
 para saber qué demuestra un recibo y qué no, y para conocer los límites exactos.
 

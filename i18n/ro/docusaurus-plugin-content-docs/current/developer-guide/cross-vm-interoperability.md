@@ -11,23 +11,23 @@ QoreChain rulează trei mașini virtuale: EVM, QoreChain Native (runtime-ul Cosm
 
 ## Cine poate apela ce {#who-can-call-what}
 
-**Mainnet `qorechain-vladi` (versiunea v3.2.9):** nu se poate face niciun apel între VM-uri. `MsgCrossVMCall` este oprit de circuit breaker, precompile-ul punții CrossVM nu este activ, lista de permisiuni a punții este goală, iar lane-ul SVM este închis (verificat la 29 noiembrie 2026).
+**Mainnet `qorechain-vladi` (versiunea v3.2.10):** nu se poate face niciun apel între VM-uri. `MsgCrossVMCall` este oprit de circuit breaker, precompile-ul punții CrossVM nu este activ, lista de permisiuni a punții este goală, iar lane-ul SVM este închis (verificat la 11 decembrie 2026).
 
-**Testnet `qorechain-diana` (versiunea v3.2.10):**
+**Testnet `qorechain-diana` (versiunea v3.3.0, din 8 decembrie 2026):** direcțiile adăugate de v3.3.0 sunt marcate. Ele au fost citite din regulile versiunii și din comutatoarele de funcționalități live la 11 decembrie 2026, iar pentru această pagină nu a fost trimisă nicio tranzacție prin ele.
 
 | Apelant | Către QoreChain Native | Către EVM | Către SVM |
 | ------- | ---------------------- | --------- | --------- |
 | Contract EVM | Da, prin precompile-ul `0x0901`, contracte din lista de permisiuni | Același lane | Da, prin `0x0901`, programe din lista de permisiuni |
 | Cont EVM | Da, prin `0x0901`, contracte din lista de permisiuni | Același lane | Da, prin `0x0901`, programe din lista de permisiuni, cu o fereastră EVM **și** o fereastră SVM |
 | Cont nativ (adresă de 20 de octeți) | Da, cu `MsgCrossVMCall` | Da, cu `MsgCrossVMCall` | Da, cu `MsgCrossVMCall` |
-| Contract QoreChain Native | Același lane | Da, cu `MsgCrossVMCall` | **Nu** |
-| Program SVM | **Nu** | **Nu** | Același lane |
+| Contract QoreChain Native | Același lane | Da, cu `MsgCrossVMCall` | Da, cu `MsgCrossVMCall` (din v3.3.0) |
+| Program SVM | Doar programele enumerate de guvernanță (din v3.3.0); **niciunul enumerat** | La fel ca pentru QoreChain Native | Același lane |
 
 * **Lista de permisiuni a guvernanței se aplică precompile-ului.** Ea limitează la ce poate ajunge lane-ul EVM prin `0x0901`. Un cont care își semnează propriul `MsgCrossVMCall` nu este limitat de această listă.
-* **Un contract QoreChain Native nu poate apela în SVM.** Doar un cont de 20 de octeți poate, iar adresa unui contract are 32 de octeți.
-* **Programele SVM nu fac apeluri către celelalte două lane-uri**, iar puntea nu are o cale în coadă către SVM.
+* **Un contract QoreChain Native poate apela în SVM începând cu v3.3.0.** Semnează pe partea SVM ca o adresă derivată pentru acel contract și ca nimic altceva.
+* **Programele SVM apelează celelalte două lane-uri doar dacă guvernanța le enumeră** în `svm_outbound_programs`. La 11 decembrie 2026 lista era goală, deci niciun program SVM nu putea. Puntea nu are o cale în coadă către SVM.
 * **Un apel nativ în SVM** trebuie să fie mesajul propriu al contului: este refuzat când alt cont îl trimite în baza unei permisiuni authz. Nu poate transporta fonduri și este refuzat cât timp lane-ul SVM sau mesajele sale sunt oprite de circuit breaker. Observat pe testnet la 23 noiembrie 2026: un apel în programul Memo (tranzacția `1FB052959D1F5A8DE0EB829625A59CA974514A248C3A6DD0495EAA3090BD113E`, înălțimea 10.632.139, cod 0).
-* **Un contract QoreChain Native la care s-a ajuns prin `0x0901` nu poate apela înapoi în EVM.** Un apel în propriul lane al apelantului este refuzat.
+* **Reintrare.** Începând cu v3.3.0 pe testnet, un contract QoreChain Native la care s-a ajuns prin `0x0901` poate apela înapoi în EVM; înainte de acea versiune, în EVM se putea intra o singură dată într-un lanț de apeluri. Un apel în propriul lane al apelantului este refuzat.
 
 ---
 
@@ -52,7 +52,7 @@ Endpoint-urile de mai jos folosesc implicit un nod local. Pe mainnet, folosește
 Calea sincronă folosește un **precompile** EVM la adresa `0x0000000000000000000000000000000000000901`. Este conceput pentru a permite contractelor Solidity să apeleze contracte QoreChain Native și să primească un răspuns în cadrul aceleiași tranzacții.
 
 :::warning Inactiv pe mainnet; activ pe testnet, cu listă de permisiuni
-Precompile-ul CrossVM bridge **nu este activ** pe `qorechain-vladi`: un apel către `0x…0901` reușește acolo și întoarce date goale. Pe `qorechain-diana` se află în lista `active_static_precompiles`. Precompile-ul refuză un `STATICCALL`, contorizează apelul imbricat din gazul cadrului apelant și îl jurnalizează, astfel încât un revert EVM anulează și cealaltă parte, ajunge numai la ținte aflate pe lista aprobată și respectă circuit breaker-ul cross-VM. Rulează numai acolo unde o propunere de guvernanță l-a adăugat în lista activă, adică doar pe testnet. Pe mainnet, care rulează v3.2.9, precompile-ul și apelurile cross-VM rămân oprite. Exemplul de mai jos este structura pe care o decodează nodul; pe testnet poate fi apelat în limitele listei aprobate (secțiunea următoare). Vezi [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+Precompile-ul CrossVM bridge **nu este activ** pe `qorechain-vladi`: un apel către `0x…0901` reușește acolo și întoarce date goale. Pe `qorechain-diana` se află în lista `active_static_precompiles`. Precompile-ul refuză un `STATICCALL`, contorizează apelul imbricat din gazul cadrului apelant și îl jurnalizează, astfel încât un revert EVM anulează și cealaltă parte, ajunge numai la ținte aflate pe lista aprobată și respectă circuit breaker-ul cross-VM. Rulează numai acolo unde o propunere de guvernanță l-a adăugat în lista activă, adică doar pe testnet. Pe mainnet, care rulează v3.2.10, precompile-ul și apelurile cross-VM rămân oprite. Exemplul de mai jos este structura pe care o decodează nodul; pe testnet poate fi apelat în limitele listei aprobate (secțiunea următoare). Vezi [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Exemplu Solidity
@@ -87,13 +87,13 @@ contract CrossVMCaller {
 }
 ```
 
-Aceasta este structura pe care o decodifică nodul; este aceeași structură pe care o construiește encoderul `@qorechain/rdk`, iar contractul de mai sus corespunde șablonului de pornire din [Multi-VM](/rollups/multi-vm). Fondurile nu pot fi atașate prin precompile (calea prin mesajul `MsgCrossVMCall` acceptă `--funds`). Exemplul nu poate face nimic pe mainnet astăzi, deoarece precompile-ul nu este activ acolo. Pe testnet funcționează în limitele listei de permisiuni descrise în continuare; contractul de exemplu în sine nu a fost implementat pentru această pagină, apelul de mai jos a fost făcut direct cu `eth_call`.
+Aceasta este structura pe care o decodifică nodul; este aceeași structură pe care o construiește encoderul `@qorechain/rdk`, iar contractul de mai sus corespunde șablonului de pornire din [Multi-VM](/rollups/multi-vm). Până la v3.3.0, fondurile nu pot fi atașate prin precompile; pe testnet, începând cu v3.3.0, QOR trimis odată cu un apel către o țintă QoreChain Native devine fondurile apelului (doar uqor întreg) (calea prin mesajul `MsgCrossVMCall` acceptă `--funds`). Exemplul nu poate face nimic pe mainnet astăzi, deoarece precompile-ul nu este activ acolo. Pe testnet funcționează în limitele listei de permisiuni descrise în continuare; contractul de exemplu în sine nu a fost implementat pentru această pagină, apelul de mai jos a fost făcut direct cu `eth_call`.
 
 Acolo unde este activ, precompile-ul execută imediat contractul QoreChain Native și returnează rezultatul. (Helperul `encodeCrossVmCalldata` din `@qorechain/rdk`, disponibil din 0.6.0, construiește calldata; vezi [Multi-VM](/rollups/multi-vm).) Cost de gaz: **50.000 de bază + 4 per octet de intrare + costul execuției**.
 
 ### Lista de permisiuni pe testnet {#testnet-allowlist}
 
-Pe `qorechain-diana`, precompile-ul ajunge doar la țintele din lista de permisiuni a punții, pe care o întreține guvernanța testnet-ului. `GET /qorechain/crossvm/v1/params` le listează în `bridge_allowed_targets`: contractele QoreChain Native ca `cosmwasm:qor1...`, iar programele SVM ca `svm:<program>`. Lista se schimbă prin propuneri de guvernanță, așa că citește-o în direct. La 29 noiembrie 2026 conținea cinci contracte QoreChain Native și un program SVM, programul System (`svm:11111111111111111111111111111111`).
+Pe `qorechain-diana`, precompile-ul ajunge doar la țintele din lista de permisiuni a punții, pe care o întreține guvernanța testnet-ului. `GET /qorechain/crossvm/v1/params` le listează în `bridge_allowed_targets`: contractele QoreChain Native ca `cosmwasm:qor1...`, iar programele SVM ca `svm:<program>`. Lista se schimbă prin propuneri de guvernanță, așa că citește-o în direct. La 11 decembrie 2026 conținea opt contracte QoreChain Native și un program SVM, programul System (`svm:11111111111111111111111111111111`).
 
 Două cereri `eth_call` doar pentru citire către `0x…0901`, cu `executeCrossVMCall(1, target, 0x7b7d)`, rulate pe 7 noiembrie 2026, arată cele două rezultate:
 
@@ -204,8 +204,8 @@ Modulul `x/crossvm` emite următoarele evenimente:
 | Eveniment          | Atribute                                                            | Descriere                             |
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------- |
 | `crossvm_request`  | `message_id`, `source_vm`, `target_vm`, `target_contract`, `sender` | Mesaj nou între VM-uri trimis         |
-| `crossvm_response` | `message_id`, `status`, `result`                                    | Mesaj executat (succes sau eșec)      |
-| `crossvm_timeout`  | `message_id`, `source_vm`, `target_vm`                              | Mesaj expirat fără execuție           |
+| `crossvm_response` | `message_id`, `status` și `error` la un apel eșuat              | Mesaj executat (succes sau eșec)      |
+| `crossvm_timeout`  | `message_id`                                                        | Mesaj expirat fără execuție           |
 
 Abonează-te la evenimente prin WebSocket:
 
@@ -258,7 +258,7 @@ curl -X POST http://localhost:8545 \
   "payload": "...",
   "status": "executed",
   "result": "0x...",
-  "submitted_height": 12345,
+  "created_height": 12345,
   "executed_height": 12346
 }
 ```

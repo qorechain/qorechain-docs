@@ -58,8 +58,7 @@ Las exportaciones deliberadas y soportadas de `@qorechain/sdk`:
   cada módulo, incluidos `amm`, `license`, `abstractaccount`
   (`permissionSchema`) y las consultas de anclaje de estado `Anchor`/`Anchors`
   del módulo `multilayer`. En los endpoints públicos, algunos helpers REST
-  tipados llaman a rutas que el gateway no sirve: `getAiStats`,
-  `getFeeEstimate`, `getXqorePosition`, `getInflationRate` y `getReputation`.
+  tipados llaman a rutas que el gateway no sirve: `getFeeEstimate` y `getReputation`.
   `getBurnStats`, `getAllBalances`, `getBridgeChains`, `getPermissionSchema` y (desde
   la 0.9.0, que corrigió su ruta `accounts` en plural por la singular servida
   `/qorechain/pqc/v1/account/{address}`) `getPqcAccount` funcionan.
@@ -152,10 +151,10 @@ program-id.
 
 | Lenguaje | Documentación generada | Instalación |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstrings en la API pública | `pip install qorechain-sdk` en `0.14.0` (importa `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.14.0` (tag `packages/go/v0.14.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.14.0; importa `qorechain`) |
-| Java | Javadoc en Maven Central | `io.github.qorechain:qorechain-sdk:0.14.0` |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) — docstrings en la API pública | `pip install qorechain-sdk` en `0.15.0` (importa `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.15.1` (tag `packages/go/v0.15.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.15.0; importa `qorechain`) |
+| Java | Javadoc en Maven Central | `io.github.qorechain:qorechain-sdk:0.15.1` |
 
 Cada paquete replica la misma superficie (presets de red, utilidades de
 denom/direcciones, derivación HD — incluidas las cuentas unificadas

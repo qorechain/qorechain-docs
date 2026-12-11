@@ -10,7 +10,7 @@ sidebar_position: 1
 Acest ghid acoperă token-ul QOR, modul de trimitere și primire a token-urilor, interogarea soldurilor și înțelegerea modelului de distribuire a comisioanelor pe QoreChain.
 
 :::note
-Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (EVM chain ID **9800**). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) este activ din 7 iunie 2026 și rulează versiunea **v3.2.9** din 26 noiembrie 2026 (v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie, v3.2.6 din 4 noiembrie, v3.2.5 din 29 octombrie, v3.2.4 din 23 octombrie); testnet-ul rulează **v3.2.10** din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie). Înlocuiți chain ID-ul și endpoint-urile de mainnet din pagina **Connecting to Mainnet** atunci când efectuați tranzacții pe mainnet.
+Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (EVM chain ID **9800**). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) a fost lansat prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026) și rulează versiunea **v3.2.10** din 9 decembrie 2026 (v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie, v3.2.7 din 12 noiembrie, v3.2.6 din 4 noiembrie, v3.2.5 din 29 octombrie, v3.2.4 din 23 octombrie); testnet-ul rulează **v3.3.0** din 8 decembrie 2026, după v3.2.10 din 24 noiembrie și v3.2.9 din 20 noiembrie (v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie). Înlocuiți chain ID-ul și endpoint-urile de mainnet din pagina **Connecting to Mainnet** atunci când efectuați tranzacții pe mainnet.
 :::
 
 :::caution Semnați cu `tx pqc cosign`
@@ -94,18 +94,20 @@ Comisioanele de tranzacție pe QoreChain sunt distribuite către cinci destinaț
 | **Stakeri**     | 10%   | Distribuit proporțional tuturor delegatorilor                     |
 | **Light Nodes** | 3%    | Recompensele light node-urilor (vezi nota de mai jos)             |
 
-Împărțirea se aplică tuturor sumelor care intră în colectorul de comisioane, care deține comisioanele de tranzacție și emisia de staking creată la fiecare epocă. Cota light node-urilor se acumulează în rezerva de recompense pentru light node-uri; înregistrarea este deschisă și condiționată de licență; pe 27 octombrie 2026 a fost înregistrat câte un light node pe fiecare rețea (vezi [Light Node](/light-node/overview#reward-program-status)). De la upgrade-ul v3.2.0, cota stakerilor este plătită ca o recompensă obișnuită de staking (vezi [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+Împărțirea se aplică tuturor sumelor care intră în colectorul de comisioane, care deține comisioanele de tranzacție și emisia de staking creată la fiecare epocă. Cota light node-urilor se acumulează în rezerva de recompense pentru light node-uri; înregistrarea este deschisă și condiționată de licență; la 11 decembrie 2026 erau înregistrate patru light node-uri pe fiecare rețea, dintre care trei active pe mainnet (vezi [Light Node](/light-node/overview#reward-program-status)). De la upgrade-ul v3.2.0, cota stakerilor este plătită ca o recompensă obișnuită de staking (vezi [Tokenomics](/architecture/tokenomics#stranded-and-reserve)).
+
+Tabelul arată împărțirea de pe mainnet. Testnet-ul folosește în prezent alte cote: 40% validatori, 10% ars, 20% trezorerie, 12% stakeri, 3% light node-uri și 15% dezvoltatori (citit la 11 decembrie 2026 din `/qorechain/burn/v1/params`).
 
 ## Canale de ardere
 
-Modulul de ardere al QoreChain definește 12 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. Pe mainnet, până acum doar canalele comisioanelor de gaz și ale tranzacțiilor eșuate au înregistrat arderi; celelalte sunt definite, dar nu au înregistrat nimic. De la v3.2.4 (testnet din 19 octombrie 2026, mainnet din 23 octombrie 2026) există o a treisprezecea sursă, `staking_tier_penalty`, pentru modulul opțional de staking cu blocare în timp.
+Modulul de ardere al QoreChain definește 14 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. Pe mainnet, până acum doar sursele comisioanelor de gaz, ale tranzacțiilor eșuate și ale penalizării pentru deblocarea timpurie a staking-ului (`staking_tier_penalty`) au înregistrat arderi; celelalte nu au înregistrat nimic (verificat la 11 decembrie 2026). Două surse au venit cu versiuni ulterioare: `staking_tier_penalty` cu v3.2.4 și `rollup_slash` cu v3.2.8.
 
 | Canal              | Descriere                                                                        |
 | ------------------ | -------------------------------------------------------------------------------- |
 | `gas_fee`          | 30% din toate comisioanele de gaz sunt arse                                       |
 | `contract_create`  | Comision fix de 100 QOR ars la fiecare creare de contract (inactiv: încărcarea QoreChain Native este închisă) |
 | `ai_service`       | 50% din comisioanele serviciilor AI sunt arse (inactiv: comisioanele serviciilor AI nu sunt live) |
-| `bridge_fee`       | 100% din comisioanele bridge-ului sunt arse (inactiv: bridge-ul nu este live)     |
+| `bridge_fee`       | Comisioanele bridge-ului trimise către modulul de ardere (inactiv: bridge-ul nu este live; rutele QCB setează arderea a 20% din fiecare comision de retragere) |
 | `treasury_buyback` | Răscumpărare și ardere periodică din trezorerie                                   |
 | `failed_tx`        | 10% din gazul tranzacțiilor eșuate; aplicat de lanț începând cu v3.2.2            |
 | `xqore_penalty`    | Penalizările de ieșire anticipată xQORE direcționate prin ardere (xQORE nu este live) |
@@ -113,7 +115,9 @@ Modulul de ardere al QoreChain definește 12 surse de ardere. QOR ars prin orica
 | `tge`              | Rezervat; arderea TGE a avut loc înainte de genesis, iar acest canal nu înregistrează nimic |
 | `rollup_create`    | 1% din stake-ul de creare a rollup-ului este ars                                  |
 | `milestone`        | Arderi programate la numere cumulative fixe de tranzacții (încă niciuna declanșată) |
-| `amm`              | Rezervat pentru comisioanele de protocol AMM (nimic înregistrat)                  |
+| `amm`              | Rezervat pentru comisioanele de protocol AMM (nimic înregistrat pe mainnet)                  |
+| `staking_tier_penalty` | Penalizare arsă când o blocare în timp este încheiată devreme (v3.2.4)      |
+| `rollup_slash`     | Jumătatea arsă dintr-un bond de submitter de rollup tăiat prin slashing (v3.2.8) |
 
 Modulul de ardere nu are interogare CLI; citiți arderea cumulată pe fiecare sursă din REST:
 

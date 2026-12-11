@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QoreChain este construit cu **criptografie post-cuantică (PQC) de la genesis** — nu adăugată ulterior ca actualizare. Modulul `x/pqc` oferă semnături digitale bazate pe rețele (lattice) și încapsulare de chei drept primitive criptografice principale, cu un cadru de agilitate a algoritmilor controlat prin guvernanță pentru reziliență pe termen lung.
 
-Baza completă PQC — **Dilithium-5 (semnături) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — este acum finalizată și reprezintă valoarea implicită a rețelei. Pe rețelele live (v3.2.x), semnăturile hibride sunt **obligatorii implicit** pe calea de tranzacții cosmos: `hybrid_signature_mode = required` și `allow_classical_fallback = false`. Fiecare tranzacție de pe calea cosmos trebuie să poarte o semnătură Dilithium-5 alături de semnătura sa clasică secp256k1; tranzacțiile exclusiv clasice de la un cont PQC sunt respinse, iar calea de retrogradare clasică este închisă. Un cont este protejat post-cuantic abia după ce și-a înregistrat cheia ML-DSA-87; prima înregistrare este semnată doar cu cheia clasică (bootstrap-ul documentat), așa că înregistrați-o înainte ca contul să dețină fonduri semnificative. Mainnet-ul rulează v3.2.9 din 26 noiembrie 2026, iar testnet-ul v3.2.10 din 24 noiembrie 2026, după v3.2.9 din 20 noiembrie (valorile de mai jos au fost citite pe testnet la 27 octombrie și pe mainnet la 4 noiembrie 2026, pe v3.2.6); ce au adăugat versiunile v3.2.2 și v3.2.3 la regulile post-cuantice (integritatea cheilor, dovada deținerii opțională, ferestre EVM cu domeniu limitat, consimțământul EIP-7702) este descris în [Reguli de integritate a cheilor](#key-integrity), [Dovada deținerii](#proof-of-possession) și [Delegările EIP-7702](#eip-7702).
+Baza completă PQC — **Dilithium-5 (semnături) + ML-KEM-1024 (KEM) + SHAKE-256 (hash)** — este acum finalizată și reprezintă valoarea implicită a rețelei. Pe rețelele live, semnăturile hibride sunt **obligatorii implicit** pe calea de tranzacții cosmos: `hybrid_signature_mode = required` și `allow_classical_fallback = false`. Fiecare tranzacție de pe calea cosmos trebuie să poarte o semnătură Dilithium-5 alături de semnătura sa clasică secp256k1; tranzacțiile exclusiv clasice de la un cont PQC sunt respinse, iar calea de retrogradare clasică este închisă. Un cont este protejat post-cuantic abia după ce și-a înregistrat cheia ML-DSA-87; prima înregistrare este semnată doar cu cheia clasică (bootstrap-ul documentat), așa că înregistrați-o înainte ca contul să dețină fonduri semnificative. Mainnet-ul rulează v3.2.10 din 9 decembrie 2026, iar testnet-ul v3.3.0 din 8 decembrie 2026 (valorile de mai jos au fost citite pe testnet la 27 octombrie și pe mainnet la 4 noiembrie 2026, pe v3.2.6); ce au adăugat versiunile v3.2.2 și v3.2.3 la regulile post-cuantice (integritatea cheilor, dovada deținerii, ferestre EVM cu domeniu limitat, consimțământul EIP-7702) este descris în [Reguli de integritate a cheilor](#key-integrity), [Dovada deținerii](#proof-of-possession) și [Delegările EIP-7702](#eip-7702).
 
 ## Principii de proiectare
 
@@ -51,12 +51,12 @@ Aceleași primitive — ML-DSA (FIPS-204), ML-KEM (FIPS-203) și SHAKE-256 (FIPS
 
 ## Înregistrarea cheilor {#key-registration}
 
-Conturile înregistrează chei PQC în mod explicit prin `MsgRegisterPQCKey` (legacy, implicit Dilithium-5) sau `MsgRegisterPQCKeyV2` (conștient de algoritm); lanțul nu înregistrează niciodată o cheie de unul singur, iar fluxul CLI este `qorechaind tx pqc gen-key <name>` urmat de `qorechaind tx pqc register-key <public_key_hex> hybrid --from <key>` (vezi [First Transaction](/getting-started/first-transaction#register-pqc-key)). Fiecare mesaj include:
+Conturile înregistrează chei PQC în mod explicit prin `MsgRegisterPQCKey` (legacy, implicit Dilithium-5) sau `MsgRegisterPQCKeyV2` (conștient de algoritm); lanțul nu înregistrează niciodată o cheie de unul singur, iar fluxul CLI este `qorechaind tx pqc gen-key <name>` urmat de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, unde `<name>` este cheia locală din `gen-key` sau `recover-key`. Comanda legacy `register-key` (`MsgRegisterPQCKey`) nu poate purta o dovadă de posesie, iar testnet-ul o refuză pentru o primă înregistrare. Conturile deja înregistrate nu trebuie să facă nimic (vezi [First Transaction](/getting-started/first-transaction#register-pqc-key)). Fiecare mesaj include:
 
 * **Sender**: Adresa contului care înregistrează cheia.
 * **PublicKey**: Octeții cheii publice PQC.
 * **AlgorithmID**: Identificatorul algoritmului PQC (doar v2).
-* **ProofOfPossession**: Semnătură opțională făcută de noua cheie (doar v2, începând cu v3.2.3); vezi [Dovada deținerii](#proof-of-possession).
+* **ProofOfPossession**: Semnătură făcută de noua cheie (doar v2, începând cu v3.2.3), cerută pe testnet pentru o primă înregistrare și opțională pe mainnet; vezi [Dovada deținerii](#proof-of-possession).
 * **KeyType**: Unul dintre `hybrid` sau `pqc_only` (o a treia valoare, `classical_only`, există încă în schemă, dar este refuzată începând cu v3.2.3):
 
 | Tip de cheie         | Descriere                                                              |
@@ -83,9 +83,9 @@ v3.2.2 a adăugat o verificare conexă: o înregistrare validează cheia clasic�
 
 Nodurile filtrează aceste cazuri și în mempool, astfel încât o tranzacție care nu poate decât să eșueze nu este retransmisă și nu costă o taxă.
 
-### Dovada deținerii (opțională) {#proof-of-possession}
+### Dovada deținerii {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` are un câmp opțional `proof_of_possession`. Când este prezent, lanțul îl verifică; când lipsește, înregistrarea continuă ca înainte (dovada **nu este obligatorie**). Dovada este o semnătură făcută de cheia care se înregistrează peste
+`MsgRegisterPQCKeyV2` are un câmp `proof_of_possession`, iar o dovadă prezentă este verificată. **Testnet-ul o cere pentru o primă înregistrare** și refuză una fără ea (`ErrInvalidProofOfPossession`, code 231 în modulul `pqc`, fără comision). Pe mainnet este opțională: o înregistrare fără ea este acceptată. Dovada este o semnătură făcută de cheia care se înregistrează peste
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>
@@ -131,7 +131,7 @@ Pentru a produce o tranzacție cosmos conformă, semnătura clasică secp256k1 e
 
 * `qorechaind tx pqc gen-key <name>` — generează o cheie Dilithium-5.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — atașează cosemnătura Dilithium-5 la o tranzacție construită cu `--generate-only`.
-* Semnarea hibridă a QoreChain SDK — `buildHybridTx`. Cheia contului trebuie să fie deja înregistrată cu `MsgRegisterPQCKey`.
+* Semnarea hibridă a QoreChain SDK — `buildHybridTx`. Cheia contului trebuie să fie deja înregistrată cu `MsgRegisterPQCKeyV2`.
 * [QoreX](/qorex/overview), care le face pe amândouă pentru tine.
 
 *O tranzacție semnată cu secp256k1 (ECDSA) plus ML-DSA-87 (Dilithium-5), verificată de gestionarul ante în modul de impunere la nivel de lanț.*
@@ -230,7 +230,7 @@ active --> migrating --> deprecated --> disabled
 
 ### Migrare cu semnătură dublă
 
-Când un algoritm este retras, începe o **perioadă de migrare** (implicit: 1,000,000 de blocuri — aproximativ 36 de zile la timpul actual de bloc al mainnet-ului, ≈3.1 s). În această perioadă:
+Când un algoritm este retras, începe o **perioadă de migrare** (implicit: 1,000,000 de blocuri — aproximativ 55 de zile la timpul de bloc al mainnet-ului de aproximativ 4,8 s, măsurat la 11 decembrie 2026). În această perioadă:
 
 1. Conturile cu chei care folosesc algoritmul retras trebuie să migreze la cel de înlocuire.
 2. Migrarea necesită semnături duble (`MsgMigratePQCKey`): una de la cheia veche și una de la cheia nouă, dovedind deținerea ambelor.
@@ -256,7 +256,7 @@ Adăugarea unui algoritm necesită o versiune de software care îl implementeaz�
 
 ## Hash SHAKE-256
 
-Începând cu v3.1.73, **SHAKE-256** (funcția SHA-3 cu ieșire extensibilă) este **hash-ul implicit al aplicației** în întreaga QoreChain — oferit de pachetul `qorehash` — completând baza criptografică alături de semnăturile Dilithium-5 și încapsularea de chei ML-KEM-1024. Modulul `x/pqc` oferă utilitare SHAKE-256 pure-Go:
+Începând cu v3.1.73, **SHAKE-256** (funcția SHA-3 cu ieșire extensibilă) este hash-ul implicit pentru angajamentele pe care QoreChain însuși le produce și le verifică (rădăcini de stare și de tranziție, angajamente de retragere și de disponibilitate a datelor, identificatori cross-VM și SVM), oferit de pachetul `qorehash`. Hash-uirea blocurilor, a tranzacțiilor și a arborelui de stare din framework-urile de bază, precum și keccak256 din EVM, sunt neschimbate. SHAKE-256 completează baza criptografică alături de semnăturile Dilithium-5 și încapsularea de chei ML-KEM-1024. Modulul `x/pqc` oferă utilitare SHAKE-256 pure-Go:
 
 | Funcție                           | Descriere                       | Ieșire           |
 | ---------------------------------- | --------------------------------- | ---------------- |
@@ -265,9 +265,9 @@ Adăugarea unui algoritm necesită o versiune de software care îl implementeaz�
 | `SHAKE256ConcatHash(left, right)`  | Hash-ul intrărilor concatenate       | 32 octeți         |
 | `SHAKE256DomainHash(domain, data)` | Hash separat pe domeniu             | 32 octeți         |
 
-Aceste utilitare stau la baza hash-ului implicit al aplicației și sunt folosite pentru:
+Aceste utilitare stau la baza acestui hash implicit și sunt folosite pentru:
 
-* Hash-uirea nodurilor arborelui Merkle
+* Rădăcinile Merkle construite de modulele proprii ale QoreChain
 * Angajamente de tip hash în atestările inter-strat
 * Separarea pe domenii pentru contexte de hash diferite (de ex., `"leaf:"` vs `"node:"`)
 

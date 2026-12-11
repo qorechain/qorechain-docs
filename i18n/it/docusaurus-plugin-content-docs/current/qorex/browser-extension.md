@@ -68,7 +68,7 @@ L'estensione 0.4.x aggiunge il [blocco automatico](#unlock), una [revisione prim
 
 Dalla 0.2.6 l'estensione ha acquisito anche: [più wallet con un'unica password](#wallets), un [account in stile Ethereum che aggiungi a mano](#coin60), [Claim & restake](#stake), un elenco **Uscite dallo staking in corso**, l'[aggiunta di un token tramite contratto](#custom-tokens), [Ricevi su qualsiasi rete](#receive), i [Siti collegati con Revoca](#connected-sites), la [finestra di accesso EVM](#evm-window), [`signAndBroadcast` per le dApp](#sign-and-broadcast) e schermate di approvazione che mostrano ogni messaggio, la commissione e la scadenza.
 
-**La superficie dei permessi non è cambiata dalla 0.1.3.** Vedi [Quali permessi richiede QoreX](#permissions).
+**Dalla 0.4.5 le build per Chrome e Firefox dichiarano anche `nativeMessaging`.** Vedi [Quali permessi richiede QoreX](#permissions).
 
 :::note
 Su Safari, le approvazioni si aprono in una scheda del browser anziché in una finestra popup. L'estensione è confezionata con il wrapper web-extension di Safari di Apple a partire dalla stessa base di codice. Lo strumento **Agenti IA** della Modalità sviluppatore non è disponibile in Safari.

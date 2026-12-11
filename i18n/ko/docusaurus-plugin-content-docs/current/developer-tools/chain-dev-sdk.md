@@ -9,8 +9,8 @@ sidebar_position: 34
 
 체인 개발자 키트는 QoreChain SDK의 일부로, Solidity 및 스마트 컨트랙트 팀이 이미 사용하는 도구로 QoreChain에서 빌드할 수 있도록 돕습니다. `@qorechain/evm`에 viem 체인 정의와 EVM 인가 윈도우 헬퍼를 추가하고, `create-qorechain-dapp`에 네 가지 프로젝트 템플릿(Foundry, Hardhat 3, wagmi를 사용하는 viem, QoreChain Native CosmWasm 토큰)을 추가하며, 다섯 가지 언어용 EVM 퀵스타트와 QoreChain EVM이 Ethereum과 어떻게 다른지에 대한 참조를 제공합니다. Ethereum에서 컨트랙트를 이식하는 Solidity 팀, wagmi와 RainbowKit을 쓰는 dApp 프런트엔드 개발자, CosmWasm 개발자, 그리고 QoreChain을 추가하려는 EVM 도구 유지 관리자를 위한 키트입니다.
 
-:::note 라이브: SDK 0.14.0에 포함
-이 키트는 QoreChain SDK **0.14.0**(npm, 2026년 11월 12일)에서 **라이브이며 설치할 수 있습니다**: `@qorechain/evm`, `@qorechain/sdk`, `@qorechain/react`, `@qorechain/svm`, `create-qorechain-dapp`(0.13.1의 템플릿 수정도 포함) 모두 0.14.0이며, Python, Rust, Go SDK도 0.14.0이며 Java도 Maven Central에 게시되어 있습니다. 키트의 내용은 npm에서만 0.11.0(2026년 10월 29일)으로 처음 배포되었고 0.12.0(2026년 10월 30일)에도 들어 있었으며, 다른 레지스트리에는 0.11.0이 없습니다. 이 페이지의 테스트 실행은 2026년 11월 4일에 0.12.0으로 수행했으며, 0.13.0은 시드 경로 계정 헬퍼와 템플릿의 `PRIVATE_KEY` 처리를 바꾸었고([0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조), 0.14.0은 새 윈도우 범위 필드를 포함한 체인 v3.2.8 클라이언트 지원을 추가합니다([0.14.0의 변경 사항](/sdk/install#whats-new-0140) 참조).
+:::note 라이브: SDK 0.15.0에 포함
+이 키트는 QoreChain SDK **0.14.0**(npm, 2026년 11월 12일)에서 **라이브이며 설치할 수 있습니다**: `@qorechain/evm`, `@qorechain/sdk`, `@qorechain/react`, `@qorechain/svm`, `create-qorechain-dapp`(0.13.1의 템플릿 수정도 포함) 모두 0.14.0이며, Python, Rust, Go SDK도 0.14.0이며 Java도 Maven Central에 게시되어 있습니다. 키트의 내용은 npm에서만 0.11.0(2026년 10월 29일)으로 처음 배포되었고 0.12.0(2026년 10월 30일)에도 들어 있었으며, 다른 레지스트리에는 0.11.0이 없습니다. 이 페이지의 테스트 실행은 2026년 11월 4일에 0.12.0으로 수행했으며, 0.13.0은 시드 경로 계정 헬퍼와 템플릿의 `PRIVATE_KEY` 처리를 바꾸었고([0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조), 0.14.0은 새 윈도우 범위 필드를 포함한 체인 v3.2.8 클라이언트 지원을 추가합니다([0.14.0의 변경 사항](/sdk/install#whats-new-0140) 참조). 현재 릴리스는 0.15.0(Python과 Rust는 2026년 11월 19일, npm은 2026년 12월 9일)이며, Go와 Java SDK는 0.15.1입니다.
 :::
 
 이 키트는 메인넷(`qorechain-vladi`, EVM 체인 ID 9801)과 테스트넷(`qorechain-diana`, EVM 체인 ID 9800)을 대상으로 합니다.
@@ -20,14 +20,14 @@ sidebar_position: 34
 | 항목 | 패키지와 버전 | 위치 |
 |---|---|---|
 | 공개 엔드포인트에 대해 ethers v6, web3.py, go-ethereum, alloy, web3j로 읽기 | QoreChain 패키지 불필요 | [퀵스타트 1](#quickstart-ethers) |
-| `createEvmClient`, ERC-20, ERC-721, ERC-1155 헬퍼, `precompiles` 바인딩, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.14.0 | [퀵스타트 2](#quickstart-evm-080) |
-| viem 체인 정의 `qorechain` 및 `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.14.0 | [퀵스타트 3](#quickstart-viem) |
-| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, 주소 변환기, 윈도우 상수, 서브패스 `@qorechain/evm/window` | `@qorechain/evm` 0.14.0 | [퀵스타트 4](#quickstart-window-helpers) |
-| `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`로 서명을 포함해 EVM 인가 윈도우 열기 및 읽기 | `@qorechain/sdk` 0.14.0 | [퀵스타트 5](#quickstart-open-window) |
-| Python, Go, Rust, Java의 동일한 윈도우 빌더 | 0.14.0 SDK | [주요 API](#main-api) |
-| EIP-7702 동의 헬퍼 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.14.0 | [주요 API](#main-api) |
-| 일곱 가지 스캐폴더 템플릿: `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, 그리고 `pnpm window` 헬퍼 | `create-qorechain-dapp` 0.14.0 | [템플릿](#templates) |
-| `PqcStatusBadge` | `@qorechain/react` 0.14.0 | [주요 API](#main-api) |
+| `createEvmClient`, ERC-20, ERC-721, ERC-1155 헬퍼, `precompiles` 바인딩, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.15.0 | [퀵스타트 2](#quickstart-evm-080) |
+| viem 체인 정의 `qorechain` 및 `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.15.0 | [퀵스타트 3](#quickstart-viem) |
+| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, 주소 변환기, 윈도우 상수, 서브패스 `@qorechain/evm/window` | `@qorechain/evm` 0.15.0 | [퀵스타트 4](#quickstart-window-helpers) |
+| `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`로 서명을 포함해 EVM 인가 윈도우 열기 및 읽기 | `@qorechain/sdk` 0.15.0 | [퀵스타트 5](#quickstart-open-window) |
+| Python, Go, Rust, Java의 동일한 윈도우 빌더 | 현재 SDK | [주요 API](#main-api) |
+| EIP-7702 동의 헬퍼 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.15.0 | [주요 API](#main-api) |
+| 일곱 가지 스캐폴더 템플릿: `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, 그리고 `pnpm window` 헬퍼 | `create-qorechain-dapp` 0.15.0 | [템플릿](#templates) |
+| `PqcStatusBadge` | `@qorechain/react` 0.15.0 | [주요 API](#main-api) |
 
 ## 혁신 {#innovations}
 
@@ -57,7 +57,7 @@ sidebar_position: 34
 
 ### 템플릿 {#templates}
 
-`create-qorechain-dapp` 0.14.0에는 일곱 가지 템플릿이 있습니다. `evm-solidity`, `fullstack-web`, `rollup-app`([스캐폴더와 CLI](/developer-tools/scaffolders-and-cli) 참조)과 키트에 속하는 네 가지입니다:
+`create-qorechain-dapp` 0.15.0에는 일곱 가지 템플릿이 있습니다. `evm-solidity`, `fullstack-web`, `rollup-app`([스캐폴더와 CLI](/developer-tools/scaffolders-and-cli) 참조)과 키트에 속하는 네 가지입니다:
 
 | 템플릿 | 제공되는 것 |
 |---|---|
@@ -66,11 +66,11 @@ sidebar_position: 34
 | `viem-wagmi` | QoreX 지갑(`@qorechain/qorex-rainbowkit`)과 `@qorechain/evm`의 체인 정의를 사용하는 Vite, React, wagmi, RainbowKit dApp. 최신 블록, QOR 잔액, 계정의 EVM 윈도우를 보여줍니다. viem `~2.53.1`을 고정하고 Vite `/lcd` 프록시로 REST에 접근하므로(공개 REST는 CORS 헤더를 보내지 않습니다) 개발 중 브라우저 코드는 `/lcd/...`를 호출합니다(0.13.1). |
 | `cosmwasm` | cw-plus의 `cw20-base` 기반 QoreChain Native(CosmWasm) CW20 토큰, Docker의 최적화 빌드, 거버넌스 업로드 제안 스크립트, 테스트넷 인스턴스화 및 쿼리 스크립트. |
 
-템플릿은 `@qorechain/evm`과 `@qorechain/sdk`를 `^0.14.0`으로 고정합니다(0.12.0 템플릿은 `^0.12.0`으로 고정했으며, 2026년 11월 4일에 `foundry` 스캐폴드에서 확인).
+템플릿은 `@qorechain/evm`과 `@qorechain/sdk`를 `^0.15.0`으로 고정합니다(0.12.0 템플릿은 `^0.12.0`으로 고정했으며, 2026년 11월 4일에 `foundry` 스캐폴드에서 확인).
 
 ### SDK 저장소의 가이드 {#guides}
 
-저장소(`docs/docs/guides/`, 태그 `v0.14.0`)에는 `evm-quickstarts.md`(viem, ethers v6, web3.py, go-ethereum, alloy, web3j용 읽기와 "Before you send" 섹션), `evm-differences.md`("QoreChain EVM compared with Ethereum"), `evm.md`, `cosmwasm.md`가 있습니다. 이 사이트의 같은 내용: [EVM 가이드](/sdk/guides/evm), [EVM 개발](/developer-guide/evm-development), [QoreChain Native 개발](/developer-guide/cosmwasm-development).
+저장소(`docs/docs/guides/`, 태그 `v0.15.0`)에는 `evm-quickstarts.md`(viem, ethers v6, web3.py, go-ethereum, alloy, web3j용 읽기와 "Before you send" 섹션), `evm-differences.md`("QoreChain EVM compared with Ethereum"), `evm.md`, `cosmwasm.md`가 있습니다. 이 사이트의 같은 내용: [EVM 가이드](/sdk/guides/evm), [EVM 개발](/developer-guide/evm-development), [QoreChain Native 개발](/developer-guide/cosmwasm-development).
 
 저장소에는 다른 도구를 위한 기여 파일(viem 체인 정의, Sourcify 체인 항목, Scaffold-ETH 2 확장)도 `contrib/`와 `templates/scaffold-eth-extension/` 아래에 있습니다. 이들은 저장소에 준비된 파일이며, 업스트림에 병합되지 않았습니다.
 
@@ -79,9 +79,9 @@ sidebar_position: 34
 1. **Ethereum에서 이식하는 Solidity 팀.** `foundry` 템플릿을 스캐폴딩하고, 컨트랙트를 복사하고, 로컬에서 `forge test`를 실행하고, `pnpm window register`를 한 번 실행한 뒤 배포 배치마다 `pnpm window open`을 실행합니다. [차이점](#evm-differences)에서 무엇을 바꿔야 하는지 확인하세요: blob 트랜잭션 없음, PREVRANDAO는 상수, 공개 엔드포인트에 `debug_*` 트레이싱 없음.
 2. **테스트넷으로 가는 Hardhat 3 프로젝트.** `hardhat` 템플릿을 스캐폴딩하고, Ignition 모듈을 유지한 채 윈도우를 연 뒤 `pnpm deploy:testnet`으로 배포합니다. 윈도우를 연 뒤 첫 트랜잭션을 보내기 전에 약 10초 기다리세요(Hardhat README에 안내되어 있습니다).
 3. **wagmi 기반 dApp 프런트엔드.** `QORECHAIN_CHAINS`를 wagmi 설정과 RainbowKit에 가져오고, `evmWindowStatus`로 사용자의 윈도우를 보여주며, `classifyEvmWindowRejection`으로 거부된 전송을 설명합니다.
-4. **다른 언어의 백엔드 서비스.** Python, Go, Rust, Java 서비스는 Ethereum에서와 같이 web3.py, go-ethereum, alloy, web3j로 잔액을 읽고 컨트랙트를 호출할 수 있습니다. 전송하려면 해당 언어의 QoreChain SDK 0.12.0으로 `MsgOpenEVMWindow`를 구성합니다.
+4. **다른 언어의 백엔드 서비스.** Python, Go, Rust, Java 서비스는 Ethereum에서와 같이 web3.py, go-ethereum, alloy, web3j로 잔액을 읽고 컨트랙트를 호출할 수 있습니다. 전송하려면 해당 언어의 QoreChain SDK로 `MsgOpenEVMWindow`를 구성합니다.
 5. **CosmWasm 개발자.** `cosmwasm` 템플릿을 스캐폴딩하고, `cargo test`로 CW20을 테스트하고, 최적화된 Wasm을 빌드하고, 코드를 저장하기 위한 거버넌스 제안을 제출하며, 제안이 통과하면 테스트넷에서 인스턴스화합니다.
-6. **지갑 또는 커스터디 통합.** 사용자를 대신해 키를 보관하는 통합은 secp256k1 키만으로는 EVM 레인에서 지출할 수 없다는 점을 알아야 합니다. 계정의 ML-DSA-87 키로 서명한 좁은 윈도우(`nativeOnly` 또는 `allowedTargets`)를 열며, `@qorechain/sdk` 0.12.0의 `openEvmWindowMsg`로 가능합니다.
+6. **지갑 또는 커스터디 통합.** 사용자를 대신해 키를 보관하는 통합은 secp256k1 키만으로는 EVM 레인에서 지출할 수 없다는 점을 알아야 합니다. 계정의 ML-DSA-87 키로 서명한 좁은 윈도우(`nativeOnly` 또는 `allowedTargets`)를 열며, `@qorechain/sdk`의 `openEvmWindowMsg`로 가능합니다.
 7. **EVM 도구 유지 관리자.** viem, Sourcify, Scaffold-ETH 2의 유지 관리자는 준비된 기여 파일을 읽고 체인 ID 9800과 9801을 추가할 수 있습니다.
 
 ## 작동 방식 {#how-it-works}
@@ -103,6 +103,7 @@ sidebar_position: 34
 - **포크.** 제네시스부터 London까지 적용되며, Shanghai, Cancun, Prague가 활성화되어 있고, Osaka는 활성화되어 있지 않습니다.
 - **PREVRANDAO(EIP-4399)는 상수**(`0xff...ff`)이며 헤더의 `mixHash`는 0입니다. 절대 난수로 사용하지 마세요.
 - **EIP-7702**는 QoreChain 규칙과 함께 허용됩니다: 위임이 효력을 가지게 되는 각 authority는 등록된 PQC 키와 `MsgAuthorizeEVMDelegation`으로 기록된 일회용 동의가 필요합니다(트랜잭션당 최대 8개 인가, authority 중복 불가). 스폰서의 윈도우는 authority의 동의로 간주되지 않습니다. `MsgClearEVMDelegation`은 위임을 제거합니다. [EIP-7702 동의](/sdk/guides/evm#evm-delegation-consent)를 참조하세요.
+- **트랜잭션당 가스 상한(2026년 12월 11일 확인).** 테스트넷은 16,777,216 가스, 메인넷은 30,000,000 가스입니다.
 - **파이널리티.** 블록은 커밋되면 최종 확정됩니다: `latest`, `safe`, `finalized`는 같은 블록을 반환하며, 리오그와 엉클 블록이 없습니다.
 - **수수료(두 네트워크, 2026년 10월 27일에 읽고 11월 4일에 다시 읽음).** `eth_gasPrice` 112.5 gwei; 베이스 수수료 100 gwei(가스당 0.1 uqor라는 체인 하한); `eth_maxPriorityFeePerGas` 12.5 gwei; 헤더 `gasLimit` 4,294,967,295. 수수료 상한을 베이스 수수료의 약 두 배로 설정하는 도구(Foundry가 그렇게 합니다)는 약 112.5 gwei를 지불하면서 윈도우에는 가스당 최대 약 200 gwei를 약정합니다.
 - **JSON-RPC 네임스페이스.** `eth`, `net`, `web3`, `txpool`. 모든 `debug_*`, `personal_*`, `admin_*`, `miner_*` 메서드는 사용할 수 없으며(`-32601`), `trace_*`, `eth_coinbase`, `eth_mining`, `eth_hashrate`, `eth_getWork`, `eth_submitWork`, `eth_blobBaseFee`, `eth_simulateV1`, `eth_callMany`, `eth_signTransaction`, `eth_pendingTransactions`, `eth_config`도 마찬가지입니다. 트레이스가 필요한 도구는 공개 엔드포인트에서 동작하지 않습니다.
@@ -119,14 +120,14 @@ sidebar_position: 34
 
 | 언어 또는 도구 | 설치 | 최소 플랫폼 |
 |---|---|---|
-| TypeScript, EVM 읽기, ERC 헬퍼, viem 체인 정의, 윈도우 헬퍼 | `npm install @qorechain/evm viem` (0.14.0) | Node.js 20 이상; 피어 `viem ^2` |
-| TypeScript, 윈도우 메시지 서명 | `npm install @qorechain/sdk` (0.14.0에는 `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`가 있음) | Node.js 20 이상 |
-| React, PQC 상태 배지 | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.14.0) | Node.js 20 이상 |
-| 스캐폴더, 일곱 가지 템플릿 모두 | `npx create-qorechain-dapp my-app --template <name>` (0.14.0) | Node.js 20 이상; `foundry`는 Foundry; `hardhat`(Hardhat 3)은 Node.js 22; `cosmwasm`은 Rust와 Docker |
-| Python (EVM 읽기) | `pip install "web3>=7,<8"`; 윈도우 메시지는 `pip install qorechain-sdk` (0.14.0) | Python 3.10 이상 |
-| Go (EVM 읽기) | `go get github.com/ethereum/go-ethereum@latest`; 윈도우 메시지는 `go get github.com/qorechain/qorechain-sdk/packages/go@v0.14.0` | Go 툴체인 |
-| Rust (EVM 읽기) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }`; 윈도우 메시지는 크레이트 `qorechain-sdk` 0.14.0 | Rust stable |
-| Java (EVM 읽기) | `org.web3j:core:5.0.0`; 윈도우 메시지는 `io.github.qorechain:qorechain-sdk:0.14.0` | JDK 21 (QoreChain Java SDK는 JDK 21 툴체인으로 빌드됨) |
+| TypeScript, EVM 읽기, ERC 헬퍼, viem 체인 정의, 윈도우 헬퍼 | `npm install @qorechain/evm viem` (0.15.0) | Node.js 20 이상; 피어 `viem ^2` |
+| TypeScript, 윈도우 메시지 서명 | `npm install @qorechain/sdk` (0.15.0에는 `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`가 있음) | Node.js 20 이상 |
+| React, PQC 상태 배지 | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.15.0) | Node.js 20 이상 |
+| 스캐폴더, 일곱 가지 템플릿 모두 | `npx create-qorechain-dapp my-app --template <name>` (0.15.0) | Node.js 20 이상; `foundry`는 Foundry; `hardhat`(Hardhat 3)은 Node.js 22; `cosmwasm`은 Rust와 Docker |
+| Python (EVM 읽기) | `pip install "web3>=7,<8"`; 윈도우 메시지는 `pip install qorechain-sdk` (0.15.0) | Python 3.10 이상 |
+| Go (EVM 읽기) | `go get github.com/ethereum/go-ethereum@latest`; 윈도우 메시지는 `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1` | Go 툴체인 |
+| Rust (EVM 읽기) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }`; 윈도우 메시지는 크레이트 `qorechain-sdk` 0.15.0 | Rust stable |
+| Java (EVM 읽기) | `org.web3j:core:5.0.0`; 윈도우 메시지는 `io.github.qorechain:qorechain-sdk:0.15.1` | JDK 21 (QoreChain Java SDK는 JDK 21 툴체인으로 빌드됨) |
 
 ### 퀵스타트 1: ethers v6로 읽기 {#quickstart-ethers}
 
@@ -274,7 +275,7 @@ cd my-dapp && npm run build
 
 `@qorechain/evm`은 네이티브 레인 트랜잭션에 서명하거나 브로드캐스트하지 않습니다. 그 용도로는 `@qorechain/sdk` 또는 언어별 SDK를 사용하세요.
 
-### 각 SDK에서 윈도우 구성 및 읽기 (0.14.0) {#api-window}
+### 각 SDK에서 윈도우 구성 및 읽기 (0.15.0) {#api-window}
 
 | 언어 | 윈도우 열기 | 윈도우 읽기 |
 |---|---|---|
@@ -284,9 +285,9 @@ cd my-dapp && npm run build
 | Rust | `qorechain::msg::pqc::open_evm_window` | REST `/qorechain/pqc/v1/evm_window/{address}` |
 | Java | `io.github.qorechain.evm.EvmWindow.open` | `EvmWindow.restPath` |
 
-EIP-7702 동의(TypeScript, `@qorechain/sdk` 0.14.0): `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
+EIP-7702 동의(TypeScript, `@qorechain/sdk` 0.15.0): `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
 
-`@qorechain/react` 0.14.0은 `PqcStatusBadge`를 내보내며(기본 레이블 "PQC key registered"와 "No PQC key"), 기존 `QuantumSafeBadge`와 함께 제공됩니다.
+`@qorechain/react` 0.15.0은 `PqcStatusBadge`를 내보내며(기본 레이블 "PQC key registered"와 "No PQC key"), 기존 `QuantumSafeBadge`와 함께 제공됩니다.
 
 ### `create-qorechain-dapp` 플래그 {#api-scaffolder}
 
@@ -335,29 +336,29 @@ EIP-7702 동의(TypeScript, `@qorechain/sdk` 0.14.0): `authorizeEvmDelegationMsg
 
 ## 게시 위치 {#where-published}
 
-2026년 11월 12일에 레지스트리에서 실시간으로 버전을 읽었습니다(Maven Central 포함). GitHub 태그 `v0.12.0`이 존재합니다. npm 패키지 다섯 개에는 같은 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있으며, Python, Rust, Go, Java SDK는 0.10.0에서 곧바로 0.12.0이 되었고, 모든 언어가 0.14.0입니다.
+2026년 12월 11일에 레지스트리에서 실시간으로 버전을 읽었습니다(Maven Central 포함). GitHub 태그 `v0.12.0`이 존재합니다. npm 패키지 다섯 개에는 같은 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있으며, Python, Rust, Go, Java SDK는 0.10.0에서 곧바로 0.12.0이 되었고, 모든 언어가 0.14.0에 도달했습니다. 현재 TypeScript, Python, Rust 패키지는 0.15.0이고 Go와 Java SDK는 0.15.1입니다.
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 |---|---|---|---|
-| npm | `@qorechain/evm` | 0.14.0 | https://www.npmjs.com/package/@qorechain/evm |
-| npm | `@qorechain/sdk` | 0.14.0 | https://www.npmjs.com/package/@qorechain/sdk |
-| npm | `@qorechain/react` | 0.14.0 | https://www.npmjs.com/package/@qorechain/react |
-| npm | `@qorechain/svm` | 0.14.0 | https://www.npmjs.com/package/@qorechain/svm |
-| npm | `create-qorechain-dapp` | 0.14.0 (템플릿 일곱 가지) | https://www.npmjs.com/package/create-qorechain-dapp |
+| npm | `@qorechain/evm` | 0.15.0 | https://www.npmjs.com/package/@qorechain/evm |
+| npm | `@qorechain/sdk` | 0.15.0 | https://www.npmjs.com/package/@qorechain/sdk |
+| npm | `@qorechain/react` | 0.15.0 | https://www.npmjs.com/package/@qorechain/react |
+| npm | `@qorechain/svm` | 0.15.0 | https://www.npmjs.com/package/@qorechain/svm |
+| npm | `create-qorechain-dapp` | 0.15.0 (템플릿 일곱 가지) | https://www.npmjs.com/package/create-qorechain-dapp |
 | npm | `@qorechain/qorex-rainbowkit` (`viem-wagmi`에서 사용) | 0.1.0 | https://www.npmjs.com/package/@qorechain/qorex-rainbowkit |
-| PyPI | `qorechain-sdk` | 0.14.0 | https://pypi.org/project/qorechain-sdk/ |
-| crates.io | `qorechain-sdk` | 0.14.0 | https://crates.io/crates/qorechain-sdk |
-| Go 프록시 | `github.com/qorechain/qorechain-sdk/packages/go` | v0.14.0 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
-| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.14.0(2026년 11월 12일 확인) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
+| PyPI | `qorechain-sdk` | 0.15.0 | https://pypi.org/project/qorechain-sdk/ |
+| crates.io | `qorechain-sdk` | 0.15.0 | https://crates.io/crates/qorechain-sdk |
+| Go 프록시 | `github.com/qorechain/qorechain-sdk/packages/go` | v0.15.1 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
+| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.15.1(2026년 12월 11일 확인) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
 
-소스: [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), 태그 `v0.14.0`; 경로 `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, QoreChain Association이 유지 관리합니다.
+소스: [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), 태그 `v0.15.0`; 경로 `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, QoreChain Association이 유지 관리합니다.
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **npm의 0.11.0은 대체되었습니다.** 0.14.0을 사용하세요. 0.11.0은 npm에만 있으며, 0.14.0의 템플릿은 `^0.14.0`에 의존합니다.
+- **npm의 0.11.0은 대체되었습니다.** 0.15.0을 사용하세요. 0.11.0은 npm에만 있으며, 0.15.0의 템플릿은 `^0.15.0`에 의존합니다.
 - **`@qorechain/evm`은 윈도우를 읽고 메시지를 구성할 뿐이며, 네이티브 레인 트랜잭션에 서명하거나 브로드캐스트하지 않습니다.**
 - **전송 전에 윈도우를 자동으로 여는 헬퍼는 없습니다.** 의도된 설계입니다.
-- **`viem-wagmi` 템플릿의 QoreX 지갑**은 `eth_chainId`, `eth_accounts`, `eth_requestAccounts`, `wallet_switchEthereumChain`에 응답하며, EVM 서명 메서드는 아직 제공되지 않습니다. 연결과 읽기에 사용하고, 서명은 주입된 EIP-1193 지갑으로 하세요.
+- **`viem-wagmi` 템플릿의 QoreX 지갑**은 요청을 QoreX 지갑 자체의 EVM 프로바이더로 전달합니다. QoreX는 EVM 트랜잭션에 서명하며, 트랜잭션을 포괄하는 윈도우가 없으면 승인 과정에서 윈도우를 엽니다([dApp 통합](/qorex/dapp-integration#evm) 참조).
 - **템플릿의 `pnpm window` 헬퍼는 `QORE_MNEMONIC`에서, 또는 `PRIVATE_KEY`를 쓸 때는 `QORE_PQC_RECOVERY_CODE`에서 ML-DSA-87 키를 파생합니다**(`PRIVATE_KEY`만 있고 코드가 없으면 메시지를 출력하고 중단합니다). 계정의 키가 다른 지갑에서 등록된 경우에는 그 지갑에서 윈도우를 여세요.
 - **공개 엔드포인트에서 제공되지 않는 것:** blob 트랜잭션, 트레이싱, `debug`, `personal`, `admin`, `miner` 네임스페이스.
 - **CosmWasm 업로드는 두 네트워크 모두에서 거버넌스를 거칩니다**; `cosmwasm` 템플릿은 스스로 코드를 저장할 수 없습니다.
@@ -376,7 +377,7 @@ EIP-7702 동의(TypeScript, `@qorechain/sdk` 0.14.0): `authorizeEvmDelegationMsg
 
 ## 관련 페이지 {#related}
 
-- [개발자 패키지 개요](/developer-tools/overview) 및 [스캐폴더와 CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.14.0)
+- [개발자 패키지 개요](/developer-tools/overview) 및 [스캐폴더와 CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.15.0)
 - [SDK 개요](/sdk/overview), [SDK 설치](/sdk/install), [EVM 가이드](/sdk/guides/evm) (윈도우, 범위 지정 윈도우, EIP-7702 동의, 프리컴파일)
 - [EVM 개발](/developer-guide/evm-development) 및 [EVM 프리컴파일](/developer-guide/evm-precompiles#network-status)
 - [QoreChain Native 개발](/developer-guide/cosmwasm-development) (CosmWasm과 거버넌스 제안)

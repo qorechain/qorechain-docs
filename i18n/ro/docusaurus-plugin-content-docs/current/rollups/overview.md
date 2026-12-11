@@ -10,9 +10,9 @@ sidebar_position: 1
 **Rollup Development Kit (RDK)** de la QoreChain este un set de biblioteci client (TypeScript, Python, Go, Rust și Java), un instrument de linie de comandă pentru operatori și șabloane de pornire pentru construirea de rollup-uri specifice aplicațiilor, care se decontează pe QoreChain prin modulul on-chain `x/rdk`. Cu el configurați un rollup, construiți și semnați tranzacțiile acestuia, citiți starea lui, urmăriți ferestrele sale de contestare, emiteți și verificați chitanțe de decontare și asamblați apeluri cross-VM și dovezi de retragere. Fiecare rollup este un mediu de execuție independent, cu propriul timp de bloc, propria mașină virtuală, propriul model de comisioane și propria secvențiere, moștenind în același timp securitatea, criptografia post-cuantică și disponibilitatea datelor QoreChain. Această pagină este pentru dezvoltatorii care vor să lanseze sau să opereze un rollup și pentru oricine decide dacă RDK se potrivește aplicației sale.
 
 :::caution Capabilitate în stadiu incipient
-RDK este implementat pe ambele rețele, dar **niciun rollup nu a fost creat încă pe niciuna dintre ele** (verificat la 27 octombrie 2026), așa că fluxurile descrise în această secțiune nu au fost exersate de terți. **Decontarea ZK (profilul `defi`, șablonul `defi-rollup` și orice rollup `zk`) nu a fost încercată pe nicio rețea:** mesajele de cheie de verificare sunt activate pe mainnet din lanțul v3.2.7 (12 noiembrie 2026) și pe testnet din 6 noiembrie 2026 (vezi [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)), dar niciun rollup ZK nu a fost creat. Folosiți decontarea `optimistic` până când un rollup ZK a fost rulat cap-coadă.
+RDK este implementat pe ambele rețele. **Niciun rollup nu a fost creat pe mainnet.** Testnet-ul are rollup-uri: 30 erau listate la 11 decembrie 2026, dintre care 27 active, inclusiv rollup-uri SNARK cu batch-uri finalizate. **Decontarea ZK (profilul `defi`, șablonul `defi-rollup` și orice rollup `zk`) nu este pregătită pentru producție:** cheile și batch-urile STARK sunt refuzate din v3.2.8, iar circuitul demonstrativ al șablonului nu trece verificarea dovezii de către lanț (vezi [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)). Decontarea `optimistic` (`qledger-v1`) este opțiunea mai exersată.
 
-Mainnetul (**`qorechain-vladi`**, EVM chain ID **9801**, activ din 7 iunie 2026) rulează versiunea lanțului **v3.2.9** (propunerea de guvernanță 18 a aplicat-o la înălțimea 4.420.000 pe 26 noiembrie 2026; v3.2.8 fusese aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026 prin propunerea 17; v3.2.7 fusese aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026 prin propunerea 16; v3.2.6 fusese aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026 prin propunerea 15, v3.2.5 la înălțimea 3.906.833 pe 29 octombrie 2026 prin propunerea 14, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026, propunerea 13); testnetul (**`qorechain-diana`**, EVM chain ID **9800**) rulează **v3.2.10** din 24 noiembrie 2026 (înălțimea 10.654.800; v3.2.9 a ajuns pe el la 20 noiembrie, înălțimea 10.424.000, iar v3.2.8 la 12 noiembrie, înălțimea 9.929.500; v3.2.4 a ajuns pe el la 19 octombrie 2026, v3.2.5 la 26 octombrie, v3.2.6 la 27 octombrie, v3.2.7 la 6 noiembrie). Ce schimbă v3.2.5 pentru rollup-uri este listat la [comportamentul lanțului v3.2.5](#v325); se aplică pe ambele rețele. Acolo unde comportamentul s-a schimbat între v3.2.3 și v3.2.4, această secțiune spune care versiune se aplică. Validați fiecare implementare mai întâi pe testnet și citiți notele de stare de pe fiecare pagină: mai multe capabilități (verificarea ZK, disponibilitatea datelor Celestia, QCAI Copilot, apelurile cross-VM, chitanțele de decontare) nu pot fi folosite astăzi cap-coadă.
+Mainnetul (**`qorechain-vladi`**, EVM chain ID **9801**; lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026) rulează versiunea lanțului **v3.2.10** (propunerea accelerată de guvernanță 21 a aplicat-o la înălțimea 4.653.500 pe 9 decembrie 2026; v3.2.9 fusese aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026 prin propunerea 18; v3.2.8 la înălțimea 4.273.000 pe 18 noiembrie 2026 prin propunerea 17; v3.2.7 la înălțimea 4.164.600 pe 12 noiembrie 2026 prin propunerea 16; v3.2.6 la înălțimea 4.020.000 pe 4 noiembrie 2026 prin propunerea 15; v3.2.5 la înălțimea 3.906.833 pe 29 octombrie 2026 prin propunerea 14, iar v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026, propunerea 13); testnetul (**`qorechain-diana`**, EVM chain ID **9800**) rulează **v3.3.0** din 8 decembrie 2026 (înălțimea 11.529.500; v3.2.10 a ajuns pe el la 24 noiembrie, înălțimea 10.654.800, v3.2.9 la 20 noiembrie și v3.2.8 la 12 noiembrie; v3.2.4 a ajuns pe el la 19 octombrie 2026, v3.2.5 la 26 octombrie, v3.2.6 la 27 octombrie, v3.2.7 la 6 noiembrie). Ce schimbă v3.2.5 pentru rollup-uri este listat la [comportamentul lanțului v3.2.5](#v325), iar ce schimbă v3.2.8 este în [RDK pe v3.2.8](/rollups/rdk-v328); ambele se aplică pe ambele rețele. Acolo unde comportamentul s-a schimbat între v3.2.3 și v3.2.4, această secțiune spune care versiune se aplică. Validați fiecare implementare mai întâi pe testnet și citiți notele de stare de pe fiecare pagină: mai multe capabilități (decontarea ZK, disponibilitatea datelor Celestia, QCAI Copilot, apelurile cross-VM pe mainnet, chitanțele de decontare) nu sunt pregătite pentru producție sau nu pot fi folosite astăzi cap-coadă.
 :::
 
 ## Inovații {#innovations}
@@ -28,7 +28,7 @@ Mainnetul (**`qorechain-vladi`**, EVM chain ID **9801**, activ din 7 iunie 2026)
 
 ## Cum se folosește {#how-to-use}
 
-Citirile nu necesită nicio cheie și niciun fond. Fragmentele de mai jos citesc parametrii live ai modulului `rdk` și lista de rollup-uri de pe testnetul public (`qorechain-diana`) și au fost rulate la 27 octombrie 2026 din pachetele publicate (aceste rulări au folosit 0.7.0; versiunea curentă este 0.9.0; 0.8.0 a adăugat semnarea hibridă clienților Python, Go, Rust și Java și lasă neschimbate apelurile de citire arătate aici, dar fragmentele nu au fost rulate din nou cu ea). Fiecare a afișat parametrii testnetului (maximum 200 de rollup-uri, stake minim 10.000 QOR, rată de burn la creare 0,01, fereastră de contestare implicită 3.600 de secunde, dimensiune maximă a blob-ului DA 2.097.152 de octeți, retenția blob-urilor 432.000 de blocuri, maximum 10 batch-uri per bloc) și `0 rollups`.
+Citirile nu necesită nicio cheie și niciun fond. Fragmentele de mai jos citesc parametrii live ai modulului `rdk` și lista de rollup-uri de pe testnetul public (`qorechain-diana`) și au fost rulate la 27 octombrie 2026 din pachetele publicate (aceste rulări au folosit 0.7.0; versiunea curentă este 0.9.1; 0.8.0 a adăugat semnarea hibridă clienților Python, Go, Rust și Java și lasă neschimbate apelurile de citire arătate aici, dar fragmentele nu au fost rulate din nou cu ea). Fiecare a afișat parametrii testnetului (maximum 200 de rollup-uri, stake minim 10.000 QOR, rată de burn la creare 0,01, fereastră de contestare implicită 3.600 de secunde, dimensiune maximă a blob-ului DA 2.097.152 de octeți, retenția blob-urilor 432.000 de blocuri, maximum 10 batch-uri per bloc) și `0 rollups`.
 
 ### TypeScript (testat)
 
@@ -76,7 +76,7 @@ Python 3.10 sau mai nou. `qorechain-rdk` depinde de `qorechain-pqc`, care aduce 
 ### Go (testat)
 
 ```bash
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.0
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 ```
 
 ```go
@@ -138,7 +138,7 @@ Biblioteca este `qorechain_rdk`. Testat cu Rust 1.95, construit pe baza crates.i
 
 ```kotlin
 // build.gradle.kts
-implementation("io.github.qorechain:qorechain-rdk:0.9.0")
+implementation("io.github.qorechain:qorechain-rdk:0.9.1")
 ```
 
 ```java
@@ -191,8 +191,8 @@ cd my-rollup && npm run doctor
 
 | Rețea | Chain id | EVM chain ID | Endpoint REST | Versiunea lanțului |
 | ------- | -------- | ------------ | ------------- | ------------- |
-| Mainnet | `qorechain-vladi` | 9801 | `https://api.qore.host` | v3.2.9 |
-| Testnet | `qorechain-diana` | 9800 | `https://api-testnet.qore.host` | v3.2.10 |
+| Mainnet | `qorechain-vladi` | 9801 | `https://api.qore.host` | v3.2.10 |
+| Testnet | `qorechain-diana` | 9800 | `https://api-testnet.qore.host` | v3.3.0 |
 
 Ambele rețele servesc interogările RDK (`/qorechain/rdk/v1/...`) prin REST, gRPC și CLI, deci citiri precum `rdk.params()` funcționează pe oricare dintre ele. Testnetul este o rețea de staging cu proprii parametri: fereastra de contestare implicită este de 3.600 de secunde pe testnet și 604.800 pe mainnet, pe testnet pot exista cel mult 200 de rollup-uri, iar pe mainnet 100, iar modulul multilayer permite 64 de straturi sidechain pe testnet și 10 pe mainnet (verificat la 27 octombrie 2026). Citiți `GET /qorechain/rdk/v1/params` pe rețeaua țintă.
 
@@ -211,7 +211,7 @@ Citirea stării nu are nevoie de niciuna dintre acestea. Puteți și să solicit
 
 ### Comportamentul lanțului v3.2.5: activ pe ambele rețele {#v325}
 
-Lanțul v3.2.5 este activ pe mainnet (aplicat la înălțimea 3.906.833 pe 29 octombrie 2026, propunerea de guvernanță 14) și pe testnet (din 26 octombrie 2026). Mainnet-ul rulează v3.2.9, iar testnet-ul v3.2.10, și ambele o includ. RDK 0.7.0 și ulterior le acceptă pe ambele. Aceste reguli se aplică pe ambele rețele; niciun rollup nu a fost creat încă pe mainnet (`GET /qorechain/rdk/v1/rollups` a returnat o listă goală pe 4 noiembrie 2026), deci regulile de mai jos sunt regulile versiunii și nu au fost încă exercitate de un rollup live de pe mainnet. Pentru un dezvoltator de rollup-uri:
+Lanțul v3.2.5 este activ pe mainnet (aplicat la înălțimea 3.906.833 pe 29 octombrie 2026, propunerea de guvernanță 14) și pe testnet (din 26 octombrie 2026). Mainnet-ul rulează v3.2.10, iar testnet-ul v3.3.0, și ambele o includ. RDK 0.7.0 și ulterior le acceptă pe ambele. Aceste reguli se aplică pe ambele rețele; niciun rollup nu a fost creat încă pe mainnet (`GET /qorechain/rdk/v1/rollups` a returnat o listă goală pe 4 noiembrie 2026), deci regulile de mai jos sunt regulile versiunii și nu au fost încă exercitate de un rollup live de pe mainnet. Pentru un dezvoltator de rollup-uri:
 
 | Comportament | Ambele rețele (v3.2.5 și ulterior) |
 | --------- | -------------------------------- |
@@ -230,53 +230,53 @@ Lanțul v3.2.6 este activ pe ambele rețele (pe mainnet din 4 noiembrie 2026, î
 
 Testnet-ul a rulat lanțul v3.2.7 din 6 noiembrie 2026 (înălțimea 9,594,600, aplicat prin guvernanță) și a trecut la v3.2.8 pe 12 noiembrie. Mainnet-ul a aplicat v3.2.7 pe 12 noiembrie 2026 (înălțimea 4,164,600, propunerea de guvernanță 16) și a trecut la v3.2.8 pe 18 noiembrie. Verificările de mai jos au fost făcute pe testnet pe 7 noiembrie 2026; nu au fost repetate pe mainnet, unde se cunosc doar comutatoarele versiunii. Pentru rollup-uri:
 
-* **Mesaje de cheie de verificare ZK.** Testnet-ul a acceptat `MsgSetVerificationKey` și `MsgUpdateVerificationKey` (o tranzacție simulată cu un mesaj gol a trecut de rezolvarea tipului de mesaj și a eșuat pe câmpul de adresă gol; mainnet-ul a răspuns „unable to resolve type URL" pentru același mesaj pe 7 noiembrie, înainte să aplice v3.2.7). Mesajele de cheie de verificare sunt activate pe mainnet din 12 noiembrie 2026. Notele de lansare spun că un batch ZK fără cheie înregistrată este refuzat înainte de plata taxei. Pe testnet nu există niciun rollup (`GET /qorechain/rdk/v1/rollups` a returnat o listă goală), iar `GET /qorechain/rdk/v1/rollups` a returnat o listă goală și pe mainnet pe 12 noiembrie 2026, deci nicio cheie nu a fost înregistrată și niciun batch ZK nu a fost verificat. RDK 0.8.0 nu are un builder pentru aceste mesaje.
-* **Precompilarea cross-VM `0x...0901`.** Activă pe testnet, cu o listă de permisiuni a guvernanței (la 29 noiembrie 2026, cinci contracte QoreChain Native și un program SVM, programul System; se schimbă prin guvernanță, vezi [Lista de permisiuni pe testnet](/developer-guide/cross-vm-interoperability#testnet-allowlist)). La 7 noiembrie 2026, un `eth_call` doar-citire a ajuns la un contract din listă și a fost refuzat pentru orice altă țintă (detalii în [Multi-VM](/rollups/multi-vm#tested-testnet)). Pe mainnet precompilarea și apelurile cross-VM rămân oprite, inclusiv pe v3.2.9 (mesajul de apel cross-VM este în pauză, verificat la 29 noiembrie 2026).
+* **Mesaje de cheie de verificare ZK.** Testnet-ul a acceptat `MsgSetVerificationKey` și `MsgUpdateVerificationKey` (o tranzacție simulată cu un mesaj gol a trecut de rezolvarea tipului de mesaj și a eșuat pe câmpul de adresă gol; mainnet-ul a răspuns „unable to resolve type URL" pentru același mesaj pe 7 noiembrie, înainte să aplice v3.2.7). Mesajele de cheie de verificare sunt activate pe mainnet din 12 noiembrie 2026. Notele de lansare spun că un batch ZK fără cheie înregistrată este refuzat înainte de plata taxei. Pe testnet nu exista niciun rollup la acel moment (`GET /qorechain/rdk/v1/rollups` a returnat o listă goală), iar `GET /qorechain/rdk/v1/rollups` a returnat o listă goală și pe mainnet pe 12 noiembrie 2026, deci nicio cheie nu a fost înregistrată și niciun batch ZK nu a fost verificat. RDK 0.8.0 nu are un builder pentru aceste mesaje.
+* **Precompilarea cross-VM `0x...0901`.** Activă pe testnet, cu o listă de permisiuni a guvernanței (la 11 decembrie 2026, opt contracte QoreChain Native și un program SVM, programul System; se schimbă prin guvernanță, vezi [Lista de permisiuni pe testnet](/developer-guide/cross-vm-interoperability#testnet-allowlist)). La 7 noiembrie 2026, un `eth_call` doar-citire a ajuns la un contract din listă și a fost refuzat pentru orice altă țintă (detalii în [Multi-VM](/rollups/multi-vm#tested-testnet)). Pe mainnet precompilarea și apelurile cross-VM rămân oprite, inclusiv pe v3.2.10 (mesajul de apel cross-VM este în pauză, verificat la 11 decembrie 2026).
 
 ### Ce există astăzi {#what-exists-today}
 
 | | Stare |
 |---|---|
-| Rollup-uri înregistrate (mainnet și testnet) | Niciunul |
+| Rollup-uri înregistrate | Mainnet: niciunul. Testnet: 30 listate, 27 active (11 decembrie 2026) |
 | Modulul `x/rdk` și parametrii săi | Implementat pe ambele rețele; citiți-i cu `qorechaind query rdk config` |
 | Interogări RDK | Disponibile pe ambele rețele prin CLI, gRPC și REST (`/qorechain/rdk/v1/...`), deci citirile bazate pe REST, precum `rdk.params()` din TypeScript, funcționează pe mainnet |
-| Ancore de decontare scrise de RDK | Niciuna. Începând cu v3.2.2, un batch poate purta un `anchor_signature` și este atunci ancorat în `x/multilayer` în aceeași tranzacție; fără el, batch-ul se decontează neancorat. Nu există încă niciun rollup, strat sau ancoră. RDK TypeScript (0.6.0 și ulterior) trimite câmpul când clientul său semnează hibrid și este creatorul rollup-ului (netestat live); clienții Python, Go, Rust și Java semnează hibrid de la 0.8.0, dar nu îl trimit (verificat pentru Python) |
-| Straturi de rollup înregistrate în `x/multilayer` | Niciunul |
-| Decontare ZK | Mesajele de cheie de verificare sunt activate pe mainnet (v3.2.7, 12 noiembrie 2026) și acceptate pe testnet; niciun rollup ZK nu a fost încercat încă pe niciuna |
-| Retrageri | Plătite dintr-un registru de escrow per rollup începând cu v3.2.3 (vezi [ZK / STARK și retrageri](/rollups/zk-stark-withdrawals)); niciuna nu a fost făcută, deoarece nu există niciun rollup |
+| Ancore de decontare | Mainnet: niciuna. Testnet-ul are straturi ancorate (11 decembrie 2026). Începând cu v3.2.2, un batch poate purta un `anchor_signature` și este atunci ancorat în `x/multilayer` în aceeași tranzacție; fără el, batch-ul se decontează neancorat. RDK TypeScript (0.6.0 și ulterior) trimite câmpul când clientul său semnează hibrid și este creatorul rollup-ului; clienții Python, Go, Rust și Java semnează hibrid de la 0.8.0, dar nu îl trimit (verificat pentru Python) |
+| Straturi de rollup înregistrate în `x/multilayer` | Mainnet: niciunul. Testnet: da |
+| Decontare ZK | Batch-uri SNARK au fost finalizate pe testnet; niciun rollup ZK pe mainnet. STARK este refuzat din v3.2.8. Nu este pregătită pentru producție |
+| Retrageri | Plătite dintr-un registru de escrow per rollup începând cu v3.2.3 (vezi [ZK / STARK și retrageri](/rollups/zk-stark-withdrawals)); niciuna nu a fost făcută pe mainnet, deoarece nu există niciun rollup acolo |
 
 Pentru referința de nivel inferior a modulului (parametrii modulului, mecanismele interne ale ciclului de viață, integrarea burn și ancorarea multistrat) consultați pagina **[Rollup Development Kit](/architecture/rollup-development-kit)** din secțiunea Arhitectură. Această secțiune Rollups este ghidul practic orientat către dezvoltatori.
 
 ## Unde este publicat {#where-published}
 
-Versiuni verificate pe registre la 12 noiembrie 2026. Toate pachetele sunt Apache-2.0.
+Versiuni verificate pe registre la 11 decembrie 2026. Toate pachetele sunt Apache-2.0.
 
-RDK 0.9.0 (12 noiembrie 2026) suportă lanțul v3.2.8 (pe testnet din 12 noiembrie 2026, pe mainnet din 18 noiembrie 2026): postarea datelor rollup-ului, secvențiere based, rollup-uri optimistic qledger-v1 cu dovezi de fraudă, rollup-uri private, intrări ZK canonice; settlement-ul STARK este în pauză. Vezi [notele de lansare pe GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0).
+RDK 0.9.0 (12 noiembrie 2026) suportă lanțul v3.2.8 (pe testnet din 12 noiembrie 2026, pe mainnet din 18 noiembrie 2026): postarea datelor rollup-ului, secvențiere based, rollup-uri optimistic qledger-v1 cu dovezi de fraudă, rollup-uri private, intrări ZK canonice; settlement-ul STARK este în pauză. Vezi [notele de lansare pe GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). RDK 0.9.1 (25 noiembrie 2026) este o versiune de corecții: intrările `qledger-v1` postate printr-un wrapper (authz sau group) sunt citite înapoi; vezi [notele de lansare](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1).
 
 | Registru | Pachet | Versiunea curentă | Link |
 | -------- | ------- | --------------- | ---- |
-| npm | `@qorechain/rdk` (client TypeScript) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
-| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
-| npm | `create-qorechain-rollup` (scaffolder) | 0.9.0 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
-| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.9.0 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
-| crates.io | `qorechain-rdk` (biblioteca `qorechain_rdk`) | 0.9.0 | [crates.io](https://crates.io/crates/qorechain-rdk) |
-| Go module proxy | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.0 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
-| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
+| npm | `@qorechain/rdk` (client TypeScript) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
+| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
+| npm | `create-qorechain-rollup` (scaffolder) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
+| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.9.1 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
+| crates.io | `qorechain-rdk` (biblioteca `qorechain_rdk`) | 0.9.1 | [crates.io](https://crates.io/crates/qorechain-rdk) |
+| Go module proxy | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.1 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
+| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
 
-Maven Central servește 0.7.0, 0.7.1, 0.8.0 și 0.9.0, precum și versiunile anterioare, iar `@latest` al proxy-ului Go poate rămâne în urma unui tag nou, așa că fixați versiunea Go. Sursa este publică la [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), notele de lansare sunt la [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (și [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)), iar documentația proprie a kitului este la [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). Pachetul TypeScript depinde de `@qorechain/sdk` `^0.10.0` (de la 0.7.0; 0.6.x folosea `^0.9.0`; pachetele Python, Go, Rust și Java folosesc de la 0.8.0 QoreChain SDK 0.10.x corespunzător) și `@qorechain/evm` `^0.8.0`, iar pachetul Python de `qorechain-pqc` 0.2.x. Logica modulului `x/rdk` al lanțului nu face parte din kitul public.
+Maven Central servește 0.7.0, 0.7.1, 0.8.0, 0.9.0 și 0.9.1, precum și versiunile anterioare, iar `@latest` al proxy-ului Go poate rămâne în urma unui tag nou, așa că fixați versiunea Go. Sursa este publică la [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), notele de lansare sunt la [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (și [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)), iar documentația proprie a kitului este la [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). Pachetul TypeScript depinde de `@qorechain/sdk` `^0.10.0` (de la 0.7.0; 0.6.x folosea `^0.9.0`; pachetele Python, Go, Rust și Java folosesc de la 0.8.0 QoreChain SDK 0.10.x corespunzător) și `@qorechain/evm` `^0.8.0`, iar pachetul Python de `qorechain-pqc` 0.2.x. Logica modulului `x/rdk` al lanțului nu face parte din kitul public.
 
 ## Limite și probleme cunoscute {#limits}
 
-* **Decontarea ZK nu a fost încercată pe nicio rețea.** Aceasta include profilul `defi`, șablonul `defi-rollup` și orice rollup creat cu decontare `zk`. Mesajele de cheie de verificare sunt activate pe mainnet din lanțul v3.2.7 (12 noiembrie 2026) și pe testnet din 6 noiembrie 2026, dar nu a fost creat niciun rollup ZK, RDK 0.8.0 nu are un builder pentru mesaje, iar un batch ZK fără cheie înregistrată este refuzat. Folosiți deocamdată decontarea `optimistic` (consultați [ZK / STARK și retrageri](/rollups/zk-stark-withdrawals)).
-* **Niciun rollup nu a fost creat pe niciuna dintre rețele.** Căile de creare, batch, contestare, chitanță și retragere sunt acoperite de teste unitare și de vectori comuni, dar nu au fost exersate on-chain.
-* **Semnarea hibridă are nevoie de cheia dvs. post-cuantică.** De la RDK 0.8.0, toți cei cinci clienți semnează hibrid când primesc un keypair post-cuantic, iar comenzile de tranzacție `qorollup` (`create`, `pause`, `resume`, `stop`, `withdraw`) o fac de la 0.7.1; fără cheie, sau pe versiuni anterioare, o tranzacție este doar clasică și ambele rețele o refuză. Nicio tranzacție hibridă de la vreun client nu a fost trimisă printr-un rollup live. Batch-urile ancorate sunt trimise doar de clientul TypeScript.
+* **Decontarea ZK nu este pregătită pentru producție.** Aceasta include profilul `defi`, șablonul `defi-rollup` și orice rollup creat cu decontare `zk`. Batch-uri SNARK au fost finalizate pe testnet, niciun rollup ZK nu există pe mainnet, STARK este refuzat din v3.2.8, iar un batch ZK fără cheie înregistrată este refuzat. RDK 0.9.1 are un builder pentru cheia de verificare (`setVerificationKey`). Decontarea `optimistic` este opțiunea mai exersată (consultați [ZK / STARK și retrageri](/rollups/zk-stark-withdrawals)).
+* **Niciun rollup nu există pe mainnet.** Testnet-ul are rollup-uri; această pagină nu a exersat fiecare cale a clienților pe ele.
+* **Semnarea hibridă are nevoie de cheia dvs. post-cuantică.** De la RDK 0.8.0, toți cei cinci clienți semnează hibrid când primesc un keypair post-cuantic, iar comenzile de tranzacție `qorollup` (`create`, `pause`, `resume`, `stop`, `withdraw`) o fac de la 0.7.1; fără cheie, sau pe versiuni anterioare, o tranzacție este doar clasică și ambele rețele o refuză. Nicio tranzacție de rollup nu a fost trimisă pentru această pagină. Batch-urile ancorate sunt trimise doar de clientul TypeScript.
 * **(a) CLI-ul `qorollup` nu afișa nimic când era instalat din npm în 0.6.1 și anterioare.** Aceasta este **remediată în 0.6.2**: după `npm i -g @qorechain/rdk-cli`, `qorollup ...` funcționează, iar `qorollup --version` afișează 0.6.2.
 * **(b) Helperii Merkle pentru retrageri foloseau implicit SHA-256 în 0.6.2 și anterioare, în timp ce lanțul folosește SHAKE-256.** O dovadă construită cu acele valori implicite nu s-a verificat niciodată pe lanț. **Remediat în 0.7.0:** `withdrawalsTree` construiește arborele exact al lanțului și a fost verificat față de propriul verificator al lanțului (consultați [Leaf and node encoding](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)). Faceți upgrade; codul care se baza pe valorile implicite SHA-256 trebuie acum să transmită explicit `hash`.
-* **(c) `buildDaBlob` făcea hash cu SHA-256 în 0.6.2 și anterioare, în timp ce angajamentul blob-ului din lanț este SHAKE-256.** **Remediat în 0.7.0**, unde angajamentul său este cel al lanțului. Nu a avut niciodată un efect practic, deoarece nicio tranzacție nu publică un blob; lăsați `dataHash` gol la disponibilitatea datelor `native` și `both` (consultați [Data Availability](/rollups/data-availability)).
-* **(d) Circuitul demonstrativ al șablonului `defi` nu poate verifica.** Este un multiplicator `snarkjs`, iar lanțul verifică Groth16 peste BLS12-381 cu rădăcina de stare anterioară, rădăcina de stare și hash-ul de date ca intrări publice, pe care acel circuit nu le expune. Chiar și după ce va fi livrată înregistrarea cheilor, aveți nevoie de propriul circuit.
+* **(c) `buildDaBlob` făcea hash cu SHA-256 în 0.6.2 și anterioare, în timp ce angajamentul blob-ului din lanț este SHAKE-256.** **Remediat în 0.7.0**, unde angajamentul său este cel al lanțului. Pentru ce poate indica `dataHash` din v3.2.8, consultați [Data Availability](/rollups/data-availability).
+* **(d) Circuitul demonstrativ al șablonului `defi` nu poate verifica.** Este un multiplicator `snarkjs`, iar lanțul verifică Groth16 peste BLS12-381 față de intrări publice pe care acel circuit nu le expune, așa că aveți nevoie de propriul circuit.
 * **Orice cont poate rezolva o contestare (v3.2.5 și ulterior, ambele rețele).** Lanțul verifică el însuși dovada de fraudă; înainte de v3.2.5, doar creatorul rollup-ului putea transmite rezoluția (consultați [comportamentul lanțului v3.2.5](#v325) și [Optimistic](#optimistic)).
-* **Nu pot fi folosite pe rețelele live:** disponibilitatea datelor Celestia (neimplementată), [QCAI Rollup Copilot](/rollups/qcai-copilot) (serviciile sale consultative nu sunt pe endpoint-urile publice de mainnet), apelurile cross-VM pe mainnet (precompilarea de la `0x...0901` nu este activă pe mainnet; pe testnet este activă cu o listă de permisiuni, testată cu `eth_call` pe 7 noiembrie 2026), secvențiatorii partajați și based (lanțul admite doar secvențiatorul configurat sau, când nu este setat niciunul, creatorul) și `suggest-profile` (returnează `defi` ca fallback fix).
-* **Note de versiune.** Folosiți 0.9.0 pentru tot (0.7.0 și anterioare nu pot trimite tranzacții `qorollup` acceptate de rețele, iar înainte de 0.8.0 clienții Python, Go, Rust și Java nu pot trimite nicio tranzacție): 0.6.2 și anterioare construiesc dovezi de retragere care nu se verifică niciodată pe lanț, iar 0.6.1 și anterioare nu afișează nimic din `qorollup` când sunt instalate din npm. 0.5.0 și anterioare nu trebuie folosite pentru chitanțe, Watchtower sau calldata cross-VM. Lista completă a ceea ce a schimbat fiecare versiune este în [RDK 0.8.0: modificări și limite](/rollups/deploying-a-rollup#rdk-050-limits).
+* **Nu pot fi folosite pe rețelele live:** disponibilitatea datelor Celestia (neimplementată), [QCAI Rollup Copilot](/rollups/qcai-copilot) (serviciile sale consultative nu sunt pe endpoint-urile publice de mainnet), apelurile cross-VM pe mainnet (precompilarea de la `0x...0901` nu este activă pe mainnet; pe testnet este activă cu o listă de permisiuni, testată cu `eth_call` pe 7 noiembrie 2026), seturile de secvențiatori partajați (lanțul nu are un roster de secvențiatori partajați) și `suggest-profile` (returnează `defi` ca fallback fix).
+* **Note de versiune.** Folosiți 0.9.1 pentru tot (0.7.0 și anterioare nu pot trimite tranzacții `qorollup` acceptate de rețele, iar înainte de 0.8.0 clienții Python, Go, Rust și Java nu pot trimite nicio tranzacție): 0.6.2 și anterioare construiesc dovezi de retragere care nu se verifică niciodată pe lanț, iar 0.6.1 și anterioare nu afișează nimic din `qorollup` când sunt instalate din npm. 0.5.0 și anterioare nu trebuie folosite pentru chitanțe, Watchtower sau calldata cross-VM. Lista completă a ceea ce a schimbat fiecare versiune este în [RDK 0.8.0: modificări și limite](/rollups/deploying-a-rollup#rdk-050-limits).
 
 ---
 
@@ -301,7 +301,7 @@ Dincolo de elementele standard ale oricărui kit de rollup, RDK include trei cap
 
 | Capabilitate | Ce face |
 | ---------- | ------------ |
-| **[Settlement receipts](/rollups/settlement-receipts)** | Împachetează o ancoră de decontare ca o chitanță portabilă care poartă o semnătură post-cuantică (ML-DSA-87 / Dilithium-5). Stadiu incipient: nu există încă nicio ancoră, deci nimic nu a fost verificat față de o ancoră reală; o chitanță este o afirmație care trebuie verificată față de starea lanțului, ceea ce face verificatorul din 0.7.0, câmp cu câmp. |
+| **[Settlement receipts](/rollups/settlement-receipts)** | Împachetează o ancoră de decontare ca o chitanță portabilă care poartă o semnătură post-cuantică (ML-DSA-87 / Dilithium-5). Stadiu incipient: există ancore pe testnet, dar niciuna pe mainnet; o chitanță este o afirmație care trebuie verificată față de starea lanțului, ceea ce face verificatorul din 0.7.0, câmp cu câmp. |
 | **[QCAI Rollup Copilot](/rollups/qcai-copilot)** | Un ajutor consultativ read-only pentru un singur rollup (estimare de comisioane, recomandări, investigații de fraudă). Serviciile consultative pe care le citește nu sunt încă expuse pe endpoint-urile publice. |
 | **[Multi-VM cross-VM calls](/rollups/multi-vm)** | Unelte pentru codificarea unui apel EVM către QoreChain Native prin precompilarea cross-VM (`0x...0901`). Precompilarea nu este activă pe mainnet (un apel nu face nimic acolo) și este activă pe testnet cu o listă de permisiuni (testată cu `eth_call` pe 7 noiembrie 2026); encoderul începând cu 0.6.0 corespunde structurii pe care o decodifică lanțul. |
 | **[Watchtower](/rollups/watchtower)** | Un cadru de auto-contestare pentru rollup-uri optimiste, care semnalează batch-urile noi și termenele ferestrei de contestare și contestă batch-urile invalide pe baza predicatului vostru de validitate. Citește prin REST, pe care îl servesc ambele rețele; de la 0.6.0 judecă fereastra fiecărui batch la fel ca lanțul (versiunile ulterioare păstrează acest comportament). |
@@ -330,19 +330,19 @@ flowchart TD
 Rollup-urile optimiste presupun implicit că batch-urile trimise sunt valide și se bazează pe **dovezi de fraudă** pentru soluționarea disputelor.
 
 * **Sistem de dovezi**: `fraud` (dovezi de fraudă interactive).
-* **Secvențiator**: `dedicated` sau `shared`.
+* **Secvențiator**: rollup-urile optimistic noi (v3.2.8 și ulterior) rulează `qledger-v1` și trebuie să fie `based`; rollup-urile create mai devreme păstrează `dedicated` sau `shared`.
 * **Finalitate**: Întârziată până când o fereastră de contestare configurabilă expiră fără nicio contestare reușită.
 * **Dispute**: Oricine poate contesta un batch trimis, în interiorul ferestrei, depunând o garanție (bond) și o dovadă de fraudă. O contestare îngheață batch-ul; de la v3.2.5 (ambele rețele) o poate rezolva apoi orice cont, în timp ce înainte de v3.2.5 o putea rezolva doar creatorul rollup-ului. Lanțul verifică el însuși dovada: fraudă confirmată respinge batch-ul și îl plătește pe contestatar, o contestare respinsă readuce batch-ul la `submitted`. De la v3.2.5, o fraudă confirmată respinge și fiecare batch nefinalizat ulterior, pe care secvențiatorul îl retrimite de la ultima rădăcină bună, sub aceiași indecși (consultați [comportamentul lanțului v3.2.5](#v325)). Consultați [Deploying a Rollup](/rollups/deploying-a-rollup#challenge-a-batch-optimistic-rollups).
-* **Lungimea ferestrei**: fereastra implicită este de 604.800 de „secunde” pe mainnet (`default_challenge_window` al modulului; implicitul testnet-ului este de 3.600 de secunde, citit la 27 octombrie 2026, iar un rollup își poate seta propria valoare). **Înainte de v3.2.4 (pe mainnet, înainte de înălțimea 3.742.566)** lanțul le convertește în blocuri la un raport fix de 6 secunde per bloc, adică **100.800 de blocuri**, deci timpul real scurs urmează timpul efectiv al blocurilor (aproximativ 3,7 zile la blocurile actuale de ≈3,1 s de pe mainnet); planificați în blocuri, nu în zile. **De la v3.2.4**, un batch trimis de la înălțimea upgrade-ului încolo primește o fereastră măsurată în secunde de timp de bloc (7 zile întregi); batch-urile anterioare păstrează regula numărului de blocuri. Înălțimea upgrade-ului este 8.337.253 pe testnet (din 19 octombrie 2026) și 3.742.566 pe mainnet (23 octombrie 2026).
+* **Lungimea ferestrei**: fereastra implicită este de 604.800 de „secunde” pe mainnet (`default_challenge_window` al modulului; implicitul testnet-ului este de 3.600 de secunde, citit la 27 octombrie 2026, iar un rollup își poate seta propria valoare). **Înainte de v3.2.4 (pe mainnet, înainte de înălțimea 3.742.566)** lanțul le convertește în blocuri la un raport fix de 6 secunde per bloc, adică **100.800 de blocuri**, deci timpul real scurs urmează timpul efectiv al blocurilor (aproximativ 5,6 zile la blocurile actuale de ≈4,8 s de pe mainnet); planificați în blocuri, nu în zile. **De la v3.2.4**, un batch trimis de la înălțimea upgrade-ului încolo primește o fereastră măsurată în secunde de timp de bloc (7 zile întregi); batch-urile anterioare păstrează regula numărului de blocuri. Înălțimea upgrade-ului este 8.337.253 pe testnet (din 19 octombrie 2026) și 3.742.566 pe mainnet (23 octombrie 2026).
 
 #### ZK (Zero-Knowledge) {#zk}
 
 Rollup-urile ZK atașează fiecărui batch o dovadă criptografică de validitate, demonstrând corectitudinea tranziției de stare fără re-execuție.
 
-* **Sistem de dovezi**: `snark` (dovezi succinte) sau `stark` (dovezi transparente, fără trusted setup).
+* **Sistem de dovezi**: `snark` (dovezi succinte). `stark` este definit, dar cheile și batch-urile sale sunt refuzate din v3.2.8.
 * **Secvențiator**: `dedicated` sau `shared`.
 * **Finalitate**: La verificarea unei dovezi valide, fără fereastră de contestare.
-* **Maturitate**: **Decontarea ZK nu a fost încercată pe nicio rețea.** Batch-urile SNARK sunt menite să fie verificate on-chain (Groth16 peste BLS12-381) față de o cheie de verificare stocată împreună cu rollup-ul; mesajele de cheie de verificare sunt activate pe mainnet din lanțul v3.2.7 (12 noiembrie 2026) și pe testnet din 6 noiembrie 2026, fără ca vreun rollup ZK să fi fost încercat. Verificarea STARK este experimentală: este opt-in și verifică un circuit demonstrativ, nu propria tranziție de stare a rollup-ului vostru. Consultați **[ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)**.
+* **Maturitate**: Batch-urile SNARK sunt verificate on-chain (Groth16 peste BLS12-381) față de o cheie de verificare stocată împreună cu rollup-ul (mesaje activate pe mainnet din lanțul v3.2.7). Au fost finalizate pe testnet; niciun rollup ZK nu există pe mainnet. Tratați decontarea ZK ca nefiind pregătită pentru producție. Consultați **[ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)**.
 
 #### Based {#based}
 
@@ -352,7 +352,7 @@ Rollup-urile de tip based deleagă secvențierea tranzacțiilor către proponen�
 * **Secvențiator**: `based` (obligatoriu, impus prin validare on-chain).
 * **Finalitate**: Urmează confirmarea lanțului gazdă.
 * **Compromis**: Cel mai simplu model operațional, întrucât validatorii QoreChain se ocupă de secvențiere, cu prețul renunțării la controlul latenței oferit de un secvențiator dedicat.
-* **Starea de astăzi**: `based` este înregistrat în configurația rollup-ului, dar QoreChain nu admite încă proponenți L1 ca transmițători de batch-uri; transmite creatorul rollup-ului (consultați [Modurile de secvențiere](#sequencer-modes)).
+* **Starea de astăzi**: de la v3.2.8, based sequencing este activ pe ambele rețele: lanțul ordonează postările rollup-ului și fiecare batch le consumă în ordine. Cine poate trimite batch-uri depinde de rollup (consultați [Based sequencing](/rollups/rdk-v328#based-sequencing)); pe un rollup cu decontare `based`, doar secvențiatorul rollup-ului trimite.
 
 #### Sovereign {#sovereign}
 
@@ -370,7 +370,7 @@ Modul de decontare restrânge sistemele de dovezi valide. Aceste perechi sunt im
 | Mod de decontare | `fraud` | `snark` | `stark` | `none` |
 | --------------- | :-----: | :-----: | :-----: | :----: |
 | **optimistic**  | Obligatoriu | - | - | - |
-| **zk**          | - | Acceptat | Acceptat | - |
+| **zk**          | - | Acceptat | Refuzat din v3.2.8 | - |
 | **based**       | - | - | - | Obligatoriu |
 | **sovereign**   | - | - | - | Obligatoriu |
 
@@ -382,10 +382,10 @@ Secvențiatorul determină cine ordonează tranzacțiile în interiorul unui blo
 | ---- | ------------- | ----- |
 | **`dedicated`** | O singură adresă de operator desemnată | Latență minimă; necesită încredere în operator pentru liveness și ordonare corectă |
 | **`shared`** | Un set de secvențiatori partajat | Ordonare distribuită în cadrul setului; supracost de coordonare ușor mai mare |
-| **`based`** | Proponenții L1 QoreChain | Moștenește securitatea validatorilor lanțului gazdă și rezistența la cenzură; obligatoriu pentru decontarea `based` |
+| **`based`** | Ordinea includerii pe QoreChain | Din v3.2.8, lanțul păstrează fiecare postare în inbox-ul rollup-ului, în ordine; obligatoriu pentru decontarea `based` și pentru `qledger-v1` |
 
 :::note Ce este impus astăzi
-On-chain, un batch poate fi transmis doar de adresa de secvențiator configurată a rollup-ului sau, atunci când nu este setată niciuna (cazul tuturor preseturilor), de creatorul acestuia. Modurile `shared` și `based` sunt înregistrate în configurația rollup-ului, dar QoreChain nu admite încă o listă de secvențiatori partajați sau proponenți L1 ca transmițători de batch-uri; aceste moduri descriu designul intenționat.
+Cine poate trimite un batch depinde de rollup. Pe un rollup `qledger-v1`, orice cont care deține un bond de submitter (1,000 QOR) poate trimite; pe un rollup `zk` Groth16 based, orice cont poate; altfel, secvențiatorul configurat sau, când nu este setat niciunul, creatorul. Consultați [Based sequencing](/rollups/rdk-v328#based-sequencing). Lanțul nu admite un roster de secvențiatori partajați, așa că `shared` este înregistrat doar în configurație.
 :::
 
 ### Alegerea unei paradigme
@@ -393,7 +393,7 @@ On-chain, un batch poate fi transmis doar de adresa de secvențiator configurat�
 | Dacă doriți... | Luați în considerare |
 | -------------- | -------- |
 | Cea mai simplă configurație operațională, cu validatorii QoreChain realizând secvențierea | **based** |
-| Finalitate rapidă cu garanții criptografice (încă nu poate fi folosită) | **zk** (`snark` / `stark`) |
+| Finalitate rapidă cu garanții criptografice (nu este pregătită pentru producție) | **zk** (`snark`) |
 | Un model bine înțeles, cu soluționare economică a disputelor | **optimistic** (`fraud`) |
 | Independență totală cu propriul consens, ancorat pentru verificabilitate | **sovereign** |
 

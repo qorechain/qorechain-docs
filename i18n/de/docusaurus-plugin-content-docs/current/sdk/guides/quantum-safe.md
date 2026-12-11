@@ -81,7 +81,8 @@ ein neues Konto seinen ersten Schlüssel bootstrappen kann; seit v3.2.3 gilt die
 nur noch für ein Konto ohne Schlüssel (ein Konto, das bereits einen besitzt, muss eine
 Registrierung oder Migration hybrid signieren, und die Chain lehnt schwache, degenerierte
 oder wiederverwendete Schlüssel ab). Sobald das Netzwerk v3.2.3 angewendet hat, signiert der
-Helfer den optionalen **Besitznachweis (Proof of Possession)** mit dem neuen Schlüssel und
+Helfer den **Besitznachweis (Proof of Possession)** (im Mainnet optional; das
+Testnet lehnt eine erstmalige Registrierung ohne ihn ab) mit dem neuen Schlüssel und
 hängt ihn an (er liest die Chain-ID aus `chainId` oder vom Node und lässt das Feld in einem
 Netzwerk weg, das v3.2.3 nicht angewendet hat, weil ein älterer Node es ablehnt). Er signiert
 über einen CosmJS-Signer, das heißt über ein Konto mit Coin-Type 118 (`deriveNativeAccount`);

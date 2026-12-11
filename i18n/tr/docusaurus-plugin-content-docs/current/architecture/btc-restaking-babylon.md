@@ -10,7 +10,7 @@ sidebar_position: 11
 `x/babylon` modülü, Bitcoin'in proof-of-work sonlandırma garantilerini devralmak için QoreChain'i Babylon Protocol ile entegre etmek üzere tasarlanmıştır. BTC yeniden stake yoluyla, QoreChain — Bitcoin protokolünün kendisinde herhangi bir değişiklik gerektirmeden — Bitcoin'in hash gücüyle desteklenen ikincil bir sonlandırma katmanı kazanacaktır.
 
 :::caution Tasarım aşaması
-Babylon entegrasyonu belirtilmiştir (specified), ancak işlemleri **canlı ağlarda etkin değildir**: modül genesis yapılandırmasında devre dışıdır (`enabled = false`); işlem servisi, sorgu servisi, CLI veya REST rotası yoktur ve hiçbir ağda Babylon'a giden açık bir IBC kanalı bulunmaz. Bu durum mainnet (v3.2.4) ve testnet (v3.2.6) üzerinde değişmemiştir (her ikisinde 23 Ekim 2026'da ve testnet'in IBC durumu için 27 Ekim 2026'da yeniden kontrol edildi: düğüm hiçbir `babylon` sorgusuna yanıt vermiyor, iki ağdaki tek IBC kanalı testnet'in `provider` kimlikli bir zincire giden tek test kanalıdır ve `qor_getBTCStakingPosition` yöntemi sunulmuyor). Aşağıdakilerin tümü amaçlanan tasarımı açıklar; mesaj adları, REST yolları ve CLI komutları bugün kullanılamaz.
+Babylon entegrasyonu belirtilmiştir (specified), ancak işlemleri **canlı ağlarda etkin değildir**: modül genesis yapılandırmasında devre dışıdır (`enabled = false`), hiçbir işlem etkin değildir ve hiçbir ağda Babylon'a giden açık bir IBC kanalı bulunmaz (mainnet'te hiç IBC kanalı yoktur). Salt okunur bir pozisyon sorgusu vardır (`GET /qorechain/babylon/v1/positions/{address}`) ve boş bir liste döndürür; test ağı ayrıca `qor_getBTCStakingPosition` yöntemini sunar (11 Aralık 2026'da kontrol edildi, mainnet v3.2.10, testnet v3.3.0). Aşağıdakilerin tümü amaçlanan tasarımı açıklar; mesaj adları, REST yolları ve CLI komutları bugün kullanılamaz.
 :::
 
 ## Genel Bakış
@@ -95,7 +95,7 @@ Babylon entegrasyonu, QoreChain'in yerel konsensüs sonlandırmasını tamamlaya
 
 | Sonlandırma Katmanı | Kaynak                     | Hız        | Güvenlik                                |
 | -------------- | -------------------------- | ------------ | --------------------------------------- |
-| **Birincil**    | QoreChain Konsensüs Motoru | \~3 saniye  | QOR stake + PQC imzaları tarafından desteklenir    |
+| **Birincil**    | QoreChain Konsensüs Motoru | Mainnet'te yaklaşık 4,8 sn, testnet'te 1,5 sn | QOR stake tarafından desteklenir    |
 | **İkincil**  | Babylon + Bitcoin          | \~60 dakika | Bitcoin'in kümülatif hash gücüyle desteklenir |
 
 İkincil katman özellikle şunlar için değerlidir:
@@ -127,7 +127,7 @@ Modül aşağıdaki zincir üstü olayları yayar:
 
 ## API Uç Noktaları (planlanan)
 
-Bu bölümdeki uç noktaların veya komutların hiçbiri bugün canlı ağlarda sunulmamaktadır ya da kullanılamamaktadır.
+Bu bölümdeki REST yolları ve CLI komutları bugün canlı ağlarda sunulmamaktadır. Tek canlı okuma `GET /qorechain/babylon/v1/positions/{address}` (boş liste) ve ek olarak test ağındaki `qor_getBTCStakingPosition` yöntemidir.
 
 ### REST
 
