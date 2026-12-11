@@ -205,7 +205,9 @@ The chain-wide hybrid enforcement level is governance-configurable. The **curren
 | **Optional** | 1  | No      | PQC extensions are verified if present. Accounts without PQC keys may transact with classical signatures only.    |
 | **Required** | 2  | **Yes** | All cosmos-path transactions must carry both classical and PQC signatures. Transactions without a PQC extension are rejected. |
 
-The network has completed its migration: **Optional** (genesis) → **Required** (the current default since v3.1.71, with `allow_classical_fallback = false`). The three modes remain governance-controlled and can be adjusted by proposal.
+On mainnet the Cosmos (native) lane has been **Required** since genesis (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Accounts register their post-quantum key after genesis, and that first registration is signed with the classical key. The EVM lane got its post-quantum authorisation window with v3.2.0 on 25 September 2026. The three modes remain governance-controlled and can be adjusted by proposal.
+
+**Validator signatures.** Mainnet validators sign blocks with Ed25519 only. On the testnet, an ML-DSA-65 validator signature beside Ed25519 has been mandatory since block 11,572,700 (9 December 2026, 15:56 UTC); the signatures for block H are carried in block H+1 in `pq_last_commit`.
 
 ## Algorithm Agility Framework
 

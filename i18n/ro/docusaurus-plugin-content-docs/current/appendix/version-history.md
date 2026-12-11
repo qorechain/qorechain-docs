@@ -376,7 +376,7 @@ Nodurile complete trebuie să ruleze **v3.1.83+**. Un nod pre-3.1.83 nu poate de
 
 **Focus lansare:** Lansarea mainnet-ului și evenimentul de generare a token-ului.
 
-* **Geneza mainnet-ului** — Mainnet-ul QoreChain (`qorechain-vladi`, ID chain EVM 9801) este live din **7 iunie 2026**, cu evenimentul de generare a token-ului (TGE) la geneză.
+* **Lansarea mainnet-ului.** Mainnet-ul QoreChain (`qorechain-vladi`, ID chain EVM 9801) a fost lansat public prima dată pe **7 iunie 2026**, cu evenimentul de generare a token-ului (TGE) la geneză. Lanțul a fost repornit ulterior: primul bloc al lanțului `qorechain-vladi` actual este din **29 iunie 2026** (17:03 UTC).
 * **Distribuție a taxelor în cinci direcții** — Distribuția taxelor de protocol pe validatori, burn, trezorerie, stakeri și light node-uri (**37 / 30 / 20 / 10 / 3**), adăugând o cotă dedicată pentru light node-uri.
 * **AMM on-chain** — Modul nativ de automated-market-maker (`x/amm`) pentru pool-uri de lichiditate și swap-uri on-chain.
 * **Licențiere pe chain** — Modul de licențiere on-chain (`x/license`) pentru înregistrarea și gestionarea drepturilor de protocol.

@@ -205,7 +205,9 @@ Nivelul de impunere a hibridului la nivel de lanț este configurabil prin guvern
 | **Optional** | 1  | Nu      | Extensiile PQC sunt verificate dacă sunt prezente. Conturile fără chei PQC pot tranzacționa doar cu semnături clasice.    |
 | **Required** | 2  | **Da** | Toate tranzacțiile de pe calea cosmos trebuie să poarte atât semnături clasice, cât și PQC. Tranzacțiile fără o extensie PQC sunt respinse. |
 
-Rețeaua și-a finalizat migrarea: **Optional** (genesis) → **Required** (valoarea implicită curentă de la v3.1.71, cu `allow_classical_fallback = false`). Cele trei moduri rămân controlate prin guvernanță și pot fi ajustate prin propunere.
+Pe mainnet, linia Cosmos (nativă) este în modul **Required** încă de la genesis (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Conturile își înregistrează cheia post-cuantică după genesis, iar prima înregistrare este semnată cu cheia clasică. Linia EVM a primit fereastra de autorizare post-cuantică odată cu v3.2.0, pe 25 septembrie 2026. Cele trei moduri rămân controlate prin guvernanță și pot fi ajustate prin propunere.
+
+**Semnăturile validatorilor.** Validatorii de pe mainnet semnează blocurile numai cu Ed25519. Pe testnet, o semnătură de validator ML-DSA-65 alături de Ed25519 este obligatorie de la blocul 11,572,700 (9 decembrie 2026, 15:56 UTC); semnăturile pentru blocul H sunt purtate în blocul H+1, în `pq_last_commit`.
 
 ## Cadrul de agilitate a algoritmilor
 

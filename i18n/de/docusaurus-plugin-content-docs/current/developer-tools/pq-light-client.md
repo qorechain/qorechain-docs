@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client` ist eine Entwurfsspezifikation und ein Referenz-Verifizierer für mit ML-DSA-87 (FIPS 204) signierte Checkpoints. Im vorgeschlagenen Design signieren Validatoren am Ende jeder Epoche einen kurzen Checkpoint mit einem separaten ML-DSA-87-Checkpoint-Schlüssel, und ein Light Client folgt der Kette der Checkpoints, indem er diese Signaturen prüft und sonst nichts. Es richtet sich an Protokollforscher, an Entwickler von Relayern und Bridges sowie an Teams auf anderen Chains, die das Design prüfen und dagegen testen möchten. Version **0.1.0**, Apache-2.0, gepflegt von der QoreChain Association.
 
-**Die Chain unterstützt diese Checkpoints nicht, und nichts ist geplant.** QoreChain erzeugt die Checkpoints, die dieses Paket verifiziert, weder auf dem Mainnet (`qorechain-vladi`) noch auf dem Testnet (`qorechain-diana`). Keine Chain-Version unterstützt sie, und weder ein Upgrade noch ein Datum ist geplant. Die Konsensschlüssel der Validatoren sind heute ed25519, nicht Post-Quanten. Das Paket kann keinem Live-Netzwerk folgen: Es läuft gegen simulierte Validatorsets und die gemeinsamen Testvektoren. Es macht keine QoreChain-Route, keine Bridge und keinen IBC-Kanal zu einer Post-Quanten-Route.
+**Die Chain unterstützt diese Checkpoints nicht, und nichts ist geplant.** QoreChain erzeugt die Checkpoints, die dieses Paket verifiziert, weder auf dem Mainnet (`qorechain-vladi`) noch auf dem Testnet (`qorechain-diana`). Keine Chain-Version unterstützt sie, und weder ein Upgrade noch ein Datum ist geplant. Die Validatoren im Mainnet signieren ausschließlich mit Ed25519. Im Testnet ist seit Block 11,572,700 zusätzlich eine ML-DSA-65-Validatorsignatur verpflichtend; sie ist nicht die Checkpoint-Signatur, die dieses Paket verifiziert. Das Paket kann keinem Live-Netzwerk folgen: Es läuft gegen simulierte Validatorsets und die gemeinsamen Testvektoren. Es macht keine QoreChain-Route, keine Bridge und keinen IBC-Kanal zu einer Post-Quanten-Route.
 
 ## Innovationen {#innovations}
 
@@ -190,7 +190,7 @@ Fehlercodes, in allen drei Sprachen gleich, und was ein Relayer tun sollte (aus 
 ## Zugang {#how-to-access}
 
 - **Mainnet `qorechain-vladi` und Testnet `qorechain-diana`:** Es werden keine Checkpoints erzeugt, daher können die Verifizierer keinem der beiden Netzwerke folgen. Keine Chain-Version unterstützt sie, und keine ist geplant.
-- Was die Netzwerke heute tun: Die Konsensschlüssel der Validatoren sind ed25519, Vote Extensions sind aus, und IBC verwendet den Standard-Light-Client-Typ 07.
+- Was die Netzwerke heute tun: Die Validatoren im Mainnet signieren nur mit Ed25519; die Validatoren im Testnet signieren mit Ed25519 und ML-DSA-65 (verpflichtend seit Block 11,572,700). Vote Extensions sind aus, und IBC verwendet den Standard-Light-Client-Typ 07, sodass Light Clients auf anderen Chains nur die Ed25519-Signaturen prüfen.
 - **Um das Paket auszuführen**, brauchen Sie nichts außer der Sprachlaufzeit. Kein Konto, keine Schlüssel, keinen Endpunkt, keine Kosten. Die Vektoren verwenden öffentliche Testschlüssel und die Chain-IDs `qorechain-sim` und `qorechain-sim-21`.
 - Nur zur Orientierung (dieses Paket nutzt sie nicht): REST `https://api.qore.host` und `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` und `https://rpc-testnet.qore.host`.
 

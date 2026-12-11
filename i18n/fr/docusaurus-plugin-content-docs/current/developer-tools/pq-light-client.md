@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client` est une spécification en version brouillon et un vérificateur de référence pour des checkpoints signés avec ML-DSA-87 (FIPS 204). Dans la conception proposée, les validateurs signent un court checkpoint à la fin de chaque époque avec une clé de checkpoint ML-DSA-87 distincte, et un client léger suit la chaîne de checkpoints en vérifiant ces signatures et rien d'autre. Il s'adresse aux chercheurs en protocoles, aux développeurs de relayeurs et de ponts, et aux équipes d'autres chaînes qui veulent examiner la conception et la tester. Version **0.1.0**, Apache-2.0, maintenue par la QoreChain Association.
 
-**La chaîne ne prend pas en charge ces checkpoints, et rien n'est programmé.** QoreChain ne produit pas les checkpoints que ce paquet vérifie, ni sur le mainnet (`qorechain-vladi`) ni sur le testnet (`qorechain-diana`). Aucune version de la chaîne ne les prend en charge, et aucune mise à niveau ni date n'est prévue. Les clés de consensus des validateurs sont aujourd'hui en ed25519, pas post-quantiques. Le paquet ne peut pas suivre un réseau en production : il s'exécute sur des ensembles de validateurs simulés et sur les vecteurs de test partagés. Il ne rend post-quantique aucune route, aucun pont ni aucun canal IBC de QoreChain.
+**La chaîne ne prend pas en charge ces checkpoints, et rien n'est programmé.** QoreChain ne produit pas les checkpoints que ce paquet vérifie, ni sur le mainnet (`qorechain-vladi`) ni sur le testnet (`qorechain-diana`). Aucune version de la chaîne ne les prend en charge, et aucune mise à niveau ni date n'est prévue. Les validateurs du mainnet signent uniquement avec Ed25519. Sur le testnet, une signature de validateur ML-DSA-65 à côté d'Ed25519 est obligatoire depuis le bloc 11,572,700 ; ce n'est pas la signature de checkpoint que ce paquet vérifie. Le paquet ne peut pas suivre un réseau en production : il s'exécute sur des ensembles de validateurs simulés et sur les vecteurs de test partagés. Il ne rend post-quantique aucune route, aucun pont ni aucun canal IBC de QoreChain.
 
 ## Innovations {#innovations}
 
@@ -190,7 +190,7 @@ Codes d'erreur, communs aux trois langages, et ce qu'un relayeur doit faire (d'a
 ## Comment y accéder {#how-to-access}
 
 - **Mainnet `qorechain-vladi` et testnet `qorechain-diana` :** aucun checkpoint n'est produit, de sorte que les vérificateurs ne peuvent suivre aucun des deux réseaux. Aucune version de la chaîne ne les prend en charge et aucune n'est programmée.
-- Ce que font les réseaux aujourd'hui : les clés de consensus des validateurs sont en ed25519, les vote extensions sont désactivées, et IBC utilise le type de client léger standard 07.
+- Ce que font les réseaux aujourd'hui : les validateurs du mainnet signent uniquement avec Ed25519 ; ceux du testnet signent avec Ed25519 et ML-DSA-65 (obligatoire depuis le bloc 11,572,700). Les vote extensions sont désactivées et IBC utilise le type de client léger standard 07, de sorte que les clients légers d'autres chaînes ne vérifient que les signatures Ed25519.
 - **Pour exécuter le paquet**, il ne vous faut rien de plus que l'environnement d'exécution du langage. Aucun compte, aucune clé, aucun endpoint, aucun coût. Les vecteurs utilisent des clés de test publiques et les chain ids `qorechain-sim` et `qorechain-sim-21`.
 - À titre de référence uniquement (ce paquet ne les utilise pas) : REST `https://api.qore.host` et `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` et `https://rpc-testnet.qore.host`.
 

@@ -376,7 +376,7 @@ Tam düğümler **v3.1.83+** çalıştırmalıdır. v3.1.83 öncesi bir düğüm
 
 **Sürüm odağı:** Ana ağ lansmanı ve token üretim etkinliği.
 
-* **Ana ağ genesis'i** — QoreChain ana ağı (`qorechain-vladi`, EVM zincir kimliği 9801), genesis'te token üretim etkinliği (TGE) ile birlikte **7 Haziran 2026**'dan beri canlıdır.
+* **Ana ağ lansmanı.** QoreChain ana ağı (`qorechain-vladi`, EVM zincir kimliği 9801) ilk kez **7 Haziran 2026**'da herkese açık olarak başlatıldı; token üretim etkinliği (TGE) genesis'te gerçekleşti. Zincir daha sonra yeniden başlatıldı: mevcut `qorechain-vladi` zincirinin ilk bloğu **29 Haziran 2026** (17:03 UTC) tarihlidir.
 * **Beş yönlü ücret bölünmesi** — Doğrulayıcılar, yakma, hazine, stake sahipleri ve ışık düğümleri arasında protokol ücreti dağıtımı (**37 / 30 / 20 / 10 / 3**); ışık düğümleri için özel bir pay ekliyor.
 * **Zincir üzerinde AMM** — Zincir üzerinde likidite havuzları ve takaslar için yerel otomatik piyasa yapıcı (AMM) modülü (`x/amm`).
 * **Zincir lisanslama** — Protokol yetkilerini kaydetmek ve yönetmek için zincir üzerinde lisans modülü (`x/license`).

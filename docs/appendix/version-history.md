@@ -376,7 +376,7 @@ Full nodes must run **v3.1.83+**. A pre-3.1.83 node cannot decode an eth-native 
 
 **Release focus:** Mainnet launch and token generation event.
 
-* **Mainnet genesis** — QoreChain mainnet (`qorechain-vladi`, EVM chain ID 9801) has been live since **7 June 2026**, with the token generation event (TGE) at genesis.
+* **Mainnet launch.** QoreChain mainnet (`qorechain-vladi`, EVM chain ID 9801) first launched publicly on **7 June 2026**, with the token generation event (TGE) at genesis. The chain was later restarted: the first block of the current `qorechain-vladi` chain is dated **29 June 2026** (17:03 UTC).
 * **Five-way fee split** — Protocol fee distribution across validators, burn, treasury, stakers, and light nodes (**37 / 30 / 20 / 10 / 3**), adding a dedicated light-node share.
 * **On-chain AMM** — Native automated-market-maker module (`x/amm`) for on-chain liquidity pools and swaps.
 * **Chain licensing** — On-chain license module (`x/license`) for registering and managing protocol entitlements.

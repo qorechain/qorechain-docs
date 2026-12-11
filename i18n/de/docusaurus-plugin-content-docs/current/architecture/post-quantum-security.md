@@ -205,7 +205,9 @@ Das chainweite Hybrid-Durchsetzungslevel ist per Governance konfigurierbar. Der 
 | **Optional** | 1  | Nein      | PQC-Erweiterungen werden verifiziert, sofern vorhanden. Konten ohne PQC-Schlüssel dürfen nur mit klassischen Signaturen transagieren.    |
 | **Required** | 2  | **Ja** | Alle Cosmos-Pfad-Transaktionen müssen sowohl klassische als auch PQC-Signaturen tragen. Transaktionen ohne PQC-Erweiterung werden abgelehnt. |
 
-Das Netzwerk hat seine Migration abgeschlossen: **Optional** (Genesis) → **Required** (der aktuelle Standard seit v3.1.71, mit `allow_classical_fallback = false`). Die drei Modi bleiben per Governance gesteuert und können per Proposal angepasst werden.
+Im Mainnet ist die Cosmos-Lane (nativ) seit der Genesis **Required** (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Konten registrieren ihren Post-Quanten-Schlüssel nach der Genesis, und diese erste Registrierung wird mit dem klassischen Schlüssel signiert. Die EVM-Lane erhielt ihr Post-Quanten-Autorisierungsfenster mit v3.2.0 am 25. September 2026. Die drei Modi bleiben per Governance gesteuert und können per Proposal angepasst werden.
+
+**Validator-Signaturen.** Die Validatoren im Mainnet signieren Blöcke ausschließlich mit Ed25519. Im Testnet ist seit Block 11,572,700 (9. Dezember 2026, 15:56 UTC) zusätzlich zu Ed25519 eine ML-DSA-65-Validatorsignatur verpflichtend; die Signaturen für Block H stehen in Block H+1 in `pq_last_commit`.
 
 ## Framework für Algorithmusagilität
 

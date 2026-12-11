@@ -16,7 +16,7 @@ A consolidated reference for the QoreChain networks — chain identifiers, EVM c
 | **Status** | Live | Active testnet |
 | **Cosmos chain ID** | `qorechain-vladi` | `qorechain-diana` |
 | **EVM chain ID (EIP-155)** | **9801** (hex `0x2649`) | **9800** (hex `0x2648`) |
-| **Live since** | 7 June 2026 | 1 July 2026 (continuous since; no reset) |
+| **Live since** | First public launch 7 June 2026. The chain was later restarted: block 1 of the current chain is dated 29 June 2026 | 1 July 2026 (continuous since; no reset) |
 | **Chain version** | v3.2.9 (applied at height 4,420,000, 26 November 2026, governance proposal 18). v3.2.8 was applied at height 4,273,000 on 18 November 2026 (proposal 17), v3.2.7 was applied at height 4,164,600 on 12 November 2026 (proposal 16), v3.2.6 at height 4,020,000 on 4 November 2026 (proposal 15), v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026 | v3.2.10 (applied at height 10,654,800, 24 November 2026, by expedited governance proposal 43; testnet only, one release ahead of mainnet). v3.2.9 was applied at height 10,424,000 on 20 November 2026 (proposal 39), v3.2.8 was applied at height 9,929,500 on 12 November 2026, v3.2.7 at height 9,594,600 on 6 November, v3.2.6 at height 8,970,638 on 27 October, v3.2.5 at 8,890,800 on 26 October and v3.2.4 at 8,337,253 on 19 October |
 | **Block time (measured average)** | about 3.1 s | about 1.3 s |
 | **Release manifest** | [download.qore.host/mainnet/latest.json](https://download.qore.host/mainnet/latest.json) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |

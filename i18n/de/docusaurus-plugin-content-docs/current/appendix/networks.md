@@ -16,7 +16,7 @@ Eine konsolidierte Referenz für die QoreChain-Netzwerke — Chain-Identifikator
 | **Status** | Live | Aktives Testnet |
 | **Cosmos-Chain-ID** | `qorechain-vladi` | `qorechain-diana` |
 | **EVM-Chain-ID (EIP-155)** | **9801** (hex `0x2649`) | **9800** (hex `0x2648`) |
-| **Live seit** | 7. Juni 2026 | 1. Juli 2026 (seitdem durchgehend; kein Reset) |
+| **Live seit** | Erster öffentlicher Start am 7. Juni 2026. Die Chain wurde später neu gestartet: Block 1 der aktuellen Chain ist vom 29. Juni 2026 | 1. Juli 2026 (seitdem durchgehend; kein Reset) |
 | **Chain-Version** | v3.2.9 (angewendet bei Höhe 4.420.000, 26. November 2026, Governance-Vorschlag 18). v3.2.8 wurde bei Höhe 4.273.000 am 18. November 2026 angewendet (Vorschlag 17), v3.2.7 wurde bei Höhe 4.164.600 am 12. November 2026 angewendet (Vorschlag 16), v3.2.6 bei Höhe 4.020.000 am 4. November 2026 angewendet (Vorschlag 15), v3.2.5 bei Höhe 3.906.833 am 29. Oktober 2026, v3.2.4 bei Höhe 3.742.566 am 23. Oktober 2026 und v3.2.3 bei Höhe 3.662.051 am 20. Oktober 2026 angewendet | v3.2.10 (angewendet bei Höhe 10.654.800, 24. November 2026, per beschleunigtem Governance-Vorschlag 43; nur Testnet, ein Release vor dem Mainnet). v3.2.9 wurde bei Höhe 10.424.000 am 20. November 2026 angewendet (Vorschlag 39), v3.2.8 wurde bei Höhe 9.929.500 am 12. November 2026 angewendet, v3.2.7 bei Höhe 9.594.600 am 6. November, v3.2.6 bei Höhe 8.970.638 am 27. Oktober, v3.2.5 bei 8.890.800 am 26. Oktober und v3.2.4 bei 8.337.253 am 19. Oktober |
 | **Blockzeit (gemessener Durchschnitt)** | etwa 3,1 s | etwa 1,3 s |
 | **Release-Manifest** | [download.qore.host/mainnet/latest.json](https://download.qore.host/mainnet/latest.json) | [download.qore.host/testnet/latest.json](https://download.qore.host/testnet/latest.json) |

@@ -205,7 +205,9 @@ Le niveau d'application hybride à l'échelle de la chaîne est configurable par
 | **Optional** | 1  | Non    | Les extensions PQC sont vérifiées si présentes. Les comptes sans clé PQC peuvent transiger avec des signatures classiques uniquement. |
 | **Required** | 2  | **Oui** | Toutes les transactions du chemin cosmos doivent porter à la fois des signatures classiques et PQC. Les transactions sans extension PQC sont rejetées. |
 
-Le réseau a achevé sa migration : **Optional** (genesis) → **Required** (la valeur par défaut actuelle depuis v3.1.71, avec `allow_classical_fallback = false`). Les trois modes restent contrôlés par la gouvernance et peuvent être ajustés par proposition.
+Sur le mainnet, la voie Cosmos (native) est en mode **Required** depuis la genèse (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Les comptes enregistrent leur clé post-quantique après la genèse, et ce premier enregistrement est signé avec la clé classique. La voie EVM a reçu sa fenêtre d'autorisation post-quantique avec la v3.2.0 le 25 septembre 2026. Les trois modes restent contrôlés par la gouvernance et peuvent être ajustés par proposition.
+
+**Signatures des validateurs.** Les validateurs du mainnet signent les blocs uniquement avec Ed25519. Sur le testnet, une signature de validateur ML-DSA-65 à côté d'Ed25519 est obligatoire depuis le bloc 11,572,700 (9 décembre 2026, 15:56 UTC) ; les signatures du bloc H sont portées par le bloc H+1, dans `pq_last_commit`.
 
 ## Cadre d'agilité algorithmique
 

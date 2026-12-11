@@ -205,7 +205,9 @@ Il livello di applicazione ibrida a livello di chain è configurabile dalla gove
 | **Optional** | 1  | No          | Le estensioni PQC vengono verificate se presenti. Gli account senza chiavi PQC possono transare con sole firme classiche.                     |
 | **Required** | 2  | **Sì**      | Tutte le transazioni del percorso cosmos devono recare sia firme classiche che PQC. Le transazioni senza un'estensione PQC vengono rifiutate. |
 
-La rete ha completato la sua migrazione: **Optional** (genesis) → **Required** (il valore predefinito attuale dalla v3.1.71, con `allow_classical_fallback = false`). Le tre modalità rimangono controllate dalla governance e possono essere modificate tramite proposta.
+Sulla mainnet la lane Cosmos (nativa) è **Required** fin dalla genesis (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Gli account registrano la propria chiave post-quantistica dopo la genesis, e quella prima registrazione è firmata con la chiave classica. La lane EVM ha ricevuto la finestra di autorizzazione post-quantistica con la v3.2.0 il 25 settembre 2026. Le tre modalità restano controllate dalla governance e possono essere modificate tramite proposta.
+
+**Firme dei validator.** I validator della mainnet firmano i blocchi solo con Ed25519. Sulla testnet una firma validator ML-DSA-65 accanto a Ed25519 è obbligatoria dal blocco 11,572,700 (9 dicembre 2026, 15:56 UTC); le firme del blocco H sono contenute nel blocco H+1, in `pq_last_commit`.
 
 ## Framework di agilità degli algoritmi
 

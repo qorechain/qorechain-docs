@@ -205,7 +205,9 @@ Zincir genelindeki hibrit uygulama düzeyi yönetişimle yapılandırılabilir. 
 | **Optional** | 1  | Hayır      | PQC uzantıları mevcutsa doğrulanır. PQC anahtarı olmayan hesaplar yalnızca klasik imzalarla işlem yapabilir.     |
 | **Required** | 2  | **Evet**   | Tüm cosmos yolu işlemleri hem klasik hem de PQC imzaları taşımalıdır. PQC uzantısı olmayan işlemler reddedilir.   |
 
-Ağ geçişini tamamladı: **Optional** (genesis) → **Required** (v3.1.71'den bu yana mevcut varsayılan, `allow_classical_fallback = false` ile). Üç mod yönetişim kontrollü kalır ve öneriyle ayarlanabilir.
+Ana ağda Cosmos (yerel) şeridi genesis'ten beri **Required** modundadır (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Hesaplar kuantum sonrası anahtarlarını genesis'ten sonra kaydeder ve bu ilk kayıt klasik anahtarla imzalanır. EVM şeridi, kuantum sonrası yetkilendirme penceresini 25 Eylül 2026'da v3.2.0 ile aldı. Üç mod yönetişim kontrollü kalır ve öneriyle ayarlanabilir.
+
+**Doğrulayıcı imzaları.** Ana ağ doğrulayıcıları blokları yalnızca Ed25519 ile imzalar. Test ağında, 11,572,700 numaralı bloktan (9 Aralık 2026, 15:56 UTC) itibaren Ed25519'un yanında bir ML-DSA-65 doğrulayıcı imzası zorunludur; H bloğunun imzaları H+1 bloğunda, `pq_last_commit` alanında taşınır.
 
 ## Algoritma Çevikliği Çerçevesi
 

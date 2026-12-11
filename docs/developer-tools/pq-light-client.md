@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client` is a draft specification and a reference verifier for ML-DSA-87 (FIPS 204) signed checkpoints. In the proposed design, validators sign a short checkpoint at the end of each epoch with a separate ML-DSA-87 checkpoint key, and a light client follows the chain of checkpoints by verifying those signatures and nothing else. It is for protocol researchers, relayer and bridge developers, and teams on other chains who want to review the design and test against it. Version **0.1.0**, Apache-2.0, maintained by the QoreChain Association.
 
-**The chain does not support these checkpoints, and nothing is scheduled.** QoreChain does not produce the checkpoints this package verifies, on mainnet (`qorechain-vladi`) or on testnet (`qorechain-diana`). No chain version supports them and no upgrade or date is planned. Validator consensus keys are ed25519 today, not post-quantum. The package cannot follow a live network: it runs against simulated validator sets and the shared test vectors. It does not make any QoreChain route, bridge or IBC channel post-quantum.
+**The chain does not support these checkpoints, and nothing is scheduled.** QoreChain does not produce the checkpoints this package verifies, on mainnet (`qorechain-vladi`) or on testnet (`qorechain-diana`). No chain version supports them and no upgrade or date is planned. Mainnet validators sign with Ed25519 only. On the testnet an ML-DSA-65 validator signature beside Ed25519 is mandatory since block 11,572,700; it is not the checkpoint signature this package verifies. The package cannot follow a live network: it runs against simulated validator sets and the shared test vectors. It does not make any QoreChain route, bridge or IBC channel post-quantum.
 
 ## Innovations {#innovations}
 
@@ -190,7 +190,7 @@ Error codes, shared by all three languages, and what a relayer should do (from t
 ## How to access {#how-to-access}
 
 - **Mainnet `qorechain-vladi` and testnet `qorechain-diana`:** no checkpoints are produced, so the verifiers cannot follow either network. No chain version supports them and none is scheduled.
-- What the networks do today: validator consensus keys are ed25519, vote extensions are off, and IBC uses the standard 07 light client type.
+- What the networks do today: mainnet validators sign with Ed25519 only; testnet validators sign with Ed25519 and ML-DSA-65 (mandatory since block 11,572,700). Vote extensions are off, and IBC uses the standard 07 light client type, so light clients on other chains check only the Ed25519 signatures.
 - **To run the package** you need nothing beyond the language runtime. No account, no keys, no endpoint, no cost. The vectors use public test keys and the chain ids `qorechain-sim` and `qorechain-sim-21`.
 - For reference only (this package does not use them): REST `https://api.qore.host` and `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` and `https://rpc-testnet.qore.host`.
 

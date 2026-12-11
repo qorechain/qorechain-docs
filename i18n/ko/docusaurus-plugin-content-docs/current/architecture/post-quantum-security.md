@@ -205,7 +205,9 @@ PQC 서명은 타입 URL `/qorechain.pqc.v1.PQCHybridSignature`를 가진 **TX �
 | **Optional** | 1  | 아니오  | PQC 확장은 존재하면 검증됩니다. PQC 키가 없는 계정은 고전적 서명만으로 트랜잭션을 처리할 수 있습니다.                |
 | **Required** | 2  | **예**  | 모든 cosmos 경로 트랜잭션은 고전적 서명과 PQC 서명을 모두 포함해야 합니다. PQC 확장이 없는 트랜잭션은 거부됩니다.    |
 
-네트워크는 마이그레이션을 완료했습니다: **Optional**(제네시스) → **Required**(v3.1.71 이후 현재 기본값, `allow_classical_fallback = false`). 세 가지 모드는 거버넌스 제어 상태로 유지되며 제안을 통해 조정할 수 있습니다.
+메인넷에서 Cosmos(네이티브) 레인은 제네시스부터 <strong>Required</strong>입니다(`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). 계정은 제네시스 이후에 양자 내성 키를 등록하며, 그 첫 등록은 클래식 키로 서명합니다. EVM 레인의 양자 내성 승인 윈도우는 2026년 9월 25일 v3.2.0에서 도입되었습니다. 세 가지 모드는 거버넌스로 관리되며 제안을 통해 조정할 수 있습니다.
+
+<strong>검증자 서명.</strong> 메인넷 검증자는 Ed25519만으로 블록에 서명합니다. 테스트넷에서는 블록 11,572,700(2026년 12월 9일 15:56 UTC)부터 Ed25519와 함께 ML-DSA-65 검증자 서명이 필수입니다. 블록 H의 서명은 블록 H+1의 `pq_last_commit`에 담깁니다.
 
 ## 알고리즘 민첩성 프레임워크
 
