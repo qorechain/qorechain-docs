@@ -127,7 +127,7 @@ An EIP-7702 authorisation tuple installs code on the account that signed it, and
 
 ### Cosign Flow
 
-To produce a compliant cosmos transaction, the classical secp256k1 signature is computed over the standard sign bytes (which exclude the PQC extension), and a Dilithium-5 signature is computed over the v2 signed bytes (see [Signed bytes (v2)](#sign-bytes-v2) below) and attached as the `PQCHybridSignature` extension. Standard CosmJS / relayer tooling must produce this extension to transact on the cosmos path. Today this is done via:
+To produce a compliant cosmos transaction, a Dilithium-5 signature is first computed over the v2 signed bytes (see [Signed bytes (v2)](#sign-bytes-v2) below, which use the body without the PQC extension) and attached as the `PQCHybridSignature` extension. The classical secp256k1 signature is then computed over the standard sign bytes of the final body, extension included. Standard CosmJS / relayer tooling must produce this extension to transact on the cosmos path. Today this is done via:
 
 * `qorechaind tx pqc gen-key <name>` — generate a Dilithium-5 key.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — attach the Dilithium-5 cosignature to a transaction built with `--generate-only`.

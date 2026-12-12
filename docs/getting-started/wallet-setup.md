@@ -146,7 +146,7 @@ Sending a plain classical transaction on the cosmos path will be rejected. You m
 
 ### How It Works
 
-Wallets attach an ML-DSA-87 PQC signature as a transaction extension alongside the standard secp256k1 (ECDSA) signature. The classical signature is computed over sign bytes that exclude the extension, so it stays valid for classical verification while the PQC signature provides quantum resistance.
+Wallets attach an ML-DSA-87 PQC signature as a transaction extension alongside the standard secp256k1 (ECDSA) signature. The PQC signature covers the transaction without the extension. The classical signature is made afterwards and covers the final transaction body, extension included.
 
 ### Generate a Dilithium-5 Key
 

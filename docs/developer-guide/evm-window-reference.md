@@ -317,7 +317,7 @@ Consent for a delegation is recorded with `qorechaind tx pqc authorize-evm-deleg
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-The testnet answered on 12 November 2026 with `tx_max_gas` **30000000** and `precompile_input_max_bytes` **16384**:
+Before v3.3.0, on 12 November 2026, the testnet answered with `tx_max_gas` **30000000** and `precompile_input_max_bytes` **16384**. Since v3.3.0 (8 December 2026) the testnet answers `tx_max_gas` **16777216**; mainnet stays at 30000000. The answer of 12 November:
 
 | Limit | Value | Meaning |
 | ----- | ----- | ------- |

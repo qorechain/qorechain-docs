@@ -450,11 +450,10 @@ does not depend on a live node. See also
 
 ### Hybrid tx contract (high level)
 
-The transaction is signed classically over the standard sign bytes (which
-**exclude** the PQC extension), and the ML-DSA-87 signature is computed and
-attached as the `PQCHybridSignature` extension. Because the classical sign bytes
-exclude the extension, the classical signature stays valid whether or not a
-verifier understands the PQC part. The lower-level helpers
+The ML-DSA-87 signature is computed first, over the hybrid sign-bytes (body
+**without** the PQC extension), and attached as the `PQCHybridSignature`
+extension. The classical signature is then made over the standard sign bytes of
+the final body, extension **included**. The lower-level helpers
 (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) and the end-to-end
 builders (`buildHybridTx`, `signAndBroadcastHybrid`) are exported for advanced

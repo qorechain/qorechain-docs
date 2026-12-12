@@ -53,7 +53,7 @@ A hybrid signature adds about 4.7 KB to a transaction, which is charged at 10 ga
 
 ## Hybrid signing is required on the Cosmos lane {#hybrid-signing}
 
-`hybrid_signature_mode` is `required` on both networks (`qorechaind query pqc hybrid-mode`). Every Cosmos-lane transaction must carry an ML-DSA-87 (Dilithium-5) signature next to the secp256k1 signature; a plain `tx bank send ... -y` is rejected (codespace `pqc`, code 20). The only exemptions, since mainnet v3.2.3, are:
+`hybrid_signature_mode` is `required` on both networks (`qorechaind query pqc hybrid-mode`). Every Cosmos-lane transaction must carry an ML-DSA-87 (Dilithium-5) signature next to the secp256k1 signature; a plain `tx bank send ... -y` is rejected (codespace `pqc`, code 20; code 8 when the account has no registered key yet). The only exemptions, since mainnet v3.2.3, are:
 
 - the **first** PQC key registration of an account that has no key yet (`register-key-v2`; the legacy `register-key` is refused on the testnet), so a new account can bootstrap;
 - repairing an account record that holds no usable key, with `register-key-v2`;

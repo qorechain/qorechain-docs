@@ -113,7 +113,8 @@ A registration can prove that the registrant holds the new key's secret. The key
 
 | Code | Meaning |
 | --- | --- |
-| 20 | Hybrid signature required: the transaction carries no PQC extension (only a first registration, and an unjail by a key-less account, are exempt) |
+| 8 | The account has no registered key and the transaction carries no PQC extension (only a first registration, and an unjail, are exempt): register the key first |
+| 20 | Hybrid signature required: an account with a registered key sent no PQC extension, or an account without one attached an extension that nothing can verify |
 | 21 | The ML-DSA-87 half did not verify, see [below](#code-21) |
 | 26, 27, 28 | EVM lane: no open window or no key / window exhausted / invalid window bounds, see [EVM Development](/developer-guide/evm-development#evm-window) |
 | 45 | The classical key in a registration is not the signer's own compressed secp256k1 key |
@@ -273,7 +274,9 @@ QoreChain's wallet-compatible **hybrid-extension sign-bytes framing**. It produc
 
 This is the piece wallets and integrators use to produce the **required hybrid signature** on the cosmos transaction path. As of the current chain version, hybrid signatures are **required by default** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): every cosmos-path transaction must carry a Dilithium-5 signature alongside its classical secp256k1 signature. See [Post-Quantum Security](/architecture/post-quantum-security) for the enforcement model.
 
-The classical secp256k1 signature is computed over the standard sign bytes (which **exclude** the PQC extension), and the ML-DSA-87 signature is computed and attached as the `PQCHybridSignature` extension. Because the classical sign bytes exclude the extension, the classical signature stays valid whether or not a verifier understands the PQC part.
+The two signatures do not cover the same bytes, and the order matters. First compute the ML-DSA-87 signature over the hybrid sign-bytes above, which use `B0`, the body **without** the PQC extension. Attach it to the body as the `PQCHybridSignature` extension. Then compute the classical secp256k1 signature over the standard `SignDoc` of that **final** body, extension **included**. A classical signature made before the extension is attached does not verify.
+
+On the testnet, since v3.3.0, a transaction with a hybrid signature is also refused when its body bytes are not the canonical protobuf encoding. Standard protobuf libraries produce that encoding.
 
 There are three ways to produce this hybrid signature:
 
