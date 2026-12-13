@@ -39,7 +39,7 @@ A keyless account that sends without the hybrid signature gets `pqc` code 8. A k
 
 **Gas cap per transaction.** It is 16,777,216 (2^24, as in EIP-7825), down from 30,000,000. A transaction above it is refused, so split large batches. Read the value in force from `GET /qorechain/pqc/v1/evm_limits`.
 
-**Inactive precompiles.** A call to a precompile that is not active returns empty data and counts as success. Do not read an empty answer as a result. Active on mainnet: [PRECOMPILES].
+**Inactive precompiles.** A call to a precompile that is not active returns empty data and counts as success. Do not read an empty answer as a result. On mainnet none of the static precompiles is active at the upgrade. Each one opens only by a later governance proposal.
 
 **Callbacks across VMs.** A contract that wants to be called back calls `executeCrossVMCallWithCallback(uint8 targetVM, string targetContract, bytes payload)` (selector `0xe152b7a0`). Setting bit `0x80` on the old selector does not work: `0x81` and `0x82` are refused. Cross-VM calls are not open to users on mainnet, so this applies to the testnet today.
 
