@@ -118,6 +118,7 @@ const sidebars: SidebarsConfig = {
         "developer-guide/running-a-validator",
         "developer-guide/running-a-node",
         "developer-guide/node-operators-v328",
+        "developer-guide/upgrade-v330",
         "developer-guide/exchange-integration",
       ],
     },
