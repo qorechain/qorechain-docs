@@ -23,7 +23,7 @@ A feature marked closed or off on mainnet is in the node software but cannot be 
 
 ## For everyone who sends transactions {#users}
 
-**Registering a post-quantum key needs a proof of possession.** A first registration without one is refused (`pqc` code 231, no fee), and the old `register-key` command is refused. Accounts that already have a key are not affected.
+**Registering a post-quantum key needs a proof of possession.** A missing proof of possession is refused before it enters a block, so no fee is charged. An invalid proof that reaches a block is refused with `pqc` code 231 and the fee is charged. The old `register-key` command, which cannot carry a proof, is refused. Accounts that already have a key are not affected.
 
 - QoreX: update to the latest version before you register a new account.
 - CLI: `qorechaind tx pqc register-key-v2 dilithium5 <public-key-hex> hybrid --pqc-key <name> --from <key>`
