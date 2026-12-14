@@ -30,7 +30,7 @@ The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain 
 
 ## Supply and Emission Model {#supply-and-emission}
 
-QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,000 QOR** (4,500,000,000 QOR planned; 80,000,000 QOR, 1.78 %, was burned at the Token Generation Event before genesis). After genesis the protocol changes the supply through two mechanisms:
+QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,000 QOR** (4,500,000,000 QOR was the planned allocation; its 80,000,000 QOR Burn Reserve, 1.78 %, was never minted, so it was not burned on chain either). After genesis the protocol changes the supply through two mechanisms:
 
 * **Emission** — the `x/inflation` module mints a fixed amount each epoch, under a **hard cumulative cap of 590,000,000 QOR**. Minted tokens enter the fee collector and pass through the same fee split as transaction fees (see [Fee Distribution](#fee-distribution)).
 * **Burns** — the `x/burn` module permanently removes the burn share of everything in the fee collector.
@@ -70,7 +70,7 @@ The `x/burn` module defines **14 burn sources** on mainnet today. Every burned t
 | 6  | `failed_tx`        | Failed transaction gas     | 10% of gas from failed transactions burned (applied by the chain since v3.2.2) |
 | 7  | `xqore_penalty`    | xQORE early exit penalties | Penalty amounts routed through burn           |
 | 8  | `auto_buyback`     | Automated buyback program  | Protocol-level automated burns                |
-| 9  | `tge`              | Token generation event     | The 80,000,000 QOR TGE burn happened before genesis (genesis supply is 4,420,000,000 QOR); this channel is reserved and records 0 |
+| 9  | `tge`              | Token generation event     | Reserved and records 0. The 80,000,000 QOR Burn Reserve of the 4,500,000,000 QOR plan was never minted: genesis created 4,420,000,000 QOR |
 | 10 | `rollup_create`    | Rollup deployment          | 1% of rollup creation stake burned            |
 | 11 | `milestone`        | Transaction-count milestones | Scheduled burns at fixed cumulative transaction counts (none triggered yet) |
 | 12 | `amm`              | AMM                        | Reserved for AMM protocol fees (none recorded on mainnet) |

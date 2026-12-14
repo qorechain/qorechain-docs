@@ -61,7 +61,7 @@ EVM JSON-RPC arayüzü, **`qorechain-vladi`** ana ağı (EVM zincir kimliği **9
 
 | Yöntem               | Parametreler | Açıklama                                 |
 | -------------------- | ------------ | ---------------------------------------- |
-| `web3_clientVersion` | yok          | İstemci sürüm dizesini döndürür          |
+| `web3_clientVersion` | yok          | İstemci sürüm dizesini döndürür. QoreChain sürüm ikili dosyalarına bir sürüm damgası basılmaz, bu yüzden `Version dev ()` döndürür ve sürümü tanımlamaz; her ağın ne çalıştırdığı için bkz. [Sürüm Geçmişi](/appendix/version-history) |
 | `web3_sha3`          | `data` (hex) | Girdinin Keccak-256 hash'ini döndürür    |
 
 ## txpool_ Yöntemleri
@@ -111,7 +111,8 @@ gas-cap = 25000000
 # EVM execution timeout
 evm-timeout = "5s"
 
-# Transaction fee cap (in QOR)
+# Transaction fee cap (in QOR). Applied only to eth_resend: eth_sendRawTransaction
+# does not check it, so it does not protect a signed raw transaction
 txfee-cap = 1
 
 # Maximum open HTTP connections (zero or missing also means 1000)
@@ -120,6 +121,10 @@ max-open-connections = 1000
 # Maximum open WebSocket connections
 ws-max-connections = 1000
 ```
+
+## Bir EVM işlemi için alınan gaz {#gas-charged}
+
+Bir EVM işlemi `max(gas used, 0.5 x gas limit)` kadar ücretlendirilir: ücret piyasasının `min_gas_multiplier` değeri her iki ağda da **0.5**'tir (`GET /cosmos/evm/feemarket/v1/params` adresinden okuyun; `/cosmos/feemarket/v1/params` rotası mevcut değildir). `eth_estimateGas`, çağrının kullandığı gazı bu taban olmadan döndürür; bu yüzden tahminin çok üzerinde bir gaz limiti, limitin yarısı kadar ücretlendirilir. Gaz limiti olarak tahmini artı küçük bir pay kullanın.
 
 ## Genel uç noktalardaki sınırlar {#public-limits}
 

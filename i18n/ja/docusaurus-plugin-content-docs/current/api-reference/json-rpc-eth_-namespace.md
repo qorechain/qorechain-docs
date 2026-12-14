@@ -61,7 +61,7 @@ EVM JSON-RPCインターフェースは、**`qorechain-vladi`** メインネッ�
 
 | メソッド              | パラメータ    | 説明                                        |
 | ---------------------- | -------------- | ------------------------------------------- |
-| `web3_clientVersion`  | なし           | クライアントのバージョン文字列を返す        |
+| `web3_clientVersion`  | なし           | クライアントのバージョン文字列を返す。QoreChain のリリースバイナリにはバージョンが埋め込まれていないため、`Version dev ()` を返し、リリースを識別しません。各ネットワークで稼働中のリリースは[バージョン履歴](/appendix/version-history)を参照 |
 | `web3_sha3`           | `data`(16進数) | 入力のKeccak-256ハッシュを返す              |
 
 ## txpool_ メソッド
@@ -111,7 +111,8 @@ gas-cap = 25000000
 # EVM execution timeout
 evm-timeout = "5s"
 
-# Transaction fee cap (in QOR)
+# Transaction fee cap (in QOR). Applied only to eth_resend: eth_sendRawTransaction
+# does not check it, so it does not protect a signed raw transaction
 txfee-cap = 1
 
 # Maximum open HTTP connections (zero or missing also means 1000)
@@ -120,6 +121,10 @@ max-open-connections = 1000
 # Maximum open WebSocket connections
 ws-max-connections = 1000
 ```
+
+## EVM トランザクションに課金されるガス {#gas-charged}
+
+EVM トランザクションには `max(gas used, 0.5 x gas limit)` が課金されます。手数料市場の `min_gas_multiplier` は両ネットワークで **0.5** です（`GET /cosmos/evm/feemarket/v1/params` で確認できます。`/cosmos/feemarket/v1/params` というルートは存在しません）。`eth_estimateGas` はこの下限を含まない、呼び出しで使用されるガスを返します。そのため、見積もりを大きく上回るガスリミットを指定すると、リミットの半分が課金されます。ガスリミットには、見積もりに小さなマージンを加えた値を使用してください。
 
 ## 公開エンドポイントの制限 {#public-limits}
 

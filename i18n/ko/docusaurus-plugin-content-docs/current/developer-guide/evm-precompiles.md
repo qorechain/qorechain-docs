@@ -40,9 +40,15 @@ curl -s https://api-testnet.qore.host/cosmos/evm/vm/v1/params | jq .params.activ
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+`pqcKeyStatus`는 네 개의 값(`registered`, `algorithmId`, `pubkey`, `possessionProven`)을 반환하므로 네 값을 모두 디코딩하세요. 등록된 키를 신원으로 신뢰하는 컨트랙트는 `possessionProven`도 요구해야 합니다. 소유 증명은 등록 시 선택 사항이므로, 이것이 없으면 어떤 계정이 다른 사람에게서 복사한 공개 키를 등록할 수 있습니다.
+
+**인자 순서.** 프리컴파일은 `pqcVerify(bytes pubkey, bytes signature, bytes message)`입니다. `@qorechain/sdk`의 SDK 로컬 헬퍼 `pqcVerify(publicKey, message, signature)`는 메시지를 두 번째, 서명을 세 번째 인자로 받습니다. SDK 순서의 인자를 프리컴파일에 전달하지 마세요(반대의 경우도 마찬가지입니다). 그러면 호출은 `false`를 반환합니다. `@qorechain/evm`의 EVM 헬퍼 `pqcVerify(client, { pubkey, signature, message })`는 이름이 지정된 필드를 받아 자체 순서대로 프리컴파일을 호출합니다.
 
 이 주소들로 가치를 보내지 마세요. payable이 아니며, 비활성 프리컴파일 주소로 보낸 가치는 그곳에 남아 복구할 방법이 없습니다.
 

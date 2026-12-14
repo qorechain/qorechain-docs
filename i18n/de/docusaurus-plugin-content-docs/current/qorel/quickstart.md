@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-Öffnen Sie `~/.hermes/config.toml` und ersetzen Sie die Platzhalter für den QoreChain-Node (`YOUR-QORECHAIN-NODE`) durch die RPC-, gRPC- und WebSocket-Adressen eines Testnet-Nodes, den Sie betreiben. QoreChain hat keinen öffentlichen gRPC-Endpunkt, Sie brauchen also einen eigenen Node; siehe [Einen Node betreiben](/developer-guide/running-a-node) und [Verbindung zum Testnet](/getting-started/connecting-to-testnet). Jede Einstellung wird unter [Konfiguration](/qorel/configuration) erklärt.
+Öffnen Sie `~/.hermes/config.toml` und ersetzen Sie die Platzhalter für den QoreChain-Node (`YOUR-QORECHAIN-NODE`) durch die RPC-, gRPC- und WebSocket-Adressen eines Testnet-Nodes, den Sie betreiben. QoreChain hat keinen öffentlichen nativen gRPC-Endpunkt, Sie brauchen also einen eigenen Node; siehe [Einen Node betreiben](/developer-guide/running-a-node) und [Verbindung zum Testnet](/getting-started/connecting-to-testnet). Jede Einstellung wird unter [Konfiguration](/qorel/configuration) erklärt.
 
 Die Beispielkonfiguration hat zwei Chains: `qorechain-diana` mit `signing = 'qorechain-hybrid'` und `provider` mit der standardmäßigen Standard-Signierung. Sie beschränkt das Relaying auf `transfer/channel-0` auf QoreChain und `transfer/channel-600` auf dem Hub-Testnet.
 
@@ -157,7 +157,7 @@ Die Binärdatei und die Beispielkonfiguration stammen aus dem [QORel-Repository]
 ## Grenzen und bekannte Probleme {#limits}
 
 - **Nur Testnet.** Mainnet-IBC ist nicht geöffnet; richten Sie diesen Ablauf nicht auf das Mainnet.
-- **Sie brauchen Ihren eigenen QoreChain-Node.** Es gibt keinen öffentlichen gRPC-Endpunkt.
+- **Sie brauchen Ihren eigenen QoreChain-Node.** Es gibt keinen öffentlichen nativen gRPC-Endpunkt (die REST-Hosts beantworten nur gRPC-web).
 - **Ein neuer Kanal kostet Gebühren auf beiden Chains** und fügt einen Client und eine Verbindung hinzu. Relayen Sie bevorzugt `channel-0`, sofern Sie keinen eigenen brauchen.
 - **Öffentliche Endpunkte der Hub-Seite können ratenbegrenzen.** QORel versucht es weiter, doch für dauerhaftes Relaying verwenden Sie Ihre eigenen Nodes.
 - **Ausstehend bis zum Relayen.** Läuft für den Kanal kein Relayer, bleibt ein Transfer ausstehend, bis einer gestartet wird oder das Paket abläuft.

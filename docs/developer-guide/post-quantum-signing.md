@@ -163,6 +163,8 @@ As of chain version **v3.1.85**, **`MsgRotatePQCKey`** rotates an account's ML-D
 
 The rotation is **dual-signed**: both the old and the new key sign the domain-separated message `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Replay is structurally impossible — once rotated, the old key no longer matches the registered key, so the same message cannot re-apply. Rotation is a **root-key-only** operation (never delegable to an [authenticator](/developer-guide/account-abstraction#authenticators)), and the transaction itself is still hybrid-signed with the *old* key, proving current ownership.
 
+A rotation that fails reports the error codes it shares with algorithm migration: `pqc` code **18** (`PQC key migration failed`) when the old key is not the registered one or the new key equals the current key, and code **17** (`dual signature verification failed`) when either signature does not verify. A successful rotation is counted in the module's key-migration statistics.
+
 One-shot CLI (mnemonic on stdin; recovers the old key, derives or generates the new one, dual-signs, broadcasts):
 
 ```bash

@@ -167,8 +167,8 @@ PRISM, yönetişim aracılığıyla kontrol edilebilen dört moddan birinde çal
 
 | Mod              | ID | Azami Değişiklik | Davranış                                                                                   |
 | ---------------- | -- | ---------------- | ------------------------------------------------------------------------------------------ |
-| **Shadow**       | 0  | %0               | Yalnızca önerileri gözlemle ve kaydet. Hiçbir parametre değiştirilmez. Kodda varsayılandır. 29 numaralı testnet yönetişim önerisinden beri **testnet ajanı Shadow modunda çalışır**; mainnet ajanı yüklü politika olmadan Conservative modundadır (genesis ayarı), bu yüzden hiçbir değişiklik uygulamaz. |
-| **Conservative** | 1  | +/- %10          | Parametre değişikliklerini sıkı sınırlar içinde uygula. İlk canlı dağıtım için uygundur (mainnet'in mevcut modu, yüklü politika olmadan). |
+| **Shadow**       | 0  | %0               | Yalnızca önerileri gözlemle ve kaydet. Hiçbir parametre değiştirilmez. 29 numaralı testnet yönetişim önerisinden beri **testnet ajanı Shadow modunda çalışır**; mainnet ajanı yüklü politika olmadan Conservative modundadır (genesis ayarı), bu yüzden hiçbir değişiklik uygulamaz. |
+| **Conservative** | 1  | +/- %10          | Parametre değişikliklerini sıkı sınırlar içinde uygula. Kodda varsayılandır (`DefaultParams`) ve mainnet'in mevcut modudur, yüklü politika olmadan. |
 | **Autonomous**   | 2  | +/- %25          | Parametre değişikliklerini daha geniş sınırlar içinde uygula. Doğrulanmış politikalara sahip olgun ağlar için. |
 | **Paused**       | 3  | %0               | PRISM tamamen boştadır. Hiçbir gözlem toplanmaz ve hiçbir çıkarım çalışmaz.                 |
 

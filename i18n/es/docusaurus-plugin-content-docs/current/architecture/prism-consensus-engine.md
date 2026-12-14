@@ -167,8 +167,8 @@ PRISM opera en uno de cuatro modos, controlables mediante gobernanza (el mensaje
 
 | Modo             | ID | Cambio Máx. | Comportamiento                                                                             |
 | ---------------- | -- | ---------- | ------------------------------------------------------------------------------------------ |
-| **Shadow**       | 0  | 0%         | Solo observa y registra recomendaciones. No se cambian parámetros. Es el valor por defecto en el código. Desde la propuesta de gobernanza 29 de testnet, el **agente de la testnet funciona en modo Shadow**; el agente de mainnet está en modo Conservative (configuración de génesis) sin ninguna política cargada, por lo que no aplica ningún cambio. |
-| **Conservative** | 1  | +/- 10%    | Aplica cambios de parámetros dentro de límites estrictos. Adecuado para el despliegue inicial en vivo (el modo actual de mainnet, sin ninguna política cargada). |
+| **Shadow**       | 0  | 0%         | Solo observa y registra recomendaciones. No se cambian parámetros. Desde la propuesta de gobernanza 29 de testnet, el **agente de la testnet funciona en modo Shadow**; el agente de mainnet está en modo Conservative (configuración de génesis) sin ninguna política cargada, por lo que no aplica ningún cambio. |
+| **Conservative** | 1  | +/- 10%    | Aplica cambios de parámetros dentro de límites estrictos. Es el valor por defecto en el código (`DefaultParams`) y el modo actual de mainnet, sin ninguna política cargada. |
 | **Autonomous**   | 2  | +/- 25%    | Aplica cambios de parámetros dentro de límites más amplios. Para redes maduras con políticas validadas. |
 | **Paused**       | 3  | 0%         | PRISM está completamente inactivo. No se recopilan observaciones ni se ejecuta inferencia. |
 

@@ -65,7 +65,7 @@ Cosmos 레인에서는 네트워크 설정이 `hybrid_signature_mode = required`
 
 ## 새 계정의 첫 트랜잭션 {#first-tx-pqc}
 
-릴리스 **v3.2.8**부터(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터) 새 계정의 첫 트랜잭션은 반드시 **포스트 퀀텀 키 등록**이어야 합니다. 소유 증명을 담은 `MsgRegisterPQCKeyV2`를 클래식 키만으로 서명해야 합니다. 등록된 키가 없는 계정의 다른 모든 첫 트랜잭션은 거부됩니다. 이는 자금을 받았지만 아직 아무것도 보낸 적 없는 새 계정에 적용되며, 이미 등록된 키가 있는 계정은 영향을 받지 않습니다.
+릴리스 **v3.2.8**부터(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터) 새 계정의 첫 트랜잭션은 반드시 클래식 키만으로 서명한 **포스트 퀀텀 키 등록**이어야 합니다. `MsgRegisterPQCKey` (V1) 또는 `MsgRegisterPQCKeyV2`를 사용합니다. 소유 증명은 선택 사항이며 V2에만 첨부할 수 있습니다. 아래 단계에서는 증명된 키가 `possession_proven`으로 기록되므로 증명을 첨부합니다(컨트랙트가 이를 요구할 수 있습니다. [소유 증명](/architecture/post-quantum-security#proof-of-possession) 참조). 등록된 키가 없는 계정의 다른 모든 첫 트랜잭션은 거부됩니다. 이는 자금을 받았지만 아직 아무것도 보낸 적 없는 새 계정에 적용되며, 이미 등록된 키가 있는 계정은 영향을 받지 않습니다.
 
 **중요한 이유.** Cosmos 레인의 이후 모든 트랜잭션은 하이브리드(secp256k1 + ML-DSA-87)로 서명되며, 체인은 이미 알고 있는 키에 대해서만 ML-DSA-87 부분을 검증할 수 있습니다. 등록은 아직 그 서명을 담을 수 없는 유일한 트랜잭션이므로, 체인이 클래식 서명만으로 받아들이는 유일한 트랜잭션이며 반드시 가장 먼저 와야 합니다. 등록하기 전에 전송, 위임, 컨트랙트 호출을 보내면 트랜잭션이 거부되고 먼저 등록해야 합니다.
 
@@ -206,6 +206,8 @@ curl -s -X POST http://localhost:8545 \
 1. **등록된 포스트 퀀텀 키**(ML-DSA-87)가 있고,
 2. 트랜잭션을 수용할 여유가 남은 **열려 있는 EVM 승인 윈도우**가 있어야 합니다.
 
+**키 유형: 이더리움 키 또는 연결된 키.** EVM 레인에는 키가 `eth_secp256k1` 키(이더리움 키 유형, 코인 유형 60)인 계정이 필요합니다. `qor1…` 계정의 EVM 주소는 그 계정의 20바이트 주소 바이트이며, 그 주소를 위해 서명할 수 있는 것은 `eth_secp256k1` 키뿐이기 때문입니다. 기본값으로 만든 계정(`qorechaind keys add <name>`, 키 유형 `secp256k1`, 코인 유형 118. QoreX의 기본 계정도 마찬가지입니다)은 EVM 트랜잭션을 전혀 보낼 수 없습니다. 잔액이 어떤 이더리움 서명으로도 만들어 낼 수 없는 EVM 주소에 있으므로, 그 계정에 윈도우를 열어도 아무 효과가 없고 EVM 트랜잭션은 `insufficient funds`로 실패합니다. 자금은 안전하며 Cosmos 트랜잭션은 정상적으로 동작합니다. EVM 레인을 사용하려면 `qorechaind keys add <name> --key-type eth_secp256k1 --coin-type 60`으로 계정을 만들거나(QoreX에서는 **Add an Ethereum account (coin 60)**), `secp256k1` 계정을 그대로 두고 연결된 키가 `MsgExecuteEVM`으로 그 계정을 대신해 동작하게 하세요([연결된 키로 지출하기](/developer-guide/account-abstraction#execute-messages) 참조. 추상 계정 모듈은 현재 테스트넷에서만 켜져 있습니다).
+
 EVM 레인의 나머지 부분은 달라지지 않았습니다. MetaMask, ethers.js, Hardhat, Foundry로 계속 서명하며, `eth_estimateGas`를 비롯한 시뮬레이션은 윈도우 없이도 동작합니다. 컨트랙트 배포도 다른 EVM 트랜잭션과 똑같이 취급되므로, 배포 전에 윈도우가 필요합니다.
 
 **왜 윈도우가 필요한가요?** 표준 지갑은 이더리움 트랜잭션에 secp256k1 서명 하나만 하며, 애플리케이션이 두 번째 포스트 퀀텀 서명을 덧붙일 방법을 제공하지 않습니다. 그래서 포스트 퀀텀 승인이 트랜잭션보다 *먼저* 전달됩니다. ML-DSA 서명을 실을 수 있는 일반 Cosmos 레인 트랜잭션으로 한도가 있는 윈도우를 열면, EVM 레인이 그 윈도우에 포함되는 트랜잭션을 받아들입니다. 클래식 키만으로는 윈도우를 열 수 없으므로, 클래식 키가 탈취되더라도 EVM 레인에서는 이미 열린 윈도우가 허용하는 범위 안에서만 행동할 수 있습니다. approval과 비슷하게 동작합니다. 한정된 횟수의 트랜잭션과 한정된 금액의 네이티브 QOR을 한정된 시간 동안 승인한 다음, 평소처럼 거래하면 됩니다. 윈도우는 토큰 금액이나 컨트랙트가 이미 보유한 approval을 제한하지 않습니다.
@@ -273,7 +275,7 @@ qorechaind tx pqc cosign close.json --from mykey --pqc-key mypqc --chain-id qore
 | `no open EVM authorisation window; open one with MsgOpenEVMWindow ...` (모듈 `pqc`, code 26) | 이 계정에 윈도우가 없음 | 2단계 |
 | `... has no registered post-quantum key; the EVM lane requires one` (EVM 레인에서는 code 26, 윈도우를 열려고 하면 code 28) | 등록된 ML-DSA 키가 없음 | 1단계 |
 | `the EVM authorisation window for ... does not admit this transaction (remaining: ...)` (code 27) | 만료되었거나 소진됨. 메시지에 어느 한도인지 표시됨 | 새 윈도우 열기 |
-| `invalid EVM authorisation window` (code 28) | 한도가 허용 범위를 벗어남(`blocks` 1–17,280, `max-txs` 1–1,000, `max-value` > 0) | 인자 수정 |
+| `invalid EVM authorisation window` (code 28) | 한도가 허용 범위를 벗어남(`blocks` 1부터 17,280까지, `max-txs` 1부터 1,000까지, `max-value` > 0). v3.2.9부터 노드는 이러한 트랜잭션을 멤풀에 들어오는 시점에 거부하므로 아무것도 부과되지 않습니다. v3.2.9 이전에는 한도가 실행 시에만 검사되어 트랜잭션이 블록에 포함되고 수수료가 부과되었습니다 | 인자 수정 |
 
 코드에서는 QoreChain SDK와 `@qorechain/wallet-adapter`가 열기/닫기 메시지를 구성하고 윈도우 상태를 읽을 수 있습니다. [SDK 문서](/sdk/overview)를 참고하세요.
 

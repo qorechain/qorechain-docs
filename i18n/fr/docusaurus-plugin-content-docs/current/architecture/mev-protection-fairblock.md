@@ -76,11 +76,11 @@ Sur les deux réseaux en production (mainnet et testnet), le module FairBlock es
 
 ## Priorisation des transactions à 5 voies
 
-QoreChain met en œuvre une architecture de mempool à 5 voies qui catégorise les transactions par type et attribue à chaque voie un niveau de priorité et une allocation d'espace de bloc.
+QoreChain définit une configuration à 5 voies qui catégoriserait les transactions par type et donnerait à chaque voie un niveau de priorité et une allocation d'espace de bloc. Elle n'est **pas active** : le mempool et le gestionnaire de propositions livrés n'appliquent aucune voie et ne réservent d'espace de bloc pour aucune voie, de sorte que les priorités et pourcentages ci-dessous sont la conception prévue, et non la manière dont les blocs sont construits aujourd'hui.
 
 ### Configuration des voies
 
-| Voie        |      Priorité | Espace de bloc | Type de transaction                              |
+| Voie        |      Priorité | Espace de bloc prévu | Type de transaction                              |
 | ----------- | ------------: | -------------: | ------------------------------------------------ |
 | **PQC**     | 100 (la plus haute) |        15 % | Transactions avec signatures hybrides post-quantiques |
 | **MEV**     |            90 |           20 % | Transactions chiffrées tIBE FairBlock            |
@@ -88,7 +88,7 @@ QoreChain met en œuvre une architecture de mempool à 5 voies qui catégorise l
 | **Default** |            50 |           40 % | Transactions standard                            |
 | **Free**    |   10 (la plus basse) |        10 % | Transactions à gas abstrait et sponsorisées      |
 
-### Description des voies
+### Description des voies (conception)
 
 **Voie PQC** (Priorité 100, 15 % de l'espace de bloc)\
 Les transactions signées avec des signatures cryptographiques hybrides post-quantiques reçoivent la priorité la plus élevée. Cela incite à l'adoption de la signature de transactions hybride ML-DSA-87 et garantit que les opérations signées de façon hybride ne sont jamais évincées en période de congestion.

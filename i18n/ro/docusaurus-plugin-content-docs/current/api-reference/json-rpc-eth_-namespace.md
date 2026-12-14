@@ -61,7 +61,7 @@ Interfața JSON-RPC EVM este servită de mainnet-ul **`qorechain-vladi`** (EVM c
 
 | Metodă               | Parametri    | Descriere                                |
 | -------------------- | ------------ | ----------------------------------------- |
-| `web3_clientVersion` | niciunul     | Returnează șirul cu versiunea clientului |
+| `web3_clientVersion` | niciunul     | Returnează șirul cu versiunea clientului. Binarele de release QoreChain nu au o versiune înscrisă, așa că întoarce `Version dev ()` și nu identifică versiunea; vezi [Istoric versiuni](/appendix/version-history) pentru ce rulează fiecare rețea |
 | `web3_sha3`          | `data` (hex) | Returnează hash-ul Keccak-256 al intrării |
 
 ## Metode txpool_
@@ -111,7 +111,8 @@ gas-cap = 25000000
 # EVM execution timeout
 evm-timeout = "5s"
 
-# Transaction fee cap (in QOR)
+# Transaction fee cap (in QOR). Applied only to eth_resend: eth_sendRawTransaction
+# does not check it, so it does not protect a signed raw transaction
 txfee-cap = 1
 
 # Maximum open HTTP connections (zero or missing also means 1000)
@@ -120,6 +121,10 @@ max-open-connections = 1000
 # Maximum open WebSocket connections
 ws-max-connections = 1000
 ```
+
+## Gazul taxat pentru o tranzacție EVM {#gas-charged}
+
+O tranzacție EVM este taxată pentru `max(gas used, 0.5 x gas limit)`: `min_gas_multiplier` al pieței de taxe este **0.5** pe ambele rețele (citește-l la `GET /cosmos/evm/feemarket/v1/params`; ruta `/cosmos/feemarket/v1/params` nu există). `eth_estimateGas` întoarce gazul pe care îl folosește apelul, fără acest prag, așa că o limită de gaz mult peste estimare este taxată pentru jumătate din limită. Folosește ca limită de gaz estimarea plus o mică marjă.
 
 ## Limite pe endpoint-urile publice {#public-limits}
 

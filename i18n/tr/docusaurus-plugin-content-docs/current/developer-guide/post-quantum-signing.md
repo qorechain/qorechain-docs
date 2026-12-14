@@ -160,6 +160,8 @@ Zincir sürümü **v3.1.85** itibarıyla **`MsgRotatePQCKey`**, bir hesabın ML-
 
 Rotasyon **çift imzalıdır**: hem eski hem de yeni anahtar, alan ayrımlı (domain-separated) `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"` mesajını imzalar. Yeniden oynatma (replay) yapısal olarak imkânsızdır — rotasyondan sonra eski anahtar artık kayıtlı anahtarla eşleşmez, bu yüzden aynı mesaj yeniden uygulanamaz. Rotasyon **yalnızca kök anahtarla yapılabilen** bir işlemdir (asla bir [authenticator'a](/developer-guide/account-abstraction#authenticators) devredilemez) ve işlemin kendisi hâlâ *eski* anahtarla hibrit imzalanır; bu da mevcut sahipliği kanıtlar.
 
+Başarısız bir rotasyon, algoritma geçişiyle paylaştığı hata kodlarını bildirir: eski anahtar kayıtlı anahtar değilse veya yeni anahtar mevcut anahtarla aynıysa `pqc` kodu **18** (`PQC key migration failed`), imzalardan biri doğrulanmazsa kod **17** (`dual signature verification failed`). Başarılı bir rotasyon, modülün anahtar geçişi istatistiklerinde sayılır.
+
 Tek adımlı CLI (mnemonic stdin'den; eski anahtarı kurtarır, yenisini türetir veya üretir, çift imzalar, yayınlar):
 
 ```bash

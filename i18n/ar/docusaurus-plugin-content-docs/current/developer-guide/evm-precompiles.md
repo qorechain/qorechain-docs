@@ -40,9 +40,15 @@ curl -s https://api-testnet.qore.host/cosmos/evm/vm/v1/params | jq .params.activ
 ```solidity
 (bool ok, bytes memory ret) = address(0x0000000000000000000000000000000000000a02)
     .staticcall(abi.encodeWithSignature("pqcKeyStatus(address)", account));
-require(ok && ret.length >= 96, "precompile not active");
-(bool registered, uint8 algorithmId, bytes memory pubkey) = abi.decode(ret, (bool, uint8, bytes));
+require(ok && ret.length >= 128, "precompile not active");
+(bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven) =
+    abi.decode(ret, (bool, uint8, bytes, bool));
+require(registered && possessionProven, "key not registered with proof of possession");
 ```
+
+تُرجِع `pqcKeyStatus` أربع قيم (`registered` و`algorithmId` و`pubkey` و`possessionProven`)؛ فكّ ترميزها جميعًا. وعلى العقد الذي يعتمد مفتاحًا مسجَّلًا بوصفه هوية أن يشترط أيضًا `possessionProven`: فإثبات الحيازة اختياري عند التسجيل، ومن دونه يستطيع حساب ما أن يسجّل مفتاحًا عامًا منسوخًا من شخص آخر.
+
+**ترتيب الوسائط.** المعالِج المسبق هو `pqcVerify(bytes pubkey, bytes signature, bytes message)`. أما الدالة المساعدة المحلية في SDK، أي `pqcVerify(publicKey, message, signature)` من `@qorechain/sdk`، فتأخذ الرسالة ثانيًا والتوقيع ثالثًا. لا تمرّر الوسائط بترتيب SDK إلى المعالِج المسبق (ولا العكس): سيُرجِع الاستدعاء `false`. أما دالة EVM المساعدة `pqcVerify(client, { pubkey, signature, message })` من `@qorechain/evm` فتأخذ حقولًا مسمّاة وتستدعي المعالِج المسبق بترتيبه الخاص.
 
 لا ترسل قيمة إلى هذه العناوين. فهي غير payable، وتبقى القيمة المرسلة إلى عنوان معالِج مسبق غير مفعّل هناك دون أي وسيلة لاستردادها.
 

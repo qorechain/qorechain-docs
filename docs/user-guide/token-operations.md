@@ -100,7 +100,7 @@ The table shows the mainnet split. The testnet currently uses different shares: 
 
 ## Burn Channels
 
-QoreChain's burn module defines 14 burn sources. QOR burned through any of them is permanently removed from circulation. On mainnet only the gas-fee, failed-transaction and early staking unlock penalty (`staking_tier_penalty`) sources have recorded burns so far; the others have recorded nothing (checked 11 December 2026). Two sources came with later releases: `staking_tier_penalty` with v3.2.4 and `rollup_slash` with v3.2.8.
+QoreChain's burn module defines 14 burn sources. QOR burned through any of them is permanently removed from circulation. On mainnet only the gas-fee, failed-transaction and early staking unlock penalty (`staking_tier_penalty`) sources have recorded burns so far (588.05 QOR for the staking penalty, read 14 December 2026); the others have recorded nothing (checked 11 December 2026). Two sources came with later releases: `staking_tier_penalty` with v3.2.4 and `rollup_slash` with v3.2.8.
 
 | Channel            | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ QoreChain's burn module defines 14 burn sources. QOR burned through any of them 
 | `failed_tx`        | 10% of the gas of failed transactions; applied by the chain since v3.2.2         |
 | `xqore_penalty`    | xQORE early-exit penalties routed through burn (xQORE is not live)               |
 | `auto_buyback`     | Protocol-level automated burns (inactive)                                        |
-| `tge`              | Reserved; the TGE burn happened before genesis and this channel records nothing  |
+| `tge`              | Reserved and records nothing: the 80,000,000 QOR Burn Reserve was never minted   |
 | `rollup_create`    | 1% of the rollup creation stake is burned                                        |
 | `milestone`        | Scheduled burns at fixed cumulative transaction counts (none triggered yet)      |
 | `amm`              | Reserved for AMM protocol fees (none recorded on mainnet)                        |

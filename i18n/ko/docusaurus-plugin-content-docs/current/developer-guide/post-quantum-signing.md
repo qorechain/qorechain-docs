@@ -160,6 +160,8 @@ qorechaind tx pqc recover-key mykey qor1youraddress... --derivation bridge < mne
 
 로테이션은 **이중 서명(dual-signed)** 방식입니다: 이전 키와 새 키가 모두 도메인 분리된 메시지 `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`에 서명합니다. 재사용(replay)은 구조적으로 불가능합니다 — 일단 로테이션되면 이전 키는 더 이상 등록된 키와 일치하지 않으므로 동일한 메시지를 다시 적용할 수 없습니다. 로테이션은 **루트 키 전용** 작업이며([인증자(authenticator)](/developer-guide/account-abstraction#authenticators)에 절대 위임할 수 없음), 트랜잭션 자체는 여전히 *이전* 키로 하이브리드 서명되어 현재 소유권을 증명합니다.
 
+로테이션이 실패하면 알고리즘 마이그레이션과 공유하는 오류 코드를 보고합니다. 이전 키가 등록된 키가 아니거나 새 키가 현재 키와 같으면 `pqc` 코드 **18**(`PQC key migration failed`), 두 서명 중 하나라도 검증되지 않으면 코드 **17**(`dual signature verification failed`)입니다. 성공한 로테이션은 모듈의 키 마이그레이션 통계에 집계됩니다.
+
 원샷 CLI(니모닉은 stdin으로 입력; 이전 키를 복구하고, 새 키를 파생 또는 생성하고, 이중 서명한 뒤 브로드캐스트합니다):
 
 ```bash

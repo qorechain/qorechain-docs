@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-Open `~/.hermes/config.toml` and replace the placeholders for the QoreChain node (`YOUR-QORECHAIN-NODE`) with the RPC, gRPC and WebSocket addresses of a testnet node you run. QoreChain has no public gRPC endpoint, so you need your own node; see [Running a Node](/developer-guide/running-a-node) and [Connecting to the Testnet](/getting-started/connecting-to-testnet). Every setting is explained on [Configuration](/qorel/configuration).
+Open `~/.hermes/config.toml` and replace the placeholders for the QoreChain node (`YOUR-QORECHAIN-NODE`) with the RPC, gRPC and WebSocket addresses of a testnet node you run. QoreChain has no public native gRPC endpoint, so you need your own node; see [Running a Node](/developer-guide/running-a-node) and [Connecting to the Testnet](/getting-started/connecting-to-testnet). Every setting is explained on [Configuration](/qorel/configuration).
 
 The example config has two chains: `qorechain-diana` with `signing = 'qorechain-hybrid'`, and `provider` with the default standard signing. It limits relaying to `transfer/channel-0` on QoreChain and `transfer/channel-600` on the Hub testnet.
 
@@ -157,7 +157,7 @@ The binary and the example config come from the [QORel repository](https://githu
 ## Limits and known issues {#limits}
 
 - **Testnet only.** Mainnet IBC is not open; do not point this flow at mainnet.
-- **You need your own QoreChain node.** There is no public gRPC endpoint.
+- **You need your own QoreChain node.** There is no public native gRPC endpoint (the REST hosts answer only gRPC-web).
 - **A new channel costs fees on both chains** and adds a client and a connection. Prefer relaying `channel-0` unless you need your own.
 - **Public Hub-side endpoints may rate-limit.** QORel keeps retrying, but for steady relaying use your own nodes.
 - **Pending until relayed.** If no relayer is running for the channel, a transfer stays pending until one is started or the packet times out.

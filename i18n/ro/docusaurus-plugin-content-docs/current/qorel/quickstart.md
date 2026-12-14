@@ -157,7 +157,7 @@ Binarul și configurația exemplu provin din [depozitul QORel](https://github.co
 ## Limite și probleme cunoscute {#limits}
 
 - **Doar testnet.** IBC pe mainnet nu este deschis; nu îndreptați acest flux către mainnet.
-- **Aveți nevoie de propriul nod QoreChain.** Nu există un endpoint gRPC public.
+- **Aveți nevoie de propriul nod QoreChain.** Nu există un endpoint gRPC nativ public (gazdele REST răspund doar la gRPC-web).
 - **Un canal nou costă taxe pe ambele lanțuri** și adaugă un client și o conexiune. Preferați să transmiteți `channel-0`, cu excepția cazului în care aveți nevoie de al dumneavoastră.
 - **Endpoint-urile publice din partea Hub pot limita rata.** QORel continuă să reîncerce, dar pentru un relay constant folosiți propriile noduri.
 - **În așteptare până la transmitere.** Dacă niciun relayer nu rulează pentru canal, un transfer rămâne în așteptare până când pornește unul sau pachetul expiră.

@@ -76,11 +76,11 @@ En ambas redes activas (red principal y red de pruebas), el módulo FairBlock es
 
 ## Priorización de Transacciones de 5 Carriles
 
-QoreChain implementa una arquitectura de mempool de 5 carriles que categoriza las transacciones por tipo y asigna a cada carril un nivel de prioridad y una asignación de espacio de bloque.
+QoreChain define una configuración de 5 carriles que clasificaría las transacciones por tipo y daría a cada carril un nivel de prioridad y una asignación de espacio de bloque. **No está activa**: la mempool y el gestor de propuestas que se distribuyen no aplican carriles ni reservan espacio de bloque para ningún carril, así que las prioridades y los porcentajes de abajo son el diseño previsto, no la forma en que se construyen los bloques hoy.
 
 ### Configuración de Carriles
 
-| Carril      |     Prioridad | Espacio de Bloque | Tipo de Transacción                              |
+| Carril      |     Prioridad | Espacio de Bloque Previsto | Tipo de Transacción                              |
 | ----------- | ------------: | ----------: | ------------------------------------------------ |
 | **PQC**     | 100 (más alta) |         15% | Transacciones con firmas híbridas post-cuánticas |
 | **MEV**     |            90 |         20% | Transacciones cifradas con tIBE de FairBlock     |
@@ -88,7 +88,7 @@ QoreChain implementa una arquitectura de mempool de 5 carriles que categoriza la
 | **Default** |            50 |         40% | Transacciones estándar                           |
 | **Free**    |   10 (más baja) |         10% | Transacciones con gas abstraído y patrocinadas   |
 
-### Descripciones de los Carriles
+### Descripciones de los Carriles (diseño)
 
 **Carril PQC** (Prioridad 100, 15% de espacio de bloque)\
 Las transacciones firmadas con firmas criptográficas híbridas post-cuánticas reciben la prioridad más alta. Esto incentiva la adopción de la firma híbrida de transacciones ML-DSA-87 y garantiza que las operaciones firmadas de forma híbrida nunca queden desplazadas durante la congestión.

@@ -157,7 +157,7 @@ Le binaire et la configuration d'exemple proviennent du [dépôt QORel](https://
 ## Limites et problèmes connus {#limits}
 
 - **Testnet uniquement.** L'IBC du mainnet n'est pas ouvert ; ne dirigez pas ce parcours vers le mainnet.
-- **Il vous faut votre propre nœud QoreChain.** Il n'existe pas de point d'accès gRPC public.
+- **Il vous faut votre propre nœud QoreChain.** Il n'existe pas de point d'accès gRPC natif public (les hôtes REST ne répondent qu'en gRPC-web).
 - **Un nouveau canal coûte des frais sur les deux chaînes** et ajoute un client et une connexion. Privilégiez le relais de `channel-0` sauf si vous avez besoin du vôtre.
 - **Les points d'accès publics côté Hub peuvent limiter le débit.** QORel continue de réessayer, mais pour un relais continu utilisez vos propres nœuds.
 - **En attente jusqu'au relais.** Si aucun relayeur ne tourne pour le canal, un transfert reste en attente jusqu'à ce qu'un relayeur démarre ou que le paquet expire.

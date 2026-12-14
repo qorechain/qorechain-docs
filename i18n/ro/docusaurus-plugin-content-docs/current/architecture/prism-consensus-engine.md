@@ -167,8 +167,8 @@ PRISM operează în unul dintre patru moduri, controlabil prin guvernanță (mes
 
 | Mod             | ID | Modificare max | Comportament                                                                                   |
 | ---------------- | -- | ---------- | ------------------------------------------------------------------------------------------ |
-| **Shadow**       | 0  | 0%         | Doar observă și înregistrează recomandări. Niciun parametru nu este modificat. Implicit în cod. De la propunerea 29 de guvernanță a testnet-ului, **agentul de pe testnet rulează în modul Shadow**; agentul de pe mainnet este în modul Conservative (setare din genesis), fără nicio politică încărcată, deci nu aplică nicio modificare. |
-| **Conservative** | 1  | +/- 10%    | Aplică modificări de parametri în limite stricte. Potrivit pentru implementarea live inițială (modul curent al mainnet-ului, fără nicio politică încărcată). |
+| **Shadow**       | 0  | 0%         | Doar observă și înregistrează recomandări. Niciun parametru nu este modificat. De la propunerea 29 de guvernanță a testnet-ului, **agentul de pe testnet rulează în modul Shadow**; agentul de pe mainnet este în modul Conservative (setare din genesis), fără nicio politică încărcată, deci nu aplică nicio modificare. |
+| **Conservative** | 1  | +/- 10%    | Aplică modificări de parametri în limite stricte. Implicit în cod (`DefaultParams`) și modul curent al mainnet-ului, fără nicio politică încărcată. |
 | **Autonomous**   | 2  | +/- 25%    | Aplică modificări de parametri în limite mai largi. Pentru rețele mature cu politici validate.  |
 | **Paused**       | 3  | 0%         | PRISM este complet inactiv. Nu se colectează observații și nu rulează nicio inferență.             |
 

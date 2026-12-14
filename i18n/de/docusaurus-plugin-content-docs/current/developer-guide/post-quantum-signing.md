@@ -160,6 +160,8 @@ Seit Chain-Version **v3.1.85** rotiert **`MsgRotatePQCKey`** den ML-DSA-87-Schl�
 
 Die Rotation ist **doppelt signiert**: Sowohl der alte als auch der neue Schlüssel signieren die domänenseparierte Nachricht `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Replay ist strukturell unmöglich — nach der Rotation stimmt der alte Schlüssel nicht mehr mit dem registrierten Schlüssel überein, sodass dieselbe Nachricht nicht erneut angewendet werden kann. Die Rotation ist eine Operation, die **nur mit dem Root-Schlüssel** möglich ist (niemals an einen [Authenticator](/developer-guide/account-abstraction#authenticators) delegierbar), und die Transaktion selbst wird weiterhin hybrid mit dem *alten* Schlüssel signiert, was den aktuellen Besitz nachweist.
 
+Eine fehlgeschlagene Rotation meldet die Fehlercodes, die sie mit der Algorithmusmigration teilt: `pqc`-Code **18** (`PQC key migration failed`), wenn der alte Schlüssel nicht der registrierte ist oder der neue Schlüssel dem aktuellen entspricht, und Code **17** (`dual signature verification failed`), wenn eine der beiden Signaturen nicht verifiziert. Eine erfolgreiche Rotation wird in der Schlüsselmigrationsstatistik des Moduls gezählt.
+
 One-Shot-CLI (Mnemonic über stdin; stellt den alten Schlüssel wieder her, leitet den neuen ab oder generiert ihn, signiert doppelt, sendet):
 
 ```bash

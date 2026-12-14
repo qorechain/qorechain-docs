@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-افتح `~/.hermes/config.toml` واستبدل العناصر النائبة لعقدة QoreChain (`YOUR-QORECHAIN-NODE`) بعناوين RPC وgRPC وWebSocket لعقدة شبكة اختبار تشغّلها. ليس لدى QoreChain نقطة gRPC عامة، فتحتاج إلى عقدتك الخاصة؛ راجع [تشغيل عقدة](/developer-guide/running-a-node) و[الاتصال بشبكة الاختبار](/getting-started/connecting-to-testnet). كل إعداد مشروح في [الإعدادات](/qorel/configuration).
+افتح `~/.hermes/config.toml` واستبدل العناصر النائبة لعقدة QoreChain (`YOUR-QORECHAIN-NODE`) بعناوين RPC وgRPC وWebSocket لعقدة شبكة اختبار تشغّلها. ليس لدى QoreChain نقطة gRPC أصلية عامة، فتحتاج إلى عقدتك الخاصة؛ راجع [تشغيل عقدة](/developer-guide/running-a-node) و[الاتصال بشبكة الاختبار](/getting-started/connecting-to-testnet). كل إعداد مشروح في [الإعدادات](/qorel/configuration).
 
 يحتوي ملف الإعدادات النموذجي على سلسلتين: `qorechain-diana` مع `signing = 'qorechain-hybrid'`، و`provider` مع التوقيع القياسي الافتراضي. ويقصر الترحيل على `transfer/channel-0` في QoreChain و`transfer/channel-600` في شبكة اختبار Hub.
 
@@ -157,7 +157,7 @@ curl -s https://api-testnet.qore.host/ibc/apps/transfer/v1/denoms
 ## الحدود والمشكلات المعروفة {#limits}
 
 - **شبكة الاختبار فقط.** IBC على الشبكة الرئيسية غير مفتوح؛ لا توجّه هذا التدفق إلى الشبكة الرئيسية.
-- **تحتاج إلى عقدة QoreChain خاصة بك.** لا توجد نقطة gRPC عامة.
+- **تحتاج إلى عقدة QoreChain خاصة بك.** لا توجد نقطة gRPC أصلية عامة (تجيب مضيفات REST عن gRPC-web فقط).
 - **القناة الجديدة تكلّف رسومًا على السلسلتين** وتضيف عميلًا واتصالًا. فضّل ترحيل `channel-0` ما لم تحتج إلى قناتك الخاصة.
 - **قد تحدّ نقاط النهاية العامة في جانب Hub من المعدل.** يواصل QORel إعادة المحاولة، لكن للترحيل المستمر استخدم عقدك الخاصة.
 - **معلّق إلى أن يُرحَّل.** إن لم يكن هناك مُرحِّل قيد التشغيل للقناة، يبقى التحويل معلّقًا إلى أن يُشغَّل مُرحِّل أو تنتهي مهلة الحزمة.

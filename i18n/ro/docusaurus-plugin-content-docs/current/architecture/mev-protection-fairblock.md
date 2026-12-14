@@ -76,11 +76,11 @@ Pe ambele rețele aflate în funcțiune (mainnet și testnet), modulul FairBlock
 
 ## Prioritizarea tranzacțiilor pe 5 benzi
 
-QoreChain implementează o arhitectură de mempool pe 5 benzi care clasifică tranzacțiile după tip și atribuie fiecărei benzi un nivel de prioritate și o alocare de spațiu în bloc.
+QoreChain definește o configurație pe 5 benzi care ar clasifica tranzacțiile după tip și ar atribui fiecărei benzi un nivel de prioritate și o alocare de spațiu în bloc. Ea **nu este activă**: mempool-ul și handler-ul de propuneri livrate nu aplică nicio bandă și nu rezervă spațiu în bloc pentru nicio bandă, așa că prioritățile și procentele de mai jos sunt designul planificat, nu modul în care sunt construite blocurile astăzi.
 
 ### Configurarea benzilor
 
-| Bandă        |      Prioritate | Spațiu în bloc | Tip de tranzacție                                 |
+| Bandă        |      Prioritate | Spațiu în bloc planificat | Tip de tranzacție                                 |
 | ----------- | ------------: | ----------: | ------------------------------------------------ |
 | **PQC**     | 100 (cea mai mare) |         15% | Tranzacții cu semnături hibride post-cuantice |
 | **MEV**     |            90 |         20% | Tranzacții criptate tIBE FairBlock            |
@@ -88,7 +88,7 @@ QoreChain implementează o arhitectură de mempool pe 5 benzi care clasifică tr
 | **Default** |            50 |         40% | Tranzacții standard                            |
 | **Free**    |   10 (cea mai mică) |         10% | Tranzacții cu abstractizare de gaz și sponsorizate        |
 
-### Descrierea benzilor
+### Descrierea benzilor (design)
 
 **Banda PQC** (Prioritate 100, 15% spațiu în bloc)\
 Tranzacțiile semnate cu semnături criptografice hibride post-cuantice primesc cea mai mare prioritate. Aceasta stimulează adoptarea semnării tranzacțiilor hibride ML-DSA-87 și asigură că operațiunile semnate hibrid nu sunt niciodată marginalizate în timpul congestiei.

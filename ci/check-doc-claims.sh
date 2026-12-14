@@ -57,6 +57,49 @@ for f in docs/developer-guide/post-quantum-signing.md \
   fi
 done
 
+# Statements corrected in the v3.3.0 docs pass: each pattern is the old,
+# wrong wording (English) or a language-neutral token of it.
+scan "repeat a corrected protocol claim" \
+  'implements a 5-lane mempool' \
+  'to register it on first use' \
+  'carrying the proof of possession, signed with the classical key alone' \
+  'only the gas-fee and failed-transaction' \
+  'burned at the Token Generation Event' \
+  'burned at TGE' \
+  'burned at the token generation event' \
+  'TGE burn happened before genesis' \
+  'There is no public gRPC endpoint' \
+  'No parameters are changed. Default in code' \
+  '(bool, uint8, bytes));'
+
+# The hero and footer carry no release number (the version pages do).
+if grep -nE 'Mainnet live</Translate> · v[0-9]|© QoreChain · v[0-9]' src/pages/index.tsx docusaurus.config.ts; then
+  echo "check-doc-claims: the lines above hard-code a release number in the hero or footer" >&2
+  fail=1
+fi
+
+# Every translation must carry the corrected sections (language-neutral tokens).
+need() { # need <relative doc path> <fixed string> <reason>
+  local rel=$1 tok=$2 why=$3 f
+  for f in "docs/$rel" i18n/*/docusaurus-plugin-content-docs/current/"$rel"; do
+    if ! grep -qF -- "$tok" "$f"; then
+      echo "check-doc-claims: $f lacks $why" >&2
+      fail=1
+    fi
+  done
+}
+need appendix/networks.md '{#rpc-history}' 'the public RPC history note'
+need appendix/networks.md '17:03 UTC' 'the current genesis time'
+need getting-started/first-transaction.md '--key-type eth_secp256k1 --coin-type 60' 'the EVM key-type note'
+need getting-started/first-transaction.md '`MsgRegisterPQCKey` (V1)' 'V1 or V2 registration'
+need developer-guide/evm-precompiles.md '(bool, uint8, bytes, bool)' 'the four-value pqcKeyStatus decode'
+need developer-guide/evm-precompiles.md 'pqcVerify(publicKey, message, signature)' 'the pqcVerify argument-order note'
+need user-guide/token-operations.md '588.05' 'the staking_tier_penalty burns'
+need architecture/tokenomics.md '`staking_tier_penalty` |' 'the staking_tier_penalty row'
+need api-reference/rest-grpc-endpoints.md 'application/grpc-web+proto' 'the gRPC-web note'
+need api-reference/json-rpc-eth_-namespace.md '{#gas-charged}' 'the gas floor note'
+need architecture/post-quantum-security.md 'MsgExec' 'the authz signer wording'
+
 if [ "$fail" -ne 0 ]; then
   exit 1
 fi
