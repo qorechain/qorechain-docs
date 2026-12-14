@@ -115,6 +115,7 @@ const sidebars: SidebarsConfig = {
         "developer-guide/evm-precompiles",
         "developer-guide/account-abstraction",
         "developer-guide/post-quantum-signing",
+        "developer-guide/key-registration",
         "developer-guide/running-a-validator",
         "developer-guide/running-a-node",
         "developer-guide/node-operators-v328",

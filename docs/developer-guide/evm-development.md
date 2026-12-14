@@ -345,7 +345,7 @@ From release v3.2.8 (both networks, mainnet since 18 November 2026) `MsgOpenEVMW
 | ICS-20 | `transfer` | native QOR, over the `transfer` port, with no memo, to a pair in `ibc_receivers` |
 | ERC-20 token precompiles | `transfer`, `transferFrom`, `approve` | native QOR; another token only when the window lists that token's address |
 
-The staking (`0x…0800`) and distribution (`0x…0801`) precompiles, like the other standard precompiles in this table, are **not active on the testnet or on mainnet at present**; governance can activate them. A call to an inactive precompile address reaches an address with no code: it succeeds, does nothing and still pays gas. The window fields `staking_validators`, `validators` and `ibc_receivers` apply once a precompile is active. For staking and for claiming rewards, use the native Cosmos messages (QoreX, or the qorechaind staking and distribution commands). When a precompile is active, its amounts are in `uqor` (6 decimals), not in 18-decimal EVM units.
+The staking (`0x…0800`) and distribution (`0x…0801`) precompiles, like the other standard precompiles in this table, are **active on the testnet** since 13 December 2026 (testnet governance proposal 78) and **not active on mainnet**; governance can activate them there. A call to an inactive precompile address reaches an address with no code: it succeeds, does nothing and still pays gas. The window fields `staking_validators`, `validators` and `ibc_receivers` apply once a precompile is active. For staking and for claiming rewards, use the native Cosmos messages (QoreX, or the qorechaind staking and distribution commands). When a precompile is active, its amounts are in `uqor` (6 decimals), not in 18-decimal EVM units.
 
 Everything else is refused through a window: undelegating, voting and other governance actions, changing the withdraw address, creating or editing a validator, funding the community pool. Send those as post-quantum signed Cosmos transactions.
 
@@ -403,6 +403,6 @@ curl -X POST http://localhost:8545 \
 
 ## Next Steps
 
-* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the QoreChain precompile interfaces (four on the testnet's active list, none on mainnet)
+* [EVM Precompiles](/developer-guide/evm-precompiles) — Reference for the QoreChain precompile interfaces (six QoreChain precompiles, four of them on the testnet's active list next to the standard ones; none on mainnet)
 * [Cross-VM Interoperability](/developer-guide/cross-vm-interoperability) — Cross-VM calls and their current availability
 * [Account Abstraction](/developer-guide/account-abstraction) — Linked-wallet authenticators and spending rules (enabled on the testnet, disabled on mainnet)

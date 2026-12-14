@@ -58,7 +58,7 @@ Verified against the live networks on 20 October 2026 (mainnet v3.2.4; the rows 
 | Rollup Development Kit (`x/rdk`), multilayer | Modules **live**; no rollups or layers on mainnet, rollups and layers on the testnet (checked 11 December 2026) |
 | Cross-chain bridge, IBC, Babylon restaking | **Pending** — all 37 chain configs `pending`, no mainnet IBC channel (ten test channels on the testnet), no restaking transactions |
 | FairBlock MEV protection | **Disabled** (`enabled = false`) |
-| EVM precompiles, `qor_` JSON-RPC namespace | Mainnet: **not active / not served** (the active precompile list is empty; on 29 November 2026 the public mainnet EVM endpoint returned method-not-found for all 26 `qor_` methods, with mainnet on v3.2.9). Testnet: the `qor_` namespace is served from v3.2.9 (checked 22 November 2026); four precompiles active (the cross-VM bridge at `0x0901`, PQC Verify, PQC Key Status, PRISM Consensus Params), checked 7 November 2026 |
+| EVM precompiles, `qor_` JSON-RPC namespace | Mainnet: **not active / not served** (the active precompile list is empty; on 29 November 2026 the public mainnet EVM endpoint returned method-not-found for all 26 `qor_` methods, with mainnet on v3.2.9). Testnet: the `qor_` namespace is served from v3.2.9 (checked 22 November 2026); twelve precompiles active (the cross-VM bridge at `0x0901`, PQC Verify, PQC Key Status, PRISM Consensus Params and, since 13 December 2026, the standard staking, distribution, bank, governance and other cosmos/evm precompiles), checked 14 December 2026 |
 
 ## Version History
 

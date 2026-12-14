@@ -29,9 +29,11 @@ A feature marked closed or off on mainnet is in the node software but cannot be 
 - CLI: `qorechaind tx pqc register-key-v2 dilithium5 <public-key-hex> hybrid --pqc-key <name> --from <key>`
 - TypeScript SDK 0.9.0 and later: `ensurePqcRegistered` attaches the proof. With `@qorechain/wallet-adapter` use 0.6.2 or later, and with `@qorechain/chain-bridge` 0.2.3 or later.
 
-A keyless account that sends without the hybrid signature gets `pqc` code 8. A keyed account that does so gets code 20. See [refusal codes](/developer-guide/post-quantum-signing#pqc-codes).
+A keyless account that sends without the hybrid signature gets `pqc` code 8. A keyed account that does so gets code 20. See [refusal codes](/developer-guide/post-quantum-signing#pqc-codes). Every case, step by step: [Registering and Proving Your Post-Quantum Key](/developer-guide/key-registration).
 
 **Signing order.** The ML-DSA-87 signature covers the body without the post-quantum extension. The classical signature covers the final body, extension included. A key is never registered automatically from the extension.
+
+**Rotating a key revokes permissions.** From v3.3.0, rotating your post-quantum key also revokes every authz grant and fee allowance the account gave, and every linked key.
 
 **MetaMask-linked accounts.** A bare digest is refused (code 11): the client has to sign the readable form. Linked accounts are switched off on mainnet today. On the testnet use [SDK VERSIONS] or later.
 

@@ -23,7 +23,7 @@ QoreChain's economic model is centered on the native **QOR** token and has a **f
 | **Bech32 prefix**     | `qor` (accounts: `qor1...`, validators: `qorvaloper...`) |
 
 :::note
-The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), first launched 7 June 2026 (first block of the current chain: 29 June 2026), on release **v3.2.10** since 9 December 2026 (height 4,653,500, governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Signing, addresses, decimals, memos and fees did not change in v3.2.6 or v3.2.7. The **`qorechain-diana`** testnet (EVM chain ID **9800**, release **v3.3.0** since 8 December 2026) has its own emission and supply history (testnet supply is far above mainnet's and its emission is already past the cap), so use the mainnet figures. Amounts that move with every block are marked with the date they were read (23 October 2026).
+The figures on this page describe the **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), first launched 7 June 2026 (first block of the current chain: 29 June 2026), on release **v3.2.10** since 9 December 2026 (height 4,653,500, governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 at height 3,906,833 on 29 October 2026, proposal 14, and v3.2.4 at height 3,742,566 on 23 October 2026). Signing, addresses, decimals, memos and fees did not change in v3.2.6 or v3.2.7. The **`qorechain-diana`** testnet (EVM chain ID **9800**, release **v3.3.0** since 8 December 2026) has its own emission and supply history (testnet supply is far above mainnet's and its emission is already past the cap), so use the mainnet figures. Amounts that move with every block are marked with the date they were read.
 :::
 
 ---
@@ -43,20 +43,20 @@ QoreChain has a **finite, capped supply path**. Genesis supply was **4,420,000,0
 | Emission per epoch | **86,000 QOR** (16,239 QOR until governance proposal 10; the first 86,000 QOR epoch starts at block 3,672,000) |
 | Epoch length | 43,200 blocks (about 57.5 hours at a block time of about 4.8 s, measured 11 December 2026) |
 | Cumulative cap (`max_total_emission`) | **590,000,000 QOR** (114,285,714 QOR until proposal 10) |
-| Minted so far (23 October 2026, epoch 86) | 105,420,896.21 QOR (17.87 % of the cap) |
-| Remaining under the cap | 484,579,103.79 QOR (about 5,635 epochs at 86,000 QOR per epoch; the last one is partial) |
+| Minted so far (14 December 2026, epoch 109) | 107,464,899.21 QOR (18.21 % of the cap) |
+| Remaining under the cap | 482,535,100.79 QOR (about 5,611 epochs at 86,000 QOR per epoch; the last one is partial) |
 
 Once the cap is reached the module stops minting permanently; after that, rewards come from transaction fees alone. The emission figures were set by governance: proposal #4 (26 August 2026) replaced the original decaying schedule with a fixed amount under a hard cap, and proposal #10 (passed 19 October 2026 with all bonded stake voting in favour) changed that amount from 16,239 QOR to 86,000 QOR per epoch and raised the cap from 114,285,714 QOR to 590,000,000 QOR. The epoch length did not change. The schedule values (17.5 %, 11 %, 7 %, 7 %, 2 % for years 1–5) remain stored in the module parameters but are not used in `fixed` mode.
 
 The minted total, the remaining amount and the next epoch height are live at `GET /qorechain/inflation/v1/epoch_info` (its `current_inflation_rate` field reports the legacy year-based rate, which `fixed` mode does not use).
 
-QoreChain does not expose a live staking-return figure; treat any quoted percentage as unverified. Current figures can be read from chain state: the supply is at `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4,493,785,581.46 QOR on 23 October 2026) and the burn totals at `GET /qorechain/burn/v1/stats`.
+QoreChain does not expose a live staking-return figure; treat any quoted percentage as unverified. Current figures can be read from chain state: the supply is at `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4,495,125,137.09 QOR on 14 December 2026) and the burn totals at `GET /qorechain/burn/v1/stats`.
 
 ---
 
 ## x/burn — Multi-Channel Burn Engine
 
-The `x/burn` module defines **14 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet only `gas_fee`, `failed_tx` (since v3.2.2) and `staking_tier_penalty` have recorded burns (read 11 December 2026: about 32,193,998 QOR, 0.57 QOR and 588.05 QOR); the others have recorded none. `staking_tier_penalty` records the penalty burned when a time-locked delegation is unlocked early (since v3.2.4; see [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` was added in v3.2.8 and has recorded burns on the testnet only.
+The `x/burn` module defines **14 burn sources** on mainnet today. Every burned token is permanently removed from supply. On mainnet only `gas_fee`, `failed_tx` (since v3.2.2) and `staking_tier_penalty` have recorded burns (read 14 December 2026: about 32,219,823 QOR, 0.60 QOR and 588.05 QOR); the others have recorded none. `staking_tier_penalty` records the penalty burned when a time-locked delegation is unlocked early (since v3.2.4; see [Staking and Delegation](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` was added in v3.2.8 and has recorded burns on the testnet only.
 
 ### Burn Channels
 
@@ -106,7 +106,7 @@ The shares are:
 The shares are enforced on-chain and must always sum to exactly 100%.
 
 :::note What actually flows through the split
-The split applies to everything in the fee collector, which holds both transaction fees and the epoch emission minted by `x/inflation`. In practice almost all of it today is emission: of 105,420,896 QOR minted, 31,626,315 QOR (30.0 %) has been burned through the gas-fee channel. Until the v3.2.0 upgrade (25 September 2026, height 2,981,742) the 10 % staker share was moved into the distribution module's balance without backing any claim, so stakers and validators together received 37 %, not 47 %; from that height the staker share is paid as a normal staking reward. The amount that had already stranded was recorded on chain and has since been released by governance votes — see [Stranded Staker Share and Light-Node Reserve](#stranded-and-reserve).
+The split applies to everything in the fee collector, which holds both transaction fees and the epoch emission minted by `x/inflation`. In practice almost all of it today is emission: of 107,464,899 QOR minted, 32,219,823 QOR (30.0 %) has been burned through the gas-fee channel (14 December 2026). Until the v3.2.0 upgrade (25 September 2026, height 2,981,742) the 10 % staker share was moved into the distribution module's balance without backing any claim, so stakers and validators together received 37 %, not 47 %; from that height the staker share is paid as a normal staking reward. The amount that had already stranded was recorded on chain and has since been released by governance votes — see [Stranded Staker Share and Light-Node Reserve](#stranded-and-reserve).
 :::
 
 ### Burn Parameters
@@ -124,7 +124,7 @@ The split applies to everything in the fee collector, which holds both transacti
 | `light_node_share`     | 0.03                       | Share to light nodes                     |
 | `enabled`              | true                       | Module activation flag                   |
 
-These are the mainnet values. The testnet currently uses different shares; read `/qorechain/burn/v1/params`.
+These are the mainnet values. The testnet currently uses different shares; see [Differences between testnet and mainnet](/appendix/chain-parameters#testnet-differences) or read `/qorechain/burn/v1/params`.
 
 Each burn event is recorded on-chain with its source, amount, block height, and associated transaction hash. Aggregate statistics are queryable per channel and in total.
 
@@ -222,7 +222,7 @@ The `qorechain-diana` testnet is tuned for testing and differs from mainnet (rea
 
 ## Burn Versus Emission
 
-Emission is capped (590,000,000 QOR in total) and the burn share applies to everything that enters the fee collector, emission included. To date (23 October 2026) 31,626,315 QOR has been burned against 105,420,896 QOR minted, so the supply (4,493,785,581 QOR) is currently above its genesis level. After the cap is reached the supply can only fall, by the amount burned.
+Emission is capped (590,000,000 QOR in total) and the burn share applies to everything that enters the fee collector, emission included. To date (14 December 2026) 32,220,412 QOR has been burned through `x/burn` against 107,464,899 QOR minted, so the supply (4,495,125,137 QOR) is currently above its genesis level. After the cap is reached the supply can only fall, by the amount burned.
 
 ---
 

@@ -68,6 +68,8 @@ Key facts:
 
 ## Registering your key {#pqc-key-registration}
 
+For a step-by-step guide covering every starting point (new account, existing key, vesting account, a key that no longer matches), see [Registering and Proving Your Post-Quantum Key](/developer-guide/key-registration).
+
 Every account registers its ML-DSA-87 public key **once, explicitly**. There is no automatic registration: a public key embedded in a later hybrid transaction (for example the SDK's `includePqcPublicKey` option) is carried in the extension but does **not** register it. A **first** registration is the one Cosmos-lane transaction that may be signed classically, so a brand-new account can bootstrap its first key; an account that already has a key must hybrid-sign every later key message. Do it with the release `qorechaind` (a binary built from the public source cannot sign; see [Building from Source](/developer-guide/building-from-source)), with QoreX, or with the SDK's `ensurePqcRegistered`:
 
 ```bash
