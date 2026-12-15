@@ -100,7 +100,7 @@ Le tableau montre la répartition du mainnet. Le testnet utilise actuellement de
 
 ## Canaux de destruction
 
-Le module de destruction de QoreChain définit 14 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. Sur le mainnet, seules les sources des frais de gas, des transactions échouées et des pénalités de déverrouillage anticipé du staking (`staking_tier_penalty`) ont enregistré des destructions jusqu'à présent (588.05 QOR pour la pénalité de staking, lu le 14 décembre 2026) ; les autres n'ont rien enregistré (vérifié le 11 décembre 2026). Deux sources sont arrivées avec des versions ultérieures : `staking_tier_penalty` avec la v3.2.4 et `rollup_slash` avec la v3.2.8.
+Le module de destruction de QoreChain définit 14 sources de destruction. Les QOR détruits via l'une d'elles sont retirés définitivement de la circulation. Sur le mainnet, seules les sources des frais de gas, des transactions échouées et des pénalités de déverrouillage anticipé du staking (`staking_tier_penalty`) ont enregistré des destructions jusqu'à présent (588,05 QOR pour la pénalité de staking, lu le 14 décembre 2026) ; les autres n'ont rien enregistré (vérifié le 11 décembre 2026). Deux sources sont arrivées avec des versions ultérieures : `staking_tier_penalty` avec la v3.2.4 et `rollup_slash` avec la v3.2.8.
 
 | Canal              | Description                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |

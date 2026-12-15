@@ -100,7 +100,7 @@ La tabella mostra la ripartizione della mainnet. La testnet usa attualmente quot
 
 ## Canali di Burn
 
-Il modulo di burn di QoreChain definisce 14 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Sulla mainnet finora solo le sorgenti delle gas fee, delle transazioni fallite e della penalità per lo sblocco anticipato dello staking (`staking_tier_penalty`) hanno registrato burn (588.05 QOR per la penalità di staking, letto il 14 dicembre 2026); le altre non hanno registrato nulla (verificato l'11 dicembre 2026). Due sorgenti sono arrivate con release successive: `staking_tier_penalty` con la v3.2.4 e `rollup_slash` con la v3.2.8.
+Il modulo di burn di QoreChain definisce 14 sorgenti di burn. I QOR bruciati attraverso una qualsiasi di esse vengono rimossi permanentemente dalla circolazione. Sulla mainnet finora solo le sorgenti delle gas fee, delle transazioni fallite e della penalità per lo sblocco anticipato dello staking (`staking_tier_penalty`) hanno registrato burn (588,05 QOR per la penalità di staking, letto il 14 dicembre 2026); le altre non hanno registrato nulla (verificato l'11 dicembre 2026). Due sorgenti sono arrivate con release successive: `staking_tier_penalty` con la v3.2.4 e `rollup_slash` con la v3.2.8.
 
 | Canale                | Descrizione                                                         |
 | --------------------- | -------------------------------------------------------------------- |

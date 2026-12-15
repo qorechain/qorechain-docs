@@ -100,7 +100,7 @@ Tabelul arată împărțirea de pe mainnet. Testnet-ul folosește în prezent al
 
 ## Canale de ardere
 
-Modulul de ardere al QoreChain definește 14 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. Pe mainnet, până acum doar sursele comisioanelor de gaz, ale tranzacțiilor eșuate și ale penalizării pentru deblocarea timpurie a staking-ului (`staking_tier_penalty`) au înregistrat arderi până acum (588.05 QOR pentru penalizarea de staking, citit la 14 decembrie 2026); celelalte nu au înregistrat nimic (verificat la 11 decembrie 2026). Două surse au venit cu versiuni ulterioare: `staking_tier_penalty` cu v3.2.4 și `rollup_slash` cu v3.2.8.
+Modulul de ardere al QoreChain definește 14 surse de ardere. QOR ars prin oricare dintre ele este eliminat permanent din circulație. Pe mainnet, până acum doar sursele comisioanelor de gaz, ale tranzacțiilor eșuate și ale penalizării pentru deblocarea timpurie a staking-ului (`staking_tier_penalty`) au înregistrat arderi până acum (588,05 QOR pentru penalizarea de staking, citit la 14 decembrie 2026); celelalte nu au înregistrat nimic (verificat la 11 decembrie 2026). Două surse au venit cu versiuni ulterioare: `staking_tier_penalty` cu v3.2.4 și `rollup_slash` cu v3.2.8.
 
 | Canal              | Descriere                                                                        |
 | ------------------ | -------------------------------------------------------------------------------- |

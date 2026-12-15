@@ -82,7 +82,11 @@ fi
 need() { # need <relative doc path> <fixed string> <reason>
   local rel=$1 tok=$2 why=$3 f
   for f in "docs/$rel" i18n/*/docusaurus-plugin-content-docs/current/"$rel"; do
-    if ! grep -qF -- "$tok" "$f"; then
+    # A number such as 588.05 may be written with the decimal comma in a
+    # translation (588,05): the same value, so the same check.
+    local alt=$tok
+    if [[ $f == i18n/* && $tok =~ ^[0-9]+\.[0-9]+$ ]]; then alt=${tok/./,}; fi
+    if ! grep -qF -e "$tok" -e "$alt" -- "$f"; then
       echo "check-doc-claims: $f lacks $why" >&2
       fail=1
     fi

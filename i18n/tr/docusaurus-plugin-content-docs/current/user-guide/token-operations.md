@@ -100,7 +100,7 @@ Tablo mainnet bölüşümünü gösterir. Testnet şu anda farklı paylar kullan
 
 ## Yakma Kanalları
 
-QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti, başarısız işlem ve erken stake kilidi açma cezası (`staking_tier_penalty`) kaynaklarında yakma kaydedilmiştir (stake cezası için 588.05 QOR, 14 Aralık 2026'da okundu); diğerleri hiçbir şey kaydetmemiştir (11 Aralık 2026'da kontrol edildi). İki kaynak sonraki sürümlerle geldi: v3.2.4 ile `staking_tier_penalty` ve v3.2.8 ile `rollup_slash`.
+QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti, başarısız işlem ve erken stake kilidi açma cezası (`staking_tier_penalty`) kaynaklarında yakma kaydedilmiştir (stake cezası için 588,05 QOR, 14 Aralık 2026'da okundu); diğerleri hiçbir şey kaydetmemiştir (11 Aralık 2026'da kontrol edildi). İki kaynak sonraki sürümlerle geldi: v3.2.4 ile `staking_tier_penalty` ve v3.2.8 ile `rollup_slash`.
 
 | Kanal              | Açıklama                                                                         |
 | ------------------ | -------------------------------------------------------------------------------- |

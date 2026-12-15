@@ -100,7 +100,7 @@ Die Tabelle zeigt die Aufteilung im Mainnet. Das Testnet verwendet derzeit ander
 
 ## Burn-Kanäle
 
-Das Burn-Modul von QoreChain definiert 14 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Im Mainnet haben bisher nur die Quellen Gasgebühren, fehlgeschlagene Transaktionen und Strafen für vorzeitiges Staking-Entsperren (`staking_tier_penalty`) Burns verzeichnet (588.05 QOR für die Staking-Strafe, gelesen am 14. Dezember 2026); die anderen haben nichts verzeichnet (geprüft am 11. Dezember 2026). Zwei Quellen kamen mit späteren Releases hinzu: `staking_tier_penalty` mit v3.2.4 und `rollup_slash` mit v3.2.8.
+Das Burn-Modul von QoreChain definiert 14 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Im Mainnet haben bisher nur die Quellen Gasgebühren, fehlgeschlagene Transaktionen und Strafen für vorzeitiges Staking-Entsperren (`staking_tier_penalty`) Burns verzeichnet (588,05 QOR für die Staking-Strafe, gelesen am 14. Dezember 2026); die anderen haben nichts verzeichnet (geprüft am 11. Dezember 2026). Zwei Quellen kamen mit späteren Releases hinzu: `staking_tier_penalty` mit v3.2.4 und `rollup_slash` mit v3.2.8.
 
 | Kanal               | Beschreibung                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |

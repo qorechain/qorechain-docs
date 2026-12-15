@@ -100,7 +100,7 @@ La tabla muestra el reparto de la mainnet. La testnet usa actualmente otras cuot
 
 ## Canales de Quema
 
-El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo las fuentes de comisiones de gas, transacciones fallidas y penalizaciones por desbloqueo anticipado de staking (`staking_tier_penalty`) han registrado quemas (588.05 QOR por la penalización de staking, leído el 14 de diciembre de 2026); las demás no han registrado nada (comprobado el 11 de diciembre de 2026). Dos fuentes llegaron con versiones posteriores: `staking_tier_penalty` con v3.2.4 y `rollup_slash` con v3.2.8.
+El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo las fuentes de comisiones de gas, transacciones fallidas y penalizaciones por desbloqueo anticipado de staking (`staking_tier_penalty`) han registrado quemas (588,05 QOR por la penalización de staking, leído el 14 de diciembre de 2026); las demás no han registrado nada (comprobado el 11 de diciembre de 2026). Dos fuentes llegaron con versiones posteriores: `staking_tier_penalty` con v3.2.4 y `rollup_slash` con v3.2.8.
 
 | Canal              | Descripción                                                         |
 | -------------------- | ------------------------------------------------------------------- |
