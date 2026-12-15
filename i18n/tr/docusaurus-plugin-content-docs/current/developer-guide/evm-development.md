@@ -394,10 +394,34 @@ curl -X POST http://localhost:8545 \
   -d '{
     "jsonrpc": "2.0",
     "method": "qor_getPQCKeyStatus",
-    "params": ["0xYourAddress"],
+    "params": ["qor1youraddress..."],
     "id": 1
   }'
 ```
+
+Yöntem hesabın bech32 `qor1...` adresini alır, `0x` adresini değil: önce bir `0x` adresini `qor1...` biçimine çevirin (SDK yardımcısı bunu SDK 0.16.x sürümünden itibaren otomatik yapar). Kayıtlı anahtarı olan bir hesap `found` ve `account` nesnesiyle yanıt verir (15 Aralık 2026'da testnet uç noktasından okundu; anahtar burada kısaltılmıştır):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "found": true,
+    "account": {
+      "address": "qor1...",
+      "public_key": "aAB4grTDRx... (base64, 2,592 bytes)",
+      "algorithm_id": 1,
+      "algorithm_name": "dilithium5",
+      "ecdsa_pubkey": "AhCu7zJN2BC8hoKgXBLSJOHxMfO2n3CljvMLxPkyAVw3",
+      "key_type": "hybrid",
+      "created_at_height": 8004075,
+      "classical_key_source": "auth_account"
+    }
+  }
+}
+```
+
+Kayıtlı anahtarı olmayan bir hesap boş bir nesneyle yanıt verir: `"result": {}`. Bir `0x` adresi `invalid bech32 address` hatasıyla reddedilir.
 
 ---
 

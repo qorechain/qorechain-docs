@@ -394,10 +394,34 @@ curl -X POST http://localhost:8545 \
   -d '{
     "jsonrpc": "2.0",
     "method": "qor_getPQCKeyStatus",
-    "params": ["0xYourAddress"],
+    "params": ["qor1youraddress..."],
     "id": 1
   }'
 ```
+
+Metoda primește adresa bech32 `qor1...` a contului, nu o adresă `0x`: convertește mai întâi adresa `0x` în `qor1...` (helperul din SDK o face automat de la SDK 0.16.x). Un cont cu cheie înregistrată răspunde cu `found` și obiectul `account` (citit de pe endpointul testnet la 15 decembrie 2026; cheia este scurtată aici):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "found": true,
+    "account": {
+      "address": "qor1...",
+      "public_key": "aAB4grTDRx... (base64, 2,592 bytes)",
+      "algorithm_id": 1,
+      "algorithm_name": "dilithium5",
+      "ecdsa_pubkey": "AhCu7zJN2BC8hoKgXBLSJOHxMfO2n3CljvMLxPkyAVw3",
+      "key_type": "hybrid",
+      "created_at_height": 8004075,
+      "classical_key_source": "auth_account"
+    }
+  }
+}
+```
+
+Un cont fără cheie înregistrată răspunde cu un obiect gol: `"result": {}`. O adresă `0x` este refuzată cu eroarea `invalid bech32 address`.
 
 ---
 

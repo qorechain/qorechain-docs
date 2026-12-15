@@ -394,10 +394,34 @@ curl -X POST http://localhost:8545 \
   -d '{
     "jsonrpc": "2.0",
     "method": "qor_getPQCKeyStatus",
-    "params": ["0xYourAddress"],
+    "params": ["qor1youraddress..."],
     "id": 1
   }'
 ```
+
+이 메서드는 계정의 bech32 주소 `qor1...`를 받으며 `0x` 주소는 받지 않습니다. 먼저 `0x` 주소를 `qor1...`로 변환하세요(SDK 헬퍼는 SDK 0.16.x부터 자동으로 변환합니다). 키가 등록된 계정은 `found`와 `account` 객체로 응답합니다(2026년 12월 15일 테스트넷 엔드포인트에서 읽음, 키는 여기서 줄여 표시):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "found": true,
+    "account": {
+      "address": "qor1...",
+      "public_key": "aAB4grTDRx... (base64, 2,592 bytes)",
+      "algorithm_id": 1,
+      "algorithm_name": "dilithium5",
+      "ecdsa_pubkey": "AhCu7zJN2BC8hoKgXBLSJOHxMfO2n3CljvMLxPkyAVw3",
+      "key_type": "hybrid",
+      "created_at_height": 8004075,
+      "classical_key_source": "auth_account"
+    }
+  }
+}
+```
+
+키가 등록되지 않은 계정은 빈 객체 `"result": {}`로 응답합니다. `0x` 주소는 `invalid bech32 address` 오류로 거부됩니다.
 
 ---
 

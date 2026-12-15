@@ -394,10 +394,34 @@ curl -X POST http://localhost:8545 \
   -d '{
     "jsonrpc": "2.0",
     "method": "qor_getPQCKeyStatus",
-    "params": ["0xYourAddress"],
+    "params": ["qor1youraddress..."],
     "id": 1
   }'
 ```
+
+このメソッドはアカウントの bech32 アドレス `qor1...` を受け取り、`0x` アドレスは受け付けません。先に `0x` アドレスを `qor1...` に変換してください(SDK ヘルパーは SDK 0.16.x 以降で自動的に変換します)。鍵が登録されているアカウントは `found` と `account` オブジェクトを返します(2026年12月15日にテストネットのエンドポイントから取得。鍵はここでは短縮しています):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "found": true,
+    "account": {
+      "address": "qor1...",
+      "public_key": "aAB4grTDRx... (base64, 2,592 bytes)",
+      "algorithm_id": 1,
+      "algorithm_name": "dilithium5",
+      "ecdsa_pubkey": "AhCu7zJN2BC8hoKgXBLSJOHxMfO2n3CljvMLxPkyAVw3",
+      "key_type": "hybrid",
+      "created_at_height": 8004075,
+      "classical_key_source": "auth_account"
+    }
+  }
+}
+```
+
+鍵が登録されていないアカウントは空のオブジェクト `"result": {}` を返します。`0x` アドレスは `invalid bech32 address` エラーで拒否されます。
 
 ---
 

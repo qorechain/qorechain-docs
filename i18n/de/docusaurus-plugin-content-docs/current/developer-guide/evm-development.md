@@ -394,10 +394,34 @@ curl -X POST http://localhost:8545 \
   -d '{
     "jsonrpc": "2.0",
     "method": "qor_getPQCKeyStatus",
-    "params": ["0xYourAddress"],
+    "params": ["qor1youraddress..."],
     "id": 1
   }'
 ```
+
+Die Methode erwartet die Bech32-Adresse `qor1...` des Kontos, keine `0x`-Adresse: Wandle eine `0x`-Adresse zuerst in `qor1...` um (der SDK-Helfer tut das ab SDK 0.16.x automatisch). Ein Konto mit registriertem Schlüssel antwortet mit `found` und dem Objekt `account` (am 15. Dezember 2026 vom Testnet-Endpunkt gelesen; der Schlüssel ist hier gekürzt):
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "found": true,
+    "account": {
+      "address": "qor1...",
+      "public_key": "aAB4grTDRx... (base64, 2,592 bytes)",
+      "algorithm_id": 1,
+      "algorithm_name": "dilithium5",
+      "ecdsa_pubkey": "AhCu7zJN2BC8hoKgXBLSJOHxMfO2n3CljvMLxPkyAVw3",
+      "key_type": "hybrid",
+      "created_at_height": 8004075,
+      "classical_key_source": "auth_account"
+    }
+  }
+}
+```
+
+Ein Konto ohne registrierten Schlüssel antwortet mit einem leeren Objekt: `"result": {}`. Eine `0x`-Adresse wird mit dem Fehler `invalid bech32 address` abgelehnt.
 
 ---
 
