@@ -317,7 +317,7 @@ EIP-2612 permit, Permit2 전송, 서명된 주문, 메타 트랜잭션은 컨트
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-테스트넷은 2026년 11월 12일에 `tx_max_gas` **30000000**과 `precompile_input_max_bytes` **16384**로 응답했습니다.
+v3.3.0 이전인 2026년 11월 12일에 테스트넷은 `tx_max_gas` **30000000**과 `precompile_input_max_bytes` **16384**로 응답했습니다. v3.3.0(2026년 12월 8일)부터 테스트넷은 `tx_max_gas` **16777216**으로 응답하며, 메인넷은 30000000을 유지합니다. 11월 12일의 응답:
 
 | 한도 | 값 | 의미 |
 | ----- | ----- | ------- |

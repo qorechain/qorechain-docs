@@ -317,7 +317,7 @@ Le consentement pour une délégation s'enregistre avec `qorechaind tx pqc autho
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Le testnet a répondu le 12 novembre 2026 avec `tx_max_gas` **30000000** et `precompile_input_max_bytes` **16384** :
+Avant la v3.3.0, le 12 novembre 2026, le testnet a répondu avec `tx_max_gas` **30000000** et `precompile_input_max_bytes` **16384**. Depuis la v3.3.0 (8 décembre 2026), le testnet répond `tx_max_gas` **16777216** ; le mainnet reste à 30000000. La réponse du 12 novembre :
 
 | Limite | Valeur | Signification |
 | ----- | ----- | ------- |

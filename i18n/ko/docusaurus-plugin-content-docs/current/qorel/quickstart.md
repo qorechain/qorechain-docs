@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-`~/.hermes/config.toml`을 열어 QoreChain 노드의 자리 표시자(`YOUR-QORECHAIN-NODE`)를 직접 운영하는 테스트넷 노드의 RPC, gRPC, WebSocket 주소로 바꿉니다. QoreChain에는 공개 gRPC 엔드포인트가 없으므로 직접 노드가 필요합니다. [노드 운영](/developer-guide/running-a-node)과 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를 참고하세요. 모든 설정은 [설정](/qorel/configuration)에 설명되어 있습니다.
+`~/.hermes/config.toml`을 열어 QoreChain 노드의 자리 표시자(`YOUR-QORECHAIN-NODE`)를 직접 운영하는 테스트넷 노드의 RPC, gRPC, WebSocket 주소로 바꿉니다. QoreChain에는 공개 네이티브 gRPC 엔드포인트가 없으므로 직접 노드가 필요합니다. [노드 운영](/developer-guide/running-a-node)과 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를 참고하세요. 모든 설정은 [설정](/qorel/configuration)에 설명되어 있습니다.
 
 예제 설정에는 체인이 둘 있습니다. `signing = 'qorechain-hybrid'`인 `qorechain-diana`와 기본 표준 서명을 쓰는 `provider`입니다. 릴레이는 QoreChain의 `transfer/channel-0`과 Hub 테스트넷의 `transfer/channel-600`으로 제한됩니다.
 

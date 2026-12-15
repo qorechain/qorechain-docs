@@ -66,7 +66,7 @@ No. `pqc.sign_bytes = 'auto'` la lee de la cadena, la vuelve a leer cada minuto 
 QORel no pudo leer los registros de actualizaciones de la cadena. Comprueba que el `rpc_addr` de la entrada de QoreChain responde y apunta a la red correcta (`qorechain-diana` en la testnet). QORel no firmará sin una versión conocida.
 
 **¿Qué multiplicador de gas debería usar?**
-`1.1` es el valor por defecto del ejemplo y mantiene tranquilo a `health-check`. En la cadena v3.2.5 o posterior (ambas redes; la mainnet está en v3.2.10 y la testnet en v3.3.0; medido en la testnet con v3.2.6, antes de que pasara a versiones posteriores) funciona un valor menor como `1.05`. Las compilaciones anteriores subestiman el gas simulado, así que usa `1.15` en un nodo que ejecute una. Consulta [Gas](/qorel/configuration#gas).
+`1.1` es el valor por defecto del ejemplo y mantiene tranquilo a `health-check`. En la cadena v3.2.5 o posterior (ambas redes; ambas están en v3.3.0; medido en la testnet con v3.2.6, antes de que pasara a versiones posteriores) funciona un valor menor como `1.05`. Las compilaciones anteriores subestiman el gas simulado, así que usa `1.15` en un nodo que ejecute una. Consulta [Gas](/qorel/configuration#gas).
 
 **`health-check` avisa sobre el multiplicador de gas.**
 Es inferior a 1.1 en una entrada de QoreChain. Es solo un aviso; el relé funciona. Súbelo si ves fallos por falta de gas.
@@ -83,7 +83,7 @@ Es la comprobación previa al envío haciendo su trabajo. La línea de registro 
 Dos procesos están firmando con la misma clave de relayer. Ejecuta un relayer por clave; esto incluye un servicio de systemd más un contenedor, y un segundo pod de Kubernetes.
 
 **Veo `429 Too Many Requests` en los registros.**
-El endpoint aplica un límite de peticiones, normalmente uno público tras un reinicio. QORel lo trata como reintentable y mantiene en marcha sus workers de paquetes, reintentando en cada intervalo de despeje. Para un relé estable usa tus propios nodos o un endpoint de pago. La testnet de QoreChain no tiene un endpoint gRPC público, así que el lado de QoreChain necesita tu propio nodo de todos modos.
+El endpoint aplica un límite de peticiones, normalmente uno público tras un reinicio. QORel lo trata como reintentable y mantiene en marcha sus workers de paquetes, reintentando en cada intervalo de despeje. Para un relé estable usa tus propios nodos o un endpoint de pago. La testnet de QoreChain no tiene un endpoint gRPC nativo público, así que el lado de QoreChain necesita tu propio nodo de todos modos.
 
 **Errores de comisiones o de falta de gas en QoreChain.**
 La comisión es el límite de gas por el precio, sin reembolso, y el mínimo es 0,1 uqor por unidad de gas. Revisa `gas_price`, que `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` esté definido y el saldo de la cuenta (`qorel keys balance --chain qorechain-diana`).

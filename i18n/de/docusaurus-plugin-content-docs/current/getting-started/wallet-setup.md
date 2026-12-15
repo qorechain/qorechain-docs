@@ -146,7 +146,7 @@ Das Senden einer rein klassischen Transaktion auf dem Cosmos-Pfad wird abgelehnt
 
 ### Funktionsweise
 
-Wallets hängen eine ML-DSA-87-PQC-Signatur als Transaktionserweiterung zusätzlich zur standardmäßigen secp256k1-Signatur (ECDSA) an. Die klassische Signatur wird über Sign-Bytes berechnet, die die Erweiterung ausschließen, sodass sie für die klassische Verifikation gültig bleibt, während die PQC-Signatur Quantenresistenz bietet.
+Wallets hängen eine ML-DSA-87-PQC-Signatur als Transaktionserweiterung zusätzlich zur standardmäßigen secp256k1-Signatur (ECDSA) an. Die PQC-Signatur deckt die Transaktion ohne die Erweiterung ab. Die klassische Signatur wird danach erstellt und deckt den endgültigen Transaktions-Body ab, Erweiterung eingeschlossen.
 
 ### Einen Dilithium-5-Schlüssel erzeugen
 

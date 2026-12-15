@@ -81,7 +81,7 @@ QoreChain definește o configurație pe 5 benzi care ar clasifica tranzacțiile 
 ### Configurarea benzilor
 
 | Bandă        |      Prioritate | Spațiu în bloc planificat | Tip de tranzacție                                 |
-| ----------- | ------------: | ----------: | ------------------------------------------------ |
+| ----------- | ------------: | ------------------: | ------------------------------------------------ |
 | **PQC**     | 100 (cea mai mare) |         15% | Tranzacții cu semnături hibride post-cuantice |
 | **MEV**     |            90 |         20% | Tranzacții criptate tIBE FairBlock            |
 | **AI**      |            80 |         15% | Tranzacții scorate de AI și optimizate ca taxă         |

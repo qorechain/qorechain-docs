@@ -66,7 +66,7 @@ Hayır. `pqc.sign_bytes = 'auto'` onu zincirden okur, her dakika ve her reddin a
 QORel zincirin yükseltme kayıtlarını okuyamadı. QoreChain girişinin `rpc_addr` adresinin yanıt verdiğini ve doğru ağı gösterdiğini kontrol edin (testnet'te `qorechain-diana`). QORel bilinen bir sürüm olmadan imzalamaz.
 
 **Hangi gas çarpanını kullanmalıyım?**
-`1.1` örnek varsayılandır ve `health-check`'i sessiz tutar. Zincir v3.2.5 ve sonrasında (her iki ağda; mainnet v3.2.10'da, testnet v3.3.0'da; testnet'te v3.2.6 üzerinde, daha sonraki sürümlere geçmeden önce ölçüldü) `1.05` gibi daha düşük bir değer çalışır. Önceki derlemeler simüle edilen gas'ı eksik bildirir, bu yüzden birini çalıştıran bir düğümde `1.15` kullanın. Bkz. [Gas](/qorel/configuration#gas).
+`1.1` örnek varsayılandır ve `health-check`'i sessiz tutar. Zincir v3.2.5 ve sonrasında (her iki ağda; ikisi de v3.3.0'da; testnet'te v3.2.6 üzerinde, daha sonraki sürümlere geçmeden önce ölçüldü) `1.05` gibi daha düşük bir değer çalışır. Önceki derlemeler simüle edilen gas'ı eksik bildirir, bu yüzden birini çalıştıran bir düğümde `1.15` kullanın. Bkz. [Gas](/qorel/configuration#gas).
 
 **`health-check` gas çarpanı hakkında uyarıyor.**
 Bir QoreChain girişinde 1,1'in altında. Yalnızca bir uyarıdır; röle çalışır. Gas yetersizliği hataları görürseniz yükseltin.
@@ -83,7 +83,7 @@ Bu, gönderim öncesi kontrolün işini yapmasıdır. Günlük satırı eksik pa
 İki süreç aynı relayer anahtarıyla imzalıyor. Anahtar başına bir relayer çalıştırın; buna bir systemd servisi artı bir container ve ikinci bir Kubernetes pod'u dahildir.
 
 **Günlüklerde `429 Too Many Requests` görüyorum.**
-Uç nokta hız sınırı uyguluyor, genellikle bir yeniden başlatmanın ardından genel bir uç nokta. QORel bunu yeniden denenebilir sayar ve paket çalışanlarını çalışır tutarak her temizleme aralığında yeniden dener. Sürekli röle için kendi düğümlerinizi veya ücretli bir uç nokta kullanın. QoreChain testnet'inin genel gRPC uç noktası yoktur, bu yüzden QoreChain tarafı zaten kendi düğümünüzü gerektirir.
+Uç nokta hız sınırı uyguluyor, genellikle bir yeniden başlatmanın ardından genel bir uç nokta. QORel bunu yeniden denenebilir sayar ve paket çalışanlarını çalışır tutarak her temizleme aralığında yeniden dener. Sürekli röle için kendi düğümlerinizi veya ücretli bir uç nokta kullanın. QoreChain testnet'inin genel yerel (native) gRPC uç noktası yoktur, bu yüzden QoreChain tarafı zaten kendi düğümünüzü gerektirir.
 
 **QoreChain'de ücret veya gas yetersizliği hataları.**
 Ücret gas sınırı çarpı fiyattır, iade yoktur ve taban gas başına 0,1 uqor'dur. `gas_price`, `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` ayarlı olup olmadığını ve hesap bakiyesini (`qorel keys balance --chain qorechain-diana`) kontrol edin.

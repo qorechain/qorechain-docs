@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-Deschideți `~/.hermes/config.toml` și înlocuiți valorile de substituție pentru nodul QoreChain (`YOUR-QORECHAIN-NODE`) cu adresele RPC, gRPC și WebSocket ale unui nod de testnet pe care îl rulați. QoreChain nu are un endpoint gRPC public, deci aveți nevoie de propriul nod; vezi [Rularea unui nod](/developer-guide/running-a-node) și [Conectarea la Testnet](/getting-started/connecting-to-testnet). Fiecare setare este explicată la [Configurare](/qorel/configuration).
+Deschideți `~/.hermes/config.toml` și înlocuiți valorile de substituție pentru nodul QoreChain (`YOUR-QORECHAIN-NODE`) cu adresele RPC, gRPC și WebSocket ale unui nod de testnet pe care îl rulați. QoreChain nu are un endpoint gRPC nativ public, deci aveți nevoie de propriul nod; vezi [Rularea unui nod](/developer-guide/running-a-node) și [Conectarea la Testnet](/getting-started/connecting-to-testnet). Fiecare setare este explicată la [Configurare](/qorel/configuration).
 
 Configurația exemplu are două lanțuri: `qorechain-diana` cu `signing = 'qorechain-hybrid'` și `provider` cu semnarea standard implicită. Limitează relay-ul la `transfer/channel-0` pe QoreChain și `transfer/channel-600` pe testnet-ul Hub.
 

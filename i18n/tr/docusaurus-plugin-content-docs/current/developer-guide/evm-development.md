@@ -345,7 +345,7 @@ v3.2.8 sürümünden itibaren (her iki ağda, ana ağda 18 Kasım 2026'dan beri)
 | ICS-20 | `transfer` | yerel QOR, `transfer` portu üzerinden, memo olmadan, `ibc_receivers` içindeki bir çifte |
 | ERC-20 token precompile'ları | `transfer`, `transferFrom`, `approve` | yerel QOR; başka bir token yalnızca pencere o token'ın adresini listeliyorsa |
 
-Bu tablodaki diğer standart precompile'lar gibi staking (`0x…0800`) ve distribution (`0x…0801`) precompile'ları da **şu anda ne test ağında ne de ana ağda etkindir**; yönetişim bunları etkinleştirebilir. Etkin olmayan bir precompile adresine yapılan çağrı, kodu olmayan bir adrese ulaşır: başarılı olur, hiçbir şey yapmaz ve yine de gas öder. `staking_validators`, `validators` ve `ibc_receivers` pencere alanları, bir precompile etkinleştirildiğinde geçerli olur. Staking ve ödül talep etme için yerel Cosmos mesajlarını kullanın (QoreX veya qorechaind staking ve distribution komutları). Bir precompile etkin olduğunda tutarları `uqor` cinsindendir (6 ondalık), 18 ondalıklı EVM birimleri cinsinden değil.
+Bu tablodaki diğer standart precompile'lar gibi staking (`0x…0800`) ve distribution (`0x…0801`) precompile'ları da 13 Aralık 2026'dan beri (test ağı yönetişim önerisi 78) **test ağında etkindir** ve **ana ağda etkin değildir**; yönetişim bunları orada etkinleştirebilir. Etkin olmayan bir precompile adresine yapılan çağrı, kodu olmayan bir adrese ulaşır: başarılı olur, hiçbir şey yapmaz ve yine de gas öder. `staking_validators`, `validators` ve `ibc_receivers` pencere alanları, bir precompile etkinleştirildiğinde geçerli olur. Staking ve ödül talep etme için yerel Cosmos mesajlarını kullanın (QoreX veya qorechaind staking ve distribution komutları). Bir precompile etkin olduğunda tutarları `uqor` cinsindendir (6 ondalık), 18 ondalıklı EVM birimleri cinsinden değil.
 
 Geri kalan her şey bir pencere üzerinden reddedilir: delegasyonu bozma, oylama ve diğer yönetişim eylemleri, çekim adresini değiştirme, doğrulayıcı oluşturma veya düzenleme, topluluk havuzunu fonlama. Bunları kuantum sonrası imzalı Cosmos işlemleri olarak gönderin.
 
@@ -427,6 +427,6 @@ Kayıtlı anahtarı olmayan bir hesap boş bir nesneyle yanıt verir: `"result":
 
 ## Sonraki Adımlar
 
-* [EVM Precompile'ları](/developer-guide/evm-precompiles) — QoreChain precompile arayüzleri için başvuru (testnet'in etkin listesinde dördü var, mainnet'te hiçbiri yok)
+* [EVM Precompile'ları](/developer-guide/evm-precompiles) — QoreChain precompile arayüzleri için başvuru (altı QoreChain precompile'ı; bunlardan dördü testnet'in etkin listesinde standart olanların yanında yer alır, mainnet'te hiçbiri yok)
 * [VM'ler Arası Birlikte Çalışabilirlik](/developer-guide/cross-vm-interoperability) — VM'ler arası çağrılar ve mevcut kullanılabilirlikleri
 * [Hesap Soyutlaması](/developer-guide/account-abstraction) — Bağlı cüzdan doğrulayıcıları ve harcama kuralları (testnet'te etkin, mainnet'te devre dışı)

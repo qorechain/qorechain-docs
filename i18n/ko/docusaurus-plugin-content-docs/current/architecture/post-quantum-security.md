@@ -129,7 +129,7 @@ EIP-7702 인가 튜플은 이에 서명한 계정에 코드를 설치하며, 그
 
 ### 공동 서명 흐름
 
-규정에 맞는 cosmos 트랜잭션을 생성하려면, 고전적 secp256k1 서명은 표준 서명 바이트(PQC 확장을 제외함)에 대해 계산되고, Dilithium-5 서명은 v2 서명 바이트(아래 [서명 바이트 (v2)](#sign-bytes-v2) 참조)에 대해 계산되어 `PQCHybridSignature` 확장으로 첨부됩니다. 표준 CosmJS / 릴레이어 도구는 cosmos 경로에서 트랜잭션을 처리하기 위해 이 확장을 생성해야 합니다. 현재 이것은 다음을 통해 수행됩니다:
+규정에 맞는 cosmos 트랜잭션을 생성하려면, 먼저 Dilithium-5 서명을 v2 서명 바이트(아래 [서명 바이트 (v2)](#sign-bytes-v2) 참조, PQC 확장을 제외한 본문을 사용함)에 대해 계산하여 `PQCHybridSignature` 확장으로 첨부합니다. 그다음 고전적 secp256k1 서명을 확장을 포함한 최종 본문의 표준 서명 바이트에 대해 계산합니다. 표준 CosmJS / 릴레이어 도구는 cosmos 경로에서 트랜잭션을 처리하기 위해 이 확장을 생성해야 합니다. 현재 이것은 다음을 통해 수행됩니다:
 
 * `qorechaind tx pqc gen-key <name>` — Dilithium-5 키를 생성합니다.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — `--generate-only`로 만든 트랜잭션에 Dilithium-5 공동 서명을 첨부합니다.

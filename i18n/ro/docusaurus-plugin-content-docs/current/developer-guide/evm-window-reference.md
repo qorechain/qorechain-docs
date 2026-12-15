@@ -317,7 +317,7 @@ Consimțământul pentru o delegare se înregistrează cu `qorechaind tx pqc aut
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Testnet-ul a răspuns pe 12 noiembrie 2026 cu `tx_max_gas` **30000000** și `precompile_input_max_bytes` **16384**:
+Înainte de v3.3.0, pe 12 noiembrie 2026, testnet-ul a răspuns cu `tx_max_gas` **30000000** și `precompile_input_max_bytes` **16384**. Începând cu v3.3.0 (8 decembrie 2026), testnet-ul răspunde cu `tx_max_gas` **16777216**; mainnet-ul rămâne la 30000000. Răspunsul din 12 noiembrie:
 
 | Limită | Valoare | Semnificație |
 | ------ | ------- | ------------ |

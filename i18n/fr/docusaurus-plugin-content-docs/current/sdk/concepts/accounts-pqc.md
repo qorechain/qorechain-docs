@@ -475,11 +475,10 @@ dépende pas d'un nœud en ligne. Voir aussi
 
 ### Contrat de la transaction hybride (vue d'ensemble)
 
-La transaction est signée classiquement sur les octets de signature standard
-(qui **excluent** l'extension PQC), et la signature ML-DSA-87 est calculée puis
-attachée en tant qu'extension `PQCHybridSignature`. Comme les octets de
-signature classiques excluent l'extension, la signature classique reste valide
-qu'un vérificateur comprenne ou non la partie PQC. Les assistants de plus bas
+La signature ML-DSA-87 est calculée en premier, sur les sign-bytes hybrides
+(corps **sans** l'extension PQC), et attachée en tant qu'extension
+`PQCHybridSignature`. La signature classique est ensuite faite sur les octets
+de signature standard du corps final, extension **comprise**. Les assistants de plus bas
 niveau (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) et les constructeurs de
 bout en bout (`buildHybridTx`, `signAndBroadcastHybrid`) sont exportés pour un

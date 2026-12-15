@@ -129,7 +129,7 @@ Un tuplu de autorizare EIP-7702 instalează cod pe contul care l-a semnat, iar a
 
 ### Fluxul de cosemnare
 
-Pentru a produce o tranzacție cosmos conformă, semnătura clasică secp256k1 este calculată peste octeții de semnare standard (care exclud extensia PQC), iar o semnătură Dilithium-5 este calculată peste octeții semnați v2 (vezi [Octeți semnați (v2)](#sign-bytes-v2) mai jos) și atașată ca extensie `PQCHybridSignature`. Instrumentele standard CosmJS / relayer trebuie să producă această extensie pentru a tranzacționa pe calea cosmos. Astăzi acest lucru se face prin:
+Pentru a produce o tranzacție cosmos conformă, o semnătură Dilithium-5 este calculată mai întâi peste octeții semnați v2 (vezi [Octeți semnați (v2)](#sign-bytes-v2) mai jos, care folosesc corpul fără extensia PQC) și atașată ca extensie `PQCHybridSignature`. Semnătura clasică secp256k1 este apoi calculată peste octeții de semnare standard ai corpului final, extensia inclusă. Instrumentele standard CosmJS / relayer trebuie să producă această extensie pentru a tranzacționa pe calea cosmos. Astăzi acest lucru se face prin:
 
 * `qorechaind tx pqc gen-key <name>` — generează o cheie Dilithium-5.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — atașează cosemnătura Dilithium-5 la o tranzacție construită cu `--generate-only`.

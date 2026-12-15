@@ -53,7 +53,7 @@ qorechaind tx <module> <command> [args] [flags]
 
 ## Cosmos 경로에서는 하이브리드 서명이 필수입니다 {#hybrid-signing}
 
-`hybrid_signature_mode`는 두 네트워크 모두에서 `required`입니다(`qorechaind query pqc hybrid-mode`). 모든 Cosmos 경로 트랜잭션은 secp256k1 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 하며, 일반적인 `tx bank send ... -y`는 거부됩니다(코드스페이스 `pqc`, 코드 20). 메인넷 v3.2.3 이후의 유일한 예외는 다음과 같습니다:
+`hybrid_signature_mode`는 두 네트워크 모두에서 `required`입니다(`qorechaind query pqc hybrid-mode`). 모든 Cosmos 경로 트랜잭션은 secp256k1 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 하며, 일반적인 `tx bank send ... -y`는 거부됩니다(코드스페이스 `pqc`, 코드 20. 계정에 등록된 키가 아직 없으면 코드 8). 메인넷 v3.2.3 이후의 유일한 예외는 다음과 같습니다:
 
 - 아직 키가 없는 계정의 **첫 번째** PQC 키 등록(`register-key-v2`. 레거시 `register-key`는 테스트넷에서 거부됨). 새 계정이 부트스트랩할 수 있도록 하기 위한 것입니다.
 - 사용 가능한 키가 없는 계정 레코드를 `register-key-v2`로 복구하는 경우

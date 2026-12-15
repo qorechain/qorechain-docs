@@ -53,7 +53,7 @@ Eine hybride Signatur fügt einer Transaktion etwa 4,7 KB hinzu, die mit 10 Gas 
 
 ## Hybride Signatur ist auf dem Cosmos-Pfad erforderlich {#hybrid-signing}
 
-`hybrid_signature_mode` steht in beiden Netzwerken auf `required` (`qorechaind query pqc hybrid-mode`). Jede Transaktion auf dem Cosmos-Pfad muss neben der secp256k1-Signatur eine ML-DSA-87-Signatur (Dilithium-5) tragen; ein einfaches `tx bank send ... -y` wird abgelehnt (Codespace `pqc`, Code 20). Die einzigen Ausnahmen sind seit Mainnet v3.2.3:
+`hybrid_signature_mode` steht in beiden Netzwerken auf `required` (`qorechaind query pqc hybrid-mode`). Jede Transaktion auf dem Cosmos-Pfad muss neben der secp256k1-Signatur eine ML-DSA-87-Signatur (Dilithium-5) tragen; ein einfaches `tx bank send ... -y` wird abgelehnt (Codespace `pqc`, Code 20; Code 8, wenn das Konto noch keinen registrierten Schlüssel hat). Die einzigen Ausnahmen sind seit Mainnet v3.2.3:
 
 - die **erste** Registrierung eines PQC-Schlüssels für ein Konto, das noch keinen Schlüssel hat (`register-key-v2`; das ältere `register-key` wird im Testnet abgelehnt), damit ein neues Konto sich selbst einrichten kann;
 - die Reparatur eines Kontodatensatzes, der keinen nutzbaren Schlüssel enthält, mit `register-key-v2`;

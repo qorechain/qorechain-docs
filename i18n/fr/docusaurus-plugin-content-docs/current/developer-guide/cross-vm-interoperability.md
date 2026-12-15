@@ -140,6 +140,27 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
 
 Autres options : `--funds <coins>` (cibles QoreChain Native uniquement) et `--async` pour mettre l'appel en file d'attente au lieu de l'exécuter immédiatement. Signez et diffusez `tx.json` avec `tx pqc cosign` (voir [Signature post-quantique](/developer-guide/post-quantum-signing)) ; le plancher de frais est de 0.1 uqor par gas. Un appel vers la propre lane de l'appelant est refusé (depuis la v3.2.3). Pour les sens qui existent, voir [Qui peut appeler quoi](#who-can-call-what).
 
+### Charge utile pour un programme SVM {#svm-payload}
+
+Pour la cible `svm`, la charge utile n'est pas transmise telle quelle au programme. Elle énumère les comptes que le programme peut utiliser, puis les données d'instruction :
+
+| Partie | Taille |
+| --- | --- |
+| Nombre de comptes | 8 octets, big-endian |
+| Pour chaque compte : adresse, puis indicateurs (`1` signataire, `2` inscriptible) | 32 + 1 octets |
+| Longueur des données | 8 octets, big-endian |
+| Données d'instruction | autant d'octets que l'indique la longueur |
+
+Aucun compte et les données `hello` donnent `0000000000000000` + `0000000000000005` + `68656c6c6f` :
+
+```bash
+qorechaind tx crossvm call svm <program-id> \
+  --payload 0000000000000000000000000000000568656c6c6f \
+  --from mykey --generate-only > tx.json
+```
+
+Une charge utile qui ne suit pas cette disposition, par exemple avec une longueur de données erronée ou des octets en trop, est refusée avec le code 15 (`invalid instruction data`).
+
 :::caution Désactivé sur le mainnet
 `MsgCrossVMCall` est désactivé sur le mainnet par le coupe-circuit ; la commande ne peut donc pas y aboutir aujourd'hui. (Les binaires de release antérieurs à la v3.2.3 construisaient en outre un message qui échouait à sa propre validation parce que la VM source était vide ; les binaires ultérieurs corrigent ce point.) Sur le testnet, le message est activé et la voie SVM est ouverte, dans les limites des règles de [Qui peut appeler quoi](#who-can-call-what).
 :::

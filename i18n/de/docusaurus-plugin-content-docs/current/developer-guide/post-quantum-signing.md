@@ -68,6 +68,8 @@ Kernfakten:
 
 ## Schlüssel registrieren {#pqc-key-registration}
 
+Eine Schritt-für-Schritt-Anleitung für jeden Ausgangspunkt (neues Konto, vorhandener Schlüssel, Vesting-Konto, ein Schlüssel, der nicht mehr passt) finden Sie unter [Post-Quanten-Schlüssel registrieren und nachweisen](/developer-guide/key-registration).
+
 Jedes Konto registriert seinen öffentlichen ML-DSA-87-Schlüssel **einmalig und explizit**. Es gibt keine automatische Registrierung: Ein öffentlicher Schlüssel, der in einer späteren hybriden Transaktion eingebettet ist (zum Beispiel über die SDK-Option `includePqcPublicKey`), wird in der Erweiterung mitgeführt, registriert ihn aber **nicht**. Eine **erste** Registrierung ist die eine Cosmos-Lane-Transaktion, die klassisch signiert werden darf, damit ein brandneues Konto seinen ersten Schlüssel bootstrappen kann; ein Konto, das bereits einen Schlüssel hat, muss jede spätere Schlüsselnachricht hybrid signieren. Führen Sie sie mit dem Release-`qorechaind` aus (ein aus dem öffentlichen Quellcode gebautes Binary kann nicht signieren; siehe [Aus dem Quellcode bauen](/developer-guide/building-from-source)), mit QoreX oder mit `ensurePqcRegistered` des SDK:
 
 ```bash
@@ -113,7 +115,8 @@ Eine Registrierung kann nachweisen, dass der Registrierende das Geheimnis des ne
 
 | Code | Bedeutung |
 | --- | --- |
-| 20 | Hybride Signatur erforderlich: Die Transaktion trägt keine PQC-Erweiterung (nur eine erste Registrierung und ein Unjail durch ein Konto ohne Schlüssel sind ausgenommen) |
+| 8 | Das Konto hat keinen registrierten Schlüssel und die Transaktion trägt keine PQC-Erweiterung (nur eine erste Registrierung und ein Unjail sind ausgenommen): Registrieren Sie zuerst den Schlüssel |
+| 20 | Hybride Signatur erforderlich: Ein Konto mit registriertem Schlüssel hat keine PQC-Erweiterung gesendet, oder ein Konto ohne Schlüssel hat eine Erweiterung angehängt, die nichts verifizieren kann |
 | 21 | Die ML-DSA-87-Hälfte wurde nicht verifiziert, siehe [unten](#code-21) |
 | 26, 27, 28 | EVM-Lane: kein offenes Fenster oder kein Schlüssel / Fenster erschöpft / ungültige Fenstergrenzen, siehe [EVM-Entwicklung](/developer-guide/evm-development#evm-window) |
 | 45 | Der klassische Schlüssel in einer Registrierung ist nicht der eigene komprimierte secp256k1-Schlüssel des Signierers |
@@ -275,7 +278,9 @@ QoreChains Wallet-kompatibles **Hybrid-Extension-Sign-Bytes-Framing**. Dies erze
 
 Dies ist das Element, das Wallets und Integratoren verwenden, um die **erforderliche hybride Signatur** auf dem Cosmos-Transaktionspfad zu erzeugen. Ab der aktuellen Chain-Version sind hybride Signaturen **standardmäßig erforderlich** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): Jede Transaktion auf dem Cosmos-Pfad muss neben ihrer klassischen secp256k1-Signatur eine Dilithium-5-Signatur tragen. Siehe [Post-Quanten-Sicherheit](/architecture/post-quantum-security) für das Durchsetzungsmodell.
 
-Die klassische secp256k1-Signatur wird über die standardmäßigen Sign-Bytes berechnet (die die PQC-Erweiterung **ausschließen**), und die ML-DSA-87-Signatur wird berechnet und als `PQCHybridSignature`-Erweiterung angehängt. Da die klassischen Sign-Bytes die Erweiterung ausschließen, bleibt die klassische Signatur gültig, unabhängig davon, ob ein Verifizierer den PQC-Teil versteht oder nicht.
+Die beiden Signaturen decken nicht dieselben Bytes ab, und die Reihenfolge ist wichtig. Berechnen Sie zuerst die ML-DSA-87-Signatur über die obigen hybriden Sign-Bytes, die `B0` verwenden, den Body **ohne** die PQC-Erweiterung. Hängen Sie sie als `PQCHybridSignature`-Erweiterung an den Body an. Berechnen Sie dann die klassische secp256k1-Signatur über das Standard-`SignDoc` dieses **endgültigen** Bodys, Erweiterung **eingeschlossen**. Eine klassische Signatur, die erstellt wurde, bevor die Erweiterung angehängt ist, verifiziert nicht.
+
+Im Testnet wird seit v3.3.0 eine Transaktion mit hybrider Signatur außerdem abgelehnt, wenn ihre Body-Bytes nicht die kanonische Protobuf-Kodierung sind. Standard-Protobuf-Bibliotheken erzeugen diese Kodierung.
 
 Es gibt drei Wege, diese hybride Signatur zu erzeugen:
 

@@ -53,6 +53,8 @@ v3.2.3 以降、ウィンドウは `native_only`（通常のネイティブ QOR 
 | `routing_strategy`  | `reputation_weighted`  | ルーティング戦略                                                            |
 | `risk_threshold`    | `0.8`                  | リスクスコアのしきい値                                                      |
 | `max_tx_per_minute` | `600`                  | Cosmos レーンにおける送信者ごとのトランザクション上限。30 ブロックのウィンドウで集計（≈4.8 秒のブロックで約 144 秒。名称は歴史的なもの）。v3.2.0 以降で適用。デフォルトは 10 |
+| `max_evm_tx_per_minute` | 未設定（`0`） | EVM レーン専用の送信者ごとの個別の上限。`0` の場合は `max_tx_per_minute` が適用されます。カウントは両レーンで共有されます |
+| `anomaly_action` | 未設定（flag） | `flag` はスコアの算出、記録、イベントの発行のみを行い、拒否はしません。`reject` は `anomaly_threshold` を超えるスコアのトランザクションも拒否します |
 
 [AI エンジン](/architecture/ai-engine)のページで説明している不正スコアリングの重みと重大度しきい値は、検出器の定数であり、モジュールパラメータではありません。
 
@@ -120,6 +122,8 @@ v3.2.3 以降、ウィンドウは `native_only`（通常のネイティブ QOR 
 | `enabled`              | `true`                       | モジュール有効化フラグ                                |
 
 手数料の分配はバリデータ、バーン、トレジャリー、ステーカー、ライトノードに対して **37 / 30 / 20 / 10 / 3** で、各割合の合計は `1.00` でなければなりません。`milestone_burn_schedule` も存在します。[トークノミクス](/architecture/tokenomics)を参照してください。
+
+上記の値はメインネットのものです。テストネット（v3.3.0、2026 年 12 月 14 日に読み取り）は `gas_burn_rate` が `0.10`、`validator_share` が `0.40`、`staker_share` が `0.12` で、さらに `developer_share` が `0.15` あります（`developer_address` が空の間はコミュニティプールに支払われ、テストネットでも空です）。また、エミッションは手数料とは別に分配されます。[テストネットとメインネットの差異](#testnet-differences)を参照してください。
 
 ---
 
@@ -226,6 +230,17 @@ xQORE モジュールのアカウンティングは存在しますが、どち�
 | `queue_timeout_blocks`| `100`   | 保留メッセージがタイムアウトするまでのブロック数 |
 | `enabled`             | `true`  | モジュール有効化フラグ                         |
 | `bridge_allowed_targets` | メインネットでは `[]`（空）。テストネットでは `cosmwasm:qor1...` のエントリが 8 件と、`svm:` のエントリが 1 件（System プログラム `svm:11111111111111111111111111111111`）（2026 年 12 月 11 日に読み取り。このリストはガバナンスによって変わります） | クロス VM ブリッジが呼び出せるコントラクトターゲットの、ガバナンスが管理する許可リスト（v3.2.5）。空のリストはどれも許可しません |
+| `bridge_target_pins` | メインネットでは空。テストネットでは固定されたコントラクトごとに 1 エントリ | 許可リストのエントリを、コントラクトが実行すべきコードに紐づけます |
+| `max_pending_per_sender` | `100` | 1 人の送信者が保留にできるキュー済み呼び出しの最大数 |
+| `max_cosmos_tx_gas` | `50000000` | Cosmos レーンの 1 件のトランザクションが宣言できるガス上限の最大値 |
+| `record_retention_blocks` | `100000` | 完了したキュー済み呼び出しの記録を保持する期間 |
+| `max_block_wasm_gas` | `3000000` | ブロックごとの QoreChain Native 実行予算 |
+| `max_tx_wasm_share_bps` | `5000` | 1 件のトランザクションが使用できるその予算の割合（ベーシスポイント） |
+| `max_block_level_wasm_gas` | `10000000` | トランザクション外で行われる 1 回のコントラクト呼び出しの上限 |
+| `queue_wasm_reserve_bps` | `2500` | キューのために確保されるブロック予算の割合 |
+| `wasm_congestion_target_bps` / `wasm_congestion_max_factor` | `5000` / `20` | 混雑係数が上昇し始める予算使用率と、その上限（`wasm_congestion_factor_micro` が現在の係数を示します。`1000000` は 1.0） |
+| `max_block_upload_bps` | `5000` | ブロックごとのコードアップロード枠。トランザクション予算に対する割合 |
+| `max_queue_timeouts_per_block` | `100` | 1 ブロックでタイムアウトさせるキュー済み呼び出しの最大数 |
 
 テストネットでは、ガバナンス提案 32（2026 年 11 月 3 日可決）が `0x...0901` の EVM から QoreChain Native へのブリッジプリコンパイルを有効化し、許可リストを設定しました。テスト済みです。[バージョン履歴](/appendix/version-history#v327)を参照してください。v3.2.10 以降、テストネットのブリッジは許可リストに登録された SVM プログラムにも到達します（[EVM から SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)を参照）。`MsgCrossVMCall` は、メインネットでは依然としてサーキットブレーカーによって無効化されており、テストネットのリストには含まれていません（両リストは 2026 年 11 月 29 日に読み取り）。存在する呼び出し方向は[誰が何を呼び出せるか](/developer-guide/cross-vm-interoperability#who-can-call-what)に記載しています。v3.2.5 以降、両ネットワークがこれらの値を REST で提供しています（`GET /qorechain/crossvm/v1/params`）。v3.2.5 より前は、メインネットは 501 で応答していました。
 
@@ -248,6 +263,16 @@ xQORE モジュールのアカウンティングは存在しますが、どち�
 | `max_cpi`               | `4`          | クロスプログラム呼び出しの最大深度           |
 
 表はジェネシス値を示します。2026 年 11 月 29 日、`GET /qorechain/svm/v1/params` は、SVM トランザクションレーンが閉鎖されているメインネットでは `enabled` が `false`、開放されているテストネットでは `enabled` が `true` であることを示しました（[ネットワーク](/appendix/networks)を参照）。
+
+両ネットワークは、SVM が保有し移動する価値に対する上限も報告します。2026 年 12 月 14 日時点:
+
+| パラメータ | メインネット | テストネット | 説明 |
+| --- | --- | --- | --- |
+| `max_custody_uqor` | `0` | `10000000000`（10,000 QOR） | SVM モジュールアカウントが保有する uqor の上限。`0` は上限なし |
+| `max_custody_hard_uqor` | `0` | `1000000000000`（1,000,000 QOR） | 同じ残高に対する絶対的な上限。`0` は上限なし |
+| `max_account_excess_uqor` | `0` | `10000000000`（10,000 QOR） | 1 つのアカウントが家賃免除の最小額を超えて保有できる額の上限。`0` は上限なし |
+
+テストネット（v3.3.0）はさらに、`deploy_mode`（`PERMISSIONLESS`）、`xvm_link_allow_upgradeable`（`true`）、`xvm_bridge_any_cpi`（`false`）、および、トランザクションごと、署名者ごと、チェーン全体、ウィンドウごとの価値の上限を報告します。上限はいずれも `0`（上限なし）です。メインネットの SVM レーンは閉鎖されています。
 
 ---
 
@@ -348,6 +373,21 @@ v3.2.5 以降、両ネットワークで同じ値が REST の `GET /qorechain/rd
 
 ---
 
+## タイムロック型ステーキングモジュール（`x/stakingtier`）
+
+`GET /qorechain/stakingtier/v1/params`、2026 年 12 月 14 日に読み取り。両ネットワークで同じです。
+
+| パラメータ | 値 | 説明 |
+| --- | --- | --- |
+| `enabled` | `true` | モジュール有効化フラグ |
+| `lock_tiers` | 3、6、12 か月 | ロック期間 |
+| `min_lock_amount` | `10000000` uqor（10 QOR） | 1 回のロックの最小額 |
+| `early_unlock_penalty_bps` | `500`（5%） | ロックを早期に終了したときにバーンされるペナルティ |
+
+応答にはボーナス設定も含まれますが、これは約束されたリターンではなく、ガバナンスによって変更される場合があります。[タイムロック型ステーキング](/user-guide/staking-and-delegation#time-locked-staking)を参照してください。
+
+---
+
 ## ステーキング、スラッシング、ガバナンス、手数料、EVM {#core-modules}
 
 標準の Cosmos SDK モジュールと EVM モジュールで、すべて 2026 年 10 月 27 日にメインネットでライブ読み取りした値です（以前の読み取りから変更はありません）。テストネットは、ガバナンスの投票期間、有効な EVM プリコンパイル、QoreChain Native のインスタンス化権限を除いて一致します（[テストネットとメインネットの差異](#testnet-differences)を参照）。
@@ -376,9 +416,10 @@ v3.2.5 以降、両ネットワークで同じ値が REST の `GET /qorechain/rd
 | | `no_base_fee` | `false` |
 | ブロック | `max_gas`（2026 年 12 月 11 日に読み取り） | 500,000,000 |
 | EVM | トランザクションあたりのガス上限（`GET /qorechain/pqc/v1/evm_limits`、2026 年 12 月 11 日に読み取り） | 30,000,000（テストネット: 16,777,216） |
+| EVM | `precompile_input_max_bytes`（同じルート、2026 年 12 月 14 日に読み取り） | 16,384 |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor`（18 桁） |
 | | コントラクトの作成 / 呼び出しアクセス | パーミッションレス |
-| | `active_static_precompiles` | メインネットでは空（有効な EVM プリコンパイルはなし。テストネットでは 4 つが有効、下記参照） |
+| | `active_static_precompiles` | メインネットでは空（有効な EVM プリコンパイルはなし。テストネットでは 12 が有効、下記参照） |
 | | `history_serve_window` | 8,192 |
 | ERC-20 | `enable_erc20` / `permissionless_registration` | `true` / `false` |
 | QoreChain Native | `code_upload_access` / `instantiate_default_permission` | `Nobody` / `Nobody` |
@@ -405,7 +446,8 @@ v3.2.5 以降、両ネットワークで同じ値が REST の `GET /qorechain/rd
 | ---- | ------- | ------- |
 | ガバナンスの投票期間 | `voting_period` 172,800 s（2 日）、`expedited_voting_period` 86,400 s（1 日） | `voting_period` 14,400 s（4 時間）、`expedited_voting_period` 3,600 s（1 時間）。デポジット、定足数、しきい値は同じ |
 | `x/inflation` | `emission_mode` `fixed`、`fixed_epoch_emission` 86,000 QOR、`max_total_emission` 590,000,000 QOR、`target_apy_bps` `0` | `emission_mode` `target_apy`、`target_apy_bps` `2000`、`fixed_epoch_emission` 16,239 QOR、`max_total_emission` 3,950,390,341,362,112,750 uqor、すでに到達済み（`/qorechain/inflation/v1/epoch_info` で `remaining_emission` は `0` のため、テストネットはこれ以上ミントしません） |
-| EVM の有効な静的プリコンパイル | なし（`[]`） | 4 つ（2026 年 11 月 7 日に読み取り）: `0x...0901` のクロス VM ブリッジ（テストネットのガバナンス提案 32 から有効。審査済みコントラクトの許可リスト付き）、`0x...0C01` の PRISM パラメータプリコンパイル、`0x...0a01` および `0x...0a02` のプリコンパイル。どちらのネットワークでも `0x08xx` のプリコンパイルは有効ではありません |
+| エミッションの上限と供給元 | 報告なし | エポックあたり `min_epoch_emission` 100,000 QOR、`max_epoch_emission` 161,795 QOR。`emission_source` は `mint`（2026 年 12 月 14 日に読み取り） |
+| EVM の有効な静的プリコンパイル | なし（`[]`） | 12 個（2026 年 12 月 14 日に読み取り）: `0x...0100`、`0x...0400`、標準のステーキング（`0x...0800`）、ディストリビューション（`0x...0801`）、ICS-20（`0x...0802`）、バンク（`0x...0804`）、ガバナンス（`0x...0805`）、スラッシング（`0x...0806`）の各プリコンパイル（2026 年 12 月 13 日のテストネットのガバナンス提案 78 で追加）、`0x...0901` のクロス VM ブリッジ（テストネットの提案 32 から有効。審査済みコントラクトの許可リスト付き）、`0x...0C01` の PRISM パラメータプリコンパイル、`0x...0a01` および `0x...0a02` のプリコンパイル |
 | PRISM エージェント（`x/rlconsensus`） | 観測モード、ポリシー未ロード。制御メッセージは無効化 | デモ用ポリシーを使用したシャドウモード（テストネットのガバナンスで設定）。`GET /qorechain/rlconsensus/v1/...` が応答します（v3.2.6 以降は両ネットワークで） |
 | スマートアカウント（`x/abstractaccount`） | `enabled` `false` | `enabled` `true` |
 | RDK（`x/rdk`） | `max_rollups` 100、`default_challenge_window` 604,800 s | `max_rollups` 200、`default_challenge_window` 3,600 s |
@@ -417,6 +459,7 @@ v3.2.5 以降、両ネットワークで同じ値が REST の `GET /qorechain/rd
 | ブロック時間とバリデータ | 約 4.8 秒、ボンドされたバリデータ 8 | 約 1.5 秒、ボンドされたバリデータ 4 |
 | バリデータのブロック署名 | Ed25519 のみ | Ed25519。ブロック 11,572,700（2026 年 12 月 9 日）からは、併せて ML-DSA-65 署名が必須 |
 | 手数料分配（バリデータ / バーン / トレジャリー / ステーカー / ライトノード / 開発者）、2026 年 12 月 11 日に読み取り | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| エミッションの分配（ステーク按分 / バリデータ均等 / トレジャリー / ライトノード / バーン）、2026 年 12 月 14 日に読み取り | 手数料の分配に従う | 77 / 10 / 10 / 3 / 0 |
 | トランザクションあたりの EVM ガス上限 | 30,000,000 | 16,777,216 |
 | 初回のポスト量子鍵登録 | 所有証明は任意 | 所有証明が必須（`pqc` コード 231） |
 | テストトークン | なし | fUSD、fETH、fBTC（[Faucet](/dashboard/faucet#fest-tokens)を参照） |

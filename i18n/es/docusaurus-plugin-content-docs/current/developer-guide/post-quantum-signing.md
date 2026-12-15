@@ -68,6 +68,8 @@ Datos clave:
 
 ## Registrar tu clave {#pqc-key-registration}
 
+Para una guía paso a paso que cubre cada punto de partida (cuenta nueva, clave existente, cuenta con vesting, una clave que ya no coincide), consulta [Registrar y demostrar tu clave poscuántica](/developer-guide/key-registration).
+
 Cada cuenta registra su clave pública ML-DSA-87 **una sola vez y de forma explícita**. No existe registro automático: una clave pública incluida en una transacción híbrida posterior (por ejemplo, la opción `includePqcPublicKey` del SDK) viaja en la extensión pero **no** la registra. Un **primer** registro es la única transacción de la lane Cosmos que puede firmarse de forma clásica, para que una cuenta recién creada pueda arrancar su primera clave; una cuenta que ya tiene una clave debe firmar en modo híbrido todos los mensajes de clave posteriores. Hazlo con el `qorechaind` de la release (un binario compilado desde el código fuente público no puede firmar; consulta [Compilar desde el código fuente](/developer-guide/building-from-source)), con QoreX o con `ensurePqcRegistered` del SDK:
 
 ```bash
@@ -113,7 +115,8 @@ Un registro puede demostrar que quien lo realiza posee el secreto de la nueva cl
 
 | Código | Significado |
 | --- | --- |
-| 20 | Se requiere firma híbrida: la transacción no lleva ninguna extensión PQC (solo un primer registro y un unjail de una cuenta sin clave están exentos) |
+| 8 | La cuenta no tiene ninguna clave registrada y la transacción no lleva ninguna extensión PQC (solo un primer registro y un unjail están exentos): registra primero la clave |
+| 20 | Se requiere firma híbrida: una cuenta con una clave registrada no envió ninguna extensión PQC, o una cuenta sin clave adjuntó una extensión que nada puede verificar |
 | 21 | La mitad ML-DSA-87 no se verificó, véase [más abajo](#code-21) |
 | 26, 27, 28 | Lane EVM: no hay ventana abierta o no hay clave / ventana agotada / límites de ventana no válidos, véase [Desarrollo EVM](/developer-guide/evm-development#evm-window) |
 | 45 | La clave clásica de un registro no es la clave secp256k1 comprimida del propio firmante |
@@ -275,7 +278,9 @@ El framing de **sign-bytes con extensión híbrida** compatible con wallets de Q
 
 Esta es la pieza que wallets e integradores usan para producir la **firma híbrida obligatoria** en la ruta de transacciones cosmos. En la versión actual de la cadena, las firmas híbridas son **obligatorias por defecto** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): toda transacción por la ruta cosmos debe llevar una firma Dilithium-5 junto a su firma clásica secp256k1. Consulta [Seguridad poscuántica](/architecture/post-quantum-security) para el modelo de aplicación.
 
-La firma clásica secp256k1 se calcula sobre los sign bytes estándar (que **excluyen** la extensión PQC), y la firma ML-DSA-87 se calcula y se adjunta como la extensión `PQCHybridSignature`. Como los sign bytes clásicos excluyen la extensión, la firma clásica sigue siendo válida entienda o no el verificador la parte PQC.
+Las dos firmas no cubren los mismos bytes, y el orden importa. Primero calcula la firma ML-DSA-87 sobre los sign bytes híbridos de arriba, que usan `B0`, el cuerpo **sin** la extensión PQC. Adjúntala al cuerpo como la extensión `PQCHybridSignature`. Después calcula la firma clásica secp256k1 sobre el `SignDoc` estándar de ese cuerpo **final**, extensión **incluida**. Una firma clásica hecha antes de adjuntar la extensión no se verifica.
+
+En la testnet, desde v3.3.0, una transacción con firma híbrida también se rechaza cuando los bytes de su cuerpo no son la codificación protobuf canónica. Las bibliotecas protobuf estándar producen esa codificación.
 
 Hay tres maneras de producir esta firma híbrida:
 

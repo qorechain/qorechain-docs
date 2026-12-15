@@ -68,6 +68,8 @@ Fapte cheie:
 
 ## Înregistrarea cheii {#pqc-key-registration}
 
+Pentru un ghid pas cu pas care acoperă fiecare punct de plecare (cont nou, cheie existentă, cont cu vesting, o cheie care nu se mai potrivește), vezi [Înregistrarea și dovedirea cheii post-cuantice](/developer-guide/key-registration).
+
 Fiecare cont își înregistrează cheia publică ML-DSA-87 **o singură dată, în mod explicit**. Nu există înregistrare automată: o cheie publică inclusă într-o tranzacție hibridă ulterioară (de exemplu opțiunea `includePqcPublicKey` a SDK-ului) este transportată în extensie, dar **nu** o înregistrează. O **primă** înregistrare este singura tranzacție pe lane-ul Cosmos care poate fi semnată clasic, astfel încât un cont nou-nouț își poate iniția prima cheie; un cont care are deja o cheie trebuie să semneze hibrid orice mesaj de cheie ulterior. Fă-o cu `qorechaind` din release (un binar compilat din sursa publică nu poate semna; vezi [Compilare din sursă](/developer-guide/building-from-source)), cu QoreX sau cu `ensurePqcRegistered` din SDK:
 
 ```bash
@@ -113,7 +115,8 @@ O înregistrare poate dovedi că cel care o face deține secretul noii chei. Che
 
 | Cod | Semnificație |
 | --- | --- |
-| 20 | Semnătură hibridă necesară: tranzacția nu poartă nicio extensie PQC (doar o primă înregistrare și un unjail făcut de un cont fără cheie sunt scutite) |
+| 8 | Contul nu are nicio cheie înregistrată, iar tranzacția nu poartă nicio extensie PQC (doar o primă înregistrare și un unjail sunt scutite): înregistrați mai întâi cheia |
+| 20 | Semnătură hibridă necesară: un cont cu o cheie înregistrată nu a trimis nicio extensie PQC, sau un cont fără cheie a atașat o extensie pe care nimic nu o poate verifica |
 | 21 | Jumătatea ML-DSA-87 nu s-a verificat, vezi [mai jos](#code-21) |
 | 26, 27, 28 | Lane-ul EVM: nicio fereastră deschisă sau nicio cheie / fereastră epuizată / limite de fereastră invalide, vezi [Dezvoltare EVM](/developer-guide/evm-development#evm-window) |
 | 45 | Cheia clasică dintr-o înregistrare nu este cheia secp256k1 comprimată a semnatarului însuși |
@@ -275,7 +278,9 @@ Framing-ul QoreChain al **sign-bytes cu extensie hibridă**, compatibil cu porto
 
 Aceasta este piesa pe care portofelele și integratorii o folosesc pentru a produce **semnătura hibridă obligatorie** pe calea de tranzacții cosmos. Începând cu versiunea curentă a lanțului, semnăturile hibride sunt **obligatorii în mod implicit** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): fiecare tranzacție pe calea cosmos trebuie să poarte o semnătură Dilithium-5 alături de semnătura sa clasică secp256k1. Vezi [Securitate post-cuantică](/architecture/post-quantum-security) pentru modelul de aplicare.
 
-Semnătura clasică secp256k1 este calculată peste sign bytes standard (care **exclud** extensia PQC), iar semnătura ML-DSA-87 este calculată și atașată ca extensia `PQCHybridSignature`. Deoarece sign bytes clasice exclud extensia, semnătura clasică rămâne validă indiferent dacă un verificator înțelege sau nu partea PQC.
+Cele două semnături nu acoperă aceiași octeți, iar ordinea contează. Calculați mai întâi semnătura ML-DSA-87 peste sign-bytes hibrizi de mai sus, care folosesc `B0`, corpul **fără** extensia PQC. Atașați-o corpului ca extensia `PQCHybridSignature`. Apoi calculați semnătura clasică secp256k1 peste `SignDoc`-ul standard al acelui corp **final**, extensia **inclusă**. O semnătură clasică făcută înainte de atașarea extensiei nu se verifică.
+
+Pe testnet, începând cu v3.3.0, o tranzacție cu semnătură hibridă este refuzată și atunci când octeții corpului ei nu sunt codificarea protobuf canonică. Bibliotecile protobuf standard produc această codificare.
 
 Există trei moduri de a produce această semnătură hibridă:
 

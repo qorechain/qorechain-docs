@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-`~/.hermes/config.toml` dosyasını açın ve QoreChain düğümünün yer tutucularını (`YOUR-QORECHAIN-NODE`) çalıştırdığınız bir testnet düğümünün RPC, gRPC ve WebSocket adresleriyle değiştirin. QoreChain'in genel gRPC uç noktası yoktur, bu yüzden kendi düğümünüze ihtiyacınız var; bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node) ve [Test Ağına Bağlanma](/getting-started/connecting-to-testnet). Her ayar [Yapılandırma](/qorel/configuration) sayfasında açıklanır.
+`~/.hermes/config.toml` dosyasını açın ve QoreChain düğümünün yer tutucularını (`YOUR-QORECHAIN-NODE`) çalıştırdığınız bir testnet düğümünün RPC, gRPC ve WebSocket adresleriyle değiştirin. QoreChain'in genel yerel (native) gRPC uç noktası yoktur, bu yüzden kendi düğümünüze ihtiyacınız var; bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node) ve [Test Ağına Bağlanma](/getting-started/connecting-to-testnet). Her ayar [Yapılandırma](/qorel/configuration) sayfasında açıklanır.
 
 Örnek yapılandırmada iki zincir vardır: `signing = 'qorechain-hybrid'` olan `qorechain-diana` ve varsayılan standart imzalamalı `provider`. Röleyi QoreChain'de `transfer/channel-0` ve Hub testnet'inde `transfer/channel-600` ile sınırlar.
 
@@ -157,7 +157,7 @@ Zaman aşımından önce teslim edilmeyen bir transfer, relayer tarafından kayn
 ## Sınırlar ve bilinen sorunlar {#limits}
 
 - **Yalnızca testnet.** Mainnet IBC açık değildir; bu akışı mainnet'e yöneltmeyin.
-- **Kendi QoreChain düğümünüze ihtiyacınız var.** Genel bir yerel gRPC uç noktası yoktur (REST ana makineleri yalnızca gRPC-web'e yanıt verir).
+- **Kendi QoreChain düğümünüze ihtiyacınız var.** Genel bir yerel (native) gRPC uç noktası yoktur (REST ana makineleri yalnızca gRPC-web'e yanıt verir).
 - **Yeni bir kanal her iki zincirde ücrete mal olur** ve bir istemci ile bir bağlantı ekler. Kendi kanalınıza ihtiyacınız yoksa `channel-0` rölelemeyi tercih edin.
 - **Hub tarafı genel uç noktalar hız sınırı uygulayabilir.** QORel yeniden denemeye devam eder, ancak sürekli röle için kendi düğümlerinizi kullanın.
 - **Röleleninceye kadar beklemede.** Kanal için çalışan bir relayer yoksa, bir tane başlatılana veya paket zaman aşımına uğrayana kadar transfer beklemede kalır.

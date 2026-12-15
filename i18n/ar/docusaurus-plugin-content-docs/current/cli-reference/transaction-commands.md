@@ -53,7 +53,7 @@ qorechaind tx <module> <command> [args] [flags]
 
 ## التوقيع الهجين مطلوب على مسار Cosmos {#hybrid-signing}
 
-قيمة `hybrid_signature_mode` هي `required` على الشبكتين (`qorechaind query pqc hybrid-mode`). يجب أن تحمل كل معاملة على مسار Cosmos توقيع ML-DSA-87 (Dilithium-5) إلى جانب توقيع secp256k1؛ ويُرفض الأمر العادي `tx bank send ... -y` (فضاء الأكواد `pqc`، الرمز 20). الاستثناءات الوحيدة، منذ v3.2.3 على الشبكة الرئيسية، هي:
+قيمة `hybrid_signature_mode` هي `required` على الشبكتين (`qorechaind query pqc hybrid-mode`). يجب أن تحمل كل معاملة على مسار Cosmos توقيع ML-DSA-87 (Dilithium-5) إلى جانب توقيع secp256k1؛ ويُرفض الأمر العادي `tx bank send ... -y` (فضاء الأكواد `pqc`، الرمز 20؛ والرمز 8 عندما لا يكون للحساب مفتاح مسجَّل بعد). الاستثناءات الوحيدة، منذ v3.2.3 على الشبكة الرئيسية، هي:
 
 - **أول** تسجيل لمفتاح PQC لحساب لا يملك مفتاحاً بعد (`register-key-v2`؛ أما `register-key` القديم فترفضه شبكة الاختبار)، حتى يتمكن الحساب الجديد من التمهيد (bootstrap)؛
 - إصلاح سجل حساب لا يحتوي على مفتاح صالح للاستخدام، باستخدام `register-key-v2`؛

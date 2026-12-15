@@ -460,10 +460,10 @@ yeniden dener. Birim testlerinde, testin canlı bir düğüme bağımlı olmamas
 
 ### Hibrit işlem sözleşmesi (üst düzey)
 
-İşlem, standart imza baytları (PQC uzantısını **hariç tutar**) üzerinden
-klasik olarak imzalanır ve ML-DSA-87 imzası hesaplanıp `PQCHybridSignature`
-uzantısı olarak eklenir. Klasik imza baytları uzantıyı hariç tuttuğundan,
-doğrulayıcı PQC kısmını anlasın ya da anlamasın klasik imza geçerli kalır.
+ML-DSA-87 imzası önce, hibrit imza baytları (PQC uzantısı **olmayan** gövde)
+üzerinden hesaplanır ve `PQCHybridSignature` uzantısı olarak eklenir. Klasik
+imza daha sonra, uzantı **dahil** son gövdenin standart imza baytları
+üzerinden yapılır.
 Alt düzey yardımcılar (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) ve uçtan uca
 oluşturucular (`buildHybridTx`, `signAndBroadcastHybrid`) ileri düzey kullanım

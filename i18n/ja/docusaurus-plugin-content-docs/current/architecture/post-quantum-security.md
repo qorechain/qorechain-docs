@@ -129,7 +129,7 @@ EIP-7702 の認可タプルは、署名したアカウントにコードをイ�
 
 ### コサインフロー
 
-準拠する cosmos トランザクションを生成するには、従来の secp256k1 署名が標準のサインバイト（PQC 拡張を除く）に対して計算され、Dilithium-5 署名が v2 署名バイト（下記の[署名バイト（v2）](#sign-bytes-v2)を参照）に対して計算されて `PQCHybridSignature` 拡張として添付されます。標準の CosmJS / リレーヤーツールは、cosmos パスでトランザクションを行うためにこの拡張を生成する必要があります。現在、これは以下を介して行われます。
+準拠する cosmos トランザクションを生成するには、まず Dilithium-5 署名を v2 署名バイト（下記の[署名バイト（v2）](#sign-bytes-v2)を参照。PQC 拡張を除いた本体を使用します）に対して計算し、`PQCHybridSignature` 拡張として添付します。その後、従来の secp256k1 署名を、拡張を含む最終的な本体の標準のサインバイトに対して計算します。標準の CosmJS / リレーヤーツールは、cosmos パスでトランザクションを行うためにこの拡張を生成する必要があります。現在、これは以下を介して行われます。
 
 * `qorechaind tx pqc gen-key <name>` — Dilithium-5 鍵を生成します。
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — `--generate-only` で構築したトランザクションに Dilithium-5 コサインを添付します。

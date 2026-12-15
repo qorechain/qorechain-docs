@@ -53,7 +53,7 @@ Una firma ibrida aggiunge circa 4,7 KB a una transazione, addebitati a 10 gas pe
 
 ## La firma ibrida è obbligatoria sulla lane Cosmos {#hybrid-signing}
 
-`hybrid_signature_mode` è `required` su entrambe le reti (`qorechaind query pqc hybrid-mode`). Ogni transazione della lane Cosmos deve portare una firma ML-DSA-87 (Dilithium-5) accanto alla firma secp256k1; un semplice `tx bank send ... -y` viene rifiutato (codespace `pqc`, codice 20). Le uniche esenzioni, dalla v3.2.3 della mainnet, sono:
+`hybrid_signature_mode` è `required` su entrambe le reti (`qorechaind query pqc hybrid-mode`). Ogni transazione della lane Cosmos deve portare una firma ML-DSA-87 (Dilithium-5) accanto alla firma secp256k1; un semplice `tx bank send ... -y` viene rifiutato (codespace `pqc`, codice 20; codice 8 quando l'account non ha ancora una chiave registrata). Le uniche esenzioni, dalla v3.2.3 della mainnet, sono:
 
 - la **prima** registrazione della chiave PQC di un account che non ha ancora alcuna chiave (`register-key-v2`; il vecchio `register-key` è rifiutato sulla testnet), così un nuovo account può eseguire il bootstrap;
 - la riparazione di un record di account che non contiene alcuna chiave utilizzabile, con `register-key-v2`;

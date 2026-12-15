@@ -81,7 +81,7 @@ QoreChain, işlemleri türe göre sınıflandıracak ve her şeride bir öncelik
 ### Şerit Yapılandırması
 
 | Şerit       |       Öncelik | Planlanan Blok Alanı | İşlem Türü                                       |
-| ----------- | ------------: | ----------: | ------------------------------------------------ |
+| ----------- | ------------: | ------------------: | ------------------------------------------------ |
 | **PQC**     | 100 (en yüksek) |       %15 | Kuantum sonrası hibrit imzalı işlemler           |
 | **MEV**     |            90 |         %20 | FairBlock tIBE ile şifrelenmiş işlemler          |
 | **AI**      |            80 |         %15 | Yapay zeka ile puanlanmış ve ücret optimize edilmiş işlemler |

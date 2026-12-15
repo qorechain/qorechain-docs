@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-Ouvrez `~/.hermes/config.toml` et remplacez les valeurs fictives du nœud QoreChain (`YOUR-QORECHAIN-NODE`) par les adresses RPC, gRPC et WebSocket d'un nœud testnet que vous exploitez. QoreChain n'a pas de point d'accès gRPC public : il vous faut donc votre propre nœud ; voir [Exécuter un nœud](/developer-guide/running-a-node) et [Se connecter au testnet](/getting-started/connecting-to-testnet). Chaque paramètre est expliqué sur [Configuration](/qorel/configuration).
+Ouvrez `~/.hermes/config.toml` et remplacez les valeurs fictives du nœud QoreChain (`YOUR-QORECHAIN-NODE`) par les adresses RPC, gRPC et WebSocket d'un nœud testnet que vous exploitez. QoreChain n'a pas de point d'accès gRPC natif public : il vous faut donc votre propre nœud ; voir [Exécuter un nœud](/developer-guide/running-a-node) et [Se connecter au testnet](/getting-started/connecting-to-testnet). Chaque paramètre est expliqué sur [Configuration](/qorel/configuration).
 
 La configuration d'exemple comporte deux chaînes : `qorechain-diana` avec `signing = 'qorechain-hybrid'`, et `provider` avec la signature standard par défaut. Elle limite le relais à `transfer/channel-0` sur QoreChain et à `transfer/channel-600` sur le testnet du Hub.
 

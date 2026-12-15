@@ -23,14 +23,14 @@ QoreChain'in ekonomik modeli yerel **QOR** token'ını merkeze alır ve **sonlu,
 | **Bech32 öneki**          | `qor` (hesaplar: `qor1...`, validatörler: `qorvaloper...`) |
 
 :::note
-Bu sayfadaki rakamlar, ilk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu: 29 Haziran 2026), 9 Aralık 2026'dan beri **v3.2.10** sürümünü çalıştıran (4.653.500 yüksekliği, yönetişim önerisi 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, öneri 16; v3.2.6, 4.020.000 yüksekliğinde 4 Kasım 2026'da, öneri 15, v3.2.5, 3.906.833 yüksekliğinde 29 Ekim 2026'da, öneri 14, ve v3.2.4, 3.742.566 yüksekliğinde 23 Ekim 2026'da uygulanmıştı) **mainnet**'i (`qorechain-vladi`, EVM zincir ID **9801**) tanımlar. İmzalama, adresler, ondalıklar, memolar ve ücretler v3.2.6 veya v3.2.7'de değişmedi. **`qorechain-diana`** testnet'inin (EVM zincir ID **9800**, 8 Aralık 2026'dan beri sürüm **v3.3.0**) kendi emisyon ve arz geçmişi vardır (testnet arzı mainnet'inkinin çok üzerindedir ve emisyonu zaten üst sınırı aşmıştır), bu nedenle mainnet rakamlarını kullanın. Her blokla değişen tutarlar, okundukları tarihle işaretlenmiştir (23 Ekim 2026).
+Bu sayfadaki rakamlar, ilk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu: 29 Haziran 2026), 9 Aralık 2026'dan beri **v3.2.10** sürümünü çalıştıran (4.653.500 yüksekliği, yönetişim önerisi 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde, öneri 16; v3.2.6, 4.020.000 yüksekliğinde 4 Kasım 2026'da, öneri 15, v3.2.5, 3.906.833 yüksekliğinde 29 Ekim 2026'da, öneri 14, ve v3.2.4, 3.742.566 yüksekliğinde 23 Ekim 2026'da uygulanmıştı) **mainnet**'i (`qorechain-vladi`, EVM zincir ID **9801**) tanımlar. İmzalama, adresler, ondalıklar, memolar ve ücretler v3.2.6 veya v3.2.7'de değişmedi. **`qorechain-diana`** testnet'inin (EVM zincir ID **9800**, 8 Aralık 2026'dan beri sürüm **v3.3.0**) kendi emisyon ve arz geçmişi vardır (testnet arzı mainnet'inkinin çok üzerindedir ve emisyonu zaten üst sınırı aşmıştır), bu nedenle mainnet rakamlarını kullanın. Her blokla değişen tutarlar, okundukları tarihle işaretlenmiştir.
 :::
 
 ---
 
 ## Arz ve Emisyon Modeli {#supply-and-emission}
 
-QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.420.000.000 QOR**'du (4.500.000.000 QOR planlanmıştı; 80.000.000 QOR, %1,78, genesis'ten önce Token Üretim Etkinliği'nde yakıldı). Genesis'ten sonra protokol arzı iki mekanizmayla değiştirir:
+QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.420.000.000 QOR**'du (4.500.000.000 QOR planlanan tahsisti; bunun 80.000.000 QOR'luk Burn Reserve payı (%1,78) hiç basılmadı, dolayısıyla zincir üzerinde yakılmış da sayılmaz). Genesis'ten sonra protokol arzı iki mekanizmayla değiştirir:
 
 * **Emisyon** — `x/inflation` modülü, **590.000.000 QOR'luk sabit kümülatif üst sınır** altında her epoch'ta sabit bir miktar basar. Basılan token'lar ücret toplayıcıya girer ve işlem ücretleriyle aynı ücret bölüşümünden geçer (bkz. [Ücret Dağılımı](#fee-distribution)).
 * **Yakmalar** — `x/burn` modülü, ücret toplayıcıdaki her şeyin yakma payını kalıcı olarak kaldırır.
@@ -43,20 +43,20 @@ QoreChain'in **sonlu, üst sınırlı bir arz yolu** vardır. Genesis arzı **4.
 | Epoch başına emisyon | **86.000 QOR** (yönetişim önerisi 10'a kadar 16.239 QOR; 86.000 QOR'luk ilk epoch 3.672.000 numaralı blokta başlar) |
 | Epoch uzunluğu | 43.200 blok (yaklaşık 4,8 sn'lik bir blok süresiyle yaklaşık 57,5 saat; 11 Aralık 2026'da ölçüldü) |
 | Kümülatif üst sınır (`max_total_emission`) | **590.000.000 QOR** (öneri 10'a kadar 114.285.714 QOR) |
-| Şimdiye kadar basılan (23 Ekim 2026, epoch 86) | 105.420.896,21 QOR (üst sınırın %17,87'si) |
-| Üst sınıra kalan | 484.579.103,79 QOR (epoch başına 86.000 QOR ile yaklaşık 5.635 epoch; sonuncusu kısmidir) |
+| Şimdiye kadar basılan (14 Aralık 2026, epoch 109) | 107.464.899,21 QOR (üst sınırın %18,21'i) |
+| Üst sınıra kalan | 482.535.100,79 QOR (epoch başına 86.000 QOR ile yaklaşık 5.611 epoch; sonuncusu kısmidir) |
 
 Üst sınıra ulaşıldığında modül kalıcı olarak basmayı durdurur; bundan sonra ödüller yalnızca işlem ücretlerinden gelir. Emisyon rakamları yönetişim tarafından belirlendi: öneri #4 (26 Ağustos 2026) özgün azalan takvimin yerine sabit bir üst sınır altında sabit bir miktar koydu ve öneri #10 (tüm bağlı stake lehte oy kullanarak 19 Ekim 2026'da kabul edildi) bu miktarı epoch başına 16.239 QOR'dan 86.000 QOR'a değiştirdi ve üst sınırı 114.285.714 QOR'dan 590.000.000 QOR'a yükseltti. Epoch uzunluğu değişmedi. Takvim değerleri (1–5. yıllar için %17,5, %11, %7, %7, %2) modül parametrelerinde saklanmaya devam eder ancak `fixed` modunda kullanılmaz.
 
 Basılan toplam, kalan miktar ve sonraki epoch yüksekliği `GET /qorechain/inflation/v1/epoch_info` adresinde canlıdır (`current_inflation_rate` alanı, `fixed` modunun kullanmadığı eski yıl bazlı oranı bildirir).
 
-QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi doğrulanmamış olarak değerlendirin. Güncel rakamlar zincir durumundan okunabilir: arz `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` adresinde (23 Ekim 2026'da 4.493.785.581,46 QOR), yakma toplamları ise `GET /qorechain/burn/v1/stats` adresindedir.
+QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi doğrulanmamış olarak değerlendirin. Güncel rakamlar zincir durumundan okunabilir: arz `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` adresinde (14 Aralık 2026'da 4.495.125.137,09 QOR), yakma toplamları ise `GET /qorechain/burn/v1/stats` adresindedir.
 
 ---
 
 ## x/burn — Çok Kanallı Yakma Motoru
 
-`x/burn` modülü bugün mainnet'te **14 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te yalnızca `gas_fee`, `failed_tx` (v3.2.2'den beri) ve `staking_tier_penalty` için kayıtlı yakma vardır (11 Aralık 2026'da okundu: yaklaşık 32.193.998 QOR, 0,57 QOR ve 588,05 QOR); diğerlerinde kayıtlı yakma yoktur. `staking_tier_penalty`, zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (v3.2.4'ten beri; bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` v3.2.8'de eklendi ve yalnızca testnet'te kayıtlı yakmaları vardır.
+`x/burn` modülü bugün mainnet'te **14 yakma kaynağı** tanımlar. Yakılan her token arzdan kalıcı olarak kaldırılır. Mainnet'te yalnızca `gas_fee`, `failed_tx` (v3.2.2'den beri) ve `staking_tier_penalty` için kayıtlı yakma vardır (14 Aralık 2026'da okundu: yaklaşık 32.219.823 QOR, 0,60 QOR ve 588,05 QOR); diğerlerinde kayıtlı yakma yoktur. `staking_tier_penalty`, zaman kilitli bir delegasyon erken açıldığında yakılan cezayı kaydeder (v3.2.4'ten beri; bkz. [Staking ve Delegasyon](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` v3.2.8'de eklendi ve yalnızca testnet'te kayıtlı yakmaları vardır.
 
 ### Yakma Kanalları
 
@@ -70,7 +70,7 @@ QoreChain canlı bir staking getirisi rakamı sunmaz; alıntılanan her yüzdeyi
 | 6  | `failed_tx`         | Başarısız işlem gası            | Başarısız işlemlerden gelen gas'ın %10'u yakılır (zincir tarafından v3.2.2'den itibaren uygulanır) |
 | 7  | `xqore_penalty`     | xQORE erken çıkış cezaları      | Ceza tutarları yakma sürecinden geçirilir       |
 | 8  | `auto_buyback`      | Otomatik geri alım programı     | Protokol düzeyinde otomatik yakmalar            |
-| 9  | `tge`               | Token üretim etkinliği          | 80.000.000 QOR'luk TGE yakması genesis'ten önce gerçekleşti (genesis arzı 4.420.000.000 QOR'dur); bu kanal ayrılmıştır ve 0 kaydeder |
+| 9  | `tge`               | Token üretim etkinliği          | Ayrılmıştır ve 0 kaydeder. 4.500.000.000 QOR'luk planın 80.000.000 QOR'luk Burn Reserve payı hiç basılmadı: genesis 4.420.000.000 QOR oluşturdu |
 | 10 | `rollup_create`     | Rollup dağıtımı                 | Rollup oluşturma stake'inin %1'i yakılır        |
 | 11 | `milestone`         | İşlem sayısı kilometre taşları  | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz tetiklenen yok) |
 | 12 | `amm`               | AMM                             | AMM protokol ücretleri için ayrılmıştır (mainnet'te kayıt yok) |
@@ -106,7 +106,7 @@ Paylar şunlardır:
 Paylar zincir üzerinde uygulanır ve her zaman tam olarak %100'e ulaşmalıdır.
 
 :::note Bölüşümden fiilen ne geçiyor
-Bölüşüm, hem işlem ücretlerini hem de `x/inflation` tarafından basılan epoch emisyonunu tutan ücret toplayıcıdaki her şeye uygulanır. Pratikte bugün neredeyse tamamı emisyondur: basılan 105.420.896 QOR'un 31.626.315 QOR'u (%30,0) gas ücreti kanalı üzerinden yakıldı. v3.2.0 yükseltmesine (25 Eylül 2026, yükseklik 2.981.742) kadar, %10'luk staker payı hiçbir talebi karşılamadan dağıtım modülünün bakiyesine taşınıyordu; bu yüzden stakerlar ve validatörler birlikte %47 değil %37 alıyordu; o yükseklikten itibaren staker payı normal bir staking ödülü olarak ödenir. Halihazırda sıkışmış tutar zincir üzerinde kayıt altına alındı ve o zamandan beri yönetişim oylamalarıyla serbest bırakıldı — bkz. [Sıkışmış Staker Payı ve Light Node Rezervi](#stranded-and-reserve).
+Bölüşüm, hem işlem ücretlerini hem de `x/inflation` tarafından basılan epoch emisyonunu tutan ücret toplayıcıdaki her şeye uygulanır. Pratikte bugün neredeyse tamamı emisyondur: basılan 107.464.899 QOR'un 32.219.823 QOR'u (%30,0) gas ücreti kanalı üzerinden yakıldı (14 Aralık 2026). v3.2.0 yükseltmesine (25 Eylül 2026, yükseklik 2.981.742) kadar, %10'luk staker payı hiçbir talebi karşılamadan dağıtım modülünün bakiyesine taşınıyordu; bu yüzden stakerlar ve validatörler birlikte %47 değil %37 alıyordu; o yükseklikten itibaren staker payı normal bir staking ödülü olarak ödenir. Halihazırda sıkışmış tutar zincir üzerinde kayıt altına alındı ve o zamandan beri yönetişim oylamalarıyla serbest bırakıldı — bkz. [Sıkışmış Staker Payı ve Light Node Rezervi](#stranded-and-reserve).
 :::
 
 ### Yakma Parametreleri
@@ -124,7 +124,7 @@ Bölüşüm, hem işlem ücretlerini hem de `x/inflation` tarafından basılan e
 | `light_node_share`       | 0.03                          | Light node'lara giden pay                        |
 | `enabled`                | true                          | Modül etkinleştirme bayrağı                      |
 
-Bunlar mainnet değerleridir. Testnet şu anda farklı paylar kullanır; `/qorechain/burn/v1/params` adresinden okuyun.
+Bunlar mainnet değerleridir. Testnet şu anda farklı paylar kullanır; bkz. [Testnet ve mainnet arasındaki farklar](/appendix/chain-parameters#testnet-differences) veya `/qorechain/burn/v1/params` adresinden okuyun.
 
 Her yakma olayı; kaynağı, tutarı, blok yüksekliği ve ilişkili işlem hash'i ile birlikte zincir üzerinde kaydedilir. Toplu istatistikler kanal başına ve toplamda sorgulanabilir.
 
@@ -222,7 +222,7 @@ Modülün parametreleri ve epoch kaydı, v3.2.3'ten beri mainnet'te REST üzerin
 
 ## Yakma ve Emisyon Karşılaştırması
 
-Emisyon üst sınırlıdır (toplamda 590.000.000 QOR) ve yakma payı, emisyon dahil ücret toplayıcıya giren her şeye uygulanır. Bugüne kadar (23 Ekim 2026) 105.420.896 QOR basılmasına karşılık 31.626.315 QOR yakıldı, dolayısıyla arz (4.493.785.581 QOR) şu anda genesis seviyesinin üzerindedir. Üst sınıra ulaşıldıktan sonra arz yalnızca yakılan miktar kadar azalabilir.
+Emisyon üst sınırlıdır (toplamda 590.000.000 QOR) ve yakma payı, emisyon dahil ücret toplayıcıya giren her şeye uygulanır. Bugüne kadar (14 Aralık 2026) 107.464.899 QOR basılmasına karşılık `x/burn` üzerinden 32.220.412 QOR yakıldı, dolayısıyla arz (4.495.125.137 QOR) şu anda genesis seviyesinin üzerindedir. Üst sınıra ulaşıldıktan sonra arz yalnızca yakılan miktar kadar azalabilir.
 
 ---
 

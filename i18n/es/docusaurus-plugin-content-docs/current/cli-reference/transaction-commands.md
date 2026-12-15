@@ -53,7 +53,7 @@ Una firma híbrida añade unos 4.7 KB a una transacción, que se cobran a 10 de 
 
 ## La firma híbrida es obligatoria en la vía Cosmos {#hybrid-signing}
 
-`hybrid_signature_mode` es `required` en ambas redes (`qorechaind query pqc hybrid-mode`). Toda transacción de la vía Cosmos debe llevar una firma ML-DSA-87 (Dilithium-5) junto a la firma secp256k1; un simple `tx bank send ... -y` se rechaza (codespace `pqc`, código 20). Las únicas excepciones, desde la mainnet v3.2.3, son:
+`hybrid_signature_mode` es `required` en ambas redes (`qorechaind query pqc hybrid-mode`). Toda transacción de la vía Cosmos debe llevar una firma ML-DSA-87 (Dilithium-5) junto a la firma secp256k1; un simple `tx bank send ... -y` se rechaza (codespace `pqc`, código 20; código 8 cuando la cuenta aún no tiene ninguna clave registrada). Las únicas excepciones, desde la mainnet v3.2.3, son:
 
 - el **primer** registro de clave PQC de una cuenta que aún no tiene ninguna clave (`register-key-v2`; el antiguo `register-key` se rechaza en la testnet), para que una cuenta nueva pueda arrancar (bootstrap);
 - la reparación, con `register-key-v2`, de un registro de cuenta que no contiene ninguna clave utilizable;

@@ -140,6 +140,27 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
 
 Weitere Flags: `--funds <coins>` (nur bei QoreChain Native-Zielen) und `--async`, um den Aufruf in die Warteschlange zu stellen, statt ihn sofort auszuführen. Signieren und senden Sie `tx.json` mit `tx pqc cosign` (siehe [Post-Quanten-Signierung](/developer-guide/post-quantum-signing)); die Gebühren-Untergrenze beträgt 0.1 uqor pro Gas. Ein Aufruf in die eigene Lane des Aufrufers wird abgelehnt (seit v3.2.3). Die vorhandenen Richtungen finden Sie unter [Wer was aufrufen kann](#who-can-call-what).
 
+### Payload für ein SVM-Programm {#svm-payload}
+
+Für das Ziel `svm` wird der Payload nicht unverändert an das Programm übergeben. Er listet die Konten auf, die das Programm verwenden darf, danach die Instruktionsdaten:
+
+| Teil | Größe |
+| --- | --- |
+| Anzahl der Konten | 8 Bytes, Big-Endian |
+| Für jedes Konto: Adresse, dann Flags (`1` Signierer, `2` beschreibbar) | 32 + 1 Bytes |
+| Länge der Daten | 8 Bytes, Big-Endian |
+| Instruktionsdaten | so viele Bytes, wie die Länge angibt |
+
+Keine Konten und die Daten `hello` ergeben `0000000000000000` + `0000000000000005` + `68656c6c6f`:
+
+```bash
+qorechaind tx crossvm call svm <program-id> \
+  --payload 0000000000000000000000000000000568656c6c6f \
+  --from mykey --generate-only > tx.json
+```
+
+Ein Payload, der diesem Aufbau nicht folgt, etwa mit falscher Datenlänge oder übrig gebliebenen Bytes, wird mit Code 15 (`invalid instruction data`) abgelehnt.
+
 :::caution Im Mainnet deaktiviert
 `MsgCrossVMCall` ist im Mainnet durch den Circuit Breaker abgeschaltet, daher kann der Befehl dort heute nicht erfolgreich sein. (Release-Binärdateien vor v3.2.3 bauten außerdem eine Nachricht, die ihre eigene Validierung nicht bestand, weil die Quell-VM leer war; spätere Binärdateien beheben das.) Im Testnet ist die Nachricht aktiviert und die SVM-Lane offen, im Rahmen der Regeln unter [Wer was aufrufen kann](#who-can-call-what).
 :::

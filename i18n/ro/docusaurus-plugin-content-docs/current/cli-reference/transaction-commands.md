@@ -53,7 +53,7 @@ O semnătură hibridă adaugă aproximativ 4,7 KB unei tranzacții, taxați la 1
 
 ## Semnarea hibridă este obligatorie pe calea Cosmos {#hybrid-signing}
 
-`hybrid_signature_mode` este `required` pe ambele rețele (`qorechaind query pqc hybrid-mode`). Fiecare tranzacție de pe calea Cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura secp256k1; un simplu `tx bank send ... -y` este respins (codespace `pqc`, cod 20). Singurele excepții, începând cu mainnet v3.2.3, sunt:
+`hybrid_signature_mode` este `required` pe ambele rețele (`qorechaind query pqc hybrid-mode`). Fiecare tranzacție de pe calea Cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura secp256k1; un simplu `tx bank send ... -y` este respins (codespace `pqc`, cod 20; cod 8 când contul nu are încă o cheie înregistrată). Singurele excepții, începând cu mainnet v3.2.3, sunt:
 
 - **prima** înregistrare a unei chei PQC pentru un cont care nu are încă nicio cheie (`register-key-v2`; comanda legacy `register-key` este refuzată pe testnet), astfel încât un cont nou să poată face bootstrap;
 - repararea unei înregistrări de cont care nu conține nicio cheie utilizabilă, cu `register-key-v2`;

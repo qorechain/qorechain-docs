@@ -34,7 +34,7 @@ mkdir -p ~/.hermes
 curl -o ~/.hermes/config.toml https://raw.githubusercontent.com/qorechain/QORel/main/packaging/config.example.toml
 ```
 
-`~/.hermes/config.toml` を開き、QoreChain ノードのプレースホルダー（`YOUR-QORECHAIN-NODE`）を、ご自身が運用するテストネットノードの RPC、gRPC、WebSocket のアドレスに置き換えます。QoreChain には公開 gRPC エンドポイントがないため、ご自身のノードが必要です。[ノードの運用](/developer-guide/running-a-node)と[テストネットへの接続](/getting-started/connecting-to-testnet)を参照してください。すべての設定は[設定](/qorel/configuration)で説明しています。
+`~/.hermes/config.toml` を開き、QoreChain ノードのプレースホルダー（`YOUR-QORECHAIN-NODE`）を、ご自身が運用するテストネットノードの RPC、gRPC、WebSocket のアドレスに置き換えます。QoreChain には公開ネイティブ gRPC エンドポイントがないため、ご自身のノードが必要です。[ノードの運用](/developer-guide/running-a-node)と[テストネットへの接続](/getting-started/connecting-to-testnet)を参照してください。すべての設定は[設定](/qorel/configuration)で説明しています。
 
 サンプル設定には 2 つのチェーンがあります。`signing = 'qorechain-hybrid'` の `qorechain-diana` と、デフォルトの標準署名を使う `provider` です。リレーは、QoreChain の `transfer/channel-0` と Hub テストネットの `transfer/channel-600` に限定されています。
 

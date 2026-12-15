@@ -129,7 +129,7 @@ Una tupla di autorizzazione EIP-7702 installa codice sull'account che l'ha firma
 
 ### Flusso di cofirma
 
-Per produrre una transazione cosmos conforme, la firma classica secp256k1 viene calcolata sui sign bytes standard (che escludono l'estensione PQC), e una firma Dilithium-5 viene calcolata sui byte firmati v2 (vedi [Byte firmati (v2)](#sign-bytes-v2) più sotto) e allegata come estensione `PQCHybridSignature`. Il tooling standard CosmJS / relayer deve produrre questa estensione per transare sul percorso cosmos. Oggi ciò viene fatto tramite:
+Per produrre una transazione cosmos conforme, prima si calcola una firma Dilithium-5 sui byte firmati v2 (vedi [Byte firmati (v2)](#sign-bytes-v2) più sotto, che usano il corpo senza l'estensione PQC) e la si allega come estensione `PQCHybridSignature`. La firma classica secp256k1 viene poi calcolata sui sign bytes standard del corpo finale, estensione inclusa. Il tooling standard CosmJS / relayer deve produrre questa estensione per transare sul percorso cosmos. Oggi ciò viene fatto tramite:
 
 * `qorechaind tx pqc gen-key <name>` — genera una chiave Dilithium-5.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — allega la cofirma Dilithium-5 a una transazione costruita con `--generate-only`.

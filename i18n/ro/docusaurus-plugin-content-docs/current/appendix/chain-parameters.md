@@ -53,6 +53,8 @@ Configurația modulului (`qorechaind query ai config`):
 | `routing_strategy`  | `reputation_weighted`  | Strategia de rutare                                                         |
 | `risk_threshold`    | `0.8`                  | Pragul scorului de risc                                                     |
 | `max_tx_per_minute` | `600`                  | Limita de tranzacții per expeditor în lane-ul Cosmos, numărate pe o fereastră de 30 de blocuri (aproximativ 144 s la blocuri de ≈4,8 s; numele este istoric). Aplicată începând cu v3.2.0; valoarea implicită este 10 |
+| `max_evm_tx_per_minute` | nesetat (`0`) | Limită separată per expeditor pentru lane-ul EVM; `0` înseamnă că se aplică `max_tx_per_minute`. Numărătoarea este comună ambelor lane-uri |
+| `anomaly_action` | nesetat (flag) | `flag` calculează scorul, înregistrează și emite un eveniment fără a refuza; `reject` refuză în plus o tranzacție cu scor peste `anomaly_threshold` |
 
 Ponderile de scorare a fraudei și pragurile de severitate descrise în pagina [Motorul AI](/architecture/ai-engine) sunt constante ale detectorului, nu parametri de modul.
 
@@ -120,6 +122,8 @@ Configurația (`qorechaind query qca config`):
 | `enabled`              | `true`                       | Indicator de activare a modulului                     |
 
 Împărțirea comisioanelor este **37 / 30 / 20 / 10 / 3** între validatori, ardere, trezorerie, stakeri și noduri light; cotele trebuie să însumeze `1.00`. Există și un `milestone_burn_schedule`. Vezi [Tokenomics](/architecture/tokenomics).
+
+Valorile de mai sus sunt cele de pe mainnet. Testnet-ul (v3.3.0, citit la 14 decembrie 2026) are `gas_burn_rate` `0.10`, `validator_share` `0.40`, `staker_share` `0.12` și un `developer_share` suplimentar de `0.15` (plătit în community pool cât timp `developer_address` este gol, cum este acolo); în plus, împarte emisia separat de comisioane. Vezi [Diferențe între testnet și mainnet](#testnet-differences).
 
 ---
 
@@ -226,6 +230,17 @@ Setările per lanț (`min_confirmations`, `max_single_transfer`, `daily_limit`) 
 | `queue_timeout_blocks`| `100`   | Blocuri înainte ca un mesaj în așteptare să expire |
 | `enabled`             | `true`  | Indicator de activare a modulului              |
 | `bridge_allowed_targets` | `[]` (goală) pe mainnet; pe testnet, opt intrări `cosmwasm:qor1...` și o intrare `svm:`, programul System `svm:11111111111111111111111111111111` (citite la 11 decembrie 2026; lista se schimbă prin guvernanță) | Listă de permisiuni, gestionată prin guvernanță, a țintelor de contract pe care puntea cross-VM le poate apela (v3.2.5); o listă goală nu permite niciuna |
+| `bridge_target_pins` | goală pe mainnet; o intrare per contract fixat pe testnet | Leagă o intrare din lista de permisiuni de codul pe care contractul trebuie să îl ruleze |
+| `max_pending_per_sender` | `100` | Numărul maxim de apeluri în coadă pe care un expeditor le poate avea în așteptare |
+| `max_cosmos_tx_gas` | `50000000` | Limita maximă de gaz pe care o poate declara o tranzacție din lane-ul Cosmos |
+| `record_retention_blocks` | `100000` | Cât timp se păstrează înregistrările apelurilor în coadă încheiate |
+| `max_block_wasm_gas` | `3000000` | Bugetul de execuție QoreChain Native per bloc |
+| `max_tx_wasm_share_bps` | `5000` | Cota din acest buget pe care o poate folosi o tranzacție (puncte de bază) |
+| `max_block_level_wasm_gas` | `10000000` | Limita pentru un apel de contract făcut în afara unei tranzacții |
+| `queue_wasm_reserve_bps` | `2500` | Cota din bugetul blocului rezervată cozii |
+| `wasm_congestion_target_bps` / `wasm_congestion_max_factor` | `5000` / `20` | Folosirea bugetului peste care crește factorul de congestie și plafonul acestuia (`wasm_congestion_factor_micro` raportează factorul curent; `1000000` înseamnă 1,0) |
+| `max_block_upload_bps` | `5000` | Pool-ul de încărcare de cod per bloc, ca cotă din bugetul tranzacțiilor |
+| `max_queue_timeouts_per_block` | `100` | Numărul maxim de apeluri în coadă expirate într-un bloc |
 
 Pe testnet, propunerea de guvernanță 32 (aprobată la 3 noiembrie 2026) a activat precompile-ul punții EVM către QoreChain Native de la `0x...0901` și a completat lista de permisiuni; este testat, vezi [Istoricul versiunilor](/appendix/version-history#v327). Începând cu v3.2.10, puntea testnet-ului ajunge și la programele SVM din lista de permisiuni (vezi [EVM către SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). `MsgCrossVMCall` este în continuare dezactivat pe mainnet de întrerupătorul de circuit și nu figurează pe lista testnet-ului (ambele liste citite la 29 noiembrie 2026). Direcțiile care există sunt enumerate în [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what). Din v3.2.5 ambele rețele servesc aceste valori prin REST (`GET /qorechain/crossvm/v1/params`); înainte de v3.2.5, mainnet-ul răspundea 501.
 
@@ -248,6 +263,16 @@ Valori de genesis:
 | `max_cpi`               | `4`          | Adâncimea maximă a invocării între programe  |
 
 Tabelul arată valorile de genesis. La 29 noiembrie 2026, `GET /qorechain/svm/v1/params` a arătat `enabled` `false` pe mainnet, unde lane-ul de tranzacții SVM este închis, și `enabled` `true` pe testnet, unde este deschis (vezi [Rețele](/appendix/networks)).
+
+Ambele rețele raportează și limite privind valoarea pe care SVM o deține și o mută. La 14 decembrie 2026:
+
+| Parametru | Mainnet | Testnet | Descriere |
+| --- | --- | --- | --- |
+| `max_custody_uqor` | `0` | `10000000000` (10,000 QOR) | Plafon pentru uqor pe care îl deține contul de modul SVM; `0` înseamnă fără plafon |
+| `max_custody_hard_uqor` | `0` | `1000000000000` (1,000,000 QOR) | Plafon absolut pentru același sold; `0` înseamnă fără plafon |
+| `max_account_excess_uqor` | `0` | `10000000000` (10,000 QOR) | Plafon pentru ce deține un cont peste minimul scutit de chirie; `0` înseamnă fără plafon |
+
+Testnet-ul (v3.3.0) raportează câmpuri suplimentare: `deploy_mode` (`PERMISSIONLESS`), `xvm_link_allow_upgradeable` (`true`), `xvm_bridge_any_cpi` (`false`) și limite de valoare per tranzacție, per semnatar, la nivel de lanț și pe fereastră, toate `0` (fără limită). Lane-ul SVM al mainnet-ului este închis.
 
 ---
 
@@ -348,6 +373,21 @@ Pe mainnet `enabled` este `false` (pe testnet este `true`, verificat la 27 octom
 
 ---
 
+## Modulul de staking cu blocare în timp (`x/stakingtier`)
+
+`GET /qorechain/stakingtier/v1/params`, citit la 14 decembrie 2026; la fel pe ambele rețele:
+
+| Parametru | Valoare | Descriere |
+| --- | --- | --- |
+| `enabled` | `true` | Indicator de activare a modulului |
+| `lock_tiers` | 3, 6 și 12 luni | Termene de blocare |
+| `min_lock_amount` | `10000000` uqor (10 QOR) | Suma minimă a unei blocări |
+| `early_unlock_penalty_bps` | `500` (5%) | Penalizare arsă când o blocare este încheiată anticipat |
+
+Răspunsul conține și setări de bonus, care nu sunt un randament promis și pot fi schimbate prin guvernanță. Vezi [Staking cu blocare în timp](/user-guide/staking-and-delegation#time-locked-staking).
+
+---
+
 ## Staking, slashing, guvernanță, comisioane și EVM {#core-modules}
 
 Module standard Cosmos SDK și EVM, toate citite în direct pe mainnet la 27 octombrie 2026 (neschimbate față de citirile anterioare). Testnet-ul corespunde, cu excepția perioadelor de votare din guvernanță, a precompile-urilor EVM active și a permisiunii de instanțiere QoreChain Native (vezi [Diferențe între testnet și mainnet](#testnet-differences)).
@@ -376,9 +416,10 @@ Module standard Cosmos SDK și EVM, toate citite în direct pe mainnet la 27 oct
 | | `no_base_fee` | `false` |
 | Bloc | `max_gas` (citit la 11 decembrie 2026) | 500,000,000 |
 | EVM | plafon de gas per tranzacție (`GET /qorechain/pqc/v1/evm_limits`, citit la 11 decembrie 2026) | 30,000,000 (testnet: 16,777,216) |
+| EVM | `precompile_input_max_bytes` (aceeași rută, citit la 14 decembrie 2026) | 16,384 |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor` (18 zecimale) |
 | | acces la crearea / apelarea contractelor | fără permisiuni |
-| | `active_static_precompiles` | gol pe mainnet (niciun precompile EVM nu este activ; testnet-ul are patru active, vezi mai jos) |
+| | `active_static_precompiles` | gol pe mainnet (niciun precompile EVM nu este activ; testnet-ul are douăsprezece active, vezi mai jos) |
 | | `history_serve_window` | 8,192 |
 | ERC-20 | `enable_erc20` / `permissionless_registration` | `true` / `false` |
 | QoreChain Native | `code_upload_access` / `instantiate_default_permission` | `Nobody` / `Nobody` |
@@ -405,7 +446,8 @@ Citite în direct la 27 octombrie 2026 și reverificate la 30 octombrie 2026, du
 | ---- | ------- | ------- |
 | Perioade de votare în guvernanță | `voting_period` 172.800 s (2 zile); `expedited_voting_period` 86.400 s (1 zi) | `voting_period` 14.400 s (4 ore); `expedited_voting_period` 3.600 s (1 oră). Depozitele, cvorumul și pragurile sunt aceleași |
 | `x/inflation` | `emission_mode` `fixed`; `fixed_epoch_emission` 86.000 QOR; `max_total_emission` 590.000.000 QOR; `target_apy_bps` `0` | `emission_mode` `target_apy`; `target_apy_bps` `2000`; `fixed_epoch_emission` 16.239 QOR; `max_total_emission` 3.950.390.341.362.112.750 uqor, deja atins (`remaining_emission` `0` la `/qorechain/inflation/v1/epoch_info`, deci testnet-ul nu mai emite nimic) |
-| Precompile-uri statice EVM active | niciunul (`[]`) | patru (citite la 7 noiembrie 2026): puntea cross-VM de la `0x...0901` (activă din propunerea de guvernanță 32 a testnet-ului, cu o listă de permisiuni de contracte revizuite), precompile-ul de parametri PRISM la `0x...0C01` și precompile-urile de la `0x...0a01` și `0x...0a02`. Niciun precompile `0x08xx` nu este activ pe nicio rețea |
+| Limite și sursă de emisie | niciuna raportată | `min_epoch_emission` 100,000 QOR și `max_epoch_emission` 161,795 QOR pe epocă; `emission_source` `mint` (citit la 14 decembrie 2026) |
+| Precompile-uri statice EVM active | niciunul (`[]`) | douăsprezece (citite la 14 decembrie 2026): `0x...0100`, `0x...0400`, precompile-urile standard de staking (`0x...0800`), distribuție (`0x...0801`), ICS-20 (`0x...0802`), bank (`0x...0804`), guvernanță (`0x...0805`) și slashing (`0x...0806`) (adăugate prin propunerea de guvernanță 78 a testnet-ului, 13 decembrie 2026), puntea cross-VM de la `0x...0901` (activă din propunerea de guvernanță 32 a testnet-ului, cu o listă de permisiuni de contracte revizuite), precompile-ul de parametri PRISM de la `0x...0C01` și precompile-urile de la `0x...0a01` și `0x...0a02` |
 | Agentul PRISM (`x/rlconsensus`) | Mod de observație, nicio politică încărcată; mesajele de control dezactivate | Mod shadow cu o politică demonstrativă (setată de guvernanța testnet-ului); `GET /qorechain/rlconsensus/v1/...` răspunde pe ambele rețele din v3.2.6 |
 | Conturi inteligente (`x/abstractaccount`) | `enabled` `false` | `enabled` `true` |
 | RDK (`x/rdk`) | `max_rollups` 100; `default_challenge_window` 604.800 s | `max_rollups` 200; `default_challenge_window` 3.600 s |
@@ -417,6 +459,7 @@ Citite în direct la 27 octombrie 2026 și reverificate la 30 octombrie 2026, du
 | Timp de bloc și validatori | aproximativ 4,8 s; 8 validatori bonded | aproximativ 1,5 s; 4 validatori bonded |
 | Semnăturile de bloc ale validatorilor | doar Ed25519 | Ed25519, iar de la blocul 11,572,700 (9 decembrie 2026) o semnătură ML-DSA-65 obligatorie alături de ea |
 | Împărțirea comisioanelor (validatori / ardere / trezorerie / stakeri / noduri light / dezvoltatori), citită la 11 decembrie 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| Împărțirea emisiei (după stake / fix per validator / trezorerie / noduri light / ardere), citită la 14 decembrie 2026 | urmează împărțirea comisioanelor | 77 / 10 / 10 / 3 / 0 |
 | Plafon de gas EVM per tranzacție | 30,000,000 | 16,777,216 |
 | Prima înregistrare a unei chei post-cuantice | dovada de posesie opțională | dovada de posesie obligatorie (`pqc` code 231) |
 | Token-uri de test | niciunul | fUSD, fETH și fBTC (vezi [Faucet Dashboard](/dashboard/faucet#fest-tokens)) |

@@ -53,6 +53,8 @@ Modülün yapılandırması (`qorechaind query ai config`):
 | `routing_strategy`  | `reputation_weighted`  | Yönlendirme stratejisi                                                      |
 | `risk_threshold`    | `0.8`                  | Risk puanı eşiği                                                            |
 | `max_tx_per_minute` | `600`                  | Cosmos hattında 30 blokluk bir pencere boyunca sayılan, gönderen başına işlem sınırı (≈4,8 sn bloklarda yaklaşık 144 sn; ad tarihsel kalıntıdır). v3.2.0'dan beri uygulanır; varsayılan değer 10'dur |
+| `max_evm_tx_per_minute` | ayarsız (`0`) | EVM şeridi için ayrı, gönderen başına sınır; `0`, `max_tx_per_minute` değerinin geçerli olduğu anlamına gelir. Sayaç iki şerit arasında paylaşılır |
+| `anomaly_action` | ayarsız (flag) | `flag` puanlar, kaydeder ve bir olay yayar, ancak reddetmez; `reject` ayrıca `anomaly_threshold` üzerinde puan alan bir işlemi de reddeder |
 
 [AI Motoru](/architecture/ai-engine) sayfasında açıklanan dolandırıcılık puanlama ağırlıkları ve şiddet eşikleri modül parametresi değil, dedektör sabitleridir.
 
@@ -120,6 +122,8 @@ Yapılandırma (`qorechaind query qca config`):
 | `enabled`              | `true`                       | Modül etkinleştirme bayrağı                           |
 
 Ücret bölüşümü doğrulayıcılar, yakma, hazine, stake edenler ve hafif düğümler arasında **37 / 30 / 20 / 10 / 3** şeklindedir; payların toplamı `1.00` olmalıdır. Bir `milestone_burn_schedule` da vardır. Bkz. [Tokenomics](/architecture/tokenomics).
+
+Yukarıdaki değerler ana ağınkilerdir. Test ağında (v3.3.0, 14 Aralık 2026'da okundu) `gas_burn_rate` `0.10`, `validator_share` `0.40`, `staker_share` `0.12` ve ayrıca `0.15` değerinde bir `developer_share` vardır (`developer_address` boş olduğu sürece, orada olduğu gibi, topluluk havuzuna ödenir); ayrıca emisyonu ücretlerden ayrı olarak böler. Bkz. [Test ağı ile ana ağ arasındaki farklar](#testnet-differences).
 
 ---
 
@@ -226,6 +230,17 @@ Zincir başına ayarlar (`min_confirmations`, `max_single_transfer`, `daily_limi
 | `queue_timeout_blocks`| `100`   | Bekleyen bir mesajın zaman aşımına uğramasından önceki blok sayısı |
 | `enabled`             | `true`  | Modül etkinleştirme bayrağı                    |
 | `bridge_allowed_targets` | ana ağda `[]` (boş); test ağında sekiz `cosmwasm:qor1...` kaydı ve bir `svm:` kaydı, yani System programı `svm:11111111111111111111111111111111` (11 Aralık 2026'da okundu; liste yönetişimle değişir) | Çapraz-VM köprüsünün çağırabileceği sözleşme hedeflerinin yönetişimle yönetilen izin listesi (v3.2.5); boş liste hiçbirine izin vermez |
+| `bridge_target_pins` | ana ağda boş; test ağında sabitlenmiş her sözleşme için bir kayıt | Bir izin listesi kaydını, sözleşmenin çalıştırması gereken koda bağlar |
+| `max_pending_per_sender` | `100` | Bir göndericinin bekletebileceği en fazla kuyruğa alınmış çağrı sayısı |
+| `max_cosmos_tx_gas` | `50000000` | Bir Cosmos şeridi işleminin bildirebileceği en yüksek gas sınırı |
+| `record_retention_blocks` | `100000` | Tamamlanmış kuyruk çağrısı kayıtlarının ne kadar süre tutulduğu |
+| `max_block_wasm_gas` | `3000000` | Blok başına QoreChain Native yürütme bütçesi |
+| `max_tx_wasm_share_bps` | `5000` | Bir işlemin kullanabileceği bu bütçe payı (baz puan) |
+| `max_block_level_wasm_gas` | `10000000` | Bir işlemin dışında yapılan tek bir sözleşme çağrısı için sınır |
+| `queue_wasm_reserve_bps` | `2500` | Blok bütçesinden kuyruğa ayrılan pay |
+| `wasm_congestion_target_bps` / `wasm_congestion_max_factor` | `5000` / `20` | Tıkanıklık çarpanının yükselmeye başladığı bütçe kullanımı ve üst sınırı (`wasm_congestion_factor_micro` güncel çarpanı bildirir; `1000000` 1,0'dır) |
+| `max_block_upload_bps` | `5000` | Blok başına kod yükleme havuzu, işlem bütçesinin payı olarak |
+| `max_queue_timeouts_per_block` | `100` | Bir blokta zaman aşımına uğratılabilecek en fazla kuyruğa alınmış çağrı sayısı |
 
 Test ağında 32 numaralı yönetişim önerisi (3 Kasım 2026'da kabul edildi), `0x...0901` adresindeki EVM'den QoreChain Native'e köprü precompile'ını etkinleştirdi ve izin listesini doldurdu; test edilmiştir, bkz. [Sürüm Geçmişi](/appendix/version-history#v327). v3.2.10'dan beri test ağı köprüsü izin listesindeki SVM programlarına da ulaşır (bkz. [EVM'den SVM'ye](/developer-guide/cross-vm-interoperability#evm-to-svm)). `MsgCrossVMCall` ana ağda devre kesici tarafından hâlâ kapatılmıştır ve test ağı listesinde yer almaz (her iki liste de 29 Kasım 2026'da okundu). Mevcut yönler [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what) bölümünde listelenmiştir. v3.2.5'ten beri her iki ağ da bu değerleri REST üzerinden sunar (`GET /qorechain/crossvm/v1/params`); v3.2.5'ten önce ana ağ 501 döndürüyordu.
 
@@ -248,6 +263,16 @@ Genesis değerleri:
 | `max_cpi`               | `4`          | Maksimum programlar arası çağrı derinliği    |
 
 Tablo genesis değerlerini gösterir. 29 Kasım 2026'da `GET /qorechain/svm/v1/params`, SVM işlem hattının kapalı olduğu ana ağda `enabled` değerini `false`, açık olduğu test ağında ise `true` gösterdi (bkz. [Ağlar](/appendix/networks)).
+
+Her iki ağ da SVM'nin tuttuğu ve taşıdığı değere ilişkin sınırları bildirir. 14 Aralık 2026'da:
+
+| Parametre | Ana ağ | Test ağı | Açıklama |
+| --- | --- | --- | --- |
+| `max_custody_uqor` | `0` | `10000000000` (10,000 QOR) | SVM modül hesabının tuttuğu uqor üst sınırı; `0` sınır yok demektir |
+| `max_custody_hard_uqor` | `0` | `1000000000000` (1,000,000 QOR) | Aynı bakiye için mutlak tavan; `0` tavan yok demektir |
+| `max_account_excess_uqor` | `0` | `10000000000` (10,000 QOR) | Bir hesabın kira muafiyeti asgarisinin üzerinde tutabileceği tutar için sınır; `0` sınır yok demektir |
+
+Test ağı (v3.3.0) başka alanlar da bildirir: `deploy_mode` (`PERMISSIONLESS`), `xvm_link_allow_upgradeable` (`true`), `xvm_bridge_any_cpi` (`false`) ile işlem başına, imzalayan başına, zincir genelinde ve pencere başına değer sınırları; hepsi `0` (sınır yok). Ana ağın SVM şeridi kapalıdır.
 
 ---
 
@@ -348,6 +373,21 @@ Ana ağda `enabled` değeri `false`'tur (test ağında `true`'dur, 27 Ekim 2026'
 
 ---
 
+## Zaman Kilitli Staking Modülü (`x/stakingtier`)
+
+`GET /qorechain/stakingtier/v1/params`, 14 Aralık 2026'da okundu; iki ağda da aynıdır:
+
+| Parametre | Değer | Açıklama |
+| --- | --- | --- |
+| `enabled` | `true` | Modül etkinleştirme bayrağı |
+| `lock_tiers` | 3, 6 ve 12 ay | Kilit süreleri |
+| `min_lock_amount` | `10000000` uqor (10 QOR) | Tek bir kilidin asgari tutarı |
+| `early_unlock_penalty_bps` | `500` (%5) | Bir kilit erken sonlandırıldığında yakılan ceza |
+
+Yanıt ayrıca bonus ayarlarını da içerir; bunlar vaat edilmiş bir getiri değildir ve yönetişim tarafından değiştirilebilir. Bkz. [Zaman kilitli staking](/user-guide/staking-and-delegation#time-locked-staking).
+
+---
+
 ## Stake, Slashing, Yönetişim, Ücretler ve EVM {#core-modules}
 
 Standart Cosmos SDK ve EVM modülleri; tümü 27 Ekim 2026'da ana ağdan canlı olarak okunmuştur (önceki okumalardan değişmemiştir). Test ağı; yönetişim oylama süreleri, etkin EVM precompile'ları ve QoreChain Native instantiate izni dışında aynıdır ([Test ağı ile ana ağ arasındaki farklar](#testnet-differences) bölümüne bakın).
@@ -376,9 +416,10 @@ Standart Cosmos SDK ve EVM modülleri; tümü 27 Ekim 2026'da ana ağdan canlı 
 | | `no_base_fee` | `false` |
 | Blok | `max_gas` (11 Aralık 2026'da okundu) | 500,000,000 |
 | EVM | işlem başına gas sınırı (`GET /qorechain/pqc/v1/evm_limits`, 11 Aralık 2026'da okundu) | 30,000,000 (test ağı: 16,777,216) |
+| EVM | `precompile_input_max_bytes` (aynı rota, 14 Aralık 2026'da okundu) | 16,384 |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor` (18 ondalık) |
 | | kontrat oluşturma / çağırma erişimi | izinsiz (permissionless) |
-| | `active_static_precompiles` | ana ağda boş (hiçbir EVM precompile'ı etkin değil; test ağında dört tanesi etkin, aşağıya bakın) |
+| | `active_static_precompiles` | ana ağda boş (hiçbir EVM precompile'ı etkin değil; test ağında on iki tanesi etkin, aşağıya bakın) |
 | | `history_serve_window` | 8,192 |
 | ERC-20 | `enable_erc20` / `permissionless_registration` | `true` / `false` |
 | QoreChain Native | `code_upload_access` / `instantiate_default_permission` | `Nobody` / `Nobody` |
@@ -405,7 +446,8 @@ Bir ağın listesinde bulunmayan her mesaj türü o ağda etkindir; standart ban
 | ---- | ------- | ------- |
 | Yönetişim oylama süreleri | `voting_period` 172,800 s (2 gün); `expedited_voting_period` 86,400 s (1 gün) | `voting_period` 14,400 s (4 saat); `expedited_voting_period` 3,600 s (1 saat). Depozitolar, yeter sayı ve eşikler aynıdır |
 | `x/inflation` | `emission_mode` `fixed`; `fixed_epoch_emission` 86.000 QOR; `max_total_emission` 590.000.000 QOR; `target_apy_bps` `0` | `emission_mode` `target_apy`; `target_apy_bps` `2000`; `fixed_epoch_emission` 16.239 QOR; `max_total_emission` 3,950,390,341,362,112,750 uqor, çoktan ulaşılmış (`/qorechain/inflation/v1/epoch_info` adresinde `remaining_emission` `0`, yani test ağı artık hiçbir şey basmaz) |
-| EVM etkin statik precompile'lar | yok (`[]`) | dört tane (7 Kasım 2026'da okundu): `0x...0901` adresindeki çapraz-VM köprüsü (test ağı yönetişiminin 32 numaralı önerisinden beri etkin, gözden geçirilmiş sözleşmelerin izin listesiyle), `0x...0C01` adresindeki PRISM parametreleri precompile'ı ile `0x...0a01` ve `0x...0a02` adreslerindeki precompile'lar. Hiçbir `0x08xx` precompile'ı iki ağda da etkin değildir |
+| Emisyon sınırları ve kaynağı | bildirilmedi | epoch başına `min_epoch_emission` 100,000 QOR ve `max_epoch_emission` 161,795 QOR; `emission_source` `mint` (14 Aralık 2026'da okundu) |
+| EVM etkin statik precompile'lar | yok (`[]`) | on iki tane (14 Aralık 2026'da okundu): `0x...0100`, `0x...0400`, standart staking (`0x...0800`), dağıtım (`0x...0801`), ICS-20 (`0x...0802`), bank (`0x...0804`), yönetişim (`0x...0805`) ve slashing (`0x...0806`) precompile'ları (13 Aralık 2026'da test ağı yönetişiminin 78 numaralı önerisiyle eklendi), `0x...0901` adresindeki çapraz-VM köprüsü (test ağı yönetişiminin 32 numaralı önerisinden beri etkin, gözden geçirilmiş sözleşmelerin izin listesiyle), `0x...0C01` adresindeki PRISM parametreleri precompile'ı ile `0x...0a01` ve `0x...0a02` adreslerindeki precompile'lar |
 | PRISM ajanı (`x/rlconsensus`) | Gözlem modu, politika yüklenmemiş; kontrol mesajları kapalı | Bir gösterim politikasıyla gölge modu (test ağı yönetişimi tarafından ayarlanmış); `GET /qorechain/rlconsensus/v1/...` v3.2.6'dan beri her iki ağda yanıt verir |
 | Akıllı hesaplar (`x/abstractaccount`) | `enabled` `false` | `enabled` `true` |
 | RDK (`x/rdk`) | `max_rollups` 100; `default_challenge_window` 604,800 s | `max_rollups` 200; `default_challenge_window` 3,600 s |
@@ -417,6 +459,7 @@ Bir ağın listesinde bulunmayan her mesaj türü o ağda etkindir; standart ban
 | Blok süresi ve doğrulayıcılar | yaklaşık 4,8 sn; 8 bağlı doğrulayıcı | yaklaşık 1,5 sn; 4 bağlı doğrulayıcı |
 | Doğrulayıcı blok imzaları | Yalnızca Ed25519 | Ed25519 ve 11.572.700 bloğundan (9 Aralık 2026) itibaren yanında zorunlu bir ML-DSA-65 imzası |
 | Ücret bölüşümü (doğrulayıcılar / yakım / hazine / stake edenler / hafif düğümler / geliştiriciler), 11 Aralık 2026'da okundu | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| Emisyon bölüşümü (stake'e göre / doğrulayıcı başına sabit / hazine / hafif düğümler / yakım), 14 Aralık 2026'da okundu | ücret bölüşümünü izler | 77 / 10 / 10 / 3 / 0 |
 | İşlem başına EVM gas sınırı | 30,000,000 | 16,777,216 |
 | İlk kuantum sonrası anahtar kaydı | sahiplik kanıtı isteğe bağlı | sahiplik kanıtı zorunlu (`pqc` kodu 231) |
 | Test tokenları | yok | fUSD, fETH ve fBTC (bkz. [Faucet](/dashboard/faucet#fest-tokens)) |

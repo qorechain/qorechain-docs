@@ -140,6 +140,27 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
 
 Alte flag-uri: `--funds <coins>` (doar pentru ținte QoreChain Native) și `--async` pentru a pune apelul în coadă în loc să fie executat acum. Semnează și transmite `tx.json` cu `tx pqc cosign` (vezi [Semnare post-cuantică](/developer-guide/post-quantum-signing)); pragul taxei este de 0.1 uqor per gaz. Un apel către propriul lane al apelantului este refuzat (începând cu v3.2.3). Pentru direcțiile care există, vezi [Cine poate apela ce](#who-can-call-what).
 
+### Payload pentru un program SVM {#svm-payload}
+
+Pentru ținta `svm`, payload-ul nu este transmis programului așa cum este. Acesta enumeră conturile pe care programul le poate folosi, apoi datele instrucțiunii:
+
+| Parte | Dimensiune |
+| --- | --- |
+| Numărul de conturi | 8 octeți, big-endian |
+| Pentru fiecare cont: adresa, apoi indicatorii (`1` semnatar, `2` cu drept de scriere) | 32 + 1 octeți |
+| Lungimea datelor | 8 octeți, big-endian |
+| Datele instrucțiunii | atâția octeți câți spune lungimea |
+
+Niciun cont și datele `hello` dau `0000000000000000` + `0000000000000005` + `68656c6c6f`:
+
+```bash
+qorechaind tx crossvm call svm <program-id> \
+  --payload 0000000000000000000000000000000568656c6c6f \
+  --from mykey --generate-only > tx.json
+```
+
+Un payload care nu respectă această structură, de exemplu cu o lungime greșită a datelor sau cu octeți rămași în plus, este refuzat cu codul 15 (`invalid instruction data`).
+
 :::caution Dezactivat pe mainnet
 `MsgCrossVMCall` este oprit pe mainnet de circuit breaker, deci comanda nu poate reuși acolo astăzi. (Binarele de release anterioare v3.2.3 construiau și un mesaj care nu trecea de propria validare, deoarece VM-ul sursă era gol; binarele ulterioare corectează acest lucru.) Pe testnet mesajul este activat, iar lane-ul SVM este deschis, în limitele regulilor din [Cine poate apela ce](#who-can-call-what).
 :::

@@ -100,7 +100,7 @@ La tabla muestra el reparto de la mainnet. La testnet usa actualmente otras cuot
 
 ## Canales de Quema
 
-El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo las fuentes de comisiones de gas, transacciones fallidas y penalizaciones por desbloqueo anticipado de staking (`staking_tier_penalty`) han registrado quemas; las demás no han registrado nada (comprobado el 11 de diciembre de 2026). Dos fuentes llegaron con versiones posteriores: `staking_tier_penalty` con v3.2.4 y `rollup_slash` con v3.2.8.
+El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a través de cualquiera de ellas se elimina permanentemente de la circulación. En mainnet, hasta ahora solo las fuentes de comisiones de gas, transacciones fallidas y penalizaciones por desbloqueo anticipado de staking (`staking_tier_penalty`) han registrado quemas (588.05 QOR por la penalización de staking, leído el 14 de diciembre de 2026); las demás no han registrado nada (comprobado el 11 de diciembre de 2026). Dos fuentes llegaron con versiones posteriores: `staking_tier_penalty` con v3.2.4 y `rollup_slash` con v3.2.8.
 
 | Canal              | Descripción                                                         |
 | -------------------- | ------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ El módulo de quema de QoreChain define 14 fuentes de quema. El QOR quemado a tr
 | `failed_tx`        | 10% del gas de las transacciones fallidas; la cadena lo aplica desde v3.2.2         |
 | `xqore_penalty`    | Penalizaciones de salida anticipada de xQORE canalizadas mediante quema (xQORE no está activo) |
 | `auto_buyback`     | Quemas automatizadas a nivel de protocolo (inactivo)                           |
-| `tge`              | Reservado; la quema del TGE ocurrió antes del génesis y este canal no registra nada |
+| `tge`              | Reservado y no registra nada: la Reserva de Quema de 80.000.000 QOR nunca se acuñó |
 | `rollup_create`    | Se quema el 1% del stake de creación del rollup                                |
 | `milestone`        | Quemas programadas en recuentos acumulados fijos de transacciones (todavía ninguna activada) |
 | `amm`              | Reservado para comisiones de protocolo del AMM (ninguna registrada en la mainnet)            |

@@ -129,7 +129,7 @@ Un tuple d'autorisation EIP-7702 installe du code sur le compte qui l'a signé, 
 
 ### Flux de cosignature
 
-Pour produire une transaction cosmos conforme, la signature classique secp256k1 est calculée sur les sign bytes standard (qui excluent l'extension PQC), et une signature Dilithium-5 est calculée sur les octets signés v2 (voir [Octets signés (v2)](#sign-bytes-v2) ci-dessous) puis attachée comme extension `PQCHybridSignature`. Les outils standard CosmJS / relayer doivent produire cette extension pour transiger sur le chemin cosmos. Aujourd'hui, cela se fait via :
+Pour produire une transaction cosmos conforme, une signature Dilithium-5 est d'abord calculée sur les octets signés v2 (voir [Octets signés (v2)](#sign-bytes-v2) ci-dessous, qui utilisent le corps sans l'extension PQC) puis attachée comme extension `PQCHybridSignature`. La signature classique secp256k1 est ensuite calculée sur les sign bytes standard du corps final, extension comprise. Les outils standard CosmJS / relayer doivent produire cette extension pour transiger sur le chemin cosmos. Aujourd'hui, cela se fait via :
 
 * `qorechaind tx pqc gen-key <name>` — générer une clé Dilithium-5.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — attacher la cosignature Dilithium-5 à une transaction construite avec `--generate-only`.

@@ -345,7 +345,7 @@ Dalla release v3.2.8 (entrambe le reti, la mainnet dal 18 novembre 2026) `MsgOpe
 | ICS-20 | `transfer` | QOR nativo, sulla porta `transfer`, senza memo, verso una coppia in `ibc_receivers` |
 | Precompile dei token ERC-20 | `transfer`, `transferFrom`, `approve` | QOR nativo; un altro token solo quando la finestra elenca l'indirizzo di quel token |
 
-I precompile di staking (`0x…0800`) e di distribution (`0x…0801`), come gli altri precompile standard di questa tabella, **non sono attivi al momento né sulla testnet né sulla mainnet**; la governance può attivarli. Una chiamata all'indirizzo di un precompile non attivo raggiunge un indirizzo senza codice: riesce, non fa nulla e paga comunque il gas. I campi di finestra `staking_validators`, `validators` e `ibc_receivers` si applicano una volta che un precompile è attivo. Per lo staking e per riscuotere le ricompense usa i messaggi Cosmos nativi (QoreX, oppure i comandi staking e distribution di qorechaind). Quando un precompile è attivo, i suoi importi sono in `uqor` (6 decimali), non in unità EVM a 18 decimali.
+I precompile di staking (`0x…0800`) e di distribution (`0x…0801`), come gli altri precompile standard di questa tabella, sono **attivi sulla testnet** dal 13 dicembre 2026 (proposta di governance 78 della testnet) e **non sono attivi sulla mainnet**; la governance può attivarli lì. Una chiamata all'indirizzo di un precompile non attivo raggiunge un indirizzo senza codice: riesce, non fa nulla e paga comunque il gas. I campi di finestra `staking_validators`, `validators` e `ibc_receivers` si applicano una volta che un precompile è attivo. Per lo staking e per riscuotere le ricompense usa i messaggi Cosmos nativi (QoreX, oppure i comandi staking e distribution di qorechaind). Quando un precompile è attivo, i suoi importi sono in `uqor` (6 decimali), non in unità EVM a 18 decimali.
 
 Tutto il resto viene rifiutato tramite una finestra: undelegate, voto e altre azioni di governance, cambio dell'indirizzo di prelievo, creazione o modifica di un validatore, finanziamento del community pool. Invia queste come transazioni Cosmos firmate in modo post-quantistico.
 
@@ -427,6 +427,6 @@ Un account senza chiave registrata risponde con un oggetto vuoto: `"result": {}`
 
 ## Prossimi passi
 
-* [Precompile EVM](/developer-guide/evm-precompiles) — Riferimento per le interfacce precompile di QoreChain (quattro nell'elenco attivo della testnet, nessuna sulla mainnet)
+* [Precompile EVM](/developer-guide/evm-precompiles) — Riferimento per le interfacce precompile di QoreChain (sei precompile QoreChain, quattro dei quali nell'elenco attivo della testnet accanto a quelli standard; nessuno sulla mainnet)
 * [Interoperabilità cross-VM](/developer-guide/cross-vm-interoperability) — Chiamate cross-VM e loro disponibilità attuale
 * [Account Abstraction](/developer-guide/account-abstraction) — Authenticator dei wallet collegati e regole di spesa (abilitato sulla testnet, disattivato sulla mainnet)

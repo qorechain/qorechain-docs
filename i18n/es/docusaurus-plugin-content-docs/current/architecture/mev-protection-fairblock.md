@@ -81,7 +81,7 @@ QoreChain define una configuración de 5 carriles que clasificaría las transacc
 ### Configuración de Carriles
 
 | Carril      |     Prioridad | Espacio de Bloque Previsto | Tipo de Transacción                              |
-| ----------- | ------------: | ----------: | ------------------------------------------------ |
+| ----------- | ------------: | ------------------: | ------------------------------------------------ |
 | **PQC**     | 100 (más alta) |         15% | Transacciones con firmas híbridas post-cuánticas |
 | **MEV**     |            90 |         20% | Transacciones cifradas con tIBE de FairBlock     |
 | **AI**      |            80 |         15% | Transacciones puntuadas por IA y optimizadas en comisiones |

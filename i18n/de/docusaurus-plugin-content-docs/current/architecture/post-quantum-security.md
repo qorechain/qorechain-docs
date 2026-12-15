@@ -129,7 +129,7 @@ Ein EIP-7702-Autorisierungstupel installiert Code auf dem Konto, das es signiert
 
 ### Cosign-Ablauf
 
-Um eine konforme Cosmos-Transaktion zu erzeugen, wird die klassische secp256k1-Signatur über die Standard-Sign-Bytes berechnet (die die PQC-Erweiterung ausschließen), und eine Dilithium-5-Signatur wird über die v2-Signierbytes berechnet (siehe [Signierte Bytes (v2)](#sign-bytes-v2) unten) und als Erweiterung `PQCHybridSignature` angehängt. Standardmäßiges CosmJS-/Relayer-Tooling muss diese Erweiterung erzeugen, um auf dem Cosmos-Pfad zu transagieren. Heute geschieht dies über:
+Um eine konforme Cosmos-Transaktion zu erzeugen, wird zuerst eine Dilithium-5-Signatur über die v2-Signierbytes berechnet (siehe [Signierte Bytes (v2)](#sign-bytes-v2) unten, die den Body ohne die PQC-Erweiterung verwenden) und als Erweiterung `PQCHybridSignature` angehängt. Die klassische secp256k1-Signatur wird dann über die Standard-Sign-Bytes des endgültigen Bodys berechnet, Erweiterung eingeschlossen. Standardmäßiges CosmJS-/Relayer-Tooling muss diese Erweiterung erzeugen, um auf dem Cosmos-Pfad zu transagieren. Heute geschieht dies über:
 
 * `qorechaind tx pqc gen-key <name>` — einen Dilithium-5-Schlüssel erzeugen.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — die Dilithium-5-Cosignatur an eine mit `--generate-only` erstellte Transaktion anhängen.

@@ -146,7 +146,7 @@ Enviar una transacción clásica simple por la ruta cosmos será rechazado. Debe
 
 ### Cómo funciona
 
-Las billeteras adjuntan una firma PQC ML-DSA-87 como extensión de transacción junto con la firma estándar secp256k1 (ECDSA). La firma clásica se calcula sobre los bytes de firma que excluyen la extensión, de modo que sigue siendo válida para la verificación clásica mientras la firma PQC aporta resistencia cuántica.
+Las billeteras adjuntan una firma PQC ML-DSA-87 como extensión de transacción junto con la firma estándar secp256k1 (ECDSA). La firma PQC cubre la transacción sin la extensión. La firma clásica se hace después y cubre el cuerpo final de la transacción, extensión incluida.
 
 ### Generar una clave Dilithium-5
 

@@ -66,7 +66,7 @@ Nu. `pqc.sign_bytes = 'auto'` o citește din lanț, o recitește în fiecare min
 QORel nu a putut citi înregistrările de upgrade ale lanțului. Verificați că `rpc_addr` din intrarea QoreChain răspunde și indică rețeaua corectă (`qorechain-diana` pe testnet). QORel nu va semna fără o versiune cunoscută.
 
 **Ce multiplicator de gas să folosesc?**
-`1.1` este valoarea implicită din exemplu și menține `health-check` liniștit. Pe lanțul v3.2.5 sau mai nou (ambele rețele; mainnet-ul este pe v3.2.10, iar testnet-ul pe v3.3.0; măsurat pe testnet la v3.2.6, înainte să treacă la versiuni ulterioare) o valoare mai mică, precum `1.05`, funcționează. Build-urile anterioare raportează mai puțin decât în realitate gas-ul simulat, deci folosiți `1.15` pe un nod care rulează unul. Vezi [Gas](/qorel/configuration#gas).
+`1.1` este valoarea implicită din exemplu și menține `health-check` liniștit. Pe lanțul v3.2.5 sau mai nou (ambele rețele; ambele sunt pe v3.3.0; măsurat pe testnet la v3.2.6, înainte să treacă la versiuni ulterioare) o valoare mai mică, precum `1.05`, funcționează. Build-urile anterioare raportează mai puțin decât în realitate gas-ul simulat, deci folosiți `1.15` pe un nod care rulează unul. Vezi [Gas](/qorel/configuration#gas).
 
 **`health-check` avertizează despre multiplicatorul de gas.**
 Este sub 1.1 pe o intrare QoreChain. Este doar un avertisment; relay-ul funcționează. Măriți-l dacă vedeți eșecuri de tip out-of-gas.
@@ -83,7 +83,7 @@ Este verificarea dinaintea trimiterii care își face treaba. Linia de log nume�
 Două procese semnează cu aceeași cheie de relayer. Rulați un relayer per cheie; aceasta include un serviciu systemd plus un container și un al doilea pod Kubernetes.
 
 **Văd `429 Too Many Requests` în loguri.**
-Endpoint-ul limitează rata, de obicei unul public după o repornire. QORel îl tratează ca reîncercabil și ține activi worker-ii de pachete, reîncercând la fiecare interval de golire. Pentru un relay constant folosiți propriile noduri sau un endpoint plătit. Testnet-ul QoreChain nu are un endpoint gRPC public, deci partea QoreChain are oricum nevoie de nodul dumneavoastră.
+Endpoint-ul limitează rata, de obicei unul public după o repornire. QORel îl tratează ca reîncercabil și ține activi worker-ii de pachete, reîncercând la fiecare interval de golire. Pentru un relay constant folosiți propriile noduri sau un endpoint plătit. Testnet-ul QoreChain nu are un endpoint gRPC nativ public, deci partea QoreChain are oricum nevoie de nodul dumneavoastră.
 
 **Taxe sau erori out-of-gas pe QoreChain.**
 Taxa este limita de gas înmulțită cu prețul, fără rambursare, iar minimul este 0.1 uqor per gas. Verificați `gas_price`, că `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` este setat și soldul contului (`qorel keys balance --chain qorechain-diana`).

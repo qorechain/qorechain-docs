@@ -129,7 +129,7 @@ Bir EIP-7702 yetkilendirme demeti, onu imzalayan hesaba kod yükler ve bu imza, 
 
 ### Eş İmzalama Akışı
 
-Uyumlu bir cosmos işlemi üretmek için, klasik secp256k1 imzası standart imza baytları üzerinden hesaplanır (bunlar PQC uzantısını hariç tutar) ve bir Dilithium-5 imzası v2 imzalı baytlar üzerinden hesaplanarak (aşağıdaki [İmzalanan baytlar (v2)](#sign-bytes-v2) bölümüne bakın) `PQCHybridSignature` uzantısı olarak eklenir. Standart CosmJS / aktarıcı araçları, cosmos yolunda işlem yapmak için bu uzantıyı üretmelidir. Bugün bu şu şekilde yapılır:
+Uyumlu bir cosmos işlemi üretmek için önce v2 imzalı baytlar üzerinden bir Dilithium-5 imzası hesaplanır (aşağıdaki [İmzalanan baytlar (v2)](#sign-bytes-v2) bölümüne bakın; bunlar PQC uzantısı olmayan gövdeyi kullanır) ve `PQCHybridSignature` uzantısı olarak eklenir. Klasik secp256k1 imzası daha sonra, uzantı dahil son gövdenin standart imza baytları üzerinden hesaplanır. Standart CosmJS / aktarıcı araçları, cosmos yolunda işlem yapmak için bu uzantıyı üretmelidir. Bugün bu şu şekilde yapılır:
 
 * `qorechaind tx pqc gen-key <name>` — bir Dilithium-5 anahtarı üret.
 * `qorechaind tx pqc cosign <unsigned_tx_file> --from <key> --pqc-key <name>` — `--generate-only` ile oluşturulmuş bir işleme Dilithium-5 eş imzasını ekle.

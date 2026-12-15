@@ -430,10 +430,10 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 
 ### ハイブリッドtxの契約(概要)
 
-トランザクションは、標準の(PQC拡張を**含まない**)署名対象バイト列に対して古典的に
-署名され、ML-DSA-87署名が計算されて`PQCHybridSignature`拡張として付加されます。
-古典署名対象バイト列が拡張を含まないため、検証者がPQC部分を理解するかどうかに
-かかわらず、古典署名は有効なままです。低レベルのヘルパー(`encodeHybridExtension`、
+まず、ハイブリッドの署名対象バイト列(PQC拡張を<strong>含まない</strong>ボディ)に対して
+ML-DSA-87署名が計算され、`PQCHybridSignature`拡張として付加されます。
+その後、古典署名が、拡張を<strong>含む</strong>最終的なボディの標準の署名対象バイト列に
+対して作られます。低レベルのヘルパー(`encodeHybridExtension`、
 `attachHybridExtension`、`buildHybridSignatureExtension`、`HYBRID_SIG_TYPE_URL`)と、
 エンドツーエンドのビルダー(`buildHybridTx`、`signAndBroadcastHybrid`)がエクスポート
 されており、高度な用途に利用できます。

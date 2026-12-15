@@ -146,7 +146,7 @@ L'envoi d'une transaction purement classique sur la voie cosmos sera rejeté. Vo
 
 ### Fonctionnement
 
-Les portefeuilles joignent une signature PQC ML-DSA-87 en tant qu'extension de transaction, en plus de la signature secp256k1 (ECDSA) standard. La signature classique est calculée sur des octets de signature qui excluent l'extension, de sorte qu'elle reste valide pour la vérification classique tandis que la signature PQC apporte la résistance quantique.
+Les portefeuilles joignent une signature PQC ML-DSA-87 en tant qu'extension de transaction, en plus de la signature secp256k1 (ECDSA) standard. La signature PQC couvre la transaction sans l'extension. La signature classique est faite ensuite et couvre le corps final de la transaction, extension comprise.
 
 ### Générer une clé Dilithium-5
 

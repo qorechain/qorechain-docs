@@ -100,7 +100,7 @@ Tablo mainnet bölüşümünü gösterir. Testnet şu anda farklı paylar kullan
 
 ## Yakma Kanalları
 
-QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti, başarısız işlem ve erken stake kilidi açma cezası (`staking_tier_penalty`) kaynaklarında yakma kaydedilmiştir; diğerleri hiçbir şey kaydetmemiştir (11 Aralık 2026'da kontrol edildi). İki kaynak sonraki sürümlerle geldi: v3.2.4 ile `staking_tier_penalty` ve v3.2.8 ile `rollup_slash`.
+QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi biri aracılığıyla yakılan QOR, dolaşımdan kalıcı olarak kaldırılır. Mainnet'te şimdiye kadar yalnızca gas ücreti, başarısız işlem ve erken stake kilidi açma cezası (`staking_tier_penalty`) kaynaklarında yakma kaydedilmiştir (stake cezası için 588.05 QOR, 14 Aralık 2026'da okundu); diğerleri hiçbir şey kaydetmemiştir (11 Aralık 2026'da kontrol edildi). İki kaynak sonraki sürümlerle geldi: v3.2.4 ile `staking_tier_penalty` ve v3.2.8 ile `rollup_slash`.
 
 | Kanal              | Açıklama                                                                         |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ QoreChain'in yakma modülü 14 yakma kaynağı tanımlar. Bunlardan herhangi bir
 | `failed_tx`        | Başarısız işlemlerin gas'ının %10'u; zincir tarafından v3.2.2'den itibaren uygulanır |
 | `xqore_penalty`    | Yakma yoluyla yönlendirilen xQORE erken çıkış cezaları (xQORE canlı değil)        |
 | `auto_buyback`     | Protokol düzeyinde otomatik yakmalar (devre dışı)                                 |
-| `tge`              | Ayrılmış; TGE yakması genesis'ten önce gerçekleşti ve bu kanal hiçbir şey kaydetmez |
+| `tge`              | Ayrılmış ve hiçbir şey kaydetmez: 80.000.000 QOR'luk Burn Reserve hiç basılmadı |
 | `rollup_create`    | Rollup oluşturma stake'inin %1'i yakılır                                          |
 | `milestone`        | Sabit kümülatif işlem sayılarında planlanmış yakmalar (henüz hiçbiri tetiklenmedi) |
 | `amm`              | AMM protokol ücretleri için ayrılmış (mainnet'te kayıtlı bir şey yok)             |

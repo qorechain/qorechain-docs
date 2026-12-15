@@ -53,6 +53,8 @@ v3.2.3부터는 윈도우를 `native_only`(일반 네이티브 QOR 전송만 허
 | `routing_strategy`  | `reputation_weighted`  | 라우팅 전략                                                                 |
 | `risk_threshold`    | `0.8`                  | 위험 점수 임계값                                                            |
 | `max_tx_per_minute` | `600`                  | Cosmos 레인에서 30블록 구간(≈4.8초 블록 기준 약 144초) 동안 집계되는 발신자별 트랜잭션 한도(이름은 과거 명칭임). v3.2.0부터 적용되며 기본값은 10 |
+| `max_evm_tx_per_minute` | 설정 안 됨(`0`) | EVM 레인용 별도의 발신자별 한도. `0`이면 `max_tx_per_minute`가 적용됩니다. 횟수는 두 레인이 공유합니다 |
+| `anomaly_action` | 설정 안 됨(flag) | `flag`는 점수를 매기고 기록하며 이벤트를 발생시키되 거부하지 않습니다. `reject`는 `anomaly_threshold`를 넘는 점수의 트랜잭션도 거부합니다 |
 
 [AI 엔진](/architecture/ai-engine) 페이지에 설명된 사기 점수화 가중치와 심각도 임계값은 모듈 파라미터가 아니라 탐지기 상수입니다.
 
@@ -120,6 +122,8 @@ Triple-Pool CPoS 로직은 `x/qca`에 구현되어 있고 이 파라미터들도
 | `enabled`              | `true`                       | 모듈 활성화 플래그                                    |
 
 수수료 분배는 검증자, 소각, 트레저리, 스테이커, 라이트 노드에 걸쳐 **37 / 30 / 20 / 10 / 3** 이며, 비율의 합은 `1.00`이어야 합니다. `milestone_burn_schedule`도 존재합니다. [토크노믹스](/architecture/tokenomics)를 참조하세요.
+
+위 값은 메인넷의 값입니다. 테스트넷(v3.3.0, 2026년 12월 14일 확인)은 `gas_burn_rate` `0.10`, `validator_share` `0.40`, `staker_share` `0.12`이며, 여기에 `developer_share` `0.15`가 더해집니다(`developer_address`가 비어 있는 동안 커뮤니티 풀로 지급되며, 테스트넷에서도 비어 있습니다). 또한 발행량을 수수료와 별도로 분배합니다. [테스트넷과 메인넷의 차이점](#testnet-differences)을 참조하세요.
 
 ---
 
@@ -226,6 +230,17 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | `queue_timeout_blocks`| `100`   | 대기 메시지가 타임아웃되기까지의 블록 수       |
 | `enabled`             | `true`  | 모듈 활성화 플래그                             |
 | `bridge_allowed_targets` | 메인넷은 `[]`(비어 있음), 테스트넷은 `cosmwasm:qor1...` 항목 여덟 개와 `svm:` 항목 하나(System 프로그램 `svm:11111111111111111111111111111111`)(2026년 12월 11일 확인. 이 목록은 거버넌스에 따라 변경됨) | 크로스-VM 브리지가 호출할 수 있는 컨트랙트 대상의 거버넌스 관리 허용 목록(v3.2.5). 빈 목록은 아무것도 허용하지 않음 |
+| `bridge_target_pins` | 메인넷은 비어 있음, 테스트넷은 고정된 컨트랙트마다 항목 하나 | 허용 목록 항목을 컨트랙트가 실행해야 하는 코드에 묶습니다 |
+| `max_pending_per_sender` | `100` | 한 발신자가 대기시킬 수 있는 호출의 최대 수 |
+| `max_cosmos_tx_gas` | `50000000` | Cosmos 레인 트랜잭션 하나가 선언할 수 있는 최대 가스 한도 |
+| `record_retention_blocks` | `100000` | 완료된 대기 호출 기록을 보관하는 기간 |
+| `max_block_wasm_gas` | `3000000` | 블록당 QoreChain Native 실행 예산 |
+| `max_tx_wasm_share_bps` | `5000` | 트랜잭션 하나가 사용할 수 있는 그 예산의 비율(베이시스 포인트) |
+| `max_block_level_wasm_gas` | `10000000` | 트랜잭션 밖에서 이루어지는 컨트랙트 호출 하나의 한도 |
+| `queue_wasm_reserve_bps` | `2500` | 큐를 위해 예약된 블록 예산의 비율 |
+| `wasm_congestion_target_bps` / `wasm_congestion_max_factor` | `5000` / `20` | 혼잡 계수가 오르기 시작하는 예산 사용률과 그 상한(`wasm_congestion_factor_micro`가 현재 계수를 보고하며 `1000000`이 1.0) |
+| `max_block_upload_bps` | `5000` | 블록당 코드 업로드 풀, 트랜잭션 예산에 대한 비율 |
+| `max_queue_timeouts_per_block` | `100` | 한 블록에서 타임아웃되는 대기 호출의 최대 수 |
 
 테스트넷에서는 거버넌스 제안 32(2026년 11월 3일 통과)가 `0x...0901`의 EVM에서 QoreChain Native로 가는 브리지 프리컴파일을 활성화하고 허용 목록을 채웠습니다. 이는 테스트되었으며 [버전 이력](/appendix/version-history#v327)을 참조하십시오. v3.2.10부터 테스트넷 브리지는 허용 목록에 있는 SVM 프로그램에도 도달합니다([EVM에서 SVM으로](/developer-guide/cross-vm-interoperability#evm-to-svm) 참조). `MsgCrossVMCall`은 메인넷에서 여전히 서킷 브레이커로 꺼져 있으며 테스트넷 목록에는 없습니다(두 목록 모두 2026년 11월 29일 확인). 존재하는 방향은 [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)에 정리되어 있습니다. v3.2.5부터 두 네트워크 모두 이 값들을 REST(`GET /qorechain/crossvm/v1/params`)로 제공하며, v3.2.5 이전에는 메인넷이 501로 응답했습니다.
 
@@ -248,6 +263,16 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | `max_cpi`               | `4`          | 최대 크로스 프로그램 호출 깊이               |
 
 표는 제네시스 값을 보여 줍니다. 2026년 11월 29일에 `GET /qorechain/svm/v1/params`는 SVM 트랜잭션 레인이 닫혀 있는 메인넷에서 `enabled` `false`를, 레인이 열려 있는 테스트넷에서 `enabled` `true`를 표시했습니다([네트워크](/appendix/networks) 참조).
+
+두 네트워크는 SVM이 보유하고 이동하는 가치에 대한 한도도 보고합니다. 2026년 12월 14일 기준:
+
+| 파라미터 | 메인넷 | 테스트넷 | 설명 |
+| --- | --- | --- | --- |
+| `max_custody_uqor` | `0` | `10000000000` (10,000 QOR) | SVM 모듈 계정이 보유하는 uqor의 상한. `0`은 상한 없음 |
+| `max_custody_hard_uqor` | `0` | `1000000000000` (1,000,000 QOR) | 같은 잔액의 절대 한계. `0`은 한계 없음 |
+| `max_account_excess_uqor` | `0` | `10000000000` (10,000 QOR) | 한 계정이 렌트 면제 최소 금액을 넘어 보유할 수 있는 양의 상한. `0`은 상한 없음 |
+
+테스트넷(v3.3.0)은 `deploy_mode`(`PERMISSIONLESS`), `xvm_link_allow_upgradeable`(`true`), `xvm_bridge_any_cpi`(`false`)와 트랜잭션별, 서명자별, 체인 전체, 구간별 가치 한도 필드도 보고하며, 모두 `0`(한도 없음)입니다. 메인넷의 SVM 레인은 닫혀 있습니다.
 
 ---
 
@@ -348,6 +373,21 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 
 ---
 
+## 시간 잠금 스테이킹 모듈 (`x/stakingtier`)
+
+`GET /qorechain/stakingtier/v1/params`, 2026년 12월 14일 확인. 두 네트워크가 동일합니다:
+
+| 파라미터 | 값 | 설명 |
+| --- | --- | --- |
+| `enabled` | `true` | 모듈 활성화 플래그 |
+| `lock_tiers` | 3, 6, 12개월 | 잠금 기간 |
+| `min_lock_amount` | `10000000` uqor (10 QOR) | 한 번의 잠금 최소 금액 |
+| `early_unlock_penalty_bps` | `500` (5%) | 잠금을 조기에 종료할 때 소각되는 페널티 |
+
+응답에는 보너스 설정도 들어 있으며, 이는 약속된 수익이 아니고 거버넌스로 변경될 수 있습니다. [시간 잠금 스테이킹](/user-guide/staking-and-delegation#time-locked-staking)을 참조하세요.
+
+---
+
 ## 스테이킹, 슬래싱, 거버넌스, 수수료, EVM {#core-modules}
 
 표준 Cosmos SDK 및 EVM 모듈이며, 모두 2026년 10월 27일에 메인넷에서 실시간으로 읽은 값입니다(이전에 읽은 값에서 변경 없음). 테스트넷은 거버넌스 투표 기간, 활성화된 EVM 프리컴파일, QoreChain Native 인스턴스화 권한을 제외하면 동일합니다([테스트넷과 메인넷의 차이점](#testnet-differences) 참조).
@@ -376,9 +416,10 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | | `no_base_fee` | `false` |
 | 블록 | `max_gas` (2026년 12월 11일 확인) | 500,000,000 |
 | EVM | 트랜잭션당 가스 상한(`GET /qorechain/pqc/v1/evm_limits`, 2026년 12월 11일 확인) | 30,000,000 (테스트넷: 16,777,216) |
+| EVM | `precompile_input_max_bytes`(같은 경로, 2026년 12월 14일 확인) | 16,384 |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor` (소수점 18자리) |
 | | 컨트랙트 생성 / 호출 접근 | 퍼미션리스 |
-| | `active_static_precompiles` | 메인넷에서는 비어 있음(활성화된 EVM 프리컴파일 없음, 테스트넷은 네 개가 활성화되어 있음. 아래 참조) |
+| | `active_static_precompiles` | 메인넷에서는 비어 있음(활성화된 EVM 프리컴파일 없음, 테스트넷은 열두 개가 활성화되어 있음. 아래 참조) |
 | | `history_serve_window` | 8,192 |
 | ERC-20 | `enable_erc20` / `permissionless_registration` | `true` / `false` |
 | QoreChain Native | `code_upload_access` / `instantiate_default_permission` | `Nobody` / `Nobody` |
@@ -405,7 +446,8 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | ---- | ------- | ------- |
 | 거버넌스 투표 기간 | `voting_period` 172,800 s(2일). `expedited_voting_period` 86,400 s(1일) | `voting_period` 14,400 s(4시간). `expedited_voting_period` 3,600 s(1시간). 예치금, 정족수, 임계값은 동일 |
 | `x/inflation` | `emission_mode` `fixed`. `fixed_epoch_emission` 86,000 QOR. `max_total_emission` 590,000,000 QOR. `target_apy_bps` `0` | `emission_mode` `target_apy`. `target_apy_bps` `2000`. `fixed_epoch_emission` 16,239 QOR. `max_total_emission` 3,950,390,341,362,112,750 uqor, 이미 도달함(`/qorechain/inflation/v1/epoch_info`의 `remaining_emission`이 `0`이므로 테스트넷은 더 이상 발행하지 않음) |
-| EVM 활성 정적 프리컴파일 | 없음(`[]`) | 네 개(2026년 11월 7일 확인): `0x...0901`의 크로스 VM 브리지(테스트넷 거버넌스 제안 32부터 활성, 검토된 컨트랙트 허용 목록 포함), `0x...0C01`의 PRISM 파라미터 프리컴파일, 그리고 `0x...0a01`과 `0x...0a02`의 프리컴파일. 두 네트워크 모두 `0x08xx` 프리컴파일은 활성화되어 있지 않습니다 |
+| 발행량 한도와 출처 | 보고되지 않음 | 에포크당 `min_epoch_emission` 100,000 QOR와 `max_epoch_emission` 161,795 QOR, `emission_source` `mint`(2026년 12월 14일 확인) |
+| EVM 활성 정적 프리컴파일 | 없음(`[]`) | 열두 개(2026년 12월 14일 확인): `0x...0100`, `0x...0400`, 표준 스테이킹(`0x...0800`), 분배(`0x...0801`), ICS-20(`0x...0802`), 뱅크(`0x...0804`), 거버넌스(`0x...0805`), 슬래싱(`0x...0806`) 프리컴파일(2026년 12월 13일 테스트넷 거버넌스 제안 78로 추가), `0x...0901`의 크로스 VM 브리지(테스트넷 제안 32부터 활성, 검토된 컨트랙트 허용 목록 포함), `0x...0C01`의 PRISM 파라미터 프리컴파일, 그리고 `0x...0a01`과 `0x...0a02`의 프리컴파일 |
 | PRISM 에이전트(`x/rlconsensus`) | 관측 모드, 정책 미로드. 제어 메시지는 꺼져 있음 | 시연용 정책이 있는 섀도 모드(테스트넷 거버넌스가 설정). `GET /qorechain/rlconsensus/v1/...`이 v3.2.6부터 두 네트워크 모두에서 응답함 |
 | 스마트 계정(`x/abstractaccount`) | `enabled` `false` | `enabled` `true` |
 | RDK(`x/rdk`) | `max_rollups` 100. `default_challenge_window` 604,800 s | `max_rollups` 200. `default_challenge_window` 3,600 s |
@@ -417,6 +459,7 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | 블록 시간과 검증인 | 약 4.8초. 본딩된 검증인 8명 | 약 1.5초. 본딩된 검증인 4명 |
 | 검증인 블록 서명 | Ed25519만 | Ed25519, 그리고 블록 11,572,700(2026년 12월 9일)부터 필수 ML-DSA-65 서명을 함께 사용 |
 | 수수료 분배(검증인 / 소각 / 트레저리 / 스테이커 / 라이트 노드 / 개발자), 2026년 12월 11일 확인 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| 발행량 분배(스테이킹 비율 / 검증인당 균등 / 트레저리 / 라이트 노드 / 소각), 2026년 12월 14일 확인 | 수수료 분배를 따름 | 77 / 10 / 10 / 3 / 0 |
 | 트랜잭션당 EVM 가스 상한 | 30,000,000 | 16,777,216 |
 | 첫 포스트 양자 키 등록 | 소유 증명 선택 사항 | 소유 증명 필수(`pqc` 코드 231) |
 | 테스트 토큰 | 없음 | fUSD, fETH, fBTC([파우셋](/dashboard/faucet#fest-tokens) 참조) |

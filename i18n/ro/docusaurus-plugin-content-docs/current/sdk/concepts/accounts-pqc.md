@@ -469,11 +469,10 @@ Vezi și [Depanarea codului 21](/developer-guide/post-quantum-signing#code-21).
 
 ### Contractul tranzacției hibride (nivel general)
 
-Tranzacția este semnată clasic peste bytes-ii standard de semnare (care
-**exclud** extensia PQC), iar semnătura ML-DSA-87 este calculată și atașată
-ca extensia `PQCHybridSignature`. Deoarece bytes-ii clasici de semnare exclud
-extensia, semnătura clasică rămâne validă indiferent dacă un verificator
-înțelege sau nu partea PQC. Funcțiile ajutătoare de nivel inferior
+Semnătura ML-DSA-87 este calculată prima, peste sign-bytes-ii hibrizi (corpul
+**fără** extensia PQC), și atașată ca extensia `PQCHybridSignature`. Semnătura
+clasică este apoi făcută peste bytes-ii standard de semnare ai corpului final,
+extensia **inclusă**. Funcțiile ajutătoare de nivel inferior
 (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) și constructorii
 end-to-end (`buildHybridTx`, `signAndBroadcastHybrid`) sunt exportate pentru

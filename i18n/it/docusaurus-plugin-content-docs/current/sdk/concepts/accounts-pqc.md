@@ -467,11 +467,10 @@ Vedi anche [Risoluzione dei problemi del codice 21](/developer-guide/post-quantu
 
 ### Contratto della tx ibrida (panoramica)
 
-La transazione viene firmata classicamente sui byte di firma standard (che
-**escludono** l'estensione PQC), e la firma ML-DSA-87 viene calcolata e
-allegata come estensione `PQCHybridSignature`. Poiché i byte di firma
-classici escludono l'estensione, la firma classica resta valida sia che un
-verificatore comprenda la parte PQC sia che non la comprenda. Gli helper di
+La firma ML-DSA-87 viene calcolata per prima, sui sign-bytes ibridi (corpo
+**senza** l'estensione PQC), e allegata come estensione `PQCHybridSignature`.
+La firma classica viene poi fatta sui byte di firma standard del corpo
+finale, estensione **inclusa**. Gli helper di
 livello più basso (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) e i costruttori
 end-to-end (`buildHybridTx`, `signAndBroadcastHybrid`) sono esportati per usi

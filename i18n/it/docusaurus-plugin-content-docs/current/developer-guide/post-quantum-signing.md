@@ -68,6 +68,8 @@ Fatti chiave:
 
 ## Registrare la tua chiave {#pqc-key-registration}
 
+Per una guida passo per passo che copre ogni punto di partenza (account nuovo, chiave esistente, account di vesting, una chiave che non corrisponde più), vedi [Registrare e dimostrare la tua chiave post-quantistica](/developer-guide/key-registration).
+
 Ogni account registra la propria chiave pubblica ML-DSA-87 **una sola volta, in modo esplicito**. Non esiste alcuna registrazione automatica: una chiave pubblica incorporata in una successiva transazione ibrida (ad esempio l'opzione `includePqcPublicKey` dell'SDK) viene trasportata nell'estensione ma **non** la registra. Una **prima** registrazione è l'unica transazione della lane Cosmos che può essere firmata in modo classico, così un account nuovo di zecca può avviare la propria prima chiave; un account che ha già una chiave deve firmare in modo ibrido ogni messaggio successivo sulla chiave. Eseguila con il `qorechaind` della release (un binario compilato dai sorgenti pubblici non può firmare; vedi [Compilare dai sorgenti](/developer-guide/building-from-source)), con QoreX, oppure con `ensurePqcRegistered` dell'SDK:
 
 ```bash
@@ -113,7 +115,8 @@ Una registrazione può dimostrare che chi la effettua detiene il segreto della n
 
 | Codice | Significato |
 | --- | --- |
-| 20 | Firma ibrida richiesta: la transazione non contiene alcuna estensione PQC (sono esenti solo una prima registrazione e un unjail da parte di un account senza chiave) |
+| 8 | L'account non ha una chiave registrata e la transazione non contiene alcuna estensione PQC (sono esenti solo una prima registrazione e un unjail): registra prima la chiave |
+| 20 | Firma ibrida richiesta: un account con una chiave registrata non ha inviato alcuna estensione PQC, oppure un account senza chiave ha allegato un'estensione che nulla è in grado di verificare |
 | 21 | La metà ML-DSA-87 non è stata verificata, vedi [sotto](#code-21) |
 | 26, 27, 28 | Lane EVM: nessuna finestra aperta o nessuna chiave / finestra esaurita / limiti della finestra non validi, vedi [Sviluppo EVM](/developer-guide/evm-development#evm-window) |
 | 45 | La chiave classica in una registrazione non è la chiave secp256k1 compressa del firmatario stesso |
@@ -275,7 +278,9 @@ Il framing dei sign-bytes con **estensione ibrida** di QoreChain, compatibile co
 
 Questo è il componente che wallet e integratori usano per produrre la **firma ibrida obbligatoria** sul percorso di transazione cosmos. A partire dalla versione corrente della chain, le firme ibride sono **obbligatorie per impostazione predefinita** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): ogni transazione sul percorso cosmos deve includere una firma Dilithium-5 accanto alla firma classica secp256k1. Consulta [Sicurezza Post-Quantistica](/architecture/post-quantum-security) per il modello di enforcement.
 
-La firma classica secp256k1 viene calcolata sui sign bytes standard (che **escludono** l'estensione PQC), mentre la firma ML-DSA-87 viene calcolata e allegata come estensione `PQCHybridSignature`. Poiché i sign bytes classici escludono l'estensione, la firma classica resta valida indipendentemente dal fatto che un verificatore comprenda o meno la parte PQC.
+Le due firme non coprono gli stessi byte, e l'ordine conta. Prima si calcola la firma ML-DSA-87 sui sign-bytes ibridi qui sopra, che usano `B0`, il corpo **senza** l'estensione PQC. La si allega al corpo come estensione `PQCHybridSignature`. Poi si calcola la firma classica secp256k1 sul `SignDoc` standard di quel corpo **finale**, estensione **inclusa**. Una firma classica fatta prima di allegare l'estensione non viene verificata.
+
+Sulla testnet, dalla v3.3.0, una transazione con firma ibrida viene rifiutata anche quando i byte del suo corpo non sono la codifica protobuf canonica. Le librerie protobuf standard producono quella codifica.
 
 Ci sono tre modi per produrre questa firma ibrida:
 

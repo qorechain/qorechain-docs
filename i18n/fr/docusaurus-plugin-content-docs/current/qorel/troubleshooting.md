@@ -66,7 +66,7 @@ Non. `pqc.sign_bytes = 'auto'` la lit depuis la chaîne, la relit chaque minute 
 QORel n'a pas pu lire les enregistrements de mise à niveau de la chaîne. Vérifiez que `rpc_addr` de l'entrée QoreChain répond et pointe vers le bon réseau (`qorechain-diana` sur le testnet). QORel ne signera pas sans version connue.
 
 **Quel multiplicateur de gas utiliser ?**
-`1.1` est la valeur par défaut de l'exemple et garde `health-check` silencieux. Sur la chaîne v3.2.5 ou suivante (les deux réseaux ; le mainnet est en v3.2.10 et le testnet en v3.3.0 ; mesuré sur le testnet en v3.2.6, avant son passage à des versions ultérieures), une valeur plus basse comme `1.05` fonctionne. Les builds antérieurs sous-estiment le gas simulé : utilisez donc `1.15` sur un nœud qui en exécute un. Voir [Gas](/qorel/configuration#gas).
+`1.1` est la valeur par défaut de l'exemple et garde `health-check` silencieux. Sur la chaîne v3.2.5 ou suivante (les deux réseaux ; les deux sont en v3.3.0 ; mesuré sur le testnet en v3.2.6, avant son passage à des versions ultérieures), une valeur plus basse comme `1.05` fonctionne. Les builds antérieurs sous-estiment le gas simulé : utilisez donc `1.15` sur un nœud qui en exécute un. Voir [Gas](/qorel/configuration#gas).
 
 **`health-check` avertit à propos du multiplicateur de gas.**
 Il est inférieur à 1.1 sur une entrée QoreChain. Ce n'est qu'un avertissement ; le relais fonctionne. Augmentez-le si vous constatez des échecs par manque de gas.
@@ -83,7 +83,7 @@ C'est la vérification avant envoi qui fait son travail. La ligne de journal nom
 Deux processus signent avec la même clé de relayeur. Exécutez un relayeur par clé ; cela inclut un service systemd plus un conteneur, et un second pod Kubernetes.
 
 **Je vois `429 Too Many Requests` dans les journaux.**
-Le point d'accès limite le débit, généralement un point d'accès public après un redémarrage. QORel le traite comme réessayable et maintient ses workers de paquets en marche, en réessayant à chaque intervalle de purge. Pour un relais continu, utilisez vos propres nœuds ou un point d'accès payant. Le testnet QoreChain n'a pas de point d'accès gRPC public, donc le côté QoreChain nécessite de toute façon votre propre nœud.
+Le point d'accès limite le débit, généralement un point d'accès public après un redémarrage. QORel le traite comme réessayable et maintient ses workers de paquets en marche, en réessayant à chaque intervalle de purge. Pour un relais continu, utilisez vos propres nœuds ou un point d'accès payant. Le testnet QoreChain n'a pas de point d'accès gRPC natif public, donc le côté QoreChain nécessite de toute façon votre propre nœud.
 
 **Frais ou erreurs de manque de gas sur QoreChain.**
 Les frais sont la limite de gas multipliée par le prix, sans remboursement, et le plancher est de 0,1 uqor par gas. Vérifiez `gas_price`, que `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` est défini, et le solde du compte (`qorel keys balance --chain qorechain-diana`).

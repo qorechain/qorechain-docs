@@ -81,7 +81,7 @@ QoreChain definiert eine 5-Lane-Konfiguration, die Transaktionen nach Typ katego
 ### Lane-Konfiguration
 
 | Lane        |      Priorität | Geplanter Blockraum | Transaktionstyp                                 |
-| ----------- | ------------: | ----------: | ------------------------------------------------ |
+| ----------- | ------------: | ------------------: | ------------------------------------------------ |
 | **PQC**     | 100 (höchste) |         15% | Transaktionen mit Post-Quantum-Hybridsignaturen |
 | **MEV**     |            90 |         20% | FairBlock-tIBE-verschlüsselte Transaktionen            |
 | **AI**      |            80 |         15% | KI-bewertete und gebührenoptimierte Transaktionen         |

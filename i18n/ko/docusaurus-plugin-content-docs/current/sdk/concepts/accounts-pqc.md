@@ -455,10 +455,10 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 
 ### 하이브리드 트랜잭션 계약 (개요)
 
-트랜잭션은 표준 서명 바이트(PQC 확장을 **제외**함)에 대해 클래식 방식으로
-서명되며, ML-DSA-87 서명이 계산되어 `PQCHybridSignature` 확장으로
-첨부됩니다. 클래식 서명 바이트가 확장을 제외하기 때문에, 검증자가 PQC
-부분을 이해하든 아니든 클래식 서명은 유효하게 유지됩니다. 저수준
+ML-DSA-87 서명이 먼저 하이브리드 서명 바이트(PQC 확장이 **없는** 본문)에
+대해 계산되어 `PQCHybridSignature` 확장으로 첨부됩니다. 그다음 클래식
+서명이 확장이 **포함된** 최종 본문의 표준 서명 바이트에 대해 만들어집니다.
+저수준
 헬퍼(`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`)와 엔드투엔드
 빌더(`buildHybridTx`, `signAndBroadcastHybrid`)는 고급 사용을 위해

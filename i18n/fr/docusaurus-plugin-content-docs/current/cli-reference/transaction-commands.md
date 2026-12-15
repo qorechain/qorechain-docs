@@ -53,7 +53,7 @@ Une signature hybride ajoute environ 4,7 Ko à une transaction, facturés à 10 
 
 ## La signature hybride est obligatoire sur le lane Cosmos {#hybrid-signing}
 
-`hybrid_signature_mode` vaut `required` sur les deux réseaux (`qorechaind query pqc hybrid-mode`). Chaque transaction du lane Cosmos doit porter une signature ML-DSA-87 (Dilithium-5) en plus de la signature secp256k1 ; un simple `tx bank send ... -y` est rejeté (codespace `pqc`, code 20). Les seules exemptions, depuis la v3.2.3 du mainnet, sont :
+`hybrid_signature_mode` vaut `required` sur les deux réseaux (`qorechaind query pqc hybrid-mode`). Chaque transaction du lane Cosmos doit porter une signature ML-DSA-87 (Dilithium-5) en plus de la signature secp256k1 ; un simple `tx bank send ... -y` est rejeté (codespace `pqc`, code 20 ; code 8 lorsque le compte n'a pas encore de clé enregistrée). Les seules exemptions, depuis la v3.2.3 du mainnet, sont :
 
 - la **première** inscription de clé PQC d'un compte qui n'a pas encore de clé (`register-key-v2` ; l'ancienne commande `register-key` est refusée sur le testnet), afin qu'un nouveau compte puisse s'initialiser ;
 - la réparation d'un enregistrement de compte qui ne contient aucune clé utilisable, avec `register-key-v2` ;

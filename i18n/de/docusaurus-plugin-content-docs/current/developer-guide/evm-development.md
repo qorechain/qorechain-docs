@@ -345,7 +345,7 @@ Ab Release v3.2.8 (beide Netzwerke, Mainnet seit dem 18. November 2026) trägt `
 | ICS-20 | `transfer` | natives QOR, über den Port `transfer`, ohne Memo, an ein Paar in `ibc_receivers` |
 | ERC-20-Token-Precompiles | `transfer`, `transferFrom`, `approve` | natives QOR; ein anderer Token nur, wenn das Fenster die Adresse dieses Tokens auflistet |
 
-Die Staking-Precompiles (`0x…0800`) und Distribution-Precompiles (`0x…0801`) sind, wie die anderen Standard-Precompiles in dieser Tabelle, **derzeit weder im Testnet noch im Mainnet aktiv**; die Governance kann sie aktivieren. Ein Aufruf an die Adresse eines inaktiven Precompiles trifft eine Adresse ohne Code: Er gelingt, bewirkt nichts und verbraucht trotzdem Gas. Die Fensterfelder `staking_validators`, `validators` und `ibc_receivers` gelten, sobald ein Precompile aktiv ist. Für Staking und für das Einfordern von Belohnungen verwenden Sie die nativen Cosmos-Nachrichten (QoreX oder die qorechaind-Befehle für Staking und Distribution). Ist ein Precompile aktiv, werden seine Beträge in `uqor` (6 Dezimalstellen) angegeben, nicht in EVM-Einheiten mit 18 Dezimalstellen.
+Die Staking-Precompiles (`0x…0800`) und Distribution-Precompiles (`0x…0801`) sind, wie die anderen Standard-Precompiles in dieser Tabelle, **im Testnet seit dem 13. Dezember 2026 aktiv** (Testnet-Governance-Vorschlag 78) und **im Mainnet nicht aktiv**; die Governance kann sie dort aktivieren. Ein Aufruf an die Adresse eines inaktiven Precompiles trifft eine Adresse ohne Code: Er gelingt, bewirkt nichts und verbraucht trotzdem Gas. Die Fensterfelder `staking_validators`, `validators` und `ibc_receivers` gelten, sobald ein Precompile aktiv ist. Für Staking und für das Einfordern von Belohnungen verwenden Sie die nativen Cosmos-Nachrichten (QoreX oder die qorechaind-Befehle für Staking und Distribution). Ist ein Precompile aktiv, werden seine Beträge in `uqor` (6 Dezimalstellen) angegeben, nicht in EVM-Einheiten mit 18 Dezimalstellen.
 
 Alles andere wird über ein Fenster abgelehnt: Undelegieren, Abstimmen und andere Governance-Aktionen, Ändern der Withdraw-Adresse, Erstellen oder Bearbeiten eines Validators, Einzahlen in den Community Pool. Senden Sie diese als Post-Quanten-signierte Cosmos-Transaktionen.
 
@@ -399,7 +399,7 @@ curl -X POST http://localhost:8545 \
   }'
 ```
 
-Die Methode erwartet die Bech32-Adresse `qor1...` des Kontos, keine `0x`-Adresse: Wandle eine `0x`-Adresse zuerst in `qor1...` um (der SDK-Helfer tut das ab SDK 0.16.x automatisch). Ein Konto mit registriertem Schlüssel antwortet mit `found` und dem Objekt `account` (am 15. Dezember 2026 vom Testnet-Endpunkt gelesen; der Schlüssel ist hier gekürzt):
+Die Methode erwartet die Bech32-Adresse `qor1...` des Kontos, keine `0x`-Adresse: Wandeln Sie eine `0x`-Adresse zuerst in `qor1...` um (der SDK-Helfer tut das ab SDK 0.16.x automatisch). Ein Konto mit registriertem Schlüssel antwortet mit `found` und dem Objekt `account` (am 15. Dezember 2026 vom Testnet-Endpunkt gelesen; der Schlüssel ist hier gekürzt):
 
 ```json
 {
@@ -427,6 +427,6 @@ Ein Konto ohne registrierten Schlüssel antwortet mit einem leeren Objekt: `"res
 
 ## Nächste Schritte
 
-* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Precompile-Schnittstellen von QoreChain (vier auf der aktiven Liste des Testnets, keine im Mainnet)
+* [EVM-Precompiles](/developer-guide/evm-precompiles) — Referenz für die Precompile-Schnittstellen von QoreChain (sechs QoreChain-Precompiles, vier davon neben den Standard-Precompiles auf der aktiven Liste des Testnets; keine im Mainnet)
 * [Cross-VM-Interoperabilität](/developer-guide/cross-vm-interoperability) — Cross-VM-Aufrufe und ihre aktuelle Verfügbarkeit
 * [Kontenabstraktion](/developer-guide/account-abstraction) — Authenticators für verknüpfte Wallets und Ausgabenregeln (im Testnet aktiviert, im Mainnet deaktiviert)

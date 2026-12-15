@@ -465,11 +465,11 @@ Siehe auch
 
 ### Hybrid-Tx-Vertrag (auf hoher Ebene)
 
-Die Transaktion wird klassisch über die Standard-Sign-Bytes signiert (die die
-PQC-Erweiterung **ausschließen**), und die ML-DSA-87-Signatur wird berechnet
-und als `PQCHybridSignature`-Erweiterung angehängt. Da die klassischen
-Sign-Bytes die Erweiterung ausschließen, bleibt die klassische Signatur
-gültig, unabhängig davon, ob ein Verifizierer den PQC-Teil versteht. Die
+Die ML-DSA-87-Signatur wird zuerst berechnet, und zwar über die hybriden
+Sign-Bytes (Body **ohne** die PQC-Erweiterung), und als
+`PQCHybridSignature`-Erweiterung angehängt. Die klassische Signatur wird dann
+über die Standard-Sign-Bytes des endgültigen Bodys erstellt, Erweiterung
+**eingeschlossen**. Die
 Low-Level-Hilfsfunktionen (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) sowie die
 End-to-End-Builder (`buildHybridTx`, `signAndBroadcastHybrid`) sind für

@@ -23,14 +23,14 @@ El modelo económico de QoreChain se centra en el token nativo **QOR** y sigue u
 | **Prefijo Bech32**    | `qor` (cuentas: `qor1...`, validadores: `qorvaloper...`) |
 
 :::note
-Las cifras de esta página describen la **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), lanzada por primera vez el 7 de junio de 2026 (primer bloque de la cadena actual: 29 de junio de 2026), en la versión **v3.2.10** desde el 9 de diciembre de 2026 (altura 4.653.500, propuesta de gobernanza 21; la v3.2.9 se aplicó en la altura 4.420.000 el 26 de noviembre de 2026, propuesta 18; la v3.2.8 se aplicó en la altura 4.273.000 el 18 de noviembre de 2026, propuesta 17; la v3.2.7 en la altura 4.164.600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4.020.000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 en la altura 3.906.833 el 29 de octubre de 2026, propuesta 14, y la v3.2.4 en la altura 3.742.566 el 23 de octubre de 2026). La firma, las direcciones, los decimales, los memos y las comisiones no cambiaron en v3.2.6 ni en v3.2.7. La testnet **`qorechain-diana`** (EVM chain ID **9800**, versión **v3.3.0** desde el 8 de diciembre de 2026) tiene su propio historial de suministro y emisión (el suministro de la testnet es muy superior al de la mainnet y su emisión ya superó el tope), así que usa las cifras de la mainnet. Las cantidades que cambian con cada bloque se marcan con la fecha en que se leyeron (23 de octubre de 2026).
+Las cifras de esta página describen la **mainnet** (`qorechain-vladi`, EVM chain ID **9801**), lanzada por primera vez el 7 de junio de 2026 (primer bloque de la cadena actual: 29 de junio de 2026), en la versión **v3.2.10** desde el 9 de diciembre de 2026 (altura 4.653.500, propuesta de gobernanza 21; la v3.2.9 se aplicó en la altura 4.420.000 el 26 de noviembre de 2026, propuesta 18; la v3.2.8 se aplicó en la altura 4.273.000 el 18 de noviembre de 2026, propuesta 17; la v3.2.7 en la altura 4.164.600 el 12 de noviembre de 2026, propuesta 16; la v3.2.6 se aplicó en la altura 4.020.000 el 4 de noviembre de 2026, propuesta 15; la v3.2.5 en la altura 3.906.833 el 29 de octubre de 2026, propuesta 14, y la v3.2.4 en la altura 3.742.566 el 23 de octubre de 2026). La firma, las direcciones, los decimales, los memos y las comisiones no cambiaron en v3.2.6 ni en v3.2.7. La testnet **`qorechain-diana`** (EVM chain ID **9800**, versión **v3.3.0** desde el 8 de diciembre de 2026) tiene su propio historial de suministro y emisión (el suministro de la testnet es muy superior al de la mainnet y su emisión ya superó el tope), así que usa las cifras de la mainnet. Las cantidades que cambian con cada bloque se marcan con la fecha en que se leyeron.
 :::
 
 ---
 
 ## Modelo de suministro y emisión {#supply-and-emission}
 
-QoreChain tiene una **trayectoria de suministro finita y con tope**. El suministro de génesis fue de **4.420.000.000 QOR** (estaban previstos 4.500.000.000 QOR; 80.000.000 QOR, el 1,78 %, se quemaron en el Token Generation Event antes del génesis). Después del génesis el protocolo modifica el suministro mediante dos mecanismos:
+QoreChain tiene una **trayectoria de suministro finita y con tope**. El suministro de génesis fue de **4.420.000.000 QOR** (4.500.000.000 QOR era la asignación prevista; sus 80.000.000 QOR de Reserva de Quema, el 1,78 %, nunca se acuñaron, así que tampoco se quemaron on-chain). Después del génesis el protocolo modifica el suministro mediante dos mecanismos:
 
 * **Emisión** — el módulo `x/inflation` acuña una cantidad fija en cada época, bajo un **límite acumulado estricto de 590.000.000 QOR**. Los tokens acuñados entran en el colector de tarifas y pasan por el mismo reparto que las tarifas de transacción (consulta [Distribución de tarifas](#fee-distribution)).
 * **Quemas** — el módulo `x/burn` elimina de forma permanente la parte de quema de todo lo que hay en el colector de tarifas.
@@ -43,20 +43,20 @@ QoreChain tiene una **trayectoria de suministro finita y con tope**. El suminist
 | Emisión por época | **86.000 QOR** (16.239 QOR hasta la propuesta de gobernanza 10; la primera época de 86.000 QOR comienza en el bloque 3.672.000) |
 | Duración de la época | 43.200 bloques (unas 57,5 horas con un tiempo de bloque de unos 4,8 s, medido el 11 de diciembre de 2026) |
 | Límite acumulado (`max_total_emission`) | **590.000.000 QOR** (114.285.714 QOR hasta la propuesta 10) |
-| Acuñado hasta ahora (23 de octubre de 2026, época 86) | 105.420.896,21 QOR (17,87 % del límite) |
-| Restante bajo el límite | 484.579.103,79 QOR (unas 5.635 épocas a 86.000 QOR por época; la última es parcial) |
+| Acuñado hasta ahora (14 de diciembre de 2026, época 109) | 107.464.899,21 QOR (18,21 % del límite) |
+| Restante bajo el límite | 482.535.100,79 QOR (unas 5.611 épocas a 86.000 QOR por época; la última es parcial) |
 
 Una vez alcanzado el límite, el módulo deja de acuñar de forma permanente; a partir de entonces, las recompensas provienen únicamente de las tarifas de transacción. Las cifras de emisión las fijó la gobernanza: la propuesta n.º 4 (26 de agosto de 2026) sustituyó el calendario decreciente original por una cantidad fija bajo un límite estricto, y la propuesta n.º 10 (aprobada el 19 de octubre de 2026 con todo el stake en staking votando a favor) cambió esa cantidad de 16.239 QOR a 86.000 QOR por época y elevó el límite de 114.285.714 QOR a 590.000.000 QOR. La duración de la época no cambió. Los valores del calendario (17,5 %, 11 %, 7 %, 7 %, 2 % para los años 1–5) siguen almacenados en los parámetros del módulo, pero no se usan en el modo `fixed`.
 
 El total acuñado, la cantidad restante y la altura de la próxima época están disponibles en vivo en `GET /qorechain/inflation/v1/epoch_info` (su campo `current_inflation_rate` informa la tasa heredada por año, que el modo `fixed` no utiliza).
 
-QoreChain no expone una cifra de retorno de staking en vivo; trata cualquier porcentaje citado como no verificado. Las cifras actuales pueden leerse del estado de la cadena: el suministro en `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4.493.785.581,46 QOR el 23 de octubre de 2026) y los totales de quema en `GET /qorechain/burn/v1/stats`.
+QoreChain no expone una cifra de retorno de staking en vivo; trata cualquier porcentaje citado como no verificado. Las cifras actuales pueden leerse del estado de la cadena: el suministro en `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4.495.125.137,09 QOR el 14 de diciembre de 2026) y los totales de quema en `GET /qorechain/burn/v1/stats`.
 
 ---
 
 ## x/burn — Motor de quema multicanal
 
-El módulo `x/burn` define hoy **14 orígenes de quema** en la mainnet. Cada token quemado se elimina permanentemente del suministro. En la mainnet solo `gas_fee`, `failed_tx` (desde v3.2.2) y `staking_tier_penalty` tienen quemas registradas (leído el 11 de diciembre de 2026: unos 32.193.998 QOR, 0,57 QOR y 588,05 QOR); los demás no han registrado ninguna. `staking_tier_penalty` registra la penalización quemada cuando una delegación con bloqueo temporal se desbloquea anticipadamente (desde v3.2.4; consulta [Staking y delegación](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` se añadió en v3.2.8 y tiene quemas registradas solo en la testnet.
+El módulo `x/burn` define hoy **14 orígenes de quema** en la mainnet. Cada token quemado se elimina permanentemente del suministro. En la mainnet solo `gas_fee`, `failed_tx` (desde v3.2.2) y `staking_tier_penalty` tienen quemas registradas (leído el 14 de diciembre de 2026: unos 32.219.823 QOR, 0,60 QOR y 588,05 QOR); los demás no han registrado ninguna. `staking_tier_penalty` registra la penalización quemada cuando una delegación con bloqueo temporal se desbloquea anticipadamente (desde v3.2.4; consulta [Staking y delegación](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` se añadió en v3.2.8 y tiene quemas registradas solo en la testnet.
 
 ### Canales de quema
 
@@ -70,7 +70,7 @@ El módulo `x/burn` define hoy **14 orígenes de quema** en la mainnet. Cada tok
 | 6  | `failed_tx`        | Gas de transacciones fallidas | Se quema el 10% del gas de transacciones fallidas (aplicado por la cadena desde v3.2.2) |
 | 7  | `xqore_penalty`    | Penalizaciones por salida anticipada de xQORE | Los montos de penalización se enrutan a través de la quema |
 | 8  | `auto_buyback`     | Programa de recompra automatizado | Quemas automatizadas a nivel de protocolo |
-| 9  | `tge`              | Token generation event     | La quema de 80.000.000 QOR del TGE ocurrió antes del génesis (el suministro de génesis es de 4.420.000.000 QOR); este canal está reservado y registra 0 |
+| 9  | `tge`              | Token generation event     | Reservado y registra 0. La Reserva de Quema de 80.000.000 QOR del plan de 4.500.000.000 QOR nunca se acuñó: el génesis creó 4.420.000.000 QOR |
 | 10 | `rollup_create`    | Despliegue de rollup       | Se quema el 1% del stake de creación del rollup |
 | 11 | `milestone`        | Hitos de recuento de transacciones | Quemas programadas en recuentos acumulados fijos de transacciones (ninguna activada todavía) |
 | 12 | `amm`              | AMM                        | Reservado para las tarifas de protocolo del AMM (ninguna registrada en la mainnet) |
@@ -106,7 +106,7 @@ Los porcentajes son:
 Los porcentajes se imponen on-chain y siempre deben sumar exactamente el 100%.
 
 :::note Lo que realmente fluye por el reparto
-El reparto se aplica a todo lo que hay en el colector de tarifas, que contiene tanto las tarifas de transacción como la emisión de la época acuñada por `x/inflation`. En la práctica, hoy casi todo es emisión: de los 105.420.896 QOR acuñados, se han quemado 31.626.315 QOR (30,0 %) a través del canal de tarifas de gas. Hasta la actualización a v3.2.0 (25 de septiembre de 2026, altura 2.981.742), la parte del 10 % de los stakers se movía al saldo del módulo de distribución sin respaldar ninguna reclamación, por lo que stakers y validadores juntos recibían el 37 %, no el 47 %; desde esa altura la parte de los stakers se paga como una recompensa de staking normal. La cantidad que ya había quedado varada se registró on-chain y desde entonces la han liberado votaciones de gobernanza — consulta [Parte de stakers varada y reserva de light nodes](#stranded-and-reserve).
+El reparto se aplica a todo lo que hay en el colector de tarifas, que contiene tanto las tarifas de transacción como la emisión de la época acuñada por `x/inflation`. En la práctica, hoy casi todo es emisión: de los 107.464.899 QOR acuñados, se han quemado 32.219.823 QOR (30,0 %) a través del canal de tarifas de gas (14 de diciembre de 2026). Hasta la actualización a v3.2.0 (25 de septiembre de 2026, altura 2.981.742), la parte del 10 % de los stakers se movía al saldo del módulo de distribución sin respaldar ninguna reclamación, por lo que stakers y validadores juntos recibían el 37 %, no el 47 %; desde esa altura la parte de los stakers se paga como una recompensa de staking normal. La cantidad que ya había quedado varada se registró on-chain y desde entonces la han liberado votaciones de gobernanza — consulta [Parte de stakers varada y reserva de light nodes](#stranded-and-reserve).
 :::
 
 ### Parámetros de quema
@@ -124,7 +124,7 @@ El reparto se aplica a todo lo que hay en el colector de tarifas, que contiene t
 | `light_node_share`     | 0.03                       | Parte para los light nodes |
 | `enabled`              | true                       | Indicador de activación del módulo |
 
-Estos son los valores de la mainnet. La testnet usa actualmente otros porcentajes; consulta `/qorechain/burn/v1/params`.
+Estos son los valores de la mainnet. La testnet usa actualmente otros porcentajes; consulta [Diferencias entre testnet y mainnet](/appendix/chain-parameters#testnet-differences) o lee `/qorechain/burn/v1/params`.
 
 Cada evento de quema se registra on-chain con su origen, monto, altura de bloque y hash de transacción asociado. Las estadísticas agregadas se pueden consultar por canal y en total.
 
@@ -222,7 +222,7 @@ La testnet `qorechain-diana` está ajustada para pruebas y difiere de la mainnet
 
 ## Quema frente a emisión
 
-La emisión tiene tope (590.000.000 QOR en total) y la parte de quema se aplica a todo lo que entra en el colector de tarifas, emisión incluida. Hasta la fecha (23 de octubre de 2026) se han quemado 31.626.315 QOR frente a 105.420.896 QOR acuñados, por lo que el suministro (4.493.785.581 QOR) está actualmente por encima de su nivel de génesis. Una vez alcanzado el límite, el suministro solo puede disminuir, en la cantidad quemada.
+La emisión tiene tope (590.000.000 QOR en total) y la parte de quema se aplica a todo lo que entra en el colector de tarifas, emisión incluida. Hasta la fecha (14 de diciembre de 2026) se han quemado 32.220.412 QOR a través de `x/burn` frente a 107.464.899 QOR acuñados, por lo que el suministro (4.495.125.137 QOR) está actualmente por encima de su nivel de génesis. Una vez alcanzado el límite, el suministro solo puede disminuir, en la cantidad quemada.
 
 ---
 

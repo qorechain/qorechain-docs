@@ -66,7 +66,7 @@ Nein. `pqc.sign_bytes = 'auto'` liest sie von der Chain, liest sie jede Minute u
 QORel konnte die Upgrade-Einträge der Chain nicht lesen. Prüfen Sie, dass `rpc_addr` des QoreChain-Eintrags antwortet und auf das richtige Netzwerk zeigt (`qorechain-diana` im Testnet). QORel signiert nicht ohne bekannte Version.
 
 **Welchen Gas-Multiplikator sollte ich verwenden?**
-`1.1` ist der Standardwert im Beispiel und hält `health-check` ruhig. Auf Chain v3.2.5 oder später (beide Netzwerke; das Mainnet ist auf v3.2.10 und das Testnet auf v3.3.0; im Testnet mit v3.2.6 gemessen, bevor es auf spätere Releases wechselte) funktioniert ein niedrigerer Wert wie `1.05`. Frühere Builds melden simuliertes Gas zu niedrig, verwenden Sie daher `1.15` auf einem Node, der einen solchen betreibt. Siehe [Gas](/qorel/configuration#gas).
+`1.1` ist der Standardwert im Beispiel und hält `health-check` ruhig. Auf Chain v3.2.5 oder später (beide Netzwerke; beide sind auf v3.3.0; im Testnet mit v3.2.6 gemessen, bevor es auf spätere Releases wechselte) funktioniert ein niedrigerer Wert wie `1.05`. Frühere Builds melden simuliertes Gas zu niedrig, verwenden Sie daher `1.15` auf einem Node, der einen solchen betreibt. Siehe [Gas](/qorel/configuration#gas).
 
 **`health-check` warnt vor dem Gas-Multiplikator.**
 Er liegt bei einem QoreChain-Eintrag unter 1.1. Es ist nur eine Warnung; das Relaying funktioniert. Erhöhen Sie ihn, wenn Sie Out-of-Gas-Fehler sehen.
@@ -83,7 +83,7 @@ Das ist die Prüfung vor dem Senden bei der Arbeit. Die Logzeile nennt das fehle
 Zwei Prozesse signieren mit demselben Relayer-Schlüssel. Betreiben Sie einen Relayer pro Schlüssel; das gilt auch für einen systemd-Dienst plus einen Container und für einen zweiten Kubernetes-Pod.
 
 **Ich sehe `429 Too Many Requests` in den Logs.**
-Der Endpunkt ratenbegrenzt, meist ein öffentlicher nach einem Neustart. QORel behandelt das als wiederholbar und hält seine Paket-Worker aktiv, mit einem neuen Versuch bei jedem Clear-Intervall. Verwenden Sie für dauerhaftes Relaying Ihre eigenen Nodes oder einen kostenpflichtigen Endpunkt. Das QoreChain-Testnet hat keinen öffentlichen gRPC-Endpunkt, daher braucht die QoreChain-Seite ohnehin Ihren eigenen Node.
+Der Endpunkt ratenbegrenzt, meist ein öffentlicher nach einem Neustart. QORel behandelt das als wiederholbar und hält seine Paket-Worker aktiv, mit einem neuen Versuch bei jedem Clear-Intervall. Verwenden Sie für dauerhaftes Relaying Ihre eigenen Nodes oder einen kostenpflichtigen Endpunkt. Das QoreChain-Testnet hat keinen öffentlichen nativen gRPC-Endpunkt, daher braucht die QoreChain-Seite ohnehin Ihren eigenen Node.
 
 **Gebühren- oder Out-of-Gas-Fehler auf QoreChain.**
 Die Gebühr ist Gaslimit mal Preis, ohne Rückerstattung, und die Untergrenze beträgt 0,1 uqor pro Gas. Prüfen Sie `gas_price`, ob `dynamic_gas_price.backend = 'cosmos-evm-feemarket'` gesetzt ist, und das Kontoguthaben (`qorel keys balance --chain qorechain-diana`).

@@ -53,7 +53,7 @@ qorechaind tx <module> <command> [args] [flags]
 
 ## Cosmosレーンではハイブリッド署名が必須です {#hybrid-signing}
 
-`hybrid_signature_mode` は両ネットワークで `required` です(`qorechaind query pqc hybrid-mode`)。すべてのCosmosレーンのトランザクションには、secp256k1署名に加えてML-DSA-87(Dilithium-5)署名が必要です。単純な `tx bank send ... -y` は拒否されます(codespace `pqc`、コード 20)。メインネット v3.2.3 以降の例外は次のもののみです。
+`hybrid_signature_mode` は両ネットワークで `required` です(`qorechaind query pqc hybrid-mode`)。すべてのCosmosレーンのトランザクションには、secp256k1署名に加えてML-DSA-87(Dilithium-5)署名が必要です。単純な `tx bank send ... -y` は拒否されます(codespace `pqc`、コード 20。アカウントにまだ登録済みのキーがない場合はコード 8)。メインネット v3.2.3 以降の例外は次のもののみです。
 
 - まだ鍵を持たないアカウントの**最初の**PQC鍵登録(`register-key-v2`。従来の `register-key` はテストネットでは拒否されます)。新しいアカウントがブートストラップできるようにするためです。
 - 使用可能な鍵を保持していないアカウントレコードの、`register-key-v2` による修復。

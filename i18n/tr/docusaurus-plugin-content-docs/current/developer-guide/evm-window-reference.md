@@ -317,7 +317,7 @@ Bir delegasyon için onay `qorechaind tx pqc authorize-evm-delegation <delegate_
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Test ağı 12 Kasım 2026'da `tx_max_gas` **30000000** ve `precompile_input_max_bytes` **16384** ile yanıt verdi:
+v3.3.0'dan önce, 12 Kasım 2026'da test ağı `tx_max_gas` **30000000** ve `precompile_input_max_bytes` **16384** ile yanıt verdi. v3.3.0'dan (8 Aralık 2026) beri test ağı `tx_max_gas` **16777216** ile yanıt verir; ana ağ 30000000'da kalır. 12 Kasım'daki yanıt:
 
 | Limit | Değer | Anlamı |
 | ----- | ----- | ------- |

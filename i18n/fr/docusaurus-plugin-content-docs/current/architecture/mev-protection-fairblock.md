@@ -81,7 +81,7 @@ QoreChain définit une configuration à 5 voies qui catégoriserait les transact
 ### Configuration des voies
 
 | Voie        |      Priorité | Espace de bloc prévu | Type de transaction                              |
-| ----------- | ------------: | -------------: | ------------------------------------------------ |
+| ----------- | ------------: | ------------------: | ------------------------------------------------ |
 | **PQC**     | 100 (la plus haute) |        15 % | Transactions avec signatures hybrides post-quantiques |
 | **MEV**     |            90 |           20 % | Transactions chiffrées tIBE FairBlock            |
 | **AI**      |            80 |           15 % | Transactions scorées par IA et optimisées en frais |

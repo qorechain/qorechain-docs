@@ -146,7 +146,7 @@ Cosmos yolunda düz bir klasik işlem göndermek reddedilecektir. Dilithium-5 im
 
 ### Nasıl Çalışır
 
-Cüzdanlar, standart secp256k1 (ECDSA) imzasının yanında bir ML-DSA-87 PQC imzasını işlem uzantısı olarak ekler. Klasik imza, uzantıyı hariç tutan imza baytları üzerinden hesaplanır; böylece klasik doğrulama için geçerli kalırken PQC imzası kuantum direnci sağlar.
+Cüzdanlar, standart secp256k1 (ECDSA) imzasının yanında bir ML-DSA-87 PQC imzasını işlem uzantısı olarak ekler. PQC imzası işlemi uzantı olmadan kapsar. Klasik imza sonradan yapılır ve uzantı dahil son işlem gövdesini kapsar.
 
 ### Dilithium-5 Anahtarı Oluşturun
 

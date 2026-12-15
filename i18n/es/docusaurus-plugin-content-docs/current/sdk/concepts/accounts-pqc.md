@@ -473,11 +473,10 @@ activo. Consulta también
 
 ### Contrato de la tx híbrida (nivel alto)
 
-La transacción se firma clásicamente sobre los bytes de firma estándar (que
-**excluyen** la extensión PQC), y la firma ML-DSA-87 se calcula y se adjunta
-como la extensión `PQCHybridSignature`. Dado que los bytes de firma clásicos
-excluyen la extensión, la firma clásica sigue siendo válida sea o no que un
-verificador entienda la parte PQC. Los ayudantes de bajo nivel
+La firma ML-DSA-87 se calcula primero, sobre los sign-bytes híbridos (cuerpo
+**sin** la extensión PQC), y se adjunta como la extensión `PQCHybridSignature`.
+La firma clásica se hace después sobre los sign bytes estándar del cuerpo
+final, extensión **incluida**. Los ayudantes de bajo nivel
 (`encodeHybridExtension`, `attachHybridExtension`,
 `buildHybridSignatureExtension`, `HYBRID_SIG_TYPE_URL`) y los constructores
 de extremo a extremo (`buildHybridTx`, `signAndBroadcastHybrid`) se exportan

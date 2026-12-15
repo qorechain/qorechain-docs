@@ -53,7 +53,7 @@ Hibrit bir imza işleme yaklaşık 4,7 KB ekler ve bayt başına 10 gaz ücretle
 
 ## Cosmos yolunda hibrit imzalama zorunludur {#hybrid-signing}
 
-`hybrid_signature_mode`, her iki ağda da `required` değerindedir (`qorechaind query pqc hybrid-mode`). Her Cosmos-yolu işlemi, secp256k1 imzasının yanında bir ML-DSA-87 (Dilithium-5) imzası da taşımalıdır; düz bir `tx bank send ... -y` reddedilir (codespace `pqc`, kod 20). mainnet v3.2.3'ten beri tek istisnalar şunlardır:
+`hybrid_signature_mode`, her iki ağda da `required` değerindedir (`qorechaind query pqc hybrid-mode`). Her Cosmos-yolu işlemi, secp256k1 imzasının yanında bir ML-DSA-87 (Dilithium-5) imzası da taşımalıdır; düz bir `tx bank send ... -y` reddedilir (codespace `pqc`, kod 20; hesabın henüz kayıtlı anahtarı yoksa kod 8). mainnet v3.2.3'ten beri tek istisnalar şunlardır:
 
 - henüz anahtarı olmayan bir hesabın **ilk** PQC anahtar kaydı (`register-key-v2`; eski `register-key` test ağında reddedilir); böylece yeni bir hesap kendini başlatabilir;
 - kullanılabilir anahtar içermeyen bir hesap kaydının `register-key-v2` ile onarılması;

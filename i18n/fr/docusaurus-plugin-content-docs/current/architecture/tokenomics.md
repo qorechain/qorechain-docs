@@ -23,14 +23,14 @@ Le modèle économique de QoreChain est centré sur le jeton natif **QOR** et su
 | **Préfixe Bech32**     | `qor` (comptes : `qor1...`, validateurs : `qorvaloper...`) |
 
 :::note
-Les chiffres de cette page décrivent le **mainnet** (`qorechain-vladi`, ID de chaîne EVM **9801**), lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle : 29 juin 2026), sur la version **v3.2.10** depuis le 9 décembre 2026 (hauteur 4 653 500, proposition de gouvernance 21 ; la v3.2.9 a été appliquée à la hauteur 4 420 000 le 26 novembre 2026, proposition 18 ; la v3.2.8 a été appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition 17 ; la v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). La signature, les adresses, les décimales, les mémos et les frais n'ont pas changé dans la v3.2.6 ni dans la v3.2.7. Le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version **v3.3.0** depuis le 8 décembre 2026) a son propre historique d'offre et d'émission (l'offre du testnet est très supérieure à celle du mainnet et son émission a déjà dépassé le plafond), utilisez donc les chiffres du mainnet. Les montants qui évoluent à chaque bloc sont accompagnés de la date à laquelle ils ont été lus (23 octobre 2026).
+Les chiffres de cette page décrivent le **mainnet** (`qorechain-vladi`, ID de chaîne EVM **9801**), lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle : 29 juin 2026), sur la version **v3.2.10** depuis le 9 décembre 2026 (hauteur 4 653 500, proposition de gouvernance 21 ; la v3.2.9 a été appliquée à la hauteur 4 420 000 le 26 novembre 2026, proposition 18 ; la v3.2.8 a été appliquée à la hauteur 4 273 000 le 18 novembre 2026, proposition 17 ; la v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026, proposition 16 ; la v3.2.6 a été appliquée à la hauteur 4 020 000 le 4 novembre 2026, proposition 15 ; la v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, proposition 14, et la v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026). La signature, les adresses, les décimales, les mémos et les frais n'ont pas changé dans la v3.2.6 ni dans la v3.2.7. Le testnet **`qorechain-diana`** (ID de chaîne EVM **9800**, version **v3.3.0** depuis le 8 décembre 2026) a son propre historique d'offre et d'émission (l'offre du testnet est très supérieure à celle du mainnet et son émission a déjà dépassé le plafond), utilisez donc les chiffres du mainnet. Les montants qui évoluent à chaque bloc sont accompagnés de la date à laquelle ils ont été lus.
 :::
 
 ---
 
 ## Modèle d'offre et d'émission {#supply-and-emission}
 
-QoreChain suit une **trajectoire d'offre finie et plafonnée**. L'offre de genèse était de **4 420 000 000 QOR** (4 500 000 000 QOR prévus ; 80 000 000 QOR, soit 1,78 %, ont été brûlés lors du Token Generation Event avant la genèse). Après la genèse, le protocole modifie l'offre par deux mécanismes :
+QoreChain suit une **trajectoire d'offre finie et plafonnée**. L'offre de genèse était de **4 420 000 000 QOR** (4 500 000 000 QOR était l'allocation prévue ; sa réserve de burn de 80 000 000 QOR, soit 1,78 %, n'a jamais été frappée, elle n'a donc pas non plus été brûlée on-chain). Après la genèse, le protocole modifie l'offre par deux mécanismes :
 
 * **Émission** — le module `x/inflation` frappe un montant fixe à chaque époque, sous un **plafond cumulatif strict de 590 000 000 QOR**. Les jetons frappés entrent dans le collecteur de frais et passent par la même répartition que les frais de transaction (voir [Répartition des frais](#fee-distribution)).
 * **Burns** — le module `x/burn` retire définitivement la part de burn de tout ce que contient le collecteur de frais.
@@ -43,20 +43,20 @@ QoreChain suit une **trajectoire d'offre finie et plafonnée**. L'offre de genè
 | Émission par époque | **86 000 QOR** (16 239 QOR jusqu'à la proposition de gouvernance 10 ; la première époque à 86 000 QOR commence au bloc 3 672 000) |
 | Longueur d'une époque | 43 200 blocs (environ 57,5 heures avec un temps de bloc d'environ 4,8 s, mesuré le 11 décembre 2026) |
 | Plafond cumulatif (`max_total_emission`) | **590 000 000 QOR** (114 285 714 QOR jusqu'à la proposition 10) |
-| Frappé à ce jour (23 octobre 2026, époque 86) | 105 420 896,21 QOR (17,87 % du plafond) |
-| Restant sous le plafond | 484 579 103,79 QOR (environ 5 635 époques à 86 000 QOR par époque ; la dernière est partielle) |
+| Frappé à ce jour (14 décembre 2026, époque 109) | 107 464 899,21 QOR (18,21 % du plafond) |
+| Restant sous le plafond | 482 535 100,79 QOR (environ 5 611 époques à 86 000 QOR par époque ; la dernière est partielle) |
 
 Une fois le plafond atteint, le module cesse définitivement de frapper ; ensuite, les récompenses proviennent uniquement des frais de transaction. Les chiffres d'émission ont été fixés par la gouvernance : la proposition n°4 (26 août 2026) a remplacé le barème dégressif d'origine par un montant fixe sous un plafond strict, et la proposition n°10 (adoptée le 19 octobre 2026 avec toute la mise bondée votant pour) a fait passer ce montant de 16 239 QOR à 86 000 QOR par époque et relevé le plafond de 114 285 714 QOR à 590 000 000 QOR. La longueur d'une époque n'a pas changé. Les valeurs du barème (17,5 %, 11 %, 7 %, 7 %, 2 % pour les années 1 à 5) restent stockées dans les paramètres du module mais ne sont pas utilisées en mode `fixed`.
 
 Le total frappé, le montant restant et la hauteur de la prochaine époque sont disponibles en direct à `GET /qorechain/inflation/v1/epoch_info` (son champ `current_inflation_rate` indique le taux hérité par année, que le mode `fixed` n'utilise pas).
 
-QoreChain n'expose aucun chiffre de rendement de staking en direct ; considérez tout pourcentage cité comme invérifié. Les chiffres actuels peuvent être lus dans l'état de la chaîne : l'offre se trouve à `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4 493 785 581,46 QOR le 23 octobre 2026) et les totaux de burn à `GET /qorechain/burn/v1/stats`.
+QoreChain n'expose aucun chiffre de rendement de staking en direct ; considérez tout pourcentage cité comme invérifié. Les chiffres actuels peuvent être lus dans l'état de la chaîne : l'offre se trouve à `GET /cosmos/bank/v1beta1/supply/by_denom?denom=uqor` (4 495 125 137,09 QOR le 14 décembre 2026) et les totaux de burn à `GET /qorechain/burn/v1/stats`.
 
 ---
 
 ## x/burn — Moteur de burn multicanal
 
-Le module `x/burn` définit aujourd'hui **14 sources de burn** sur le mainnet. Chaque jeton brûlé est retiré définitivement de l'offre. Sur le mainnet, seuls `gas_fee`, `failed_tx` (depuis v3.2.2) et `staking_tier_penalty` ont enregistré des burns (lus le 11 décembre 2026 : environ 32 193 998 QOR, 0,57 QOR et 588,05 QOR) ; les autres n'en ont enregistré aucun. `staking_tier_penalty` enregistre la pénalité brûlée lorsqu'une délégation verrouillée dans le temps est déverrouillée de façon anticipée (depuis la v3.2.4 ; voir [Staking et délégation](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` a été ajoutée dans la v3.2.8 et n'a enregistré des burns que sur le testnet.
+Le module `x/burn` définit aujourd'hui **14 sources de burn** sur le mainnet. Chaque jeton brûlé est retiré définitivement de l'offre. Sur le mainnet, seuls `gas_fee`, `failed_tx` (depuis v3.2.2) et `staking_tier_penalty` ont enregistré des burns (lus le 14 décembre 2026 : environ 32 219 823 QOR, 0,60 QOR et 588,05 QOR) ; les autres n'en ont enregistré aucun. `staking_tier_penalty` enregistre la pénalité brûlée lorsqu'une délégation verrouillée dans le temps est déverrouillée de façon anticipée (depuis la v3.2.4 ; voir [Staking et délégation](/user-guide/staking-and-delegation#time-locked-staking)). `rollup_slash` a été ajoutée dans la v3.2.8 et n'a enregistré des burns que sur le testnet.
 
 ### Canaux de burn
 
@@ -70,7 +70,7 @@ Le module `x/burn` définit aujourd'hui **14 sources de burn** sur le mainnet. C
 | 6  | `failed_tx`        | Gas des transactions échouées     | 10 % du gas des transactions échouées brûlé (appliqué par la chaîne depuis v3.2.2)    |
 | 7  | `xqore_penalty`    | Pénalités de sortie anticipée xQORE | Montants des pénalités acheminés vers le burn |
 | 8  | `auto_buyback`     | Programme de rachat automatisé  | Burns automatisés au niveau du protocole |
-| 9  | `tge`              | Token generation event     | Le burn TGE de 80 000 000 QOR a eu lieu avant la genèse (l'offre de genèse est de 4 420 000 000 QOR) ; ce canal est réservé et enregistre 0       |
+| 9  | `tge`              | Token generation event     | Réservé et enregistre 0. La réserve de burn de 80 000 000 QOR du plan de 4 500 000 000 QOR n'a jamais été frappée : le genesis a créé 4 420 000 000 QOR |
 | 10 | `rollup_create`    | Déploiement de rollup          | 1 % de la mise de création de rollup brûlée            |
 | 11 | `milestone`        | Jalons du nombre de transactions | Burns programmés à des nombres cumulés de transactions fixes (aucun déclenché pour l'instant) |
 | 12 | `amm`              | AMM                        | Réservé aux frais de protocole de l'AMM (aucun enregistré sur le mainnet) |
@@ -106,7 +106,7 @@ Les parts sont les suivantes :
 Les parts sont appliquées on-chain et doivent toujours totaliser exactement 100 %.
 
 :::note Ce qui transite réellement par la répartition
-La répartition s'applique à tout ce que contient le collecteur de frais, qui contient à la fois les frais de transaction et l'émission d'époque frappée par `x/inflation`. En pratique, la quasi-totalité de ce montant est aujourd'hui de l'émission : sur 105 420 896 QOR frappés, 31 626 315 QOR (30,0 %) ont été brûlés via le canal de frais de gas. Jusqu'à la mise à niveau v3.2.0 (25 septembre 2026, hauteur 2 981 742), la part de 10 % des stakers était déplacée vers le solde du module de distribution sans adosser aucune créance, de sorte que stakers et validateurs ensemble recevaient 37 %, et non 47 % ; à partir de cette hauteur, la part des stakers est versée comme une récompense de staking normale. Le montant déjà bloqué a été enregistré on-chain et a depuis été libéré par des votes de gouvernance — voir [Part des stakers bloquée et réserve des nœuds légers](#stranded-and-reserve).
+La répartition s'applique à tout ce que contient le collecteur de frais, qui contient à la fois les frais de transaction et l'émission d'époque frappée par `x/inflation`. En pratique, la quasi-totalité de ce montant est aujourd'hui de l'émission : sur 107 464 899 QOR frappés, 32 219 823 QOR (30,0 %) ont été brûlés via le canal de frais de gas (14 décembre 2026). Jusqu'à la mise à niveau v3.2.0 (25 septembre 2026, hauteur 2 981 742), la part de 10 % des stakers était déplacée vers le solde du module de distribution sans adosser aucune créance, de sorte que stakers et validateurs ensemble recevaient 37 %, et non 47 % ; à partir de cette hauteur, la part des stakers est versée comme une récompense de staking normale. Le montant déjà bloqué a été enregistré on-chain et a depuis été libéré par des votes de gouvernance — voir [Part des stakers bloquée et réserve des nœuds légers](#stranded-and-reserve).
 :::
 
 ### Paramètres de burn
@@ -124,7 +124,7 @@ La répartition s'applique à tout ce que contient le collecteur de frais, qui c
 | `light_node_share`     | 0.03                       | Part pour les nœuds légers                    |
 | `enabled`              | true                       | Indicateur d'activation du module                 |
 
-Ce sont les valeurs du mainnet. Le testnet utilise actuellement d'autres parts ; lisez `/qorechain/burn/v1/params`.
+Ce sont les valeurs du mainnet. Le testnet utilise actuellement d'autres parts ; voir [Différences entre testnet et mainnet](/appendix/chain-parameters#testnet-differences) ou lisez `/qorechain/burn/v1/params`.
 
 Chaque événement de burn est enregistré on-chain avec sa source, son montant, sa hauteur de bloc et le hash de transaction associé. Des statistiques agrégées sont interrogeables par canal et au total.
 
@@ -222,7 +222,7 @@ Le testnet `qorechain-diana` est réglé pour les tests et diffère du mainnet (
 
 ## Burn et émission
 
-L'émission est plafonnée (590 000 000 QOR au total) et la part de burn s'applique à tout ce qui entre dans le collecteur de frais, émission comprise. À ce jour (23 octobre 2026), 31 626 315 QOR ont été brûlés pour 105 420 896 QOR frappés, de sorte que l'offre (4 493 785 581 QOR) est actuellement supérieure à son niveau de genèse. Une fois le plafond atteint, l'offre ne peut plus que diminuer, du montant brûlé.
+L'émission est plafonnée (590 000 000 QOR au total) et la part de burn s'applique à tout ce qui entre dans le collecteur de frais, émission comprise. À ce jour (14 décembre 2026), 32 220 412 QOR ont été brûlés via `x/burn` pour 107 464 899 QOR frappés, de sorte que l'offre (4 495 125 137 QOR) est actuellement supérieure à son niveau de genèse. Une fois le plafond atteint, l'offre ne peut plus que diminuer, du montant brûlé.
 
 ---
 

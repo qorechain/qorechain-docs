@@ -100,7 +100,7 @@ Die Tabelle zeigt die Aufteilung im Mainnet. Das Testnet verwendet derzeit ander
 
 ## Burn-Kanäle
 
-Das Burn-Modul von QoreChain definiert 14 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Im Mainnet haben bisher nur die Quellen Gasgebühren, fehlgeschlagene Transaktionen und Strafen für vorzeitiges Staking-Entsperren (`staking_tier_penalty`) Burns verzeichnet; die anderen haben nichts verzeichnet (geprüft am 11. Dezember 2026). Zwei Quellen kamen mit späteren Releases hinzu: `staking_tier_penalty` mit v3.2.4 und `rollup_slash` mit v3.2.8.
+Das Burn-Modul von QoreChain definiert 14 Burn-Quellen. QOR, das über eine davon verbrannt wird, wird dauerhaft aus dem Umlauf entfernt. Im Mainnet haben bisher nur die Quellen Gasgebühren, fehlgeschlagene Transaktionen und Strafen für vorzeitiges Staking-Entsperren (`staking_tier_penalty`) Burns verzeichnet (588.05 QOR für die Staking-Strafe, gelesen am 14. Dezember 2026); die anderen haben nichts verzeichnet (geprüft am 11. Dezember 2026). Zwei Quellen kamen mit späteren Releases hinzu: `staking_tier_penalty` mit v3.2.4 und `rollup_slash` mit v3.2.8.
 
 | Kanal               | Beschreibung                                                                      |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ Das Burn-Modul von QoreChain definiert 14 Burn-Quellen. QOR, das über eine davo
 | `failed_tx`        | 10% des Gas fehlgeschlagener Transaktionen; wird von der Chain ab v3.2.2 angewendet |
 | `xqore_penalty`    | xQORE-Strafen für vorzeitigen Ausstieg, die über Burn geleitet werden (xQORE ist nicht live) |
 | `auto_buyback`     | Automatisierte Burns auf Protokollebene (inaktiv)                                |
-| `tge`              | Reserviert; der TGE-Burn fand vor dem Genesis statt, und dieser Kanal verzeichnet nichts |
+| `tge`              | Reserviert und verzeichnet nichts: Die Burn Reserve von 80.000.000 QOR wurde nie geprägt |
 | `rollup_create`    | 1% des Rollup-Erstellungs-Stakes werden verbrannt                                |
 | `milestone`        | Geplante Burns bei festen kumulativen Transaktionszahlen (bisher keiner ausgelöst) |
 | `amm`              | Reserviert für AMM-Protokollgebühren (im Mainnet keine verzeichnet)                         |

@@ -146,7 +146,7 @@ L'invio di una semplice transazione classica sul percorso cosmos verrà rifiutat
 
 ### Come funziona
 
-I wallet allegano una firma PQC ML-DSA-87 come estensione di transazione accanto alla firma standard secp256k1 (ECDSA). La firma classica viene calcolata su sign bytes che escludono l'estensione, così rimane valida per la verifica classica mentre la firma PQC fornisce la resistenza quantistica.
+I wallet allegano una firma PQC ML-DSA-87 come estensione di transazione accanto alla firma standard secp256k1 (ECDSA). La firma PQC copre la transazione senza l'estensione. La firma classica viene fatta dopo e copre il corpo finale della transazione, estensione inclusa.
 
 ### Generare una chiave Dilithium-5
 

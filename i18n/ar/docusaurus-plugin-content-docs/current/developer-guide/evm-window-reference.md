@@ -317,7 +317,7 @@ TypedMessage close = EvmWindow.close(sender);
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-أجابت شبكة الاختبار في 12 نوفمبر 2026 بـ `tx_max_gas` تساوي **30000000** و`precompile_input_max_bytes` تساوي **16384**:
+قبل v3.3.0، أجابت شبكة الاختبار في 12 نوفمبر 2026 بـ `tx_max_gas` تساوي **30000000** و`precompile_input_max_bytes` تساوي **16384**. ومنذ v3.3.0 (8 ديسمبر 2026) تجيب شبكة الاختبار بـ `tx_max_gas` تساوي **16777216**؛ وتبقى الشبكة الرئيسية عند 30000000. الإجابة بتاريخ 12 نوفمبر:
 
 | الحد | القيمة | المعنى |
 | ----- | ----- | ------- |

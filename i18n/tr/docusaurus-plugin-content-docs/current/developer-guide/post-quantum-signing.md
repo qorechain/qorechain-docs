@@ -68,6 +68,8 @@ Temel bilgiler:
 
 ## Anahtarınızı kaydetme {#pqc-key-registration}
 
+Her başlangıç durumunu (yeni hesap, mevcut anahtar, hakediş hesabı, artık eşleşmeyen anahtar) kapsayan adım adım bir rehber için bkz. [Kuantum Sonrası Anahtarınızı Kaydetme ve Kanıtlama](/developer-guide/key-registration).
+
 Her hesap ML-DSA-87 açık anahtarını **bir kez ve açıkça** kaydeder. Otomatik kayıt yoktur: sonraki bir hibrit işleme gömülü bir açık anahtar (örneğin SDK'nın `includePqcPublicKey` seçeneği) uzantıda taşınır ancak anahtarı **kaydetmez**. **İlk** kayıt, klasik olarak imzalanabilen tek Cosmos şeridi işlemidir; böylece yepyeni bir hesap ilk anahtarını başlatabilir; zaten bir anahtarı olan bir hesap, sonraki her anahtar mesajını hibrit imzalamalıdır. Bunu sürüm ikili dosyası `qorechaind` ile (genel kaynaktan derlenen bir ikili dosya imzalayamaz; bkz. [Kaynaktan Derleme](/developer-guide/building-from-source)), QoreX ile veya SDK'nın `ensurePqcRegistered` işleviyle yapın:
 
 ```bash
@@ -113,7 +115,8 @@ Bir kayıt, kaydı yapanın yeni anahtarın gizli anahtarına sahip olduğunu ka
 
 | Kod | Anlamı |
 | --- | --- |
-| 20 | Hibrit imza gerekli: işlem hiçbir PQC uzantısı taşımıyor (yalnızca ilk kayıt ve anahtarı olmayan bir hesabın unjail işlemi muaftır) |
+| 8 | Hesabın kayıtlı anahtarı yok ve işlem hiçbir PQC uzantısı taşımıyor (yalnızca ilk kayıt ve bir unjail işlemi muaftır): önce anahtarı kaydedin |
+| 20 | Hibrit imza gerekli: kayıtlı anahtarı olan bir hesap hiçbir PQC uzantısı göndermedi veya anahtarı olmayan bir hesap, hiçbir şeyin doğrulayamadığı bir uzantı ekledi |
 | 21 | ML-DSA-87 yarısı doğrulanmadı, bkz. [aşağıda](#code-21) |
 | 26, 27, 28 | EVM şeridi: açık pencere yok veya anahtar yok / pencere tükendi / geçersiz pencere sınırları, bkz. [EVM Geliştirme](/developer-guide/evm-development#evm-window) |
 | 45 | Bir kayıttaki klasik anahtar, imzalayanın kendi sıkıştırılmış secp256k1 anahtarı değil |
@@ -275,7 +278,9 @@ QoreChain'in cüzdan uyumlu **hibrit uzantılı imza baytları çerçevelemesi**
 
 Cüzdanların ve entegratörlerin cosmos işlem yolunda **zorunlu hibrit imzayı** üretmek için kullandığı parça budur. Mevcut zincir sürümü itibarıyla hibrit imzalar **varsayılan olarak zorunludur** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`): her cosmos yolu işlemi, klasik secp256k1 imzasının yanında bir Dilithium-5 imzası taşımak zorundadır. Uygulama (enforcement) modeli için [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security) sayfasına bakın.
 
-Klasik secp256k1 imzası, standart imza baytları üzerinde hesaplanır (bunlar PQC uzantısını **hariç tutar**) ve ML-DSA-87 imzası hesaplanıp `PQCHybridSignature` uzantısı olarak eklenir. Klasik imza baytları uzantıyı hariç tuttuğu için, bir doğrulayıcının PQC kısmını anlayıp anlamadığından bağımsız olarak klasik imza geçerli kalır.
+İki imza aynı baytları kapsamaz ve sıra önemlidir. Önce, yukarıdaki hibrit imza baytları üzerinden, yani PQC uzantısı **olmayan** gövde olan `B0` ile ML-DSA-87 imzasını hesaplayın. Bunu gövdeye `PQCHybridSignature` uzantısı olarak ekleyin. Sonra klasik secp256k1 imzasını, uzantı **dahil** bu **son** gövdenin standart `SignDoc` değeri üzerinden hesaplayın. Uzantı eklenmeden önce yapılan bir klasik imza doğrulanmaz.
+
+Test ağında, v3.3.0'dan beri, hibrit imzalı bir işlem, gövde baytları kanonik protobuf kodlaması değilse de reddedilir. Standart protobuf kütüphaneleri bu kodlamayı üretir.
 
 Bu hibrit imzayı üretmenin üç yolu vardır:
 

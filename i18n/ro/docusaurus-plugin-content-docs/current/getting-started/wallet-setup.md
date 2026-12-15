@@ -146,7 +146,7 @@ Trimiterea unei tranzacții clasice simple pe calea cosmos va fi respinsă. Treb
 
 ### Cum funcționează
 
-Portofelele atașează o semnătură PQC ML-DSA-87 ca extensie de tranzacție alături de semnătura standard secp256k1 (ECDSA). Semnătura clasică este calculată peste sign bytes care exclud extensia, astfel încât rămâne validă pentru verificarea clasică, în timp ce semnătura PQC oferă rezistență cuantică.
+Portofelele atașează o semnătură PQC ML-DSA-87 ca extensie de tranzacție alături de semnătura standard secp256k1 (ECDSA). Semnătura PQC acoperă tranzacția fără extensie. Semnătura clasică este făcută ulterior și acoperă corpul final al tranzacției, extensia inclusă.
 
 ### Generează o cheie Dilithium-5
 

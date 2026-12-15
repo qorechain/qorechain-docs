@@ -53,6 +53,8 @@ La configuration du module (`qorechaind query ai config`) :
 | `routing_strategy`  | `reputation_weighted`  | Stratégie de routage                                                        |
 | `risk_threshold`    | `0.8`                  | Seuil du score de risque                                                    |
 | `max_tx_per_minute` | `600`                  | Limite de transactions par émetteur sur la voie Cosmos, comptée sur une fenêtre de 30 blocs (environ 144 s à des blocs de ≈4,8 s ; le nom est historique). Appliquée depuis v3.2.0 ; la valeur par défaut est 10 |
+| `max_evm_tx_per_minute` | non défini (`0`) | Limite distincte par émetteur pour la voie EVM ; `0` signifie que `max_tx_per_minute` s'applique. Le décompte est partagé par les deux voies |
+| `anomaly_action` | non défini (flag) | `flag` note, enregistre et émet un événement sans refuser ; `reject` refuse aussi une transaction dont le score dépasse `anomaly_threshold` |
 
 Les poids de scoring de fraude et les seuils de gravité décrits sur la page [Moteur d'IA](/architecture/ai-engine) sont des constantes du détecteur, et non des paramètres de module.
 
@@ -120,6 +122,8 @@ La configuration (`qorechaind query qca config`) :
 | `enabled`              | `true`                       | Indicateur d'activation du module                     |
 
 La répartition des frais est de **37 / 30 / 20 / 10 / 3** entre validateurs, burn, trésorerie, stakers et nœuds légers ; les parts doivent totaliser `1.00`. Un `milestone_burn_schedule` existe également. Voir [Tokenomics](/architecture/tokenomics).
+
+Les valeurs ci-dessus sont celles du mainnet. Le testnet (v3.3.0, lu le 14 décembre 2026) a `gas_burn_rate` `0.10`, `validator_share` `0.40`, `staker_share` `0.12` et une `developer_share` supplémentaire de `0.15` (versée au pool communautaire tant que `developer_address` est vide, comme c'est le cas sur le testnet) ; il répartit aussi l'émission séparément des frais. Voir [Différences entre testnet et mainnet](#testnet-differences).
 
 ---
 
@@ -226,6 +230,17 @@ Les paramètres propres à chaque chaîne (`min_confirmations`, `max_single_tran
 | `queue_timeout_blocks`| `100`   | Blocs avant l'expiration d'un message en attente |
 | `enabled`             | `true`  | Indicateur d'activation du module              |
 | `bridge_allowed_targets` | `[]` (vide) sur le mainnet ; sur le testnet, huit entrées `cosmwasm:qor1...` et une entrée `svm:`, le System program `svm:11111111111111111111111111111111` (lu le 11 décembre 2026 ; la liste évolue avec la gouvernance) | Liste d'autorisation, gérée par la gouvernance, des contrats cibles que le pont cross-VM peut appeler (v3.2.5) ; une liste vide n'en autorise aucun |
+| `bridge_target_pins` | vide sur le mainnet ; une entrée par contrat épinglé sur le testnet | Lie une entrée de la liste d'autorisation au code que le contrat doit exécuter |
+| `max_pending_per_sender` | `100` | Nombre maximal d'appels en file d'attente qu'un même émetteur peut avoir en attente |
+| `max_cosmos_tx_gas` | `50000000` | Limite de gas maximale qu'une transaction de la voie Cosmos peut déclarer |
+| `record_retention_blocks` | `100000` | Durée de conservation des enregistrements d'appels en file d'attente terminés |
+| `max_block_wasm_gas` | `3000000` | Budget d'exécution QoreChain Native par bloc |
+| `max_tx_wasm_share_bps` | `5000` | Part de ce budget qu'une transaction peut utiliser (points de base) |
+| `max_block_level_wasm_gas` | `10000000` | Limite pour un appel de contrat effectué en dehors d'une transaction |
+| `queue_wasm_reserve_bps` | `2500` | Part du budget du bloc réservée à la file d'attente |
+| `wasm_congestion_target_bps` / `wasm_congestion_max_factor` | `5000` / `20` | Utilisation du budget au-delà de laquelle le facteur de congestion augmente, et son plafond (`wasm_congestion_factor_micro` indique le facteur actuel ; `1000000` vaut 1,0) |
+| `max_block_upload_bps` | `5000` | Réserve de dépôt de code par bloc, en part du budget de transactions |
+| `max_queue_timeouts_per_block` | `100` | Nombre maximal d'appels en file d'attente expirés dans un même bloc |
 
 Sur le testnet, la proposition de gouvernance 32 (adoptée le 3 novembre 2026) a activé le precompile du pont EVM vers QoreChain Native à `0x...0901` et rempli la liste d'autorisation ; il est testé, voir [Historique des versions](/appendix/version-history#v327). Depuis la v3.2.10, le pont du testnet atteint aussi les programmes SVM de la liste d'autorisation (voir [De l'EVM vers la SVM](/developer-guide/cross-vm-interoperability#evm-to-svm)). `MsgCrossVMCall` est toujours désactivé sur le mainnet par le disjoncteur et ne figure pas sur la liste du testnet (les deux listes lues le 29 novembre 2026). Les sens qui existent sont listés dans [Qui peut appeler quoi](/developer-guide/cross-vm-interoperability#who-can-call-what). Depuis la v3.2.5, les deux réseaux servent ces valeurs via REST (`GET /qorechain/crossvm/v1/params`) ; avant la v3.2.5, le mainnet répondait 501.
 
@@ -248,6 +263,16 @@ Valeurs du genesis :
 | `max_cpi`               | `4`          | Profondeur maximale d'invocation inter-programmes |
 
 Le tableau indique les valeurs du genesis. Le 29 novembre 2026, `GET /qorechain/svm/v1/params` indiquait `enabled` `false` sur le mainnet, où la voie de transactions SVM est fermée, et `enabled` `true` sur le testnet, où elle est ouverte (voir [Réseaux](/appendix/networks)).
+
+Les deux réseaux indiquent aussi des limites sur la valeur que la SVM détient et déplace. Au 14 décembre 2026 :
+
+| Paramètre | Mainnet | Testnet | Description |
+| --- | --- | --- | --- |
+| `max_custody_uqor` | `0` | `10000000000` (10 000 QOR) | Plafond des uqor que le compte du module SVM détient ; `0` signifie aucun plafond |
+| `max_custody_hard_uqor` | `0` | `1000000000000` (1 000 000 QOR) | Plafond absolu sur le même solde ; `0` signifie aucun plafond |
+| `max_account_excess_uqor` | `0` | `10000000000` (10 000 QOR) | Plafond de ce qu'un compte détient au-dessus de son minimum exempté de loyer ; `0` signifie aucun plafond |
+
+Le testnet (v3.3.0) indique d'autres champs : `deploy_mode` (`PERMISSIONLESS`), `xvm_link_allow_upgradeable` (`true`), `xvm_bridge_any_cpi` (`false`) et des limites de valeur par transaction, par signataire, pour toute la chaîne et par fenêtre, toutes à `0` (aucune limite). La voie SVM du mainnet est fermée.
 
 ---
 
@@ -348,6 +373,21 @@ Sur le mainnet, `enabled` vaut `false` (sur le testnet il vaut `true`, vérifié
 
 ---
 
+## Module de staking à verrouillage temporel (`x/stakingtier`)
+
+`GET /qorechain/stakingtier/v1/params`, lu le 14 décembre 2026 ; identique sur les deux réseaux :
+
+| Paramètre | Valeur | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Indicateur d'activation du module |
+| `lock_tiers` | 3, 6 et 12 mois | Durées de verrouillage |
+| `min_lock_amount` | `10000000` uqor (10 QOR) | Montant minimal d'un verrouillage |
+| `early_unlock_penalty_bps` | `500` (5 %) | Pénalité brûlée lorsqu'un verrouillage est terminé de façon anticipée |
+
+La réponse contient aussi des paramètres de bonus, qui ne constituent pas un rendement promis et peuvent être modifiés par la gouvernance. Voir [Staking à verrouillage temporel](/user-guide/staking-and-delegation#time-locked-staking).
+
+---
+
 ## Staking, slashing, gouvernance, frais et EVM {#core-modules}
 
 Modules standard du Cosmos SDK et de l'EVM, tous lus en direct sur le mainnet le 27 octobre 2026 (inchangés par rapport aux lectures précédentes). Le testnet correspond, sauf pour les périodes de vote de gouvernance, les precompiles EVM actifs et la permission d'instanciation de QoreChain Native (voir [Différences entre testnet et mainnet](#testnet-differences)).
@@ -376,9 +416,10 @@ Modules standard du Cosmos SDK et de l'EVM, tous lus en direct sur le mainnet le
 | | `no_base_fee` | `false` |
 | Block | `max_gas` (lu le 11 décembre 2026) | 500,000,000 |
 | EVM | plafond de gas par transaction (`GET /qorechain/pqc/v1/evm_limits`, lu le 11 décembre 2026) | 30,000,000 (testnet : 16,777,216) |
+| EVM | `precompile_input_max_bytes` (même route, lu le 14 décembre 2026) | 16,384 |
 | EVM | `evm_denom` / `extended_denom` | `uqor` / `aqor` (18 décimales) |
 | | accès à la création / à l'appel de contrats | sans permission |
-| | `active_static_precompiles` | vide sur le mainnet (aucun precompile EVM n'est actif ; le testnet en a quatre d'actifs, voir ci-dessous) |
+| | `active_static_precompiles` | vide sur le mainnet (aucun precompile EVM n'est actif ; le testnet en a douze d'actifs, voir ci-dessous) |
 | | `history_serve_window` | 8,192 |
 | ERC-20 | `enable_erc20` / `permissionless_registration` | `true` / `false` |
 | QoreChain Native | `code_upload_access` / `instantiate_default_permission` | `Nobody` / `Nobody` |
@@ -405,7 +446,8 @@ Lu en direct le 27 octobre 2026 et revérifié le 30 octobre 2026 après la mise
 | ---- | ------- | ------- |
 | Périodes de vote de gouvernance | `voting_period` 172,800 s (2 jours) ; `expedited_voting_period` 86,400 s (1 jour) | `voting_period` 14,400 s (4 heures) ; `expedited_voting_period` 3,600 s (1 heure). Les dépôts, le quorum et les seuils sont identiques |
 | `x/inflation` | `emission_mode` `fixed` ; `fixed_epoch_emission` 86,000 QOR ; `max_total_emission` 590,000,000 QOR ; `target_apy_bps` `0` | `emission_mode` `target_apy` ; `target_apy_bps` `2000` ; `fixed_epoch_emission` 16,239 QOR ; `max_total_emission` 3,950,390,341,362,112,750 uqor, déjà atteint (`remaining_emission` `0` à `/qorechain/inflation/v1/epoch_info`, le testnet ne mint donc plus rien) |
-| Precompiles statiques EVM actifs | aucun (`[]`) | quatre (lu le 7 novembre 2026) : le pont cross-VM à `0x...0901` (actif depuis la proposition de gouvernance 32 du testnet, avec une liste d'autorisation de contrats examinés), le precompile des paramètres PRISM à `0x...0C01` et les precompiles à `0x...0a01` et `0x...0a02`. Aucun precompile `0x08xx` n'est actif sur l'un ou l'autre réseau |
+| Bornes et source de l'émission | aucune indiquée | `min_epoch_emission` 100 000 QOR et `max_epoch_emission` 161 795 QOR par époque ; `emission_source` `mint` (lu le 14 décembre 2026) |
+| Precompiles statiques EVM actifs | aucun (`[]`) | douze (lu le 14 décembre 2026) : `0x...0100`, `0x...0400`, les precompiles standard de staking (`0x...0800`), de distribution (`0x...0801`), ICS-20 (`0x...0802`), de bank (`0x...0804`), de gouvernance (`0x...0805`) et de slashing (`0x...0806`) (ajoutés par la proposition de gouvernance 78 du testnet, 13 décembre 2026), le pont cross-VM à `0x...0901` (actif depuis la proposition 32 du testnet, avec une liste d'autorisation de contrats examinés), le precompile des paramètres PRISM à `0x...0C01` et les precompiles à `0x...0a01` et `0x...0a02` |
 | Agent PRISM (`x/rlconsensus`) | Mode observation, aucune politique chargée ; messages de contrôle désactivés | Mode shadow avec une politique de démonstration (définie par la gouvernance du testnet) ; `GET /qorechain/rlconsensus/v1/...` répond sur les deux réseaux depuis la v3.2.6 |
 | Comptes intelligents (`x/abstractaccount`) | `enabled` `false` | `enabled` `true` |
 | RDK (`x/rdk`) | `max_rollups` 100 ; `default_challenge_window` 604,800 s | `max_rollups` 200 ; `default_challenge_window` 3,600 s |
@@ -417,6 +459,7 @@ Lu en direct le 27 octobre 2026 et revérifié le 30 octobre 2026 après la mise
 | Temps de bloc et validateurs | environ 4,8 s ; 8 validateurs bondés | environ 1,5 s ; 4 validateurs bondés |
 | Signatures de blocs des validateurs | Ed25519 uniquement | Ed25519, et à partir du bloc 11,572,700 (9 décembre 2026) une signature ML-DSA-65 obligatoire à ses côtés |
 | Répartition des frais (validateurs / burn / trésorerie / stakers / light nodes / développeurs), lue le 11 décembre 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
+| Répartition de l'émission (par stake / forfait par validateur / trésorerie / nœuds légers / burn), lue le 14 décembre 2026 | suit la répartition des frais | 77 / 10 / 10 / 3 / 0 |
 | Plafond de gas EVM par transaction | 30,000,000 | 16,777,216 |
 | Premier enregistrement d'une clé post-quantique | preuve de possession facultative | preuve de possession requise (code `pqc` 231) |
 | Jetons de test | aucun | fUSD, fETH et fBTC (voir [Faucet](/dashboard/faucet#fest-tokens)) |

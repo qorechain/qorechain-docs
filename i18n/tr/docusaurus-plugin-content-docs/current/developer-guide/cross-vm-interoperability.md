@@ -140,6 +140,27 @@ qorechaind tx crossvm call evm 0x1234567890123456789012345678901234567890 \
 
 Diğer bayraklar: `--funds <coins>` (yalnızca QoreChain Native hedefleri için) ve çağrıyı şimdi yürütmek yerine kuyruğa almak için `--async`. `tx.json` dosyasını `tx pqc cosign` ile imzalayıp yayınlayın (bkz. [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing)); ücret tabanı gaz başına 0.1 uqor'dur. Çağıranın kendi şeridine yapılan bir çağrı reddedilir (v3.2.3'ten beri). Mevcut yönler için bkz. [Kim neyi çağırabilir](#who-can-call-what).
 
+### Bir SVM programı için payload {#svm-payload}
+
+`svm` hedefi için payload programa olduğu gibi iletilmez. Önce programın kullanabileceği hesapları, ardından komut verisini listeler:
+
+| Bölüm | Boyut |
+| --- | --- |
+| Hesap sayısı | 8 bayt, big-endian |
+| Her hesap için: adres, sonra bayraklar (`1` imzalayan, `2` yazılabilir) | 32 + 1 bayt |
+| Verinin uzunluğu | 8 bayt, big-endian |
+| Komut verisi | uzunluğun söylediği kadar bayt |
+
+Hesapsız ve `hello` verisi ile `0000000000000000` + `0000000000000005` + `68656c6c6f` elde edilir:
+
+```bash
+qorechaind tx crossvm call svm <program-id> \
+  --payload 0000000000000000000000000000000568656c6c6f \
+  --from mykey --generate-only > tx.json
+```
+
+Bu düzene uymayan bir payload, örneğin yanlış veri uzunluğuna sahip olan veya artık baytlar içeren, kod 15 (`invalid instruction data`) ile reddedilir.
+
 :::caution Ana ağda devre dışı
 `MsgCrossVMCall`, devre kesici tarafından ana ağda kapatılmıştır; bu nedenle komut bugün orada başarılı olamaz. (v3.2.3 öncesi sürüm ikili dosyaları ayrıca, kaynak VM boş olduğu için kendi doğrulamasından geçemeyen bir mesaj oluşturuyordu; sonraki ikili dosyalar bunu düzeltir.) Test ağında mesaj etkindir ve [Kim neyi çağırabilir](#who-can-call-what) bölümündeki kurallar çerçevesinde SVM şeridi açıktır.
 :::

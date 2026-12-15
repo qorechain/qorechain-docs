@@ -68,6 +68,8 @@ Points clés :
 
 ## Enregistrer votre clé {#pqc-key-registration}
 
+Pour un guide pas à pas couvrant chaque point de départ (nouveau compte, clé existante, compte soumis à vesting, clé qui ne correspond plus), voir [Enregistrer et prouver votre clé post-quantique](/developer-guide/key-registration).
+
 Chaque compte enregistre sa clé publique ML-DSA-87 **une seule fois, explicitement**. Il n'existe pas d'enregistrement automatique : une clé publique intégrée à une transaction hybride ultérieure (par exemple l'option `includePqcPublicKey` du SDK) est transportée dans l'extension mais ne l'enregistre **pas**. Un **premier** enregistrement est la seule transaction du lane Cosmos qui peut être signée de façon classique, afin qu'un tout nouveau compte puisse amorcer sa première clé ; un compte qui possède déjà une clé doit signer en mode hybride chaque message de clé ultérieur. Faites-le avec le `qorechaind` de la release (un binaire compilé depuis les sources publiques ne peut pas signer ; voir [Compilation depuis les sources](/developer-guide/building-from-source)), avec QoreX, ou avec `ensurePqcRegistered` du SDK :
 
 ```bash
@@ -113,7 +115,8 @@ Un enregistrement peut aussi prouver que son auteur détient le secret de la nou
 
 | Code | Signification |
 | --- | --- |
-| 20 | Signature hybride requise : la transaction ne porte aucune extension PQC (seuls un premier enregistrement et un unjail par un compte sans clé en sont exemptés) |
+| 8 | Le compte n'a pas de clé enregistrée et la transaction ne porte aucune extension PQC (seuls un premier enregistrement et un unjail en sont exemptés) : enregistrez d'abord la clé |
+| 20 | Signature hybride requise : un compte avec une clé enregistrée n'a envoyé aucune extension PQC, ou un compte sans clé a joint une extension que rien ne peut vérifier |
 | 21 | La moitié ML-DSA-87 ne s'est pas vérifiée, voir [ci-dessous](#code-21) |
 | 26, 27, 28 | Lane EVM : pas de fenêtre ouverte ou pas de clé / fenêtre épuisée / bornes de fenêtre invalides, voir [Développement EVM](/developer-guide/evm-development#evm-window) |
 | 45 | La clé classique d'un enregistrement n'est pas la propre clé secp256k1 compressée du signataire |
@@ -275,7 +278,9 @@ Le **cadrage des sign-bytes à extension hybride** de QoreChain, compatible avec
 
 C'est l'élément que les wallets et les intégrateurs utilisent pour produire la **signature hybride requise** sur le chemin de transaction cosmos. Dans la version actuelle de la chaîne, les signatures hybrides sont **requises par défaut** (`hybrid_signature_mode = required`, `allow_classical_fallback = false`) : chaque transaction du chemin cosmos doit porter une signature Dilithium-5 en plus de sa signature classique secp256k1. Consultez [Sécurité post-quantique](/architecture/post-quantum-security) pour le modèle d'application de cette règle.
 
-La signature classique secp256k1 est calculée sur les sign bytes standard (qui **excluent** l'extension PQC), et la signature ML-DSA-87 est calculée puis attachée en tant qu'extension `PQCHybridSignature`. Comme les sign bytes classiques excluent l'extension, la signature classique reste valide, que le vérificateur comprenne ou non la partie PQC.
+Les deux signatures ne couvrent pas les mêmes octets, et l'ordre compte. Calculez d'abord la signature ML-DSA-87 sur les sign-bytes hybrides ci-dessus, qui utilisent `B0`, le corps **sans** l'extension PQC. Attachez-la au corps en tant qu'extension `PQCHybridSignature`. Calculez ensuite la signature classique secp256k1 sur le `SignDoc` standard de ce corps **final**, extension **comprise**. Une signature classique faite avant l'attachement de l'extension ne se vérifie pas.
+
+Sur le testnet, depuis la v3.3.0, une transaction avec une signature hybride est aussi refusée lorsque les octets de son corps ne sont pas l'encodage protobuf canonique. Les bibliothèques protobuf standard produisent cet encodage.
 
 Il existe trois façons de produire cette signature hybride :
 
