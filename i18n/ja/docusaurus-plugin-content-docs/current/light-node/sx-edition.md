@@ -82,6 +82,12 @@ docker compose run --rm lightnode-sx status
 - **ライトノード 3.1.10 以前**は自己更新しません。一度だけ手動で 3.1.14 をインストールしてください。マニフェストのパスからバージョン付きバイナリをダウンロードし([インストール](#install)を参照)、検証し、ファイルを置き換えて再起動します。その後、ノードはチャンネルに追従します。
 - **Docker。** Docker ノードは新しいリリースの通知(ログと `GET /api/update`)を受け取りますが、自分自身を置き換えることはありません。プルがそのままアップデートになります: `docker compose pull && docker compose up -d`(`QORECHAIN_RPC_ADDR` はエクスポートしたままにしてください)。新しいソースタグからビルドする方法も代替手段として使えます。
 
+### 次のリリースへの更新 {#updating-next-release}
+
+- ライトノード 3.1.11 以降は、`[update] mode` が `notify` または `off` でない限り、公開から6時間以内に次のリリースを自動でインストールします。Docker: 新しいイメージをプルしてコンテナーを再作成します(`docker compose pull && docker compose up -d`)。それより古いバージョン: 上記のとおり、一度だけ手動でインストールします。
+- プログラムごとに許可を求める<strong>ファイアウォールアプリ</strong>(たとえば Mac の Little Snitch)は、新しいバージョンが許可されるまで、更新後のノードの接続を止めることがあります。その場合、ログには `context deadline exceeded` が繰り返し出ます。新しいバージョンを許可し、更新のたびにログを確認してください。
+- 次のリリースで変わる内容は、[概要](/light-node/overview#next-release)に記載しています。
+
 ## 設定 {#configure}
 
 ライトノードは TOML 設定ファイルを読み取ります。デフォルトでは、ホームディレクトリ内の `config.toml`(`~/.qorechain-lightnode/config.toml`)を探します。通常このファイルを手書きすることはありません — [`onboard` ウィザード](#first-run-onboard)が作成してくれます — が、オプションを理解しておくと役立ちます。

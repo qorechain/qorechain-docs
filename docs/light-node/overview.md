@@ -13,6 +13,10 @@ Running and syncing a node needs no licence. Taking part in the reward share is 
 
 The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.2.10` since 9 December 2026 and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0, and was not re-checked on later releases or on mainnet). Treat the two numbers as unrelated.
 
+:::note v3.3.0 (mainnet upgrade at block 4,881,500)
+The v3.3.0 upgrade needs **no action from light node operators**: keep the node running. During the switch the network makes no blocks for a short while, and the chain counts the heartbeat deadline in blocks, so that pause does not count against your uptime or rewards. Every light node release from 3.1.8 keeps working on v3.3.0. The testnet has run v3.3.0 since 8 December 2026. Details: [what changes at the upgrade](#v330-upgrade), the new [14-day uptime rule](/light-node/rewards-and-monitoring#uptime-14-days), and the [next release](#next-release).
+:::
+
 ## Innovations {#innovations}
 
 Each item below is a mechanism you can check in the source or by running the node.
@@ -30,6 +34,28 @@ Each item below is a mechanism you can check in the source or by running the nod
 - **Take part in the reward share.** Registered, active light nodes that meet the stake and uptime rules are paid from the 3% share described [below](#the-3-light-node-reward-share).
 - **Cross-check the chain state you are shown.** With no witness configured, the node logs a warning at startup and reports `trusted-single-source`: an honestly run single endpoint reports the same value as a compromised one would. Add an independently operated witness to move to `corroborated-across-sources`, which needs every configured endpoint to be compromised at once to be fooled. The value appears on the `synced header` lines of the debug log (set `log_level = "debug"`); it is not shown in `status` or on the dashboard, and nothing central can see it, because your RPC choices are local to your setup.
 - **Watch the network.** Telemetry covers validators, consensus, the bridge and tokenomics, refreshed on independent intervals.
+
+## Light nodes and v3.3.0 {#v330-upgrade}
+
+- **Nothing to do.** Keep the node running. If the public endpoints answer with errors during the switch, the node keeps trying and sends its heartbeat once blocks resume.
+- **Signing is unchanged for you.** v3.3.0 requires a classical and a post-quantum signature on every transaction. The light node has signed both since 3.1.8.
+- **Proof of possession.** A post-quantum key needs a proof of possession when it is registered. The light node has sent it automatically since 3.1.8, so `register` works as before, and keys already registered keep working.
+- **Post-quantum consensus** (validators also signing blocks with post-quantum keys) does not change what the light node checks. On the testnet it has been on since 13 December 2026, and light nodes kept verifying blocks normally.
+- **Uptime is now counted over the last 14 days.** See [Rewards and Monitoring](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## The next light node release {#next-release}
+
+A new light node release is planned after the upgrade. It is **not released yet**, and this page will name its version once it is out. It brings:
+
+- **Heartbeats on time.** Earlier versions check once a minute, so a heartbeat can go out about 30 blocks after it is due, which the 14-day rule counts as lost uptime (about 3%). The next release sends it as the chain's due height is reached, normally 1 or 2 blocks after, and never early.
+- **First heartbeat at once.** `register` sends the first heartbeat right after registering, and `start` sends one as soon as the node has synced, because rewards begin with the first heartbeat.
+- **Short outages.** After a failure that cost nothing, such as an endpoint not answering, the node tries again after 10 seconds and then at growing intervals, so a short outage does not use up the chain's grace period.
+- **Interval from the chain.** The heartbeat interval is read from the chain while the node runs, so a governance change applies without a restart or a config edit.
+- **`status`** shows the uptime the chain judges rewards on, next to the 80% minimum. After registering again it says that no heartbeat has been sent in this registration yet and from which height one is accepted. The dashboard shows the same, or "pending first heartbeat" right after registering again.
+- **Post-quantum keys.** Key generation, registration and rotation refuse a key the chain would refuse under its key structure rule, so the node never makes or sends one. A refused key message says whether a fee was spent.
+- **Docker.** The SX image becomes the light node alone and no longer contains `qorechaind`. An operator key that exists only in a `qorechaind` keyring is moved once with `keys add-operator --recover`.
+
+How to update: see [Updating](/light-node/sx-edition#updating-next-release). These changes are described from the release plan and have not been checked against a published build.
 
 ## How to use {#how-to-use}
 

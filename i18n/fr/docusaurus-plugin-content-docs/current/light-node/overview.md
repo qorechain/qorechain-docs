@@ -13,6 +13,10 @@ Exécuter et synchroniser un nœud ne nécessite aucune licence. Participer à l
 
 Le nœud léger a sa **propre ligne de version**, distincte de la version de publication de la chaîne. Au 12 novembre 2026, les canaux de publication des deux réseaux fournissent le nœud léger **3.1.14** (le mainnet exécute la chaîne `v3.2.10` depuis le 9 décembre 2026 et le testnet la `v3.3.0` depuis le 8 décembre 2026 ; la 3.1.14 a fonctionné sur la `v3.2.8` du testnet, où le heartbeat a renvoyé le code 0, et n'a pas été revérifiée sur des versions ultérieures ni sur le mainnet). Considérez ces deux numéros comme sans rapport.
 
+:::note v3.3.0 (mise à niveau du mainnet au bloc 4 881 500)
+La mise à niveau v3.3.0 **ne demande aucune action aux opérateurs de nœuds légers** : laissez le nœud tourner. Pendant le basculement, le réseau ne produit pas de blocs pendant un court moment, et la chaîne compte le délai du heartbeat en blocs, donc cette pause ne compte pas contre votre disponibilité ni vos récompenses. Toutes les versions du nœud léger à partir de la 3.1.8 continuent de fonctionner sur la v3.3.0. Le testnet exécute la v3.3.0 depuis le 8 décembre 2026. Détails : [ce qui change lors de la mise à niveau](#v330-upgrade), la nouvelle [règle de disponibilité sur 14 jours](/light-node/rewards-and-monitoring#uptime-14-days) et la [prochaine version](#next-release).
+:::
+
 ## Innovations {#innovations}
 
 Chaque élément ci-dessous est un mécanisme que vous pouvez vérifier dans le code source ou en exécutant le nœud.
@@ -30,6 +34,28 @@ Chaque élément ci-dessous est un mécanisme que vous pouvez vérifier dans le 
 - **Participez à la part de récompense.** Les nœuds légers enregistrés et actifs qui respectent les règles de stake et de disponibilité sont payés sur la part de 3 % décrite [plus bas](#the-3-light-node-reward-share).
 - **Vérifiez par recoupement l'état de la chaîne qui vous est présenté.** Sans témoin configuré, le nœud consigne un avertissement au démarrage et rapporte `trusted-single-source` : un point de terminaison unique géré honnêtement rapporte la même valeur qu'un point de terminaison compromis. Ajoutez un témoin exploité de manière indépendante pour passer à `corroborated-across-sources`, qui exige que tous les points de terminaison configurés soient compromis simultanément pour être trompé. La valeur apparaît sur les lignes `synced header` du journal de débogage (définissez `log_level = "debug"`) ; elle n'apparaît ni dans `status` ni sur le tableau de bord, et aucun service central ne peut la voir, puisque vos choix RPC sont locaux à votre configuration.
 - **Surveillez le réseau.** La télémétrie couvre les validateurs, le consensus, le pont et la tokenomics, rafraîchis selon des intervalles indépendants.
+
+## Les nœuds légers et la v3.3.0 {#v330-upgrade}
+
+- **Rien à faire.** Laissez le nœud tourner. Si les points de terminaison publics répondent par des erreurs pendant le basculement, le nœud réessaie et envoie son heartbeat dès que les blocs reprennent.
+- **La signature ne change pas pour vous.** La v3.3.0 exige une signature classique et une signature post-quantique sur chaque transaction. Le nœud léger signe les deux depuis la 3.1.8.
+- **Preuve de possession.** Une clé post-quantique a besoin d'une preuve de possession lors de son enregistrement. Le nœud léger l'envoie automatiquement depuis la 3.1.8, donc `register` fonctionne comme avant, et les clés déjà enregistrées continuent de fonctionner.
+- **Le consensus post-quantique** (les validateurs signent aussi les blocs avec des clés post-quantiques) ne change pas ce que vérifie le nœud léger. Sur le testnet, il est actif depuis le 13 décembre 2026, et les nœuds légers ont continué à vérifier les blocs normalement.
+- **La disponibilité est désormais comptée sur les 14 derniers jours.** Voir [Récompenses et surveillance](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## La prochaine version du nœud léger {#next-release}
+
+Une nouvelle version du nœud léger est prévue après la mise à niveau. Elle n'est **pas encore publiée**, et cette page indiquera son numéro de version une fois sortie. Elle apporte :
+
+- **Des heartbeats à l'heure.** Les versions précédentes vérifient une fois par minute, si bien qu'un heartbeat peut partir environ 30 blocs après son échéance, ce que la règle des 14 jours compte comme de la disponibilité perdue (environ 3 %). La prochaine version l'envoie dès que la hauteur d'échéance de la chaîne est atteinte, normalement 1 ou 2 blocs après, et jamais en avance.
+- **Premier heartbeat immédiat.** `register` envoie le premier heartbeat juste après l'enregistrement, et `start` en envoie un dès que le nœud est synchronisé, car les récompenses commencent avec le premier heartbeat.
+- **Pannes courtes.** Après un échec qui n'a rien coûté, comme un point de terminaison qui ne répond pas, le nœud réessaie après 10 secondes puis à intervalles croissants, de sorte qu'une courte panne n'épuise pas le délai de grâce de la chaîne.
+- **Intervalle lu depuis la chaîne.** L'intervalle de heartbeat est lu depuis la chaîne pendant l'exécution du nœud, donc un changement de gouvernance s'applique sans redémarrage ni modification de la configuration.
+- **`status`** affiche la disponibilité sur laquelle la chaîne juge les récompenses, à côté du minimum de 80 %. Après un nouvel enregistrement, il indique qu'aucun heartbeat n'a encore été envoyé dans cet enregistrement et à partir de quelle hauteur un heartbeat est accepté. Le tableau de bord affiche la même chose, ou « pending first heartbeat » juste après un nouvel enregistrement.
+- **Clés post-quantiques.** La génération, l'enregistrement et la rotation des clés refusent une clé que la chaîne refuserait selon sa règle de structure des clés, de sorte que le nœud n'en crée ni n'en envoie jamais. Un message de clé refusée indique si des frais ont été dépensés.
+- **Docker.** L'image SX devient le nœud léger seul et ne contient plus `qorechaind`. Une clé d'opérateur qui n'existe que dans un trousseau `qorechaind` se déplace une seule fois avec `keys add-operator --recover`.
+
+Comment mettre à jour : voir [Mise à jour](/light-node/sx-edition#updating-next-release). Ces changements sont décrits d'après le plan de la version et n'ont pas été vérifiés sur une build publiée.
 
 ## Comment l'utiliser {#how-to-use}
 

@@ -13,6 +13,10 @@ Bir düğümü çalıştırmak ve senkronize etmek lisans gerektirmez. Ödül pa
 
 Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ 9 Aralık 2026'dan beri zincir `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü ve sonraki sürümlerde veya ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
 
+:::note v3.3.0 (ana ağ yükseltmesi, blok 4,881,500)
+v3.3.0 yükseltmesi **hafif düğüm operatörlerinden hiçbir işlem gerektirmez**: düğümü çalışır halde tutun. Geçiş sırasında ağ kısa bir süre blok üretmez ve zincir heartbeat son tarihini blok olarak saydığı için bu duraklama çalışma sürenize veya ödüllerinize aleyhte sayılmaz. 3.1.8'den itibaren her hafif düğüm sürümü v3.3.0'da çalışmaya devam eder. Testnet, v3.3.0'ı 8 Aralık 2026'dan beri çalıştırıyor. Ayrıntılar: [yükseltmede neler değişiyor](#v330-upgrade), yeni [14 günlük çalışma süresi kuralı](/light-node/rewards-and-monitoring#uptime-14-days) ve [sonraki sürüm](#next-release).
+:::
+
 ## Yenilikler {#innovations}
 
 Aşağıdaki her madde, kaynakta veya düğümü çalıştırarak kontrol edebileceğiniz bir mekanizmadır.
@@ -30,6 +34,28 @@ Aşağıdaki her madde, kaynakta veya düğümü çalıştırarak kontrol edebil
 - **Ödül payına katılın.** Stake ve çalışma süresi kurallarını karşılayan kayıtlı, aktif hafif düğümler, [aşağıda](#the-3-light-node-reward-share) açıklanan %3'lük paydan ödeme alır.
 - **Size gösterilen zincir durumunu çapraz kontrol edin.** Hiçbir tanık yapılandırılmadığında düğüm başlangıçta bir uyarı kaydeder ve `trusted-single-source` bildirir: dürüstçe işletilen tek bir uç nokta, ele geçirilmiş bir uç noktayla aynı değeri bildirir. `corroborated-across-sources` durumuna geçmek için bağımsız işletilen bir tanık ekleyin; bu durumda yanıltılmak için yapılandırılmış her uç noktanın aynı anda ele geçirilmesi gerekir. Değer, hata ayıklama günlüğünün `synced header` satırlarında görünür (`log_level = "debug"` olarak ayarlayın); `status` çıktısında veya panoda gösterilmez ve merkezi hiçbir şey bunu göremez, çünkü RPC seçimleriniz kendi kurulumunuza özeldir.
 - **Ağı izleyin.** Telemetri doğrulayıcıları, uzlaşıyı, köprüyü ve tokenomiği kapsar ve bağımsız aralıklarda yenilenir.
+
+## Hafif düğümler ve v3.3.0 {#v330-upgrade}
+
+- **Yapılacak bir şey yok.** Düğümü çalışır halde tutun. Geçiş sırasında genel uç noktalar hata ile yanıt verirse düğüm denemeye devam eder ve bloklar yeniden başlayınca heartbeat'ini gönderir.
+- **İmzalama sizin için değişmiyor.** v3.3.0, her işlemde klasik ve kuantum sonrası bir imza gerektirir. Hafif düğüm her ikisini de 3.1.8'den beri imzalıyor.
+- **Sahiplik kanıtı.** Kuantum sonrası bir anahtar kaydedilirken sahiplik kanıtı gerekir. Hafif düğüm bunu 3.1.8'den beri otomatik gönderiyor; bu yüzden `register` eskisi gibi çalışır ve zaten kayıtlı anahtarlar çalışmaya devam eder.
+- **Kuantum sonrası uzlaşı** (doğrulayıcıların blokları kuantum sonrası anahtarlarla da imzalaması) hafif düğümün neyi kontrol ettiğini değiştirmez. Testnet'te 13 Aralık 2026'dan beri açık ve hafif düğümler blokları normal şekilde doğrulamayı sürdürdü.
+- **Çalışma süresi artık son 14 güne göre sayılır.** Bkz. [Ödüller ve İzleme](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## Sonraki hafif düğüm sürümü {#next-release}
+
+Yükseltmeden sonra yeni bir hafif düğüm sürümü planlanıyor. Henüz **yayımlanmadı**; yayımlandığında bu sayfa sürüm numarasını belirtecek. Şunları getiriyor:
+
+- **Zamanında heartbeat'ler.** Önceki sürümler dakikada bir kontrol eder; bu yüzden bir heartbeat vadesinden yaklaşık 30 blok sonra çıkabilir ve 14 günlük kural bunu kayıp çalışma süresi olarak sayar (yaklaşık %3). Sonraki sürüm onu zincirin vade yüksekliğine ulaşıldığında, normalde 1 veya 2 blok sonra gönderir ve asla erken göndermez.
+- **İlk heartbeat hemen.** `register`, kayıttan hemen sonra ilk heartbeat'i gönderir; `start` da düğüm senkronize olur olmaz bir tane gönderir, çünkü ödüller ilk heartbeat ile başlar.
+- **Kısa kesintiler.** Bir uç noktanın yanıt vermemesi gibi hiçbir şeye mal olmayan bir hatadan sonra düğüm 10 saniye sonra, ardından artan aralıklarla yeniden dener; böylece kısa bir kesinti zincirin tolerans süresini tüketmez.
+- **Aralık zincirden.** Heartbeat aralığı düğüm çalışırken zincirden okunur; böylece bir yönetişim değişikliği yeniden başlatma veya yapılandırma düzenlemesi olmadan uygulanır.
+- **`status`**, ödüllerin üzerinden değerlendirildiği çalışma süresini %80 asgari değerin yanında gösterir. Yeniden kayıttan sonra, bu kayıtta henüz heartbeat gönderilmediğini ve hangi yükseklikten itibaren birinin kabul edildiğini söyler. Pano da aynısını veya yeniden kayıttan hemen sonra "ilk heartbeat bekleniyor" ifadesini gösterir.
+- **Kuantum sonrası anahtarlar.** Anahtar üretimi, kaydı ve rotasyonu, zincirin anahtar yapısı kuralı gereği reddedeceği bir anahtarı reddeder; böylece düğüm hiçbir zaman böyle bir anahtar üretmez veya göndermez. Reddedilen anahtar mesajı bir ücret harcanıp harcanmadığını söyler.
+- **Docker.** SX imajı yalnızca hafif düğüm olur ve artık `qorechaind` içermez. Yalnızca bir `qorechaind` anahtarlığında bulunan operatör anahtarı `keys add-operator --recover` ile bir kez taşınır.
+
+Nasıl güncellenir: bkz. [Güncelleme](/light-node/sx-edition#updating-next-release). Bu değişiklikler sürüm planından anlatılmıştır ve yayımlanmış bir derlemeye karşı kontrol edilmemiştir.
 
 ## Nasıl kullanılır {#how-to-use}
 

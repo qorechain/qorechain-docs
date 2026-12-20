@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Uptime sugli ultimi 14 giorni (dalla v3.3.0) {#uptime-14-days}
+
+Dalla v3.3.0 il tuo uptime è conteggiato sugli **ultimi 14 giorni** di tempo di blocco: gli heartbeat inviati da un nodo rispetto agli heartbeat attesi in quella finestra. Questo sostituisce il rapporto cumulativo dalla registrazione descritto sopra.
+
+- **Sotto l'80% un nodo non guadagna nulla** (`min_uptime_for_rewards` è `0.80`); a quella soglia o sopra, un uptime più alto significa una quota maggiore delle ricompense.
+- **Un'interruzione viene dimenticata dopo 14 giorni.** Un nodo tornato da una lunga interruzione torna a guadagnare dopo circa **11 giorni** di heartbeat regolari. Risale gradualmente; non salta all'uptime pieno.
+- **Il tuo storico all'aggiornamento viene mantenuto.** I conteggi che un nodo ha quando la v3.3.0 viene applicata restano nella sua finestra fino a 14 giorni dopo il suo prossimo heartbeat. Nulla viene azzerato.
+- **Registrarsi di nuovo non azzera lo storico.** La finestra di 14 giorni si ferma mentre un nodo è senza registrazione e continua dopo. L'intervallo dell'heartbeat vale ancora, e il nodo non guadagna nulla finché la nuova registrazione non ha inviato il suo primo heartbeat. Fino ad allora la chain mostra il suo uptime come `0`.
+- **Le ricompense già guadagnate** vengono pagate all'account dell'operatore quando un nodo annulla la registrazione.
+- **La pausa dell'aggiornamento non costa nulla.** La scadenza è conteggiata in blocchi, quindi la breve pausa senza blocchi durante il passaggio non costa uptime.
+
+Leggi l'uptime di un nodo nel campo `uptime` di `GET /qorechain/lightnode/v1/nodes` (verificato sulla testnet il 20 dicembre 2026). I valori che restano uguali: intervallo dell'heartbeat 1.000 blocchi, grazia 100 blocchi, uptime minimo 0.80 (letto in diretta da `/qorechain/lightnode/v1/params` sulla testnet, 20 dicembre 2026) e al massimo 2.000 QOR per nodo ogni 30 giorni (`max_reward_per_month_per_node` in `/reward_pool`, stessa data).
+
 ## Come funzionano le ricompense {#how-rewards-work}
 
 ### Accredito

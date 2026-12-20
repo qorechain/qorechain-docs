@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Timpul de funcționare pe ultimele 14 zile (din v3.3.0) {#uptime-14-days}
+
+Din v3.3.0 timpul de funcționare se numără pe **ultimele 14 zile** de timp de bloc: heartbeat-urile trimise de un nod raportate la heartbeat-urile așteptate în acea fereastră. Aceasta înlocuiește raportul curent de la înregistrare, descris mai sus.
+
+- **Sub 80% un nod nu câștigă nimic** (`min_uptime_for_rewards` este `0.80`); la acest prag sau peste el, un timp de funcționare mai mare înseamnă o parte mai mare din recompense.
+- **O întrerupere este uitată după 14 zile.** Un nod revenit dintr-o întrerupere lungă câștigă din nou după aproximativ **11 zile** de heartbeat-uri regulate. Urcă treptat înapoi; nu sare direct la timpul de funcționare complet.
+- **Evidența de la momentul upgrade-ului se păstrează.** Contoarele pe care le are un nod când se aplică v3.3.0 rămân în fereastra lui până la 14 zile după următorul heartbeat. Nimic nu se resetează.
+- **Reînregistrarea nu resetează evidența.** Fereastra de 14 zile se oprește cât timp un nod este dezînregistrat și continuă după aceea. Intervalul heartbeat-ului se aplică în continuare, iar nodul nu câștigă nimic până când noua înregistrare a trimis primul heartbeat. Până atunci lanțul îi arată timpul de funcționare ca `0`.
+- **Recompensele deja câștigate** se plătesc în contul operatorului când un nod se dezînregistrează.
+- **Pauza de upgrade nu costă nimic.** Termenul limită se numără în blocuri, deci scurta pauză fără blocuri din timpul comutării nu costă timp de funcționare.
+
+Citiți timpul de funcționare al unui nod în câmpul `uptime` din `GET /qorechain/lightnode/v1/nodes` (verificat pe testnet la 20 decembrie 2026). Valorile care rămân aceleași: intervalul heartbeat 1,000 de blocuri, grația 100 de blocuri, timpul minim de funcționare 0.80 (citit live din `/qorechain/lightnode/v1/params` pe testnet, 20 decembrie 2026) și cel mult 2,000 QOR per nod pe 30 de zile (`max_reward_per_month_per_node` în `/reward_pool`, aceeași dată).
+
 ## Cum funcționează recompensele {#how-rewards-work}
 
 ### Creditare

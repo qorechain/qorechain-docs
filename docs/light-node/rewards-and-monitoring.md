@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Uptime over the last 14 days (from v3.3.0) {#uptime-14-days}
+
+From v3.3.0 your uptime is counted over the **last 14 days** of block time: the heartbeats a node sent against the heartbeats expected in that window. This replaces the running ratio since registration described above.
+
+- **Below 80% a node earns nothing** (`min_uptime_for_rewards` is `0.80`); at or above it, a higher uptime is a larger share of the rewards.
+- **An outage is forgotten 14 days later.** A node back from a long outage earns again after about **11 days** of regular heartbeats. It climbs back gradually; it does not jump to full uptime.
+- **Your record at the upgrade is kept.** The counts a node has when v3.3.0 applies stay in its window until 14 days after its next heartbeat. Nothing is reset.
+- **Registering again does not reset the record.** The 14-day window pauses while a node is deregistered and continues afterwards. The heartbeat interval still applies, and the node earns nothing until the new registration has sent its first heartbeat. Until then the chain shows its uptime as `0`.
+- **Rewards already earned** are paid to the operator account when a node deregisters.
+- **The upgrade pause costs nothing.** The deadline is counted in blocks, so the short pause with no blocks during the switch does not cost uptime.
+
+Read a node's uptime in the `uptime` field of `GET /qorechain/lightnode/v1/nodes` (checked on the testnet on 20 December 2026). The values that stay the same: heartbeat interval 1,000 blocks, grace 100 blocks, minimum uptime 0.80 (read live from `/qorechain/lightnode/v1/params` on the testnet, 20 December 2026), and at most 2,000 QOR per node per 30 days (`max_reward_per_month_per_node` in `/reward_pool`, same date).
+
 ## How rewards work {#how-rewards-work}
 
 ### Crediting

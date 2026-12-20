@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Son 14 günde çalışma süresi (v3.3.0'dan itibaren) {#uptime-14-days}
+
+v3.3.0'dan itibaren çalışma süreniz blok zamanının **son 14 günü** üzerinden sayılır: bir düğümün gönderdiği heartbeat'ler, o penceredeki beklenen heartbeat'lere karşı. Bu, yukarıda anlatılan, kayıttan beri süren oranın yerine geçer.
+
+- **%80'in altında bir düğüm hiçbir şey kazanmaz** (`min_uptime_for_rewards` değeri `0.80`); bu değerde veya üstünde, daha yüksek çalışma süresi ödüllerden daha büyük bir pay demektir.
+- **Bir kesinti 14 gün sonra unutulur.** Uzun bir kesintiden dönen düğüm, yaklaşık **11 gün** düzenli heartbeat'ten sonra yeniden kazanır. Kademeli olarak yükselir; tam çalışma süresine bir anda sıçramaz.
+- **Yükseltme anındaki kaydınız korunur.** v3.3.0 uygulandığında bir düğümün sahip olduğu sayılar, bir sonraki heartbeat'inden 14 gün sonrasına kadar penceresinde kalır. Hiçbir şey sıfırlanmaz.
+- **Yeniden kayıt, kaydı sıfırlamaz.** 14 günlük pencere, düğüm kayıttan çıkarıldığı sürece durur ve sonrasında devam eder. Heartbeat aralığı hâlâ geçerlidir ve düğüm, yeni kayıt ilk heartbeat'ini gönderene kadar hiçbir şey kazanmaz. O zamana kadar zincir çalışma süresini `0` olarak gösterir.
+- **Daha önce kazanılmış ödüller**, bir düğümün kaydı çıkarıldığında operatör hesabına ödenir.
+- **Yükseltme duraklaması hiçbir şeye mal olmaz.** Son tarih blok olarak sayıldığı için geçiş sırasındaki blok üretilmeyen kısa duraklama çalışma süresine mal olmaz.
+
+Bir düğümün çalışma süresini `GET /qorechain/lightnode/v1/nodes` içindeki `uptime` alanından okuyun (20 Aralık 2026'da testnet'te kontrol edildi). Aynı kalan değerler: heartbeat aralığı 1,000 blok, tolerans 100 blok, asgari çalışma süresi 0.80 (20 Aralık 2026'da testnet'te `/qorechain/lightnode/v1/params` üzerinden canlı okundu) ve düğüm başına 30 günde en fazla 2,000 QOR (`/reward_pool` içindeki `max_reward_per_month_per_node`, aynı tarih).
+
 ## Ödüller nasıl işler {#how-rewards-work}
 
 ### Kredilendirme

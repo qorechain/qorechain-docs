@@ -82,6 +82,12 @@ El nodo firma de forma nativa dentro del contenedor, así que no se necesita nad
 - **Nodo ligero 3.1.10 y anteriores** no se actualizan solos. Instala 3.1.14 a mano una vez: descarga el binario versionado desde la ruta del manifiesto (consulta [Instalación](#install)), verifícalo, sustituye el archivo y reinicia. Después, el nodo sigue su canal.
 - **Docker.** Un nodo Docker recibe el aviso de una nueva versión (en el registro y en `GET /api/update`) pero nunca se reemplaza a sí mismo; la descarga es la actualización: `docker compose pull && docker compose up -d` (mantén `QORECHAIN_RPC_ADDR` exportada). La alternativa es compilar desde la nueva etiqueta del código fuente.
 
+### Actualización a la próxima versión {#updating-next-release}
+
+- El nodo ligero 3.1.11 y posteriores instalan la próxima versión por sí solos en las 6 horas siguientes a su publicación, salvo que `[update] mode` sea `notify` o `off`. Docker: descarga la nueva imagen y vuelve a crear el contenedor (`docker compose pull && docker compose up -d`). Versiones anteriores: instala a mano una vez, como arriba.
+- Las **aplicaciones de cortafuegos** que preguntan por cada programa (por ejemplo Little Snitch en un Mac) pueden retener las conexiones de un nodo actualizado hasta que se permita la nueva versión. El registro repite entonces `context deadline exceeded`. Permite la nueva versión y revisa el registro tras cada actualización.
+- Lo que cambia la próxima versión se enumera en la [Visión general](/light-node/overview#next-release).
+
 ## Configuración {#configure}
 
 El nodo ligero lee un archivo de configuración TOML. Por defecto, busca `config.toml` en el directorio home (`~/.qorechain-lightnode/config.toml`). Normalmente no escribes este archivo a mano — el [asistente `onboard`](#first-run-onboard) lo crea por ti — pero es útil entender las opciones.

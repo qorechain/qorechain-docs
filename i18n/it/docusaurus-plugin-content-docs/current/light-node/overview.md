@@ -13,6 +13,10 @@ Eseguire e sincronizzare un nodo non richiede alcuna licenza. Partecipare alla q
 
 Il light node ha una **propria linea di versione**, separata dalla release della chain. Al 12 novembre 2026 i canali di rilascio di entrambe le reti distribuiscono il light node **3.1.14** (la mainnet esegue la chain `v3.2.10` dal 9 dicembre 2026 e la testnet la `v3.3.0` dall'8 dicembre 2026; la 3.1.14 funzionava sulla `v3.2.8` della testnet, dove l'heartbeat restituiva il codice 0, e non è stata ricontrollata su release successive né sulla mainnet). Tratta i due numeri come indipendenti.
 
+:::note v3.3.0 (aggiornamento della mainnet al blocco 4.881.500)
+L'aggiornamento v3.3.0 **non richiede alcuna azione agli operatori di light node**: lascia il nodo in esecuzione. Durante il passaggio la rete non produce blocchi per un breve periodo e la chain conta la scadenza dell'heartbeat in blocchi, quindi quella pausa non pesa sul tuo uptime né sulle ricompense. Ogni release del light node dalla 3.1.8 in poi continua a funzionare sulla v3.3.0. La testnet esegue la v3.3.0 dall'8 dicembre 2026. Dettagli: [cosa cambia con l'aggiornamento](#v330-upgrade), la nuova [regola di uptime a 14 giorni](/light-node/rewards-and-monitoring#uptime-14-days) e la [prossima release](#next-release).
+:::
+
 ## Innovazioni {#innovations}
 
 Ciascuna voce qui sotto è un meccanismo che puoi verificare nel sorgente o eseguendo il nodo.
@@ -30,6 +34,28 @@ Ciascuna voce qui sotto è un meccanismo che puoi verificare nel sorgente o eseg
 - **Partecipa alla quota di ricompensa.** I light node registrati e attivi che rispettano le regole di stake e uptime vengono pagati dalla quota del 3% descritta [qui sotto](#the-3-light-node-reward-share).
 - **Verifica in modo incrociato lo stato della chain che ti viene mostrato.** Senza alcun witness configurato, il nodo registra un avviso all'avvio e riporta `trusted-single-source`: un singolo endpoint gestito onestamente riporta lo stesso valore di uno compromesso. Aggiungi un witness gestito in modo indipendente per passare a `corroborated-across-sources`, che per essere ingannato richiede che ogni endpoint configurato sia compromesso contemporaneamente. Il valore compare sulle righe `synced header` del log di debug (imposta `log_level = "debug"`); non è mostrato in `status` né sulla dashboard, e nessun servizio centrale può vederlo, perché le tue scelte RPC sono locali alla tua configurazione.
 - **Osserva la rete.** La telemetria copre validatori, consenso, bridge e tokenomics, aggiornati con intervalli indipendenti.
+
+## I light node e la v3.3.0 {#v330-upgrade}
+
+- **Niente da fare.** Lascia il nodo in esecuzione. Se gli endpoint pubblici rispondono con errori durante il passaggio, il nodo continua a riprovare e invia il suo heartbeat quando i blocchi riprendono.
+- **La firma non cambia per te.** La v3.3.0 richiede una firma classica e una post-quantistica su ogni transazione. Il light node firma entrambe dalla 3.1.8.
+- **Proof of possession.** Una chiave post-quantistica richiede una proof of possession quando viene registrata. Il light node la invia automaticamente dalla 3.1.8, quindi `register` funziona come prima e le chiavi già registrate continuano a funzionare.
+- **Il consenso post-quantistico** (i validatori firmano i blocchi anche con chiavi post-quantistiche) non cambia ciò che il light node verifica. Sulla testnet è attivo dal 13 dicembre 2026 e i light node hanno continuato a verificare i blocchi normalmente.
+- **L'uptime è ora conteggiato sugli ultimi 14 giorni.** Vedi [Ricompense e monitoraggio](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## La prossima release del light node {#next-release}
+
+Una nuova release del light node è prevista dopo l'aggiornamento. **Non è ancora stata rilasciata** e questa pagina ne indicherà la versione quando sarà uscita. Porta:
+
+- **Heartbeat puntuali.** Le versioni precedenti controllano una volta al minuto, quindi un heartbeat può partire circa 30 blocchi dopo la scadenza, cosa che la regola dei 14 giorni conta come uptime perso (circa il 3%). La prossima release lo invia non appena viene raggiunta l'altezza di scadenza della chain, normalmente 1 o 2 blocchi dopo, e mai in anticipo.
+- **Primo heartbeat subito.** `register` invia il primo heartbeat subito dopo la registrazione e `start` ne invia uno non appena il nodo è sincronizzato, perché le ricompense iniziano con il primo heartbeat.
+- **Interruzioni brevi.** Dopo un errore che non è costato nulla, come un endpoint che non risponde, il nodo riprova dopo 10 secondi e poi a intervalli crescenti, così una breve interruzione non consuma il periodo di grazia della chain.
+- **Intervallo dalla chain.** L'intervallo dell'heartbeat viene letto dalla chain mentre il nodo è in esecuzione, quindi una modifica di governance si applica senza riavvio né modifica della configurazione.
+- **`status`** mostra l'uptime su cui la chain giudica le ricompense, accanto al minimo dell'80%. Dopo una nuova registrazione indica che in questa registrazione non è ancora stato inviato alcun heartbeat e da quale altezza ne viene accettato uno. La dashboard mostra lo stesso, oppure "pending first heartbeat" subito dopo una nuova registrazione.
+- **Chiavi post-quantistiche.** La generazione, la registrazione e la rotazione delle chiavi rifiutano una chiave che la chain rifiuterebbe in base alla sua regola sulla struttura delle chiavi, così il nodo non ne crea né ne invia mai una. Un messaggio di chiave rifiutata indica se è stata spesa una commissione.
+- **Docker.** L'immagine SX diventa il solo light node e non contiene più `qorechaind`. Una chiave operatore che esiste solo in un keyring di `qorechaind` si sposta una volta con `keys add-operator --recover`.
+
+Come aggiornare: vedi [Aggiornamento](/light-node/sx-edition#updating-next-release). Queste modifiche sono descritte in base al piano della release e non sono state verificate su una build pubblicata.
 
 ## Come si usa {#how-to-use}
 

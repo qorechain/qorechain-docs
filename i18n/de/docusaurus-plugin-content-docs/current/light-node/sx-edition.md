@@ -82,6 +82,12 @@ Der Node signiert nativ im Container, daher wird nichts weiter benötigt. Das SX
 - **Light Node 3.1.10 und früher** aktualisieren sich nicht selbst. Installiere 3.1.14 einmal von Hand: Lade die versionierte Binärdatei vom Manifestpfad herunter (siehe [Installation](#install)), verifiziere sie, ersetze die Datei und starte neu. Danach folgt der Node seinem Kanal.
 - **Docker.** Ein Docker-Node wird über ein neues Release benachrichtigt (Log und `GET /api/update`), ersetzt sich aber nie selbst; das Pullen ist das Update: `docker compose pull && docker compose up -d` (lass `QORECHAIN_RPC_ADDR` exportiert). Alternativ kannst du aus dem neuen Quell-Tag bauen.
 
+### Aktualisieren auf das nächste Release {#updating-next-release}
+
+- Light Node 3.1.11 und neuer installieren das nächste Release innerhalb von 6 Stunden nach der Veröffentlichung selbst, außer `[update] mode` ist `notify` oder `off`. Docker: Das neue Image pullen und den Container neu erstellen (`docker compose pull && docker compose up -d`). Ältere Versionen: einmal von Hand installieren, wie oben.
+- **Firewall-Apps**, die pro Programm fragen (zum Beispiel Little Snitch auf einem Mac), können die Verbindungen eines aktualisierten Nodes blockieren, bis die neue Version erlaubt ist. Das Log wiederholt dann `context deadline exceeded`. Erlauben Sie die neue Version und prüfen Sie das Log nach jedem Update.
+- Was das nächste Release ändert, steht in der [Übersicht](/light-node/overview#next-release).
+
 ## Konfiguration {#configure}
 
 Der Light Node liest eine TOML-Konfigurationsdatei. Standardmäßig sucht er nach `config.toml` im Home-Verzeichnis (`~/.qorechain-lightnode/config.toml`). Normalerweise schreibst du diese Datei nicht von Hand — der [`onboard`-Assistent](#first-run-onboard) erstellt sie für dich — aber es ist nützlich, die Optionen zu verstehen.

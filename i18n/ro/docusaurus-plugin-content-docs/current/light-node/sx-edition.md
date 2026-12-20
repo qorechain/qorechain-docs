@@ -82,6 +82,12 @@ Nodul semnează nativ în interiorul containerului, deci nu este nevoie de nimic
 - **Light node 3.1.10 și anterioare** nu se actualizează singure. Instalează 3.1.14 manual o dată: descarcă binarul versionat din calea manifestului (vezi [Instalare](#install)), verifică-l, înlocuiește fișierul și repornește. După aceea nodul urmează canalul său.
 - **Docker.** Un nod Docker este notificat despre un release nou (în jurnal și la `GET /api/update`), dar nu se înlocuiește niciodată singur; descărcarea este actualizarea: `docker compose pull && docker compose up -d` (păstrează `QORECHAIN_RPC_ADDR` exportat). Alternativa este construirea din noul tag sursă.
 
+### Actualizarea la următorul release {#updating-next-release}
+
+- Light node 3.1.11 și ulterior instalează singure următorul release în 6 ore de la publicare, dacă `[update] mode` nu este `notify` sau `off`. Docker: trageți imaginea nouă și recreați containerul (`docker compose pull && docker compose up -d`). Versiunile mai vechi: instalați o dată manual, ca mai sus.
+- **Aplicațiile firewall** care întreabă pentru fiecare program (de exemplu Little Snitch pe un Mac) pot bloca conexiunile unui nod actualizat până când noua versiune este permisă. Jurnalul repetă atunci `context deadline exceeded`. Permiteți noua versiune și verificați jurnalul după fiecare actualizare.
+- Ce schimbă următorul release este listat în [Prezentare generală](/light-node/overview#next-release).
+
 ## Configurare {#configure}
 
 Light node-ul citește un fișier de configurare TOML. Implicit, caută `config.toml` în directorul home (`~/.qorechain-lightnode/config.toml`). În mod normal nu scrii acest fișier manual — [expertul `onboard`](#first-run-onboard) îl creează pentru tine — dar este util să înțelegi opțiunile.

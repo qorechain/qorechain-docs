@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Tiempo de actividad sobre los últimos 14 días (desde v3.3.0) {#uptime-14-days}
+
+Desde v3.3.0 tu tiempo de actividad se cuenta sobre los **últimos 14 días** de tiempo de bloque: los heartbeats que envió un nodo frente a los heartbeats esperados en esa ventana. Esto sustituye a la proporción acumulada desde el registro descrita más arriba.
+
+- **Por debajo del 80% un nodo no gana nada** (`min_uptime_for_rewards` es `0.80`); en ese valor o por encima, un mayor tiempo de actividad es una parte mayor de las recompensas.
+- **Un corte se olvida 14 días después.** Un nodo que vuelve de un corte largo vuelve a ganar tras unos **11 días** de heartbeats regulares. Sube de forma gradual; no salta al tiempo de actividad completo.
+- **Tu registro en la actualización se conserva.** Los recuentos que tiene un nodo cuando se aplica v3.3.0 permanecen en su ventana hasta 14 días después de su siguiente heartbeat. No se restablece nada.
+- **Registrarse de nuevo no restablece el registro.** La ventana de 14 días se pausa mientras un nodo está dado de baja y continúa después. El intervalo del heartbeat sigue aplicándose, y el nodo no gana nada hasta que el nuevo registro haya enviado su primer heartbeat. Hasta entonces la cadena muestra su tiempo de actividad como `0`.
+- **Las recompensas ya ganadas** se pagan a la cuenta del operador cuando un nodo se da de baja.
+- **La pausa de la actualización no cuesta nada.** El plazo se cuenta en bloques, así que la breve pausa sin bloques durante el cambio no cuesta tiempo de actividad.
+
+Lee el tiempo de actividad de un nodo en el campo `uptime` de `GET /qorechain/lightnode/v1/nodes` (comprobado en la testnet el 20 de diciembre de 2026). Los valores que se mantienen: intervalo del heartbeat 1,000 bloques, gracia 100 bloques, tiempo de actividad mínimo 0.80 (leído en vivo de `/qorechain/lightnode/v1/params` en la testnet, 20 de diciembre de 2026) y como máximo 2,000 QOR por nodo cada 30 días (`max_reward_per_month_per_node` en `/reward_pool`, misma fecha).
+
 ## Cómo funcionan las recompensas {#how-rewards-work}
 
 ### Acreditación

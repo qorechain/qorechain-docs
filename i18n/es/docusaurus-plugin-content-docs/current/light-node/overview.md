@@ -13,6 +13,10 @@ Ejecutar y sincronizar un nodo no requiere licencia. Participar en la parte de r
 
 El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.2.10` desde el 9 de diciembre de 2026 y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0, y no se ha vuelto a comprobar en versiones posteriores ni en la mainnet). Trata los dos números como no relacionados.
 
+:::note v3.3.0 (actualización de la mainnet en el bloque 4,881,500)
+La actualización a v3.3.0 **no requiere ninguna acción de los operadores de nodos ligeros**: mantén el nodo en marcha. Durante el cambio la red no produce bloques durante un breve tiempo, y la cadena cuenta el plazo del heartbeat en bloques, así que esa pausa no cuenta en contra de tu tiempo de actividad ni de tus recompensas. Todas las versiones del nodo ligero desde la 3.1.8 siguen funcionando en v3.3.0. La testnet funciona con v3.3.0 desde el 8 de diciembre de 2026. Detalles: [qué cambia con la actualización](#v330-upgrade), la nueva [regla de tiempo de actividad de 14 días](/light-node/rewards-and-monitoring#uptime-14-days) y la [próxima versión](#next-release).
+:::
+
 ## Innovaciones {#innovations}
 
 Cada elemento siguiente es un mecanismo que puedes comprobar en el código fuente o ejecutando el nodo.
@@ -30,6 +34,28 @@ Cada elemento siguiente es un mecanismo que puedes comprobar en el código fuent
 - **Participa en la parte de recompensas.** Los nodos ligeros registrados y activos que cumplen las reglas de stake y de tiempo de actividad cobran de la parte del 3% descrita [más abajo](#the-3-light-node-reward-share).
 - **Verifica de forma cruzada el estado de la cadena que se te muestra.** Sin ningún testigo configurado, el nodo registra una advertencia al arrancar e informa `trusted-single-source`: un único endpoint gestionado honestamente informa el mismo valor que uno comprometido. Añade un testigo gestionado de forma independiente para pasar a `corroborated-across-sources`, que necesita que todos los endpoints configurados estén comprometidos a la vez para engañarlo. El valor aparece en las líneas `synced header` del registro de depuración (establece `log_level = "debug"`); no se muestra en `status` ni en el panel, y nada central puede verlo, porque tus elecciones de RPC son locales a tu configuración.
 - **Vigila la red.** La telemetría cubre validadores, consenso, el puente y tokenomics, actualizados en intervalos independientes.
+
+## Nodos ligeros y v3.3.0 {#v330-upgrade}
+
+- **Nada que hacer.** Mantén el nodo en marcha. Si los endpoints públicos responden con errores durante el cambio, el nodo sigue intentándolo y envía su heartbeat cuando se reanudan los bloques.
+- **La firma no cambia para ti.** v3.3.0 exige una firma clásica y una firma poscuántica en cada transacción. El nodo ligero firma ambas desde la 3.1.8.
+- **Prueba de posesión.** Una clave poscuántica necesita una prueba de posesión cuando se registra. El nodo ligero la envía automáticamente desde la 3.1.8, así que `register` funciona como antes y las claves ya registradas siguen funcionando.
+- **El consenso poscuántico** (los validadores firman además los bloques con claves poscuánticas) no cambia lo que comprueba el nodo ligero. En la testnet está activo desde el 13 de diciembre de 2026, y los nodos ligeros siguieron verificando bloques con normalidad.
+- **El tiempo de actividad se cuenta ahora sobre los últimos 14 días.** Consulta [Recompensas y monitorización](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## La próxima versión del nodo ligero {#next-release}
+
+Está prevista una nueva versión del nodo ligero tras la actualización. **Aún no se ha publicado**, y esta página indicará su versión cuando salga. Aporta:
+
+- **Heartbeats a tiempo.** Las versiones anteriores comprueban una vez por minuto, así que un heartbeat puede salir unos 30 bloques después de su vencimiento, lo que la regla de 14 días cuenta como tiempo de actividad perdido (alrededor del 3%). La próxima versión lo envía en cuanto se alcanza la altura de vencimiento que fija la cadena, normalmente 1 o 2 bloques después, y nunca antes.
+- **Primer heartbeat de inmediato.** `register` envía el primer heartbeat justo después de registrarse, y `start` envía uno en cuanto el nodo se ha sincronizado, porque las recompensas empiezan con el primer heartbeat.
+- **Cortes breves.** Tras un fallo que no costó nada, como un endpoint que no responde, el nodo lo intenta de nuevo a los 10 segundos y después a intervalos crecientes, para que un corte breve no agote el periodo de gracia de la cadena.
+- **Intervalo desde la cadena.** El intervalo del heartbeat se lee de la cadena mientras el nodo funciona, así que un cambio de gobernanza se aplica sin reiniciar ni editar la configuración.
+- **`status`** muestra el tiempo de actividad con el que la cadena juzga las recompensas, junto al mínimo del 80%. Tras registrarse de nuevo indica que en este registro aún no se ha enviado ningún heartbeat y desde qué altura se acepta uno. El panel muestra lo mismo, o "pending first heartbeat" justo después de registrarse de nuevo.
+- **Claves poscuánticas.** La generación, el registro y la rotación de claves rechazan una clave que la cadena rechazaría según su regla de estructura de claves, así que el nodo nunca crea ni envía una. El mensaje de una clave rechazada indica si se gastó una comisión.
+- **Docker.** La imagen SX pasa a ser solo el nodo ligero y ya no contiene `qorechaind`. Una clave de operador que existe solo en un keyring de `qorechaind` se traslada una vez con `keys add-operator --recover`.
+
+Cómo actualizar: consulta [Actualización](/light-node/sx-edition#updating-next-release). Estos cambios se describen a partir del plan de la versión y no se han comprobado con una compilación publicada.
 
 ## Cómo usarlo {#how-to-use}
 

@@ -13,6 +13,10 @@ Rularea și sincronizarea unui nod nu necesită licență. Participarea la parte
 
 Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.10` din 9 decembrie 2026, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0, și nu a fost reverificat pe versiuni ulterioare sau pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
 
+:::note v3.3.0 (upgrade pe mainnet la blocul 4,881,500)
+Upgrade-ul v3.3.0 **nu cere nicio acțiune din partea operatorilor de noduri light**: lăsați nodul să ruleze. În timpul comutării rețeaua nu produce blocuri pentru scurt timp, iar lanțul numără termenul limită al heartbeat-ului în blocuri, așa că această pauză nu se socotește în defavoarea timpului vostru de funcționare sau a recompenselor. Fiecare release de nod light de la 3.1.8 continuă să funcționeze pe v3.3.0. Testnetul rulează v3.3.0 din 8 decembrie 2026. Detalii: [ce se schimbă la upgrade](#v330-upgrade), noua [regulă de 14 zile pentru timpul de funcționare](/light-node/rewards-and-monitoring#uptime-14-days) și [următorul release](#next-release).
+:::
+
 ## Inovații {#innovations}
 
 Fiecare element de mai jos este un mecanism pe care îl puteți verifica în sursă sau rulând nodul.
@@ -30,6 +34,28 @@ Fiecare element de mai jos este un mecanism pe care îl puteți verifica în sur
 - **Participați la partea din recompense.** Nodurile light înregistrate și active care respectă regulile de stake și de timp de funcționare sunt plătite din partea de 3% descrisă [mai jos](#the-3-light-node-reward-share).
 - **Verificați prin coroborare starea lanțului care vi se arată.** Fără martor configurat, nodul înregistrează un avertisment la pornire și raportează `trusted-single-source`: un singur punct final rulat cinstit raportează aceeași valoare ca unul compromis. Adăugați un martor operat independent pentru a trece la `corroborated-across-sources`, care necesită compromiterea simultană a fiecărui punct final configurat pentru a fi păcălit. Valoarea apare pe liniile `synced header` din jurnalul de depanare (setați `log_level = "debug"`); nu este afișată în `status` sau pe tabloul de bord și nimic central nu o poate vedea, deoarece alegerile dvs. RPC sunt locale configurației dvs.
 - **Urmăriți rețeaua.** Telemetria acoperă validatorii, consensul, puntea și tokenomica, reîmprospătate la intervale independente.
+
+## Nodurile light și v3.3.0 {#v330-upgrade}
+
+- **Nu aveți nimic de făcut.** Lăsați nodul să ruleze. Dacă endpoint-urile publice răspund cu erori în timpul comutării, nodul continuă să încerce și trimite heartbeat-ul după ce blocurile reiau.
+- **Semnarea nu se schimbă pentru dumneavoastră.** v3.3.0 cere pe fiecare tranzacție o semnătură clasică și una post-cuantică. Nodul light le semnează pe amândouă din 3.1.8.
+- **Dovada de posesie.** O cheie post-cuantică are nevoie de o dovadă de posesie la înregistrare. Nodul light o trimite automat din 3.1.8, deci `register` funcționează ca înainte, iar cheile deja înregistrate continuă să funcționeze.
+- **Consensul post-cuantic** (validatorii semnând blocurile și cu chei post-cuantice) nu schimbă ce verifică nodul light. Pe testnet este activ din 13 decembrie 2026, iar nodurile light au continuat să verifice blocurile normal.
+- **Timpul de funcționare se numără acum pe ultimele 14 zile.** Vezi [Recompense și monitorizare](/light-node/rewards-and-monitoring#uptime-14-days).
+
+## Următorul release de nod light {#next-release}
+
+Un nou release de nod light este planificat după upgrade. **Nu a fost lansat încă**, iar această pagină va indica versiunea lui după lansare. Aduce:
+
+- **Heartbeat-uri la timp.** Versiunile anterioare verifică o dată pe minut, așa că un heartbeat poate pleca la aproximativ 30 de blocuri după termen, ceea ce regula de 14 zile numără ca timp de funcționare pierdut (aproximativ 3%). Următorul release îl trimite când se atinge înălțimea scadentă a lanțului, în mod normal la 1 sau 2 blocuri după aceea, și niciodată mai devreme.
+- **Primul heartbeat imediat.** `register` trimite primul heartbeat imediat după înregistrare, iar `start` trimite unul de îndată ce nodul s-a sincronizat, pentru că recompensele încep cu primul heartbeat.
+- **Întreruperi scurte.** După un eșec care nu a costat nimic, de exemplu un endpoint care nu răspunde, nodul reîncearcă după 10 secunde și apoi la intervale crescânde, astfel încât o întrerupere scurtă nu consumă perioada de grație a lanțului.
+- **Interval preluat de la lanț.** Intervalul heartbeat-ului este citit din lanț cât timp nodul rulează, deci o schimbare prin guvernanță se aplică fără repornire sau editare a configurației.
+- **`status`** arată timpul de funcționare pe care lanțul își bazează judecata recompenselor, lângă minimul de 80%. După o nouă înregistrare spune că în această înregistrare nu s-a trimis încă niciun heartbeat și de la ce înălțime se acceptă unul. Tabloul de bord arată același lucru sau „primul heartbeat în așteptare” imediat după o nouă înregistrare.
+- **Chei post-cuantice.** Generarea, înregistrarea și rotirea cheilor refuză o cheie pe care lanțul ar refuza-o conform regulii sale privind structura cheilor, așa că nodul nu creează și nu trimite niciodată una. Un mesaj de cheie refuzată spune dacă s-a cheltuit o taxă.
+- **Docker.** Imaginea SX devine doar nodul light și nu mai conține `qorechaind`. O cheie de operator care există doar într-un keyring `qorechaind` se mută o singură dată cu `keys add-operator --recover`.
+
+Cum se actualizează: vezi [Actualizare](/light-node/sx-edition#updating-next-release). Aceste schimbări sunt descrise pe baza planului de release și nu au fost verificate pe un build publicat.
 
 ## Cum se folosește {#how-to-use}
 

@@ -82,6 +82,12 @@ docker compose run --rm lightnode-sx status
 - **라이트 노드 3.1.10 이하**는 스스로 업데이트하지 않습니다. 3.1.14를 한 번 직접 설치하세요. 매니페스트 경로에서 버전이 포함된 바이너리를 다운로드하고([설치](#install) 참조), 검증한 다음, 파일을 교체하고 다시 시작합니다. 그 이후에는 노드가 자신의 채널을 따라갑니다.
 - **Docker.** Docker 노드는 새 릴리스를 알림(로그와 `GET /api/update`)으로 받지만 스스로를 교체하지는 않습니다. 업데이트는 pull입니다: `docker compose pull && docker compose up -d`(`QORECHAIN_RPC_ADDR`를 export된 상태로 유지하세요). 대안은 새 소스 태그에서 빌드하는 것입니다.
 
+### 다음 릴리스로 업데이트 {#updating-next-release}
+
+- 라이트 노드 3.1.11 이상은 `[update] mode`가 `notify` 또는 `off`가 아닌 한 게시 후 6시간 이내에 다음 릴리스를 스스로 설치합니다. Docker: 새 이미지를 받아 컨테이너를 다시 만드세요(`docker compose pull && docker compose up -d`). 이전 버전: 위와 같이 한 번 직접 설치하세요.
+- **방화벽 앱** 중 프로그램마다 허용 여부를 묻는 것(예: Mac의 Little Snitch)은 새 버전이 허용될 때까지 업데이트된 노드의 연결을 막을 수 있습니다. 그러면 로그에 `context deadline exceeded`가 반복됩니다. 새 버전을 허용하고 업데이트할 때마다 로그를 확인하세요.
+- 다음 릴리스에서 바뀌는 내용은 [개요](/light-node/overview#next-release)에 나와 있습니다.
+
 ## 설정 {#configure}
 
 라이트 노드는 TOML 설정 파일을 읽습니다. 기본적으로 홈 디렉터리(`~/.qorechain-lightnode/config.toml`)에서 `config.toml`을 찾습니다. 이 파일을 직접 작성할 필요는 보통 없습니다 — [`onboard` 마법사](#first-run-onboard)가 대신 생성해 줍니다 — 하지만 옵션들을 이해해 두는 것이 유용합니다.

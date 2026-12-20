@@ -49,6 +49,19 @@ flowchart LR
     G --> D
 ```
 
+### Uptime über die letzten 14 Tage (ab v3.3.0) {#uptime-14-days}
+
+Ab v3.3.0 wird Ihre Uptime über die **letzten 14 Tage** Blockzeit gezählt: die von einem Node gesendeten Heartbeats gegenüber den in diesem Fenster erwarteten Heartbeats. Das ersetzt das oben beschriebene laufende Verhältnis seit der Registrierung.
+
+- **Unter 80% verdient ein Node nichts** (`min_uptime_for_rewards` ist `0.80`); ab diesem Wert bedeutet eine höhere Uptime einen größeren Anteil an den Belohnungen.
+- **Ein Ausfall wird nach 14 Tagen vergessen.** Ein Node, der nach einem langen Ausfall zurückkehrt, verdient nach etwa **11 Tagen** regelmäßiger Heartbeats wieder. Er klettert allmählich zurück; er springt nicht auf volle Uptime.
+- **Ihr Stand beim Upgrade bleibt erhalten.** Die Zählwerte, die ein Node beim Anwenden von v3.3.0 hat, bleiben in seinem Fenster, bis 14 Tage nach seinem nächsten Heartbeat vergangen sind. Nichts wird zurückgesetzt.
+- **Eine erneute Registrierung setzt den Stand nicht zurück.** Das 14-Tage-Fenster pausiert, solange ein Node abgemeldet ist, und läuft danach weiter. Das Heartbeat-Intervall gilt weiterhin, und der Node verdient nichts, bis die neue Registrierung ihren ersten Heartbeat gesendet hat. Bis dahin zeigt die Chain seine Uptime als `0`.
+- **Bereits verdiente Belohnungen** werden an das Operator-Konto gezahlt, wenn ein Node sich abmeldet.
+- **Die Upgrade-Pause kostet nichts.** Die Frist wird in Blöcken gezählt, sodass die kurze Pause ohne Blöcke beim Wechsel keine Uptime kostet.
+
+Lesen Sie die Uptime eines Nodes im Feld `uptime` von `GET /qorechain/lightnode/v1/nodes` (am 20. Dezember 2026 im Testnet geprüft). Die Werte, die gleich bleiben: Heartbeat-Intervall 1,000 Blöcke, Karenzzeit 100 Blöcke, Mindest-Uptime 0.80 (live aus `/qorechain/lightnode/v1/params` im Testnet gelesen, 20. Dezember 2026) und höchstens 2,000 QOR pro Node und 30 Tage (`max_reward_per_month_per_node` in `/reward_pool`, gleiches Datum).
+
 ## Wie Belohnungen funktionieren {#how-rewards-work}
 
 ### Gutschrift

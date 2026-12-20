@@ -82,6 +82,12 @@ Düğüm konteyner içinde yerel olarak imzalar, bu nedenle başka hiçbir şey 
 - **Hafif düğüm 3.1.10 ve öncesi** kendini güncellemez. 3.1.14'ü bir kez elle kurun: sürüm numaralı ikili dosyayı manifesto yolundan indirin ([Kurulum](#install) bölümüne bakın), doğrulayın, dosyayı değiştirin ve yeniden başlatın. Bundan sonra düğüm kendi kanalını izler.
 - **Docker.** Bir Docker düğümü yeni bir sürümden haberdar edilir (günlük ve `GET /api/update`) ancak kendini asla değiştirmez; güncelleme çekmektir: `docker compose pull && docker compose up -d` (`QORECHAIN_RPC_ADDR` değerini dışa aktarılmış tutun). Alternatif, yeni kaynak etiketinden derlemektir.
 
+### Sonraki sürüme güncelleme {#updating-next-release}
+
+- Hafif düğüm 3.1.11 ve sonrası, `[update] mode` değeri `notify` veya `off` olmadıkça sonraki sürümü yayımlanmasından sonraki 6 saat içinde kendileri kurar. Docker: yeni imajı çekin ve konteyneri yeniden oluşturun (`docker compose pull && docker compose up -d`). Eski sürümler: yukarıdaki gibi bir kez elle kurun.
+- Program başına soran **güvenlik duvarı uygulamaları** (örneğin Mac'te Little Snitch), yeni sürüme izin verilene kadar güncellenmiş bir düğümün bağlantılarını tutabilir. Günlükte o zaman `context deadline exceeded` tekrar eder. Yeni sürüme izin verin ve her güncellemeden sonra günlüğü kontrol edin.
+- Sonraki sürümün neleri değiştirdiği [Genel Bakış](/light-node/overview#next-release) sayfasında listelenir.
+
 ## Yapılandırma {#configure}
 
 Hafif düğüm bir TOML yapılandırma dosyası okur. Varsayılan olarak ana dizinde (`~/.qorechain-lightnode/config.toml`) `config.toml` arar. Bu dosyayı normalde elle yazmazsınız — [`onboard` sihirbazı](#first-run-onboard) sizin için oluşturur — ancak seçenekleri anlamak yararlıdır.

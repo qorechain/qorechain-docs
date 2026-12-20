@@ -82,6 +82,12 @@ The node signs natively inside the container, so nothing else is required. The S
 - **Light node 3.1.10 and earlier** do not update themselves. Install 3.1.14 by hand once: download the versioned binary from the manifest path (see [Install](#install)), verify it, replace the file and restart. After that the node follows its channel.
 - **Docker.** A Docker node is notified of a new release (log and `GET /api/update`) but never replaces itself; the pull is the update: `docker compose pull && docker compose up -d` (keep `QORECHAIN_RPC_ADDR` exported). Building from the new source tag is the alternative.
 
+### Updating to the next release {#updating-next-release}
+
+- Light node 3.1.11 and later install the next release by themselves within 6 hours of publication, unless `[update] mode` is `notify` or `off`. Docker: pull the new image and recreate the container (`docker compose pull && docker compose up -d`). Older versions: install by hand once, as above.
+- **Firewall apps** that ask per program (for example Little Snitch on a Mac) can hold an updated node's connections until the new version is allowed. The log then repeats `context deadline exceeded`. Allow the new version and check the log after each update.
+- What the next release changes is listed in the [Overview](/light-node/overview#next-release).
+
 ## Configure {#configure}
 
 The light node reads a TOML config file. By default it looks for `config.toml` in the home directory (`~/.qorechain-lightnode/config.toml`). You normally do not write this file by hand — the [`onboard` wizard](#first-run-onboard) creates it for you — but it is useful to understand the options.

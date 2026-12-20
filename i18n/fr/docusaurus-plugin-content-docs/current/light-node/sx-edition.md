@@ -82,6 +82,12 @@ Le nœud signe nativement à l'intérieur du conteneur ; rien d'autre n'est donc
 - **Light node 3.1.10 et versions antérieures** ne se mettent pas à jour seuls. Installez la 3.1.14 à la main une fois : téléchargez le binaire versionné depuis le chemin du manifeste (voir [Installation](#install)), vérifiez-le, remplacez le fichier et redémarrez. Ensuite, le nœud suit son canal.
 - **Docker.** Un nœud Docker est informé d'une nouvelle version (journal et `GET /api/update`) mais ne se remplace jamais lui-même ; le pull est la mise à jour : `docker compose pull && docker compose up -d` (gardez `QORECHAIN_RPC_ADDR` exportée). Compiler depuis le nouveau tag source est l'alternative.
 
+### Mise à jour vers la prochaine version {#updating-next-release}
+
+- Les nœuds légers 3.1.11 et ultérieurs installent la prochaine version d'eux-mêmes dans les 6 heures suivant sa publication, sauf si `[update] mode` vaut `notify` ou `off`. Docker : tirez la nouvelle image et recréez le conteneur (`docker compose pull && docker compose up -d`). Versions plus anciennes : installez à la main une fois, comme ci-dessus.
+- Les **applications de pare-feu** qui demandent autorisation programme par programme (par exemple Little Snitch sur un Mac) peuvent bloquer les connexions d'un nœud mis à jour tant que la nouvelle version n'est pas autorisée. Le journal répète alors `context deadline exceeded`. Autorisez la nouvelle version et vérifiez le journal après chaque mise à jour.
+- Ce que change la prochaine version est listé dans la [Vue d'ensemble](/light-node/overview#next-release).
+
 ## Configuration {#configure}
 
 Le light node lit un fichier de configuration TOML. Par défaut, il recherche `config.toml` dans le répertoire personnel (`~/.qorechain-lightnode/config.toml`). Vous n'avez normalement pas besoin d'écrire ce fichier à la main — l'[assistant `onboard`](#first-run-onboard) le crée pour vous — mais il est utile d'en comprendre les options.
