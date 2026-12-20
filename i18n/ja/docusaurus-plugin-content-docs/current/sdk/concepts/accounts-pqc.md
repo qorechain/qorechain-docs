@@ -194,8 +194,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -391,16 +391,16 @@ SDKの`ensurePqcRegistered` / `buildRegisterPqcKeyMsg`、`qorechaind tx pqc
 register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>`は`gen-key`または`recover-key`のローカル鍵です。このコマンドはv3.2.3から
 動作します)、またはQoreChainウォレットがこれを行います。以前の`tx pqc register-key`
-コマンドはレガシーで所有証明を添付できないため、テストネットはこれによる初回登録を
+コマンドはレガシーで所有証明を添付できないため、v3.3.0 以降は両ネットワークがこれを
 拒否します。`includePqcPublicKey: true`は
 鍵を拡張に埋め込むだけで、鍵を登録するものでは**ありません**。チェーンも初回使用時に
 鍵を登録することはありません。v3.2.3以降、チェーンは弱い鍵、縮退した鍵、再利用された鍵を
-拒否し、所有証明を受け付けます。所有証明はメインネットでは任意で、テストネットでは初回登録に
-必須です(`pqc`コード231、手数料は徴収されません。[鍵の完全性ルール](/architecture/post-quantum-security#key-integrity)を参照)。
+拒否し、所有証明を受け付けます。所有証明は v3.3.0 まで任意で、v3.3.0 以降は両ネットワークですべての新規登録に
+必須です(証明がない場合はブロックに入る前に拒否されるため手数料は徴収されず、ブロックに含まれた無効な証明は `pqc`コード231 で手数料がかかります。[鍵の完全性ルール](/architecture/post-quantum-security#key-integrity)を参照)。
 SDK 0.9.0では、ネットワークがv3.2.3を適用すると`ensurePqcRegistered`が自動的に証明を付加し、
 `signProofOfPossession` / `verifyProofOfPossession`は手作業で構築する登録向けにエクスポートされています。
-0.8.xのビルダーは証明なしで登録します。これはメインネットでは許可されますが、
-テストネットは初回登録では拒否します。
+0.8.xのビルダーは証明なしで登録します。これは v3.3.0 より前は両ネットワークで受け付けられていましたが、
+v3.3.0 以降は拒否されます。
 
 ### どの署名対象バイト列形式か? {#sign-bytes-versions}
 

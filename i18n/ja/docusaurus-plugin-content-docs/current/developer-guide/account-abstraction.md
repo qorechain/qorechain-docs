@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**MetaMaskの例**（連携された20バイトアドレスからのEIP-191 `personal_sign`）
+**MetaMaskの例**（連携された20バイトアドレスからのEIP-191 `personal_sign`）。v3.3.0 以降、ウォレットは生のダイジェストではなく、読み取り可能なテキストまたは EIP-712 の型付きデータに署名します。`rest: <REST URL>` を渡すと、ビルダーがネットワークに問い合わせます（[連携キー: 読み取り可能な承認と EIP-712](/developer-guide/linked-key-signing)を参照）：
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Phantom と ed25519 のヘルパー、および Python、Go、Rust、Java のビ
 ステップ 1 の署名コードは、使い捨ての鍵で実行しました。ed25519 と圧縮 secp256k1 の証明は、それぞれの公開鍵に対して検証され、EIP-191 の証明は、作成時に対象とした 20 バイトのアドレスを復元します。読み取りルート `config`、`params`、`accounts`、`accounts/{address}`、`accounts/{address}/spending_rules`、`accounts/{address}/authenticators`、`permission_schema`、`auth_nonce/{address}/{pubkey_hex}`、およびトランザクションのハッシュによる検索は、すべてテストネットで応答しました（未知のハッシュの検索は `404` を返します）。`link-message` と `--possession-proof` のコマンドの形式は、v3.2.8 のノードのソースから取ったもので、ここでは実行しておらず、実行されていません。署名コードは使い捨ての鍵で実行しました。実際の `abstractaccount_execution_failed` イベントは示していません。
 
 関連項目: [ポスト量子署名](/developer-guide/post-quantum-signing)、[REST / gRPC エンドポイント](/api-reference/rest-grpc-endpoints)、[SDK のオーセンティケーター](/sdk/guides/authenticators)、[EVM 認可ウィンドウ](/developer-guide/evm-window-reference)。
+
+## v3.3.0 {#v330}
+
+* <strong>連携キーの読み取り可能な承認。</strong>MetaMask 型の連携キー（20 バイトの Ethereum アドレス）は、読み取り可能なテキスト「QoreChain authorization v1」または EIP-712 の型付きデータに署名し、生のダイジェストには署名しません。生のダイジェストは codespace `abstractaccount`、コード `11` で拒否されます。テストネットではすでにこれが適用されています（プロトコル機能 `aa-eth-sign-typed`）。メインネットでは v3.3.0 のアップグレードで適用されます。ed25519（Phantom）の読み取り可能な形式は組み込み済みですが、そのスイッチは未有効のため、Phantom の鍵は引き続きダイジェストに署名します。詳細、正確な形式、実例: [連携キー: 読み取り可能な承認と EIP-712](/developer-guide/linked-key-signing)。
+* <strong>メインネットではアブストラクトアカウントは無効のままです。</strong>このアップグレードでモジュールは有効になりません（メインネットでは `enabled: false`、テストネットでは `true`、2026 年 12 月 20 日に確認）。有効にできるのはガバナンスの決定のみです。
+* <strong>サーキットブレーカー。</strong>実行が表すメッセージ（`MsgExecuteCosmos` では `MsgSend`、`MsgExecuteEVM` では `MsgEthereumTx`）がサーキットブレーカーで停止されている間、その実行は拒否されます（codespace `abstractaccount`、コード `21`）。
 
 ## アブストラクトアカウントの照会
 

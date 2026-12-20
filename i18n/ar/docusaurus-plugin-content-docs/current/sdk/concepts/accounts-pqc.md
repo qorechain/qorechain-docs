@@ -213,8 +213,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -413,15 +413,15 @@ const result = await signAndBroadcastHybrid({
 register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (حيث `<name>` هو المفتاح المحلي الناتج من `gen-key` أو `recover-key`؛ ويعمل الأمر
 منذ v3.2.3)، أو محفظة QoreChain. والأمر الأقدم `tx pqc register-key` قديم
-ولا يستطيع حمل إثبات حيازة، لذا ترفض شبكة الاختبار التسجيل الأول به. أما `includePqcPublicKey: true` فتضمّن
+ولا يستطيع حمل إثبات حيازة، لذا ترفضه الشبكتان من v3.3.0. أما `includePqcPublicKey: true` فتضمّن
 المفتاح في الامتداد فقط؛ وهي **لا** تسجّله، والسلسلة لا تسجّل مفتاحًا عند أول
 استخدام. منذ الإصدار v3.2.3 ترفض السلسلة المفاتيح الضعيفة والمنحلّة والمُعاد
-استخدامها، وتقبل إثبات حيازة (proof of possession)، وهو اختياري على الشبكة الرئيسية وتشترطه
-شبكة الاختبار للتسجيل الأول (الرمز 231 في `pqc`، دون خصم رسوم؛ راجع
+استخدامها، وتقبل إثبات حيازة (proof of possession)، وكان اختياريًا حتى v3.3.0 وهو مطلوب
+لكل تسجيل جديد على الشبكتين من v3.3.0 (يُرفض الإثبات المفقود قبل دخوله كتلة، فلا تُخصم رسوم؛ والإثبات غير الصالح في كتلة هو الرمز 231 في `pqc` وتُخصم الرسوم؛ راجع
 [قواعد سلامة المفاتيح](/architecture/post-quantum-security#key-integrity))؛
 وفي SDK 0.9.0 تُرفق `ensurePqcRegistered` الإثبات تلقائيًا متى طبّقت الشبكة v3.2.3، وتُصدَّر
 `signProofOfPossession` / `verifyProofOfPossession` لعمليات التسجيل المبنية يدويًا؛ أما أدوات
-البناء في 0.8.x فتسجّل دون إثبات، وهذا تسمح به الشبكة الرئيسية وترفضه شبكة الاختبار في التسجيل الأول.
+البناء في 0.8.x فتسجّل دون إثبات، وهذا قبلته الشبكتان قبل v3.3.0 وترفضانه من v3.3.0.
 
 ### أي صيغة لبايتات التوقيع؟ {#sign-bytes-versions}
 

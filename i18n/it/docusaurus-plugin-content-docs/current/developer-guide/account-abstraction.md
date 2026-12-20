@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**Esempio MetaMask** (`personal_sign` EIP-191 dall'indirizzo collegato a 20 byte):
+**Esempio MetaMask** (`personal_sign` EIP-191 dall'indirizzo collegato a 20 byte). Dalla v3.3.0 il wallet firma un testo leggibile, o dati tipizzati EIP-712, al posto del digest nudo; il builder interroga la rete quando passi `rest: <REST URL>` (vedi [Chiavi collegate: autorizzazione leggibile ed EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Gli helper Phantom ed ed25519 e i builder Python, Go, Rust e Java non sono stati
 Il codice di firma del passo 1 è stato eseguito con chiavi usa e getta: le prove ed25519 e secp256k1 compressa si verificano rispetto alle loro chiavi pubbliche e la prova EIP-191 recupera l'indirizzo di 20 byte per cui è stata creata. Le route di lettura `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` e la ricerca di una transazione per hash hanno tutte risposto sulla testnet (la ricerca di un hash sconosciuto risponde `404`). Le forme dei comandi `link-message` e `--possession-proof` sono tratte dal codice sorgente del nodo v3.2.8 e qui non sono state eseguite. Il codice di firma è stato eseguito con chiavi usa e getta; un vero evento `abstractaccount_execution_failed` non è mostrato.
 
 Vedi anche: [Post-Quantum Signing](/developer-guide/post-quantum-signing), [REST and gRPC endpoints](/api-reference/rest-grpc-endpoints), [Authenticators in the SDK](/sdk/guides/authenticators), [EVM authorisation window](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Autorizzazione leggibile per le chiavi collegate.** Una chiave collegata in stile MetaMask (indirizzo Ethereum a 20 byte) firma il testo leggibile "QoreChain authorization v1" o dati tipizzati EIP-712, mai un digest nudo. Un digest nudo viene rifiutato con codespace `abstractaccount`, codice `11`. La testnet lo applica già (funzionalità di protocollo `aa-eth-sign-typed`); la mainnet lo ottiene con l'upgrade v3.3.0. La forma leggibile ed25519 (Phantom) è integrata ma il suo interruttore è predisposto e non ancora attivo, quindi le chiavi Phantom firmano ancora il digest. Dettagli, formato esatto ed esempio svolto: [Chiavi collegate: autorizzazione leggibile ed EIP-712](/developer-guide/linked-key-signing).
+* **Gli account astratti restano disattivati sulla mainnet.** L'upgrade non abilita il modulo (`enabled: false` sulla mainnet, `true` sulla testnet, verificato il 20 dicembre 2026). Solo una decisione di governance lo attiva.
+* **Circuit breaker.** Un'esecuzione viene rifiutata (codespace `abstractaccount`, codice `21`) mentre il messaggio che rappresenta (`MsgSend` per `MsgExecuteCosmos`, `MsgEthereumTx` per `MsgExecuteEVM`) è fermato dal circuit breaker.
 
 ## Interrogare gli Account Astratti
 

@@ -51,12 +51,12 @@ Dieselben Primitive — ML-DSA (FIPS-204), ML-KEM (FIPS-203) und SHAKE-256 (FIPS
 
 ## Schlüsselregistrierung {#key-registration}
 
-Konten registrieren PQC-Schlüssel ausdrücklich über `MsgRegisterPQCKey` (Legacy, standardmäßig Dilithium-5) oder `MsgRegisterPQCKeyV2` (algorithmus-bewusst); die Chain registriert nie von sich aus einen Schlüssel, und der CLI-Ablauf lautet `qorechaind tx pqc gen-key <name>` gefolgt von `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, wobei `<name>` der lokale Schlüssel aus `gen-key` oder `recover-key` ist. Der Legacy-Befehl `register-key` (`MsgRegisterPQCKey`) kann keinen Besitznachweis transportieren, und das Testnet lehnt ihn für eine erstmalige Registrierung ab. Bereits registrierte Konten müssen nichts tun (siehe [Erste Transaktion](/getting-started/first-transaction#register-pqc-key)). Jede Nachricht enthält:
+Konten registrieren PQC-Schlüssel ausdrücklich über `MsgRegisterPQCKey` (Legacy, standardmäßig Dilithium-5) oder `MsgRegisterPQCKeyV2` (algorithmus-bewusst); die Chain registriert nie von sich aus einen Schlüssel, und der CLI-Ablauf lautet `qorechaind tx pqc gen-key <name>` gefolgt von `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, wobei `<name>` der lokale Schlüssel aus `gen-key` oder `recover-key` ist. Der Legacy-Befehl `register-key` (`MsgRegisterPQCKey`) kann keinen Besitznachweis transportieren, daher lehnen ihn ab v3.3.0 beide Netzwerke ab. Bereits registrierte Konten müssen nichts tun (siehe [Erste Transaktion](/getting-started/first-transaction#register-pqc-key)). Jede Nachricht enthält:
 
 * **Sender**: Die Kontoadresse, die den Schlüssel registriert.
 * **PublicKey**: Die Bytes des öffentlichen PQC-Schlüssels.
 * **AlgorithmID**: Die Kennung des PQC-Algorithmus (nur v2).
-* **ProofOfPossession**: Signatur durch den neuen Schlüssel (nur v2, ab v3.2.3), im Testnet für eine erstmalige Registrierung erforderlich und im Mainnet optional; siehe [Besitznachweis](#proof-of-possession).
+* **ProofOfPossession**: Signatur durch den neuen Schlüssel (nur v2, ab v3.2.3), ab v3.3.0 für jede neue Registrierung in beiden Netzwerken erforderlich (bis dahin ab v3.2.3 optional); siehe [Besitznachweis](#proof-of-possession).
 * **KeyType**: Entweder `hybrid` oder `pqc_only` (ein dritter Wert, `classical_only`, existiert weiterhin im Schema, wird aber seit v3.2.3 abgelehnt):
 
 | Schlüsseltyp         | Beschreibung                                                              |
@@ -85,7 +85,7 @@ Nodes prüfen diese Fälle außerdem im Mempool, sodass eine Transaktion, die nu
 
 ### Besitznachweis {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` hat ein Feld `proof_of_possession`, und ein vorhandener Nachweis wird verifiziert. **Das Testnet verlangt ihn für eine erstmalige Registrierung** und lehnt eine ohne ihn ab (`ErrInvalidProofOfPossession`, Code 231 im Modul `pqc`, keine Gebühr). Im Mainnet ist er optional: Eine Registrierung ohne ihn wird akzeptiert. Der Nachweis ist eine Signatur durch den zu registrierenden Schlüssel über
+`MsgRegisterPQCKeyV2` hat ein Feld `proof_of_possession`, und ab v3.3.0 **muss jede neue Registrierung ihn tragen, in beiden Netzwerken** (das Testnet seit dem 8. Dezember 2026, das Mainnet ab Höhe 4,881,500). Eine Registrierung ohne ihn wird abgelehnt, bevor sie in einen Block gelangt, es wird also keine Gebühr erhoben; ein ungültiger Nachweis, der in einen Block gelangt, wird mit `ErrInvalidProofOfPossession` (Code 231 im Modul `pqc`) abgelehnt und die Gebühr wird erhoben. Von v3.2.3 bis v3.3.0 verifizierte die Chain einen vorhandenen Nachweis, und er war optional. Früher registrierte Schlüssel funktionieren ohne Frist weiter und lassen sich später mit `tx pqc prove-key` (`MsgProvePQCKeyPossession`) nachweisen. Der Nachweis ist eine Signatur durch den zu registrierenden Schlüssel über
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

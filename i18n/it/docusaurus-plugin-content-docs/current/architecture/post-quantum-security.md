@@ -51,12 +51,12 @@ Queste stesse primitive — ML-DSA (FIPS-204), ML-KEM (FIPS-203) e SHAKE-256 (FI
 
 ## Registrazione delle chiavi {#key-registration}
 
-Gli account registrano le chiavi PQC esplicitamente tramite `MsgRegisterPQCKey` (legacy, predefinito Dilithium-5) o `MsgRegisterPQCKeyV2` (consapevole dell'algoritmo); la chain non registra mai una chiave di propria iniziativa, e il flusso CLI è `qorechaind tx pqc gen-key <name>` seguito da `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, dove `<name>` è la chiave locale creata con `gen-key` o `recover-key`. Il vecchio comando `register-key` (`MsgRegisterPQCKey`) non può portare una prova di possesso, e la testnet lo rifiuta per una prima registrazione. Gli account già registrati non devono fare nulla (vedi [Prima transazione](/getting-started/first-transaction#register-pqc-key)). Ogni messaggio include:
+Gli account registrano le chiavi PQC esplicitamente tramite `MsgRegisterPQCKey` (legacy, predefinito Dilithium-5) o `MsgRegisterPQCKeyV2` (consapevole dell'algoritmo); la chain non registra mai una chiave di propria iniziativa, e il flusso CLI è `qorechaind tx pqc gen-key <name>` seguito da `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, dove `<name>` è la chiave locale creata con `gen-key` o `recover-key`. Il vecchio comando `register-key` (`MsgRegisterPQCKey`) non può portare una prova di possesso, quindi dalla v3.3.0 entrambe le reti lo rifiutano. Gli account già registrati non devono fare nulla (vedi [Prima transazione](/getting-started/first-transaction#register-pqc-key)). Ogni messaggio include:
 
 * **Sender**: L'indirizzo dell'account che registra la chiave.
 * **PublicKey**: I byte della chiave pubblica PQC.
 * **AlgorithmID**: L'identificatore dell'algoritmo PQC (solo v2).
-* **ProofOfPossession**: Firma della nuova chiave (solo v2, dalla v3.2.3), richiesta sulla testnet per una prima registrazione e opzionale sulla mainnet; vedi [Prova di possesso](#proof-of-possession).
+* **ProofOfPossession**: Firma della nuova chiave (solo v2, dalla v3.2.3), obbligatoria per ogni nuova registrazione su entrambe le reti dalla v3.3.0 (fino ad allora opzionale dalla v3.2.3); vedi [Prova di possesso](#proof-of-possession).
 * **KeyType**: Uno tra `hybrid` o `pqc_only` (un terzo valore, `classical_only`, esiste ancora nello schema ma è rifiutato dalla v3.2.3):
 
 | Tipo di chiave   | Descrizione                                                                                                                                                                                                                           |
@@ -85,7 +85,7 @@ Anche i nodi filtrano questi casi nel mempool, così una transazione che può so
 
 ### Prova di possesso {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` ha un campo `proof_of_possession`, e una prova presente viene verificata. **La testnet la richiede per una prima registrazione** e ne rifiuta una che ne sia priva (`ErrInvalidProofOfPossession`, codice 231 nel modulo `pqc`, nessuna commissione). Sulla mainnet è opzionale: una registrazione senza di essa viene accettata. La prova è una firma della chiave da registrare su
+`MsgRegisterPQCKeyV2` ha un campo `proof_of_possession`, e dalla v3.3.0 **ogni nuova registrazione deve portarlo, su entrambe le reti** (la testnet dall'8 dicembre 2026, la mainnet dall'altezza 4.881.500). Una registrazione senza di esso viene rifiutata prima di entrare in un blocco, quindi non viene addebitata alcuna commissione; una prova non valida che arriva in un blocco viene rifiutata con `ErrInvalidProofOfPossession` (codice 231 nel modulo `pqc`) e la commissione viene addebitata. Dalla v3.2.3 fino alla v3.3.0 la chain verificava una prova quando era presente ed era opzionale. Le chiavi registrate in precedenza continuano a funzionare senza scadenza e possono essere dimostrate in seguito con `tx pqc prove-key` (`MsgProvePQCKeyPossession`). La prova è una firma della chiave da registrare su
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

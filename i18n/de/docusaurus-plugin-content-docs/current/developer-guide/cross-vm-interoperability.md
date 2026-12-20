@@ -57,7 +57,7 @@ Das CrossVM-Bridge-Precompile ist auf `qorechain-vladi` **nicht aktiv**: Ein Auf
 
 ### Solidity-Beispiel
 
-Der Knoten dekodiert die Eingabe des Precompiles als 4-Byte-Selektor, gefolgt von den ABI-kodierten Argumenten von `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (Selektor `0x3c11078c`). `targetVM` ist `1` für einen QoreChain Native-Contract und `2` für ein SVM-Programm (Testnet, siehe [EVM zu SVM](#evm-to-svm)); `0` ist die EVM, die die Bridge als Ziel verweigert. Bei einem QoreChain-Native-Ziel ist `targetContract` die bech32-Adresse des Contracts als String, und `payload` ist die Execute-Nachricht des Contracts als UTF-8-JSON-Bytes. Seit v3.2.5 gibt das Precompile die Antwort des Ziels als `abi.encode(bytes)` zurück; dekodieren Sie sie mit `abi.decode(ret, (bytes))`.
+Der Knoten dekodiert die Eingabe des Precompiles als 4-Byte-Selektor, gefolgt von den ABI-kodierten Argumenten von `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (Selektor `0x3c11078c`). Ein Contract, dessen Ziel ihn während derselben Transaktion zurückrufen können soll, verwendet stattdessen `executeCrossVMCallWithCallback(uint8,string,bytes)` (Selektor `0xe152b7a0`, gleiche Argumente und gleiches Ergebnis); das Setzen von Bit `0x80` an `targetVM` mit dem alten Selektor (`0x81`, `0x82`) wird abgelehnt. Siehe [VM-übergreifende Aufrufe mit Callback](/developer-guide/cross-vm-callback). `targetVM` ist `1` für einen QoreChain Native-Contract und `2` für ein SVM-Programm (Testnet, siehe [EVM zu SVM](#evm-to-svm)); `0` ist die EVM, die die Bridge als Ziel verweigert. Bei einem QoreChain-Native-Ziel ist `targetContract` die bech32-Adresse des Contracts als String, und `payload` ist die Execute-Nachricht des Contracts als UTF-8-JSON-Bytes. Seit v3.2.5 gibt das Precompile die Antwort des Ziels als `abi.encode(bytes)` zurück; dekodieren Sie sie mit `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Ein Payload, der diesem Aufbau nicht folgt, etwa mit falscher Datenlänge oder �
 
 ---
 
-## Nachrichten-Lebenszyklus
+## Nachrichten-Lebenszyklus {#message-lifecycle}
 
 Jede Cross-VM-Nachricht in der Warteschlange durchläuft eine definierte Reihe von Zuständen:
 

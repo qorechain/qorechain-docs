@@ -55,7 +55,7 @@ Una firma ibrida aggiunge circa 4,7 KB a una transazione, addebitati a 10 gas pe
 
 `hybrid_signature_mode` è `required` su entrambe le reti (`qorechaind query pqc hybrid-mode`). Ogni transazione della lane Cosmos deve portare una firma ML-DSA-87 (Dilithium-5) accanto alla firma secp256k1; un semplice `tx bank send ... -y` viene rifiutato (codespace `pqc`, codice 20; codice 8 quando l'account non ha ancora una chiave registrata). Le uniche esenzioni, dalla v3.2.3 della mainnet, sono:
 
-- la **prima** registrazione della chiave PQC di un account che non ha ancora alcuna chiave (`register-key-v2`; il vecchio `register-key` è rifiutato sulla testnet), così un nuovo account può eseguire il bootstrap;
+- la **prima** registrazione della chiave PQC di un account che non ha ancora alcuna chiave (`register-key-v2`; il vecchio `register-key` è rifiutato su entrambe le reti dalla v3.3.0), così un nuovo account può eseguire il bootstrap;
 - la riparazione di un record di account che non contiene alcuna chiave utilizzabile, con `register-key-v2`;
 - `tx slashing unjail` per un account che non ha alcuna chiave PQC registrata.
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Registra una chiave pubblica PQC per il tuo account (comando legacy: l'algoritmo è Dilithium-5). Il comando legacy non può portare una prova di possesso, quindi la testnet lo rifiuta per una prima registrazione (codice `pqc` 231, nessuna commissione); usa `register-key-v2` qui sotto su entrambe le reti. Una prima registrazione è firmata solo con la chiave classica; questa è l'esenzione di bootstrap. Un account che ha già una chiave deve firmarla con firma ibrida (`--generate-only`, poi `tx pqc cosign`).
+Registra una chiave pubblica PQC per il tuo account (comando legacy: l'algoritmo è Dilithium-5). Il comando legacy non può portare una prova di possesso, quindi dalla v3.3.0 entrambe le reti lo rifiutano; usa `register-key-v2` qui sotto. Una prima registrazione è firmata solo con la chiave classica; questa è l'esenzione di bootstrap. Un account che ha già una chiave deve firmarla con firma ibrida (`--generate-only`, poi `tx pqc cosign`).
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm` è `dilithium5` (o `1`). `mlkem1024` non può firmare, quindi la chain lo rifiuta come chiave di account (codice 10); pubblica una chiave di cifratura ML-KEM con `tx pqc register-kem-key`. `key_type` è `hybrid` oppure `pqc_only`.
 
-**Prova di possesso.** Con `--pqc-key <name>` (una chiave creata da `gen-key` o `recover-key`) il comando allega una prova di possesso: la firma della nuova chiave stessa su `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. La chain la verifica quando è presente e rifiuta la registrazione se non risulta valida (codice 231); sulla mainnet una registrazione senza di essa viene accettata, mentre la testnet rifiuta una prima registrazione che ne sia priva (codice 231, nessuna commissione). Gli account già registrati non fanno nulla. La prova indica la chain, l'algoritmo, l'account e la chiave, quindi non dimostra nulla per un altro account o un'altra rete. Aggiunge alla transazione una firma di 4.627 byte, quindi mantieni il limite di gas a `600000`. La prova viaggia nel campo `proof_of_possession` del messaggio. L'SDK TypeScript 0.9.0 ne allega una da sé tramite `ensurePqcRegistered` una volta che la rete ha applicato la v3.2.3; le release precedenti dell'SDK e `@qorechain/wallet-adapter` non lo fanno, quindi una registrazione effettuata tramite di essi non porta alcuna prova, a meno che tu non la aggiunga.
+**Prova di possesso.** Con `--pqc-key <name>` (una chiave creata da `gen-key` o `recover-key`) il comando allega una prova di possesso: la firma della nuova chiave stessa su `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Dalla v3.3.0 è obbligatoria per ogni nuova registrazione su entrambe le reti (mainnet dall'altezza 4.881.500): una registrazione senza di essa viene rifiutata prima di entrare in un blocco, quindi non viene addebitata alcuna commissione, e una prova non valida che arriva in un blocco viene rifiutata con codice 231 e la commissione viene addebitata. Prima della v3.3.0 era opzionale e verificata quando presente. Le chiavi registrate in precedenza continuano a funzionare e possono essere dimostrate in seguito con `tx pqc prove-key`. Gli account già registrati non fanno nulla. La prova indica la chain, l'algoritmo, l'account e la chiave, quindi non dimostra nulla per un altro account o un'altra rete. Aggiunge alla transazione una firma di 4.627 byte, quindi mantieni il limite di gas a `600000`. La prova viaggia nel campo `proof_of_possession` del messaggio. L'SDK TypeScript 0.9.0 ne allega una da sé tramite `ensurePqcRegistered` una volta che la rete ha applicato la v3.2.3; le release precedenti dell'SDK e `@qorechain/wallet-adapter` non lo fanno, quindi una registrazione effettuata tramite di essi non porta alcuna prova, a meno che tu non la aggiunga.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

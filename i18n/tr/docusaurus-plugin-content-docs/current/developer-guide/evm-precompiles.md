@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus` dört değer döndürür (`registered`, `algorithmId`, `pubkey`, `possessionProven`); dördünün de kodunu çözün. Kayıtlı bir anahtara kimlik olarak güvenen bir sözleşme `possessionProven` değerini de şart koşmalıdır: sahiplik kanıtı ana ağda kayıtta isteğe bağlıdır (test ağı, v3.3.0'dan itibaren ilk kayıt için bunu zorunlu tutar), bu yüzden o olmadan bir hesap başkasından kopyalanmış bir açık anahtarı kaydedebilir.
+`pqcKeyStatus` dört değer döndürür (`registered`, `algorithmId`, `pubkey`, `possessionProven`); dördünün de kodunu çözün. Kayıtlı bir anahtara kimlik olarak güvenen bir sözleşme `possessionProven` değerini de şart koşmalıdır: v3.3.0'dan önce kaydedilen anahtarlar kanıtsız olabilir (kanıt o zaman isteğe bağlıydı; v3.3.0'dan beri her yeni kayıt bir kanıt taşır), bu yüzden o olmadan daha önce kaydolmuş bir hesap başkasından kopyalanmış bir açık anahtarı tutabilir.
 
 **Argüman sırası.** Ön derleme `pqcVerify(bytes pubkey, bytes signature, bytes message)` şeklindedir. `@qorechain/sdk` içindeki SDK yerel yardımcısı `pqcVerify(publicKey, message, signature)` mesajı ikinci, imzayı üçüncü argüman olarak alır. Ön derlemeye argümanları SDK sırasıyla geçirmeyin (veya tersini yapmayın): çağrı `false` döndürür. `@qorechain/evm` içindeki EVM yardımcısı `pqcVerify(client, { pubkey, signature, message })` adlandırılmış alanlar alır ve ön derlemeyi kendi sırasıyla çağırır.
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri), `pqcKeyStatus` çıktısı `pubkey` değerinden sonra dördüncü bir değer taşır, `bool possessionProven`: hesabın geçerli anahtarının doğrulanmış bir sahiplik kanıtıyla kanıtlanıp kanıtlanmadığı (bkz. [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing#proof-of-possession)). Ön derlemenin etkin olduğu her yerde döndürülür: test ağında canlıdır (anahtarı olmayan bir hesap için yapılan çağrı `false, 0, 0x, false` döndürür), ana ağda ise bir yükseltme ön derlemeyi etkinleştirdiğinde. Yukarıdaki arayüz dört çıktıyı da listeler. Anahtara güvenmesi gereken bir sözleşme dördüncüyü kontrol etmelidir: sahiplik kanıtı kayıtta isteğe bağlıdır, bu yüzden tek başına `registered` yeterli değildir.
+v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri), `pqcKeyStatus` çıktısı `pubkey` değerinden sonra dördüncü bir değer taşır, `bool possessionProven`: hesabın geçerli anahtarının doğrulanmış bir sahiplik kanıtıyla kanıtlanıp kanıtlanmadığı (bkz. [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing#proof-of-possession)). Ön derlemenin etkin olduğu her yerde döndürülür: test ağında canlıdır (anahtarı olmayan bir hesap için yapılan çağrı `false, 0, 0x, false` döndürür), ana ağda ise bir yükseltme ön derlemeyi etkinleştirdiğinde. Yukarıdaki arayüz dört çıktıyı da listeler. Anahtara güvenmesi gereken bir sözleşme dördüncüyü kontrol etmelidir: v3.3.0'dan önce kaydedilen anahtarlar kanıtsız olabilir, bu yüzden tek başına `registered` yeterli değildir.
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution possessionProven değerini kontrol edin
-Sahiplik kanıtı kayıtta isteğe bağlıdır, bu yüzden tek başına `registered`, hesabın anahtarı kontrol ettiğini göstermez. Kayıtlı bir kuantum-sonrası anahtara dayanan bir sözleşme ayrıca `possessionProven` değerinin true olmasını da şart koşmalıdır.
+v3.3.0'dan önce kaydedilen anahtarlar kanıtsız olabilir (kanıt o zaman isteğe bağlıydı), bu yüzden tek başına `registered`, hesabın anahtarı kontrol ettiğini göstermez. Kayıtlı bir kuantum-sonrası anahtara dayanan bir sözleşme ayrıca `possessionProven` değerinin true olmasını da şart koşmalıdır.
 :::
 
 **Gaz maliyeti:** 2,500 sabit.

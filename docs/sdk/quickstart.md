@@ -128,7 +128,7 @@ key (a second registration is refused **after the fee is taken**). Registration 
 the one classical-signed transaction the chain accepts from an account without a
 key, so the hybrid client sends it classically by itself. Once the network has
 applied v3.2.3 (both networks have), the helper also attaches the proof of
-possession (optional on mainnet; the testnet refuses a first registration without it). The chain refuses weak, degenerate or reused keys; a key from
+possession (required for every new registration on both networks from v3.3.0; optional before). The chain refuses weak, degenerate or reused keys; a key from
 `derivePqcCanonical` is fine.
 
 ```ts

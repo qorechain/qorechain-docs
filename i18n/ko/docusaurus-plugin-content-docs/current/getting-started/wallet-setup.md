@@ -168,7 +168,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key m
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-`--pqc-key`는 `gen-key` 또는 `recover-key`로 만든 로컬 키의 이름이며, CLI는 이를 사용해 소유 증명을 첨부합니다. 이 명령은 두 네트워크 모두에서 동작합니다(v3.2.3부터). 테스트넷은 증명이 없는 첫 등록을 거부하므로(`pqc` 코드 231, 수수료 없음), 증명을 담을 수 없는 기존 `tx pqc register-key` 명령으로는 그곳에서 첫 등록을 할 수 없습니다. 이미 등록된 키가 있는 계정은 할 일이 없습니다. 체인은 약한 키, 퇴화(degenerate) 키, 이미 사용된 키도 거부합니다. PQC 키 파일을 니모닉만큼 신중하게 백업하세요. (키는 `qorechaind tx pqc recover-key`로 니모닉에서 다시 도출할 수 있으며, `tx pqc rotate-key`로 교체할 수 있습니다.) QoreX와 QoreChain SDK는 키를 대신 등록해 줍니다. 서명된 송금의 전체 예시는 [첫 번째 트랜잭션](/getting-started/first-transaction#register-pqc-key)을 참고하세요.
+`--pqc-key`는 `gen-key` 또는 `recover-key`로 만든 로컬 키의 이름이며, CLI는 이를 사용해 소유 증명을 첨부합니다. 이 명령은 두 네트워크 모두에서 동작합니다(v3.2.3부터). v3.3.0부터(테스트넷은 2026년 12월 8일부터, 메인넷은 높이 4,881,500부터) 두 네트워크 모두 증명이 없는 등록을 거부하므로(블록에 들어가기 전에 거부되어 수수료가 부과되지 않습니다), 증명을 담을 수 없는 기존 `tx pqc register-key` 명령은 거부됩니다. 이미 등록된 키가 있는 계정은 할 일이 없습니다. 체인은 약한 키, 퇴화(degenerate) 키, 이미 사용된 키도 거부합니다. PQC 키 파일을 니모닉만큼 신중하게 백업하세요. (키는 `qorechaind tx pqc recover-key`로 니모닉에서 다시 도출할 수 있으며, `tx pqc rotate-key`로 교체할 수 있습니다.) QoreX와 QoreChain SDK는 키를 대신 등록해 줍니다. 서명된 송금의 전체 예시는 [첫 번째 트랜잭션](/getting-started/first-transaction#register-pqc-key)을 참고하세요.
 
 ### SDK를 사용한 하이브리드 서명
 

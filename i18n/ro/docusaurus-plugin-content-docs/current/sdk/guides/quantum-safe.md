@@ -82,8 +82,8 @@ niciodată orbește: dacă starea nu poate fi citită, aruncă o eroare (transmi
 nou își poate iniția prima cheie; începând cu v3.2.3, această scutire acoperă doar un
 cont fără cheie (un cont care deține deja una trebuie să semneze hibrid un register
 sau un migrate, iar lanțul refuză cheile slabe, degenerate sau refolosite). Odată ce
-rețeaua a aplicat v3.2.3, helperul semnează **dovada de posesie** (opțională pe mainnet;
-testnet-ul refuză o primă înregistrare fără ea) cu noua
+rețeaua a aplicat v3.2.3, helperul semnează **dovada de posesie** (obligatorie pentru fiecare înregistrare nouă
+pe ambele rețele de la v3.3.0; opțională înainte) cu noua
 cheie și o atașează (citește chain id-ul din `chainId` sau de la nod și omite câmpul pe
 o rețea care nu a aplicat v3.2.3, deoarece un nod mai vechi îl refuză). Semnează printr-un
 semnatar CosmJS, adică un cont coin-type-118 (`deriveNativeAccount`); pentru un cont

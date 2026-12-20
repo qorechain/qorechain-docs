@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` adjunta una **prueba de posesión**: la clave firma `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` y la cadena la verifica, de modo que nadie puede registrar una clave pública cuya mitad privada no tenga. Es opcional en la mainnet y recomendable. La testnet la exige para un primer registro y rechaza uno sin ella (código 231 de `pqc`, sin comisión). Las cuentas que ya están registradas no hacen nada. Desde v3.2.4 (mainnet desde el 23 de octubre de 2026, testnet desde el 19 de octubre de 2026) el registro de la cuenta también indica si se verificó una prueba (`possession_proven`, en `GET /qorechain/pqc/v1/account/{address}`).
+`--pqc-key mypqc` adjunta una **prueba de posesión**: la clave firma `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` y la cadena la verifica, de modo que nadie puede registrar una clave pública cuya mitad privada no tenga. Desde v3.3.0 es obligatoria en ambas redes (mainnet desde la altura 4,881,500): un registro sin ella se rechaza antes de entrar en un bloque, así que no se cobra comisión; una prueba no válida en un bloque es el código 231 de `pqc` y se cobra la comisión. Las cuentas que ya están registradas no hacen nada. Desde v3.2.4 (mainnet desde el 23 de octubre de 2026, testnet desde el 19 de octubre de 2026) el registro de la cuenta también indica si se verificó una prueba (`possession_proven`, en `GET /qorechain/pqc/v1/account/{address}`).
 
 :::note Qué cambió v3.2.3 en el registro de claves
 * Una cuenta **sin** clave registrada solo puede enviar el propio registro: cualquier otra transacción que lleve una extensión de firma híbrida se rechaza. Registra primero y luego firma todo lo demás con `tx pqc cosign`.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | Clave pública ML-DSA-87 de 2592 bytes en codificación hex     |
 | `hybrid`       | Tipo de clave (hybrid = clásico + PQC combinados)             |
 
-(`qorechaind tx pqc register-key` es el comando heredado. No puede llevar una prueba de posesión, así que la testnet lo rechaza para un primer registro.)
+(`qorechaind tx pqc register-key` es el comando heredado. No puede llevar una prueba de posesión, así que ambas redes lo rechazan desde v3.3.0.)
 
 :::caution Establece `--gas` explícitamente
 La clave pública ML-DSA-87 ocupa 2,592 bytes, y escribirla on-chain puede superar el límite de gas por defecto de 200,000 (los registros en mainnet han usado entre 220,000 y 350,000 de gas). Sin `--gas 600000` (o superior), la transacción puede fallar con un error opaco `out of gas`. La comisión debe ser al menos el límite de gas multiplicado por 0.1 uqor, así que `--gas 600000` requiere `--fees 60000uqor` o más.

@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas` と `--fees` はドライランで決めます。まず `tx pqc cosign` を `--dry-run` 付きで実行し（ガスの見積もりを表示し、何も送信しません）、見積もりに30%を足した値を `<GAS>`、`<GAS>` に 0.1 uqor を掛けた額以上を `<FEES>` として使います。単純な送金はおよそ30万から40万ガス、デプロイやコードを含む提案ははるかに多く必要です。
 
-テストネットでの実測：この方法で中継した単純な送金は 327,570 ガスを使いました。`--gas 400000 --fees 40000uqor` を使ってください。300,000 ではガスが足りなくなります。支払者には、署名した Solana 手数料（v3.3.0 以降のテストネットでは 50,000,000 lamports、0.05 QOR）も課金されます。
+2026 年 12 月 21 日にテストネット（v3.3.0）で実測：この方法で中継した署名 1 つの送金は 399,312 ガスを使い、400,000 では一度ガスが足りなくなったため、`--gas 500000 --fees 50000uqor` を使ってください。キャリアの手数料は、トランザクションが署名した Solana 手数料（署名 1 つで 50,000 uqor）を超えられないため、通常のトランザクションが運べるのは最大 500,000 ガスです。より大きなキャリア（デプロイ命令は 1,054,047 ガスを使用）には優先手数料が必要です。[手数料](#fees)を参照してください。支払者には、署名した Solana 手数料（v3.3.0 以降のテストネットでは 50,000,000 lamports、0.05 QOR）も課金されます。
 
 `--from` のアカウントがリレーヤーです。キャリアに署名してそのガスを支払い、Solana の手数料支払者がそれを補填します。リレーヤーは Solana トランザクションに対する権限を得ません。キャリアの手数料は、Solana トランザクションが支払う額でカバーされなければなりません。署名 1 つにつき 50,000 uqor です。これは転送や呼び出しには実用的ですが、多数の書き込みトランザクションを伴うデプロイには向きません。このルートは、このページのためにライブのテストネットでは実行されていません。
 
@@ -607,7 +607,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 | ----- | -------------- | ------ |
 | `GET /qorechain/svm/v1/params` と `/cluster_info` | ライブのテストネット、2026 年 11 月 22 日 | `enabled` と `execution_enabled` はどちらも `true` |
 | `getHealth`、`getVersion`、`getGenesisHash`、`getLatestBlockhash` (base58)、`getMinimumBalanceForRentExemption(1024)` | ライブのテストネット、2026 年 11 月 22 日 | `ok`、`1.18.0-qorechain`、上記のジェネシスハッシュ、44 文字の base58 ブロックハッシュ、8,017,920 lamports |
-| 署名 1 つの転送に対する `getFeeForMessage` と `simulateTransaction` | ライブのテストネット、2026 年 11 月 22 日 | 手数料 45,000,000 lamports (0.045 QOR)。入金のない支払者では `InsufficientFundsForFee` |
+| 署名 1 つの転送に対する `getFeeForMessage` と `simulateTransaction` | ライブのテストネット、2026 年 11 月 22 日 | v3.2.9 では手数料 45,000,000 lamports (0.045 QOR)。入金のない支払者では `InsufficientFundsForFee`。2026 年 12 月 21 日に v3.3.0 で再度読み取り: 50,000,000 lamports (0.05 QOR) |
 | 鍵の証明の nonce ルートとウィンドウのルート | ライブのテストネット、2026 年 11 月 22 日 | nonce 0、ステップ 4 のとおりの `sign_bytes`。ウィンドウのないアドレスでは `found` が `false` |
 | 公開されている例に対するステップ 4 の鍵の証明スクリプト | ライブのテストネットのルート、2026 年 11 月 22 日 | 署名は表と同一 |
 | `cargo build-sbf` (4.0.0、platform tools v1.53) でのプログラムのビルド | ローカルマシン、2026 年 11 月 22 日 | 18,896 バイトの `hello.so` |

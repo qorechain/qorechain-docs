@@ -9,6 +9,17 @@ sidebar_position: 2
 
 This page lists what each QORel release adds. It is for operators deciding whether to move from Hermes, or from an earlier QORel, and it only states what a release does, as checkable behaviour. QORel is based on Hermes 1.13.3 (Informal Systems, Apache-2.0); every change below is on top of that base. Anything not listed behaves as it does in Hermes.
 
+## Chain v3.3.0 and IBC {#chain-v330}
+
+This section is about the chain, not a new QORel release. It describes what QoreChain v3.3.0 changes for a relayer. QORel signs QoreChain transactions with the hybrid signature (ML-DSA-87 and secp256k1), which v3.3.0 requires on every transaction, including relay transactions.
+
+- **Header attestation.** v3.3.0 has a mechanism that can require partner headers to be co-signed by a committee of post-quantum attestors before a light client accepts them. It does nothing until governance sets a committee. No committee is set and none is active on either network. On 20 December 2026 (22:40 UTC) `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` answered `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`: threshold 2 and an empty attestor list. Relayers send updates as they do today.
+- **Nothing to configure for sign bytes.** QORel selects the sign-bytes version from the chain's protocol feature (`pqc-sign-bytes-v2`) itself, and falls back to the upgrade record on older chains. Both QoreChain networks report the feature enabled, so operators set nothing.
+- **Through a chain upgrade.** On the testnet v3.3.0 upgrade (halt at height 11,529,500, 8 December 2026) QORel kept running without a restart. It reconnected to the node within 4 seconds after the node restarted, and its last transaction before the halt and its first after it both succeeded.
+- **Tested with ten partner networks on the testnet.** On 20 December 2026 the testnet had 10 open transfer channels (`channel-0` to `channel-9`, read from `GET /ibc/core/channel/v1/channels`), tested with the Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora and ixo test networks.
+- **Mainnet.** IBC through QORel is built into v3.3.0, opening on mainnet step by step through governance. No mainnet channel is open at the upgrade.
+- **Not changed.** QORel still relays IBC v1 only; see [Not in this release](#not-in-this-release).
+
 ## 0.1.0 {#v0-1-0}
 
 First release. Testnet only. The [release page](https://github.com/qorechain/QORel/releases) has the files.

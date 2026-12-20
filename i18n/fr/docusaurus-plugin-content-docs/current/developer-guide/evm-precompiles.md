@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus` renvoie quatre valeurs (`registered`, `algorithmId`, `pubkey`, `possessionProven`) ; décodez-les toutes les quatre. Un contrat qui considère une clé enregistrée comme une identité doit aussi exiger `possessionProven` : la preuve de possession est facultative à l'enregistrement sur le mainnet (le testnet l'exige pour un premier enregistrement à partir de la v3.3.0), donc sans elle un compte peut enregistrer une clé publique copiée sur quelqu'un d'autre.
+`pqcKeyStatus` renvoie quatre valeurs (`registered`, `algorithmId`, `pubkey`, `possessionProven`) ; décodez-les toutes les quatre. Un contrat qui considère une clé enregistrée comme une identité doit aussi exiger `possessionProven` : les clés enregistrées avant la v3.3.0 peuvent ne pas être prouvées (la preuve de possession était alors facultative ; tout nouvel enregistrement depuis la v3.3.0 en porte une), donc sans cela un compte enregistré plus tôt pourrait détenir une clé publique copiée sur quelqu'un d'autre.
 
 **Ordre des arguments.** Le précompilé est `pqcVerify(bytes pubkey, bytes signature, bytes message)`. L'assistant local du SDK `pqcVerify(publicKey, message, signature)` de `@qorechain/sdk` prend le message en deuxième position et la signature en troisième. Ne passez pas au précompilé des arguments dans l'ordre du SDK (ni l'inverse) : l'appel renvoie `false`. L'assistant EVM `pqcVerify(client, { pubkey, signature, message })` de `@qorechain/evm` prend des champs nommés et appelle le précompilé dans son propre ordre.
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-À partir de la v3.2.4 (mainnet depuis le 23 octobre 2026, testnet depuis le 19 octobre 2026), la sortie de `pqcKeyStatus` comporte une quatrième valeur, `bool possessionProven`, après `pubkey` : elle indique si la clé actuelle du compte a été prouvée par une preuve de possession vérifiée (voir [Signature post-quantique](/developer-guide/post-quantum-signing#proof-of-possession)). Elle est renvoyée partout où le précompilé est actif : sur le testnet, elle est en production (un appel pour un compte sans clé renvoie `false, 0, 0x, false`), sur le mainnet dès qu'une mise à niveau active le précompilé. L'interface ci-dessus liste les quatre sorties. Un contrat qui doit se fier à la clé doit vérifier la quatrième : la preuve de possession est facultative à l'enregistrement, donc `registered` seul ne suffit pas.
+À partir de la v3.2.4 (mainnet depuis le 23 octobre 2026, testnet depuis le 19 octobre 2026), la sortie de `pqcKeyStatus` comporte une quatrième valeur, `bool possessionProven`, après `pubkey` : elle indique si la clé actuelle du compte a été prouvée par une preuve de possession vérifiée (voir [Signature post-quantique](/developer-guide/post-quantum-signing#proof-of-possession)). Elle est renvoyée partout où le précompilé est actif : sur le testnet, elle est en production (un appel pour un compte sans clé renvoie `false, 0, 0x, false`), sur le mainnet dès qu'une mise à niveau active le précompilé. L'interface ci-dessus liste les quatre sorties. Un contrat qui doit se fier à la clé doit vérifier la quatrième : les clés enregistrées avant la v3.3.0 peuvent ne pas être prouvées, donc `registered` seul ne suffit pas.
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution Vérifiez possessionProven
-La preuve de possession est facultative à l'enregistrement : `registered` seul ne montre donc pas que le compte contrôle la clé. Un contrat qui s'appuie sur une clé post-quantique enregistrée doit aussi exiger que `possessionProven` soit vrai.
+Les clés enregistrées avant la v3.3.0 peuvent ne pas être prouvées (la preuve était alors facultative) : `registered` seul ne montre donc pas que le compte contrôle la clé. Un contrat qui s'appuie sur une clé post-quantique enregistrée doit aussi exiger que `possessionProven` soit vrai.
 :::
 
 **Coût en gas :** 2 500 forfaitaire.

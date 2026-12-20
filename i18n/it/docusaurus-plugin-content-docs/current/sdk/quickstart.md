@@ -128,8 +128,8 @@ circa 600.000. `ensurePqcRegistered` legge prima lo stato della chiave via REST
 stata prelevata**). La registrazione è l'unica transazione firmata in modo classico
 che la chain accetta da un account senza chiave, quindi il client ibrido la invia
 da sé in modo classico. Una volta che la rete ha applicato la v3.2.3 (lo hanno
-fatto entrambe le reti), l'helper allega anche la prova di possesso (opzionale sulla mainnet; la testnet
-rifiuta una prima registrazione che ne sia priva). La
+fatto entrambe le reti), l'helper allega anche la prova di possesso (obbligatoria per ogni nuova registrazione su entrambe le reti dalla v3.3.0; prima
+opzionale). La
 chain rifiuta chiavi deboli, degeneri o riutilizzate; una chiave ottenuta da
 `derivePqcCanonical` va bene.
 

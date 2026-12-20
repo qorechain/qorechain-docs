@@ -55,7 +55,7 @@ qorechaind tx <module> <command> [args] [flags]
 
 `hybrid_signature_mode` は両ネットワークで `required` です(`qorechaind query pqc hybrid-mode`)。すべてのCosmosレーンのトランザクションには、secp256k1署名に加えてML-DSA-87(Dilithium-5)署名が必要です。単純な `tx bank send ... -y` は拒否されます(codespace `pqc`、コード 20。アカウントにまだ登録済みのキーがない場合はコード 8)。メインネット v3.2.3 以降の例外は次のもののみです。
 
-- まだ鍵を持たないアカウントの**最初の**PQC鍵登録(`register-key-v2`。従来の `register-key` はテストネットでは拒否されます)。新しいアカウントがブートストラップできるようにするためです。
+- まだ鍵を持たないアカウントの**最初の**PQC鍵登録(`register-key-v2`。従来の `register-key` は v3.3.0 から両方のネットワークで拒否されます)。新しいアカウントがブートストラップできるようにするためです。
 - 使用可能な鍵を保持していないアカウントレコードの、`register-key-v2` による修復。
 - PQC鍵が登録されていないアカウントによる `tx slashing unjail`。
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-アカウントにPQC公開鍵を登録します(レガシーコマンド: アルゴリズムはDilithium-5)。従来のコマンドは所有証明を含められないため、テストネットは初回登録にこれを拒否します(`pqc` コード 231、手数料なし)。両ネットワークで、以下の `register-key-v2` を使用してください。最初の登録は従来型の鍵のみで署名します。これがブートストラップの例外です。すでに鍵があるアカウントはハイブリッド署名をしなければなりません(`--generate-only`、続いて `tx pqc cosign`)。
+アカウントにPQC公開鍵を登録します(レガシーコマンド: アルゴリズムはDilithium-5)。従来のコマンドは所有証明を含められないため、v3.3.0 以降は両ネットワークがこれを拒否します。以下の `register-key-v2` を使用してください。最初の登録は従来型の鍵のみで署名します。これがブートストラップの例外です。すでに鍵があるアカウントはハイブリッド署名をしなければなりません(`--generate-only`、続いて `tx pqc cosign`)。
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm` は `dilithium5`(または `1`)です。`mlkem1024` は署名できないため、チェーンはこれをアカウント鍵として拒否します(コード 10)。ML-KEM の暗号化鍵は `tx pqc register-kem-key` で公開してください。`key_type` は `hybrid` または `pqc_only` です。
 
-**所有証明。** `--pqc-key <name>`(`gen-key` または `recover-key` で作成した鍵)を指定すると、コマンドは所有証明を付加します。これは、新しい鍵自身による `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` に対する署名です。チェーンは、所有証明がある場合はそれを検証し、検証に失敗した場合は登録を拒否します(コード 231)。メインネットでは所有証明のない登録も受け付けられますが、テストネットは所有証明のない初回登録を拒否します(コード 231、手数料なし)。すでに登録済みのアカウントは何もする必要はありません。この証明にはチェーン、アルゴリズム、アカウント、鍵が含まれているため、別のアカウントやネットワークに対しては何も証明しません。トランザクションに4,627バイトの署名が1つ追加されるため、ガスリミットは `600000` のままにしてください。証明はメッセージの `proof_of_possession` フィールドで運ばれます。TypeScript SDK 0.9.0 は、ネットワークが v3.2.3 を適用すると、`ensurePqcRegistered` を通じて自動的に証明を付加します。それ以前のSDKリリースと `@qorechain/wallet-adapter` は付加しないため、自分で追加しない限り、それらを通じた登録には証明が付きません。
+**所有証明。** `--pqc-key <name>`(`gen-key` または `recover-key` で作成した鍵)を指定すると、コマンドは所有証明を付加します。これは、新しい鍵自身による `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` に対する署名です。v3.3.0 以降は、両ネットワークですべての新規登録に必須です(メインネットでは高さ 4,881,500 から)。所有証明のない登録はブロックに入る前に拒否されるため手数料は課金されず、ブロックに到達した無効な証明はコード 231 で拒否され、手数料が課金されます。v3.3.0 より前は任意で、存在する場合に検証されていました。それ以前に登録された鍵は引き続き動作し、後から `tx pqc prove-key` で証明できます。すでに登録済みのアカウントは何もする必要はありません。この証明にはチェーン、アルゴリズム、アカウント、鍵が含まれているため、別のアカウントやネットワークに対しては何も証明しません。トランザクションに4,627バイトの署名が1つ追加されるため、ガスリミットは `600000` のままにしてください。証明はメッセージの `proof_of_possession` フィールドで運ばれます。TypeScript SDK 0.9.0 は、ネットワークが v3.2.3 を適用すると、`ensurePqcRegistered` を通じて自動的に証明を付加します。それ以前のSDKリリースと `@qorechain/wallet-adapter` は付加しないため、自分で追加しない限り、それらを通じた登録には証明が付きません。
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

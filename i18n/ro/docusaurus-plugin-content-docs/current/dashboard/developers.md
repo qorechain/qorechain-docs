@@ -91,7 +91,7 @@ Un pachet care nu este publicat afișează „This package is not on its registr
 1. Deschide tab-ul **PQ key status** și alege rețeaua.
 2. Introdu o **Account address** (`qor1...`, `0x...` sau `qorvaloper1...`). Pagina verifică formatul și suma de control și raportează o greșeală de tastare.
 3. Selectează **Check**.
-4. Citește **Registered PQC key**: dacă o cheie este înregistrată, **Algorithm** (ML-DSA-87), **Key type** (hybrid), **Proof of possession** (cu nota că lanțul o tratează ca opțională) și **Public key** (2592 de octeți, trunchiată, cu buton de copiere). Un cont fără cheie afișează „This account has no PQC key registered on this network.”
+4. Citește **Registered PQC key**: dacă o cheie este înregistrată, **Algorithm** (ML-DSA-87), **Key type** (hybrid), **Proof of possession** (cheile înregistrate înainte de v3.3.0 pot să nu arate nicio dovadă, deoarece atunci era opțională; fiecare înregistrare nouă de la v3.3.0 poartă una) și **Public key** (2592 de octeți, trunchiată, cu buton de copiere). Un cont fără cheie afișează „This account has no PQC key registered on this network.”
 5. Citește **EVM authorisation window**: **State** (**Open** sau **Closed**), **Blocks left**, **Transactions used** (în stilul „3 of 20”), **Value used**, **Opened / expiry height** și dacă fereastra permite **Native QOR transfers only**, cu eventualele ținte permise. Un cont care nu a deschis niciodată una afișează „No EVM authorisation window has been opened for this account.”
 
 Fereastra se deschide pe lane-ul nativ cu cheia ML-DSA-87 a contului și se închide când este atinsă limita de blocuri sau limita de tranzacții; vezi [Fereastra de autorizare EVM](/developer-guide/evm-development#evm-window).

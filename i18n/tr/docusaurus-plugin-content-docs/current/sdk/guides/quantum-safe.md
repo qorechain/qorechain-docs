@@ -80,8 +80,8 @@ hesap ilk anahtarını önyükleyebilir; v3.2.3'ten beri bu muafiyet yalnızca a
 olmayan bir hesabı kapsar (zaten bir anahtarı olan bir hesap, bir kayıt veya geçişi
 hibrit imzalamalıdır ve zincir zayıf, dejenere veya yeniden kullanılmış anahtarları
 reddeder). Ağ v3.2.3'ü uyguladıktan sonra yardımcı, **sahiplik
-kanıtını** (proof of possession; mainnet'te isteğe bağlıdır, testnet kanıtsız ilk
-kaydı reddeder) yeni anahtarla imzalar ve ekler (zincir kimliğini
+kanıtını** (proof of possession; v3.3.0'dan itibaren her iki ağda da her yeni kayıt
+için zorunludur, öncesinde isteğe bağlıydı) yeni anahtarla imzalar ve ekler (zincir kimliğini
 `chainId`'den veya düğümden okur ve v3.2.3'ü uygulamamış bir ağda alanı boş bırakır,
 çünkü eski bir düğüm onu reddeder). Bir CosmJS imzalayıcısı, yani coin-type-118
 hesabı (`deriveNativeAccount`) üzerinden imzalar; birleşik eth-native hesap için

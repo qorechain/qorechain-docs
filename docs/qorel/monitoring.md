@@ -51,7 +51,7 @@ Hermes documents the full set in its [telemetry guide](https://hermes.informal.s
 | Pending packets and acknowledgements on your channels | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | Relayer balance on each chain | `qorel keys balance --chain <id>`, or `wallet_balance` |
 | Post-quantum key ready | `qorel keys pqc-status` reports `ready_to_relay: true` |
-| Client freshness | QORel refreshes a client at one third of its trusting period; alert if a client has not been updated for about half of it |
+| Time left before a client expires | Trusting period minus the age of the client's latest consensus state, on both sides of every channel; see [Time left before a client expires](#client-expiry) |
 | Errors | `broadcast_errors` and `simulate_errors` rising |
 
 A small check for the key state, suitable for cron or a monitoring agent:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 It exits non-zero when the key is not ready.
+
+### Time left before a client expires {#client-expiry}
+
+QORel refreshes a client at one third of its trusting period. If the refresh stops, the client expires once the trusting period has passed, and the channel stops with it. Watching the age of the last update is not enough, because the trusting period differs per client. Watch the time left:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+Recommended alerts:
+
+1. **Less than half of the trusting period left.** The refresh has stopped.
+2. **Less than 6 hours left.** Refresh by hand now: `qorel update client --host-chain <chain> --client <client>`.
+3. **A client that cannot be read.** Treat a failed read as an alert, so a silent probe failure does not hide an expiring client.
+
+Count both sides of every channel: the client on QoreChain and the client on the partner chain. Each side is read from that chain's own REST endpoint.
+
+A working check against public REST. It reads the client state (`trusting_period` and `latest_height`) from `/ibc/core/client/v1/client_states/{client}`, then the timestamp of the consensus state at that height, and exits non-zero when an alert applies or a read fails:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+To find the client of a channel, read it from the channel (here `channel-0`, the Cosmos Hub test channel), then run the script on the client id it returns:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+Output on the QoreChain testnet, read on 20 December 2026 at 22:40 UTC:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+The trusting period of this client is 14 days (1,209,600 s), and it had been refreshed two minutes earlier. Run the same script with the partner chain's REST endpoint and the client id of the partner side to cover the other half. Only the QoreChain side was run for this page.
 
 ### Logs {#logs}
 

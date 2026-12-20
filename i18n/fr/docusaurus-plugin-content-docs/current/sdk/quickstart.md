@@ -129,8 +129,7 @@ clé (un second enregistrement est refusé **après le prélèvement des frais**
 l'unique transaction à signature classique que la chaîne accepte d'un compte sans
 clé ; le client hybride l'envoie donc de lui-même de façon classique. Une fois que le réseau a
 appliqué la v3.2.3 (c'est le cas des deux réseaux), l'assistant joint aussi la preuve de
-possession (facultative sur le mainnet ; le testnet refuse un premier enregistrement
-sans elle). La chaîne refuse les clés faibles, dégénérées ou réutilisées ; une clé issue de
+possession (requise pour tout nouvel enregistrement sur les deux réseaux à partir de la v3.3.0 ; facultative avant). La chaîne refuse les clés faibles, dégénérées ou réutilisées ; une clé issue de
 `derivePqcCanonical` convient.
 
 ```ts

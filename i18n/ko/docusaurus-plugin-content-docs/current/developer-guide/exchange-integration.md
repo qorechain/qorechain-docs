@@ -26,7 +26,7 @@ sidebar_position: 11
 * **새로운 소각 출처 `staking_tier_penalty`** 가 조기 해제가 발생하면 소각 통계에 나타납니다. 소각 출처를 열거하는 공급량 대사 작업은 알 수 없는 출처 이름도 받아들여야 합니다.
 * 직접 운영하는 노드를 위한 **노드 로컬 JSON-RPC 제한**: 256 KiB를 넘는 요청 본문은 거부되고(HTTP 413), 동시에 처리되는 요청은 256개까지이며(그 이상은 HTTP 503), 토픽 위치가 4개를 넘거나, 한 위치에 대안이 1000개를 넘거나, 주소가 1000개를 넘는 `eth_getLogs` 또는 `eth_newFilter` 필터는 거부됩니다. 이 제한은 `app.toml`의 `[json-rpc]` 섹션에서 설정할 수 있습니다([노드 실행](/developer-guide/running-a-node#exposing-endpoints-for-integration) 참고). 긴 주소 목록으로 `eth_getLogs`를 폴링하는 입금 스캐너는 목록을 나누어야 합니다.
 * **반복된 키 등록은 수수료를 내기 전에 거부됩니다.** v3.2.4를 실행하는 노드는 계정에 이미 등록된 것과 정확히 같은 공개 키를 담은 `MsgRegisterPQCKeyV2`를, 체인이 반환했을 오류(PQC 코드 7, 계정이 이미 존재함)와 함께 브로드캐스트 시점에 거부하며, 수수료도 부과하지 않습니다. 아래에서 권장하듯 핫월렛의 키를 등록하기 전에 `GET /qorechain/pqc/v1/account/{address}`를 확인하세요.
-* **선택적 소유 플래그.** 계정 기록에 등록 시 소유 증명이 검증되었는지를 나타내는 `possession_proven` 필드가 추가됩니다. 누가 보내고 받을 수 있는지는 바뀌지 않습니다. [양자내성 서명](/developer-guide/post-quantum-signing#proof-of-possession)을 참고하세요.
+* **소유 플래그.** 계정 기록에 등록 시 소유 증명이 검증되었는지를 나타내는 `possession_proven` 필드가 추가됩니다. 누가 보내고 받을 수 있는지는 바뀌지 않습니다. [양자내성 서명](/developer-guide/post-quantum-signing#proof-of-possession)을 참고하세요.
 
 **테스트넷 전용: `qorechain-diana`의 다른 단위(v3.2.8).** 테스트넷에는 `uqor` 외에도 ERC-20 토큰 쌍으로 등록되어 `erc20:<EIP-55 0x address>`라는 이름의 뱅크 denom으로 노출되는 테스트 토큰 3종(fUSD, fETH, fBTC)에 더해 다른 ERC-20 및 IBC 테스트 토큰이 있습니다. 이들은 가치가 없는 테스트 토큰이며 메인넷에는 없습니다(메인넷의 뱅크 공급량에는 `uqor`만 있습니다). 테스트넷에서 입금 스캐너를 리허설한다면 denom을 키의 일부로 취급하고 아래 규칙을 지키세요. `uqor`만 인정하고 다른 모든 denom은 거부합니다. `erc20:` denom은 **대소문자를 구분**하며(주소를 소문자로 쓴 것은 다른, 알 수 없는 denom입니다), ERC-20 잔액을 `MsgConvertERC20`으로 뱅크 코인으로 변환하려면 발신자를 `qor1` bech32 주소로 지정해야 합니다. 자세한 내용과 컨트랙트 주소 3개: [EVM 개발](/developer-guide/evm-development#fest-tokens).
 :::
@@ -54,6 +54,14 @@ QoreChain은 **하나의 통합된 네이티브 QOR 잔액**을 세 가지 인�
 프로덕션 통합에서는 서드파티 엔드포인트가 아니라 **자체 동기화 노드**를 기준으로 입금을 검증해야 합니다. [메인넷 연결하기](/getting-started/connecting-to-mainnet)를 따르세요 — 사전 빌드된 바이너리 번들(SHA-256 체크섬 포함), 제네시스, 퍼블릭 피어, 수수료 하한(`0.1uqor`), 빠른 부트스트랩을 위한 state sync까지 다룹니다(게시된 메인넷 스냅샷은 2026년 8월 21일자이므로 state sync를 권장합니다). 비검증 풀 노드를 운영하는 데는 라이선스가 필요하지 않습니다.
 
 QoreChain은 **즉시 완결성**(리오그 없음)을 가지므로 **1회 확인이면 최종 확정**입니다. 1~2블록을 기다리면 운영상 여유를 더 확보할 수 있습니다.
+
+### v3.3.0 노드 설정 {#v330-node-settings}
+
+메인넷은 높이 4,881,500(2026년 12월 22일경)에서 v3.3.0을 적용합니다. 자체 노드를 운영하는 거래소에는 세 가지 설정이 중요합니다. 전체 노드 가이드는 [v3.3.0에서 노드 운영하기](/developer-guide/node-operators-v330)입니다.
+
+* **검색 한도.** `tx_search`와 `block_search`는 `max_search_matches`(`config.toml`의 `[rpc]`, 기본값 100,000, 0이면 제한 해제)를 넘는 결과와 일치하는 쿼리를 거부합니다. 입금 스캐너나 계정 내역 쿼리에는 높이 범위 `tx.height >= A AND tx.height <= B`를 추가해야 하며, 이는 100,000건과 일치하는 범위 없는 쿼리보다 약 15배 저렴합니다. 2026년 12월 20일 테스트넷에서 읽은 결과: `tx.height>0`은 오류 `the query matches too many results: more than 100000 transactions; narrow it (for example with a height range)`를 반환하고, 블록 열 개 범위는 해당 트랜잭션을 반환합니다. 노드에서는 `tx-search-max-concurrent`(`app.toml`, `[qorechain]`, 기본값 2)가 동시에 실행되는 REST 및 gRPC 트랜잭션 검색 수를 제한합니다.
+* **상태 동기화에는 포스트 양자 신뢰 루트가 필요합니다.** `[statesync]`에서 `trust_pq_hash`(신뢰하는 두 노드에서 읽은 `GET /pq_commit?height=<trust_height>`의 `keys.binding` 뒷절반, 16진수 64자)를 설정하거나, 네트워크가 포스트 양자 합의를 한 번도 예약한 적이 없는 동안에만 `allow_classical_only = true`를 설정하세요. 둘 다 없으면 노드가 시작되지 않습니다.
+* **Docker.** `docker-compose.node.yml`은 같은 선택을 위해 `TRUST_PQ_HASH`와 `ALLOW_CLASSICAL_ONLY`(`1`로 설정)를, 라이트 클라이언트 신뢰 기간을 위해 `TRUST_PERIOD`(기본값 `168h0m0s`)를 받습니다. `TRUST_PQ_HASH`와 `ALLOW_CLASSICAL_ONLY`를 모두 설정하면 포스트 양자 루트가 우선합니다.
 
 ## 경로 A — Cosmos (네이티브) {#path-a-cosmos}
 
@@ -100,7 +108,7 @@ npm i @qorechain/wallet-adapter @qorechain/pqc @cosmjs/proto-signing@0.32 @cosmj
 
 서명은 **2단계** 흐름입니다 (`qorechaind tx pqc cosign`과 동일한 방식):
 
-**1단계 — 핫월렛당 최초 1회: ML-DSA-87 키를 등록합니다.** 이 등록 트랜잭션 한 건만 **클래식 서명**으로 처리됩니다(아직 키가 없는 계정에 대한 부트스트랩 예외이며, 키가 한 번 생기면 이후의 모든 키 메시지는 하이브리드 서명이어야 합니다): 메시지 `/qorechain.pqc.v1.MsgRegisterPQCKeyV2`에 `{sender, public_key, algorithm_id: 1, key_type: "hybrid"}`와 `proof_of_possession`을 담습니다. 테스트넷은 첫 등록에 이를 요구하고(없으면 거부합니다. `pqc` 코드 231, 수수료 없음), 메인넷은 선택 사항으로 수락합니다. [소유 증명](/developer-guide/post-quantum-signing#proof-of-possession)을 참조하세요. ML-DSA 키는 결정론적으로 파생하여 기존 시크릿으로부터 복구 가능하게 하세요 — 예: `seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + mnemonic)` 후 `mldsa.keygen(seed)` — 그리고 이 시드를 핫월렛 키와 함께 보관하세요. 등록은 명시적입니다. 하이브리드 트랜잭션이 처음 나타날 때 키가 자동으로 등록되지 않으며, 트랜잭션에 포함된 키는 등록된 것이 아닙니다. 체인은 `classical_only` 키와 양자내성 보호를 제공하지 않는 키를 거부하며(코드 230), 선택적 소유 증명을 첨부하면 이를 검증합니다(CLI: `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`. `@qorechain/sdk` 0.9.0 이상은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 스스로 이를 첨부하며, `@qorechain/wallet-adapter` 0.6.1은 이를 만들지 않으므로 테스트넷에서는 직접 추가하세요). 가스를 명시적으로 설정하세요(2,592바이트 키에는 기본값 200,000보다 많은 가스가 필요합니다. CLI에서는 `--gas 600000`, 코드에서는 가스 한도 600,000, 수수료는 최소 gas × 0.1 uqor, 즉 60,000 uqor를 사용하세요).
+**1단계 — 핫월렛당 최초 1회: ML-DSA-87 키를 등록합니다.** 이 등록 트랜잭션 한 건만 **클래식 서명**으로 처리됩니다(아직 키가 없는 계정에 대한 부트스트랩 예외이며, 키가 한 번 생기면 이후의 모든 키 메시지는 하이브리드 서명이어야 합니다): 메시지 `/qorechain.pqc.v1.MsgRegisterPQCKeyV2`에 `{sender, public_key, algorithm_id: 1, key_type: "hybrid"}`와 `proof_of_possession`을 담습니다. 두 네트워크 모두 v3.3.0부터 이를 요구합니다(메인넷은 높이 4,881,500부터. 증명이 없는 등록은 블록에 들어가기 전에 거부되며 수수료 없음. 블록에 도달한 잘못된 증명은 `pqc` 코드 231이며 수수료가 부과됩니다). [소유 증명](/developer-guide/post-quantum-signing#proof-of-possession)을 참조하세요. ML-DSA 키는 결정론적으로 파생하여 기존 시크릿으로부터 복구 가능하게 하세요 — 예: `seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + mnemonic)` 후 `mldsa.keygen(seed)` — 그리고 이 시드를 핫월렛 키와 함께 보관하세요. 등록은 명시적입니다. 하이브리드 트랜잭션이 처음 나타날 때 키가 자동으로 등록되지 않으며, 트랜잭션에 포함된 키는 등록된 것이 아닙니다. 체인은 `classical_only` 키와 양자내성 보호를 제공하지 않는 키를 거부하며(코드 230), 선택적 소유 증명을 첨부하면 이를 검증합니다(CLI: `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`. `@qorechain/sdk` 0.9.0 이상은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 스스로 이를 첨부하며, `@qorechain/wallet-adapter` 0.6.1은 이를 만들지 않으므로 테스트넷에서는 직접 추가하세요). 가스를 명시적으로 설정하세요(2,592바이트 키에는 기본값 200,000보다 많은 가스가 필요합니다. CLI에서는 `--gas 600000`, 코드에서는 가스 한도 600,000, 수수료는 최소 gas × 0.1 uqor, 즉 60,000 uqor를 사용하세요).
 
 **2단계 — 이후 모든 출금: `MsgSend`를 하이브리드 서명합니다.** 어댑터는 일반적인 secp256k1 `signDirect` *이전에* ML-DSA-87 서명을 트랜잭션 본문 확장(tx-body extension)에 포함시키므로 기존 서명 로직은 변경할 필요가 없습니다:
 

@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Imposta `--gas` e `--fees` con una prova a secco: esegui prima `tx pqc cosign` con `--dry-run` (stampa una stima del gas e non invia nulla), poi usa la stima più il 30% come `<GAS>` e una commissione di almeno `<GAS>` per 0,1 uqor come `<FEES>`. Un trasferimento semplice richiede circa 300.000 o 400.000 di gas; un deploy o una proposta che contiene codice ne richiede molto di più.
 
-Misurato sul testnet: un semplice trasferimento inoltrato così ha usato 327.570 di gas, quindi usa `--gas 400000 --fees 40000uqor`; con 300.000 il gas finisce. Al pagatore viene addebitata anche la commissione Solana che ha firmato (50.000.000 lamport, 0,05 QOR, sulla testnet dalla v3.3.0).
+Misurato sulla testnet il 21 dicembre 2026 (v3.3.0): un trasferimento a una firma inoltrato così ha usato 399.312 di gas, e con 400.000 il gas è finito una volta, quindi usa `--gas 500000 --fees 50000uqor`. La commissione del carrier non può essere superiore alla commissione Solana che la transazione ha firmato (50.000 uqor per una firma), quindi 500.000 gas è il massimo che una transazione semplice può portare; un carrier più grande (un'istruzione di deploy ha usato 1.054.047 gas) richiede una priority fee, vedi [Commissioni](#fees). Al pagatore viene addebitata anche la commissione Solana che ha firmato (50.000.000 lamport, 0,05 QOR, sulla testnet dalla v3.3.0).
 
 L'account in `--from` è il relayer. Firma il carrier e ne paga il gas, e il fee payer Solana lo rimborsa. Il relayer non ottiene alcuna autorità sulla transazione Solana. La commissione del carrier deve essere coperta da ciò che paga la transazione Solana: 50.000 uqor per una firma. È pratico per un trasferimento o una chiamata, non per un deploy di molte transazioni di scrittura. Questa via non è stata eseguita sulla testnet live per questa pagina.
 
@@ -607,7 +607,7 @@ I testi contrassegnati "live" sono stati visti sulla testnet live il 22 novembre
 | ----- | -------------- | ------ |
 | `GET /qorechain/svm/v1/params` e `/cluster_info` | testnet live, 22 novembre 2026 | `enabled` ed `execution_enabled` entrambi `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (base58), `getMinimumBalanceForRentExemption(1024)` | testnet live, 22 novembre 2026 | `ok`; `1.18.0-qorechain`; genesis hash come sopra; blockhash base58 di 44 caratteri; 8.017.920 lamport |
-| `getFeeForMessage` e `simulateTransaction` per un trasferimento a una firma | testnet live, 22 novembre 2026 | commissione 45.000.000 lamport (0,045 QOR); un payer senza fondi dà `InsufficientFundsForFee` |
+| `getFeeForMessage` e `simulateTransaction` per un trasferimento a una firma | testnet live, 22 novembre 2026 | commissione 45.000.000 lamport (0,045 QOR) con la v3.2.9; un payer senza fondi dà `InsufficientFundsForFee`. Riletto il 21 dicembre 2026 con la v3.3.0: 50.000.000 lamport (0,05 QOR) |
 | Route del nonce della prova della chiave e route della finestra | testnet live, 22 novembre 2026 | nonce 0, `sign_bytes` come nel Passaggio 4; `found` `false` per un indirizzo senza finestra |
 | Script della prova della chiave del Passaggio 4 contro l'esempio pubblicato | route testnet live, 22 novembre 2026 | firma identica alla tabella |
 | Compilazione del programma con `cargo build-sbf` (4.0.0, platform tools v1.53) | macchina locale, 22 novembre 2026 | `hello.so` di 18.896 byte |

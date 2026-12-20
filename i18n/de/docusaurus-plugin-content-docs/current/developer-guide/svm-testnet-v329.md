@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Bestimmen Sie `--gas` und `--fees` mit einem Probelauf: Führen Sie zuerst `tx pqc cosign` mit `--dry-run` aus (es gibt eine Gas-Schätzung aus und sendet nichts), verwenden Sie dann die Schätzung plus 30 % als `<GAS>` und eine Gebühr von mindestens `<GAS>` mal 0,1 uqor als `<FEES>`. Eine einfache Überweisung braucht etwa 300.000 bis 400.000 Gas, ein Deploy oder ein Vorschlag mit Code deutlich mehr.
 
-Auf dem Testnet gemessen: Eine einfache Überweisung, die so weitergeleitet wurde, verbrauchte 327.570 Gas, verwenden Sie also `--gas 400000 --fees 40000uqor`; mit 300.000 geht das Gas aus. Dem Zahler wird zusätzlich die Solana-Gebühr berechnet, die er signiert hat (50.000.000 Lamports, 0,05 QOR, im Testnet ab v3.3.0).
+Am 21. Dezember 2026 auf dem Testnet gemessen (v3.3.0): Eine Überweisung mit einer Signatur, die so weitergeleitet wurde, verbrauchte 399.312 Gas, und mit 400.000 ging einmal das Gas aus, verwenden Sie also `--gas 500000 --fees 50000uqor`. Die Gebühr des Trägers darf nicht höher sein als die Solana-Gebühr, die die Transaktion signiert hat (50.000 uqor für eine Signatur), daher sind 500.000 Gas das Maximum, das eine einfache Transaktion tragen kann; ein größerer Träger (eine Deploy-Anweisung verbrauchte 1.054.047 Gas) braucht eine Prioritätsgebühr, siehe [Gebühren](#fees). Dem Zahler wird zusätzlich die Solana-Gebühr berechnet, die er signiert hat (50.000.000 Lamports, 0,05 QOR, im Testnet ab v3.3.0).
 
 Das Konto in `--from` ist der Relayer. Er signiert den Träger und zahlt dessen Gas, und der Solana-Fee-Payer erstattet es ihm. Der Relayer erhält keine Befugnis über die Solana-Transaktion. Die Gebühr des Trägers muss durch das gedeckt sein, was die Solana-Transaktion zahlt: 50.000 uqor für eine Signatur. Das ist praktikabel für eine Überweisung oder einen Aufruf, nicht für ein Deploy mit vielen Schreibtransaktionen. Dieser Weg wurde für diese Seite nicht im Live-Testnet ausgeführt.
 
@@ -607,7 +607,7 @@ Mit „live“ markierte Texte wurden am 22. November 2026 im Live-Testnet geseh
 | ------- | ----------- | -------- |
 | `GET /qorechain/svm/v1/params` und `/cluster_info` | Live-Testnet, 22. November 2026 | `enabled` und `execution_enabled` beide `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (Base58), `getMinimumBalanceForRentExemption(1024)` | Live-Testnet, 22. November 2026 | `ok`; `1.18.0-qorechain`; Genesis-Hash wie oben; 44 Zeichen langer Base58-Blockhash; 8.017.920 Lamports |
-| `getFeeForMessage` und `simulateTransaction` für eine Überweisung mit einer Signatur | Live-Testnet, 22. November 2026 | Gebühr 45.000.000 Lamports (0,045 QOR); ein Payer ohne Mittel ergibt `InsufficientFundsForFee` |
+| `getFeeForMessage` und `simulateTransaction` für eine Überweisung mit einer Signatur | Live-Testnet, 22. November 2026 | Gebühr 45.000.000 Lamports (0,045 QOR) unter v3.2.9; ein Payer ohne Mittel ergibt `InsufficientFundsForFee`. Am 21. Dezember 2026 unter v3.3.0 erneut gelesen: 50.000.000 Lamports (0,05 QOR) |
 | Nonce-Route des Schlüsselnachweises und Fenster-Routen | Live-Testnet, 22. November 2026 | Nonce 0, `sign_bytes` wie in Schritt 4; `found` `false` für eine Adresse ohne Fenster |
 | Skript aus Schritt 4 gegen das veröffentlichte Beispiel | Route des Live-Testnets, 22. November 2026 | Signatur identisch mit der Tabelle |
 | Programm-Build mit `cargo build-sbf` (4.0.0, Platform Tools v1.53) | lokale Maschine, 22. November 2026 | 18.896 Byte große `hello.so` |

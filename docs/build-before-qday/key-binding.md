@@ -78,7 +78,7 @@ How you do it:
 `ensurePqcRegistered` is safe to call again. It reads your account first. If your key is already bound it sends nothing. If a **different** key is bound it stops with `PqcKeyMismatchError` and sends nothing. If you send a second registration by hand, the chain refuses it and **still takes the fee**, so let the helper do the check.
 
 :::note What the chain demands today
-The chain checks a proof of possession whenever one is present, and refuses the registration if it does not verify. The SDK and QoreX attach one by themselves. On mainnet a registration without a proof is still accepted. On the testnet, from release v3.2.8, the first transaction of a new account must be this registration. Details: [Post-quantum signing](/developer-guide/post-quantum-signing#proof-of-possession).
+From v3.3.0 (mainnet from height 4,881,500, the testnet since 8 December 2026) every new registration must carry a proof of possession, on both networks. A registration without one is refused before it enters a block, so no fee is charged. The SDK and QoreX attach one by themselves. Since release v3.2.8 the first transaction of a new account must be this registration. Details: [Post-quantum signing](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. After binding, everything is hybrid {#hybrid}

@@ -55,7 +55,7 @@ A hybrid signature adds about 4.7 KB to a transaction, which is charged at 10 ga
 
 `hybrid_signature_mode` is `required` on both networks (`qorechaind query pqc hybrid-mode`). Every Cosmos-lane transaction must carry an ML-DSA-87 (Dilithium-5) signature next to the secp256k1 signature; a plain `tx bank send ... -y` is rejected (codespace `pqc`, code 20; code 8 when the account has no registered key yet). The only exemptions, since mainnet v3.2.3, are:
 
-- the **first** PQC key registration of an account that has no key yet (`register-key-v2`; the legacy `register-key` is refused on the testnet), so a new account can bootstrap;
+- the **first** PQC key registration of an account that has no key yet (`register-key-v2`; the legacy `register-key` is refused on both networks from v3.3.0), so a new account can bootstrap;
 - repairing an account record that holds no usable key, with `register-key-v2`;
 - `tx slashing unjail` for an account that has no registered PQC key.
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Register a PQC public key for your account (legacy command: the algorithm is Dilithium-5). The legacy command cannot carry a proof of possession, so the testnet refuses it for a first registration (`pqc` code 231, no fee); use `register-key-v2` below on both networks. A first registration is signed with the classical key only; this is the bootstrap exemption. An account that already has a key must hybrid-sign it (`--generate-only`, then `tx pqc cosign`).
+Register a PQC public key for your account (legacy command: the algorithm is Dilithium-5). The legacy command cannot carry a proof of possession, so from v3.3.0 both networks refuse it; use `register-key-v2` below. A first registration is signed with the classical key only; this is the bootstrap exemption. An account that already has a key must hybrid-sign it (`--generate-only`, then `tx pqc cosign`).
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm` is `dilithium5` (or `1`). `mlkem1024` cannot sign, so the chain refuses it as an account key (code 10); publish an ML-KEM encryption key with `tx pqc register-kem-key`. `key_type` is `hybrid` or `pqc_only`.
 
-**Proof of possession.** With `--pqc-key <name>` (a key made by `gen-key` or `recover-key`) the command attaches a proof of possession: the new key's own signature over `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. The chain verifies it when it is present and refuses the registration if it does not verify (code 231); on mainnet a registration without it is accepted, while the testnet refuses a first registration without it (code 231, no fee). Accounts that are already registered do nothing. The proof names the chain, the algorithm, the account and the key, so it proves nothing for another account or network. It adds one 4,627-byte signature to the transaction, so keep the gas limit at `600000`. The proof travels in the message's `proof_of_possession` field. The TypeScript SDK 0.9.0 attaches one by itself through `ensurePqcRegistered` once the network has applied v3.2.3; earlier SDK releases and `@qorechain/wallet-adapter` do not, so a registration made through them carries no proof unless you add it.
+**Proof of possession.** With `--pqc-key <name>` (a key made by `gen-key` or `recover-key`) the command attaches a proof of possession: the new key's own signature over `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. From v3.3.0 it is required for every new registration on both networks (mainnet from height 4,881,500): a registration without it is refused before it enters a block, so no fee is charged, and an invalid proof that reaches a block is refused with code 231 and the fee is charged. Before v3.3.0 it was optional and verified when present. Keys registered earlier keep working and can be proven later with `tx pqc prove-key`. Accounts that are already registered do nothing. The proof names the chain, the algorithm, the account and the key, so it proves nothing for another account or network. It adds one 4,627-byte signature to the transaction, so keep the gas limit at `600000`. The proof travels in the message's `proof_of_possession` field. The TypeScript SDK 0.9.0 attaches one by itself through `ensurePqcRegistered` once the network has applied v3.2.3; earlier SDK releases and `@qorechain/wallet-adapter` do not, so a registration made through them carries no proof unless you add it.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

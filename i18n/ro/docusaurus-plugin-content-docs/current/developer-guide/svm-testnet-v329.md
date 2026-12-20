@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Alege `--gas` și `--fees` dintr-o rulare de probă: rulează mai întâi `tx pqc cosign` cu `--dry-run` (afișează o estimare de gaz și nu trimite nimic), apoi folosește estimarea plus 30% ca `<GAS>` și o taxă de cel puțin `<GAS>` ori 0,1 uqor ca `<FEES>`. Un transfer simplu are nevoie de aproximativ 300.000 până la 400.000 de gaz, iar un deploy sau o propunere care conține cod are nevoie de mult mai mult.
 
-Măsurat pe testnet: un transfer simplu relayat astfel a folosit 327.570 de gaz, deci folosește `--gas 400000 --fees 40000uqor`; cu 300.000 rămâi fără gaz. Plătitorul este taxat și cu taxa Solana pe care a semnat-o (50.000.000 lamports, 0,05 QOR, pe testnet din v3.3.0).
+Măsurat pe testnet la 21 decembrie 2026 (v3.3.0): un transfer cu o semnătură relayat astfel a folosit 399.312 de gaz, iar 400.000 a rămas o dată fără gaz, deci folosește `--gas 500000 --fees 50000uqor`. Comisionul carrier-ului nu poate fi mai mare decât comisionul Solana pe care l-a semnat tranzacția (50.000 uqor pentru o semnătură), deci 500.000 de gaz este maximul pe care îl poate purta o tranzacție simplă; un carrier mai mare (o instrucțiune de deploy a folosit 1.054.047 de gaz) are nevoie de un comision de prioritate, vezi [Comisioane](#fees). Plătitorul este taxat și cu taxa Solana pe care a semnat-o (50.000.000 lamports, 0,05 QOR, pe testnet din v3.3.0).
 
 Contul din `--from` este relayer-ul. El semnează transportorul și îi plătește gazul, iar plătitorul de comision Solana îl rambursează. Relayer-ul nu primește nicio autoritate asupra tranzacției Solana. Comisionul transportorului trebuie acoperit de ce plătește tranzacția Solana: 50.000 uqor pentru o semnătură. Este practic pentru un transfer sau un apel, nu pentru o implementare cu multe tranzacții de scriere. Această cale nu a fost rulată pe testnet-ul live pentru această pagină.
 
@@ -607,7 +607,7 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 | ----- | -------------- | ------ |
 | `GET /qorechain/svm/v1/params` și `/cluster_info` | testnet live, 22 noiembrie 2026 | `enabled` și `execution_enabled` ambele `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (base58), `getMinimumBalanceForRentExemption(1024)` | testnet live, 22 noiembrie 2026 | `ok`; `1.18.0-qorechain`; hash-ul genesis de mai sus; blockhash base58 de 44 de caractere; 8.017.920 de lamports |
-| `getFeeForMessage` și `simulateTransaction` pentru un transfer cu o semnătură | testnet live, 22 noiembrie 2026 | comision 45.000.000 de lamports (0,045 QOR); un plătitor nealimentat dă `InsufficientFundsForFee` |
+| `getFeeForMessage` și `simulateTransaction` pentru un transfer cu o semnătură | testnet live, 22 noiembrie 2026 | comision 45.000.000 de lamports (0,045 QOR) sub v3.2.9; un plătitor nealimentat dă `InsufficientFundsForFee`. Citit din nou la 21 decembrie 2026 sub v3.3.0: 50.000.000 de lamports (0,05 QOR) |
 | Ruta nonce-ului dovezii cheii și rutele ferestrei | testnet live, 22 noiembrie 2026 | nonce 0, `sign_bytes` ca în Pasul 4; `found` `false` pentru o adresă fără fereastră |
 | Scriptul dovezii cheii din Pasul 4 față de exemplul publicat | ruta testnet-ului live, 22 noiembrie 2026 | semnătură identică cu tabelul |
 | Construirea programului cu `cargo build-sbf` (4.0.0, platform tools v1.53) | mașină locală, 22 noiembrie 2026 | `hello.so` de 18.896 de octeți |

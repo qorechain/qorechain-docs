@@ -51,12 +51,12 @@ Bu aynı ilkeller — ML-DSA (FIPS-204), ML-KEM (FIPS-203) ve SHAKE-256 (FIPS-20
 
 ## Anahtar Kaydı {#key-registration}
 
-Hesaplar, PQC anahtarlarını `MsgRegisterPQCKey` (eski, varsayılan olarak Dilithium-5) veya `MsgRegisterPQCKeyV2` (algoritmaya duyarlı) aracılığıyla açıkça kaydeder; zincir hiçbir zaman kendi başına bir anahtar kaydetmez ve CLI akışı `qorechaind tx pqc gen-key <name>` ve ardından `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>` şeklindedir; burada `<name>`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtardır. Eski `register-key` komutu (`MsgRegisterPQCKey`) sahiplik kanıtı taşıyamaz ve test ağı bunu ilk kayıt için reddeder. Zaten kayıtlı hesapların hiçbir şey yapması gerekmez (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key)). Her mesaj şunları içerir:
+Hesaplar, PQC anahtarlarını `MsgRegisterPQCKey` (eski, varsayılan olarak Dilithium-5) veya `MsgRegisterPQCKeyV2` (algoritmaya duyarlı) aracılığıyla açıkça kaydeder; zincir hiçbir zaman kendi başına bir anahtar kaydetmez ve CLI akışı `qorechaind tx pqc gen-key <name>` ve ardından `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>` şeklindedir; burada `<name>`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtardır. Eski `register-key` komutu (`MsgRegisterPQCKey`) sahiplik kanıtı taşıyamaz, bu yüzden v3.3.0'dan itibaren her iki ağ da onu reddeder. Zaten kayıtlı hesapların hiçbir şey yapması gerekmez (bkz. [İlk İşlem](/getting-started/first-transaction#register-pqc-key)). Her mesaj şunları içerir:
 
 * **Sender**: Anahtarı kaydeden hesap adresi.
 * **PublicKey**: PQC genel anahtar baytları.
 * **AlgorithmID**: PQC algoritma tanımlayıcısı (yalnızca v2).
-* **ProofOfPossession**: Yeni anahtarın attığı imza (yalnızca v2, v3.2.3'ten itibaren); test ağında ilk kayıt için zorunlu, ana ağda isteğe bağlıdır; bkz. [Sahiplik kanıtı](#proof-of-possession).
+* **ProofOfPossession**: Yeni anahtarın attığı imza (yalnızca v2, v3.2.3'ten itibaren); v3.3.0'dan itibaren her iki ağda da her yeni kayıt için zorunlu (o zamana kadar v3.2.3'ten itibaren isteğe bağlı); bkz. [Sahiplik kanıtı](#proof-of-possession).
 * **KeyType**: `hybrid` veya `pqc_only` değerlerinden biri (üçüncü bir değer olan `classical_only` şemada hâlâ vardır ancak v3.2.3'ten beri reddedilir):
 
 | Anahtar Türü     | Açıklama                                                                 |
@@ -85,7 +85,7 @@ Düğümler bu durumları ayrıca mempool'da eler, bu nedenle yalnızca başarı
 
 ### Sahiplik kanıtı {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` mesajının bir `proof_of_possession` alanı vardır ve mevcut olan bir kanıt doğrulanır. **Test ağı bunu ilk kayıt için zorunlu kılar** ve kanıtsız bir kaydı reddeder (`ErrInvalidProofOfPossession`, `pqc` modülünde kod 231, ücret alınmaz). Ana ağda isteğe bağlıdır: kanıtsız bir kayıt kabul edilir. Kanıt, kaydedilen anahtarın şu veri üzerinde attığı bir imzadır
+`MsgRegisterPQCKeyV2` mesajının bir `proof_of_possession` alanı vardır ve v3.3.0'dan itibaren **her yeni kayıt, her iki ağda da bunu taşımak zorundadır** (test ağında 8 Aralık 2026'dan beri, ana ağda 4.881.500 yüksekliğinden itibaren). Kanıtsız bir kayıt bloğa girmeden reddedilir, bu yüzden ücret alınmaz; bloğa ulaşan geçersiz bir kanıt `ErrInvalidProofOfPossession` (`pqc` modülünde kod 231) ile reddedilir ve ücret alınır. v3.2.3'ten v3.3.0'a kadar zincir, kanıt mevcutsa onu doğruluyordu ve kanıt isteğe bağlıydı. Daha önce kaydedilmiş anahtarlar süre sınırı olmadan çalışmaya devam eder ve sonradan `tx pqc prove-key` (`MsgProvePQCKeyPossession`) ile kanıtlanabilir. Kanıt, kaydedilen anahtarın şu veri üzerinde attığı bir imzadır
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

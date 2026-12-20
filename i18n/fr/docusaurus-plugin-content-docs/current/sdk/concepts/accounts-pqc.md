@@ -220,8 +220,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -430,19 +430,19 @@ register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>` est la clé locale issue de `gen-key` ou `recover-key` ; la commande
 fonctionne à partir de la v3.2.3) ou un wallet QoreChain s'en chargent. L'ancienne
 commande `tx pqc register-key` est héritée et ne peut pas porter de preuve de
-possession ; le testnet refuse donc un premier enregistrement avec elle.
+possession ; à partir de la v3.3.0, les deux réseaux la refusent donc.
 `includePqcPublicKey: true`
 ne fait qu'intégrer la clé dans l'extension ; cela ne l'enregistre **pas**, et
 la chaîne n'enregistre pas de clé à la première utilisation. Depuis la v3.2.3, la
 chaîne refuse les clés faibles, dégénérées et réutilisées, et accepte une preuve
-de possession, facultative sur le mainnet et exigée par le testnet pour un premier
-enregistrement (code `pqc` 231, sans frais ; voir
+de possession, qui était facultative jusqu'à la v3.3.0 et est requise pour tout nouvel
+enregistrement sur les deux réseaux à partir de la v3.3.0 (une preuve manquante est refusée avant d'entrer dans un bloc, donc aucun frais n'est prélevé ; une preuve invalide dans un bloc donne le code `pqc` 231 et coûte les frais ; voir
 [Règles d'intégrité des clés](/architecture/post-quantum-security#key-integrity)).
 Dans le SDK 0.9.0, `ensurePqcRegistered` joint la preuve de lui-même une fois
 que le réseau a appliqué la v3.2.3, et `signProofOfPossession` /
 `verifyProofOfPossession` sont exportées pour les enregistrements construits à la
-main ; les constructeurs 0.8.x enregistrent sans preuve, ce que le mainnet autorise
-et que le testnet refuse pour un premier enregistrement.
+main ; les constructeurs 0.8.x enregistrent sans preuve, ce que les deux réseaux acceptaient avant la v3.3.0
+et refusent à partir de la v3.3.0.
 
 ### Quelle forme d'octets de signature ? {#sign-bytes-versions}
 

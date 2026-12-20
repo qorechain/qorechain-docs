@@ -57,7 +57,7 @@ CrossVM ブリッジのプリコンパイルは `qorechain-vladi` では<strong>
 
 ### Solidity の例
 
-ノードは、プリコンパイルの入力を、4 バイトのセレクターと、それに続く `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` の ABI エンコードされた引数としてデコードします(セレクターは `0x3c11078c`)。`targetVM` は、QoreChain Native コントラクトの場合は `1`、SVM プログラムの場合は `2` です(テストネット。[EVM から SVM](#evm-to-svm) を参照)。`0` は EVM で、ブリッジはこれをターゲットとして拒否します。QoreChain Native ターゲットの場合、`targetContract` はコントラクトの bech32 アドレスを文字列にしたもので、`payload` はコントラクトの execute メッセージを UTF-8 の JSON バイト列にしたものです。v3.2.5 以降、プリコンパイルはターゲットの応答を `abi.encode(bytes)` として返します。`abi.decode(ret, (bytes))` でデコードしてください。
+ノードは、プリコンパイルの入力を、4 バイトのセレクターと、それに続く `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` の ABI エンコードされた引数としてデコードします(セレクターは `0x3c11078c`)。ターゲットが同じトランザクション内でコールバックできるようにしたいコントラクトは、代わりに `executeCrossVMCallWithCallback(uint8,string,bytes)`(セレクター `0xe152b7a0`、引数と結果は同じ)を使用します。旧セレクターで `targetVM` にビット `0x80`(`0x81`、`0x82`)を立てると拒否されます。[コールバック付きのクロス VM 呼び出し](/developer-guide/cross-vm-callback)を参照してください。`targetVM` は、QoreChain Native コントラクトの場合は `1`、SVM プログラムの場合は `2` です(テストネット。[EVM から SVM](#evm-to-svm) を参照)。`0` は EVM で、ブリッジはこれをターゲットとして拒否します。QoreChain Native ターゲットの場合、`targetContract` はコントラクトの bech32 アドレスを文字列にしたもので、`payload` はコントラクトの execute メッセージを UTF-8 の JSON バイト列にしたものです。v3.2.5 以降、プリコンパイルはターゲットの応答を `abi.encode(bytes)` として返します。`abi.decode(ret, (bytes))` でデコードしてください。
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ qorechaind tx crossvm call svm <program-id> \
 
 ---
 
-## メッセージのライフサイクル
+## メッセージのライフサイクル {#message-lifecycle}
 
 キューに入ったすべてのクロス VM メッセージは、定義された一連の状態を遷移します。
 

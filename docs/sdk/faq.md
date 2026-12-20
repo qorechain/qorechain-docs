@@ -159,11 +159,10 @@ on top of what 0.10.0 added for v3.2.4 (the staking-tier builders and reads,
 `fetchAuthNonce` and the protocol-feature reads, see
 [What 0.10.0 added](/sdk/install#whats-new-0100)) and 0.9.0 for v3.2.2 and v3.2.3: builders for the proof of
 possession on registration (attached automatically by `ensurePqcRegistered` once the
-network has applied v3.2.3; mainnet accepts a registration without it, the testnet
-refuses a first registration without it), scoped EVM windows and the EIP-7702 consent messages.
+network has applied v3.2.3; it is required for every new registration on both networks from v3.3.0), scoped EVM windows and the EIP-7702 consent messages.
 SDK **0.8.1 or later** also transacts on both networks (the v2 hybrid sign-bytes
 form, hybrid sends and the EVM window work unchanged; its registration carries no proof
-of possession, so the testnet refuses a first registration from it), but it has none
+of possession, so from v3.3.0 both networks refuse a first registration from it), but it has none
 of those builders: use the CLI for them (see
 [Versions before 0.9.0](/sdk/install#before-090)). The signing format did not change
 in v3.2.4, v3.2.5 or v3.2.6. Mainnet runs v3.2.10 and the testnet v3.3.0 (the testnet applied v3.2.5 on 26 October 2026,

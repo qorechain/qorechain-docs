@@ -55,7 +55,7 @@ Hibrit bir imza işleme yaklaşık 4,7 KB ekler ve bayt başına 10 gaz ücretle
 
 `hybrid_signature_mode`, her iki ağda da `required` değerindedir (`qorechaind query pqc hybrid-mode`). Her Cosmos-yolu işlemi, secp256k1 imzasının yanında bir ML-DSA-87 (Dilithium-5) imzası da taşımalıdır; düz bir `tx bank send ... -y` reddedilir (codespace `pqc`, kod 20; hesabın henüz kayıtlı anahtarı yoksa kod 8). mainnet v3.2.3'ten beri tek istisnalar şunlardır:
 
-- henüz anahtarı olmayan bir hesabın **ilk** PQC anahtar kaydı (`register-key-v2`; eski `register-key` test ağında reddedilir); böylece yeni bir hesap kendini başlatabilir;
+- henüz anahtarı olmayan bir hesabın **ilk** PQC anahtar kaydı (`register-key-v2`; eski `register-key` v3.3.0'dan itibaren her iki ağda da reddedilir); böylece yeni bir hesap kendini başlatabilir;
 - kullanılabilir anahtar içermeyen bir hesap kaydının `register-key-v2` ile onarılması;
 - kayıtlı PQC anahtarı olmayan bir hesap için `tx slashing unjail`.
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Hesabınız için bir PQC açık anahtarı kaydeder (eski komut: algoritma Dilithium-5'tir). Eski komut sahiplik kanıtı taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder (`pqc` kodu 231, ücret alınmaz); her iki ağda da aşağıdaki `register-key-v2` komutunu kullanın. İlk kayıt yalnızca klasik anahtarla imzalanır; bu, önyükleme (bootstrap) istisnasıdır. Zaten bir anahtarı olan bir hesap bunu hibrit imzalamalıdır (`--generate-only`, ardından `tx pqc cosign`).
+Hesabınız için bir PQC açık anahtarı kaydeder (eski komut: algoritma Dilithium-5'tir). Eski komut sahiplik kanıtı taşıyamaz, bu yüzden v3.3.0'dan itibaren her iki ağ da onu reddeder; aşağıdaki `register-key-v2` komutunu kullanın. İlk kayıt yalnızca klasik anahtarla imzalanır; bu, önyükleme (bootstrap) istisnasıdır. Zaten bir anahtarı olan bir hesap bunu hibrit imzalamalıdır (`--generate-only`, ardından `tx pqc cosign`).
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm` değeri `dilithium5` (veya `1`)'dir. `mlkem1024` imzalayamaz, bu yüzden zincir onu hesap anahtarı olarak reddeder (kod 10); `tx pqc register-kem-key` ile bir ML-KEM şifreleme anahtarı yayımlayın. `key_type` değeri `hybrid` veya `pqc_only`'dir.
 
-**Sahiplik kanıtı.** `--pqc-key <name>` ile (`gen-key` veya `recover-key` ile oluşturulmuş bir anahtar) komut bir sahiplik kanıtı ekler: yeni anahtarın `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` üzerindeki kendi imzası. Zincir, kanıt mevcutsa onu doğrular ve doğrulanmazsa kaydı reddeder (kod 231); ana ağda kanıtsız bir kayıt kabul edilirken test ağı kanıtsız bir ilk kaydı reddeder (kod 231, ücret alınmaz). Zaten kayıtlı hesaplar hiçbir şey yapmaz. Kanıt zinciri, algoritmayı, hesabı ve anahtarı adlandırır; bu yüzden başka bir hesap veya ağ için hiçbir şeyi kanıtlamaz. İşleme 4.627 baytlık bir imza ekler, bu nedenle gaz limitini `600000` olarak tutun. Kanıt, mesajın `proof_of_possession` alanında taşınır. TypeScript SDK 0.9.0, ağ v3.2.3'ü uyguladıktan sonra `ensurePqcRegistered` aracılığıyla kendiliğinden bir tane ekler; önceki SDK sürümleri ve `@qorechain/wallet-adapter` eklemez, bu yüzden onlar üzerinden yapılan bir kayıt, siz eklemedikçe kanıt taşımaz.
+**Sahiplik kanıtı.** `--pqc-key <name>` ile (`gen-key` veya `recover-key` ile oluşturulmuş bir anahtar) komut bir sahiplik kanıtı ekler: yeni anahtarın `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>` üzerindeki kendi imzası. v3.3.0'dan itibaren her iki ağda da her yeni kayıt için zorunludur (ana ağda 4.881.500 yüksekliğinden itibaren): kanıtsız bir kayıt bloğa girmeden reddedilir, bu yüzden ücret alınmaz; bloğa ulaşan geçersiz bir kanıt kod 231 ile reddedilir ve ücret alınır. v3.3.0'dan önce kanıt isteğe bağlıydı ve mevcutsa doğrulanırdı. Daha önce kaydedilmiş anahtarlar çalışmaya devam eder ve sonradan `tx pqc prove-key` ile kanıtlanabilir. Zaten kayıtlı hesaplar hiçbir şey yapmaz. Kanıt zinciri, algoritmayı, hesabı ve anahtarı adlandırır; bu yüzden başka bir hesap veya ağ için hiçbir şeyi kanıtlamaz. İşleme 4.627 baytlık bir imza ekler, bu nedenle gaz limitini `600000` olarak tutun. Kanıt, mesajın `proof_of_possession` alanında taşınır. TypeScript SDK 0.9.0, ağ v3.2.3'ü uyguladıktan sonra `ensurePqcRegistered` aracılığıyla kendiliğinden bir tane ekler; önceki SDK sürümleri ve `@qorechain/wallet-adapter` eklemez, bu yüzden onlar üzerinden yapılan bir kayıt, siz eklemedikçe kanıt taşımaz.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**MetaMask example** (EIP-191 `personal_sign` from the linked 20-byte address):
+**MetaMask example** (EIP-191 `personal_sign` from the linked 20-byte address). From v3.3.0 the wallet signs a readable text, or EIP-712 typed data, instead of the bare digest; the builder asks the network when you pass `rest: <REST URL>` (see [Linked Keys: Readable Authorization and EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ The Phantom and ed25519 helpers and the Python, Go, Rust and Java builders were 
 The signing code in step 1 was run with throwaway keys: the ed25519 and compressed secp256k1 proofs verify against their public keys and the EIP-191 proof recovers the 20-byte address it was made for. The read routes `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` and a transaction-by-hash lookup all answered on the testnet (the lookup of an unknown hash answers `404`). The `link-message` and `--possession-proof` command shapes are taken from the v3.2.8 node source and have not been run here, and were not run here. The signing code was run with throwaway keys; a real `abstractaccount_execution_failed` event is not shown.
 
 See also: [Post-Quantum Signing](/developer-guide/post-quantum-signing), [REST and gRPC endpoints](/api-reference/rest-grpc-endpoints), [Authenticators in the SDK](/sdk/guides/authenticators), [EVM authorisation window](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Readable authorization for linked keys.** A MetaMask-style linked key (20-byte Ethereum address) signs the readable text "QoreChain authorization v1" or EIP-712 typed data, never a bare digest. A bare digest is refused with codespace `abstractaccount`, code `11`. The testnet enforces this now (protocol feature `aa-eth-sign-typed`); mainnet gets it with the v3.3.0 upgrade. The ed25519 (Phantom) readable form is built in but its switch is staged, so Phantom keys still sign the digest. Details, exact format and a worked example: [Linked Keys: Readable Authorization and EIP-712](/developer-guide/linked-key-signing).
+* **Abstract accounts stay off on mainnet.** The upgrade does not enable the module (`enabled: false` on mainnet, `true` on the testnet, checked 20 December 2026). Only a governance decision switches it on.
+* **Circuit breaker.** An execution is refused (codespace `abstractaccount`, code `21`) while the message it stands for (`MsgSend` for `MsgExecuteCosmos`, `MsgEthereumTx` for `MsgExecuteEVM`) is stopped by the circuit breaker.
 
 ## Querying Abstract Accounts
 

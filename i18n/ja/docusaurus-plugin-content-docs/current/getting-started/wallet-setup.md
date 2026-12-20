@@ -168,7 +168,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <public_key_hex> hybrid --pqc-key m
   --chain-id qorechain-vladi --gas 600000 --fees 90000uqor
 ```
 
-`--pqc-key` は `gen-key` または `recover-key` のローカル鍵を指定し、CLI はそれを使って所有証明を添付します。このコマンドは両ネットワークで動作します（v3.2.3 から）。テストネットは所有証明のない初回登録を拒否する（`pqc` コード 231、手数料はかかりません）ため、所有証明を添付できないレガシーの `tx pqc register-key` コマンドでは、テストネットで初回登録を行えません。登録済みの鍵があるアカウントは、何もする必要はありません。チェーンは、脆弱な鍵、縮退した鍵、すでに使用済みの鍵も拒否します。PQC鍵ファイルは、ニーモニックと同じくらい慎重にバックアップしてください。（鍵は`qorechaind tx pqc recover-key`でニーモニックから再導出でき、`tx pqc rotate-key`で置き換えられます。）QoreXとQoreChain SDKは鍵を自動的に登録します。署名付き送金の完全な例については[初めてのトランザクション](/getting-started/first-transaction#register-pqc-key)を参照してください。
+`--pqc-key` は `gen-key` または `recover-key` のローカル鍵を指定し、CLI はそれを使って所有証明を添付します。このコマンドは両ネットワークで動作します（v3.2.3 から）。v3.3.0 以降（テストネットでは 2026 年 12 月 8 日から、メインネットでは高さ 4,881,500 から）は、両ネットワークが所有証明のない登録を（ブロックに入る前に）拒否するため手数料は課金されず、証明を添付できないレガシーの `tx pqc register-key` コマンドは拒否されます。登録済みの鍵があるアカウントは、何もする必要はありません。チェーンは、脆弱な鍵、縮退した鍵、すでに使用済みの鍵も拒否します。PQC鍵ファイルは、ニーモニックと同じくらい慎重にバックアップしてください。（鍵は`qorechaind tx pqc recover-key`でニーモニックから再導出でき、`tx pqc rotate-key`で置き換えられます。）QoreXとQoreChain SDKは鍵を自動的に登録します。署名付き送金の完全な例については[初めてのトランザクション](/getting-started/first-transaction#register-pqc-key)を参照してください。
 
 ### SDKによるハイブリッド署名
 

@@ -78,7 +78,7 @@ Cum o faci:
 `ensurePqcRegistered` poate fi apelat din nou fără risc. Citește mai întâi contul tău. Dacă cheia ta este deja legată, nu trimite nimic. Dacă este legată o cheie **diferită**, se oprește cu `PqcKeyMismatchError` și nu trimite nimic. Dacă trimiți manual o a doua înregistrare, lanțul o refuză și **tot îți ia taxa**, așa că lasă ajutorul să facă verificarea.
 
 :::note Ce cere lanțul astăzi
-Lanțul verifică o dovadă de posesie ori de câte ori există una și refuză înregistrarea dacă aceasta nu se verifică. SDK-ul și QoreX atașează una singure. Pe mainnet, o înregistrare fără dovadă este încă acceptată. Pe testnet, începând cu versiunea v3.2.8, prima tranzacție a unui cont nou trebuie să fie această înregistrare. Detalii: [Semnarea post-cuantică](/developer-guide/post-quantum-signing#proof-of-possession).
+De la v3.3.0 (mainnet de la înălțimea 4.881.500, testnet din 8 decembrie 2026) fiecare înregistrare nouă trebuie să poarte o dovadă de posesie, pe ambele rețele. O înregistrare fără ea este refuzată înainte de a intra într-un bloc, deci nu se percepe comision. SDK-ul și QoreX atașează una singure. Începând cu versiunea v3.2.8, prima tranzacție a unui cont nou trebuie să fie această înregistrare. Detalii: [Semnarea post-cuantică](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. După legare, totul este hibrid {#hybrid}

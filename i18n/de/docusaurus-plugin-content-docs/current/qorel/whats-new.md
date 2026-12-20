@@ -9,6 +9,17 @@ sidebar_position: 2
 
 Diese Seite listet auf, was jede QORel-Version hinzufügt. Sie richtet sich an Betreiber, die entscheiden, ob sie von Hermes oder von einem früheren QORel wechseln, und sie nennt nur, was eine Version tut, als prüfbares Verhalten. QORel basiert auf Hermes 1.13.3 (Informal Systems, Apache-2.0); jede Änderung unten gilt zusätzlich zu dieser Basis. Alles, was nicht aufgeführt ist, verhält sich wie in Hermes.
 
+## Chain v3.3.0 und IBC {#chain-v330}
+
+Dieser Abschnitt betrifft die Chain, nicht ein neues QORel-Release. Er beschreibt, was QoreChain v3.3.0 für einen Relayer ändert. QORel signiert QoreChain-Transaktionen mit der Hybrid-Signatur (ML-DSA-87 und secp256k1), die v3.3.0 für jede Transaktion verlangt, auch für Relay-Transaktionen.
+
+- **Header-Attestierung.** v3.3.0 hat einen Mechanismus, der verlangen kann, dass Header von Partner-Chains von einem Komitee aus Post-Quantum-Attestoren mitsigniert werden, bevor ein Light Client sie akzeptiert. Er bewirkt nichts, bis die Governance ein Komitee festlegt. In keinem der beiden Netzwerke ist ein Komitee festgelegt oder aktiv. Am 20. Dezember 2026 (22:40 UTC) antwortete `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` mit `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`: Schwellenwert 2 und eine leere Attestor-Liste. Relayer senden Updates wie bisher.
+- **Nichts für die Sign-Bytes zu konfigurieren.** QORel wählt die Version der Sign-Bytes selbst anhand der Protokollfunktion der Chain (`pqc-sign-bytes-v2`) und fällt bei älteren Chains auf den Upgrade-Eintrag zurück. Beide QoreChain-Netzwerke melden die Funktion als aktiviert, Betreiber müssen also nichts setzen.
+- **Durch ein Chain-Upgrade hindurch.** Beim v3.3.0-Upgrade des Testnets (Halt auf Höhe 11,529,500, 8. Dezember 2026) lief QORel ohne Neustart weiter. Es verband sich innerhalb von 4 Sekunden nach dem Neustart des Nodes wieder mit ihm, und seine letzte Transaktion vor dem Halt und seine erste danach waren beide erfolgreich.
+- **Getestet mit zehn Partnernetzwerken im Testnet.** Am 20. Dezember 2026 hatte das Testnet 10 offene Transfer-Channels (`channel-0` bis `channel-9`, gelesen aus `GET /ibc/core/channel/v1/channels`), getestet mit den Testnetzwerken von Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora und ixo.
+- **Mainnet.** IBC über QORel ist in v3.3.0 eingebaut und öffnet sich im Mainnet schrittweise per Governance. Beim Upgrade ist kein Mainnet-Channel offen.
+- **Nicht geändert.** QORel leitet weiterhin nur IBC v1 weiter; siehe [Nicht in dieser Version](#not-in-this-release).
+
 ## 0.1.0 {#v0-1-0}
 
 Erste Version. Nur Testnet. Auf der [Release-Seite](https://github.com/qorechain/QORel/releases) liegen die Dateien.

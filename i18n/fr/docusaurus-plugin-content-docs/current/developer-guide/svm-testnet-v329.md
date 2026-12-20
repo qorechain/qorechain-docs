@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Fixez `--gas` et `--fees` à partir d'un essai à blanc : lancez d'abord `tx pqc cosign` avec `--dry-run` (il affiche une estimation de gas et n'envoie rien), puis utilisez l'estimation plus 30 % comme `<GAS>` et des frais d'au moins `<GAS>` fois 0,1 uqor comme `<FEES>`. Un simple transfert demande environ 300 000 à 400 000 de gas ; un déploiement ou une proposition qui porte du code en demande beaucoup plus.
 
-Mesuré sur le testnet : un simple transfert relayé ainsi a utilisé 327 570 de gas, utilisez donc `--gas 400000 --fees 40000uqor` ; avec 300 000, le gas manque. Le payeur se voit aussi facturer les frais Solana qu'il a signés (50 000 000 lamports, 0,05 QOR, sur le testnet à partir de la v3.3.0).
+Mesuré sur le testnet le 21 décembre 2026 (v3.3.0) : un transfert à une signature relayé ainsi a utilisé 399 312 de gas, et 400 000 ont fait manquer le gas une fois, utilisez donc `--gas 500000 --fees 50000uqor`. Les frais du porteur ne peuvent pas dépasser les frais Solana que la transaction a signés (50 000 uqor pour une signature) ; 500 000 de gas est donc le maximum qu'une transaction simple peut porter ; un porteur plus gros (une instruction de déploiement a utilisé 1 054 047 de gas) demande des frais de priorité, voir [Frais](#fees). Le payeur se voit aussi facturer les frais Solana qu'il a signés (50 000 000 lamports, 0,05 QOR, sur le testnet à partir de la v3.3.0).
 
 Le compte de `--from` est le relayeur. Il signe le porteur et paie son gas, et le payeur de frais Solana le rembourse. Le relayeur n'acquiert aucune autorité sur la transaction Solana. Les frais du porteur doivent être couverts par ce que paie la transaction Solana : 50,000 uqor pour une signature. C'est praticable pour un transfert ou un appel, pas pour le déploiement de nombreuses transactions d'écriture. Cette voie n'a pas été exécutée sur le testnet réel pour cette page.
 
@@ -607,7 +607,7 @@ Les textes marqués « live » ont été vus sur le testnet réel le 22 novembre
 | ------------ | ----------- | -------- |
 | `GET /qorechain/svm/v1/params` et `/cluster_info` | testnet réel, 22 novembre 2026 | `enabled` et `execution_enabled` tous deux à `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (base58), `getMinimumBalanceForRentExemption(1024)` | testnet réel, 22 novembre 2026 | `ok` ; `1.18.0-qorechain` ; hash de genèse comme ci-dessus ; blockhash base58 de 44 caractères ; 8,017,920 lamports |
-| `getFeeForMessage` et `simulateTransaction` pour un transfert à une signature | testnet réel, 22 novembre 2026 | frais de 45,000,000 lamports (0.045 QOR) ; un payeur non financé donne `InsufficientFundsForFee` |
+| `getFeeForMessage` et `simulateTransaction` pour un transfert à une signature | testnet réel, 22 novembre 2026 | frais de 45,000,000 lamports (0.045 QOR) sous la v3.2.9 ; un payeur non financé donne `InsufficientFundsForFee`. Relu le 21 décembre 2026 sous la v3.3.0 : 50,000,000 lamports (0.05 QOR) |
 | Route du nonce de preuve de clé et routes de fenêtre | testnet réel, 22 novembre 2026 | nonce 0, `sign_bytes` comme à l'Étape 4 ; `found` à `false` pour une adresse sans fenêtre |
 | Script de preuve de clé de l'Étape 4 contre l'exemple publié | route du testnet réel, 22 novembre 2026 | signature identique à celle du tableau |
 | Construction du programme avec `cargo build-sbf` (4.0.0, platform tools v1.53) | machine locale, 22 novembre 2026 | `hello.so` de 18,896 octets |

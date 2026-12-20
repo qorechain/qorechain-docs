@@ -170,10 +170,10 @@ y las lecturas de funcionalidades del protocolo, consulta
 [Qué añadió la 0.10.0](/sdk/install#whats-new-0100)) y lo que la 0.9.0 añadió para
 v3.2.2 y v3.2.3: constructores para la prueba de posesión en el registro
 (la adjunta automáticamente `ensurePqcRegistered` una vez que la red haya aplicado
-v3.2.3; la mainnet acepta un registro sin ella, la testnet rechaza un primer registro sin ella), las ventanas EVM con alcance y los mensajes de consentimiento EIP-7702. El SDK **0.8.1 o posterior**
+v3.2.3; es obligatoria para todo registro nuevo en ambas redes desde v3.3.0), las ventanas EVM con alcance y los mensajes de consentimiento EIP-7702. El SDK **0.8.1 o posterior**
 también opera en ambas redes (la forma v2 de los sign-bytes híbridos, el registro,
 los envíos híbridos y la ventana EVM funcionan sin cambios; su registro no lleva
-prueba de posesión, así que la testnet rechaza un primer registro hecho con él), pero no tiene ninguno
+prueba de posesión, así que desde v3.3.0 ambas redes rechazan un primer registro hecho con él), pero no tiene ninguno
 de esos constructores: usa la CLI para ellos (consulta
 [Versiones anteriores a la 0.9.0](/sdk/install#before-090)). El formato de firma no
 cambió en v3.2.4, v3.2.5 ni v3.2.6. La mainnet ejecuta v3.2.10 y la testnet v3.3.0 (la testnet aplicó la v3.2.5 el 26 de octubre

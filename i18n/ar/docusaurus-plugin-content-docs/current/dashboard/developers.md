@@ -91,7 +91,7 @@ sidebar_position: 13
 1. افتح تبويب **PQ key status** واختر الشبكة.
 2. أدخل **Account address** (`qor1...` أو `0x...` أو `qorvaloper1...`). تتحقق الصفحة من الصيغة ومن المجموع الاختباري وتُبلغ عن أي خطأ مطبعي.
 3. اختر **Check**.
-4. اقرأ **Registered PQC key**: ما إذا كان هناك مفتاح مسجَّل، و**Algorithm** (ML-DSA-87)، و**Key type** (hybrid)، و**Proof of possession** (مع ملاحظة أن السلسلة تعتبره اختياريًا)، و**Public key** (2592 بايت، مقتطع، مع زر نسخ). والحساب الذي لا مفتاح له يعرض "This account has no PQC key registered on this network."
+4. اقرأ **Registered PQC key**: ما إذا كان هناك مفتاح مسجَّل، و**Algorithm** (ML-DSA-87)، و**Key type** (hybrid)، و**Proof of possession** (قد لا يظهر إثبات للمفاتيح المسجَّلة قبل v3.3.0، لأنه كان اختياريًا حينها؛ ويحمله كل تسجيل جديد منذ v3.3.0)، و**Public key** (2592 بايت، مقتطع، مع زر نسخ). والحساب الذي لا مفتاح له يعرض "This account has no PQC key registered on this network."
 5. اقرأ **EVM authorisation window**: **State** (**Open** أو **Closed**)، و**Blocks left**، و**Transactions used** (بنمط "3 of 20")، و**Value used**، و**Opened / expiry height**، وما إذا كانت النافذة **Native QOR transfers only**، مع أي أهداف مسموح بها. والحساب الذي لم يفتح نافذة قط يعرض "No EVM authorisation window has been opened for this account."
 
 تُفتح النافذة من المسار الأصلي (native) بمفتاح ML-DSA-87 الخاص بالحساب، وتُغلق عند بلوغ حد الكتل أو حد المعاملات؛ انظر [نافذة تفويض EVM](/developer-guide/evm-development#evm-window).

@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus` liefert vier Werte (`registered`, `algorithmId`, `pubkey`, `possessionProven`); dekodieren Sie alle vier. Ein Contract, der einem registrierten Schlüssel als Identität vertraut, sollte zusätzlich `possessionProven` verlangen: Der Besitznachweis ist bei der Registrierung im Mainnet optional (das Testnet verlangt ihn ab v3.3.0 für eine erstmalige Registrierung), ohne ihn kann ein Konto also einen von jemand anderem kopierten Public Key registrieren.
+`pqcKeyStatus` liefert vier Werte (`registered`, `algorithmId`, `pubkey`, `possessionProven`); dekodieren Sie alle vier. Ein Contract, der einem registrierten Schlüssel als Identität vertraut, sollte zusätzlich `possessionProven` verlangen: Vor v3.3.0 registrierte Schlüssel können unbewiesen sein (der Besitznachweis war damals optional; jede neue Registrierung seit v3.3.0 trägt einen), ohne diese Prüfung kann ein Konto, das früher registriert wurde, also einen von jemand anderem kopierten Public Key halten.
 
 **Reihenfolge der Argumente.** Der Precompile ist `pqcVerify(bytes pubkey, bytes signature, bytes message)`. Der lokale SDK-Helper `pqcVerify(publicKey, message, signature)` aus `@qorechain/sdk` nimmt die Nachricht als zweites und die Signatur als drittes Argument. Übergeben Sie dem Precompile keine Argumente in der SDK-Reihenfolge (und umgekehrt): Der Aufruf liefert dann `false`. Der EVM-Helper `pqcVerify(client, { pubkey, signature, message })` aus `@qorechain/evm` nimmt benannte Felder und ruft den Precompile in dessen eigener Reihenfolge auf.
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) trägt die Ausgabe von `pqcKeyStatus` einen vierten Ausgabewert, `bool possessionProven`, nach `pubkey`: ob der aktuelle Schlüssel des Kontos durch einen verifizierten Besitznachweis belegt wurde (siehe [Post-Quantum-Signierung](/developer-guide/post-quantum-signing#proof-of-possession)). Er wird überall zurückgegeben, wo das Precompile aktiv ist: Im Testnet ist er live (ein Aufruf für ein Konto ohne Schlüssel liefert `false, 0, 0x, false`), im Mainnet, sobald ein Upgrade das Precompile aktiviert. Die obige Schnittstelle listet alle vier Ausgaben. Ein Contract, der dem Schlüssel vertrauen muss, muss die vierte prüfen: Der Besitznachweis ist bei der Registrierung optional, daher genügt `registered` allein nicht.
+Ab v3.2.4 (Mainnet seit dem 23. Oktober 2026, Testnet seit dem 19. Oktober 2026) trägt die Ausgabe von `pqcKeyStatus` einen vierten Ausgabewert, `bool possessionProven`, nach `pubkey`: ob der aktuelle Schlüssel des Kontos durch einen verifizierten Besitznachweis belegt wurde (siehe [Post-Quantum-Signierung](/developer-guide/post-quantum-signing#proof-of-possession)). Er wird überall zurückgegeben, wo das Precompile aktiv ist: Im Testnet ist er live (ein Aufruf für ein Konto ohne Schlüssel liefert `false, 0, 0x, false`), im Mainnet, sobald ein Upgrade das Precompile aktiviert. Die obige Schnittstelle listet alle vier Ausgaben. Ein Contract, der dem Schlüssel vertrauen muss, muss die vierte prüfen: Vor v3.3.0 registrierte Schlüssel können unbewiesen sein, daher genügt `registered` allein nicht.
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution possessionProven prüfen
-Der Besitznachweis ist bei der Registrierung optional, daher zeigt `registered` allein nicht, dass das Konto den Schlüssel kontrolliert. Ein Contract, der sich auf einen registrierten Post-Quanten-Schlüssel stützt, muss zusätzlich verlangen, dass `possessionProven` wahr ist.
+Vor v3.3.0 registrierte Schlüssel können unbewiesen sein (der Besitznachweis war damals optional), daher zeigt `registered` allein nicht, dass das Konto den Schlüssel kontrolliert. Ein Contract, der sich auf einen registrierten Post-Quanten-Schlüssel stützt, muss zusätzlich verlangen, dass `possessionProven` wahr ist.
 :::
 
 **Gaskosten:** 2.500 pauschal.

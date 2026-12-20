@@ -9,6 +9,17 @@ sidebar_position: 2
 
 Questa pagina elenca ciò che aggiunge ogni release di QORel. È pensata per gli operatori che devono decidere se passare da Hermes, o da un QORel precedente, e si limita a dichiarare ciò che una release fa, come comportamento verificabile. QORel è basato su Hermes 1.13.3 (Informal Systems, Apache-2.0); ogni modifica qui sotto si aggiunge a quella base. Tutto ciò che non è elencato si comporta come in Hermes.
 
+## Chain v3.3.0 e IBC {#chain-v330}
+
+Questa sezione riguarda la chain, non una nuova release di QORel. Descrive che cosa cambia la v3.3.0 di QoreChain per un relayer. QORel firma le transazioni QoreChain con la firma ibrida (ML-DSA-87 e secp256k1), che la v3.3.0 richiede su ogni transazione, comprese le transazioni di relay.
+
+- **Attestazione degli header.** La v3.3.0 ha un meccanismo che può richiedere che gli header dei partner siano cofirmati da un comitato di attestatori post-quantistici prima che un light client li accetti. Non fa nulla finché la governance non imposta un comitato. Nessun comitato è impostato e nessuno è attivo su nessuna delle due reti. Il 20 dicembre 2026 (22:40 UTC) `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` ha risposto `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`: soglia 2 ed elenco degli attestatori vuoto. I relayer inviano gli aggiornamenti come fanno oggi.
+- **Nulla da configurare per i sign bytes.** QORel seleziona da sé la versione dei sign-bytes dalla funzionalità di protocollo della chain (`pqc-sign-bytes-v2`), e ripiega sul record di upgrade sulle chain più vecchie. Entrambe le reti QoreChain riportano la funzionalità abilitata, quindi gli operatori non impostano nulla.
+- **Attraverso un upgrade della chain.** Sull'upgrade v3.3.0 della testnet (halt all'altezza 11.529.500, 8 dicembre 2026) QORel è rimasto in esecuzione senza riavvio. Si è riconnesso al nodo entro 4 secondi dal riavvio del nodo, e la sua ultima transazione prima dell'halt e la sua prima dopo di esso sono andate entrambe a buon fine.
+- **Testato con dieci reti partner sulla testnet.** Il 20 dicembre 2026 la testnet aveva 10 canali di trasferimento aperti (da `channel-0` a `channel-9`, letti da `GET /ibc/core/channel/v1/channels`), testati con le reti di test di Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora e ixo.
+- **Mainnet.** L'IBC tramite QORel è integrato nella v3.3.0, e si apre sulla mainnet passo dopo passo tramite governance. Nessun canale mainnet è aperto all'upgrade.
+- **Non cambiato.** QORel inoltra ancora solo IBC v1; vedi [Non in questa release](#not-in-this-release).
+
 ## 0.1.0 {#v0-1-0}
 
 Prima release. Solo testnet. La [pagina della release](https://github.com/qorechain/QORel/releases) contiene i file.

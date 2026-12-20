@@ -4,7 +4,7 @@ title: "Actualización de la mainnet a v3.3.0"
 
 # Actualización de la mainnet a v3.3.0
 
-La mainnet `qorechain-vladi` ejecuta v3.3.0 desde [DATE], aplicada en la altura [HEIGHT] por la propuesta de gobernanza [PROPOSAL]. La testnet `qorechain-diana` la ejecuta desde el 8 de diciembre de 2026. Esta página enumera lo que tienen que cambiar los usuarios, los desarrolladores, los exchanges y los operadores de nodos.
+La mainnet `qorechain-vladi` ejecuta v3.3.0 desde [DATE], aplicada en la altura 4,881,500 por la propuesta de gobernanza 22. La testnet `qorechain-diana` la ejecuta desde el 8 de diciembre de 2026. Esta página enumera lo que tienen que cambiar los usuarios, los desarrolladores, los exchanges y los operadores de nodos.
 
 ## Qué está activo, por red {#status}
 
@@ -35,7 +35,7 @@ Una cuenta sin clave que envía sin la firma híbrida recibe `pqc` código 8. Un
 
 **Rotar una clave revoca permisos.** Desde v3.3.0, rotar tu clave poscuántica también revoca toda concesión authz y todo permiso de comisión (fee allowance) que la cuenta otorgó, y toda clave vinculada.
 
-**Cuentas vinculadas con MetaMask.** Un digest sin formato se rechaza (código 11): el cliente tiene que firmar la forma legible. Las cuentas vinculadas están desactivadas hoy en la mainnet. En la testnet usa [SDK VERSIONS] o posterior.
+**Cuentas vinculadas con MetaMask.** Un digest sin formato se rechaza (código 11): el cliente tiene que firmar la forma legible. Las cuentas vinculadas están desactivadas hoy en la mainnet. En la testnet usa SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 o posterior.
 
 ## Para desarrolladores de EVM {#evm}
 

@@ -57,7 +57,7 @@ Precompile-ul CrossVM bridge **nu este activ** pe `qorechain-vladi`: un apel că
 
 ### Exemplu Solidity
 
-Nodul decodifică intrarea precompile-ului ca un selector de 4 octeți urmat de argumentele codificate ABI ale `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). `targetVM` este `1` pentru un contract QoreChain Native (QoreChain Native este runtime-ul CosmWasm) și `2` pentru un program SVM (testnet, vezi [EVM către SVM](#evm-to-svm)); `0` este EVM, pe care puntea îl refuză ca țintă. Pentru o țintă QoreChain Native, `targetContract` este adresa bech32 a contractului ca șir, iar `payload` este mesajul de execuție al contractului ca octeți JSON UTF-8. Începând cu v3.2.5, precompile-ul returnează răspunsul țintei ca `abi.encode(bytes)`; decodează-l cu `abi.decode(ret, (bytes))`.
+Nodul decodifică intrarea precompile-ului ca un selector de 4 octeți urmat de argumentele codificate ABI ale `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). Un contract care vrea ca ținta să îl poată apela înapoi în aceeași tranzacție folosește în schimb `executeCrossVMCallWithCallback(uint8,string,bytes)` (selector `0xe152b7a0`, aceleași argumente și același rezultat); setarea bitului `0x80` pe `targetVM` cu selectorul vechi (`0x81`, `0x82`) este refuzată. Vezi [Apeluri cross-VM cu callback](/developer-guide/cross-vm-callback). `targetVM` este `1` pentru un contract QoreChain Native (QoreChain Native este runtime-ul CosmWasm) și `2` pentru un program SVM (testnet, vezi [EVM către SVM](#evm-to-svm)); `0` este EVM, pe care puntea îl refuză ca țintă. Pentru o țintă QoreChain Native, `targetContract` este adresa bech32 a contractului ca șir, iar `payload` este mesajul de execuție al contractului ca octeți JSON UTF-8. Începând cu v3.2.5, precompile-ul returnează răspunsul țintei ca `abi.encode(bytes)`; decodează-l cu `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Un payload care nu respectă această structură, de exemplu cu o lungime greși
 
 ---
 
-## Ciclul de viață al unui mesaj
+## Ciclul de viață al unui mesaj {#message-lifecycle}
 
 Fiecare mesaj între VM-uri aflat în coadă trece printr-un set definit de stări:
 

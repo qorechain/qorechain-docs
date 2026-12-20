@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**MetaMask örneği** (bağlı 20 baytlık adresten EIP-191 `personal_sign`):
+**MetaMask örneği** (bağlı 20 baytlık adresten EIP-191 `personal_sign`). v3.3.0'dan itibaren cüzdan, çıplak özet yerine okunabilir bir metin veya EIP-712 yapılandırılmış verisi imzalar; `rest: <REST URL>` verdiğinizde oluşturucu ağa sorar (bkz. [Bağlı Anahtarlar: Okunabilir Yetkilendirme ve EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Phantom ve ed25519 yardımcıları ile Python, Go, Rust ve Java oluşturucuları
 Adım 1'deki imzalama kodu tek kullanımlık anahtarlarla çalıştırıldı: ed25519 ve sıkıştırılmış secp256k1 kanıtları ortak anahtarlarına karşı doğrulanır ve EIP-191 kanıtı, için üretildiği 20 baytlık adresi geri kazandırır. `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` okuma rotalarının hepsi ve bir işlemi özetle sorgulama test ağında yanıt verdi (bilinmeyen bir özetin sorgusu `404` yanıtı verir). `link-message` ve `--possession-proof` komut biçimleri v3.2.8 düğüm kaynağından alınmıştır ve burada çalıştırılmamıştır. İmzalama kodu tek kullanımlık anahtarlarla çalıştırıldı; gerçek bir `abstractaccount_execution_failed` olayı gösterilmemiştir.
 
 Ayrıca bakın: [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing), [REST ve gRPC uç noktaları](/api-reference/rest-grpc-endpoints), [SDK'da kimlik doğrulayıcılar](/sdk/guides/authenticators), [EVM yetkilendirme penceresi](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Bağlı anahtarlar için okunabilir yetkilendirme.** MetaMask tarzı bir bağlı anahtar (20 baytlık Ethereum adresi), hiçbir zaman çıplak bir özeti değil, "QoreChain authorization v1" okunabilir metnini veya EIP-712 yapılandırılmış verisini imzalar. Çıplak bir özet, `abstractaccount` codespace'i ve `11` koduyla reddedilir. Test ağı bunu şimdi uygular (protokol özelliği `aa-eth-sign-typed`); ana ağ bunu v3.3.0 yükseltmesiyle alır. ed25519 (Phantom) okunabilir biçimi yerleşiktir ancak anahtarı hazırlık aşamasındadır, bu yüzden Phantom anahtarları hâlâ özeti imzalar. Ayrıntılar, tam biçim ve çalışan bir örnek: [Bağlı Anahtarlar: Okunabilir Yetkilendirme ve EIP-712](/developer-guide/linked-key-signing).
+* **Soyut hesaplar ana ağda kapalı kalır.** Yükseltme modülü etkinleştirmez (ana ağda `enabled: false`, test ağında `true`, 20 Aralık 2026'da kontrol edildi). Onu yalnızca bir yönetişim kararı açar.
+* **Devre kesici.** Bir yürütme, temsil ettiği mesaj (`MsgExecuteCosmos` için `MsgSend`, `MsgExecuteEVM` için `MsgEthereumTx`) devre kesici tarafından durdurulduğu sürece reddedilir (`abstractaccount` codespace'i, kod `21`).
 
 ## Soyut Hesapları Sorgulama
 

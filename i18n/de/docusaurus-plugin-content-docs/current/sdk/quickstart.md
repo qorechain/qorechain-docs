@@ -130,7 +130,7 @@ besitzt (eine zweite Registrierung wird abgelehnt, **nachdem die Gebühr abgebuc
 wurde**). Die Registrierung ist die eine klassisch signierte Transaktion, die die Chain
 von einem Konto ohne Schlüssel akzeptiert, daher sendet der Hybrid-Client sie von selbst
 klassisch. Sobald das Netzwerk v3.2.3 angewendet hat (beide Netzwerke haben es), hängt der
-Helfer außerdem den Besitznachweis an (im Mainnet optional; das Testnet lehnt eine erstmalige Registrierung ohne ihn ab). Die Chain lehnt schwache, entartete oder
+Helfer außerdem den Besitznachweis an (ab v3.3.0 für jede neue Registrierung in beiden Netzwerken erforderlich; davor optional). Die Chain lehnt schwache, entartete oder
 wiederverwendete Schlüssel ab; ein Schlüssel aus `derivePqcCanonical` ist in Ordnung.
 
 ```ts

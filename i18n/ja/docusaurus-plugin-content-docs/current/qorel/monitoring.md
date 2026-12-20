@@ -51,7 +51,7 @@ Hermes は、全メトリクスを[テレメトリガイド](https://hermes.info
 | チャネル上の保留中のパケットと acknowledgement | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | 各チェーンでのリレイヤーの残高 | `qorel keys balance --chain <id>`、または `wallet_balance` |
 | ポスト量子鍵の状態 | `qorel keys pqc-status` が `ready_to_relay: true` を報告する |
-| クライアントの鮮度 | QORel はクライアントを信頼期間の 3 分の 1 で更新します。クライアントが信頼期間の約半分の間更新されていない場合にアラート |
+| クライアントの有効期限までの残り時間 | 信頼期間から、クライアントの最新のコンセンサス状態の経過時間を引いた値。すべてのチャネルの両側で確認します。[クライアントの有効期限までの残り時間](#client-expiry)を参照 |
 | エラー | `broadcast_errors` と `simulate_errors` の増加 |
 
 cron や監視エージェントに適した、鍵の状態を確認する簡単なチェック:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 鍵の準備ができていない場合は、ゼロ以外の終了コードで終了します。
+
+### クライアントの有効期限までの残り時間 {#client-expiry}
+
+QORel は、クライアントを信頼期間の 3 分の 1 で更新します。更新が止まると、信頼期間が過ぎた時点でクライアントは有効期限切れになり、チャネルも一緒に止まります。最後の更新からの経過時間を監視するだけでは不十分です。信頼期間はクライアントごとに異なるためです。残り時間を監視してください。
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+推奨するアラート:
+
+1. <strong>残りが信頼期間の半分未満。</strong>更新が止まっています。
+2. <strong>残りが 6 時間未満。</strong>今すぐ手動で更新してください: `qorel update client --host-chain <chain> --client <client>`。
+3. <strong>読み取れないクライアント。</strong>読み取りの失敗もアラートとして扱ってください。これにより、プローブの失敗が気づかれないまま、期限切れ間近のクライアントが見落とされることを防げます。
+
+すべてのチャネルの両側を対象にします。QoreChain 側のクライアントと、パートナーチェーン側のクライアントです。それぞれの側は、そのチェーン自身の REST エンドポイントから読み取ります。
+
+公開 REST に対して動作するチェックです。`/ibc/core/client/v1/client_states/{client}` からクライアントの状態（`trusting_period` と `latest_height`）を読み取り、続いてその高さのコンセンサス状態のタイムスタンプを読み取ります。アラートに該当する場合、または読み取りに失敗した場合は、ゼロ以外で終了します。
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+チャネルのクライアントを調べるには、チャネルから読み取り（ここでは Cosmos Hub のテストチャネルである `channel-0`）、返されたクライアント ID に対してスクリプトを実行します。
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+QoreChain テストネットでの出力（2026 年 12 月 20 日 22:40 UTC に読み取り）:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+このクライアントの信頼期間は 14 日（1,209,600 秒）で、その 2 分前に更新されていました。もう一方の側については、パートナーチェーンの REST エンドポイントと、パートナー側のクライアント ID を指定して、同じスクリプトを実行してください。このページのために実行したのは QoreChain 側だけです。
 
 ### ログ {#logs}
 

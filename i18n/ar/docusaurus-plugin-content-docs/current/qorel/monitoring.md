@@ -51,7 +51,7 @@ port = 3001
 | الحزم والإقرارات المعلّقة على قنواتك | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | رصيد المُرحِّل على كل سلسلة | `qorel keys balance --chain <id>`، أو `wallet_balance` |
 | جاهزية مفتاح PQC | يبلّغ `qorel keys pqc-status` عن `ready_to_relay: true` |
-| حداثة العميل | يحدّث QORel العميل عند ثلث فترة الثقة (trusting period) الخاصة به؛ نبّه إذا لم يُحدَّث عميل لمدة نصفها تقريبًا |
+| الوقت المتبقي قبل انتهاء صلاحية العميل | فترة الثقة مطروحًا منها عمر أحدث حالة إجماع للعميل، على جانبي كل قناة؛ انظر [الوقت المتبقي قبل انتهاء صلاحية العميل](#client-expiry) |
 | الأخطاء | ارتفاع `broadcast_errors` و`simulate_errors` |
 
 فحص صغير لحالة المفتاح، مناسب لـ cron أو لوكيل مراقبة:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 يخرج برمز غير صفري عندما لا يكون المفتاح جاهزًا.
+
+### الوقت المتبقي قبل انتهاء صلاحية العميل {#client-expiry}
+
+يحدّث QORel العميل عند ثلث فترة الثقة (trusting period) الخاصة به. وإذا توقف التحديث، تنتهي صلاحية العميل بمجرد انقضاء فترة الثقة، وتتوقف القناة معه. ولا تكفي مراقبة عمر آخر تحديث، لأن فترة الثقة تختلف من عميل إلى آخر. راقب الوقت المتبقي:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+التنبيهات الموصى بها:
+
+1. **أقل من نصف فترة الثقة متبقٍ.** توقف التحديث.
+2. **أقل من 6 ساعات متبقية.** حدّث يدويًا الآن: `qorel update client --host-chain <chain> --client <client>`.
+3. **عميل لا يمكن قراءته.** عامل فشل القراءة تنبيهًا، حتى لا يخفي فشل صامت في الفحص عميلًا تقترب نهايته.
+
+احسب جانبي كل قناة: العميل على QoreChain والعميل على السلسلة الشريكة. ويُقرأ كل جانب من نقطة REST الخاصة بتلك السلسلة.
+
+فحص عملي على REST العام. يقرأ حالة العميل (`trusting_period` و`latest_height`) من `/ibc/core/client/v1/client_states/{client}`، ثم الطابع الزمني لحالة الإجماع عند ذلك الارتفاع، ويخرج برمز غير صفري عندما ينطبق تنبيه أو تفشل قراءة:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+لإيجاد عميل قناة، اقرأه من القناة (هنا `channel-0`، قناة اختبار Cosmos Hub)، ثم شغّل النص على معرّف العميل الذي تعيده:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+المخرجات على شبكة اختبار QoreChain، قُرئت في 20 ديسمبر 2026 الساعة 22:40 UTC:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+فترة الثقة لهذا العميل 14 يومًا (1,209,600 ثانية)، وقد حُدِّث قبل دقيقتين. شغّل النص نفسه مع نقطة REST الخاصة بالسلسلة الشريكة ومعرّف العميل من جانبها لتغطية النصف الآخر. وقد شُغّل جانب QoreChain فقط لهذه الصفحة.
 
 ### السجلات {#logs}
 

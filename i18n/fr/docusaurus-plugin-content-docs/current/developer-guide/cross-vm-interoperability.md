@@ -57,7 +57,7 @@ Le précompilé CrossVM bridge **n'est pas actif** sur `qorechain-vladi` : un ap
 
 ### Exemple Solidity
 
-Le nœud décode l'entrée du précompilé comme un sélecteur de 4 octets suivi des arguments encodés en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (sélecteur `0x3c11078c`). `targetVM` vaut `1` pour un contrat QoreChain Native et `2` pour un programme SVM (testnet, voir [De l'EVM vers la SVM](#evm-to-svm)) ; `0` désigne l'EVM, que le pont refuse comme cible. Pour une cible QoreChain Native, `targetContract` est l'adresse bech32 du contrat sous forme de chaîne, et `payload` est le message d'exécution du contrat sous forme d'octets JSON UTF-8. Depuis la v3.2.5, le précompilé renvoie la réponse de la cible sous la forme `abi.encode(bytes)` ; décodez-la avec `abi.decode(ret, (bytes))`.
+Le nœud décode l'entrée du précompilé comme un sélecteur de 4 octets suivi des arguments encodés en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (sélecteur `0x3c11078c`). Un contrat qui veut que la cible puisse le rappeler pendant la même transaction utilise à la place `executeCrossVMCallWithCallback(uint8,string,bytes)` (sélecteur `0xe152b7a0`, mêmes arguments et même résultat) ; fixer le bit `0x80` sur `targetVM` avec l'ancien sélecteur (`0x81`, `0x82`) est refusé. Voir [Appels cross-VM avec rappel](/developer-guide/cross-vm-callback). `targetVM` vaut `1` pour un contrat QoreChain Native et `2` pour un programme SVM (testnet, voir [De l'EVM vers la SVM](#evm-to-svm)) ; `0` désigne l'EVM, que le pont refuse comme cible. Pour une cible QoreChain Native, `targetContract` est l'adresse bech32 du contrat sous forme de chaîne, et `payload` est le message d'exécution du contrat sous forme d'octets JSON UTF-8. Depuis la v3.2.5, le précompilé renvoie la réponse de la cible sous la forme `abi.encode(bytes)` ; décodez-la avec `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Une charge utile qui ne suit pas cette disposition, par exemple avec une longueu
 
 ---
 
-## Cycle de vie d'un message
+## Cycle de vie d'un message {#message-lifecycle}
 
 Chaque message inter-VM en file d'attente transite par un ensemble défini d'états :
 

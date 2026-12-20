@@ -26,7 +26,7 @@ QoreChain ネットワークのモジュールパラメータを、モジュー�
 | `default_signature_algo`   | `1`                        | Dilithium-5 / ML-DSA-87                                                  |
 | `hybrid_signature_mode`    | `2`（必須）                | 強制モード: 0=無効, 1=任意, 2=必須                                       |
 
-アルゴリズムレジストリ（id 1 `dilithium5`、id 2 `mlkem1024`）はパラメータではなくチェーンの状態です。鍵は `MsgRegisterPQCKey` または `MsgRegisterPQCKeyV2` で明示的に登録します。自動登録はありません。v3.2.3 以降、チェーンは脆弱な公開鍵、縮退した公開鍵、すでに使用されている公開鍵を拒否し、`MsgRegisterPQCKeyV2` は所有証明（`tx pqc register-key-v2 ... --pqc-key <name>`）を受け付け、存在する場合はチェーンが検証します。メインネットでは任意です。テストネットは所有証明のない初回登録を拒否する（`pqc` コード 231、手数料なし）ため、従来の `MsgRegisterPQCKey` ではそこで初回登録を行えません。
+アルゴリズムレジストリ（id 1 `dilithium5`、id 2 `mlkem1024`）はパラメータではなくチェーンの状態です。鍵は `MsgRegisterPQCKey` または `MsgRegisterPQCKeyV2` で明示的に登録します。自動登録はありません。v3.2.3 以降、チェーンは脆弱な公開鍵、縮退した公開鍵、すでに使用されている公開鍵を拒否し、`MsgRegisterPQCKeyV2` は所有証明（`tx pqc register-key-v2 ... --pqc-key <name>`）を受け付け、存在する場合はチェーンが検証します。v3.3.0 までは任意でした。v3.3.0 以降（テストネットでは 2026 年 12 月 8 日から、メインネットでは高さ 4,881,500 から）は、両ネットワークですべての新規登録に必須です。所有証明のない登録はブロックに入る前に拒否され（手数料なし）、ブロックに到達した無効な証明は `pqc` コード 231 で拒否されて手数料が課金され、従来の `MsgRegisterPQCKey` は拒否されます。それ以前に登録された鍵は引き続き動作し、後から `tx pqc prove-key` で証明できます。
 
 ### EVM 認可ウィンドウの上限 {#evm-window-limits}
 
@@ -461,7 +461,7 @@ v3.2.5 以降、両ネットワークで同じ値が REST の `GET /qorechain/rd
 | 手数料分配（バリデータ / バーン / トレジャリー / ステーカー / ライトノード / 開発者）、2026 年 12 月 11 日に読み取り | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | エミッションの分配（ステーク按分 / バリデータ均等 / トレジャリー / ライトノード / バーン）、2026 年 12 月 14 日に読み取り | 手数料の分配に従う | 77 / 10 / 10 / 3 / 0 |
 | トランザクションあたりの EVM ガス上限 | 30,000,000 | 16,777,216 |
-| 初回のポスト量子鍵登録 | 所有証明は任意 | 所有証明が必須（`pqc` コード 231） |
+| 初回のポスト量子鍵登録 | v3.3.0（高さ 4,881,500）から所有証明が必須 | 所有証明が必須 |
 | テストトークン | なし | fUSD、fETH、fBTC（[Faucet](/dashboard/faucet#fest-tokens)を参照） |
 
-両ネットワークに v3.2.4 の追加点があります。任意の時間ロック付きステーキングモジュール `x/stakingtier`（48 ではなく 49 モジュール、`GET /qorechain/stakingtier/v1/params`、最小ロック 10 QOR、早期アンロックのペナルティ 5 %）、13 番目の記録対象バーンソース（`staking_tier_penalty`。v3.2.8 では 14 番目の `rollup_slash` が追加されました）、追加のライトノード報酬プールのレポート項目とノード自身の登録時点から始まる報酬上限、PQC アカウントの `possession_proven` フラグ（所有証明はアカウント鍵では引き続き任意で、ブリッジバリデータ鍵では必須）、ブロック時間で数える RDK のチャレンジウィンドウ、そして `protocol_features` と `auth_nonce` のクエリです。[ステーキングと委任](/user-guide/staking-and-delegation#time-locked-staking)を参照してください。v3.2.6 の追加点は[バージョン履歴](/appendix/version-history#v326)にまとめています。
+両ネットワークに v3.2.4 の追加点があります。任意の時間ロック付きステーキングモジュール `x/stakingtier`（48 ではなく 49 モジュール、`GET /qorechain/stakingtier/v1/params`、最小ロック 10 QOR、早期アンロックのペナルティ 5 %）、13 番目の記録対象バーンソース（`staking_tier_penalty`。v3.2.8 では 14 番目の `rollup_slash` が追加されました）、追加のライトノード報酬プールのレポート項目とノード自身の登録時点から始まる報酬上限、PQC アカウントの `possession_proven` フラグ（所有証明はアカウント鍵では v3.3.0 まで任意のままで、ブリッジバリデータ鍵では必須）、ブロック時間で数える RDK のチャレンジウィンドウ、そして `protocol_features` と `auth_nonce` のクエリです。[ステーキングと委任](/user-guide/staking-and-delegation#time-locked-staking)を参照してください。v3.2.6 の追加点は[バージョン履歴](/appendix/version-history#v326)にまとめています。

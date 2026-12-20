@@ -26,7 +26,7 @@ sidebar_position: 11
 * **新しいバーンソース `staking_tier_penalty`** が、早期のロック解除が行われるとバーン統計に現れます。バーンソースを列挙する供給量照合ジョブは、未知のソース名を受け入れるようにしてください。
 * 自前で運用するノード向けの**ノードローカルの JSON-RPC 制限**: 256 KiB を超えるリクエストボディは拒否されます(HTTP 413)。同時に処理されるリクエストは最大 256 件で、それを超えると HTTP 503 が返されます。また、4 を超えるトピック位置、1 つの位置に 1000 を超える候補、または 1000 を超えるアドレスを持つ `eth_getLogs` または `eth_newFilter` のフィルターは拒否されます。制限は `app.toml` の `[json-rpc]` セクションで設定できます([ノードの運用](/developer-guide/running-a-node#exposing-endpoints-for-integration) を参照)。長いアドレスリストで `eth_getLogs` をポーリングする入金スキャナーは、リストを分割してください。
 * **重複した鍵登録は、手数料が支払われる前に拒否されます。** v3.2.4 を実行するノードは、アカウントがすでに登録している公開鍵とまったく同じものを含む `MsgRegisterPQCKeyV2` を、ブロードキャスト時に、チェーンが返したはずのエラー(PQC コード 7、アカウントはすでに存在)で拒否し、手数料も課しません。後述の推奨どおり、ホットウォレットの鍵を登録する前に `GET /qorechain/pqc/v1/account/{address}` を確認してください。
-* **任意の所有フラグ。** アカウントレコードに `possession_proven` フィールドが加わり、登録時に所有証明が検証されたかどうかを示します。誰が送受信できるかは変わりません。[ポスト量子署名](/developer-guide/post-quantum-signing#proof-of-possession) を参照してください。
+* **所有フラグ。** アカウントレコードに `possession_proven` フィールドが加わり、登録時に所有証明が検証されたかどうかを示します。誰が送受信できるかは変わりません。[ポスト量子署名](/developer-guide/post-quantum-signing#proof-of-possession) を参照してください。
 
 **テストネット限定: `qorechain-diana` 上のその他のデノミネーション(v3.2.8)。** テストネットには `uqor` 以外も存在します。ERC-20 トークンペアとして登録され、`erc20:<EIP-55 0x address>` という名前のバンクデノムとして公開される 3 つのテストトークン(fUSD、fETH、fBTC)に加え、その他の ERC-20 テストトークンと IBC テストトークンです。これらは価値のないテストトークンで、メインネットにはこれらのいずれもありません(そのバンク供給量は `uqor` のみです)。テストネットで入金スキャナーをリハーサルする場合は、デノムをキーの一部として扱い、後述のルールを守ってください。`uqor` のみを計上し、それ以外のデノムはすべて拒否します。`erc20:` デノムは**大文字小文字を区別します**(アドレスを小文字にした表記は、別の未知のデノムです)。また、`MsgConvertERC20` で ERC-20 残高をバンクコインに変換するには、送信者を `qor1` bech32 アドレスで指定する必要があります。詳細と 3 つのコントラクトアドレス: [EVM 開発](/developer-guide/evm-development#fest-tokens)。
 :::
@@ -54,6 +54,14 @@ QoreChain は、**単一の統合ネイティブ QOR 残高**を 3 つのイン�
 本番環境の統合では、サードパーティのエンドポイントではなく、**自前の同期済みノード**に対して入金を検証すべきです。[メインネットへの接続](/getting-started/connecting-to-mainnet) に従ってください — ビルド済みバイナリバンドル(SHA-256 チェックサム付き)、ジェネシス、公開ピア、手数料フロア(`0.1uqor`)、高速ブートストラップのためのステートシンクを網羅しています（公開されているメインネットのスナップショットは 2026 年 8 月 21 日のものであるため、ステートシンクを推奨します）。非バリデータのフルノードの運用にライセンスは不要です。
 
 QoreChain は**即時ファイナリティ**(リオーグなし)を備えているため、**1 確認で確定**です。1〜2 ブロック待てば十分な運用マージンが得られます。
+
+### v3.3.0 のノード設定 {#v330-node-settings}
+
+メインネットは高さ 4,881,500(2026 年 12 月 22 日ごろ)で v3.3.0 を適用します。自前のノードを運用する取引所にとって重要な設定は 3 つあります。ノード運用の完全なガイドは[v3.3.0 でのノード運用](/developer-guide/node-operators-v330)です。
+
+* <strong>検索の上限。</strong>`tx_search` と `block_search` は、一致する結果が `max_search_matches`(`config.toml` の `[rpc]`、デフォルト 100,000。0 で無効)を超えるクエリを拒否します。入金のスキャナーやアカウント履歴のクエリには、高さの範囲 `tx.height >= A AND tx.height <= B` を加えてください。範囲なしで 100,000 件に一致するクエリに比べて、約 15 倍低コストです。2026 年 12 月 20 日にテストネットで読み取った結果: `tx.height>0` はエラー `the query matches too many results: more than 100000 transactions; narrow it (for example with a height range)` を返し、10 ブロックの範囲ではそのトランザクションが返ります。ノード側では、`tx-search-max-concurrent`(`app.toml` の `[qorechain]`、デフォルト 2)が、同時に実行される REST と gRPC のトランザクション検索の数を制限します。
+* <strong>ステートシンクにはポスト量子の信頼の起点が必要です。</strong>`[statesync]` に `trust_pq_hash`(`GET /pq_commit?height=<trust_height>` の `keys.binding` の後半 64 桁の 16 進数。信頼できる 2 つのノードから読み取ります)を設定するか、ネットワークがポスト量子コンセンサスを一度もスケジュールしていない間に限り `allow_classical_only = true` を設定します。どちらもない場合、ノードは起動しません。
+* <strong>Docker。</strong>`docker-compose.node.yml` は、同じ選択のために `TRUST_PQ_HASH` と `ALLOW_CLASSICAL_ONLY`(`1` を設定)を受け取り、ライトクライアントの信頼期間のために `TRUST_PERIOD`(デフォルト `168h0m0s`)を受け取ります。`TRUST_PQ_HASH` と `ALLOW_CLASSICAL_ONLY` の両方が設定されている場合は、ポスト量子の起点が優先されます。
 
 ## パス A — Cosmos(ネイティブ) {#path-a-cosmos}
 
@@ -100,7 +108,7 @@ npm i @qorechain/wallet-adapter @qorechain/pqc @cosmjs/proto-signing@0.32 @cosmj
 
 署名は(`qorechaind tx pqc cosign` を反映した)**2 ステップ**のフローです:
 
-**ステップ 1 — ホットウォレットごとに 1 回だけ: ML-DSA-87 鍵を登録します。** この単一の登録トランザクションは**クラシカル署名**です(まだ鍵を持たないアカウントに対するブートストラップ免除。鍵が存在した後は、以降の鍵メッセージはすべてハイブリッド署名が必要です): メッセージは `/qorechain.pqc.v1.MsgRegisterPQCKeyV2` で、内容は `{sender, public_key, algorithm_id: 1, key_type: "hybrid"}` と `proof_of_possession` です。`proof_of_possession` は、テストネットでは初回登録に必須（これがない登録は拒否されます。`pqc` コード 231、手数料なし）で、メインネットでは任意として受け付けられます。[所有証明](/developer-guide/post-quantum-signing#proof-of-possession)を参照してください。ML-DSA 鍵は既存のシークレットから復元可能なように決定論的に導出してください — 例: `seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + mnemonic)`、次に `mldsa.keygen(seed)` — そしてシードをホットウォレット鍵と併せて保管してください。登録は明示的に行うものです。ハイブリッドトランザクションが初めて現れたときに鍵が自動的に登録されることはなく、トランザクションに埋め込まれた鍵は登録されたことになりません。チェーンは `classical_only` の鍵と、ポスト量子保護をまったく提供しない鍵を拒否し(コード 230)、任意の所有証明が添付されている場合はそれを検証します(CLI: `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`。`@qorechain/sdk` 0.9.0 以降は、ネットワークが v3.2.3 を適用した後は `ensurePqcRegistered` を通じて自動的に所有証明を添付し、`@qorechain/wallet-adapter` 0.6.1 は構築しないため、テストネットでは自分で追加してください)。ガスは明示的に設定してください(2,592 バイトの鍵にはデフォルトの 200,000 を超えるガスが必要です。CLI では `--gas 600000`、コードではガスリミット 600,000、手数料は少なくとも gas × 0.1 uqor、つまり 60,000 uqor を使用してください)。
+**ステップ 1 — ホットウォレットごとに 1 回だけ: ML-DSA-87 鍵を登録します。** この単一の登録トランザクションは**クラシカル署名**です(まだ鍵を持たないアカウントに対するブートストラップ免除。鍵が存在した後は、以降の鍵メッセージはすべてハイブリッド署名が必要です): メッセージは `/qorechain.pqc.v1.MsgRegisterPQCKeyV2` で、内容は `{sender, public_key, algorithm_id: 1, key_type: "hybrid"}` と `proof_of_possession` です。`proof_of_possession` は、v3.3.0 以降は両ネットワークで必須です（メインネットでは高さ 4,881,500 から。これがない登録はブロックに入る前に拒否され、手数料はかかりません。ブロックに含まれた無効な証明は `pqc` コード 231 で、手数料がかかります）。[所有証明](/developer-guide/post-quantum-signing#proof-of-possession)を参照してください。ML-DSA 鍵は既存のシークレットから復元可能なように決定論的に導出してください — 例: `seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + mnemonic)`、次に `mldsa.keygen(seed)` — そしてシードをホットウォレット鍵と併せて保管してください。登録は明示的に行うものです。ハイブリッドトランザクションが初めて現れたときに鍵が自動的に登録されることはなく、トランザクションに埋め込まれた鍵は登録されたことになりません。チェーンは `classical_only` の鍵と、ポスト量子保護をまったく提供しない鍵を拒否し(コード 230)、任意の所有証明が添付されている場合はそれを検証します(CLI: `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`。`@qorechain/sdk` 0.9.0 以降は、ネットワークが v3.2.3 を適用した後は `ensurePqcRegistered` を通じて自動的に所有証明を添付し、`@qorechain/wallet-adapter` 0.6.1 は構築しないため、テストネットでは自分で追加してください)。ガスは明示的に設定してください(2,592 バイトの鍵にはデフォルトの 200,000 を超えるガスが必要です。CLI では `--gas 600000`、コードではガスリミット 600,000、手数料は少なくとも gas × 0.1 uqor、つまり 60,000 uqor を使用してください)。
 
 **ステップ 2 — 以降のすべての出金: `MsgSend` をハイブリッド署名します。** アダプターは通常の secp256k1 `signDirect` の*前に* ML-DSA-87 署名を tx-body 拡張に組み込むため、既存の署名器はそのまま使えます:
 

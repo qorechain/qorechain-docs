@@ -57,7 +57,7 @@ The CrossVM bridge precompile is **not active** on `qorechain-vladi`: a call to 
 
 ### Solidity Example
 
-The node decodes the precompile's input as a 4-byte selector followed by the ABI-encoded arguments of `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). `targetVM` is `1` for a QoreChain Native contract and `2` for an SVM program (testnet, see [EVM to SVM](#evm-to-svm)); `0` is the EVM, which the bridge refuses as a target. For a QoreChain Native target, `targetContract` is the contract's bech32 address as a string and `payload` is the contract's execute message as UTF-8 JSON bytes. Since v3.2.5 the precompile returns the target's reply as `abi.encode(bytes)`; decode it with `abi.decode(ret, (bytes))`.
+The node decodes the precompile's input as a 4-byte selector followed by the ABI-encoded arguments of `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). A contract that wants the target to be able to call it back during the same transaction uses `executeCrossVMCallWithCallback(uint8,string,bytes)` (selector `0xe152b7a0`, same arguments and result) instead; setting bit `0x80` on `targetVM` with the old selector (`0x81`, `0x82`) is refused. See [Cross-VM Calls with a Callback](/developer-guide/cross-vm-callback). `targetVM` is `1` for a QoreChain Native contract and `2` for an SVM program (testnet, see [EVM to SVM](#evm-to-svm)); `0` is the EVM, which the bridge refuses as a target. For a QoreChain Native target, `targetContract` is the contract's bech32 address as a string and `payload` is the contract's execute message as UTF-8 JSON bytes. Since v3.2.5 the precompile returns the target's reply as `abi.encode(bytes)`; decode it with `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ A payload that does not follow this layout, for example with a wrong data length
 
 ---
 
-## Message Lifecycle
+## Message Lifecycle {#message-lifecycle}
 
 Every queued cross-VM message transitions through a defined set of states:
 

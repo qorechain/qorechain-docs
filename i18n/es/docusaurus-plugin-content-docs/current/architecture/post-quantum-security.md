@@ -51,12 +51,12 @@ Estas mismas primitivas — ML-DSA (FIPS-204), ML-KEM (FIPS-203) y SHAKE-256 (FI
 
 ## Registro de Claves {#key-registration}
 
-Las cuentas registran claves PQC de forma explícita mediante `MsgRegisterPQCKey` (legacy, por defecto Dilithium-5) o `MsgRegisterPQCKeyV2` (consciente del algoritmo); la cadena nunca registra una clave por sí sola, y el flujo por CLI es `qorechaind tx pqc gen-key <name>` seguido de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, donde `<name>` es la clave local de `gen-key` o `recover-key`. El comando antiguo `register-key` (`MsgRegisterPQCKey`) no puede llevar una prueba de posesión, y la testnet lo rechaza para un primer registro. Las cuentas que ya están registradas no necesitan hacer nada (consulta [Primera Transacción](/getting-started/first-transaction#register-pqc-key)). Cada mensaje incluye:
+Las cuentas registran claves PQC de forma explícita mediante `MsgRegisterPQCKey` (legacy, por defecto Dilithium-5) o `MsgRegisterPQCKeyV2` (consciente del algoritmo); la cadena nunca registra una clave por sí sola, y el flujo por CLI es `qorechaind tx pqc gen-key <name>` seguido de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, donde `<name>` es la clave local de `gen-key` o `recover-key`. El comando antiguo `register-key` (`MsgRegisterPQCKey`) no puede llevar una prueba de posesión, así que desde v3.3.0 ambas redes lo rechazan. Las cuentas que ya están registradas no necesitan hacer nada (consulta [Primera Transacción](/getting-started/first-transaction#register-pqc-key)). Cada mensaje incluye:
 
 * **Sender**: La dirección de la cuenta que registra la clave.
 * **PublicKey**: Los bytes de la clave pública PQC.
 * **AlgorithmID**: El identificador del algoritmo PQC (solo v2).
-* **ProofOfPossession**: Firma de la nueva clave (solo v2, desde v3.2.3), obligatoria en la testnet para un primer registro y opcional en la mainnet; consulta [Prueba de posesión](#proof-of-possession).
+* **ProofOfPossession**: Firma de la nueva clave (solo v2, desde v3.2.3), obligatoria para todo registro nuevo en ambas redes desde v3.3.0 (opcional desde v3.2.3 hasta entonces); consulta [Prueba de posesión](#proof-of-possession).
 * **KeyType**: Uno de `hybrid` o `pqc_only` (un tercer valor, `classical_only`, sigue existiendo en el esquema pero se rechaza desde v3.2.3):
 
 | Tipo de Clave    | Descripción                                                              |
@@ -85,7 +85,7 @@ Los nodos también filtran estos casos en el mempool, de modo que una transacci�
 
 ### Prueba de posesión {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` tiene un campo `proof_of_possession`, y una prueba presente se verifica. **La testnet la exige para un primer registro** y rechaza uno sin ella (`ErrInvalidProofOfPossession`, código 231 en el módulo `pqc`, sin comisión). En la mainnet es opcional: se acepta un registro sin ella. La prueba es una firma de la clave que se registra sobre
+`MsgRegisterPQCKeyV2` tiene un campo `proof_of_possession`, y desde v3.3.0 **todo registro nuevo debe llevarla, en ambas redes** (la testnet desde el 8 de diciembre de 2026, la mainnet desde la altura 4,881,500). Un registro sin ella se rechaza antes de entrar en un bloque, así que no se cobra comisión; una prueba no válida que llega a un bloque se rechaza con `ErrInvalidProofOfPossession` (código 231 en el módulo `pqc`) y se cobra la comisión. Desde v3.2.3 hasta v3.3.0 la cadena verificaba una prueba cuando estaba presente y era opcional. Las claves registradas antes siguen funcionando sin plazo y pueden demostrarse más tarde con `tx pqc prove-key` (`MsgProvePQCKeyPossession`). La prueba es una firma de la clave que se registra sobre
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

@@ -129,7 +129,7 @@ aruncă `PqcKeyMismatchError`, fără să trimită nimic, când contul deține o
 Înregistrarea este singura tranzacție semnată clasic pe care lanțul o acceptă de la
 un cont fără cheie, așa că clientul hibrid o trimite singur în mod clasic. După ce
 rețeaua a aplicat v3.2.3 (ambele rețele au făcut-o), helperul atașează și dovada
-de posesie (opțională pe mainnet; testnet-ul refuză o primă înregistrare fără ea). Lanțul refuză cheile slabe, degenerate sau refolosite; o cheie
+de posesie (obligatorie pentru fiecare înregistrare nouă pe ambele rețele de la v3.3.0; opțională înainte). Lanțul refuză cheile slabe, degenerate sau refolosite; o cheie
 de la `derivePqcCanonical` este în regulă.
 
 ```ts

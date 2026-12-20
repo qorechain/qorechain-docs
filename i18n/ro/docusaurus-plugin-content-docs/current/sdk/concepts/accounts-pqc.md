@@ -219,7 +219,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before).
       // it. Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
@@ -428,18 +429,17 @@ cheie). O fac
 `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>` este cheia locală din `gen-key` sau `recover-key`; comanda funcționează de la
 v3.2.3) sau un portofel QoreChain. Comanda mai veche `tx pqc register-key` este
-legacy și nu poate purta o dovadă de posesie, așa că testnet-ul refuză o primă
-înregistrare făcută cu ea.
+legacy și nu poate purta o dovadă de posesie, așa că de la v3.3.0 ambele rețele o refuză.
 `includePqcPublicKey: true` doar încapsulează cheia în extensie; **nu** o
 înregistrează, iar chain-ul nu înregistrează o cheie la prima utilizare. Începând
 cu v3.2.3, chain-ul refuză cheile slabe, degenerate și refolosite și acceptă o
-dovadă de posesie, care este opțională pe mainnet și cerută de
-testnet pentru o primă înregistrare (codul `pqc` 231, fără comision; vezi
+dovadă de posesie, care a fost opțională până la v3.3.0 și este
+obligatorie pentru fiecare înregistrare nouă pe ambele rețele de la v3.3.0 (o dovadă lipsă este refuzată înainte de a intra într-un bloc, deci nu se percepe comision; o dovadă invalidă într-un bloc este codul `pqc` 231 și costă comisionul; vezi
 [Reguli de integritate a cheii](/architecture/post-quantum-security#key-integrity)). În SDK
 0.9.0, `ensurePqcRegistered` atașează singur dovada odată ce rețeaua a aplicat
 v3.2.3, iar `signProofOfPossession` / `verifyProofOfPossession` sunt exportate
 pentru înregistrările construite manual; constructorii 0.8.x înregistrează fără
-dovadă, ceea ce mainnet-ul permite, iar testnet-ul refuză pentru o primă înregistrare.
+dovadă, ceea ce ambele rețele acceptau înainte de v3.3.0 și refuză de la v3.3.0.
 
 ### Ce formă a sign-bytes? {#sign-bytes-versions}
 

@@ -78,7 +78,7 @@ Comment le faire :
 `ensurePqcRegistered` peut être rappelé sans risque. Il lit d'abord votre compte. Si votre clé est déjà liée, il n'envoie rien. Si une **autre** clé est liée, il s'arrête avec `PqcKeyMismatchError` et n'envoie rien. Si vous envoyez un second enregistrement à la main, la chaîne le refuse et **prend quand même les frais** : laissez donc l'outil faire la vérification.
 
 :::note Ce que la chaîne exige aujourd'hui
-La chaîne contrôle une preuve de possession dès qu'il y en a une, et refuse l'enregistrement si elle ne se vérifie pas. Le SDK et QoreX en joignent une automatiquement. Sur le mainnet, un enregistrement sans preuve est encore accepté. Sur le testnet, à partir de la version v3.2.8, la première transaction d'un nouveau compte doit être cet enregistrement. Détails : [Signature post-quantique](/developer-guide/post-quantum-signing#proof-of-possession).
+À partir de la v3.3.0 (mainnet à partir de la hauteur 4,881,500, testnet depuis le 8 décembre 2026), tout nouvel enregistrement doit porter une preuve de possession, sur les deux réseaux. Un enregistrement sans elle est refusé avant d'entrer dans un bloc, donc aucun frais n'est prélevé. Le SDK et QoreX en joignent une automatiquement. Depuis la version v3.2.8, la première transaction d'un nouveau compte doit être cet enregistrement. Détails : [Signature post-quantique](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. Après la liaison, tout est hybride {#hybrid}

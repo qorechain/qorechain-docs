@@ -19,6 +19,11 @@ Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (EVM chain I
 
 ---
 
+## État avec la v3.3.0 {#status-v330}
+
+Le bridge QCB est intégré à la v3.3.0, avec une ouverture progressive sur le mainnet par la gouvernance. Il utilise les clients légers propres à QoreChain pour Ethereum, Base, BNB Chain et Solana, et exige un comité d'attestation post-quantique. Sur le mainnet, il est fermé lors de la mise à niveau ; les dépôts entrants ouvrent en premier, et les transferts sortants et wQOR restent désactivés jusqu'après un audit externe. Sur le testnet, vérifié le 20 décembre 2026, le logiciel est actif, trois validateurs de bridge sont enregistrés pour des tests, et les quatre routes sont encore `pending` avec les dépôts fermés. Lisez [QCB : le bridge de QoreChain avec ses propres clients légers](/developer-guide/qcb-bridge) pour savoir comment il fonctionne. Certains chiffres et étapes plus bas dans cette page proviennent de la conception précédente et sont en cours de remplacement par cette page.
+
+---
 ## Aperçu des connexions
 
 QoreChain est conçu pour fournir deux protocoles de pont :

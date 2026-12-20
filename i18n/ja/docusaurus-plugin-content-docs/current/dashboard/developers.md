@@ -91,7 +91,7 @@ sidebar_position: 13
 1. **PQ key status** タブを開き、ネットワークを選びます。
 2. **Account address**(`qor1...`、`0x...`、または `qorvaloper1...`)を入力します。ページは形式とチェックサムを確認し、入力ミスがあれば報告します。
 3. **Check** を選択します。
-4. **Registered PQC key** を読みます。鍵が登録されているかどうか、**Algorithm**(ML-DSA-87)、**Key type**(hybrid)、**Proof of possession**(チェーンはこれを任意として扱うという注記付き)、**Public key**(2592バイト、省略表示、コピーボタン付き)が表示されます。鍵のないアカウントには「This account has no PQC key registered on this network.」と表示されます。
+4. **Registered PQC key** を読みます。鍵が登録されているかどうか、**Algorithm**(ML-DSA-87)、**Key type**(hybrid)、**Proof of possession**(v3.3.0 より前に登録された鍵では、当時は任意だったため証明が表示されないことがあります。v3.3.0 以降のすべての新規登録には証明が付きます)、**Public key**(2592バイト、省略表示、コピーボタン付き)が表示されます。鍵のないアカウントには「This account has no PQC key registered on this network.」と表示されます。
 5. **EVM authorisation window** を読みます。**State**(**Open** または **Closed**)、**Blocks left**、**Transactions used**(「3 of 20」のような表示)、**Value used**、**Opened / expiry height**、ウィンドウが **Native QOR transfers only** かどうか、許可された宛先が表示されます。ウィンドウを一度も開いていないアカウントには「No EVM authorisation window has been opened for this account.」と表示されます。
 
 ウィンドウはネイティブレーンでアカウントの ML-DSA-87 鍵によって開かれ、ブロック数の上限またはトランザクション数の上限に達すると閉じます。[EVM 認可ウィンドウ](/developer-guide/evm-development#evm-window)を参照してください。

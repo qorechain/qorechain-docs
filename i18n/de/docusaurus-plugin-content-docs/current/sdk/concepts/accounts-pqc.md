@@ -217,8 +217,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -423,18 +423,17 @@ erledigen `ensurePqcRegistered` /
 register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>` ist der lokale Schlüssel aus `gen-key` oder `recover-key`; der Befehl
 funktioniert ab v3.2.3) oder eine QoreChain-Wallet. Der ältere Befehl `tx pqc register-key` ist
-veraltet (Legacy) und kann keinen Besitznachweis mitführen, daher lehnt das Testnet eine
-erstmalige Registrierung über ihn ab. `includePqcPublicKey: true` bettet
+veraltet (Legacy) und kann keinen Besitznachweis mitführen, daher lehnen ihn ab v3.3.0 beide Netzwerke ab. `includePqcPublicKey: true` bettet
 den Schlüssel nur in die Erweiterung ein; es registriert ihn **nicht**, und die
 Chain registriert einen Schlüssel nicht bei der ersten Verwendung. Seit v3.2.3
 verweigert die Chain schwache, degenerierte und wiederverwendete Schlüssel und
-akzeptiert einen Besitznachweis, der im Mainnet optional ist und vom Testnet
-für eine erstmalige Registrierung verlangt wird (`pqc`-Code 231, keine Gebühr erhoben; siehe
+akzeptiert einen Besitznachweis, der bis v3.3.0 optional war und ab v3.3.0
+für jede neue Registrierung in beiden Netzwerken verlangt wird (ein fehlender Nachweis wird abgelehnt, bevor er in einen Block gelangt, es wird also keine Gebühr erhoben; ein ungültiger Nachweis in einem Block ist `pqc`-Code 231 und kostet die Gebühr; siehe
 [Regeln zur Schlüsselintegrität](/architecture/post-quantum-security#key-integrity)). Im SDK
 0.9.0 hängt `ensurePqcRegistered` den Nachweis selbst an, sobald das Netzwerk
 v3.2.3 angewendet hat, und `signProofOfPossession` / `verifyProofOfPossession` werden
 für von Hand gebaute Registrierungen exportiert; die Builder von 0.8.x registrieren ohne Nachweis, was
-das Mainnet zulässt und das Testnet für eine erstmalige Registrierung ablehnt.
+beide Netzwerke vor v3.3.0 akzeptierten und ab v3.3.0 ablehnen.
 
 ### Welche Sign-Bytes-Form? {#sign-bytes-versions}
 

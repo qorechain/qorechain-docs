@@ -66,7 +66,7 @@ Hacer ambas cosas es la opción más segura: la frase te protege si cambias de d
 
 La pantalla de Seguridad muestra el estado en cadena en vivo de tu clave ML-DSA-87: **"Se registra con tu primera transferencia"** → **"Registrada en cadena ✓"**. El algoritmo es **ML-DSA-87** (determinista, híbrido con secp256k1).
 
-Los sitios web no pueden pedirle a QoreX que registre, migre o rote tu clave ML-DSA-87. El registro se hace por sí solo con tu primera transferencia y no requiere nada de ti - desde v3.2.3 la cadena también acepta una *prueba de posesión* junto con el registro (opcional en la mainnet; la testnet rechaza un primer registro sin ella), que QoreX gestiona de forma invisible en las compilaciones actuales de las tiendas. También puedes [rotar la clave](#pqc-rotation) tú mismo, o [reparar](#pqc-repair) un registro que ya no puede firmar. Consulta [Rotación de clave](/developer-guide/post-quantum-signing#key-rotation) para ver el mecanismo subyacente.
+Los sitios web no pueden pedirle a QoreX que registre, migre o rote tu clave ML-DSA-87. El registro se hace por sí solo con tu primera transferencia y no requiere nada de ti - desde v3.2.3 la cadena también acepta una *prueba de posesión* junto con el registro (opcional hasta v3.3.0, obligatoria para todo registro nuevo en ambas redes desde v3.3.0), que QoreX gestiona de forma invisible en las compilaciones actuales de las tiendas. También puedes [rotar la clave](#pqc-rotation) tú mismo, o [reparar](#pqc-repair) un registro que ya no puede firmar. Consulta [Rotación de clave](/developer-guide/post-quantum-signing#key-rotation) para ver el mecanismo subyacente.
 
 ### Reparar una clave que ya no puede firmar {#pqc-repair}
 

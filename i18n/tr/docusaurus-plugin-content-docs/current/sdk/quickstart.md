@@ -126,7 +126,7 @@ anahtar zaten kayıtlıysa işlemi atlar ve hesap *farklı* bir anahtar tutuyors
 sonra** reddedilir). Kayıt, zincirin anahtarı olmayan bir hesaptan kabul ettiği tek
 klasik imzalı işlemdir; bu nedenle hibrit istemci onu kendiliğinden klasik olarak
 gönderir. Ağ v3.2.3'ü uyguladıktan sonra (her iki ağ da uyguladı) yardımcı,
-sahiplik kanıtını da ekler (mainnet'te isteğe bağlıdır; testnet kanıtsız ilk kaydı reddeder). Zincir zayıf, dejenere veya yeniden
+sahiplik kanıtını da ekler (v3.3.0'dan itibaren her iki ağda da her yeni kayıt için zorunludur; öncesinde isteğe bağlıydı). Zincir zayıf, dejenere veya yeniden
 kullanılmış anahtarları reddeder; `derivePqcCanonical`'dan gelen bir anahtar
 sorun çıkarmaz.
 

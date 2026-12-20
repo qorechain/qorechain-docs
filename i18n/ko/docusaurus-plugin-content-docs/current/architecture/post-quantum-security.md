@@ -51,12 +51,12 @@ PQC 작업은 격자 기반 서명, 검증, 키 캡슐화를 QoreChain 런타임
 
 ## 키 등록 {#key-registration}
 
-계정은 `MsgRegisterPQCKey`(레거시, 기본값 Dilithium-5) 또는 `MsgRegisterPQCKeyV2`(알고리즘 인식)를 통해 PQC 키를 명시적으로 등록합니다. 체인이 스스로 키를 등록하는 일은 없으며, CLI 흐름은 `qorechaind tx pqc gen-key <name>` 다음에 `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`이며, 여기서 `<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키입니다. 레거시 `register-key` 명령(`MsgRegisterPQCKey`)은 소유 증명을 담을 수 없으며, 테스트넷은 첫 등록에 이 명령을 거부합니다. 이미 등록된 계정은 아무것도 할 필요가 없습니다([First Transaction](/getting-started/first-transaction#register-pqc-key) 참조). 각 메시지는 다음을 포함합니다:
+계정은 `MsgRegisterPQCKey`(레거시, 기본값 Dilithium-5) 또는 `MsgRegisterPQCKeyV2`(알고리즘 인식)를 통해 PQC 키를 명시적으로 등록합니다. 체인이 스스로 키를 등록하는 일은 없으며, CLI 흐름은 `qorechaind tx pqc gen-key <name>` 다음에 `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`이며, 여기서 `<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키입니다. 레거시 `register-key` 명령(`MsgRegisterPQCKey`)은 소유 증명을 담을 수 없으므로 v3.3.0부터 두 네트워크 모두 이 명령을 거부합니다. 이미 등록된 계정은 아무것도 할 필요가 없습니다([First Transaction](/getting-started/first-transaction#register-pqc-key) 참조). 각 메시지는 다음을 포함합니다:
 
 * **Sender**: 키를 등록하는 계정 주소.
 * **PublicKey**: PQC 공개 키 바이트.
 * **AlgorithmID**: PQC 알고리즘 식별자(v2 전용).
-* **ProofOfPossession**: 새 키에 의한 서명(v2 전용, v3.2.3부터). 테스트넷에서는 첫 등록에 필수이고 메인넷에서는 선택 사항입니다. [소유 증명](#proof-of-possession)을 참조하세요.
+* **ProofOfPossession**: 새 키에 의한 서명(v2 전용, v3.2.3부터). v3.3.0부터 두 네트워크 모두에서 모든 신규 등록에 필수입니다(그때까지는 v3.2.3부터 선택 사항). [소유 증명](#proof-of-possession)을 참조하세요.
 * **KeyType**: `hybrid` 또는 `pqc_only` 중 하나(세 번째 값인 `classical_only`는 스키마에 여전히 존재하지만 v3.2.3부터 거부됩니다):
 
 | 키 유형           | 설명                                                                      |
@@ -85,7 +85,7 @@ v3.2.2는 관련 검사를 추가했습니다. 등록은 포함된 고전적 `ec
 
 ### 소유 증명 {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2`에는 `proof_of_possession` 필드가 있으며, 존재하는 증명은 검증됩니다. **테스트넷은 첫 등록에 이를 요구하며** 증명이 없는 등록은 거부합니다(`ErrInvalidProofOfPossession`, `pqc` 모듈의 코드 231, 수수료 없음). 메인넷에서는 선택 사항이므로, 증명이 없는 등록도 수락됩니다. 증명은 등록되는 키가 다음 데이터에 대해 만든 서명입니다:
+`MsgRegisterPQCKeyV2`에는 `proof_of_possession` 필드가 있으며, v3.3.0부터 <strong>두 네트워크 모두에서 모든 신규 등록이 이를 포함해야 합니다</strong>(테스트넷은 2026년 12월 8일부터, 메인넷은 높이 4,881,500부터). 증명이 없는 등록은 블록에 들어가기 전에 거부되므로 수수료가 부과되지 않습니다. 블록에 도달한 잘못된 증명은 `ErrInvalidProofOfPossession`(`pqc` 모듈의 코드 231)으로 거부되며 수수료가 부과됩니다. v3.2.3부터 v3.3.0까지는 체인이 증명이 있으면 검증했으며 선택 사항이었습니다. 이전에 등록된 키는 기한 없이 계속 작동하며 나중에 `tx pqc prove-key`(`MsgProvePQCKeyPossession`)로 증명할 수 있습니다. 증명은 등록되는 키가 다음 데이터에 대해 만든 서명입니다:
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

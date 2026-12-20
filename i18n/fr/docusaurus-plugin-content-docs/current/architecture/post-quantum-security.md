@@ -51,12 +51,12 @@ Ces mêmes primitives — ML-DSA (FIPS-204), ML-KEM (FIPS-203) et SHAKE-256 (FIP
 
 ## Enregistrement des clés {#key-registration}
 
-Les comptes enregistrent explicitement leurs clés PQC via `MsgRegisterPQCKey` (legacy, par défaut Dilithium-5) ou `MsgRegisterPQCKeyV2` (agnostique à l'algorithme) ; la chaîne n'enregistre jamais une clé de sa propre initiative, et le flux CLI est `qorechaind tx pqc gen-key <name>` suivi de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, où `<name>` est la clé locale issue de `gen-key` ou de `recover-key`. L'ancienne commande `register-key` (`MsgRegisterPQCKey`) ne peut pas transporter de preuve de possession, et le testnet la refuse pour un premier enregistrement. Les comptes déjà enregistrés n'ont rien à faire (voir [Première transaction](/getting-started/first-transaction#register-pqc-key)). Chaque message comprend :
+Les comptes enregistrent explicitement leurs clés PQC via `MsgRegisterPQCKey` (legacy, par défaut Dilithium-5) ou `MsgRegisterPQCKeyV2` (agnostique à l'algorithme) ; la chaîne n'enregistre jamais une clé de sa propre initiative, et le flux CLI est `qorechaind tx pqc gen-key <name>` suivi de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, où `<name>` est la clé locale issue de `gen-key` ou de `recover-key`. L'ancienne commande `register-key` (`MsgRegisterPQCKey`) ne peut pas transporter de preuve de possession ; à partir de la v3.3.0, les deux réseaux la refusent donc. Les comptes déjà enregistrés n'ont rien à faire (voir [Première transaction](/getting-started/first-transaction#register-pqc-key)). Chaque message comprend :
 
 * **Sender** : L'adresse du compte qui enregistre la clé.
 * **PublicKey** : Les octets de la clé publique PQC.
 * **AlgorithmID** : L'identifiant de l'algorithme PQC (v2 uniquement).
-* **ProofOfPossession** : Signature par la nouvelle clé (v2 uniquement, depuis la v3.2.3), requise sur le testnet pour un premier enregistrement et facultative sur le mainnet ; voir [Preuve de possession](#proof-of-possession).
+* **ProofOfPossession** : Signature par la nouvelle clé (v2 uniquement, depuis la v3.2.3), requise pour tout nouvel enregistrement sur les deux réseaux à partir de la v3.3.0 (facultative de la v3.2.3 jusque-là) ; voir [Preuve de possession](#proof-of-possession).
 * **KeyType** : L'une des valeurs `hybrid` ou `pqc_only` (une troisième valeur, `classical_only`, existe encore dans le schéma mais est refusée depuis la v3.2.3) :
 
 | Type de clé      | Description                                                              |
@@ -85,7 +85,7 @@ Les nœuds filtrent aussi ces cas dans le mempool, de sorte qu'une transaction q
 
 ### Preuve de possession {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` possède un champ `proof_of_possession`, et une preuve présente est vérifiée. **Le testnet l'exige pour un premier enregistrement** et refuse un enregistrement sans elle (`ErrInvalidProofOfPossession`, code 231 dans le module `pqc`, aucun frais). Sur le mainnet, elle est facultative : un enregistrement sans elle est accepté. La preuve est une signature, par la clé en cours d'enregistrement, sur
+`MsgRegisterPQCKeyV2` possède un champ `proof_of_possession`, et à partir de la v3.3.0 **tout nouvel enregistrement doit en porter une, sur les deux réseaux** (le testnet depuis le 8 décembre 2026, le mainnet à partir de la hauteur 4,881,500). Un enregistrement sans elle est refusé avant d'entrer dans un bloc, donc aucun frais n'est prélevé ; une preuve invalide qui atteint un bloc est refusée avec `ErrInvalidProofOfPossession` (code 231 dans le module `pqc`) et les frais sont prélevés. De la v3.2.3 à la v3.3.0, la chaîne vérifiait une preuve lorsqu'elle était présente, et elle était facultative. Les clés enregistrées auparavant continuent de fonctionner sans échéance et peuvent être prouvées plus tard avec `tx pqc prove-key` (`MsgProvePQCKeyPossession`). La preuve est une signature, par la clé en cours d'enregistrement, sur
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

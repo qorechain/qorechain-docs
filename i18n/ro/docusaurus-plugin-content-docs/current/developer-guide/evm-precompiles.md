@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus` întoarce patru valori (`registered`, `algorithmId`, `pubkey`, `possessionProven`); decodează-le pe toate patru. Un contract care are încredere într-o cheie înregistrată ca identitate ar trebui să ceară și `possessionProven`: dovada deținerii este opțională la înregistrare pe mainnet (testnet-ul o cere pentru o primă înregistrare din v3.3.0), deci fără ea un cont poate înregistra o cheie publică copiată de la altcineva.
+`pqcKeyStatus` întoarce patru valori (`registered`, `algorithmId`, `pubkey`, `possessionProven`); decodează-le pe toate patru. Un contract care are încredere într-o cheie înregistrată ca identitate ar trebui să ceară și `possessionProven`: cheile înregistrate înainte de v3.3.0 pot fi nedovedite (dovada era atunci opțională; fiecare înregistrare nouă de la v3.3.0 poartă una), deci fără el un cont care s-a înregistrat mai devreme ar putea deține o cheie publică copiată de la altcineva.
 
 **Ordinea argumentelor.** Precompilatul este `pqcVerify(bytes pubkey, bytes signature, bytes message)`. Helper-ul local din SDK `pqcVerify(publicKey, message, signature)` din `@qorechain/sdk` primește mesajul al doilea și semnătura a treia. Nu transmite precompilatului argumentele în ordinea din SDK (sau invers): apelul întoarce `false`. Helper-ul EVM `pqcVerify(client, { pubkey, signature, message })` din `@qorechain/evm` primește câmpuri cu nume și apelează precompilatul în ordinea lui proprie.
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-Începând cu v3.2.4 (mainnet din 23 octombrie 2026, testnet din 19 octombrie 2026), ieșirea lui `pqcKeyStatus` conține o a patra valoare, `bool possessionProven`, după `pubkey`: dacă cheia curentă a contului a fost dovedită printr-o dovadă de posesie verificată (vezi [Semnarea post-cuantică](/developer-guide/post-quantum-signing#proof-of-possession)). Este returnată oriunde precompilatul este activ: pe testnet este live (un apel pentru un cont fără cheie returnează `false, 0, 0x, false`), iar pe mainnet după ce un upgrade activează precompilatul. Interfața de mai sus listează toate cele patru ieșiri. Un contract care trebuie să aibă încredere în cheie trebuie să verifice și a patra valoare: dovada de posesie este opțională la înregistrare, deci `registered` singur nu este suficient.
+Începând cu v3.2.4 (mainnet din 23 octombrie 2026, testnet din 19 octombrie 2026), ieșirea lui `pqcKeyStatus` conține o a patra valoare, `bool possessionProven`, după `pubkey`: dacă cheia curentă a contului a fost dovedită printr-o dovadă de posesie verificată (vezi [Semnarea post-cuantică](/developer-guide/post-quantum-signing#proof-of-possession)). Este returnată oriunde precompilatul este activ: pe testnet este live (un apel pentru un cont fără cheie returnează `false, 0, 0x, false`), iar pe mainnet după ce un upgrade activează precompilatul. Interfața de mai sus listează toate cele patru ieșiri. Un contract care trebuie să aibă încredere în cheie trebuie să verifice și a patra valoare: cheile înregistrate înainte de v3.3.0 pot fi nedovedite, deci `registered` singur nu este suficient.
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution Verificați possessionProven
-Dovada de posesie este opțională la înregistrare, deci `registered` singur nu arată că contul controlează cheia. Un contract care se bazează pe o cheie post-cuantică înregistrată trebuie să ceară și ca `possessionProven` să fie adevărat.
+Cheile înregistrate înainte de v3.3.0 pot fi nedovedite (dovada era atunci opțională), deci `registered` singur nu arată că contul controlează cheia. Un contract care se bazează pe o cheie post-cuantică înregistrată trebuie să ceară și ca `possessionProven` să fie adevărat.
 :::
 
 **Cost de gaz:** 2.500, fix.

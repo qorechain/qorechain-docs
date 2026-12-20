@@ -19,6 +19,12 @@ The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**,
 
 ---
 
+## Status with v3.3.0 {#status-v330}
+
+The QCB bridge is built into v3.3.0, opening on mainnet step by step through governance. It uses QoreChain's own light clients for Ethereum, Base, BNB Chain and Solana, and requires a post-quantum attestation committee. On mainnet it is closed at the upgrade; inbound deposits open first, and outbound transfers and wQOR stay off until after an external audit. On the testnet, checked 20 December 2026, the software is live, three bridge validators are registered for testing, and all four routes are still `pending` with deposits closed. Read [QCB: QoreChain Bridge with Own Light Clients](/developer-guide/qcb-bridge) for how it works. Some counts and steps further down this page come from the earlier design and are being replaced by that page.
+
+---
+
 ## Connection Overview
 
 QoreChain is designed to provide two bridging protocols:

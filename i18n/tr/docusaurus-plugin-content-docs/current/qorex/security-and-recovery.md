@@ -65,7 +65,7 @@ QoreX **saklayıcısızdır (non-custodial)**: anahtarlarınız yalnızca kendi 
 
 **Güvenlik** ekranı, ML-DSA-87 anahtarınızın canlı zincir üstü durumunu gösterir: **"İlk transferinizle kaydolur"** → **"Zincir üstünde kayıtlı ✓"**. Algoritma **ML-DSA-87**'dir (deterministik, secp256k1 ile hibrit).
 
-Web siteleri QoreX'ten ML-DSA-87 anahtarınızı kaydetmesini, taşımasını veya döndürmesini isteyemez. Kayıt, ilk transferinizle kendiliğinden gerçekleşir ve sizden hiçbir şey gerektirmez - v3.2.3'ten beri zincir, kayıtla birlikte bir *sahiplik kanıtı* da kabul eder (ana ağda isteğe bağlıdır; test ağı bu kanıt olmadan yapılan ilk kaydı reddeder); QoreX bunu güncel mağaza sürümlerinde görünmez şekilde halleder. Ayrıca [anahtarı döndürebilir](#pqc-rotation) veya artık imzalayamayan bir kaydı [onarabilirsiniz](#pqc-repair). Alttaki mekanizma için bkz. [Anahtar rotasyonu](/developer-guide/post-quantum-signing#key-rotation).
+Web siteleri QoreX'ten ML-DSA-87 anahtarınızı kaydetmesini, taşımasını veya döndürmesini isteyemez. Kayıt, ilk transferinizle kendiliğinden gerçekleşir ve sizden hiçbir şey gerektirmez - v3.2.3'ten beri zincir, kayıtla birlikte bir *sahiplik kanıtı* da kabul eder (v3.3.0'a kadar isteğe bağlıydı, v3.3.0'dan itibaren her iki ağda da her yeni kayıt için zorunludur); QoreX bunu güncel mağaza sürümlerinde görünmez şekilde halleder. Ayrıca [anahtarı döndürebilir](#pqc-rotation) veya artık imzalayamayan bir kaydı [onarabilirsiniz](#pqc-repair). Alttaki mekanizma için bkz. [Anahtar rotasyonu](/developer-guide/post-quantum-signing#key-rotation).
 
 ### Artık imzalayamayan bir anahtarı onarma {#pqc-repair}
 

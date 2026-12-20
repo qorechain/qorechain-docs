@@ -78,7 +78,7 @@ Bunu nasıl yaparsınız:
 `ensurePqcRegistered` işlevini yeniden çağırmak güvenlidir. Önce hesabınızı okur. Anahtarınız zaten bağlıysa hiçbir şey göndermez. **Farklı** bir anahtar bağlıysa `PqcKeyMismatchError` ile durur ve hiçbir şey göndermez. İkinci bir kaydı elle gönderirseniz zincir onu reddeder ve **yine de ücreti alır**; bu yüzden kontrolü yardımcı işleve bırakın.
 
 :::note Zincir bugün neyi şart koşuyor
-Zincir, bir sahiplik kanıtı varsa her zaman onu kontrol eder ve doğrulanmazsa kaydı reddeder. SDK ve QoreX kendiliğinden bir kanıt ekler. Mainnet'te kanıtsız bir kayıt hâlâ kabul edilir. Testnet'te, v3.2.8 sürümünden itibaren, yeni bir hesabın ilk işlemi bu kayıt olmalıdır. Ayrıntılar: [Post-kuantum imzalama](/developer-guide/post-quantum-signing#proof-of-possession).
+v3.3.0'dan itibaren (ana ağda 4.881.500 yüksekliğinden itibaren, test ağında 8 Aralık 2026'dan beri) her yeni kayıt, her iki ağda da bir sahiplik kanıtı taşımak zorundadır. Kanıtsız bir kayıt bloğa girmeden reddedilir, bu yüzden ücret alınmaz. SDK ve QoreX kendiliğinden bir kanıt ekler. v3.2.8 sürümünden itibaren yeni bir hesabın ilk işlemi bu kayıt olmalıdır. Ayrıntılar: [Post-kuantum imzalama](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. Bağlamadan sonra her şey hibrittir {#hybrid}

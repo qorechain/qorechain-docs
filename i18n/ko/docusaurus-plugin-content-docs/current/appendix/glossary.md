@@ -55,7 +55,7 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **PRISM** — Policy-driven Reinforcement-learning for Intelligent State Machines. QoreChain 컨센서스 엔진(`x/rlconsensus` 모듈을 통해)에 내장된 강화학습 최적화 계층. PRISM은 네트워크 지표를 관측하며, 서킷 브레이커 안전 제어 하에 결정론적 컨센서스 파라미터 조정을 제안하도록 설계되었습니다. 현재는 관찰 모드로 실행됩니다. [PRISM 컨센서스 엔진](/architecture/prism-consensus-engine)을 참조하세요.
 
-**Proof of possession (PoP)(소유 증명)** — 포스트 양자 키가 자신의 등록 정보에 대해 만드는 서명으로, 등록자가 개인키를 보유하고 있음을 증명합니다. v3.2.3부터 계정 키 등록 시 사용할 수 있습니다(`tx pqc register-key-v2 ... --pqc-key <name>`). 메인넷에서는 선택 사항이고, 테스트넷에서는 첫 등록에 필수입니다. v3.2.4부터(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터) 브리지 검증자 키에 필수입니다.
+**Proof of possession (PoP)(소유 증명)** — 포스트 양자 키가 자신의 등록 정보에 대해 만드는 서명으로, 등록자가 개인키를 보유하고 있음을 증명합니다. v3.2.3부터 계정 키 등록 시 사용할 수 있습니다(`tx pqc register-key-v2 ... --pqc-key <name>`). v3.3.0 이전에는 선택 사항이었고, v3.3.0부터(메인넷은 높이 4,881,500) 두 네트워크 모두에서 모든 신규 등록에 필수입니다. v3.2.4부터(테스트넷은 2026년 10월 19일부터, 메인넷은 2026년 10월 23일부터) 브리지 검증자 키에 필수입니다.
 
 **Protocol feature(프로토콜 기능)** — 릴리스의 업그레이드 핸들러가 모든 노드에서 특정 블록 높이에 켜는 동작 스위치(예: `pqc-sign-bytes-v2`, `evm-pqc-authorisation-window`)로, 그 높이 이전의 히스토리는 변경 없이 그대로 재생됩니다.
 

@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` atașează o **dovadă de posesie** (proof of possession): cheia semnează `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`, iar chain-ul o verifică, astfel încât nimeni nu poate înregistra o cheie publică a cărei jumătăți private nu o deține. Este opțională pe mainnet și recomandată. Testnet-ul o cere pentru o primă înregistrare și refuză una fără ea (`pqc` code 231, fără comision). Conturile deja înregistrate nu fac nimic. Începând cu v3.2.4 (mainnet din 23 octombrie 2026, testnet din 19 octombrie 2026), înregistrarea contului raportează și dacă o dovadă a fost verificată (`possession_proven`, în `GET /qorechain/pqc/v1/account/{address}`).
+`--pqc-key mypqc` atașează o **dovadă de posesie** (proof of possession): cheia semnează `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`, iar chain-ul o verifică, astfel încât nimeni nu poate înregistra o cheie publică a cărei jumătăți private nu o deține. De la v3.3.0 este obligatorie pe ambele rețele (mainnet de la înălțimea 4.881.500): o înregistrare fără ea este refuzată înainte de a intra într-un bloc, deci nu se percepe comision; o dovadă invalidă într-un bloc este `pqc` codul 231 și comisionul se percepe. Conturile deja înregistrate nu fac nimic. Începând cu v3.2.4 (mainnet din 23 octombrie 2026, testnet din 19 octombrie 2026), înregistrarea contului raportează și dacă o dovadă a fost verificată (`possession_proven`, în `GET /qorechain/pqc/v1/account/{address}`).
 
 :::note Ce a schimbat v3.2.3 la înregistrarea cheilor
 * Un cont **fără** cheie înregistrată poate trimite doar înregistrarea însăși: orice altă tranzacție care poartă o extensie de semnătură hibridă este refuzată. Înregistrează mai întâi cheia, apoi semnează tot restul cu `tx pqc cosign`.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | Cheie publică ML-DSA-87 de 2592 de bytes, codificată hex   |
 | `hybrid`       | Tipul cheii (hybrid = atât clasic, cât și PQC)             |
 
-(`qorechaind tx pqc register-key` este comanda legacy. Nu poate purta o dovadă de posesie, așa că testnet-ul o refuză pentru o primă înregistrare.)
+(`qorechaind tx pqc register-key` este comanda legacy. Nu poate purta o dovadă de posesie, așa că ambele rețele o refuză de la v3.3.0.)
 
 :::caution Setează `--gas` explicit
 Cheia publică ML-DSA-87 are 2.592 de bytes, iar scrierea ei on-chain poate depăși limita implicită de gas de 200.000 (înregistrările pe mainnet au folosit între 220.000 și 350.000 de gas). Fără `--gas 600000` (sau mai mult), tranzacția poate eșua cu o eroare opacă `out of gas`. Comisionul trebuie să fie cel puțin limita de gas înmulțită cu 0,1 uqor, deci `--gas 600000` necesită `--fees 60000uqor` sau mai mult.

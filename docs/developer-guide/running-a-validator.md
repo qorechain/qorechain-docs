@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` attaches a **proof of possession**: the key signs `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` and the chain verifies it, so nobody can register a public key whose private half they do not hold. It is optional on mainnet and recommended. The testnet requires it for a first registration and refuses one without it (`pqc` code 231, no fee). Accounts that are already registered do nothing. From v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026) the account record also reports whether a proof was verified (`possession_proven`, in `GET /qorechain/pqc/v1/account/{address}`).
+`--pqc-key mypqc` attaches a **proof of possession**: the key signs `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` and the chain verifies it, so nobody can register a public key whose private half they do not hold. From v3.3.0 it is required on both networks (mainnet from height 4,881,500): a registration without it is refused before it enters a block, so no fee is charged; an invalid proof in a block is `pqc` code 231 and the fee is charged. Accounts that are already registered do nothing. From v3.2.4 (mainnet since 23 October 2026, testnet since 19 October 2026) the account record also reports whether a proof was verified (`possession_proven`, in `GET /qorechain/pqc/v1/account/{address}`).
 
 :::note What v3.2.3 changed for key registration
 * An account with **no** registered key can send only the registration itself: any other transaction carrying a hybrid signature extension is refused. Register first, then sign everything else with `tx pqc cosign`.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | 2592-byte ML-DSA-87 public key in hex encoding    |
 | `hybrid`       | Key type (hybrid = both classical + PQC)          |
 
-(`qorechaind tx pqc register-key` is the legacy command. It cannot carry a proof of possession, so the testnet refuses it for a first registration.)
+(`qorechaind tx pqc register-key` is the legacy command. It cannot carry a proof of possession, so both networks refuse it from v3.3.0.)
 
 :::caution Set `--gas` explicitly
 The ML-DSA-87 public key is 2,592 bytes, and writing it on-chain can exceed the default 200,000 gas limit (registrations on mainnet have used 220,000 to 350,000 gas). Without `--gas 600000` (or higher), the transaction can fail with an opaque `out of gas` error. The fee must be at least the gas limit times 0.1 uqor, so `--gas 600000` needs `--fees 60000uqor` or more.

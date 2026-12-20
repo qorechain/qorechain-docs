@@ -66,7 +66,7 @@ Doing both is the safest option - the phrase covers you if you switch devices or
 
 The **Security** screen shows the live on-chain state of your ML-DSA-87 key: **"Registers with your first transfer"** → **"Registered on-chain ✓"**. The algorithm is **ML-DSA-87** (deterministic, hybrid with secp256k1).
 
-Websites cannot ask QoreX to register, migrate or rotate your ML-DSA-87 key. Registration happens by itself with your first transfer and needs nothing from you - since v3.2.3 the chain also accepts a *proof of possession* with the registration (optional on mainnet; the testnet refuses a first registration without it), which QoreX handles invisibly in current store builds. You can also [rotate the key](#pqc-rotation) yourself, or [repair](#pqc-repair) a record that can no longer sign. See [Key rotation](/developer-guide/post-quantum-signing#key-rotation) for the underlying mechanism.
+Websites cannot ask QoreX to register, migrate or rotate your ML-DSA-87 key. Registration happens by itself with your first transfer and needs nothing from you - since v3.2.3 the chain also accepts a *proof of possession* with the registration (optional until v3.3.0, required for every new registration on both networks from v3.3.0), which QoreX handles invisibly in current store builds. You can also [rotate the key](#pqc-rotation) yourself, or [repair](#pqc-repair) a record that can no longer sign. See [Key rotation](/developer-guide/post-quantum-signing#key-rotation) for the underlying mechanism.
 
 ### Repair a key that can no longer sign {#pqc-repair}
 

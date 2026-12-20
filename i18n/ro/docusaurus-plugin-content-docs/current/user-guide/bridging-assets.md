@@ -19,6 +19,12 @@ Comenzile de mai jos folosesc testnet-ul **`qorechain-diana`** (EVM chain ID **9
 
 ---
 
+## Starea cu v3.3.0 {#status-v330}
+
+Puntea QCB este încorporată în v3.3.0 și se deschide pe mainnet pas cu pas prin guvernanță. Folosește propriii clienți light ai QoreChain pentru Ethereum, Base, BNB Chain și Solana și cere un comitet de atestare post-cuantică. Pe mainnet este închisă la upgrade; depunerile de intrare se deschid primele, iar transferurile de ieșire și wQOR rămân dezactivate până după un audit extern. Pe testnet, verificat la 20 decembrie 2026, software-ul este live, trei validatori de punte sunt înregistrați pentru testare, iar toate cele patru rute sunt încă `pending`, cu depunerile închise. Citiți [QCB: QoreChain Bridge cu clienți light proprii](/developer-guide/qcb-bridge) pentru cum funcționează. Unele numere și pași de mai jos pe această pagină provin din designul anterior și sunt înlocuite de acea pagină.
+
+---
+
 ## Prezentare generală a conexiunilor
 
 QoreChain este proiectat să ofere două protocoale de punte:

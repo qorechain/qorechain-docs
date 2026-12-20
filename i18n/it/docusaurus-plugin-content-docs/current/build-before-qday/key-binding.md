@@ -78,7 +78,7 @@ Come si fa:
 `ensurePqcRegistered` si può richiamare senza rischi. Legge prima il tuo account. Se la tua chiave è già legata, non invia nulla. Se è legata una chiave **diversa**, si ferma con `PqcKeyMismatchError` e non invia nulla. Se invii a mano una seconda registrazione, la catena la rifiuta e **prende comunque la commissione**, quindi lascia fare il controllo all'helper.
 
 :::note Cosa richiede oggi la catena
-La catena controlla una prova di possesso ogni volta che ce n'è una, e rifiuta la registrazione se non risulta valida. L'SDK e QoreX ne allegano una da soli. Sulla mainnet una registrazione senza prova viene ancora accettata. Sulla testnet, dalla release v3.2.8, la prima transazione di un nuovo account deve essere questa registrazione. Dettagli: [Firma post-quantistica](/developer-guide/post-quantum-signing#proof-of-possession).
+Dalla v3.3.0 (mainnet dall'altezza 4.881.500, testnet dall'8 dicembre 2026) ogni nuova registrazione deve portare una prova di possesso, su entrambe le reti. Una registrazione senza di essa viene rifiutata prima di entrare in un blocco, quindi non viene addebitata alcuna commissione. L'SDK e QoreX ne allegano una da soli. Dalla release v3.2.8 la prima transazione di un nuovo account deve essere questa registrazione. Dettagli: [Firma post-quantistica](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. Dopo il legame, tutto è ibrido {#hybrid}

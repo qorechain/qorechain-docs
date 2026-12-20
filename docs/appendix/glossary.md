@@ -55,7 +55,7 @@ Alphabetical reference of terms, abbreviations, and acronyms used throughout the
 
 **PRISM** — Policy-driven Reinforcement-learning for Intelligent State Machines. The reinforcement-learning optimization layer embedded in the QoreChain Consensus Engine (via the `x/rlconsensus` module). PRISM observes network metrics and is designed to propose deterministic consensus-parameter adjustments under circuit-breaker safety controls; today it runs in observation mode. See [PRISM Consensus Engine](/architecture/prism-consensus-engine).
 
-**Proof of possession (PoP)** — A signature a post-quantum key makes over its own registration details, proving that the registrant holds the private key. Available on account key registration since v3.2.3 (`tx pqc register-key-v2 ... --pqc-key <name>`): optional on mainnet, required by the testnet for a first registration; required for bridge validator keys from v3.2.4 (on the testnet since 19 October 2026 and on mainnet since 23 October 2026).
+**Proof of possession (PoP)** — A signature a post-quantum key makes over its own registration details, proving that the registrant holds the private key. Available on account key registration since v3.2.3 (`tx pqc register-key-v2 ... --pqc-key <name>`): optional until v3.3.0, and required for every new registration on both networks from v3.3.0 (mainnet height 4,881,500); required for bridge validator keys from v3.2.4 (on the testnet since 19 October 2026 and on mainnet since 23 October 2026).
 
 **Protocol feature** — A behaviour switch that a release's upgrade handler turns on at one block height on every node (for example `pqc-sign-bytes-v2`, `evm-pqc-authorisation-window`), so history replays unchanged below that height.
 

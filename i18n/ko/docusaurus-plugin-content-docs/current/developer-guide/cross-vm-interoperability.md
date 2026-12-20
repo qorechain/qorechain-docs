@@ -57,7 +57,7 @@ CrossVM 브리지 프리컴파일은 `qorechain-vladi`에서 <strong>활성화�
 
 ### Solidity 예시
 
-노드는 프리컴파일의 입력을 4바이트 셀렉터와 그 뒤에 오는 `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)`의 ABI 인코딩된 인자(셀렉터 `0x3c11078c`)로 디코딩합니다. `targetVM`은 QoreChain Native 컨트랙트의 경우 `1`, SVM 프로그램의 경우 `2`입니다(테스트넷, [EVM에서 SVM으로](#evm-to-svm) 참조). `0`은 EVM이며, 브리지는 이를 대상으로 거부합니다. QoreChain Native 대상의 경우 `targetContract`는 컨트랙트의 bech32 주소 문자열이고, `payload`는 컨트랙트의 execute 메시지를 UTF-8 JSON 바이트로 나타낸 것입니다. v3.2.5부터 프리컴파일은 대상의 응답을 `abi.encode(bytes)`로 반환하므로 `abi.decode(ret, (bytes))`로 디코딩하세요.
+노드는 프리컴파일의 입력을 4바이트 셀렉터와 그 뒤에 오는 `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)`의 ABI 인코딩된 인자(셀렉터 `0x3c11078c`)로 디코딩합니다. 같은 트랜잭션 동안 대상이 자신을 다시 호출할 수 있기를 원하는 컨트랙트는 대신 `executeCrossVMCallWithCallback(uint8,string,bytes)`(셀렉터 `0xe152b7a0`, 인자와 결과는 동일)를 사용합니다. 기존 셀렉터에서 `targetVM`에 비트 `0x80`을 설정하는 것(`0x81`, `0x82`)은 거부됩니다. [콜백이 있는 크로스 VM 호출](/developer-guide/cross-vm-callback)을 참조하세요. `targetVM`은 QoreChain Native 컨트랙트의 경우 `1`, SVM 프로그램의 경우 `2`입니다(테스트넷, [EVM에서 SVM으로](#evm-to-svm) 참조). `0`은 EVM이며, 브리지는 이를 대상으로 거부합니다. QoreChain Native 대상의 경우 `targetContract`는 컨트랙트의 bech32 주소 문자열이고, `payload`는 컨트랙트의 execute 메시지를 UTF-8 JSON 바이트로 나타낸 것입니다. v3.2.5부터 프리컴파일은 대상의 응답을 `abi.encode(bytes)`로 반환하므로 `abi.decode(ret, (bytes))`로 디코딩하세요.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ qorechaind tx crossvm call svm <program-id> \
 
 ---
 
-## 메시지 라이프사이클
+## 메시지 라이프사이클 {#message-lifecycle}
 
 큐에 들어간 모든 크로스 VM 메시지는 정의된 상태 집합을 거쳐 전환됩니다:
 

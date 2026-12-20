@@ -9,6 +9,17 @@ sidebar_position: 2
 
 Această pagină listează ce adaugă fiecare versiune QORel. Este destinată operatorilor care decid dacă trec de la Hermes sau de la o versiune QORel anterioară și afirmă doar ce face o versiune, ca un comportament verificabil. QORel se bazează pe Hermes 1.13.3 (Informal Systems, Apache-2.0); fiecare modificare de mai jos este peste acea bază. Tot ce nu este listat se comportă ca în Hermes.
 
+## Lanțul v3.3.0 și IBC {#chain-v330}
+
+Această secțiune este despre lanț, nu despre o nouă versiune QORel. Descrie ce schimbă QoreChain v3.3.0 pentru un relayer. QORel semnează tranzacțiile QoreChain cu semnătura hibridă (ML-DSA-87 și secp256k1), pe care v3.3.0 o cere la fiecare tranzacție, inclusiv la cele de relay.
+
+- **Atestarea header-elor.** v3.3.0 are un mecanism care poate cere ca header-ele partenerilor să fie cosemnate de un comitet de atestatori post-cuantici înainte ca un client light să le accepte. Nu face nimic până când guvernanța stabilește un comitet. Niciun comitet nu este stabilit și niciunul nu este activ pe vreuna dintre rețele. La 20 decembrie 2026 (22:40 UTC) `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` a răspuns `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`: prag 2 și o listă goală de atestatori. Relayerele trimit actualizările ca în prezent.
+- **Nimic de configurat pentru sign bytes.** QORel alege singur versiunea sign-bytes din funcția de protocol a lanțului (`pqc-sign-bytes-v2`) și revine la înregistrarea upgrade-ului pe lanțurile mai vechi. Ambele rețele QoreChain raportează funcția ca activată, deci operatorii nu setează nimic.
+- **Printr-un upgrade al lanțului.** La upgrade-ul v3.3.0 de pe testnet (oprire la înălțimea 11.529.500, 8 decembrie 2026) QORel a continuat să ruleze fără repornire. S-a reconectat la nod în 4 secunde după repornirea nodului, iar ultima sa tranzacție dinaintea opririi și prima de după aceasta au reușit amândouă.
+- **Testat cu zece rețele partenere pe testnet.** La 20 decembrie 2026 testnet-ul avea 10 canale de transfer deschise (`channel-0` până la `channel-9`, citite din `GET /ibc/core/channel/v1/channels`), testate cu rețelele de test Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora și ixo.
+- **Mainnet.** IBC prin QORel este încorporat în v3.3.0 și se deschide pe mainnet pas cu pas prin guvernanță. Niciun canal mainnet nu este deschis la upgrade.
+- **Neschimbat.** QORel transmite în continuare doar IBC v1; vezi [Nu este în această versiune](#not-in-this-release).
+
 ## 0.1.0 {#v0-1-0}
 
 Prima versiune. Doar testnet. [Pagina de release](https://github.com/qorechain/QORel/releases) conține fișierele.

@@ -79,7 +79,7 @@ La registrazione è firmata in modo classico ed è esente dal requisito ibrido, 
 account può inizializzare la sua prima chiave; dalla v3.2.3 tale esenzione copre solo un
 account senza chiave (un account che ne detiene già una deve firmare in modo ibrido una registrazione
 o una migrazione, e la chain rifiuta chiavi deboli, degeneri o riutilizzate). Una volta che la rete
-ha applicato la v3.2.3, l'helper firma con la nuova chiave la **prova di possesso** (facoltativa sulla mainnet; la testnet rifiuta una prima registrazione che ne sia priva)
+ha applicato la v3.2.3, l'helper firma con la nuova chiave la **prova di possesso** (obbligatoria per ogni nuova registrazione su entrambe le reti dalla v3.3.0; prima opzionale)
 e la allega (legge il chain id da `chainId` o dal nodo, e
 lascia il campo fuori su una rete che non ha applicato la v3.2.3, perché un nodo più vecchio
 lo rifiuta). Firma tramite un firmatario CosmJS, cioè un account con coin type 118

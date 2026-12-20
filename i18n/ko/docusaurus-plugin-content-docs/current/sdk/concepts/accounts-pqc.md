@@ -210,8 +210,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -414,18 +414,16 @@ const result = await signAndBroadcastHybrid({
 `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>`은 `gen-key` 또는 `recover-key`로 만든 로컬 키이며, 이 명령은 v3.2.3부터
 동작합니다), 또는 QoreChain 지갑이 이를 수행합니다. 기존 `tx pqc register-key`
-명령은 레거시이고 소유 증명을 담을 수 없으므로, 테스트넷은 이 명령을 통한 첫
-등록을 거부합니다.
+명령은 레거시이고 소유 증명을 담을 수 없으므로, v3.3.0부터 두 네트워크 모두 이를 거부합니다.
 `includePqcPublicKey: true`는 확장에 키를 포함시킬 뿐이며 키를 등록하지
 **않습니다**. 체인은 첫 사용 시 키를 자동으로 등록하지 않습니다. v3.2.3부터
 체인은 약하거나 퇴화한 키, 재사용된 키를 거부하며 소유 증명을
-받아들입니다. 소유 증명은 메인넷에서는 선택 사항이고, 테스트넷에서는 첫 등록에
-필수입니다(`pqc` 코드 231, 수수료는 부과되지 않음.
+받아들입니다. 소유 증명은 v3.3.0 이전에는 선택 사항이었고, v3.3.0부터 두 네트워크 모두에서
+모든 신규 등록에 필수입니다(증명이 없으면 블록에 들어가기 전에 거부되어 수수료가 부과되지 않으며, 블록에 든 잘못된 증명은 `pqc` 코드 231이고 수수료가 부과됩니다.
 [키 무결성 규칙](/architecture/post-quantum-security#key-integrity) 참고). SDK 0.9.0에서 `ensurePqcRegistered`는 네트워크가 v3.2.3을 적용한 뒤에는
 증명을 자동으로 첨부하며, 직접 구성하는 등록을 위해
 `signProofOfPossession` / `verifyProofOfPossession`이 내보내집니다. 0.8.x
-빌더는 증명 없이 등록하며, 메인넷은 이를 허용하지만 테스트넷은 첫 등록에서
-거부합니다.
+빌더는 증명 없이 등록하며, 두 네트워크 모두 v3.3.0 이전에는 이를 허용했고 v3.3.0부터 거부합니다.
 
 ### 어떤 서명 바이트 형식인가? {#sign-bytes-versions}
 

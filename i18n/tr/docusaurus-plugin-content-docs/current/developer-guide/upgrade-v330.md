@@ -4,7 +4,7 @@ title: "Ana ağ v3.3.0 yükseltmesi"
 
 # Ana ağ v3.3.0 yükseltmesi
 
-Ana ağ `qorechain-vladi`, v3.3.0'ı [DATE] tarihinden beri çalıştırıyor; yükseltme [PROPOSAL] numaralı yönetişim önerisiyle [HEIGHT] yüksekliğinde uygulandı. Test ağı `qorechain-diana` bunu 8 Aralık 2026'dan beri çalıştırıyor. Bu sayfa kullanıcıların, geliştiricilerin, borsaların ve düğüm operatörlerinin nelerin değişmesi gerektiğini listeler.
+Ana ağ `qorechain-vladi`, v3.3.0'ı [DATE] tarihinden beri çalıştırıyor; yükseltme 22 numaralı yönetişim önerisiyle 4,881,500 yüksekliğinde uygulandı. Test ağı `qorechain-diana` bunu 8 Aralık 2026'dan beri çalıştırıyor. Bu sayfa kullanıcıların, geliştiricilerin, borsaların ve düğüm operatörlerinin nelerin değişmesi gerektiğini listeler.
 
 ## Ağ başına nelerin canlı olduğu {#status}
 
@@ -35,7 +35,7 @@ Hibrit imza olmadan gönderen anahtarsız bir hesap `pqc` kodu 8 alır. Bunu yap
 
 **Anahtar döndürmek izinleri iptal eder.** v3.3.0'dan itibaren kuantum sonrası anahtarınızı döndürmek, hesabın verdiği her authz yetkisini ve ücret iznini ve her bağlı anahtarı da iptal eder.
 
-**MetaMask'a bağlı hesaplar.** Çıplak bir özet reddedilir (kod 11): istemci okunabilir biçimi imzalamalıdır. Bağlı hesaplar bugün ana ağda kapalıdır. Test ağında [SDK VERSIONS] veya üstünü kullanın.
+**MetaMask'a bağlı hesaplar.** Çıplak bir özet reddedilir (kod 11): istemci okunabilir biçimi imzalamalıdır. Bağlı hesaplar bugün ana ağda kapalıdır. Test ağında SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 veya üstünü kullanın.
 
 ## EVM geliştiricileri için {#evm}
 

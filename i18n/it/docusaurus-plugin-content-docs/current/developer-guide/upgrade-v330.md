@@ -4,7 +4,7 @@ title: "Upgrade della mainnet alla v3.3.0"
 
 # Upgrade della mainnet alla v3.3.0
 
-La mainnet `qorechain-vladi` esegue la v3.3.0 dal [DATE], applicata all'altezza [HEIGHT] dalla proposta di governance [PROPOSAL]. La testnet `qorechain-diana` la esegue dall'8 dicembre 2026. Questa pagina elenca che cosa devono cambiare utenti, sviluppatori, exchange e operatori di nodi.
+La mainnet `qorechain-vladi` esegue la v3.3.0 dal [DATE], applicata all'altezza 4,881,500 dalla proposta di governance 22. La testnet `qorechain-diana` la esegue dall'8 dicembre 2026. Questa pagina elenca che cosa devono cambiare utenti, sviluppatori, exchange e operatori di nodi.
 
 ## Che cosa è attivo, per rete {#status}
 
@@ -35,7 +35,7 @@ Un account senza chiave che invia senza la firma ibrida riceve il codice `pqc` 8
 
 **La rotazione di una chiave revoca i permessi.** Dalla v3.3.0, ruotare la tua chiave post-quantistica revoca anche ogni grant authz e ogni fee allowance che l'account ha concesso, e ogni chiave collegata.
 
-**Account collegati a MetaMask.** Un digest nudo viene rifiutato (codice 11): il client deve firmare la forma leggibile. Gli account collegati oggi sono disattivati sulla mainnet. Sulla testnet usa [SDK VERSIONS] o successive.
+**Account collegati a MetaMask.** Un digest nudo viene rifiutato (codice 11): il client deve firmare la forma leggibile. Gli account collegati oggi sono disattivati sulla mainnet. Sulla testnet usa SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 o successive.
 
 ## Per gli sviluppatori EVM {#evm}
 

@@ -4,7 +4,7 @@ title: "Mise à niveau du mainnet vers la v3.3.0"
 
 # Mise à niveau du mainnet vers la v3.3.0
 
-Le mainnet `qorechain-vladi` exécute la v3.3.0 depuis [DATE], appliquée à la hauteur [HEIGHT] par la proposition de gouvernance [PROPOSAL]. Le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026. Cette page liste ce que les utilisateurs, les développeurs, les exchanges et les opérateurs de nœuds doivent changer.
+Le mainnet `qorechain-vladi` exécute la v3.3.0 depuis [DATE], appliquée à la hauteur 4,881,500 par la proposition de gouvernance 22. Le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026. Cette page liste ce que les utilisateurs, les développeurs, les exchanges et les opérateurs de nœuds doivent changer.
 
 ## Ce qui est actif, par réseau {#status}
 
@@ -35,7 +35,7 @@ Un compte sans clé qui envoie sans la signature hybride reçoit `pqc` code 8. U
 
 **La rotation d'une clé révoque des permissions.** À partir de la v3.3.0, la rotation de votre clé post-quantique révoque aussi chaque autorisation authz et chaque allocation de frais accordées par le compte, ainsi que chaque clé liée.
 
-**Comptes liés à MetaMask.** Un condensat brut est refusé (code 11) : le client doit signer la forme lisible. Les comptes liés sont désactivés aujourd'hui sur le mainnet. Sur le testnet, utilisez [SDK VERSIONS] ou ultérieur.
+**Comptes liés à MetaMask.** Un condensat brut est refusé (code 11) : le client doit signer la forme lisible. Les comptes liés sont désactivés aujourd'hui sur le mainnet. Sur le testnet, utilisez SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 ou ultérieur.
 
 ## Pour les développeurs EVM {#evm}
 

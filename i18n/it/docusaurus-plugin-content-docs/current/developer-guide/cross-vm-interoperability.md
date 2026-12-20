@@ -57,7 +57,7 @@ Il precompilato CrossVM bridge **non è attivo** su `qorechain-vladi`: lì una c
 
 ### Esempio Solidity
 
-Il nodo decodifica l'input della precompile come un selettore di 4 byte seguito dagli argomenti codificati ABI di `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selettore `0x3c11078c`). `targetVM` è `1` per un contratto QoreChain Native e `2` per un programma SVM (testnet, vedi [Da EVM a SVM](#evm-to-svm)); `0` è la EVM, che il bridge rifiuta come destinazione. Per una destinazione QoreChain Native, `targetContract` è l'indirizzo bech32 del contratto come stringa, e `payload` è il messaggio execute del contratto come byte JSON UTF-8. Dalla v3.2.5 la precompile restituisce la risposta della destinazione come `abi.encode(bytes)`; decodificala con `abi.decode(ret, (bytes))`.
+Il nodo decodifica l'input della precompile come un selettore di 4 byte seguito dagli argomenti codificati ABI di `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selettore `0x3c11078c`). Un contratto che vuole che la destinazione possa richiamarlo durante la stessa transazione usa invece `executeCrossVMCallWithCallback(uint8,string,bytes)` (selettore `0xe152b7a0`, stessi argomenti e stesso risultato); impostare il bit `0x80` su `targetVM` con il vecchio selettore (`0x81`, `0x82`) viene rifiutato. Vedi [Chiamate cross-VM con callback](/developer-guide/cross-vm-callback). `targetVM` è `1` per un contratto QoreChain Native e `2` per un programma SVM (testnet, vedi [Da EVM a SVM](#evm-to-svm)); `0` è la EVM, che il bridge rifiuta come destinazione. Per una destinazione QoreChain Native, `targetContract` è l'indirizzo bech32 del contratto come stringa, e `payload` è il messaggio execute del contratto come byte JSON UTF-8. Dalla v3.2.5 la precompile restituisce la risposta della destinazione come `abi.encode(bytes)`; decodificala con `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Un payload che non rispetta questo formato, per esempio con una lunghezza dei da
 
 ---
 
-## Ciclo di vita del messaggio
+## Ciclo di vita del messaggio {#message-lifecycle}
 
 Ogni messaggio cross-VM in coda attraversa un insieme definito di stati:
 

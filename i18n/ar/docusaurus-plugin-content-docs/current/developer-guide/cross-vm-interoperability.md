@@ -57,7 +57,7 @@ sidebar_position: 5
 
 ### مثال Solidity
 
-تفكّ العقدة ترميز مُدخل الـ precompile على أنه محدِّد (selector) من 4 بايتات يليه الوسائط المُرمَّزة بـ ABI للدالة `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (المحدِّد `0x3c11078c`). تكون قيمة `targetVM` هي `1` لعقد QoreChain Native و`2` لبرنامج SVM (على شبكة الاختبار، انظر [EVM إلى SVM](#evm-to-svm))؛ أما `0` فهو EVM، الذي يرفضه الجسر هدفًا. ولهدف QoreChain Native، يكون `targetContract` عنوان bech32 للعقد كسلسلة نصية، و`payload` رسالة execute الخاصة بالعقد كبايتات JSON بترميز UTF-8. ومنذ v3.2.5 يعيد الـ precompile ردّ الهدف بصيغة `abi.encode(bytes)`؛ فكّ ترميزه باستخدام `abi.decode(ret, (bytes))`.
+تفكّ العقدة ترميز مُدخل الـ precompile على أنه محدِّد (selector) من 4 بايتات يليه الوسائط المُرمَّزة بـ ABI للدالة `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (المحدِّد `0x3c11078c`). وللعقد الذي يريد أن يتمكن الهدف من استدعائه راجعًا خلال المعاملة نفسها، يستخدم بدلًا من ذلك `executeCrossVMCallWithCallback(uint8,string,bytes)` (المحدِّد `0xe152b7a0`، بالوسائط والنتيجة نفسيهما)؛ ويُرفض ضبط البت `0x80` في `targetVM` مع المحدِّد القديم (`0x81` و`0x82`). انظر [استدعاءات Cross-VM مع استدعاء راجع](/developer-guide/cross-vm-callback). تكون قيمة `targetVM` هي `1` لعقد QoreChain Native و`2` لبرنامج SVM (على شبكة الاختبار، انظر [EVM إلى SVM](#evm-to-svm))؛ أما `0` فهو EVM، الذي يرفضه الجسر هدفًا. ولهدف QoreChain Native، يكون `targetContract` عنوان bech32 للعقد كسلسلة نصية، و`payload` رسالة execute الخاصة بالعقد كبايتات JSON بترميز UTF-8. ومنذ v3.2.5 يعيد الـ precompile ردّ الهدف بصيغة `abi.encode(bytes)`؛ فكّ ترميزه باستخدام `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ qorechaind tx crossvm call svm <program-id> \
 
 ---
 
-## دورة حياة الرسالة
+## دورة حياة الرسالة {#message-lifecycle}
 
 تنتقل كل رسالة عبر الأنوية الافتراضية موضوعة في الطابور خلال مجموعة محددة من الحالات:
 

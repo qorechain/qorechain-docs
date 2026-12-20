@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**مثال MetaMask** (`personal_sign` وفق EIP-191 من العنوان المرتبط ذي 20 بايت):
+**مثال MetaMask** (`personal_sign` وفق EIP-191 من العنوان المرتبط ذي 20 بايت). ومن v3.3.0 توقّع المحفظة نصًا مقروءًا، أو بيانات مطبوعة بـ EIP-712، بدل الملخص المجرد؛ ويسأل البنّاء الشبكة عندما تمرّر `rest: <REST URL>` (انظر [المفاتيح المرتبطة: التفويض المقروء و EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ curl -s -g "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs?query=abstractac
 شُغّلت شيفرة التوقيع في الخطوة 1 بمفاتيح مؤقتة: يتحقق إثباتا ed25519 وsecp256k1 المضغوط من مفتاحيهما العامين، ويستعيد إثبات EIP-191 العنوان ذا 20 بايتًا الذي صُنع له. وأجابت على شبكة الاختبار مسارات القراءة `config` و`params` و`accounts` و`accounts/{address}` و`accounts/{address}/spending_rules` و`accounts/{address}/authenticators` و`permission_schema` و`auth_nonce/{address}/{pubkey_hex}` والبحث عن معاملة بتجزئتها (البحث عن تجزئة مجهولة يجيب بـ `404`). أما شكلا الأمرين `link-message` و`--possession-proof` فمأخوذان من مصدر عقدة v3.2.8 ولم يُشغَّلا هنا. وشُغّلت شيفرة التوقيع بمفاتيح مؤقتة؛ ولا يُعرض حدث `abstractaccount_execution_failed` حقيقي.
 
 انظر أيضًا: [التوقيع ما بعد الكمومي](/developer-guide/post-quantum-signing)، و[نقاط نهاية REST وgRPC](/api-reference/rest-grpc-endpoints)، و[المصادِقات في SDK](/sdk/guides/authenticators)، و[نافذة تفويض EVM](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **تفويض مقروء للمفاتيح المرتبطة.** يوقّع المفتاح المرتبط على نمط MetaMask (عنوان Ethereum بطول 20 بايت) النص المقروء "QoreChain authorization v1" أو بيانات EIP-712 المطبوعة، ولا يوقّع ملخصًا مجردًا أبدًا. ويُرفض الملخص المجرد بمساحة الرمز `abstractaccount` والرمز `11`. وتفرض شبكة الاختبار ذلك الآن (ميزة البروتوكول `aa-eth-sign-typed`)؛ وتحصل عليه الشبكة الرئيسية مع ترقية v3.3.0. والصيغة المقروءة لـ ed25519 (Phantom) مضمَّنة لكن مفتاح تفعيلها مؤجَّل، فلا تزال مفاتيح Phantom توقّع الملخص. التفاصيل والصيغة الدقيقة ومثال عملي: [المفاتيح المرتبطة: التفويض المقروء و EIP-712](/developer-guide/linked-key-signing).
+* **تبقى الحسابات المجرّدة معطّلة على الشبكة الرئيسية.** لا تفعّل الترقية الوحدة (`enabled: false` على الشبكة الرئيسية، و`true` على شبكة الاختبار، جرى الفحص في 20 ديسمبر 2026). ولا يفعّلها إلا قرار حوكمة.
+* **قاطع الدائرة.** يُرفض التنفيذ (مساحة الرمز `abstractaccount`، الرمز `21`) ما دامت الرسالة التي يمثّلها (`MsgSend` لـ `MsgExecuteCosmos`، و`MsgEthereumTx` لـ `MsgExecuteEVM`) موقوفة بقاطع الدائرة.
 
 ## الاستعلام عن الحسابات المجرَّدة
 

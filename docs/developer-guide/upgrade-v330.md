@@ -4,7 +4,7 @@ title: "Mainnet upgrade to v3.3.0"
 
 # Mainnet upgrade to v3.3.0
 
-Mainnet `qorechain-vladi` runs v3.3.0 since [DATE], applied at height [HEIGHT] by governance proposal [PROPOSAL]. The testnet `qorechain-diana` has run it since 8 December 2026. This page lists what users, developers, exchanges and node operators have to change.
+Mainnet `qorechain-vladi` runs v3.3.0 since [DATE], applied at height 4,881,500 by governance proposal 22. The testnet `qorechain-diana` has run it since 8 December 2026. This page lists what users, developers, exchanges and node operators have to change.
 
 ## What is live, per network {#status}
 
@@ -35,7 +35,7 @@ A keyless account that sends without the hybrid signature gets `pqc` code 8. A k
 
 **Rotating a key revokes permissions.** From v3.3.0, rotating your post-quantum key also revokes every authz grant and fee allowance the account gave, and every linked key.
 
-**MetaMask-linked accounts.** A bare digest is refused (code 11): the client has to sign the readable form. Linked accounts are switched off on mainnet today. On the testnet use [SDK VERSIONS] or later.
+**MetaMask-linked accounts.** A bare digest is refused (code 11): the client has to sign the readable form. Linked accounts are switched off on mainnet today. On the testnet use SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 or later.
 
 ## For EVM developers {#evm}
 

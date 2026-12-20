@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas`와 `--fees`는 드라이 런으로 정하세요. 먼저 `tx pqc cosign`을 `--dry-run`과 함께 실행해(가스 추정치를 출력하고 아무것도 전송하지 않습니다) 추정치에 30%를 더한 값을 `<GAS>`로, `<GAS>`에 0.1 uqor를 곱한 금액 이상을 `<FEES>`로 사용합니다. 단순 전송은 대략 30만~40만 가스가 필요하고, 배포나 코드를 담은 제안은 훨씬 더 많이 필요합니다.
 
-테스트넷 실측: 이 방식으로 중계한 단순 전송은 327,570 가스를 사용했으므로 `--gas 400000 --fees 40000uqor`를 쓰세요. 300,000이면 가스가 부족합니다. 지불자에게는 서명한 Solana 수수료(테스트넷에서 v3.3.0부터 50,000,000 lamports, 0.05 QOR)도 부과됩니다.
+2026년 12월 21일 테스트넷(v3.3.0) 실측: 이 방식으로 중계한 서명 하나짜리 전송은 399,312 가스를 사용했고 400,000은 한 번 가스가 부족했으므로 `--gas 500000 --fees 50000uqor`를 쓰세요. 캐리어 수수료는 트랜잭션이 서명한 Solana 수수료(서명 하나에 50,000 uqor)보다 높을 수 없으므로, 일반 트랜잭션이 담을 수 있는 최대치는 500,000 가스입니다. 더 큰 캐리어(배포 명령 하나가 1,054,047 가스를 사용했습니다)는 우선순위 수수료가 필요합니다. [수수료](#fees)를 참조하세요. 지불자에게는 서명한 Solana 수수료(테스트넷에서 v3.3.0부터 50,000,000 lamports, 0.05 QOR)도 부과됩니다.
 
 `--from`의 계정이 릴레이어입니다. 운반 트랜잭션에 서명하고 가스를 지불하며, Solana 수수료 지불자가 이를 보전합니다. 릴레이어는 Solana 트랜잭션에 대한 어떤 권한도 얻지 않습니다. 운반 트랜잭션의 수수료는 Solana 트랜잭션이 지불하는 것으로 충당되어야 하며, 서명 하나에 50,000 uqor입니다. 이는 전송이나 호출에는 실용적이지만, 쓰기 트랜잭션이 많은 배포에는 그렇지 않습니다. 이 경로는 이 페이지를 위해 실제 테스트넷에서 실행하지 않았습니다.
 
@@ -607,7 +607,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 | ----- | -------------- | ------ |
 | `GET /qorechain/svm/v1/params`와 `/cluster_info` | 실제 테스트넷, 2026년 11월 22일 | `enabled`와 `execution_enabled`가 모두 `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash`(base58), `getMinimumBalanceForRentExemption(1024)` | 실제 테스트넷, 2026년 11월 22일 | `ok`, `1.18.0-qorechain`, 위의 제네시스 해시, 44자 base58 블록해시, 8,017,920 lamport |
-| 서명 하나짜리 전송에 대한 `getFeeForMessage`와 `simulateTransaction` | 실제 테스트넷, 2026년 11월 22일 | 수수료 45,000,000 lamport(0.045 QOR). 충전되지 않은 지불자는 `InsufficientFundsForFee` |
+| 서명 하나짜리 전송에 대한 `getFeeForMessage`와 `simulateTransaction` | 실제 테스트넷, 2026년 11월 22일 | 수수료 45,000,000 lamport(0.045 QOR, v3.2.9 기준). 충전되지 않은 지불자는 `InsufficientFundsForFee`. 2026년 12월 21일 v3.3.0에서 다시 읽은 값: 50,000,000 lamport(0.05 QOR) |
 | 키 증명 논스 경로와 윈도우 경로 | 실제 테스트넷, 2026년 11월 22일 | 논스 0, 4단계와 같은 `sign_bytes`. 윈도우가 없는 주소는 `found` `false` |
 | 공개된 예시에 대한 4단계의 키 증명 스크립트 | 실제 테스트넷 경로, 2026년 11월 22일 | 표와 동일한 서명 |
 | `cargo build-sbf`(4.0.0, platform tools v1.53)로 프로그램 빌드 | 로컬 컴퓨터, 2026년 11월 22일 | 18,896바이트 `hello.so` |

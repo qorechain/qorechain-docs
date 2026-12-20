@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 `--gas` ve `--fees` değerlerini bir deneme çalıştırmasıyla belirleyin: önce `tx pqc cosign` komutunu `--dry-run` ile çalıştırın (gaz tahmini yazdırır, hiçbir şey göndermez), sonra tahmini artı %30 değerini `<GAS>`, en az `<GAS>` çarpı 0,1 uqor tutarını `<FEES>` olarak kullanın. Basit bir transfer yaklaşık 300.000 ile 400.000 gaz tutar; bir deploy veya kod taşıyan bir öneri çok daha fazlasına ihtiyaç duyar.
 
-Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz kullandı, bu yüzden `--gas 400000 --fees 40000uqor` kullanın; 300.000 ile gaz biter. Ödeyene ayrıca imzaladığı Solana ücreti de yansıtılır (50.000.000 lamport, 0,05 QOR, test ağında v3.3.0'dan itibaren).
+Test ağında 21 Aralık 2026'da ölçüldü (v3.3.0): bu şekilde aktarılan tek imzalı bir transfer 399.312 gaz kullandı ve 400.000 bir kez gazı bitirdi, bu yüzden `--gas 500000 --fees 50000uqor` kullanın. Taşıyıcı ücret, işlemin imzaladığı Solana ücretinden yüksek olamaz (tek imza için 50.000 uqor); bu yüzden 500.000 gaz, sade bir işlemin taşıyabileceği en fazlasıdır; daha büyük bir taşıyıcı (bir deploy talimatı 1.054.047 gaz kullandı) öncelik ücreti gerektirir, bkz. [Ücretler](#fees). Ödeyene ayrıca imzaladığı Solana ücreti de yansıtılır (50.000.000 lamport, 0,05 QOR, test ağında v3.3.0'dan itibaren).
 
 `--from` içindeki hesap aktarıcıdır. Taşıyıcıyı imzalar ve gazını öder; Solana ücret ödeyeni ona geri öder. Aktarıcı Solana işlemi üzerinde hiçbir yetki kazanmaz. Taşıyıcının ücreti, Solana işleminin ödediği tutarla karşılanmalıdır: bir imza için 50.000 uqor. Bu, bir transfer veya çağrı için pratiktir; çok sayıda yazma işleminden oluşan bir dağıtım için değil. Bu yol bu sayfa için canlı test ağında çalıştırılmadı.
 
@@ -607,7 +607,7 @@ Test ağında ölçüldü: bu şekilde aktarılan basit bir transfer 327.570 gaz
 | ------- | ------------------ | ----- |
 | `GET /qorechain/svm/v1/params` ve `/cluster_info` | canlı test ağı, 22 Kasım 2026 | `enabled` ve `execution_enabled` ikisi de `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (base58), `getMinimumBalanceForRentExemption(1024)` | canlı test ağı, 22 Kasım 2026 | `ok`; `1.18.0-qorechain`; genesis özeti yukarıdaki gibi; 44 karakterlik base58 blok özeti; 8.017.920 lamport |
-| Bir imzalı transfer için `getFeeForMessage` ve `simulateTransaction` | canlı test ağı, 22 Kasım 2026 | ücret 45.000.000 lamport (0,045 QOR); fonsuz bir ödeyen `InsufficientFundsForFee` verir |
+| Bir imzalı transfer için `getFeeForMessage` ve `simulateTransaction` | canlı test ağı, 22 Kasım 2026 | ücret v3.2.9 altında 45.000.000 lamport (0,045 QOR); fonsuz bir ödeyen `InsufficientFundsForFee` verir. 21 Aralık 2026'da v3.3.0 altında yeniden okundu: 50.000.000 lamport (0,05 QOR) |
 | Anahtar kanıtı nonce rotası ve pencere rotaları | canlı test ağı, 22 Kasım 2026 | nonce 0, `sign_bytes` Adım 4'teki gibi; penceresi olmayan bir adres için `found` `false` |
 | Adım 4 anahtar kanıtı betiği, yayımlanmış örneğe karşı | canlı test ağı rotası, 22 Kasım 2026 | imza tablodakiyle aynı |
 | `cargo build-sbf` ile program derlemesi (4.0.0, platform tools v1.53) | yerel makine, 22 Kasım 2026 | 18.896 baytlık `hello.so` |

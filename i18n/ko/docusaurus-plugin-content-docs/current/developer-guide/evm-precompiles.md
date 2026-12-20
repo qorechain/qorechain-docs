@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus`는 네 개의 값(`registered`, `algorithmId`, `pubkey`, `possessionProven`)을 반환하므로 네 값을 모두 디코딩하세요. 등록된 키를 신원으로 신뢰하는 컨트랙트는 `possessionProven`도 요구해야 합니다. 소유 증명은 메인넷에서 등록 시 선택 사항이므로(테스트넷은 v3.3.0부터 첫 등록에 이를 요구합니다), 이것이 없으면 어떤 계정이 다른 사람에게서 복사한 공개 키를 등록할 수 있습니다.
+`pqcKeyStatus`는 네 개의 값(`registered`, `algorithmId`, `pubkey`, `possessionProven`)을 반환하므로 네 값을 모두 디코딩하세요. 등록된 키를 신원으로 신뢰하는 컨트랙트는 `possessionProven`도 요구해야 합니다. v3.3.0 이전에 등록된 키는 증명되지 않았을 수 있으므로(당시에는 증명이 선택 사항이었으며, v3.3.0부터 모든 신규 등록에는 증명이 포함됩니다), 이것이 없으면 이전에 등록한 계정이 다른 사람에게서 복사한 공개 키를 가지고 있을 수 있습니다.
 
 **인자 순서.** 프리컴파일은 `pqcVerify(bytes pubkey, bytes signature, bytes message)`입니다. `@qorechain/sdk`의 SDK 로컬 헬퍼 `pqcVerify(publicKey, message, signature)`는 메시지를 두 번째, 서명을 세 번째 인자로 받습니다. SDK 순서의 인자를 프리컴파일에 전달하지 마세요(반대의 경우도 마찬가지입니다). 그러면 호출은 `false`를 반환합니다. `@qorechain/evm`의 EVM 헬퍼 `pqcVerify(client, { pubkey, signature, message })`는 이름이 지정된 필드를 받아 자체 순서대로 프리컴파일을 호출합니다.
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) `pqcKeyStatus`의 출력에는 `pubkey` 뒤에 네 번째 값 `bool possessionProven`이 추가됩니다. 계정의 현재 키가 검증된 소유 증명으로 증명되었는지 여부입니다([양자내성 서명](/developer-guide/post-quantum-signing#proof-of-possession) 참조). 이 프리컴파일이 활성화된 곳에서는 항상 반환됩니다. 테스트넷에서는 이미 적용되어 있으며(키가 없는 계정에 대한 호출은 `false, 0, 0x, false`를 반환합니다), 메인넷에서는 업그레이드로 프리컴파일이 활성화된 뒤에 적용됩니다. 위 인터페이스에는 네 가지 출력이 모두 나열되어 있습니다. 키를 신뢰해야 하는 컨트랙트는 네 번째 값을 반드시 확인해야 합니다. 소유 증명은 등록 시 선택 사항이므로 `registered`만으로는 충분하지 않습니다.
+v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) `pqcKeyStatus`의 출력에는 `pubkey` 뒤에 네 번째 값 `bool possessionProven`이 추가됩니다. 계정의 현재 키가 검증된 소유 증명으로 증명되었는지 여부입니다([양자내성 서명](/developer-guide/post-quantum-signing#proof-of-possession) 참조). 이 프리컴파일이 활성화된 곳에서는 항상 반환됩니다. 테스트넷에서는 이미 적용되어 있으며(키가 없는 계정에 대한 호출은 `false, 0, 0x, false`를 반환합니다), 메인넷에서는 업그레이드로 프리컴파일이 활성화된 뒤에 적용됩니다. 위 인터페이스에는 네 가지 출력이 모두 나열되어 있습니다. 키를 신뢰해야 하는 컨트랙트는 네 번째 값을 반드시 확인해야 합니다. v3.3.0 이전에 등록된 키는 증명되지 않았을 수 있으므로 `registered`만으로는 충분하지 않습니다.
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution possessionProven 확인하기
-소유 증명은 등록 시 선택 사항이므로 `registered`만으로는 계정이 해당 키를 제어한다는 사실이 증명되지 않습니다. 등록된 포스트 양자 키에 의존하는 컨트랙트는 `possessionProven`이 true인지도 반드시 요구해야 합니다.
+v3.3.0 이전에 등록된 키는 증명되지 않았을 수 있으므로(당시에는 증명이 선택 사항이었습니다) `registered`만으로는 계정이 해당 키를 제어한다는 사실이 증명되지 않습니다. 등록된 포스트 양자 키에 의존하는 컨트랙트는 `possessionProven`이 true인지도 반드시 요구해야 합니다.
 :::
 
 **가스 비용:** 정액 2,500.

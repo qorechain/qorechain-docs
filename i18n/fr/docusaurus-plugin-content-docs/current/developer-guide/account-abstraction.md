@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**Exemple MetaMask** (`personal_sign` EIP-191 depuis l'adresse liée de 20 octets) :
+**Exemple MetaMask** (`personal_sign` EIP-191 depuis l'adresse liée de 20 octets). À partir de la v3.3.0, le portefeuille signe un texte lisible, ou des données typées EIP-712, au lieu du condensat brut ; le constructeur interroge le réseau lorsque vous passez `rest: <REST URL>` (voir [Clés liées : autorisation lisible et EIP-712](/developer-guide/linked-key-signing)) :
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Les assistants Phantom et ed25519 ainsi que les constructeurs Python, Go, Rust e
 Le code de signature de l'étape 1 a été exécuté avec des clés jetables : les preuves ed25519 et secp256k1 compressée se vérifient par rapport à leurs clés publiques et la preuve EIP-191 retrouve l'adresse de 20 octets pour laquelle elle a été faite. Les routes de lecture `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` et une recherche de transaction par hash ont toutes répondu sur le testnet (la recherche d'un hash inconnu répond `404`). Les formes de commande `link-message` et `--possession-proof` sont tirées du code source du nœud v3.2.8 et n'ont pas été exécutées ici. Le code de signature a été exécuté avec des clés jetables ; un véritable événement `abstractaccount_execution_failed` n'est pas montré.
 
 Voir aussi : [Signature post-quantique](/developer-guide/post-quantum-signing), [Points de terminaison REST et gRPC](/api-reference/rest-grpc-endpoints), [Authentificateurs dans le SDK](/sdk/guides/authenticators), [Fenêtre d'autorisation EVM](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Autorisation lisible pour les clés liées.** Une clé liée de type MetaMask (adresse Ethereum de 20 octets) signe le texte lisible « QoreChain authorization v1 » ou des données typées EIP-712, jamais un condensat brut. Un condensat brut est refusé avec le codespace `abstractaccount`, code `11`. Le testnet l'applique dès maintenant (fonctionnalité de protocole `aa-eth-sign-typed`) ; le mainnet l'obtient avec la mise à niveau v3.3.0. La forme lisible ed25519 (Phantom) est intégrée mais son interrupteur est préparé sans être activé, de sorte que les clés Phantom signent encore le condensat. Détails, format exact et exemple complet : [Clés liées : autorisation lisible et EIP-712](/developer-guide/linked-key-signing).
+* **Les comptes abstraits restent désactivés sur le mainnet.** La mise à niveau n'active pas le module (`enabled: false` sur le mainnet, `true` sur le testnet, vérifié le 20 décembre 2026). Seule une décision de gouvernance l'active.
+* **Disjoncteur.** Une exécution est refusée (codespace `abstractaccount`, code `21`) tant que le message qu'elle représente (`MsgSend` pour `MsgExecuteCosmos`, `MsgEthereumTx` pour `MsgExecuteEVM`) est arrêté par le disjoncteur.
 
 ## Interroger les comptes abstraits
 

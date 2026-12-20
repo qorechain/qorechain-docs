@@ -167,11 +167,11 @@ de cont abstract și constructorii verificați pentru parametrii de guvernanță
 protocol-feature, vedeți [Ce a adăugat 0.10.0](/sdk/install#whats-new-0100)) și 0.9.0 pentru
 v3.2.2 și v3.2.3: constructori pentru dovada de
 posesie la înregistrare (atașată automat de `ensurePqcRegistered` odată ce
-rețeaua a aplicat v3.2.3; mainnet-ul acceptă o înregistrare fără ea, testnet-ul refuză o primă înregistrare fără ea), pentru ferestrele EVM cu domeniu limitat și pentru mesajele
+rețeaua a aplicat v3.2.3; este obligatorie pentru fiecare înregistrare nouă pe ambele rețele de la v3.3.0), pentru ferestrele EVM cu domeniu limitat și pentru mesajele
 de consimțământ EIP-7702.
 SDK **0.8.1 sau mai nou** tranzacționează de asemenea pe ambele rețele (forma v2 a
 sign-bytes hibride, înregistrarea, trimiterile hibride și fereastra EVM funcționează
-neschimbat; înregistrarea sa nu poartă o dovadă de posesie, așa că testnet-ul refuză o primă înregistrare făcută cu el), dar nu are niciunul dintre acei constructori: folosiți CLI-ul pentru ei
+neschimbat; înregistrarea sa nu poartă o dovadă de posesie, așa că de la v3.3.0 ambele rețele refuză o primă înregistrare făcută cu el), dar nu are niciunul dintre acei constructori: folosiți CLI-ul pentru ei
 (vedeți
 [Versiuni anterioare lui 0.9.0](/sdk/install#before-090)). Formatul de semnare nu s-a schimbat
 în v3.2.4, v3.2.5 sau v3.2.6. Mainnet-ul rulează v3.2.10, iar testnet-ul v3.3.0 (testnet-ul a aplicat v3.2.5 pe 26 octombrie 2026,

@@ -9,6 +9,17 @@ sidebar_position: 2
 
 Bu sayfa, her QORel sürümünün neler eklediğini listeler. Hermes'ten veya önceki bir QORel sürümünden geçip geçmemeye karar veren operatörler içindir ve yalnızca bir sürümün ne yaptığını, kontrol edilebilir davranış olarak belirtir. QORel, Hermes 1.13.3 (Informal Systems, Apache-2.0) tabanına dayanır; aşağıdaki her değişiklik bu tabanın üzerindedir. Listelenmeyen her şey Hermes'teki gibi davranır.
 
+## Zincir v3.3.0 ve IBC {#chain-v330}
+
+Bu bölüm zincirle ilgilidir, yeni bir QORel sürümüyle değil. QoreChain v3.3.0'ın bir röle için neyi değiştirdiğini anlatır. QORel, QoreChain işlemlerini hibrit imzayla (ML-DSA-87 ve secp256k1) imzalar; v3.3.0 bunu röle işlemleri dahil her işlemde zorunlu kılar.
+
+- **Başlık onayı (header attestation).** v3.3.0, bir hafif istemci karşı zincir başlıklarını kabul etmeden önce bunların bir kuantum sonrası onaylayıcı komitesi tarafından birlikte imzalanmasını zorunlu kılabilen bir mekanizma içerir. Yönetişim bir komite belirleyene kadar hiçbir şey yapmaz. Hiçbir komite belirlenmemiştir ve her iki ağda da hiçbiri etkin değildir. 20 Aralık 2026'da (22:40 UTC) `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` şunu yanıtladı: `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`: eşik 2 ve boş bir onaylayıcı listesi. Röleler güncellemeleri bugün yaptıkları gibi gönderir.
+- **İmzalanacak baytlar için yapılandırılacak bir şey yok.** QORel, sign-bytes sürümünü zincirin protokol özelliğinden (`pqc-sign-bytes-v2`) kendisi seçer ve eski zincirlerde yükseltme kaydına döner. Her iki QoreChain ağı da özelliğin etkin olduğunu bildirir, bu yüzden operatörler hiçbir şey ayarlamaz.
+- **Bir zincir yükseltmesi boyunca.** Testnet v3.3.0 yükseltmesinde (8 Aralık 2026, 11.529.500 yüksekliğinde durdurma) QORel yeniden başlatılmadan çalışmaya devam etti. Düğüm yeniden başladıktan sonra 4 saniye içinde düğüme yeniden bağlandı ve durdurmadan önceki son işlemi ile sonrasındaki ilk işlemi ikisi de başarılı oldu.
+- **Testnet'te on karşı ağla test edildi.** 20 Aralık 2026'da testnet'te 10 açık transfer kanalı vardı (`channel-0` ile `channel-9` arası, `GET /ibc/core/channel/v1/channels` ile okundu); Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora ve ixo test ağlarıyla test edildi.
+- **Mainnet.** QORel üzerinden IBC, v3.3.0'a yerleşiktir ve mainnet'te yönetişim yoluyla adım adım açılır. Yükseltmede hiçbir mainnet kanalı açık değildir.
+- **Değişmeyen.** QORel hâlâ yalnızca IBC v1 röle eder; bkz. [Bu sürümde olmayanlar](#not-in-this-release).
+
 ## 0.1.0 {#v0-1-0}
 
 İlk sürüm. Yalnızca testnet. Dosyalar [sürüm sayfasındadır](https://github.com/qorechain/QORel/releases).

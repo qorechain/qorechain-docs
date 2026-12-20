@@ -51,7 +51,7 @@ Hermes tam kümeyi [telemetri kılavuzunda](https://hermes.informal.systems/docu
 | Kanallarınızdaki bekleyen paketler ve onaylar | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | Her zincirdeki relayer bakiyesi | `qorel keys balance --chain <id>` veya `wallet_balance` |
 | Kuantum sonrası anahtar hazır | `qorel keys pqc-status`, `ready_to_relay: true` bildirir |
-| İstemci tazeliği | QORel bir istemciyi güvenme süresinin üçte birinde yeniler; bir istemci bunun yaklaşık yarısı kadar süredir güncellenmediyse alarm verin |
+| Bir istemci sona ermeden kalan süre | Güvenme süresi eksi istemcinin en son konsensüs durumunun yaşı, her kanalın her iki tarafında; bkz. [Bir istemci sona ermeden kalan süre](#client-expiry) |
 | Hatalar | `broadcast_errors` ve `simulate_errors` artıyor |
 
 Anahtar durumu için cron veya bir izleme ajanına uygun küçük bir kontrol:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 Anahtar hazır değilse sıfırdan farklı bir kodla çıkar.
+
+### Bir istemci sona ermeden kalan süre {#client-expiry}
+
+QORel bir istemciyi güvenme süresinin üçte birinde yeniler. Yenileme durursa, güvenme süresi geçtiğinde istemci sona erer ve kanal onunla birlikte durur. Son güncellemenin yaşını izlemek yetmez, çünkü güvenme süresi her istemcide farklıdır. Kalan süreyi izleyin:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+Önerilen alarmlar:
+
+1. **Güvenme süresinin yarısından azı kaldı.** Yenileme durmuştur.
+2. **6 saatten az kaldı.** Şimdi elle yenileyin: `qorel update client --host-chain <chain> --client <client>`.
+3. **Okunamayan bir istemci.** Başarısız bir okumayı alarm sayın; böylece sessiz bir yoklama hatası sona ermekte olan bir istemciyi gizlemez.
+
+Her kanalın her iki tarafını sayın: QoreChain üzerindeki istemci ve karşı zincirdeki istemci. Her taraf, o zincirin kendi REST uç noktasından okunur.
+
+Genel REST'e karşı çalışan bir denetim. İstemci durumunu (`trusting_period` ve `latest_height`) `/ibc/core/client/v1/client_states/{client}` adresinden okur, ardından o yükseklikteki konsensüs durumunun zaman damgasını okur ve bir alarm geçerliyse veya bir okuma başarısız olursa sıfırdan farklı kodla çıkar:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+Bir kanalın istemcisini bulmak için onu kanaldan okuyun (burada `channel-0`, Cosmos Hub test kanalı), ardından betiği döndürdüğü istemci kimliğiyle çalıştırın:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+QoreChain testnet'inde 20 Aralık 2026'da 22:40 UTC'de okunan çıktı:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+Bu istemcinin güvenme süresi 14 gündür (1.209.600 sn) ve iki dakika önce yenilenmişti. Diğer yarıyı kapsamak için aynı betiği karşı zincirin REST uç noktası ve karşı tarafın istemci kimliğiyle çalıştırın. Bu sayfa için yalnızca QoreChain tarafı çalıştırıldı.
 
 ### Günlükler {#logs}
 

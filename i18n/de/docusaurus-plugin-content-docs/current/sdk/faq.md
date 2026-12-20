@@ -165,11 +165,11 @@ Builder für Governance-Parameter hinzu (siehe [Was 0.12.0 hinzufügt](/sdk/inst
 zusätzlich zu dem, was 0.10.0 für v3.2.4 hinzugefügt hat (die Staking-Tier-Builder und -Lesezugriffe,
 `fetchAuthNonce` und die Protocol-Feature-Lesezugriffe, siehe
 [Was 0.10.0 hinzugefügt hat](/sdk/install#whats-new-0100)) und 0.9.0 für v3.2.2 und v3.2.3: Builder für den Besitznachweis (Proof of Possession) bei der Registrierung (automatisch
-angefügt von `ensurePqcRegistered`, sobald das Netzwerk v3.2.3 angewendet hat; das Mainnet akzeptiert eine Registrierung ohne ihn, das Testnet lehnt eine erstmalige Registrierung ohne ihn ab),
+angefügt von `ensurePqcRegistered`, sobald das Netzwerk v3.2.3 angewendet hat; ab v3.3.0 ist er für jede neue Registrierung in beiden Netzwerken erforderlich),
 EVM-Fenster mit Gültigkeitsbereich und die EIP-7702-Einwilligungsnachrichten.
 SDK **0.8.1 oder neuer** transagiert ebenfalls auf beiden Netzwerken (die
 Sign-Bytes-Form v2 für Hybrid, die Registrierung, hybride Sendungen und das
-EVM-Fenster funktionieren unverändert; seine Registrierung führt keinen Besitznachweis mit, sodass das Testnet eine erstmalige Registrierung darüber ablehnt), hat aber keinen dieser Builder: Verwenden Sie
+EVM-Fenster funktionieren unverändert; seine Registrierung führt keinen Besitznachweis mit, sodass ab v3.3.0 beide Netzwerke eine erstmalige Registrierung darüber ablehnen), hat aber keinen dieser Builder: Verwenden Sie
 dafür die CLI (siehe
 [Versionen vor 0.9.0](/sdk/install#before-090)). Das Signaturformat hat sich in v3.2.4,
 v3.2.5 oder v3.2.6 nicht geändert. Das Mainnet läuft mit v3.2.10 und das Testnet mit v3.3.0 (das Testnet hat v3.2.5 am 26. Oktober 2026,

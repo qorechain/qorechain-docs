@@ -51,7 +51,7 @@ Hermes documentează setul complet în [ghidul său de telemetrie](https://herme
 | Pachete și confirmări (acknowledgements) în așteptare pe canalele dumneavoastră | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | Soldul relayer-ului pe fiecare lanț | `qorel keys balance --chain <id>`, sau `wallet_balance` |
 | Starea cheii post-cuantice | `qorel keys pqc-status` raportează `ready_to_relay: true` |
-| Prospețimea clienților | QORel reîmprospătează un client la o treime din perioada lui de încredere (trusting period); configurați o alertă dacă un client nu a fost actualizat de aproximativ jumătate din ea |
+| Timp rămas până la expirarea unui client | Perioada de încredere minus vârsta ultimei stări de consens a clientului, pe ambele părți ale fiecărui canal; vezi [Timp rămas până la expirarea unui client](#client-expiry) |
 | Erori | `broadcast_errors` și `simulate_errors` în creștere |
 
 O verificare mică a stării cheii, potrivită pentru cron sau un agent de monitorizare:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 Se încheie cu cod diferit de zero când cheia nu este în stare bună.
+
+### Timp rămas până la expirarea unui client {#client-expiry}
+
+QORel reîmprospătează un client la o treime din perioada lui de încredere (trusting period). Dacă reîmprospătarea se oprește, clientul expiră după ce perioada de încredere a trecut, iar canalul se oprește odată cu el. Nu este suficient să urmăriți vârsta ultimei actualizări, deoarece perioada de încredere diferă de la un client la altul. Urmăriți timpul rămas:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+Alerte recomandate:
+
+1. **Mai puțin de jumătate din perioada de încredere rămasă.** Reîmprospătarea s-a oprit.
+2. **Mai puțin de 6 ore rămase.** Reîmprospătați manual acum: `qorel update client --host-chain <chain> --client <client>`.
+3. **Un client care nu poate fi citit.** Tratați o citire eșuată ca pe o alertă, astfel încât un eșec silențios al sondei să nu ascundă un client care expiră.
+
+Numărați ambele părți ale fiecărui canal: clientul de pe QoreChain și clientul de pe lanțul partener. Fiecare parte este citită de la endpoint-ul REST propriu al acelui lanț.
+
+O verificare funcțională față de REST public. Citește starea clientului (`trusting_period` și `latest_height`) din `/ibc/core/client/v1/client_states/{client}`, apoi timestamp-ul stării de consens la acea înălțime, și se încheie cu cod diferit de zero când se aplică o alertă sau o citire eșuează:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+Pentru a găsi clientul unui canal, citiți-l din canal (aici `channel-0`, canalul de test Cosmos Hub), apoi rulați scriptul pe id-ul de client returnat:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+Ieșirea pe testnet-ul QoreChain, citită la 20 decembrie 2026, ora 22:40 UTC:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+Perioada de încredere a acestui client este de 14 zile (1.209.600 s), iar clientul fusese reîmprospătat cu două minute mai devreme. Rulați același script cu endpoint-ul REST al lanțului partener și id-ul clientului de pe partea partenerului pentru a acoperi cealaltă jumătate. Doar partea QoreChain a fost rulată pentru această pagină.
 
 ### Loguri {#logs}
 

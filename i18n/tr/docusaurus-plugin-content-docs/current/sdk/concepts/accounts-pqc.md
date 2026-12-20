@@ -215,8 +215,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -418,17 +418,18 @@ register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>`, `gen-key` veya `recover-key` ile oluşturulan yerel anahtardır; komut
 v3.2.3'ten itibaren çalışır) veya bir QoreChain cüzdanı bunu yapar. Eski
 `tx pqc register-key` komutu geride kalmıştır (legacy) ve sahiplik kanıtı
-taşıyamaz, bu yüzden test ağı ondan gelen ilk kaydı reddeder. `includePqcPublicKey: true`
+taşıyamaz, bu yüzden v3.3.0'dan itibaren her iki ağ da onu reddeder. `includePqcPublicKey: true`
 yalnızca anahtarı uzantıya gömer; anahtarı **kaydetmez** ve zincir bir anahtarı
 ilk kullanımda kaydetmez. v3.2.3'ten beri zincir zayıf, dejenere ve yeniden
 kullanılmış anahtarları reddeder ve bir sahiplik kanıtını (proof of possession)
-kabul eder; bu kanıt mainnet'te isteğe bağlıdır, test ağında ise ilk kayıt için
-zorunludur (`pqc` kodu 231, ücret alınmaz; bkz.
+kabul eder; bu kanıt v3.3.0'a kadar isteğe bağlıydı ve v3.3.0'dan itibaren her iki
+ağda da her yeni kayıt için zorunludur (eksik bir kanıt bloğa girmeden reddedilir,
+bu yüzden ücret alınmaz; bir bloktaki geçersiz kanıt `pqc` kodu 231'dir ve ücrete mal olur; bkz.
 [Anahtar bütünlüğü kuralları](/architecture/post-quantum-security#key-integrity)).
 SDK 0.9.0'da `ensurePqcRegistered`, ağ v3.2.3'ü uyguladıktan sonra kanıtı kendisi
 ekler; `signProofOfPossession` / `verifyProofOfPossession` ise elle oluşturulan
-kayıtlar için dışa aktarılır; 0.8.x oluşturucuları kanıtsız kaydeder, mainnet buna
-izin verir, test ağı ise ilk kayıt için reddeder.
+kayıtlar için dışa aktarılır; 0.8.x oluşturucuları kanıtsız kaydeder, her iki ağın
+v3.3.0'dan önce kabul ettiği ve v3.3.0'dan itibaren reddettiği bir kayıt.
 
 ### Hangi imza baytı biçimi? {#sign-bytes-versions}
 

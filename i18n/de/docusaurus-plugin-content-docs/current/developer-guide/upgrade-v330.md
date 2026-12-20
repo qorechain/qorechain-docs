@@ -4,7 +4,7 @@ title: "Mainnet-Upgrade auf v3.3.0"
 
 # Mainnet-Upgrade auf v3.3.0
 
-Das Mainnet `qorechain-vladi` läuft seit [DATE] mit v3.3.0, angewendet auf Höhe [HEIGHT] durch Governance-Vorschlag [PROPOSAL]. Das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus. Diese Seite listet auf, was Nutzer, Entwickler, Börsen und Node-Betreiber ändern müssen.
+Das Mainnet `qorechain-vladi` läuft seit [DATE] mit v3.3.0, angewendet auf Höhe 4,881,500 durch Governance-Vorschlag 22. Das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus. Diese Seite listet auf, was Nutzer, Entwickler, Börsen und Node-Betreiber ändern müssen.
 
 ## Was pro Netzwerk live ist {#status}
 
@@ -35,7 +35,7 @@ Ein Konto ohne Schlüssel, das ohne die hybride Signatur sendet, erhält `pqc`-C
 
 **Das Rotieren eines Schlüssels widerruft Berechtigungen.** Ab v3.3.0 widerruft das Rotieren Ihres Post-Quanten-Schlüssels auch jeden Authz-Grant und jede Gebührenerlaubnis, die das Konto erteilt hat, sowie jeden verknüpften Schlüssel.
 
-**MetaMask-verknüpfte Konten.** Ein bloßer Digest wird abgelehnt (Code 11): Der Client muss die lesbare Form signieren. Verknüpfte Konten sind im Mainnet derzeit abgeschaltet. Verwenden Sie im Testnet [SDK VERSIONS] oder später.
+**MetaMask-verknüpfte Konten.** Ein bloßer Digest wird abgelehnt (Code 11): Der Client muss die lesbare Form signieren. Verknüpfte Konten sind im Mainnet derzeit abgeschaltet. Verwenden Sie im Testnet SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 oder später.
 
 ## Für EVM-Entwickler {#evm}
 

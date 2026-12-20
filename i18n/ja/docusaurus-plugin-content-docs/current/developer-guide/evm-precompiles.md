@@ -46,7 +46,7 @@ require(ok && ret.length >= 128, "precompile not active");
 require(registered && possessionProven, "key not registered with proof of possession");
 ```
 
-`pqcKeyStatus` は 4 つの値(`registered`、`algorithmId`、`pubkey`、`possessionProven`)を返します。4 つすべてをデコードしてください。登録済みの鍵を ID として信頼するコントラクトは、`possessionProven` も必須にすべきです。所有証明は登録時に任意であるため、これがないと、アカウントは他人からコピーした公開鍵を登録できてしまいます。
+`pqcKeyStatus` は 4 つの値(`registered`、`algorithmId`、`pubkey`、`possessionProven`)を返します。4 つすべてをデコードしてください。登録済みの鍵を ID として信頼するコントラクトは、`possessionProven` も必須にすべきです。v3.3.0 より前に登録された鍵は未証明の場合があり(当時は所有証明が任意でした。v3.3.0 以降のすべての新規登録には証明が付きます)、これがないと、それ以前に登録したアカウントは他人からコピーした公開鍵を保持できてしまいます。
 
 **引数の順序。** プリコンパイルは `pqcVerify(bytes pubkey, bytes signature, bytes message)` です。`@qorechain/sdk` の SDK ローカルヘルパー `pqcVerify(publicKey, message, signature)` は、メッセージを 2 番目、署名を 3 番目に取ります。SDK の順序の引数をプリコンパイルに渡さないでください(逆も同様です)。呼び出しは `false` を返します。`@qorechain/evm` の EVM ヘルパー `pqcVerify(client, { pubkey, signature, message })` は名前付きフィールドを取り、独自の順序でプリコンパイルを呼び出します。
 
@@ -129,7 +129,7 @@ interface IQorePQC {
 }
 ```
 
-v3.2.4以降(メインネットでは2026年10月23日から、テストネットでは2026年10月19日から)、`pqcKeyStatus` の出力には `pubkey` の後に4番目の値 `bool possessionProven` が加わります。これは、アカウントの現在の鍵が検証済みの所有証明によって証明されたかどうかを示します([ポスト量子署名](/developer-guide/post-quantum-signing#proof-of-possession)を参照)。プリコンパイルが有効な場所ではどこでも返されます。テストネットでは有効で(鍵のないアカウントへの呼び出しは `false, 0, 0x, false` を返します)、メインネットではアップグレードでプリコンパイルが有効化された時点からです。上記のインターフェースには4つすべての出力を記載しています。鍵を信頼する必要があるコントラクトは、4番目の値を確認しなければなりません。所有証明は登録時には任意であるため、`registered` だけでは不十分です。
+v3.2.4以降(メインネットでは2026年10月23日から、テストネットでは2026年10月19日から)、`pqcKeyStatus` の出力には `pubkey` の後に4番目の値 `bool possessionProven` が加わります。これは、アカウントの現在の鍵が検証済みの所有証明によって証明されたかどうかを示します([ポスト量子署名](/developer-guide/post-quantum-signing#proof-of-possession)を参照)。プリコンパイルが有効な場所ではどこでも返されます。テストネットでは有効で(鍵のないアカウントへの呼び出しは `false, 0, 0x, false` を返します)、メインネットではアップグレードでプリコンパイルが有効化された時点からです。上記のインターフェースには4つすべての出力を記載しています。鍵を信頼する必要があるコントラクトは、4番目の値を確認しなければなりません。v3.3.0 より前に登録された鍵は未証明の場合があるため、`registered` だけでは不十分です。
 
 ### IQoreAI.sol
 
@@ -227,7 +227,7 @@ contract PQCChecker {
 ```
 
 :::caution possessionProvenを確認する
-所有証明は登録時には任意であるため、`registered` だけでは、アカウントがその鍵を管理していることは分かりません。登録済みのポスト量子鍵に依拠するコントラクトは、`possessionProven` が true であることも必須にしてください。
+v3.3.0 より前に登録された鍵は未証明の場合があるため(当時は所有証明が任意でした)、`registered` だけでは、アカウントがその鍵を管理していることは分かりません。登録済みのポスト量子鍵に依拠するコントラクトは、`possessionProven` が true であることも必須にしてください。
 :::
 
 **ガスコスト:** 一律2,500。

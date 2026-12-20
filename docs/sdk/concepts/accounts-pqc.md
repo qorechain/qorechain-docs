@@ -212,8 +212,8 @@ await classical.signAndBroadcast(transport, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Uint8Array.from(Buffer.from(account.publicKey.slice(2), "hex")),
       // Since v3.2.3 (SDK 0.9.0+) the new key signs a proof that its owner holds the
-      // secret. Optional on mainnet; the testnet refuses a first registration without
-      // it. Leave it out on a network that has not applied v3.2.3, because an older
+      // secret. Required for every new registration on both networks from v3.3.0
+      // (optional before). Leave it out on a network that has not applied v3.2.3, because an older
       // node refuses the whole transaction when the field is set.
       proofOfPossession: signProofOfPossession({
         chainId: CHAIN_ID,
@@ -412,17 +412,16 @@ SDK's `ensurePqcRegistered` / `buildRegisterPqcKeyMsg`, `qorechaind tx pqc
 register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`
 (`<name>` is the local key from `gen-key` or `recover-key`; the command works from
 v3.2.3), or a QoreChain wallet do it. The older `tx pqc register-key` command is
-legacy and cannot carry a proof of possession, so the testnet refuses a first
-registration from it. `includePqcPublicKey: true` only
+legacy and cannot carry a proof of possession, so from v3.3.0 both networks refuse it. `includePqcPublicKey: true` only
 embeds the key in the extension; it does **not** register it, and the chain does
 not register a key on first use. Since v3.2.3 the chain refuses weak, degenerate
-and reused keys and accepts a proof of possession, which is optional on mainnet and
-required by the testnet for a first registration (`pqc` code 231, no fee taken; see
+and reused keys and accepts a proof of possession, which was optional until v3.3.0 and is
+required for every new registration on both networks from v3.3.0 (a missing proof is refused before it enters a block, so no fee is taken; an invalid proof in a block is `pqc` code 231 and costs the fee; see
 [Key integrity rules](/architecture/post-quantum-security#key-integrity)). In SDK
 0.9.0 `ensurePqcRegistered` attaches the proof by itself once the network has
 applied v3.2.3, and `signProofOfPossession` / `verifyProofOfPossession` are exported
 for hand-built registrations; the 0.8.x builders register without a proof, which
-mainnet allows and the testnet refuses for a first registration.
+both networks accepted before v3.3.0 and refuse from v3.3.0.
 
 ### Which sign-bytes form? {#sign-bytes-versions}
 

@@ -174,12 +174,11 @@ staking tiers, `fetchAuthNonce` et les lectures des fonctionnalités de protocol
 [Ce qu'a ajouté la 0.10.0](/sdk/install#whats-new-0100)) et la 0.9.0 pour la v3.2.2 et la v3.2.3 : des constructeurs pour la preuve de
 possession à l'enregistrement
 (jointe automatiquement par `ensurePqcRegistered` une fois que le réseau a
-appliqué la v3.2.3 ; le mainnet accepte un enregistrement sans elle, le testnet
-refuse un premier enregistrement sans elle), les fenêtres EVM à portée limitée et les messages de
+appliqué la v3.2.3 ; elle est requise pour tout nouvel enregistrement sur les deux réseaux à partir de la v3.3.0), les fenêtres EVM à portée limitée et les messages de
 consentement EIP-7702. Le SDK **0.8.1 ou ultérieur** transige aussi sur les deux
 réseaux (la forme v2 des sign-bytes hybrides, l'enregistrement, les envois
 hybrides et la fenêtre EVM fonctionnent sans changement ; son enregistrement ne
-porte pas de preuve de possession, le testnet refuse donc un premier enregistrement
+porte pas de preuve de possession, à partir de la v3.3.0 les deux réseaux refusent donc un premier enregistrement
 effectué avec lui), mais n'a aucun de ces
 constructeurs : utilisez la CLI pour ceux-ci (voir
 [Versions antérieures à la 0.9.0](/sdk/install#before-090)). Le format de signature

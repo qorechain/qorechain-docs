@@ -4,7 +4,7 @@ title: "Upgrade-ul mainnet-ului la v3.3.0"
 
 # Upgrade-ul mainnet-ului la v3.3.0
 
-Mainnet-ul `qorechain-vladi` rulează v3.3.0 din [DATE], aplicată la înălțimea [HEIGHT] prin propunerea de guvernanță [PROPOSAL]. Testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026. Această pagină enumeră ce trebuie să schimbe utilizatorii, dezvoltatorii, bursele și operatorii de noduri.
+Mainnet-ul `qorechain-vladi` rulează v3.3.0 din [DATE], aplicată la înălțimea 4,881,500 prin propunerea de guvernanță 22. Testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026. Această pagină enumeră ce trebuie să schimbe utilizatorii, dezvoltatorii, bursele și operatorii de noduri.
 
 ## Ce este activ, pe fiecare rețea {#status}
 
@@ -35,7 +35,7 @@ Un cont fără cheie care trimite fără semnătura hibridă primește `pqc` cod
 
 **Rotirea unei chei revocă permisiuni.** Începând cu v3.3.0, rotirea cheii dumneavoastră post-cuantice revocă și fiecare autorizare authz și fiecare alocație de comision pe care le-a dat contul, precum și fiecare cheie legată.
 
-**Conturi legate de MetaMask.** Un digest simplu este refuzat (codul 11): clientul trebuie să semneze forma lizibilă. Conturile legate sunt oprite astăzi pe mainnet. Pe testnet folosiți [SDK VERSIONS] sau mai nou.
+**Conturi legate de MetaMask.** Un digest simplu este refuzat (codul 11): clientul trebuie să semneze forma lizibilă. Conturile legate sunt oprite astăzi pe mainnet. Pe testnet folosiți SDK 0.16.1 and `@qorechain/wallet-adapter` 0.6.3 sau mai nou.
 
 ## Pentru dezvoltatorii EVM {#evm}
 

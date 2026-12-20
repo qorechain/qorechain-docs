@@ -9,6 +9,17 @@ sidebar_position: 2
 
 このページでは、QORel の各リリースが追加するものを一覧にします。Hermes から、または以前の QORel から移行するかどうかを判断するオペレーター向けで、確認可能な動作として、リリースが行うことだけを記載します。QORel は Hermes 1.13.3（Informal Systems、Apache-2.0）をベースにしており、以下の変更はすべてそのベースの上に加えられたものです。記載されていないものは、Hermes と同じように動作します。
 
+## チェーン v3.3.0 と IBC {#chain-v330}
+
+このセクションは、新しい QORel リリースではなく、チェーンについてのものです。QoreChain v3.3.0 がリレイヤーにとって何を変えるかを説明します。QORel は、QoreChain のトランザクションにハイブリッド署名（ML-DSA-87 と secp256k1）で署名します。v3.3.0 は、リレートランザクションを含むすべてのトランザクションでこれを必須とします。
+
+- <strong>ヘッダー証明。</strong>v3.3.0 には、ライトクライアントがパートナーのヘッダーを受け入れる前に、ポスト量子の証明者の委員会による共同署名を必須にできる仕組みがあります。ガバナンスが委員会を設定するまでは何も行いません。どちらのネットワークでも、委員会は設定されておらず、有効でもありません。2026 年 12 月 20 日（22:40 UTC）、`GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors` は `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}` を返しました。しきい値は 2 で、証明者のリストは空です。リレイヤーは、これまでどおりに更新を送信します。
+- <strong>sign-bytes に設定は不要です。</strong>QORel は、チェーンのプロトコル機能（`pqc-sign-bytes-v2`）から sign-bytes のバージョンを自分で選び、古いチェーンではアップグレード記録にフォールバックします。QoreChain の両ネットワークがこの機能の有効を報告しているため、オペレーターが設定するものはありません。
+- <strong>チェーンのアップグレードをまたいで。</strong>テストネットの v3.3.0 アップグレード（2026 年 12 月 8 日、高さ 11,529,500 で停止）の間も、QORel は再起動なしで動き続けました。ノードの再起動後 4 秒以内にノードへ再接続し、停止前の最後のトランザクションと、停止後の最初のトランザクションは、どちらも成功しました。
+- <strong>テストネットで 10 のパートナーネットワークとテストしました。</strong>2026 年 12 月 20 日時点で、テストネットには 10 本の開通した転送チャネル（`channel-0` から `channel-9`、`GET /ibc/core/channel/v1/channels` から読み取り）があり、Cosmos Hub、Osmosis、Injective、Akash、Celestia、Coreum、dYdX、Fetch、Allora、ixo のテストネットとテストしました。
+- <strong>メインネット。</strong>QORel による IBC は v3.3.0 に組み込まれており、メインネットではガバナンスを通じて段階的に開通します。アップグレード時点で開いているメインネットのチャネルはありません。
+- <strong>変更なし。</strong>QORel は引き続き IBC v1 のみをリレーします。[このリリースに含まれないもの](#not-in-this-release)を参照してください。
+
 ## 0.1.0 {#v0-1-0}
 
 最初のリリースです。テストネット専用です。ファイルは[リリースページ](https://github.com/qorechain/QORel/releases)にあります。

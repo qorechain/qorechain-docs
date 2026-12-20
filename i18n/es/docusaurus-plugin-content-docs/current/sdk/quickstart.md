@@ -129,7 +129,7 @@ unos 600.000. `ensurePqcRegistered` lee primero el estado de la clave por REST
 la única transacción de firma clásica que la cadena acepta de una cuenta sin clave,
 por lo que el cliente híbrido la envía de forma clásica por sí mismo. Una vez que la
 red ha aplicado la v3.2.3 (ambas redes la han aplicado), el asistente también adjunta
-la prueba de posesión (opcional en la mainnet; la testnet rechaza un primer registro sin ella). La cadena rechaza las claves débiles, degeneradas o
+la prueba de posesión (obligatoria para todo registro nuevo en ambas redes desde v3.3.0; opcional antes). La cadena rechaza las claves débiles, degeneradas o
 reutilizadas; una clave de `derivePqcCanonical` es válida.
 
 ```ts

@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` joint une **preuve de possession** : la clé signe `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` et la chaîne la vérifie, de sorte que personne ne peut enregistrer une clé publique dont il ne détient pas la moitié privée. Elle est facultative sur le mainnet et recommandée. Le testnet l'exige pour un premier enregistrement et refuse un enregistrement sans elle (code `pqc` 231, aucun frais). Les comptes déjà enregistrés n'ont rien à faire. À partir de la v3.2.4 (mainnet depuis le 23 octobre 2026, testnet depuis le 19 octobre 2026), l'enregistrement du compte indique aussi si une preuve a été vérifiée (`possession_proven`, dans `GET /qorechain/pqc/v1/account/{address}`).
+`--pqc-key mypqc` joint une **preuve de possession** : la clé signe `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` et la chaîne la vérifie, de sorte que personne ne peut enregistrer une clé publique dont il ne détient pas la moitié privée. À partir de la v3.3.0, elle est requise sur les deux réseaux (mainnet à partir de la hauteur 4,881,500) : un enregistrement sans elle est refusé avant d'entrer dans un bloc, donc aucun frais n'est prélevé ; une preuve invalide dans un bloc donne le code `pqc` 231 et les frais sont prélevés. Les comptes déjà enregistrés n'ont rien à faire. À partir de la v3.2.4 (mainnet depuis le 23 octobre 2026, testnet depuis le 19 octobre 2026), l'enregistrement du compte indique aussi si une preuve a été vérifiée (`possession_proven`, dans `GET /qorechain/pqc/v1/account/{address}`).
 
 :::note Ce que la v3.2.3 a changé pour l'enregistrement des clés
 * Un compte **sans** clé enregistrée ne peut envoyer que l'enregistrement lui-même : toute autre transaction portant une extension de signature hybride est refusée. Enregistrez d'abord, puis signez tout le reste avec `tx pqc cosign`.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | Clé publique ML-DSA-87 de 2592 octets encodée en hexadécimal |
 | `hybrid`       | Type de clé (hybrid = classique + PQC)            |
 
-(`qorechaind tx pqc register-key` est la commande historique. Elle ne peut pas transporter de preuve de possession ; le testnet la refuse donc pour un premier enregistrement.)
+(`qorechaind tx pqc register-key` est la commande historique. Elle ne peut pas transporter de preuve de possession ; les deux réseaux la refusent donc à partir de la v3.3.0.)
 
 :::caution Définir `--gas` explicitement
 La clé publique ML-DSA-87 fait 2 592 octets, et son écriture sur la chaîne peut dépasser la limite de gas par défaut de 200 000 (les enregistrements sur le mainnet ont consommé entre 220 000 et 350 000 de gas). Sans `--gas 600000` (ou plus), la transaction peut échouer avec une erreur opaque `out of gas`. Les frais doivent être au moins égaux à la limite de gas multipliée par 0,1 uqor ; `--gas 600000` nécessite donc `--fees 60000uqor` ou plus.

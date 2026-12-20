@@ -51,12 +51,12 @@ PQC 操作は、格子ベースの署名、検証、鍵カプセル化を QoreCh
 
 ## 鍵の登録 {#key-registration}
 
-アカウントは `MsgRegisterPQCKey`（レガシー、デフォルトで Dilithium-5）または `MsgRegisterPQCKeyV2`（アルゴリズム認識）を介して PQC 鍵を明示的に登録します。チェーンが自ら鍵を登録することはなく、CLI のフローは `qorechaind tx pqc gen-key <name>` に続けて `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>` を実行するものです。ここで `<name>` は `gen-key` または `recover-key` で作成したローカル鍵です。従来の `register-key` コマンド（`MsgRegisterPQCKey`）は所有証明を含められないため、テストネットは初回登録にこれを受け付けません。すでに登録済みのアカウントは何もする必要はありません（[最初のトランザクション](/getting-started/first-transaction#register-pqc-key)を参照）。各メッセージには以下が含まれます。
+アカウントは `MsgRegisterPQCKey`（レガシー、デフォルトで Dilithium-5）または `MsgRegisterPQCKeyV2`（アルゴリズム認識）を介して PQC 鍵を明示的に登録します。チェーンが自ら鍵を登録することはなく、CLI のフローは `qorechaind tx pqc gen-key <name>` に続けて `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>` を実行するものです。ここで `<name>` は `gen-key` または `recover-key` で作成したローカル鍵です。従来の `register-key` コマンド（`MsgRegisterPQCKey`）は所有証明を含められないため、v3.3.0 以降は両ネットワークがこれを拒否します。すでに登録済みのアカウントは何もする必要はありません（[最初のトランザクション](/getting-started/first-transaction#register-pqc-key)を参照）。各メッセージには以下が含まれます。
 
 * **Sender**: 鍵を登録するアカウントアドレス。
 * **PublicKey**: PQC 公開鍵のバイト列。
 * **AlgorithmID**: PQC アルゴリズム識別子（v2 のみ）。
-* **ProofOfPossession**: 新しい鍵による署名（v2 のみ、v3.2.3 以降）。テストネットでは初回登録に必須で、メインネットでは任意です。[所有証明](#proof-of-possession)を参照してください。
+* **ProofOfPossession**: 新しい鍵による署名（v2 のみ、v3.2.3 以降）。v3.3.0 以降は両ネットワークですべての新規登録に必須です（それまでは v3.2.3 から任意）。[所有証明](#proof-of-possession)を参照してください。
 * **KeyType**: `hybrid` または `pqc_only` のいずれか（3 つ目の値 `classical_only` はスキーマ上にまだ存在しますが、v3.2.3 以降は拒否されます）:
 
 | 鍵タイプ          | 説明                                                                      |
@@ -85,7 +85,7 @@ v3.2.2 では関連するチェックが追加されました。登録は、そ�
 
 ### 所有証明 {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` には `proof_of_possession` フィールドがあり、証明が含まれている場合は検証されます。**テストネットでは初回登録にこれが必須**で、証明のない登録は拒否されます（`ErrInvalidProofOfPossession`、`pqc` モジュールのコード 231、手数料なし）。メインネットでは任意で、証明なしの登録も受け付けられます。証明は、登録される鍵による次のバイト列に対する署名です
+`MsgRegisterPQCKeyV2` には `proof_of_possession` フィールドがあり、v3.3.0 以降は<strong>両ネットワークで、すべての新規登録にこれが必須です</strong>（テストネットでは 2026 年 12 月 8 日から、メインネットでは高さ 4,881,500 から）。所有証明のない登録はブロックに入る前に拒否されるため、手数料は課金されません。ブロックに到達した無効な証明は `ErrInvalidProofOfPossession`（`pqc` モジュールのコード 231）で拒否され、手数料が課金されます。v3.2.3 から v3.3.0 までは、チェーンは証明がある場合にそれを検証し、証明は任意でした。それ以前に登録された鍵は期限なく引き続き動作し、後から `tx pqc prove-key`（`MsgProvePQCKeyPossession`）で証明できます。証明は、登録される鍵による次のバイト列に対する署名です
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

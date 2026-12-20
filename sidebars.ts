@@ -19,6 +19,7 @@ const sidebars: SidebarsConfig = {
         "introduction/what-is-qorechain",
         "introduction/architecture-overview",
         "introduction/key-features",
+        "introduction/whats-new-v330",
       ],
     },
     {
@@ -89,6 +90,7 @@ const sidebars: SidebarsConfig = {
         "user-guide/deploying-rollups",
         "user-guide/gas-abstraction",
         "user-guide/guardians",
+        "user-guide/quantum-vault",
       ],
     },
     {
@@ -120,6 +122,14 @@ const sidebars: SidebarsConfig = {
         "developer-guide/running-a-node",
         "developer-guide/node-operators-v328",
         "developer-guide/upgrade-v330",
+        "developer-guide/node-operators-v330",
+        "developer-guide/kem-keys",
+        "developer-guide/linked-key-signing",
+        "developer-guide/cross-vm-callback",
+        "developer-guide/svm-v330",
+        "developer-guide/qcb-bridge",
+        "developer-guide/usdt-gas",
+        "developer-guide/quantum-vault-cli",
         "developer-guide/exchange-integration",
       ],
     },
@@ -168,6 +178,7 @@ const sidebars: SidebarsConfig = {
         "rollups/data-availability",
         "rollups/zk-stark-withdrawals",
         "rollups/rdk-v328",
+        "rollups/rdk-v330",
       ],
     },
     {
@@ -362,6 +373,7 @@ const sidebars: SidebarsConfig = {
       },
       items: [
         "qorex/overview",
+        "qorex/whats-new-129",
         "qorex/browser-extension",
         "qorex/getting-started",
         "qorex/send-and-receive",

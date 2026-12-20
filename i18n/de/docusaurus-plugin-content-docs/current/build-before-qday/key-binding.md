@@ -78,7 +78,7 @@ So gehen Sie vor:
 `ensurePqcRegistered` kann gefahrlos erneut aufgerufen werden. Es liest zuerst Ihr Konto. Ist Ihr Schlüssel bereits gebunden, sendet es nichts. Ist ein **anderer** Schlüssel gebunden, bricht es mit `PqcKeyMismatchError` ab und sendet nichts. Wenn Sie eine zweite Registrierung von Hand senden, lehnt die Chain sie ab und **nimmt trotzdem die Gebühr**. Lassen Sie daher die Prüfung vom Helfer erledigen.
 
 :::note Was die Chain heute verlangt
-Die Chain prüft einen Besitznachweis, sobald einer vorhanden ist, und lehnt die Registrierung ab, wenn er sich nicht verifizieren lässt. Das SDK und QoreX fügen selbst einen bei. Im Mainnet wird eine Registrierung ohne Nachweis weiterhin akzeptiert. Im Testnet muss ab Release v3.2.8 die erste Transaktion eines neuen Kontos diese Registrierung sein. Details: [Post-Quanten-Signierung](/developer-guide/post-quantum-signing#proof-of-possession).
+Ab v3.3.0 (Mainnet ab Höhe 4,881,500, Testnet seit dem 8. Dezember 2026) muss jede neue Registrierung einen Besitznachweis tragen, in beiden Netzwerken. Eine Registrierung ohne ihn wird abgelehnt, bevor sie in einen Block gelangt, es wird also keine Gebühr erhoben. Das SDK und QoreX fügen selbst einen bei. Seit Release v3.2.8 muss die erste Transaktion eines neuen Kontos diese Registrierung sein. Details: [Post-Quanten-Signierung](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. Nach der Bindung ist alles hybrid {#hybrid}

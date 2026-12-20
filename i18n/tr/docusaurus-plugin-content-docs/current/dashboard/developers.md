@@ -91,7 +91,7 @@ Yayımlanmamış bir paket "This package is not on its registry yet, so there is
 1. **PQ key status** sekmesini açın ve ağı seçin.
 2. Bir **Account address** girin (`qor1...`, `0x...` veya `qorvaloper1...`). Sayfa biçimi ve sağlama toplamını kontrol eder ve bir yazım hatasını bildirir.
 3. **Check**'i seçin.
-4. **Registered PQC key** alanını okuyun: bir anahtarın kayıtlı olup olmadığı, **Algorithm** (ML-DSA-87), **Key type** (hybrid), **Proof of possession** (zincirin bunu isteğe bağlı saydığı notuyla) ve **Public key** (2592 bayt, kısaltılmış, kopyalama düğmeli). Anahtarı olmayan bir hesap "This account has no PQC key registered on this network." mesajını gösterir.
+4. **Registered PQC key** alanını okuyun: bir anahtarın kayıtlı olup olmadığı, **Algorithm** (ML-DSA-87), **Key type** (hybrid), **Proof of possession** (v3.3.0'dan önce kaydedilen anahtarlarda kanıt görünmeyebilir, çünkü o zaman isteğe bağlıydı; v3.3.0'dan beri her yeni kayıt bir kanıt taşır) ve **Public key** (2592 bayt, kısaltılmış, kopyalama düğmeli). Anahtarı olmayan bir hesap "This account has no PQC key registered on this network." mesajını gösterir.
 5. **EVM authorisation window** alanını okuyun: **State** (**Open** veya **Closed**), **Blocks left**, **Transactions used** ("3 of 20" biçiminde), **Value used**, **Opened / expiry height** ve pencerenin **Native QOR transfers only** olup olmadığı, varsa izin verilen hedeflerle birlikte. Hiç pencere açmamış bir hesap "No EVM authorisation window has been opened for this account." mesajını gösterir.
 
 Pencere, hesabın ML-DSA-87 anahtarıyla native hattan açılır ve blok sınırına veya işlem sınırına ulaşıldığında kapanır; bkz. [EVM yetkilendirme penceresi](/developer-guide/evm-development#evm-window).

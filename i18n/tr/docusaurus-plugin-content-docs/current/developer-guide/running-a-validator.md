@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc` bir **sahiplik kanıtı** (proof of possession) ekler: anahtar `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` değerini imzalar ve zincir bunu doğrular; böylece hiç kimse özel yarısına sahip olmadığı bir açık anahtarı kaydedemez. Ana ağda isteğe bağlıdır ve önerilir. Test ağı bunu ilk kayıt için zorunlu kılar ve kanıtsız olanı reddeder (`pqc` kodu 231, ücret alınmaz). Zaten kayıtlı hesaplar hiçbir şey yapmaz. v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri) hesap kaydı ayrıca bir kanıtın doğrulanıp doğrulanmadığını da bildirir (`possession_proven`, `GET /qorechain/pqc/v1/account/{address}` içinde).
+`--pqc-key mypqc` bir **sahiplik kanıtı** (proof of possession) ekler: anahtar `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)` değerini imzalar ve zincir bunu doğrular; böylece hiç kimse özel yarısına sahip olmadığı bir açık anahtarı kaydedemez. v3.3.0'dan itibaren her iki ağda da zorunludur (ana ağda 4.881.500 yüksekliğinden itibaren): kanıtsız bir kayıt bloğa girmeden reddedilir, bu yüzden ücret alınmaz; bir bloktaki geçersiz kanıt `pqc` kodu 231'dir ve ücrete mal olur. Zaten kayıtlı hesaplar hiçbir şey yapmaz. v3.2.4'ten itibaren (ana ağda 23 Ekim 2026'dan beri, test ağında 19 Ekim 2026'dan beri) hesap kaydı ayrıca bir kanıtın doğrulanıp doğrulanmadığını da bildirir (`possession_proven`, `GET /qorechain/pqc/v1/account/{address}` içinde).
 
 :::note v3.2.3'ün anahtar kaydında değiştirdikleri
 * Kayıtlı anahtarı **olmayan** bir hesap yalnızca kaydın kendisini gönderebilir: hibrit imza uzantısı taşıyan diğer tüm işlemler reddedilir. Önce kaydolun, ardından diğer her şeyi `tx pqc cosign` ile imzalayın.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | Hex kodlamasında 2592 bayt uzunluğunda ML-DSA-87 açık anahtarı |
 | `hybrid`       | Anahtar türü (hybrid = hem klasik hem PQC)                |
 
-(`qorechaind tx pqc register-key` eski komuttur. Sahiplik kanıtı taşıyamaz, bu yüzden test ağı onu ilk kayıt için reddeder.)
+(`qorechaind tx pqc register-key` eski komuttur. Sahiplik kanıtı taşıyamaz, bu yüzden v3.3.0'dan itibaren her iki ağ da onu reddeder.)
 
 :::caution `--gas` değerini açıkça belirtin
 ML-DSA-87 açık anahtarı 2.592 bayt uzunluğundadır ve bunu zincir üzerine yazmak varsayılan 200.000 gas limitini aşabilir (ana ağdaki kayıtlar 220.000 ile 350.000 arasında gas kullanmıştır). `--gas 600000` (veya daha yüksek) belirtilmeden işlem, belirsiz bir `out of gas` hatasıyla başarısız olabilir. Ücret en az gas limitinin 0,1 uqor ile çarpımı kadar olmalıdır; dolayısıyla `--gas 600000` için `--fees 60000uqor` veya daha fazlası gerekir.

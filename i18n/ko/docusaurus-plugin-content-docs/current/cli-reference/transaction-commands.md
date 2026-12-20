@@ -55,7 +55,7 @@ qorechaind tx <module> <command> [args] [flags]
 
 `hybrid_signature_mode`는 두 네트워크 모두에서 `required`입니다(`qorechaind query pqc hybrid-mode`). 모든 Cosmos 경로 트랜잭션은 secp256k1 서명과 함께 ML-DSA-87(Dilithium-5) 서명을 포함해야 하며, 일반적인 `tx bank send ... -y`는 거부됩니다(코드스페이스 `pqc`, 코드 20. 계정에 등록된 키가 아직 없으면 코드 8). 메인넷 v3.2.3 이후의 유일한 예외는 다음과 같습니다:
 
-- 아직 키가 없는 계정의 **첫 번째** PQC 키 등록(`register-key-v2`. 레거시 `register-key`는 테스트넷에서 거부됨). 새 계정이 부트스트랩할 수 있도록 하기 위한 것입니다.
+- 아직 키가 없는 계정의 **첫 번째** PQC 키 등록(`register-key-v2`. 레거시 `register-key`는 v3.3.0부터 두 네트워크 모두에서 거부됨). 새 계정이 부트스트랩할 수 있도록 하기 위한 것입니다.
 - 사용 가능한 키가 없는 계정 레코드를 `register-key-v2`로 복구하는 경우
 - 등록된 PQC 키가 없는 계정의 `tx slashing unjail`
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-계정에 PQC 공개 키를 등록합니다(레거시 명령어: 알고리즘은 Dilithium-5). 레거시 명령어는 소유 증명을 담을 수 없으므로 테스트넷은 첫 등록에 이 명령어를 거부합니다(`pqc` 코드 231, 수수료 없음). 두 네트워크 모두에서 아래의 `register-key-v2`를 사용하세요. 첫 등록은 클래식 키만으로 서명하며, 이것이 부트스트랩 예외입니다. 이미 키가 있는 계정은 하이브리드 서명을 해야 합니다(`--generate-only` 후 `tx pqc cosign`).
+계정에 PQC 공개 키를 등록합니다(레거시 명령어: 알고리즘은 Dilithium-5). 레거시 명령어는 소유 증명을 담을 수 없으므로 v3.3.0부터 두 네트워크 모두 이 명령어를 거부합니다. 아래의 `register-key-v2`를 사용하세요. 첫 등록은 클래식 키만으로 서명하며, 이것이 부트스트랩 예외입니다. 이미 키가 있는 계정은 하이브리드 서명을 해야 합니다(`--generate-only` 후 `tx pqc cosign`).
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm`은 `dilithium5`(또는 `1`)입니다. `mlkem1024`는 서명할 수 없으므로 체인은 이를 계정 키로 거부합니다(코드 10). ML-KEM 암호화 키는 `tx pqc register-kem-key`로 게시하세요. `key_type`은 `hybrid` 또는 `pqc_only`입니다.
 
-**소유 증명.** `--pqc-key <name>`(`gen-key` 또는 `recover-key`로 만든 키)을 지정하면 명령어가 소유 증명을 첨부합니다. 이는 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 대한 새 키 자신의 서명입니다. 체인은 증명이 있으면 이를 검증하고, 검증에 실패하면 등록을 거부합니다(코드 231). 메인넷에서는 증명 없는 등록이 허용되지만, 테스트넷은 증명이 없는 첫 등록을 거부합니다(코드 231, 수수료 없음). 이미 등록된 계정은 아무것도 할 필요가 없습니다. 증명에는 체인, 알고리즘, 계정, 키가 명시되어 있으므로 다른 계정이나 네트워크에 대해서는 아무것도 증명하지 못합니다. 트랜잭션에 4,627바이트 서명이 하나 추가되므로 가스 한도를 `600000`으로 유지하세요. 증명은 메시지의 `proof_of_possession` 필드로 전달됩니다. TypeScript SDK 0.9.0은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 자동으로 증명을 첨부합니다. 이전 SDK 릴리스와 `@qorechain/wallet-adapter`는 첨부하지 않으므로, 이를 통한 등록에는 증명이 포함되지 않습니다(직접 추가하지 않는 한).
+**소유 증명.** `--pqc-key <name>`(`gen-key` 또는 `recover-key`로 만든 키)을 지정하면 명령어가 소유 증명을 첨부합니다. 이는 `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`에 대한 새 키 자신의 서명입니다. v3.3.0부터 두 네트워크 모두에서 모든 신규 등록에 필수입니다(메인넷은 높이 4,881,500부터). 증명이 없는 등록은 블록에 들어가기 전에 거부되므로 수수료가 부과되지 않으며, 블록에 도달한 잘못된 증명은 코드 231로 거부되고 수수료가 부과됩니다. v3.3.0 이전에는 선택 사항이었으며 있으면 검증되었습니다. 이전에 등록된 키는 계속 작동하며 나중에 `tx pqc prove-key`로 증명할 수 있습니다. 이미 등록된 계정은 아무것도 할 필요가 없습니다. 증명에는 체인, 알고리즘, 계정, 키가 명시되어 있으므로 다른 계정이나 네트워크에 대해서는 아무것도 증명하지 못합니다. 트랜잭션에 4,627바이트 서명이 하나 추가되므로 가스 한도를 `600000`으로 유지하세요. 증명은 메시지의 `proof_of_possession` 필드로 전달됩니다. TypeScript SDK 0.9.0은 네트워크가 v3.2.3을 적용한 뒤에는 `ensurePqcRegistered`를 통해 자동으로 증명을 첨부합니다. 이전 SDK 릴리스와 `@qorechain/wallet-adapter`는 첨부하지 않으므로, 이를 통한 등록에는 증명이 포함되지 않습니다(직접 추가하지 않는 한).
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

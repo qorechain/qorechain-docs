@@ -51,12 +51,12 @@ These same primitives — ML-DSA (FIPS-204), ML-KEM (FIPS-203), and SHAKE-256 (F
 
 ## Key Registration {#key-registration}
 
-Accounts register PQC keys explicitly via `MsgRegisterPQCKey` (legacy, defaults to Dilithium-5) or `MsgRegisterPQCKeyV2` (algorithm-aware); the chain never registers a key on its own, and the CLI flow is `qorechaind tx pqc gen-key <name>` followed by `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, where `<name>` is the local key from `gen-key` or `recover-key`. The legacy `register-key` command (`MsgRegisterPQCKey`) cannot carry a proof of possession, and the testnet refuses it for a first registration. Accounts that are already registered need to do nothing (see [First Transaction](/getting-started/first-transaction#register-pqc-key)). Each message includes:
+Accounts register PQC keys explicitly via `MsgRegisterPQCKey` (legacy, defaults to Dilithium-5) or `MsgRegisterPQCKeyV2` (algorithm-aware); the chain never registers a key on its own, and the CLI flow is `qorechaind tx pqc gen-key <name>` followed by `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, where `<name>` is the local key from `gen-key` or `recover-key`. The legacy `register-key` command (`MsgRegisterPQCKey`) cannot carry a proof of possession, so from v3.3.0 both networks refuse it. Accounts that are already registered need to do nothing (see [First Transaction](/getting-started/first-transaction#register-pqc-key)). Each message includes:
 
 * **Sender**: The account address registering the key.
 * **PublicKey**: The PQC public key bytes.
 * **AlgorithmID**: The PQC algorithm identifier (v2 only).
-* **ProofOfPossession**: Signature by the new key (v2 only, from v3.2.3), required on the testnet for a first registration and optional on mainnet; see [Proof of possession](#proof-of-possession).
+* **ProofOfPossession**: Signature by the new key (v2 only, from v3.2.3), required for every new registration on both networks from v3.3.0 (optional from v3.2.3 until then); see [Proof of possession](#proof-of-possession).
 * **KeyType**: One of `hybrid` or `pqc_only` (a third value, `classical_only`, still exists in the schema but is refused since v3.2.3):
 
 | Key Type         | Description                                                              |
@@ -85,7 +85,7 @@ Nodes also screen these cases in the mempool, so a transaction that can only fai
 
 ### Proof of possession {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` has a `proof_of_possession` field, and a proof that is present is verified. **The testnet requires it for a first registration** and refuses one without it (`ErrInvalidProofOfPossession`, code 231 in module `pqc`, no fee). On mainnet it is optional: a registration without it is accepted. The proof is a signature by the key being registered over
+`MsgRegisterPQCKeyV2` has a `proof_of_possession` field, and from v3.3.0 **every new registration must carry it, on both networks** (the testnet since 8 December 2026, mainnet from height 4,881,500). A registration without it is refused before it enters a block, so no fee is charged; an invalid proof that reaches a block is refused with `ErrInvalidProofOfPossession` (code 231 in module `pqc`) and the fee is charged. From v3.2.3 until v3.3.0 the chain verified a proof when it was present and it was optional. Keys registered earlier keep working with no deadline and can be proven later with `tx pqc prove-key` (`MsgProvePQCKeyPossession`). The proof is a signature by the key being registered over
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

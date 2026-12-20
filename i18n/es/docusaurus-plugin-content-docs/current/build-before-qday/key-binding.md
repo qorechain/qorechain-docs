@@ -78,7 +78,7 @@ Cómo se hace:
 `ensurePqcRegistered` se puede volver a llamar sin riesgo. Primero lee tu cuenta. Si tu clave ya está vinculada, no envía nada. Si hay una clave **distinta** vinculada, se detiene con `PqcKeyMismatchError` y no envía nada. Si envías un segundo registro a mano, la cadena lo rechaza y **aun así cobra la comisión**, así que deja que el ayudante haga la comprobación.
 
 :::note Qué exige la cadena hoy
-La cadena comprueba una prueba de posesión siempre que haya una, y rechaza el registro si no se verifica. El SDK y QoreX adjuntan una por sí solos. En mainnet todavía se acepta un registro sin prueba. En la testnet, desde la versión v3.2.8, la primera transacción de una cuenta nueva debe ser este registro. Detalles: [Firma poscuántica](/developer-guide/post-quantum-signing#proof-of-possession).
+Desde v3.3.0 (mainnet desde la altura 4,881,500, testnet desde el 8 de diciembre de 2026) todo registro nuevo debe llevar una prueba de posesión, en ambas redes. Un registro sin ella se rechaza antes de entrar en un bloque, así que no se cobra comisión. El SDK y QoreX adjuntan una por sí solos. Desde la versión v3.2.8 la primera transacción de una cuenta nueva debe ser este registro. Detalles: [Firma poscuántica](/developer-guide/post-quantum-signing#proof-of-possession).
 :::
 
 ## 3. Tras vincular, todo es híbrido {#hybrid}

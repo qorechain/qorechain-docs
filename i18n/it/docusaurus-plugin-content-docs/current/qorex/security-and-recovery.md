@@ -66,7 +66,7 @@ Fare entrambe le cose è l'opzione più sicura - la frase ti protegge se cambi d
 
 La schermata **Sicurezza** mostra lo stato on-chain in tempo reale della tua chiave ML-DSA-87: **"Si registra al primo trasferimento"** → **"Registrata on-chain ✓"**. L'algoritmo è **ML-DSA-87** (deterministico, ibrido con secp256k1).
 
-I siti web non possono chiedere a QoreX di registrare, migrare o ruotare la tua chiave ML-DSA-87. La registrazione avviene da sola con il tuo primo trasferimento e non richiede nulla da parte tua - dalla v3.2.3 la chain accetta anche una *prova di possesso* insieme alla registrazione (opzionale sulla mainnet; la testnet rifiuta una prima registrazione che ne sia priva), che QoreX gestisce in modo invisibile nelle build attuali degli store. Puoi anche [ruotare la chiave](#pqc-rotation) tu stesso, o [riparare](#pqc-repair) un record che non può più firmare. Vedi [Rotazione della chiave](/developer-guide/post-quantum-signing#key-rotation) per il meccanismo sottostante.
+I siti web non possono chiedere a QoreX di registrare, migrare o ruotare la tua chiave ML-DSA-87. La registrazione avviene da sola con il tuo primo trasferimento e non richiede nulla da parte tua - dalla v3.2.3 la chain accetta anche una *prova di possesso* insieme alla registrazione (opzionale fino alla v3.3.0, obbligatoria per ogni nuova registrazione su entrambe le reti dalla v3.3.0), che QoreX gestisce in modo invisibile nelle build attuali degli store. Puoi anche [ruotare la chiave](#pqc-rotation) tu stesso, o [riparare](#pqc-repair) un record che non può più firmare. Vedi [Rotazione della chiave](/developer-guide/post-quantum-signing#key-rotation) per il meccanismo sottostante.
 
 ### Riparare una chiave che non può più firmare {#pqc-repair}
 

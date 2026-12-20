@@ -57,7 +57,7 @@ CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: or
 
 ### Solidity Örneği
 
-Düğüm, önderlenmiş işlevin girdisini 4 baytlık bir seçici (selector) ve ardından `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` işlevinin ABI ile kodlanmış argümanları olarak çözer (seçici `0x3c11078c`). `targetVM`, bir QoreChain Native sözleşmesi için `1`'dir ve bir SVM programı için `2`'dir (test ağı, bkz. [EVM'den SVM'ye](#evm-to-svm)); `0` EVM'dir ve köprü onu hedef olarak reddeder. Bir QoreChain Native hedefi için `targetContract`, dize olarak sözleşmenin bech32 adresidir ve `payload`, UTF-8 JSON baytları olarak sözleşmenin execute mesajıdır. v3.2.5'ten beri precompile, hedefin yanıtını `abi.encode(bytes)` olarak döndürür; bunu `abi.decode(ret, (bytes))` ile çözün.
+Düğüm, önderlenmiş işlevin girdisini 4 baytlık bir seçici (selector) ve ardından `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` işlevinin ABI ile kodlanmış argümanları olarak çözer (seçici `0x3c11078c`). Hedefin aynı işlem sırasında kendisini geri çağırabilmesini isteyen bir sözleşme bunun yerine `executeCrossVMCallWithCallback(uint8,string,bytes)` işlevini kullanır (seçici `0xe152b7a0`, aynı argümanlar ve sonuç); `targetVM` üzerinde `0x80` bitini eski seçiciyle ayarlamak (`0x81`, `0x82`) reddedilir. Bkz. [Geri Çağırmalı VM'ler Arası Çağrılar](/developer-guide/cross-vm-callback). `targetVM`, bir QoreChain Native sözleşmesi için `1`'dir ve bir SVM programı için `2`'dir (test ağı, bkz. [EVM'den SVM'ye](#evm-to-svm)); `0` EVM'dir ve köprü onu hedef olarak reddeder. Bir QoreChain Native hedefi için `targetContract`, dize olarak sözleşmenin bech32 adresidir ve `payload`, UTF-8 JSON baytları olarak sözleşmenin execute mesajıdır. v3.2.5'ten beri precompile, hedefin yanıtını `abi.encode(bytes)` olarak döndürür; bunu `abi.decode(ret, (bytes))` ile çözün.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Bu düzene uymayan bir payload, örneğin yanlış veri uzunluğuna sahip olan v
 
 ---
 
-## Mesaj Yaşam Döngüsü
+## Mesaj Yaşam Döngüsü {#message-lifecycle}
 
 Kuyruğa alınan her VM'ler arası mesaj, tanımlanmış bir dizi durum arasında geçiş yapar:
 

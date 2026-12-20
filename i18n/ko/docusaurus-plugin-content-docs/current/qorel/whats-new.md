@@ -9,6 +9,17 @@ sidebar_position: 2
 
 이 페이지는 각 QORel 릴리스가 추가하는 내용을 나열합니다. Hermes에서, 또는 이전 QORel에서 옮겨 갈지 판단하는 운영자를 위한 것이며, 릴리스가 하는 일을 확인 가능한 동작으로만 서술합니다. QORel은 Hermes 1.13.3(Informal Systems, Apache-2.0)을 기반으로 하며, 아래의 모든 변경은 그 기반 위에 더해진 것입니다. 목록에 없는 것은 Hermes와 동일하게 동작합니다.
 
+## 체인 v3.3.0과 IBC {#chain-v330}
+
+이 절은 새로운 QORel 릴리스가 아니라 체인에 관한 것입니다. QoreChain v3.3.0이 릴레이어에 어떤 변화를 가져오는지 설명합니다. QORel은 하이브리드 서명(ML-DSA-87과 secp256k1)으로 QoreChain 트랜잭션에 서명하며, v3.3.0은 릴레이 트랜잭션을 포함한 모든 트랜잭션에 이를 요구합니다.
+
+- **헤더 증명.** v3.3.0에는 라이트 클라이언트가 상대 체인 헤더를 받아들이기 전에 포스트 양자 증명자 위원회의 공동 서명을 요구할 수 있는 메커니즘이 있습니다. 거버넌스가 위원회를 설정하기 전까지는 아무 일도 하지 않습니다. 어느 네트워크에도 위원회가 설정되어 있지 않고 활성화되어 있지도 않습니다. 2026년 12월 20일(22:40 UTC)에 `GET https://api-testnet.qore.host/qorechain/pqc/v1/ibc_attestors`는 `{"params":{"attestors":[],"threshold":2,"allowed_algorithms":[1],"consumed_retention_seconds":"0"},"feature_enabled":true}`로 응답했습니다. 임계값은 2이고 증명자 목록은 비어 있습니다. 릴레이어는 지금과 같이 업데이트를 보냅니다.
+- **sign bytes에 설정할 것은 없습니다.** QORel은 체인의 프로토콜 기능(`pqc-sign-bytes-v2`)에서 sign-bytes 버전을 스스로 선택하며, 이전 체인에서는 업그레이드 기록으로 대체합니다. 두 QoreChain 네트워크 모두 이 기능이 활성화되었다고 보고하므로 운영자가 설정할 것은 없습니다.
+- **체인 업그레이드 중에도.** 테스트넷 v3.3.0 업그레이드(2026년 12월 8일, 높이 11,529,500에서 정지) 동안 QORel은 재시작 없이 계속 실행되었습니다. 노드가 재시작한 뒤 4초 이내에 노드에 다시 연결되었고, 정지 전의 마지막 트랜잭션과 그 뒤의 첫 트랜잭션이 모두 성공했습니다.
+- **테스트넷에서 열 개의 상대 네트워크로 테스트했습니다.** 2026년 12월 20일에 테스트넷에는 열린 전송 채널이 10개(`channel-0`부터 `channel-9`까지, `GET /ibc/core/channel/v1/channels`에서 읽음) 있었으며, Cosmos Hub, Osmosis, Injective, Akash, Celestia, Coreum, dYdX, Fetch, Allora, ixo 테스트 네트워크와 테스트했습니다.
+- **메인넷.** QORel을 통한 IBC는 v3.3.0에 내장되어 있으며, 거버넌스를 통해 단계적으로 메인넷에서 열립니다. 업그레이드 시점에는 열린 메인넷 채널이 없습니다.
+- **변경되지 않은 것.** QORel은 여전히 IBC v1만 릴레이합니다. [이번 릴리스에 없는 것](#not-in-this-release)을 참조하세요.
+
 ## 0.1.0 {#v0-1-0}
 
 첫 릴리스. 테스트넷 전용입니다. 파일은 [릴리스 페이지](https://github.com/qorechain/QORel/releases)에 있습니다.

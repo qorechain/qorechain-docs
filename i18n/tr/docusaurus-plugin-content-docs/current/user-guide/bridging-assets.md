@@ -19,6 +19,12 @@ Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM chain ID **9800**, 
 
 ---
 
+## v3.3.0 ile durum {#status-v330}
+
+QCB köprüsü v3.3.0'a yerleşiktir ve mainnet'te yönetişim yoluyla adım adım açılır. Ethereum, Base, BNB Chain ve Solana için QoreChain'in kendi hafif istemcilerini kullanır ve bir kuantum sonrası onay komitesi gerektirir. Mainnet'te yükseltmede kapalıdır; önce gelen yatırmalar açılır, giden transferler ve wQOR harici bir denetimden sonrasına kadar kapalı kalır. Testnet'te, 20 Aralık 2026'da kontrol edildiğinde yazılım canlıdır, test için üç köprü doğrulayıcısı kayıtlıdır ve dört rotanın hepsi hâlâ `pending` durumundadır, yatırmalar kapalıdır. Nasıl çalıştığı için [QCB: Kendi Hafif İstemcilerine Sahip QoreChain Köprüsü](/developer-guide/qcb-bridge) sayfasını okuyun. Bu sayfanın aşağısındaki bazı sayılar ve adımlar önceki tasarımdan gelir ve o sayfayla değiştirilmektedir.
+
+---
+
 ## Bağlantıya Genel Bakış
 
 QoreChain'in iki köprüleme protokolü sağlaması tasarlanmıştır:

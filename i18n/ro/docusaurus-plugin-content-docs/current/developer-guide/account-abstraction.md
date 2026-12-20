@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**Exemplu MetaMask** (EIP-191 `personal_sign` de la adresa de 20 de octeți conectată):
+**Exemplu MetaMask** (EIP-191 `personal_sign` de la adresa de 20 de octeți conectată). De la v3.3.0 portofelul semnează un text lizibil sau date tipizate EIP-712, în loc de digestul simplu; constructorul întreabă rețeaua când transmiteți `rest: <REST URL>` (vezi [Chei legate: autorizare lizibilă și EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Helperele Phantom și ed25519 și builder-ele Python, Go, Rust și Java nu au fo
 Codul de semnare din pasul 1 a fost rulat cu chei de unică folosință: dovezile ed25519 și secp256k1 comprimată se verifică față de cheile lor publice, iar dovada EIP-191 recuperează adresa de 20 de octeți pentru care a fost făcută. Rutele de citire `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` și o căutare de tranzacție după hash au răspuns toate pe testnet (căutarea unui hash necunoscut răspunde `404`). Formele comenzilor `link-message` și `--possession-proof` sunt luate din codul sursă al nodului v3.2.8 și nu au fost rulate aici. Codul de semnare a fost rulat cu chei de unică folosință; un eveniment real `abstractaccount_execution_failed` nu este arătat.
 
 Vedeți și: [Semnarea post-cuantică](/developer-guide/post-quantum-signing), [Endpoint-uri REST și gRPC](/api-reference/rest-grpc-endpoints), [Autentificatori în SDK](/sdk/guides/authenticators), [Fereastra de autorizare EVM](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Autorizare lizibilă pentru cheile legate.** O cheie legată de tip MetaMask (adresă Ethereum de 20 de octeți) semnează textul lizibil „QoreChain authorization v1” sau date tipizate EIP-712, niciodată un digest simplu. Un digest simplu este refuzat cu codespace `abstractaccount`, codul `11`. Testnet-ul impune asta acum (funcția de protocol `aa-eth-sign-typed`); mainnet o primește odată cu upgrade-ul v3.3.0. Forma lizibilă ed25519 (Phantom) este încorporată, dar comutatorul ei este pregătit și neactivat, așa că cheile Phantom semnează în continuare digestul. Detalii, formatul exact și un exemplu lucrat: [Chei legate: autorizare lizibilă și EIP-712](/developer-guide/linked-key-signing).
+* **Conturile abstracte rămân dezactivate pe mainnet.** Upgrade-ul nu activează modulul (`enabled: false` pe mainnet, `true` pe testnet, verificat la 20 decembrie 2026). Doar o decizie de guvernanță îl activează.
+* **Circuit breaker.** O execuție este refuzată (codespace `abstractaccount`, codul `21`) cât timp mesajul pe care îl reprezintă (`MsgSend` pentru `MsgExecuteCosmos`, `MsgEthereumTx` pentru `MsgExecuteEVM`) este oprit de circuit breaker.
 
 ## Interogarea Conturilor Abstracte
 

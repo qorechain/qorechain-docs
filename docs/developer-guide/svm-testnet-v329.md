@@ -552,7 +552,7 @@ qorechaind tx pqc cosign relay.json --from mykey --pqc-key mykey-mldsa \
 
 Set `--gas` and `--fees` from a dry run: run `tx pqc cosign` with `--dry-run` first (it prints a gas estimate and sends nothing), then use the estimate plus 30% as `<GAS>`, and a fee of at least `<GAS>` times 0.1 uqor as `<FEES>`. A simple transfer needs roughly 300,000 to 400,000 gas, and a deploy or a proposal that carries code needs much more.
 
-Measured on the testnet: a simple transfer relayed this way used 327,570 gas, so use `--gas 400000 --fees 40000uqor`; 300,000 runs out of gas. The payer is also charged the Solana fee it signed (50,000,000 lamports, 0.05 QOR, on the testnet from v3.3.0).
+Measured on the testnet on 21 December 2026 (v3.3.0): a one-signature transfer relayed this way used 399,312 gas, and 400,000 ran out of gas once, so use `--gas 500000 --fees 50000uqor`. The carrier fee cannot be higher than the Solana fee the transaction signed (50,000 uqor for one signature), so 500,000 gas is the most a plain transaction can carry; a bigger carrier (a deploy instruction used 1,054,047 gas) needs a priority fee, see [Fees](#fees). The payer is also charged the Solana fee it signed (50,000,000 lamports, 0.05 QOR, on the testnet from v3.3.0).
 
 The account in `--from` is the relayer. It signs the carrier and pays its gas, and the Solana fee payer reimburses it. The relayer gains no authority over the Solana transaction. The carrier's fee must be covered by what the Solana transaction pays: 50,000 uqor for one signature. This is practical for a transfer or a call, not for a deploy of many write transactions. This route was not run on the live testnet for this page.
 
@@ -607,7 +607,7 @@ Texts marked "live" were seen on the live testnet on 22 November 2026. The other
 | ----- | -------------- | ------ |
 | `GET /qorechain/svm/v1/params` and `/cluster_info` | live testnet, 22 November 2026 | `enabled` and `execution_enabled` both `true` |
 | `getHealth`, `getVersion`, `getGenesisHash`, `getLatestBlockhash` (base58), `getMinimumBalanceForRentExemption(1024)` | live testnet, 22 November 2026 | `ok`; `1.18.0-qorechain`; genesis hash as above; 44-character base58 blockhash; 8,017,920 lamports |
-| `getFeeForMessage` and `simulateTransaction` for a one-signature transfer | live testnet, 22 November 2026 | fee 45,000,000 lamports (0.045 QOR); an unfunded payer gives `InsufficientFundsForFee` |
+| `getFeeForMessage` and `simulateTransaction` for a one-signature transfer | live testnet, 22 November 2026 | fee 45,000,000 lamports (0.045 QOR) under v3.2.9; an unfunded payer gives `InsufficientFundsForFee`. Read again on 21 December 2026 under v3.3.0: 50,000,000 lamports (0.05 QOR) |
 | Key-proof nonce route and window routes | live testnet, 22 November 2026 | nonce 0, `sign_bytes` as in Step 4; `found` `false` for an address with no window |
 | Key-proof script of Step 4 against the published example | live testnet route, 22 November 2026 | signature identical to the table |
 | Program build with `cargo build-sbf` (4.0.0, platform tools v1.53) | local machine, 22 November 2026 | 18,896-byte `hello.so` |

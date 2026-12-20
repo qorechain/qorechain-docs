@@ -51,7 +51,7 @@ Hermes documenta el conjunto completo en su [guía de telemetría](https://herme
 | Paquetes y confirmaciones pendientes en tus canales | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | Saldo del relayer en cada cadena | `qorel keys balance --chain <id>`, o `wallet_balance` |
 | Clave poscuántica lista | `qorel keys pqc-status` informa `ready_to_relay: true` |
-| Frescura del cliente | QORel actualiza un cliente a un tercio de su periodo de confianza; configura una alerta si un cliente no se ha actualizado durante aproximadamente la mitad de ese periodo |
+| Tiempo restante antes de que expire un cliente | Periodo de confianza menos la antigüedad del último estado de consenso del cliente, en ambos lados de cada canal; véase [Tiempo restante antes de que expire un cliente](#client-expiry) |
 | Errores | `broadcast_errors` y `simulate_errors` en aumento |
 
 Una pequeña comprobación del estado de la clave, adecuada para cron o un agente de monitorización:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 Termina con un código distinto de cero cuando la clave no está lista.
+
+### Tiempo restante antes de que expire un cliente {#client-expiry}
+
+QORel actualiza un cliente a un tercio de su periodo de confianza. Si la actualización se detiene, el cliente expira cuando pasa el periodo de confianza, y el canal se detiene con él. Vigilar la antigüedad de la última actualización no basta, porque el periodo de confianza difiere según el cliente. Vigila el tiempo restante:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+Alertas recomendadas:
+
+1. **Queda menos de la mitad del periodo de confianza.** La actualización se ha detenido.
+2. **Quedan menos de 6 horas.** Actualiza a mano ahora: `qorel update client --host-chain <chain> --client <client>`.
+3. **Un cliente que no se puede leer.** Trata una lectura fallida como una alerta, para que un fallo silencioso de la sonda no oculte un cliente a punto de expirar.
+
+Cuenta ambos lados de cada canal: el cliente en QoreChain y el cliente en la cadena socia. Cada lado se lee del endpoint REST de esa cadena.
+
+Una comprobación que funciona contra REST público. Lee el estado del cliente (`trusting_period` y `latest_height`) de `/ibc/core/client/v1/client_states/{client}`, luego la marca de tiempo del estado de consenso en esa altura, y termina con un código distinto de cero cuando se aplica una alerta o falla una lectura:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+Para encontrar el cliente de un canal, léelo desde el canal (aquí `channel-0`, el canal de prueba de Cosmos Hub) y luego ejecuta el script con el id de cliente que devuelve:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+Salida en la testnet de QoreChain, leída el 20 de diciembre de 2026 a las 22:40 UTC:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+El periodo de confianza de este cliente es de 14 días (1,209,600 s), y se había actualizado dos minutos antes. Ejecuta el mismo script con el endpoint REST de la cadena socia y el id de cliente del lado de la socia para cubrir la otra mitad. Solo se ejecutó el lado de QoreChain para esta página.
 
 ### Registros {#logs}
 

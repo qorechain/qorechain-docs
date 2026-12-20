@@ -168,12 +168,12 @@ aggiunto per la v3.2.4 (i builder e le letture dello staking-tier, `fetchAuthNon
 letture delle funzionalità di protocollo, vedi
 [Cosa ha aggiunto la 0.10.0](/sdk/install#whats-new-0100)) e la 0.9.0 per la v3.2.2 e la v3.2.3: builder per la prova di
 possesso alla registrazione (allegata automaticamente da
-`ensurePqcRegistered` una volta che la rete ha applicato la v3.2.3; la mainnet accetta una registrazione senza di essa, la testnet rifiuta una prima registrazione che ne sia priva), per le
+`ensurePqcRegistered` una volta che la rete ha applicato la v3.2.3; è obbligatoria per ogni nuova registrazione su entrambe le reti dalla v3.3.0), per le
 finestre EVM con ambito limitato e per i messaggi di consenso EIP-7702.
 L'SDK **0.8.1 o successivo** transa anch'esso su entrambe le reti (la forma v2
 dei sign-bytes ibridi, gli invii ibridi e la finestra EVM
 funzionano senza modifiche; la sua registrazione non porta alcuna prova di possesso,
-quindi la testnet rifiuta una prima registrazione fatta con essa), ma non ha nessuno di quei builder: usa la CLI per
+quindi dalla v3.3.0 entrambe le reti rifiutano una prima registrazione fatta con essa), ma non ha nessuno di quei builder: usa la CLI per
 quelli (vedi [Versioni precedenti alla 0.9.0](/sdk/install#before-090)). Il
 formato di firma non è cambiato nella v3.2.4, nella v3.2.5 né nella v3.2.6. La mainnet esegue la v3.2.10 e la testnet la v3.3.0 (la testnet ha applicato la
 v3.2.5 il 26 ottobre 2026, la v3.2.6 il 27 ottobre, la v3.2.7 il 6 novembre, la v3.2.8 il 12 novembre, la v3.2.9 il 20 novembre, la v3.2.10 il 24 novembre e la v3.3.0 l'8 dicembre; la mainnet ha applicato la v3.2.5 il 29 ottobre, la v3.2.6 il 4 novembre, la v3.2.7 il 12 novembre, la v3.2.8 il 18 novembre, la v3.2.9 il 26 novembre e la v3.2.10 il 9 dicembre). L'SDK 0.10.0 e la 0.9.0 hanno continuato a funzionare con gli upgrade fino alla v3.2.8 ma non hanno builder per

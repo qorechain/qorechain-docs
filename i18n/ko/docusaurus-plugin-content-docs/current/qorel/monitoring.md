@@ -51,7 +51,7 @@ Hermes는 전체 목록을 [텔레메트리 가이드](https://hermes.informal.s
 | 내 채널의 대기 중인 패킷과 확인 응답 | `qorel query packet pending --chain <id> --port transfer --channel <channel>` |
 | 각 체인의 릴레이어 잔액 | `qorel keys balance --chain <id>` 또는 `wallet_balance` |
 | 포스트 양자 키 준비 상태 | `qorel keys pqc-status`가 `ready_to_relay: true`를 보고 |
-| 클라이언트 최신성 | QORel은 신뢰 기간(trusting period)의 3분의 1 시점에 클라이언트를 갱신합니다. 클라이언트가 그 기간의 약 절반 동안 갱신되지 않았다면 알림 |
+| 클라이언트 만료까지 남은 시간 | 신뢰 기간에서 클라이언트의 최신 컨센서스 상태의 경과 시간을 뺀 값. 모든 채널의 양쪽에서 측정합니다. [클라이언트 만료까지 남은 시간](#client-expiry) 참조 |
 | 오류 | `broadcast_errors`와 `simulate_errors` 증가 |
 
 cron이나 모니터링 에이전트에 적합한, 키 상태를 확인하는 간단한 검사:
@@ -61,6 +61,60 @@ qorel --json keys pqc-status --chain qorechain-diana | jq -e '.result.ready_to_r
 ```
 
 키가 준비되지 않았으면 0이 아닌 코드로 종료합니다.
+
+### 클라이언트 만료까지 남은 시간 {#client-expiry}
+
+QORel은 신뢰 기간(trusting period)의 3분의 1 시점에 클라이언트를 갱신합니다. 갱신이 멈추면 신뢰 기간이 지나는 순간 클라이언트가 만료되고 채널도 함께 멈춥니다. 신뢰 기간은 클라이언트마다 다르므로 마지막 갱신의 경과 시간만 보는 것으로는 충분하지 않습니다. 남은 시간을 감시하세요:
+
+```text
+time left = trusting period - (now - timestamp of the client's latest consensus state)
+```
+
+권장 알림:
+
+1. <strong>신뢰 기간의 절반 미만이 남음.</strong> 갱신이 멈췄습니다.
+2. <strong>6시간 미만이 남음.</strong> 지금 직접 갱신하세요: `qorel update client --host-chain <chain> --client <client>`.
+3. <strong>읽을 수 없는 클라이언트.</strong> 읽기 실패도 알림으로 취급하세요. 그래야 조용한 프로브 실패가 만료 임박한 클라이언트를 가리지 않습니다.
+
+모든 채널의 양쪽을 다 확인하세요. QoreChain의 클라이언트와 상대 체인의 클라이언트입니다. 각 쪽은 해당 체인 자체의 REST 엔드포인트에서 읽습니다.
+
+공개 REST를 대상으로 하는 동작하는 검사입니다. `/ibc/core/client/v1/client_states/{client}`에서 클라이언트 상태(`trusting_period`와 `latest_height`)를 읽고, 그 높이의 컨센서스 상태 타임스탬프를 읽은 뒤, 알림 조건이 해당되거나 읽기가 실패하면 0이 아닌 코드로 종료합니다:
+
+```bash
+#!/usr/bin/env bash
+# usage: client-left.sh <rest-url> <client-id>
+set -euo pipefail
+API="$1"; CLIENT="$2"
+cs=$(curl -sf "$API/ibc/core/client/v1/client_states/$CLIENT") || { echo "UNREADABLE client state"; exit 2; }
+trusting=$(echo "$cs" | jq -r '.client_state.trusting_period' | tr -d s)
+rev=$(echo "$cs" | jq -r '.client_state.latest_height.revision_number')
+h=$(echo "$cs" | jq -r '.client_state.latest_height.revision_height')
+ts=$(curl -sf "$API/ibc/core/client/v1/consensus_states/$CLIENT/revision/$rev/height/$h" | jq -r '.consensus_state.timestamp') || { echo "UNREADABLE consensus state"; exit 2; }
+last=$(python3 -c "import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1].split('.')[0].rstrip('Z')).replace(tzinfo=datetime.timezone.utc).timestamp()))" "$ts")
+now=$(date -u +%s)
+left=$(( trusting - (now - last) ))
+echo "client=$CLIENT trusting_period=${trusting}s last_update=$ts left=${left}s ($((left/3600))h)"
+if   [ "$left" -lt 21600 ];           then echo "ALERT: less than 6 hours left"; exit 1
+elif [ "$left" -lt $((trusting/2)) ]; then echo "WARN: less than half the trusting period left"; exit 1
+else echo OK; fi
+```
+
+채널의 클라이언트를 찾으려면 채널에서 읽은 다음(여기서는 Cosmos Hub 테스트 채널인 `channel-0`), 반환된 클라이언트 id로 스크립트를 실행하세요:
+
+```bash
+curl -s https://api-testnet.qore.host/ibc/core/channel/v1/channels/channel-0/ports/transfer/client_state | jq -r '.identified_client_state.client_id'
+./client-left.sh https://api-testnet.qore.host 07-tendermint-0
+```
+
+QoreChain 테스트넷에서의 출력, 2026년 12월 20일 22:40 UTC에 읽음:
+
+```text
+07-tendermint-0
+client=07-tendermint-0 trusting_period=1209600s last_update=2026-12-20T22:38:26.913417381Z left=1209455s (335h)
+OK
+```
+
+이 클라이언트의 신뢰 기간은 14일(1,209,600초)이며, 2분 전에 갱신되었습니다. 나머지 절반을 확인하려면 같은 스크립트를 상대 체인의 REST 엔드포인트와 상대 쪽 클라이언트 id로 실행하세요. 이 페이지를 위해 실행한 것은 QoreChain 쪽뿐입니다.
 
 ### 로그 {#logs}
 

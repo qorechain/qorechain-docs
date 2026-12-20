@@ -310,7 +310,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
   -y
 ```
 
-`--pqc-key mypqc`는 **소유 증명**(proof of possession)을 첨부합니다: 키가 `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`에 서명하고 체인이 이를 검증하므로, 개인 키를 보유하지 않은 공개 키는 누구도 등록할 수 없습니다. 메인넷에서는 선택 사항이지만 권장됩니다. 테스트넷은 첫 등록에 이를 요구하며 증명이 없는 등록은 거부합니다(`pqc` 코드 231, 수수료 없음). 이미 등록된 계정은 아무것도 할 필요가 없습니다. v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) 계정 레코드는 증명이 검증되었는지 여부도 보고합니다(`GET /qorechain/pqc/v1/account/{address}`의 `possession_proven`).
+`--pqc-key mypqc`는 **소유 증명**(proof of possession)을 첨부합니다: 키가 `qorechain-pqc-pop-v1|chainid|algo|address|hex(pubkey)`에 서명하고 체인이 이를 검증하므로, 개인 키를 보유하지 않은 공개 키는 누구도 등록할 수 없습니다. v3.3.0부터 두 네트워크 모두에서 필수입니다(메인넷은 높이 4,881,500부터). 증명이 없는 등록은 블록에 들어가기 전에 거부되므로 수수료가 부과되지 않으며, 블록에 든 잘못된 증명은 `pqc` 코드 231이고 수수료가 부과됩니다. 이미 등록된 계정은 아무것도 할 필요가 없습니다. v3.2.4부터(메인넷은 2026년 10월 23일부터, 테스트넷은 2026년 10월 19일부터) 계정 레코드는 증명이 검증되었는지 여부도 보고합니다(`GET /qorechain/pqc/v1/account/{address}`의 `possession_proven`).
 
 :::note v3.2.3에서 키 등록에 관해 달라진 점
 * 등록된 키가 **없는** 계정은 등록 트랜잭션 자체만 보낼 수 있습니다: 하이브리드 서명 확장을 포함한 다른 트랜잭션은 모두 거부됩니다. 먼저 등록한 다음, 나머지는 모두 `tx pqc cosign`으로 서명하세요.
@@ -325,7 +325,7 @@ qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid \
 | `<pubkey-hex>` | 16진수로 인코딩된 2592바이트 ML-DSA-87 공개 키    |
 | `hybrid`       | 키 유형 (hybrid = 기존 방식 + PQC 모두 사용)      |
 
-(`qorechaind tx pqc register-key`는 레거시 명령입니다. 소유 증명을 담을 수 없으므로 테스트넷은 첫 등록에 이를 거부합니다.)
+(`qorechaind tx pqc register-key`는 레거시 명령입니다. 소유 증명을 담을 수 없으므로 v3.3.0부터 두 네트워크 모두 이를 거부합니다.)
 
 :::caution `--gas`를 명시적으로 지정하세요
 ML-DSA-87 공개 키는 2,592바이트이며, 이를 온체인에 기록하면 기본 가스 한도인 200,000을 초과할 수 있습니다(메인넷에서의 등록은 220,000~350,000 가스를 사용했습니다). `--gas 600000`(또는 그 이상)을 지정하지 않으면 트랜잭션이 알기 어려운 `out of gas` 오류와 함께 실패할 수 있습니다. 수수료는 최소한 가스 한도에 0.1 uqor를 곱한 값이어야 하므로, `--gas 600000`에는 `--fees 60000uqor` 이상이 필요합니다.

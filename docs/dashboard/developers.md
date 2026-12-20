@@ -91,7 +91,7 @@ A package that is not published shows "This package is not on its registry yet, 
 1. Open the **PQ key status** tab and pick the network.
 2. Enter an **Account address** (`qor1...`, `0x...` or `qorvaloper1...`). The page checks the format and the checksum and reports a typo.
 3. Select **Check**.
-4. Read **Registered PQC key**: whether a key is registered, the **Algorithm** (ML-DSA-87), the **Key type** (hybrid), **Proof of possession** (with the note that the chain treats it as optional) and the **Public key** (2592 bytes, truncated, with a copy button). An account with no key reads "This account has no PQC key registered on this network."
+4. Read **Registered PQC key**: whether a key is registered, the **Algorithm** (ML-DSA-87), the **Key type** (hybrid), **Proof of possession** (keys registered before v3.3.0 may show no proof, because it was optional then; every new registration since v3.3.0 carries one) and the **Public key** (2592 bytes, truncated, with a copy button). An account with no key reads "This account has no PQC key registered on this network."
 5. Read **EVM authorisation window**: **State** (**Open** or **Closed**), **Blocks left**, **Transactions used** ("3 of 20" style), **Value used**, **Opened / expiry height**, and whether the window allows **Native QOR transfers only**, with any allowed targets. An account that never opened one reads "No EVM authorisation window has been opened for this account."
 
 The window is opened on the native lane with the account's ML-DSA-87 key and closes when its block limit or its transaction limit is reached; see [EVM authorisation window](/developer-guide/evm-development#evm-window).

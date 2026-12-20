@@ -57,7 +57,7 @@ El precompilado CrossVM bridge **no está activo** en `qorechain-vladi`: allí u
 
 ### Ejemplo en Solidity
 
-El nodo decodifica la entrada del precompilado como un selector de 4 bytes seguido de los argumentos codificados en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). `targetVM` es `1` para un contrato QoreChain Native y `2` para un programa SVM (testnet, véase [De EVM a SVM](#evm-to-svm)); `0` es la EVM, que el puente rechaza como destino. Para un destino QoreChain Native, `targetContract` es la dirección bech32 del contrato como cadena de texto y `payload` es el mensaje de ejecución del contrato como bytes JSON UTF-8. Desde v3.2.5 el precompilado devuelve la respuesta del destino como `abi.encode(bytes)`; decodifícala con `abi.decode(ret, (bytes))`.
+El nodo decodifica la entrada del precompilado como un selector de 4 bytes seguido de los argumentos codificados en ABI de `executeCrossVMCall(uint8 targetVM, string targetContract, bytes payload)` (selector `0x3c11078c`). Un contrato que quiere que el destino pueda llamarlo de vuelta durante la misma transacción usa en su lugar `executeCrossVMCallWithCallback(uint8,string,bytes)` (selector `0xe152b7a0`, mismos argumentos y resultado); activar el bit `0x80` en `targetVM` con el selector antiguo (`0x81`, `0x82`) se rechaza. Véase [Llamadas entre VM con callback](/developer-guide/cross-vm-callback). `targetVM` es `1` para un contrato QoreChain Native y `2` para un programa SVM (testnet, véase [De EVM a SVM](#evm-to-svm)); `0` es la EVM, que el puente rechaza como destino. Para un destino QoreChain Native, `targetContract` es la dirección bech32 del contrato como cadena de texto y `payload` es el mensaje de ejecución del contrato como bytes JSON UTF-8. Desde v3.2.5 el precompilado devuelve la respuesta del destino como `abi.encode(bytes)`; decodifícala con `abi.decode(ret, (bytes))`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -167,7 +167,7 @@ Un payload que no sigue este formato, por ejemplo con una longitud de datos err�
 
 ---
 
-## Ciclo de vida del mensaje
+## Ciclo de vida del mensaje {#message-lifecycle}
 
 Cada mensaje entre VM en cola transita por un conjunto definido de estados:
 

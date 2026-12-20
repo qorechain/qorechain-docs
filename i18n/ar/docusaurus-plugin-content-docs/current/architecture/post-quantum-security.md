@@ -51,12 +51,12 @@ sidebar_position: 3
 
 ## تسجيل المفاتيح {#key-registration}
 
-تسجّل الحسابات مفاتيح PQC صراحةً عبر `MsgRegisterPQCKey` (القديم، يُعتمد افتراضيًا على Dilithium-5) أو `MsgRegisterPQCKeyV2` (المدرك للخوارزمية)؛ ولا تسجّل السلسلة أي مفتاح من تلقاء نفسها، ومسار سطر الأوامر هو `qorechaind tx pqc gen-key <name>` متبوعًا بـ`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`، حيث `<name>` هو المفتاح المحلي الناتج عن `gen-key` أو `recover-key`. أما أمر `register-key` القديم (`MsgRegisterPQCKey`) فلا يمكنه حمل إثبات حيازة، وترفضه شبكة الاختبار في التسجيل الأول. ولا تحتاج الحسابات المسجَّلة سلفًا إلى فعل أي شيء (راجع [المعاملة الأولى](/getting-started/first-transaction#register-pqc-key)). وتتضمن كل رسالة:
+تسجّل الحسابات مفاتيح PQC صراحةً عبر `MsgRegisterPQCKey` (القديم، يُعتمد افتراضيًا على Dilithium-5) أو `MsgRegisterPQCKeyV2` (المدرك للخوارزمية)؛ ولا تسجّل السلسلة أي مفتاح من تلقاء نفسها، ومسار سطر الأوامر هو `qorechaind tx pqc gen-key <name>` متبوعًا بـ`qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`، حيث `<name>` هو المفتاح المحلي الناتج عن `gen-key` أو `recover-key`. أما أمر `register-key` القديم (`MsgRegisterPQCKey`) فلا يمكنه حمل إثبات حيازة، ولذلك ترفضه الشبكتان من v3.3.0. ولا تحتاج الحسابات المسجَّلة سلفًا إلى فعل أي شيء (راجع [المعاملة الأولى](/getting-started/first-transaction#register-pqc-key)). وتتضمن كل رسالة:
 
 * **Sender**: عنوان الحساب الذي يسجّل المفتاح.
 * **PublicKey**: بايتات المفتاح العام لـPQC.
 * **AlgorithmID**: معرّف خوارزمية PQC (الإصدار v2 فقط).
-* **ProofOfPossession**: توقيع بالمفتاح الجديد (الإصدار v2 فقط، منذ v3.2.3)، وهو مطلوب على شبكة الاختبار للتسجيل الأول واختياري على الشبكة الرئيسية؛ راجع [إثبات الحيازة](#proof-of-possession).
+* **ProofOfPossession**: توقيع بالمفتاح الجديد (الإصدار v2 فقط، منذ v3.2.3)، وهو مطلوب لكل تسجيل جديد على الشبكتين من v3.3.0 (واختياري من v3.2.3 حتى ذلك الحين)؛ راجع [إثبات الحيازة](#proof-of-possession).
 * **KeyType**: أحد القيمتين `hybrid` أو `pqc_only` (توجد قيمة ثالثة، `classical_only`، لا تزال في المخطط لكنها مرفوضة منذ v3.2.3):
 
 | نوع المفتاح         | الوصف                                                              |
@@ -85,7 +85,7 @@ sidebar_position: 3
 
 ### إثبات الحيازة {#proof-of-possession}
 
-للرسالة `MsgRegisterPQCKeyV2` حقل `proof_of_possession`، ويُتحقَّق من الإثبات إذا وُجد. **وتشترطه شبكة الاختبار للتسجيل الأول** وترفض التسجيل بدونه (`ErrInvalidProofOfPossession`، الرمز 231 في وحدة `pqc`، دون رسوم). أما على الشبكة الرئيسية فهو اختياري: يُقبل التسجيل بدونه. والإثبات توقيع بالمفتاح الذي يجري تسجيله على
+للرسالة `MsgRegisterPQCKeyV2` حقل `proof_of_possession`، ومن v3.3.0 **يجب أن يحمله كل تسجيل جديد، على الشبكتين** (شبكة الاختبار منذ 8 ديسمبر 2026، والشبكة الرئيسية من الارتفاع 4,881,500). ويُرفض التسجيل بدونه قبل دخوله كتلة، فلا تُحتسب رسوم؛ ويُرفض الإثبات غير الصالح الذي يصل إلى كتلة بالخطأ `ErrInvalidProofOfPossession` (الرمز 231 في وحدة `pqc`) وتُحتسب الرسوم. ومن v3.2.3 حتى v3.3.0 كانت السلسلة تتحقق من الإثبات عند وجوده وكان اختياريًا. وتبقى المفاتيح المسجَّلة سابقًا تعمل دون موعد نهائي، ويمكن إثباتها لاحقًا بالأمر `tx pqc prove-key` (`MsgProvePQCKeyPossession`). والإثبات توقيع بالمفتاح الذي يجري تسجيله على
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

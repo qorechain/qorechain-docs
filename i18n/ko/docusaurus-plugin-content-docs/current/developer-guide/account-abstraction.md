@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**MetaMask 예시**(연결된 20바이트 주소로부터의 EIP-191 `personal_sign`):
+**MetaMask 예시**(연결된 20바이트 주소로부터의 EIP-191 `personal_sign`). v3.3.0부터 지갑은 순수 다이제스트 대신 읽을 수 있는 텍스트 또는 EIP-712 타입 데이터에 서명합니다. `rest: <REST URL>`을 전달하면 빌더가 네트워크에 문의합니다([연결된 키: 읽을 수 있는 승인과 EIP-712](/developer-guide/linked-key-signing) 참조):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Phantom과 ed25519 헬퍼, 그리고 Python, Go, Rust, Java 빌더는 실행하�
 1단계의 서명 코드는 임시 키로 실행했습니다. ed25519 및 압축 secp256k1 증명은 해당 공개 키에 대해 검증되고, EIP-191 증명은 만들어진 대상인 20바이트 주소를 복원합니다. 읽기 경로 `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}`, 그리고 트랜잭션 해시 조회가 모두 테스트넷에서 응답했습니다(알 수 없는 해시의 조회는 `404`로 응답합니다). `link-message`와 `--possession-proof` 명령 형태는 v3.2.8 노드 소스에서 가져왔으며 여기서는 실행하지 않았습니다. 서명 코드는 임시 키로 실행했습니다. 실제 `abstractaccount_execution_failed` 이벤트는 보여 주지 않습니다.
 
 함께 보기: [양자내성 서명](/developer-guide/post-quantum-signing), [REST 및 gRPC 엔드포인트](/api-reference/rest-grpc-endpoints), [SDK의 인증자](/sdk/guides/authenticators), [EVM 인가 윈도우](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **연결된 키의 읽을 수 있는 승인.** MetaMask 방식의 연결된 키(20바이트 이더리움 주소)는 순수 다이제스트가 아니라 읽을 수 있는 텍스트 "QoreChain authorization v1" 또는 EIP-712 타입 데이터에 서명합니다. 순수 다이제스트는 codespace `abstractaccount`, 코드 `11`로 거부됩니다. 테스트넷은 이를 이미 강제합니다(프로토콜 기능 `aa-eth-sign-typed`). 메인넷은 v3.3.0 업그레이드와 함께 적용됩니다. ed25519(Phantom)용 읽을 수 있는 형식은 내장되어 있지만 스위치는 아직 단계 대기 중이므로, Phantom 키는 여전히 다이제스트에 서명합니다. 자세한 내용, 정확한 형식, 실제 예시: [연결된 키: 읽을 수 있는 승인과 EIP-712](/developer-guide/linked-key-signing).
+* **추상 계정은 메인넷에서 계속 꺼져 있습니다.** 업그레이드는 모듈을 활성화하지 않습니다(메인넷은 `enabled: false`, 테스트넷은 `true`, 2026년 12월 20일 확인). 거버넌스 결정만이 이를 켭니다.
+* **서킷 브레이커.** 실행이 대표하는 메시지(`MsgExecuteCosmos`의 경우 `MsgSend`, `MsgExecuteEVM`의 경우 `MsgEthereumTx`)가 서킷 브레이커로 중단된 동안에는 실행이 거부됩니다(codespace `abstractaccount`, 코드 `21`).
 
 ## 추상 계정 조회
 

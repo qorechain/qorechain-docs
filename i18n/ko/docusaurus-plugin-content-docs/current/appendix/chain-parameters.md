@@ -26,7 +26,7 @@ QoreChain 네트워크의 모듈 파라미터를 모듈별로 묶어 통합 정�
 | `default_signature_algo`   | `1`                        | Dilithium-5 / ML-DSA-87                                                  |
 | `hybrid_signature_mode`    | `2` (required)             | 강제 모드: 0=비활성, 1=선택, 2=필수                                      |
 
-알고리즘 레지스트리(id 1 `dilithium5`, id 2 `mlkem1024`)는 파라미터가 아니라 체인 상태입니다. 키는 `MsgRegisterPQCKey` 또는 `MsgRegisterPQCKeyV2`로 명시적으로 등록하며, 자동 등록은 없습니다. v3.2.3부터 체인은 취약한 키, 퇴화된 키, 이미 사용된 공개 키를 거부하며, `MsgRegisterPQCKeyV2`는 선택적 소유 증명(`tx pqc register-key-v2 ... --pqc-key <name>`)을 받아 이 증명이 있으면 체인이 검증합니다. 메인넷에서는 선택 사항이며, 테스트넷은 이 증명이 없는 첫 등록을 거부하므로(`pqc` 코드 231, 수수료 없음), 기존 `MsgRegisterPQCKey`로는 그곳에서 첫 등록을 할 수 없습니다.
+알고리즘 레지스트리(id 1 `dilithium5`, id 2 `mlkem1024`)는 파라미터가 아니라 체인 상태입니다. 키는 `MsgRegisterPQCKey` 또는 `MsgRegisterPQCKeyV2`로 명시적으로 등록하며, 자동 등록은 없습니다. v3.2.3부터 체인은 취약한 키, 퇴화된 키, 이미 사용된 공개 키를 거부하며, `MsgRegisterPQCKeyV2`는 소유 증명(`tx pqc register-key-v2 ... --pqc-key <name>`)을 받아 이 증명이 있으면 체인이 검증합니다. 이 증명은 v3.3.0 이전에는 선택 사항이었습니다. v3.3.0부터(테스트넷은 2026년 12월 8일부터, 메인넷은 높이 4,881,500부터) 두 네트워크 모두에서 모든 신규 등록에 필수입니다. 증명이 없는 등록은 블록에 들어가기 전에 거부되고(수수료 없음), 블록에 도달한 잘못된 증명은 `pqc` 코드 231로 거부되며 수수료가 부과되고, 기존 `MsgRegisterPQCKey`는 거부됩니다. 이전에 등록된 키는 계속 작동하며 나중에 `tx pqc prove-key`로 증명할 수 있습니다.
 
 ### EVM 승인 윈도우 한도 {#evm-window-limits}
 
@@ -461,7 +461,7 @@ xQORE 모듈의 회계 로직은 존재하지만, 어느 네트워크에도 **�
 | 수수료 분배(검증인 / 소각 / 트레저리 / 스테이커 / 라이트 노드 / 개발자), 2026년 12월 11일 확인 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | 발행량 분배(스테이킹 비율 / 검증인당 균등 / 트레저리 / 라이트 노드 / 소각), 2026년 12월 14일 확인 | 수수료 분배를 따름 | 77 / 10 / 10 / 3 / 0 |
 | 트랜잭션당 EVM 가스 상한 | 30,000,000 | 16,777,216 |
-| 첫 포스트 양자 키 등록 | 소유 증명 선택 사항 | 소유 증명 필수(`pqc` 코드 231) |
+| 첫 포스트 양자 키 등록 | v3.3.0부터 소유 증명 필수(높이 4,881,500) | 소유 증명 필수 |
 | 테스트 토큰 | 없음 | fUSD, fETH, fBTC([파우셋](/dashboard/faucet#fest-tokens) 참조) |
 
-두 네트워크 모두 v3.2.4 추가 사항을 포함합니다. 선택적 시간 잠금 스테이킹 모듈 `x/stakingtier`(48개 대신 49개 모듈; `GET /qorechain/stakingtier/v1/params`, 최소 잠금 10 QOR, 조기 해제 페널티 5 %), 열세 번째 기록 소각 소스(`staking_tier_penalty`. v3.2.8이 열네 번째인 `rollup_slash`를 추가), 노드 자신의 등록 시점부터 시작되는 보상 한도를 가진 추가 라이트 노드 보상 풀 보고 필드, PQC 계정의 `possession_proven` 플래그(소유 증명은 계정 키에는 선택 사항으로 유지되며 브리지 검증자 키에는 필수), 블록 시간으로 계산되는 RDK 챌린지 윈도우, 그리고 `protocol_features` 및 `auth_nonce` 쿼리가 그것입니다. [스테이킹과 위임](/user-guide/staking-and-delegation#time-locked-staking)을 참조하세요. v3.2.6 추가 사항은 [버전 이력](/appendix/version-history#v326)에 요약되어 있습니다.
+두 네트워크 모두 v3.2.4 추가 사항을 포함합니다. 선택적 시간 잠금 스테이킹 모듈 `x/stakingtier`(48개 대신 49개 모듈; `GET /qorechain/stakingtier/v1/params`, 최소 잠금 10 QOR, 조기 해제 페널티 5 %), 열세 번째 기록 소각 소스(`staking_tier_penalty`. v3.2.8이 열네 번째인 `rollup_slash`를 추가), 노드 자신의 등록 시점부터 시작되는 보상 한도를 가진 추가 라이트 노드 보상 풀 보고 필드, PQC 계정의 `possession_proven` 플래그(소유 증명은 v3.3.0까지 계정 키에는 선택 사항으로 유지되었으며 브리지 검증자 키에는 필수), 블록 시간으로 계산되는 RDK 챌린지 윈도우, 그리고 `protocol_features` 및 `auth_nonce` 쿼리가 그것입니다. [스테이킹과 위임](/user-guide/staking-and-delegation#time-locked-staking)을 참조하세요. v3.2.6 추가 사항은 [버전 이력](/appendix/version-history#v326)에 요약되어 있습니다.

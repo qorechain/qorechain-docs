@@ -91,7 +91,7 @@ sidebar_position: 13
 1. **PQ key status** 탭을 열고 네트워크를 선택합니다.
 2. **Account address**(`qor1...`, `0x...` 또는 `qorvaloper1...`)를 입력합니다. 페이지가 형식과 체크섬을 확인하고 오타를 알려줍니다.
 3. **Check**를 선택합니다.
-4. **Registered PQC key**를 읽습니다: 키가 등록되어 있는지, **Algorithm**(ML-DSA-87), **Key type**(hybrid), **Proof of possession**(체인은 이를 선택 사항으로 취급한다는 안내와 함께), **Public key**(2592바이트, 일부만 표시되며 복사 버튼 포함). 키가 없는 계정에는 "This account has no PQC key registered on this network."가 표시됩니다.
+4. **Registered PQC key**를 읽습니다: 키가 등록되어 있는지, **Algorithm**(ML-DSA-87), **Key type**(hybrid), **Proof of possession**(v3.3.0 이전에 등록된 키는 당시 선택 사항이었으므로 증명이 표시되지 않을 수 있으며, v3.3.0부터 모든 신규 등록에는 증명이 포함됩니다), **Public key**(2592바이트, 일부만 표시되며 복사 버튼 포함). 키가 없는 계정에는 "This account has no PQC key registered on this network."가 표시됩니다.
 5. **EVM authorisation window**를 읽습니다: **State**(**Open** 또는 **Closed**), **Blocks left**, **Transactions used**("3 of 20" 형식), **Value used**, **Opened / expiry height**, 그리고 창이 **Native QOR transfers only**를 허용하는지 여부와 허용된 대상. 창을 연 적이 없는 계정에는 "No EVM authorisation window has been opened for this account."가 표시됩니다.
 
 창은 계정의 ML-DSA-87 키로 네이티브 레인에서 열리며, 블록 한도 또는 트랜잭션 한도에 도달하면 닫힙니다. [EVM 승인 창](/developer-guide/evm-development#evm-window)을 참고하세요.

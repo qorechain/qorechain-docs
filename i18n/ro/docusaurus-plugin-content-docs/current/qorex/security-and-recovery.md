@@ -66,7 +66,7 @@ Cel mai sigur este să faci ambele - fraza te acoperă dacă schimbi dispozitivu
 
 Ecranul Security afișează starea live, on-chain, a cheii tale ML-DSA-87: **„Se înregistrează la primul transfer"** → **„Înregistrată on-chain ✓"**. Algoritmul este **ML-DSA-87** (determinist, hibrid cu secp256k1).
 
-Site-urile web nu pot cere QoreX să îți înregistreze, să îți migreze sau să îți rotească cheia ML-DSA-87. Înregistrarea se face de la sine la primul tău transfer și nu necesită nimic din partea ta - începând cu v3.2.3, lanțul acceptă și o *dovadă de posesie* la înregistrare (opțională pe mainnet; testnet-ul refuză o primă înregistrare fără ea), pe care QoreX o gestionează invizibil în versiunile curente din magazine. Poți, de asemenea, să [rotești cheia](#pqc-rotation) chiar tu sau să [repari](#pqc-repair) o înregistrare care nu mai poate semna. Vezi [Rotația cheii](/developer-guide/post-quantum-signing#key-rotation) pentru mecanismul care stă la bază.
+Site-urile web nu pot cere QoreX să îți înregistreze, să îți migreze sau să îți rotească cheia ML-DSA-87. Înregistrarea se face de la sine la primul tău transfer și nu necesită nimic din partea ta - începând cu v3.2.3, lanțul acceptă și o *dovadă de posesie* la înregistrare (opțională până la v3.3.0, obligatorie pentru fiecare înregistrare nouă pe ambele rețele de la v3.3.0), pe care QoreX o gestionează invizibil în versiunile curente din magazine. Poți, de asemenea, să [rotești cheia](#pqc-rotation) chiar tu sau să [repari](#pqc-repair) o înregistrare care nu mai poate semna. Vezi [Rotația cheii](/developer-guide/post-quantum-signing#key-rotation) pentru mecanismul care stă la bază.
 
 ### Repară o cheie care nu mai poate semna {#pqc-repair}
 

@@ -51,12 +51,12 @@ Aceleași primitive — ML-DSA (FIPS-204), ML-KEM (FIPS-203) și SHAKE-256 (FIPS
 
 ## Înregistrarea cheilor {#key-registration}
 
-Conturile înregistrează chei PQC în mod explicit prin `MsgRegisterPQCKey` (legacy, implicit Dilithium-5) sau `MsgRegisterPQCKeyV2` (conștient de algoritm); lanțul nu înregistrează niciodată o cheie de unul singur, iar fluxul CLI este `qorechaind tx pqc gen-key <name>` urmat de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, unde `<name>` este cheia locală din `gen-key` sau `recover-key`. Comanda legacy `register-key` (`MsgRegisterPQCKey`) nu poate purta o dovadă de posesie, iar testnet-ul o refuză pentru o primă înregistrare. Conturile deja înregistrate nu trebuie să facă nimic (vezi [First Transaction](/getting-started/first-transaction#register-pqc-key)). Fiecare mesaj include:
+Conturile înregistrează chei PQC în mod explicit prin `MsgRegisterPQCKey` (legacy, implicit Dilithium-5) sau `MsgRegisterPQCKeyV2` (conștient de algoritm); lanțul nu înregistrează niciodată o cheie de unul singur, iar fluxul CLI este `qorechaind tx pqc gen-key <name>` urmat de `qorechaind tx pqc register-key-v2 dilithium5 <pubkey-hex> hybrid --pqc-key <name> --from <key>`, unde `<name>` este cheia locală din `gen-key` sau `recover-key`. Comanda legacy `register-key` (`MsgRegisterPQCKey`) nu poate purta o dovadă de posesie, deci de la v3.3.0 ambele rețele o refuză. Conturile deja înregistrate nu trebuie să facă nimic (vezi [First Transaction](/getting-started/first-transaction#register-pqc-key)). Fiecare mesaj include:
 
 * **Sender**: Adresa contului care înregistrează cheia.
 * **PublicKey**: Octeții cheii publice PQC.
 * **AlgorithmID**: Identificatorul algoritmului PQC (doar v2).
-* **ProofOfPossession**: Semnătură făcută de noua cheie (doar v2, începând cu v3.2.3), cerută pe testnet pentru o primă înregistrare și opțională pe mainnet; vezi [Dovada deținerii](#proof-of-possession).
+* **ProofOfPossession**: Semnătură făcută de noua cheie (doar v2, începând cu v3.2.3), obligatorie pentru fiecare înregistrare nouă pe ambele rețele începând cu v3.3.0 (opțională din v3.2.3 până atunci); vezi [Dovada deținerii](#proof-of-possession).
 * **KeyType**: Unul dintre `hybrid` sau `pqc_only` (o a treia valoare, `classical_only`, există încă în schemă, dar este refuzată începând cu v3.2.3):
 
 | Tip de cheie         | Descriere                                                              |
@@ -85,7 +85,7 @@ Nodurile filtrează aceste cazuri și în mempool, astfel încât o tranzacție 
 
 ### Dovada deținerii {#proof-of-possession}
 
-`MsgRegisterPQCKeyV2` are un câmp `proof_of_possession`, iar o dovadă prezentă este verificată. **Testnet-ul o cere pentru o primă înregistrare** și refuză una fără ea (`ErrInvalidProofOfPossession`, code 231 în modulul `pqc`, fără comision). Pe mainnet este opțională: o înregistrare fără ea este acceptată. Dovada este o semnătură făcută de cheia care se înregistrează peste
+`MsgRegisterPQCKeyV2` are un câmp `proof_of_possession`, iar începând cu v3.3.0 **fiecare înregistrare nouă trebuie să îl poarte, pe ambele rețele** (testnet din 8 decembrie 2026, mainnet de la înălțimea 4.881.500). O înregistrare fără el este refuzată înainte de a intra într-un bloc, deci nu se percepe comision; o dovadă invalidă care ajunge într-un bloc este refuzată cu `ErrInvalidProofOfPossession` (codul 231 în modulul `pqc`), iar comisionul se percepe. De la v3.2.3 până la v3.3.0 lanțul verifica o dovadă atunci când era prezentă, iar aceasta era opțională. Cheile înregistrate anterior continuă să funcționeze fără termen limită și pot fi dovedite ulterior cu `tx pqc prove-key` (`MsgProvePQCKeyPossession`). Dovada este o semnătură făcută de cheia care se înregistrează peste
 
 ```text
 qorechain-pqc-pop-v1|<chain-id>|<algorithm-id>|<account-address>|<hex(public-key)>

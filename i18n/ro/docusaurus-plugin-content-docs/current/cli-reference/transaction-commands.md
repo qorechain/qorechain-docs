@@ -55,7 +55,7 @@ O semnătură hibridă adaugă aproximativ 4,7 KB unei tranzacții, taxați la 1
 
 `hybrid_signature_mode` este `required` pe ambele rețele (`qorechaind query pqc hybrid-mode`). Fiecare tranzacție de pe calea Cosmos trebuie să poarte o semnătură ML-DSA-87 (Dilithium-5) alături de semnătura secp256k1; un simplu `tx bank send ... -y` este respins (codespace `pqc`, cod 20; cod 8 când contul nu are încă o cheie înregistrată). Singurele excepții, începând cu mainnet v3.2.3, sunt:
 
-- **prima** înregistrare a unei chei PQC pentru un cont care nu are încă nicio cheie (`register-key-v2`; comanda legacy `register-key` este refuzată pe testnet), astfel încât un cont nou să poată face bootstrap;
+- **prima** înregistrare a unei chei PQC pentru un cont care nu are încă nicio cheie (`register-key-v2`; comanda legacy `register-key` este refuzată pe ambele rețele de la v3.3.0), astfel încât un cont nou să poată face bootstrap;
 - repararea unei înregistrări de cont care nu conține nicio cheie utilizabilă, cu `register-key-v2`;
 - `tx slashing unjail` pentru un cont care nu are nicio cheie PQC înregistrată.
 
@@ -233,7 +233,7 @@ qorechaind tx pqc gen-key <name>
 
 ### register-key
 
-Înregistrează o cheie publică PQC pentru contul dvs. (comandă legacy: algoritmul este Dilithium-5). Comanda legacy nu poate purta o dovadă de posesie, așa că testnet-ul o refuză pentru o primă înregistrare (`pqc` code 231, fără comision); folosiți `register-key-v2` de mai jos pe ambele rețele. O primă înregistrare se semnează doar cu cheia clasică; aceasta este excepția de bootstrap. Un cont care are deja o cheie trebuie să o semneze hibrid (`--generate-only`, apoi `tx pqc cosign`).
+Înregistrează o cheie publică PQC pentru contul dvs. (comandă legacy: algoritmul este Dilithium-5). Comanda legacy nu poate purta o dovadă de posesie, așa că de la v3.3.0 ambele rețele o refuză; folosiți `register-key-v2` de mai jos. O primă înregistrare se semnează doar cu cheia clasică; aceasta este excepția de bootstrap. Un cont care are deja o cheie trebuie să o semneze hibrid (`--generate-only`, apoi `tx pqc cosign`).
 
 ```bash
 qorechaind tx pqc register-key-v2 dilithium5 <pubkey_hex> hybrid --pqc-key <name> --from mykey --gas 600000 --fees 60000uqor --chain-id qorechain-vladi -y
@@ -254,7 +254,7 @@ qorechaind tx pqc register-key-v2 <algorithm> <pubkey_hex> <key_type> [--pqc-key
 
 `algorithm` este `dilithium5` (sau `1`). `mlkem1024` nu poate semna, așa că lanțul o refuză ca cheie de cont (code 10); publicați o cheie de criptare ML-KEM cu `tx pqc register-kem-key`. `key_type` este `hybrid` sau `pqc_only`.
 
-**Dovada de posesie.** Cu `--pqc-key <name>` (o cheie creată cu `gen-key` sau `recover-key`), comanda atașează o dovadă de posesie: semnătura proprie a noii chei peste `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. Chain-ul o verifică atunci când este prezentă și refuză înregistrarea dacă nu se verifică (codul 231); pe mainnet o înregistrare fără ea este acceptată, în timp ce testnet-ul refuză o primă înregistrare fără ea (code 231, fără comision). Conturile deja înregistrate nu fac nimic. Dovada numește chain-ul, algoritmul, contul și cheia, deci nu dovedește nimic pentru un alt cont sau o altă rețea. Adaugă tranzacției o semnătură de 4.627 de octeți, așa că păstrați limita de gas la `600000`. Dovada călătorește în câmpul `proof_of_possession` al mesajului. SDK-ul TypeScript 0.9.0 atașează una singur prin `ensurePqcRegistered`, odată ce rețeaua a aplicat v3.2.3; versiunile anterioare ale SDK-ului și `@qorechain/wallet-adapter` nu o fac, deci o înregistrare făcută prin ele nu poartă nicio dovadă decât dacă o adăugați.
+**Dovada de posesie.** Cu `--pqc-key <name>` (o cheie creată cu `gen-key` sau `recover-key`), comanda atașează o dovadă de posesie: semnătura proprie a noii chei peste `qorechain-pqc-pop-v1|<chain-id>|<algorithm id>|<address>|<public key hex>`. De la v3.3.0 este obligatorie pentru fiecare înregistrare nouă pe ambele rețele (mainnet de la înălțimea 4.881.500): o înregistrare fără ea este refuzată înainte de a intra într-un bloc, deci nu se percepe comision, iar o dovadă invalidă care ajunge într-un bloc este refuzată cu codul 231 și comisionul se percepe. Înainte de v3.3.0 era opțională și verificată când era prezentă. Cheile înregistrate anterior continuă să funcționeze și pot fi dovedite ulterior cu `tx pqc prove-key`. Conturile deja înregistrate nu fac nimic. Dovada numește chain-ul, algoritmul, contul și cheia, deci nu dovedește nimic pentru un alt cont sau o altă rețea. Adaugă tranzacției o semnătură de 4.627 de octeți, așa că păstrați limita de gas la `600000`. Dovada călătorește în câmpul `proof_of_possession` al mesajului. SDK-ul TypeScript 0.9.0 atașează una singur prin `ensurePqcRegistered`, odată ce rețeaua a aplicat v3.2.3; versiunile anterioare ale SDK-ului și `@qorechain/wallet-adapter` nu o fac, deci o înregistrare făcută prin ele nu poartă nicio dovadă decât dacă o adăugați.
 
 ```bash
 qorechaind tx pqc gen-key mypqc                      # prints the public key hex

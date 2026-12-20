@@ -164,11 +164,10 @@ bunlar, 0.10.0'ın v3.2.4 için eklediklerinin (staking katmanı oluşturucular�
 `fetchAuthNonce` ve protokol özelliği okumaları, bkz.
 [0.10.0'ın eklediği](/sdk/install#whats-new-0100)) ve 0.9.0'ın v3.2.2 ile v3.2.3 için eklediklerinin üzerine gelir: kayıt sırasında sahiplik
 kanıtı (proof of possession; ağ v3.2.3'ü uyguladıktan sonra `ensurePqcRegistered`
-tarafından otomatik eklenir; mainnet kanıtsız bir kaydı kabul eder, testnet ise kanıtsız
-ilk kaydı reddeder) için oluşturucular, kapsamlı EVM pencereleri ve EIP-7702 onay mesajları.
+tarafından otomatik eklenir; v3.3.0'dan itibaren her iki ağda da her yeni kayıt için zorunludur) için oluşturucular, kapsamlı EVM pencereleri ve EIP-7702 onay mesajları.
 SDK **0.8.1 veya daha yenisi** de her iki ağda işlem
 yapar (v2 hibrit sign-bytes biçimi, kayıt, hibrit gönderimler ve EVM penceresi
-değişmeden çalışır; kaydı sahiplik kanıtı taşımaz, bu yüzden testnet ondan gelen
+değişmeden çalışır; kaydı sahiplik kanıtı taşımaz, bu yüzden v3.3.0'dan itibaren her iki ağ ondan gelen
 ilk kaydı reddeder), ancak bu oluşturucuların hiçbirine sahip değildir: bunlar için
 CLI'yı kullanın (bkz. [0.9.0 öncesi sürümler](/sdk/install#before-090)). İmzalama biçimi
 v3.2.4, v3.2.5 veya v3.2.6'da değişmedi. Mainnet v3.2.10, testnet ise v3.3.0 çalıştırır (testnet v3.2.5'i 26 Ekim 2026'da, v3.2.6'yı

@@ -221,7 +221,7 @@ const msg = await buildPhantomExecuteCosmos({
 // (hybrid PQC) and broadcasts. The transfer moves the OWNER's funds.
 ```
 
-**MetaMask-Beispiel** (EIP-191 `personal_sign` von der verknüpften 20-Byte-Adresse):
+**MetaMask-Beispiel** (EIP-191 `personal_sign` von der verknüpften 20-Byte-Adresse). Ab v3.3.0 signiert die Wallet statt des reinen Digests einen lesbaren Text oder EIP-712-Typed-Data; der Builder fragt das Netzwerk, wenn Sie `rest: <REST URL>` übergeben (siehe [Verknüpfte Schlüssel: Lesbare Autorisierung und EIP-712](/developer-guide/linked-key-signing)):
 
 ```js
 import { buildMetaMaskExecuteEvm } from "@qorechain/wallet-adapter";
@@ -469,6 +469,12 @@ Die Helfer für Phantom und ed25519 sowie die Builder für Python, Go, Rust und 
 Der Signaturcode in Schritt 1 wurde mit Wegwerfschlüsseln ausgeführt: Die Nachweise für ed25519 und den komprimierten secp256k1-Schlüssel verifizieren gegen ihre öffentlichen Schlüssel, und der EIP-191-Nachweis stellt die 20-Byte-Adresse wieder her, für die er erstellt wurde. Die Leserouten `config`, `params`, `accounts`, `accounts/{address}`, `accounts/{address}/spending_rules`, `accounts/{address}/authenticators`, `permission_schema`, `auth_nonce/{address}/{pubkey_hex}` und eine Abfrage einer Transaktion per Hash antworteten alle im Testnet (die Abfrage eines unbekannten Hashs antwortet mit `404`). Die Befehlsformen `link-message` und `--possession-proof` stammen aus dem v3.2.8-Knotenquelltext und wurden hier nicht ausgeführt. Der Signaturcode wurde mit Wegwerfschlüsseln ausgeführt; ein echtes Ereignis `abstractaccount_execution_failed` wird nicht gezeigt.
 
 Siehe auch: [Post-Quanten-Signierung](/developer-guide/post-quantum-signing), [REST- und gRPC-Endpunkte](/api-reference/rest-grpc-endpoints), [Authenticators im SDK](/sdk/guides/authenticators), [EVM-Autorisierungsfenster](/developer-guide/evm-window-reference).
+
+## v3.3.0 {#v330}
+
+* **Lesbare Autorisierung für verknüpfte Schlüssel.** Ein verknüpfter Schlüssel im MetaMask-Stil (20-Byte-Ethereum-Adresse) signiert den lesbaren Text „QoreChain authorization v1“ oder EIP-712-Typed-Data, nie einen reinen Digest. Ein reiner Digest wird mit Codespace `abstractaccount`, Code `11` abgelehnt. Das Testnet erzwingt dies jetzt (Protokollfunktion `aa-eth-sign-typed`); das Mainnet erhält es mit dem Upgrade auf v3.3.0. Die lesbare Form für ed25519 (Phantom) ist eingebaut, ihr Schalter ist aber noch nicht umgelegt, daher signieren Phantom-Schlüssel weiterhin den Digest. Details, genaues Format und ein durchgespieltes Beispiel: [Verknüpfte Schlüssel: Lesbare Autorisierung und EIP-712](/developer-guide/linked-key-signing).
+* **Abstract Accounts bleiben im Mainnet aus.** Das Upgrade aktiviert das Modul nicht (`enabled: false` im Mainnet, `true` im Testnet, geprüft am 20. Dezember 2026). Nur ein Governance-Beschluss schaltet es ein.
+* **Circuit Breaker.** Eine Ausführung wird abgelehnt (Codespace `abstractaccount`, Code `21`), solange die Nachricht, für die sie steht (`MsgSend` für `MsgExecuteCosmos`, `MsgEthereumTx` für `MsgExecuteEVM`), vom Circuit Breaker gestoppt ist.
 
 ## Abstract Accounts abfragen
 

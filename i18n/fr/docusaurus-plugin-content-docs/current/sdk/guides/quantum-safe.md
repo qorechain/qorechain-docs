@@ -80,8 +80,8 @@ L'enregistrement est signé en classique et exempté de l'exigence hybride, de s
 compte peut amorcer sa première clé ; depuis la v3.2.3, cette exemption ne couvre qu'un compte
 sans clé (un compte qui en détient déjà une doit signer en hybride un enregistrement ou une
 migration, et la chaîne refuse les clés faibles, dégénérées ou réutilisées). Une fois que le
-réseau a appliqué la v3.2.3, l'assistant signe la **preuve de possession** (facultative sur le mainnet ; le
-testnet refuse un premier enregistrement sans elle) avec la
+réseau a appliqué la v3.2.3, l'assistant signe la **preuve de possession** (requise pour tout nouvel enregistrement
+sur les deux réseaux à partir de la v3.3.0 ; facultative avant) avec la
 nouvelle clé et la joint (il lit l'identifiant de chaîne depuis `chainId` ou depuis le nœud, et
 omet le champ sur un réseau qui n'a pas appliqué la v3.2.3, car un ancien nœud le refuse). Il
 signe via un signataire CosmJS, c'est-à-dire un compte de coin type 118
