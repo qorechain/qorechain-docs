@@ -4,7 +4,7 @@ title: "Upgrade-ul mainnet-ului la v3.3.0"
 
 # Upgrade-ul mainnet-ului la v3.3.0
 
-Mainnet-ul `qorechain-vladi` rulează v3.3.0 din [DATE], aplicată la înălțimea 4,881,500 prin propunerea de guvernanță 22. Testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026. Această pagină enumeră ce trebuie să schimbe utilizatorii, dezvoltatorii, bursele și operatorii de noduri.
+Mainnet-ul `qorechain-vladi` rulează v3.3.0 din 2026-12-22, aplicată la înălțimea 4,881,500 prin propunerea de guvernanță 22. Testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026. Această pagină enumeră ce trebuie să schimbe utilizatorii, dezvoltatorii, bursele și operatorii de noduri.
 
 ## Ce este activ, pe fiecare rețea {#status}
 

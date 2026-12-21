@@ -71,9 +71,9 @@ La ligne de commande Solana a aussi fonctionné avec `solana program show`, `sol
 
 ### Envoyer une transaction {#send}
 
-Le 21 décembre 2026, le **point d'accès public ne relayait pas les transactions Solana**. `sendTransaction` a répondu avec le code `-32603` et le texte `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. La lecture et la simulation fonctionnent. Les écritures exigent un relais : soit votre propre passerelle, soit le relais en ligne de commande expliqué dans [Sending without the public gateway](/developer-guide/svm-testnet-v329#relay). Les deux y sont décrits, cette page ne les répète donc pas.
+Le **point d'accès public relaie les transactions Solana** : `sendTransaction` sur `https://svm-testnet.qore.host` est accepté dès que la clé de signature a une fenêtre ouverte (voir ci-dessous). Le 21 décembre 2026, l'opérateur du point d'accès y a envoyé des transferts de test avec la ligne de commande Solana et ils ont été finalisés avec la transaction porteuse `MsgSolanaTransaction` au code 0 (par exemple la signature Solana `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, slot 12,240,642). Plus tôt le même jour, l'un des deux nœuds derrière le point d'accès n'avait pas de clé de relayeur et répondait `-32603` (`this node relays no Solana transactions`) ; cela a été corrigé, et si vous voyez un jour cette réponse, renvoyez la requête. Vous pouvez aussi relayer depuis la ligne de commande ou exécuter votre propre passerelle, comme expliqué dans [Sending without the public gateway](/developer-guide/svm-testnet-v329#relay).
 
-Ce dont la route de relais a besoin, tel que mesuré le 21 décembre 2026 :
+Ce dont la route de relais en ligne de commande a besoin, tel que mesuré le 21 décembre 2026 :
 
 * Gaz du porteur : `--gas 500000 --fees 50000uqor` a porté un transfert à une signature (399,312 de gaz utilisés). `--gas 400000` a manqué de gaz.
 * Un porteur qui a besoin de plus de 500,000 de gaz, comme l'instruction de déploiement d'un programme, exige que la transaction Solana signe des frais plus élevés, car le porteur ne peut pas coûter plus que ce que la transaction Solana a signé. `solana program deploy ... --with-compute-unit-price 30000000000` l'a fait. Son porteur a utilisé 1,054,047 de gaz. L'erreur de la passerelle indique le prix exact à fixer, voir [Fees](/developer-guide/svm-testnet-v329#fees).
@@ -89,7 +89,7 @@ Observé le 21 décembre 2026 :
 * La fenêtre comptabilise les frais de chaque transaction admise. Un déploiement d'environ 130 transactions d'écriture à 0.05 QOR chacune a épuisé une fenêtre de 10 QOR en un seul déploiement ; prévoyez donc la valeur pour les écritures, le loyer (rent) et les transferts.
 * Une fenêtre exige une clé post-quantique enregistrée. Voir [Key Registration](/developer-guide/key-registration).
 
-Utilisation depuis un portefeuille : **Phantom et les autres portefeuilles Wallet Standard n'ont pas été testés dans cette passe.** Votre portefeuille signe une transaction Ed25519 comme n'importe quelle transaction Solana, mais la clé doit d'abord avoir une fenêtre ouverte, et le point d'accès doit relayer.
+Utilisation depuis un portefeuille : **Phantom et les autres portefeuilles Wallet Standard n'ont pas été testés dans cette passe.** Votre portefeuille signe une transaction Ed25519 comme n'importe quelle transaction Solana, mais la clé doit d'abord avoir une fenêtre ouverte.
 
 ## Déployer un programme Anchor {#anchor}
 
@@ -126,7 +126,7 @@ Ce qui s'est passé sur le testnet (21 décembre 2026), avec un compte jetable :
 
 Notes de cette exécution :
 
-* **Le point d'accès public ne relayait pas**, donc chaque écriture est passée par une petite passerelle locale qui remettait chaque transaction signée au relais en ligne de commande (`tx svm solana-tx`, puis `tx pqc cosign`). C'est une configuration de test de ma part, pas une fonctionnalité du produit. Une configuration normale exécute une passerelle avec une clé de relayeur, voir le lien ci-dessus.
+* **Quand j'ai fait cette exécution, le point d'accès public ne relayait pas encore** (il relaie depuis plus tard le 21 décembre 2026), donc chaque écriture est passée par une petite passerelle locale qui remettait chaque transaction signée au relais en ligne de commande (`tx svm solana-tx`, puis `tx pqc cosign`). C'est une configuration de test de ma part, pas une fonctionnalité du produit. Une configuration normale exécute une passerelle avec une clé de relayeur, voir le lien ci-dessus.
 * **Les écritures peuvent être refusées quand on les envoie vite.** 37 écritures sur environ 130 ont échoué une fois lors de mon exécution et `solana` a affiché la phrase de graine du tampon pour reprendre avec `--buffer`. Après avoir récupéré la clé du tampon et repris, le déploiement a abouti. Écrivez d'abord le tampon, vérifiez-le, puis déployez depuis le tampon, comme le dit le guide pas à pas.
 * **`anchor deploy` lui-même n'a pas été exécuté dans cette passe.** Le programme a été déployé avec `solana program deploy`, que `anchor deploy` appelle. Considérez `anchor deploy` comme non testé ici.
 * **Appeler le programme :** une simulation de l'instruction `initialize` du modèle sans ses comptes a exécuté le programme et renvoyé l'erreur Anchor `AccountNotEnoughKeys` (3005), après 1,920 unités de calcul. Cela montre que le programme a été chargé et exécuté. Un appel réussi d'une instruction avec les bons comptes n'a **pas** été fait dans cette passe.
@@ -175,7 +175,6 @@ Exécution de test du 21 décembre 2026 : un `MsgCrossVMCall` de mon compte vers
 * `executeCrossVMCallWithCallback` et EVM vers SVM via `0x0901` sous la v3.3.0.
 * SVM vers EVM et SVM vers QoreChain Native (aucun programme n'est listé).
 * Un arrêt par un gardien et une limite supérieure à 0.
-* Une passerelle publique qui relaie (le point d'accès public ne relayait pas le 21 décembre 2026).
 
 ## Voir aussi {#see-also}
 

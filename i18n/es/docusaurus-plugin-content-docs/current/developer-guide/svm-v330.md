@@ -71,9 +71,9 @@ La línea de comandos de Solana también funcionó con `solana program show`, `s
 
 ### Enviar una transacción {#send}
 
-El 21 de diciembre de 2026 el **endpoint público no retransmitía transacciones de Solana**. `sendTransaction` respondió con el código `-32603` y el texto `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. Las lecturas y la simulación funcionan. Las escrituras necesitan una retransmisión: o tu propia pasarela, o la retransmisión por línea de comandos que se explica en [Enviar sin la pasarela pública](/developer-guide/svm-testnet-v329#relay). Ambas se describen allí, así que esta página no las repite.
+El **endpoint público retransmite transacciones de Solana**: `sendTransaction` en `https://svm-testnet.qore.host` se acepta cuando la clave de firma tiene una ventana abierta (ver abajo). El 21 de diciembre de 2026 el operador del endpoint envió transferencias de prueba a través de él con la línea de comandos de Solana y se finalizaron con la transacción portadora `MsgSolanaTransaction` con código 0 (por ejemplo la firma de Solana `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, slot 12,240,642). Antes ese mismo día, uno de los dos nodos detrás del endpoint no tenía clave de relayer y respondía `-32603` (`this node relays no Solana transactions`); eso se corrigió, y si alguna vez ves esa respuesta, vuelve a enviar la solicitud. También puedes retransmitir desde la línea de comandos o ejecutar tu propia pasarela, como se explica en [Enviar sin la pasarela pública](/developer-guide/svm-testnet-v329#relay).
 
-Lo que necesita la ruta de retransmisión, medido el 21 de diciembre de 2026:
+Lo que necesita la ruta de retransmisión por línea de comandos, medido el 21 de diciembre de 2026:
 
 * Gas del portador: `--gas 500000 --fees 50000uqor` llevó una transferencia de una firma (399,312 de gas usado). `--gas 400000` se quedó sin gas.
 * Un portador que necesita más de 500,000 de gas, como la instrucción de despliegue de un programa, necesita que la transacción de Solana firme una comisión más alta, porque el portador no puede costar más de lo que firmó la transacción de Solana. `solana program deploy ... --with-compute-unit-price 30000000000` lo hizo. Su portador usó 1,054,047 de gas. El error de la pasarela indica el precio exacto que hay que fijar, consulta [Comisiones](/developer-guide/svm-testnet-v329#fees).
@@ -89,7 +89,7 @@ Observado el 21 de diciembre de 2026:
 * La ventana cuenta la comisión de cada transacción admitida. Un despliegue de unas 130 transacciones de escritura a 0.05 QOR cada una agotó una ventana de 10 QOR en un solo despliegue, así que planifica el valor para las escrituras, la renta y las transferencias.
 * Una ventana necesita una clave post-cuántica registrada. Consulta [Registro de claves](/developer-guide/key-registration).
 
-Úsalo desde una wallet: **Phantom y otras wallets Wallet Standard no se probaron en esta pasada.** Tu wallet firma una transacción Ed25519 como cualquier transacción de Solana, pero la clave debe tener antes una ventana abierta, y el endpoint debe retransmitir.
+Úsalo desde una wallet: **Phantom y otras wallets Wallet Standard no se probaron en esta pasada.** Tu wallet firma una transacción Ed25519 como cualquier transacción de Solana, pero la clave debe tener antes una ventana abierta.
 
 ## Desplegar un programa Anchor {#anchor}
 
@@ -126,7 +126,7 @@ Qué ocurrió en la testnet (21 de diciembre de 2026), con una cuenta desechable
 
 Notas de esta ejecución:
 
-* **El endpoint público no retransmitía**, así que cada escritura pasó por una pequeña pasarela local que entregaba cada transacción firmada a la retransmisión por línea de comandos (`tx svm solana-tx`, luego `tx pqc cosign`). Eso es una configuración de prueba mía, no una función del producto. Una configuración normal ejecuta una pasarela con una clave de relayer, consulta el enlace anterior.
+* **Cuando hice esta ejecución, el endpoint público aún no retransmitía** (retransmite desde más tarde el 21 de diciembre de 2026), así que cada escritura pasó por una pequeña pasarela local que entregaba cada transacción firmada a la retransmisión por línea de comandos (`tx svm solana-tx`, luego `tx pqc cosign`). Eso es una configuración de prueba mía, no una función del producto. Una configuración normal ejecuta una pasarela con una clave de relayer, consulta el enlace anterior.
 * **Las escrituras pueden rechazarse si las envías rápido.** 37 de unas 130 escrituras fallaron una vez en mi ejecución y `solana` imprimió la frase semilla del búfer para reanudar con `--buffer`. Tras recuperar la clave del búfer y reanudar, el despliegue se completó. Escribe primero el búfer, compruébalo y luego despliega desde el búfer, como dice la guía paso a paso.
 * **`anchor deploy` en sí no se ejecutó en esta pasada.** El programa se desplegó con `solana program deploy`, que es lo que llama `anchor deploy`. Trata `anchor deploy` como no probado aquí.
 * **Llamar al programa:** una simulación de la instrucción `initialize` de la plantilla sin sus cuentas ejecutó el programa y devolvió el error de Anchor `AccountNotEnoughKeys` (3005), tras 1,920 unidades de cómputo. Eso muestra que el programa se cargó y se ejecutó. **No** se hizo en esta pasada una llamada exitosa de una instrucción con las cuentas correctas.
@@ -175,7 +175,6 @@ Prueba realizada el 21 de diciembre de 2026: un `MsgCrossVMCall` desde mi cuenta
 * `executeCrossVMCallWithCallback` y EVM a SVM mediante `0x0901` bajo la v3.3.0.
 * SVM a EVM y SVM a QoreChain Native (ningún programa está listado).
 * Una detención por un guardián y un límite superior a 0.
-* Una pasarela pública que retransmita (el endpoint público no retransmitía el 21 de diciembre de 2026).
 
 ## Véase también {#see-also}
 

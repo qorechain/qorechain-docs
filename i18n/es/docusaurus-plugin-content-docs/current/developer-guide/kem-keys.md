@@ -225,8 +225,6 @@ Solo el contenido es confidencial. Las direcciones, los importes, los tiempos y 
 
 ## QoreX 1.2.9: ventana de clave ML-KEM {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (app iOS y Android), 0.4.9 (extensión de Chrome y Firefox) y 1.8.6 (Safari) pueden publicar, reemplazar y retirar una clave ML-KEM-1024 para tu cuenta. El registro de claves ML-KEM está en vivo en la mainnet desde v3.2.5; las cuentas multisig pueden tener una clave KEM desde v3.3.0. Consulta también [Novedades de QoreX 1.2.9](/qorex/whats-new-129).
 
 La clave es una clave pública de cifrado. Otros la usan para enviar a la cuenta datos que solo su titular puede abrir. No firma nada y no puede mover fondos.

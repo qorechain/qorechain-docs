@@ -225,8 +225,6 @@ const out = open({ chainId: "qorechain-diana", purpose: "chat", envelope, keys }
 
 ## QoreX 1.2.9: نافذة مفتاح ML-KEM {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 يستطيع QoreX 1.2.9 (تطبيق iOS وAndroid)، و0.4.9 (إضافة Chrome وFirefox)، و1.8.6 (Safari) نشر مفتاح ML-KEM-1024 لحسابك واستبداله وسحبه. سجل مفاتيح ML-KEM مفعّل على الشبكة الرئيسية منذ v3.2.5؛ ويمكن لحسابات multisig أن تحمل مفتاح KEM ابتداءً من v3.3.0. انظر أيضًا [ما الجديد في QoreX 1.2.9](/qorex/whats-new-129).
 
 المفتاح مفتاح تشفير عام. يستخدمه الآخرون ليرسلوا إلى الحساب بيانات لا يفتحها إلا مالكه. هو لا يوقّع شيئًا ولا يستطيع نقل الأموال.

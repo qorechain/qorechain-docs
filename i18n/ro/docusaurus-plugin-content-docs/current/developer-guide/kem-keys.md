@@ -225,8 +225,6 @@ Doar conținutul este confidențial. Adresele, sumele, momentul și dimensiunile
 
 ## QoreX 1.2.9: fereastra cheii ML-KEM {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (aplicația iOS și Android), 0.4.9 (extensia Chrome și Firefox) și 1.8.6 (Safari) pot publica, înlocui și retrage o cheie ML-KEM-1024 pentru contul dumneavoastră. Registrul de chei ML-KEM este activ pe mainnet din v3.2.5; conturile multisig pot avea o cheie KEM începând cu v3.3.0. Vezi și [Noutăți în QoreX 1.2.9](/qorex/whats-new-129).
 
 Cheia este o cheie publică de criptare. Alții o folosesc pentru a trimite contului date pe care doar proprietarul lui le poate deschide. Nu semnează nimic și nu poate muta fonduri.

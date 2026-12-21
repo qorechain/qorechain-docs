@@ -71,9 +71,9 @@ Linia de comandă Solana a funcționat și prin `solana program show`, `solana p
 
 ### Trimiterea unei tranzacții {#send}
 
-La 21 decembrie 2026, **endpoint-ul public nu retransmitea tranzacții Solana**. `sendTransaction` a răspuns cu codul `-32603` și textul `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. Citirile și simularea funcționează. Scrierile au nevoie de un relay: fie propriul tău gateway, fie relay-ul din linia de comandă, explicat în [Trimiterea fără gateway-ul public](/developer-guide/svm-testnet-v329#relay). Ambele sunt descrise acolo, deci această pagină nu le repetă.
+**Endpoint-ul public retransmite tranzacții Solana**: `sendTransaction` pe `https://svm-testnet.qore.host` este acceptat odată ce cheia de semnare are o fereastră deschisă (vezi mai jos). La 21 decembrie 2026, operatorul endpoint-ului a trimis prin el transferuri de test cu linia de comandă Solana și acestea au fost finalizate cu tranzacția purtătoare `MsgSolanaTransaction` la codul 0 (de exemplu semnătura Solana `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, slotul 12,240,642). Mai devreme în aceeași zi, unul dintre cele două noduri din spatele endpoint-ului nu avea cheie de relayer și răspundea `-32603` (`this node relays no Solana transactions`). Aceasta a fost remediată, iar dacă vezi vreodată acest răspuns, trimite din nou cererea. Poți retransmite și din linia de comandă sau poți rula propriul gateway, așa cum este explicat în [Trimiterea fără gateway-ul public](/developer-guide/svm-testnet-v329#relay).
 
-De ce are nevoie ruta de relay, așa cum s-a măsurat la 21 decembrie 2026:
+De ce are nevoie ruta de relay din linia de comandă, așa cum s-a măsurat la 21 decembrie 2026:
 
 * Gaz purtător: `--gas 500000 --fees 50000uqor` a purtat un transfer cu o semnătură (399,312 de gaz folosit). `--gas 400000` a rămas fără gaz.
 * Un purtător care are nevoie de mai mult de 500,000 de gaz, cum este instrucțiunea de implementare a unui program, cere ca tranzacția Solana să semneze un comision mai mare, deoarece purtătorul nu poate costa mai mult decât a semnat tranzacția Solana. `solana program deploy ... --with-compute-unit-price 30000000000` a făcut asta. Purtătorul său a folosit 1,054,047 de gaz. Eroarea gateway-ului indică prețul exact de setat, vezi [Comisioane](/developer-guide/svm-testnet-v329#fees).
@@ -89,7 +89,7 @@ Observat la 21 decembrie 2026:
 * Fereastra numără comisionul fiecărei tranzacții admise. O implementare de aproximativ 130 de tranzacții de scriere la 0.05 QOR fiecare a consumat o fereastră de 10 QOR într-o singură implementare, deci planifică valoarea pentru scrieri, rent și transferuri.
 * O fereastră are nevoie de o cheie post-cuantică înregistrată. Vezi [Key Registration](/developer-guide/key-registration).
 
-Folosirea dintr-un wallet: **Phantom și alte wallet-uri Wallet Standard nu au fost testate în această trecere.** Wallet-ul tău semnează o tranzacție Ed25519 ca orice tranzacție Solana, dar cheia trebuie să aibă mai întâi o fereastră deschisă, iar endpoint-ul trebuie să retransmită.
+Folosirea dintr-un wallet: **Phantom și alte wallet-uri Wallet Standard nu au fost testate în această trecere.** Wallet-ul tău semnează o tranzacție Ed25519 ca orice tranzacție Solana, dar cheia trebuie să aibă mai întâi o fereastră deschisă.
 
 ## Implementarea unui program Anchor {#anchor}
 
@@ -126,7 +126,7 @@ Ce s-a întâmplat pe testnet (21 decembrie 2026), cu un cont de unică folosin�
 
 Note din această rulare:
 
-* **Endpoint-ul public nu a retransmis**, deci fiecare scriere a trecut printr-un mic gateway local care a predat fiecare tranzacție semnată relay-ului din linia de comandă (`tx svm solana-tx`, apoi `tx pqc cosign`). Aceasta este o configurație de test a mea, nu o funcționalitate de produs. O configurație normală rulează un gateway cu o cheie de relayer, vezi linkul de mai sus.
+* **Când am rulat acest test, endpoint-ul public încă nu retransmitea** (retransmite începând mai târziu în ziua de 21 decembrie 2026), deci fiecare scriere a trecut printr-un mic gateway local care a predat fiecare tranzacție semnată relay-ului din linia de comandă (`tx svm solana-tx`, apoi `tx pqc cosign`). Aceasta este o configurație de test a mea, nu o funcționalitate de produs. O configurație normală rulează un gateway cu o cheie de relayer, vezi linkul de mai sus.
 * **Scrierile pot fi refuzate când le trimiți repede.** 37 din aproximativ 130 de scrieri au eșuat o dată în rularea mea, iar `solana` a afișat fraza seed a buffer-ului pentru a relua cu `--buffer`. După recuperarea cheii buffer-ului și reluare, implementarea a trecut. Scrie mai întâi buffer-ul, verifică-l, apoi implementează din buffer, așa cum spune ghidul pas cu pas.
 * **`anchor deploy` în sine nu a fost rulat în această trecere.** Programul a fost implementat cu `solana program deploy`, pe care îl apelează `anchor deploy`. Consideră `anchor deploy` netestat aici.
 * **Apelarea programului:** o simulare a instrucțiunii `initialize` din șablon, fără conturile ei, a rulat programul și a returnat eroarea Anchor `AccountNotEnoughKeys` (3005), după 1,920 de unități de calcul. Asta arată că programul s-a încărcat și a rulat. Un apel reușit al unei instrucțiuni cu conturile corecte **nu** a fost făcut în această trecere.
@@ -175,7 +175,6 @@ Rulare de test la 21 decembrie 2026: un `MsgCrossVMCall` din contul meu către p
 * `executeCrossVMCallWithCallback` și EVM către SVM prin `0x0901` sub v3.3.0.
 * SVM către EVM și SVM către QoreChain Native (niciun program nu este listat).
 * O oprire de gardian și o limită peste 0.
-* Un gateway public care retransmite (endpoint-ul public nu retransmitea la 21 decembrie 2026).
 
 ## Vezi și {#see-also}
 

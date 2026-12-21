@@ -4,7 +4,7 @@ title: "Mainnet-Upgrade auf v3.3.0"
 
 # Mainnet-Upgrade auf v3.3.0
 
-Das Mainnet `qorechain-vladi` läuft seit [DATE] mit v3.3.0, angewendet auf Höhe 4,881,500 durch Governance-Vorschlag 22. Das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus. Diese Seite listet auf, was Nutzer, Entwickler, Börsen und Node-Betreiber ändern müssen.
+Das Mainnet `qorechain-vladi` läuft seit 2026-12-22 mit v3.3.0, angewendet auf Höhe 4,881,500 durch Governance-Vorschlag 22. Das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus. Diese Seite listet auf, was Nutzer, Entwickler, Börsen und Node-Betreiber ändern müssen.
 
 ## Was pro Netzwerk live ist {#status}
 

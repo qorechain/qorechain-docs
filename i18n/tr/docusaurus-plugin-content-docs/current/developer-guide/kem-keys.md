@@ -225,8 +225,6 @@ Yalnızca yük gizlidir. Adresler, tutarlar, zamanlama ve boyutlar herkese açı
 
 ## QoreX 1.2.9: ML-KEM anahtar penceresi {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (iOS ve Android uygulaması), 0.4.9 (Chrome ve Firefox uzantısı) ve 1.8.6 (Safari), hesabınız için bir ML-KEM-1024 anahtarı yayımlayabilir, değiştirebilir ve geri çekebilir. ML-KEM anahtar kaydı v3.2.5'ten beri ana ağda canlıdır; multisig hesaplar v3.3.0'dan itibaren bir KEM anahtarı tutabilir. Ayrıca bkz. [QoreX 1.2.9'da yenilikler](/qorex/whats-new-129).
 
 Anahtar, açık bir şifreleme anahtarıdır. Başkaları bunu, hesaba yalnızca sahibinin açabileceği veri göndermek için kullanır. Hiçbir şey imzalamaz ve fon taşıyamaz.

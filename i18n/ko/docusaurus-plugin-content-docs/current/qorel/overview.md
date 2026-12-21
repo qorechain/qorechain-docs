@@ -90,7 +90,7 @@ qorel start
 
 ## 접근 방법 {#how-to-access}
 
-- **네트워크.** 테스트넷 `qorechain-diana`만 해당합니다(메인넷은 [DATE]부터 체인 v3.3.0을, 테스트넷은 2026년 12월 8일부터 v3.3.0을 실행합니다. QORel은 v3.2.6에서 측정했고 이후 릴리스에서는 다시 확인하지 않았습니다). 테스트넷에서 Cosmos Hub 테스트넷과의 기존 IBC 클라이언트는 포스트 양자 검증자 서명이 활성화된 뒤에도 클라이언트 업그레이드 없이 계속 동작했으며, 패킷이 양방향으로 전달되었습니다. 메인넷 `qorechain-vladi`에는 열려 있는 IBC 채널이 없습니다. 각 네트워크의 현황은 [자산 브리징](/user-guide/bridging-assets#ibc-testnet-v326)을 참고하세요.
+- **네트워크.** 테스트넷 `qorechain-diana`만 해당합니다(메인넷은 2026-12-22부터 체인 v3.3.0을, 테스트넷은 2026년 12월 8일부터 v3.3.0을 실행합니다. QORel은 v3.2.6에서 측정했고 이후 릴리스에서는 다시 확인하지 않았습니다). 테스트넷에서 Cosmos Hub 테스트넷과의 기존 IBC 클라이언트는 포스트 양자 검증자 서명이 활성화된 뒤에도 클라이언트 업그레이드 없이 계속 동작했으며, 패킷이 양방향으로 전달되었습니다. 메인넷 `qorechain-vladi`에는 열려 있는 IBC 채널이 없습니다. 각 네트워크의 현황은 [자산 브리징](/user-guide/bridging-assets#ibc-testnet-v326)을 참고하세요.
 - **상대방.** `channel-600`을 통한 Cosmos Hub 공개 테스트넷(체인 ID `provider`). 다른 Cosmos SDK 체인도 예제 설정의 `provider` 항목과 같은 방식으로 동작합니다.
 - **엔드포인트.** QORel은 체인마다 컨센서스 RPC, WebSocket, gRPC 엔드포인트가 필요합니다. QoreChain 테스트넷에는 공개 RPC(`https://rpc-testnet.qore.host`)와 REST(`https://api-testnet.qore.host`)가 있지만 현재 공개 네이티브 gRPC 엔드포인트는 없고(REST 호스트는 gRPC-web에 응답하지만 릴레이어는 이를 사용할 수 없습니다) 제공 예정도 없으므로, `qorechain-diana`용 서드파티 릴레이어는 자체 테스트넷 노드가 필요합니다([노드 운영](/developer-guide/running-a-node), [테스트넷 연결하기](/getting-started/connecting-to-testnet)). 릴레이어에 속도 제한을 거는 공개 엔드포인트는 짧은 테스트에는 쓸 수 있지만 꾸준한 릴레이에는 맞지 않습니다.
 - **계정.** 체인마다 수수료용 소액 잔액이 있는 전용 릴레이어 계정 하나. 테스트넷 QOR은 [대시보드 포셋](/dashboard/faucet)에서 받으며 가치가 없습니다. 밸리데이터 운영자 키는 절대 사용하지 마세요.

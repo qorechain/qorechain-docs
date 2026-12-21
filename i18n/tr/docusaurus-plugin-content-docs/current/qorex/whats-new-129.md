@@ -6,8 +6,6 @@ sidebar_label: 1.2.9'da yenilikler
 
 # QoreX 1.2.9 {#whats-new-129}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 Bu değişiklikler QoreX uygulaması 1.2.9 (iOS ve Android), uzantı 0.4.9 (Chrome ve Firefox) ve Safari 1.8.6 içindedir. QoreChain v3.3.0 ile birlikte gelirler.
 
 ## ML-KEM şifreleme anahtarı {#kem}

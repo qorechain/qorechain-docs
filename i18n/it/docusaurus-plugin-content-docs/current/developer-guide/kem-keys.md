@@ -225,8 +225,6 @@ Solo il payload è riservato. Indirizzi, importi, tempi e dimensioni restano pub
 
 ## QoreX 1.2.9: finestra della chiave ML-KEM {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (app iOS e Android), 0.4.9 (estensione Chrome e Firefox) e 1.8.6 (Safari) possono pubblicare, sostituire e ritirare una chiave ML-KEM-1024 per il tuo account. Il registro delle chiavi ML-KEM è attivo sulla mainnet dalla v3.2.5; gli account multisig possono avere una chiave KEM dalla v3.3.0. Vedi anche [Novità di QoreX 1.2.9](/qorex/whats-new-129).
 
 La chiave è una chiave pubblica di cifratura. Gli altri la usano per inviare all'account dati che solo il suo proprietario può aprire. Non firma nulla e non può spostare fondi.

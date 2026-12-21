@@ -4,7 +4,7 @@ title: "Mainnet upgrade to v3.3.0"
 
 # Mainnet upgrade to v3.3.0
 
-Mainnet `qorechain-vladi` runs v3.3.0 since [DATE], applied at height 4,881,500 by governance proposal 22. The testnet `qorechain-diana` has run it since 8 December 2026. This page lists what users, developers, exchanges and node operators have to change.
+Mainnet `qorechain-vladi` runs v3.3.0 since 2026-12-22, applied at height 4,881,500 by governance proposal 22. The testnet `qorechain-diana` has run it since 8 December 2026. This page lists what users, developers, exchanges and node operators have to change.
 
 ## What is live, per network {#status}
 

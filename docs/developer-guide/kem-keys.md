@@ -225,8 +225,6 @@ Only the payload is confidential. Addresses, amounts, timing and sizes stay publ
 
 ## QoreX 1.2.9: ML-KEM key window {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (iOS and Android app), 0.4.9 (Chrome and Firefox extension) and 1.8.6 (Safari) can publish, replace and withdraw an ML-KEM-1024 key for your account. The ML-KEM key registry has been live on mainnet since v3.2.5; multisig accounts can hold a KEM key from v3.3.0. See also [What is new in QoreX 1.2.9](/qorex/whats-new-129).
 
 The key is a public encryption key. Others use it to send the account data that only its owner can open. It signs nothing and cannot move funds.

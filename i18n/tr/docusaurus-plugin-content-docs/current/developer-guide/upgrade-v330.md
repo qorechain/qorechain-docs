@@ -4,7 +4,7 @@ title: "Ana ağ v3.3.0 yükseltmesi"
 
 # Ana ağ v3.3.0 yükseltmesi
 
-Ana ağ `qorechain-vladi`, v3.3.0'ı [DATE] tarihinden beri çalıştırıyor; yükseltme 22 numaralı yönetişim önerisiyle 4,881,500 yüksekliğinde uygulandı. Test ağı `qorechain-diana` bunu 8 Aralık 2026'dan beri çalıştırıyor. Bu sayfa kullanıcıların, geliştiricilerin, borsaların ve düğüm operatörlerinin nelerin değişmesi gerektiğini listeler.
+Ana ağ `qorechain-vladi`, v3.3.0'ı 2026-12-22 tarihinden beri çalıştırıyor; yükseltme 22 numaralı yönetişim önerisiyle 4,881,500 yüksekliğinde uygulandı. Test ağı `qorechain-diana` bunu 8 Aralık 2026'dan beri çalıştırıyor. Bu sayfa kullanıcıların, geliştiricilerin, borsaların ve düğüm operatörlerinin nelerin değişmesi gerektiğini listeler.
 
 ## Ağ başına nelerin canlı olduğu {#status}
 

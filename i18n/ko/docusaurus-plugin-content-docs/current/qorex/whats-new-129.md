@@ -6,8 +6,6 @@ sidebar_label: 1.2.9의 새로운 기능
 
 # QoreX 1.2.9 {#whats-new-129}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 이 변경 사항은 QoreX 앱 1.2.9(iOS 및 Android), 확장 프로그램 0.4.9(Chrome 및 Firefox), Safari 1.8.6에 포함되어 있으며 QoreChain v3.3.0과 함께 제공됩니다.
 
 ## ML-KEM 암호화 키 {#kem}

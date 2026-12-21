@@ -71,9 +71,9 @@ Solana komut satırı ayrıca `solana program show`, `solana program show --buff
 
 ### Bir işlem göndermek {#send}
 
-21 Aralık 2026'da **herkese açık uç nokta Solana işlemlerini iletmiyordu**. `sendTransaction`, `-32603` koduyla ve `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)` metniyle yanıt verdi. Okumalar ve simülasyon çalışır. Yazmalar bir röle gerektirir: ya kendi ağ geçidiniz ya da [Herkese açık ağ geçidi olmadan göndermek](/developer-guide/svm-testnet-v329#relay) bölümünde anlatılan komut satırı rölesi. İkisi de orada anlatıldığı için bu sayfa onları tekrarlamaz.
+**Herkese açık uç nokta Solana işlemlerini iletir**: `https://svm-testnet.qore.host` üzerindeki `sendTransaction`, imzalayan anahtarın açık bir penceresi olduğunda kabul edilir (aşağıya bakın). 21 Aralık 2026'da uç noktanın operatörü, Solana komut satırıyla bu uç nokta üzerinden test transferleri gönderdi ve bunlar `MsgSolanaTransaction` taşıyıcı işlemiyle 0 koduyla kesinleşti (örneğin Solana imzası `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, slot 12,240,642). Aynı günün erken saatlerinde uç noktanın arkasındaki iki düğümden birinde röle anahtarı yoktu ve `-32603` (`this node relays no Solana transactions`) yanıtı veriyordu. Bu düzeltildi; bu yanıtı yine görürseniz isteği tekrar gönderin. Ayrıca komut satırından iletebilir veya kendi ağ geçidinizi çalıştırabilirsiniz; bu, [Herkese açık ağ geçidi olmadan göndermek](/developer-guide/svm-testnet-v329#relay) bölümünde anlatılır.
 
-Röle yolunun neye ihtiyaç duyduğu, 21 Aralık 2026'da ölçüldüğü gibi:
+Komut satırı röle yolunun neye ihtiyaç duyduğu, 21 Aralık 2026'da ölçüldüğü gibi:
 
 * Taşıyıcı gaz: `--gas 500000 --fees 50000uqor`, tek imzalı bir transferi taşıdı (399,312 gaz kullanıldı). `--gas 400000` gazı tüketti.
 * Bir programın dağıtım talimatı gibi 500,000 gazdan fazlasına ihtiyaç duyan bir taşıyıcı, Solana işleminin daha yüksek bir ücret imzalamasını gerektirir, çünkü taşıyıcı Solana işleminin imzaladığından daha pahalı olamaz. `solana program deploy ... --with-compute-unit-price 30000000000` bunu yaptı. Taşıyıcısı 1,054,047 gaz kullandı. Ağ geçidinin hatası ayarlanacak kesin fiyatı belirtir, bkz. [Ücretler](/developer-guide/svm-testnet-v329#fees).
@@ -89,7 +89,7 @@ Bir Solana anahtarı, QoreChain hesabınız adına yalnızca kuantum sonrası an
 * Pencere, kabul edilen her işlemin ücretini sayar. Her biri 0.05 QOR olan yaklaşık 130 yazma işleminden oluşan bir dağıtım, tek bir dağıtımda 10 QOR'luk bir pencereyi tüketti; bu yüzden değeri yazmalar, kira ve transferler için planlayın.
 * Bir pencere, kayıtlı bir kuantum sonrası anahtar gerektirir. Bkz. [Anahtar Kaydı](/developer-guide/key-registration).
 
-Bir cüzdandan kullanın: **Phantom ve diğer Wallet Standard cüzdanları bu turda test edilmedi.** Cüzdanınız bir Ed25519 işlemini herhangi bir Solana işlemi gibi imzalar, ancak anahtarın önce açık bir penceresi olmalı ve uç nokta iletmelidir.
+Bir cüzdandan kullanın: **Phantom ve diğer Wallet Standard cüzdanları bu turda test edilmedi.** Cüzdanınız bir Ed25519 işlemini herhangi bir Solana işlemi gibi imzalar, ancak anahtarın önce açık bir penceresi olmalıdır.
 
 ## Bir Anchor programı dağıtmak {#anchor}
 
@@ -126,7 +126,7 @@ Test ağında olanlar (21 Aralık 2026), tek kullanımlık bir hesapla:
 
 Bu çalıştırmadan notlar:
 
-* **Herkese açık uç nokta iletmedi**, bu yüzden her yazma, imzalı her işlemi komut satırı rölesine (`tx svm solana-tx`, ardından `tx pqc cosign`) ileten küçük bir yerel ağ geçidinden geçti. Bu benim bir test kurulumumdur, bir ürün özelliği değildir. Normal bir kurulum, röle anahtarlı bir ağ geçidi çalıştırır; yukarıdaki bağlantıya bakın.
+* **Bunu çalıştırdığımda herkese açık uç nokta henüz iletmiyordu** (21 Aralık 2026'nın ilerleyen saatlerinden beri iletiyor), bu yüzden her yazma, imzalı her işlemi komut satırı rölesine (`tx svm solana-tx`, ardından `tx pqc cosign`) ileten küçük bir yerel ağ geçidinden geçti. Bu benim bir test kurulumumdur, bir ürün özelliği değildir. Normal bir kurulum, röle anahtarlı bir ağ geçidi çalıştırır; yukarıdaki bağlantıya bakın.
 * **Hızlı gönderdiğinizde yazmalar reddedilebilir.** Benim çalıştırmamda yaklaşık 130 yazmanın 37'si bir kez başarısız oldu ve `solana`, `--buffer` ile devam etmek için ara bellek tohum ifadesini yazdırdı. Ara bellek anahtarı kurtarılıp devam edildikten sonra dağıtım tamamlandı. Adım adım kılavuzun dediği gibi önce ara belleği yazın, kontrol edin, sonra ara bellekten dağıtın.
 * **`anchor deploy` bu turda çalıştırılmadı.** Program, `anchor deploy`'un çağırdığı `solana program deploy` ile dağıtıldı. `anchor deploy`'u burada test edilmemiş sayın.
 * **Programı çağırmak:** şablonun `initialize` talimatının hesapları olmadan yapılan bir simülasyonu programı çalıştırdı ve 1,920 hesaplama biriminden sonra `AccountNotEnoughKeys` (3005) Anchor hatasını döndürdü. Bu, programın yüklendiğini ve çalıştığını gösterir. Doğru hesaplarla bir talimatın başarılı bir çağrısı bu turda **yapılmadı**.
@@ -175,7 +175,6 @@ Bir SVM programından çağrı şöyle yapılır: program, CPI ile `QoreXVM11111
 * v3.3.0 altında `executeCrossVMCallWithCallback` ve `0x0901` üzerinden EVM'den SVM'ye.
 * SVM'den EVM'ye ve SVM'den QoreChain Native'e (hiçbir program listelenmemiş).
 * Bir koruyucu durdurması ve 0'ın üzerinde bir limit.
-* İleten herkese açık bir ağ geçidi (herkese açık uç nokta 21 Aralık 2026'da iletmiyordu).
 
 ## Ayrıca bkz. {#see-also}
 

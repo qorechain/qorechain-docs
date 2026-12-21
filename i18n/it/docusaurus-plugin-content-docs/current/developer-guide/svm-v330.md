@@ -71,9 +71,9 @@ La riga di comando di Solana ha funzionato anche con `solana program show`, `sol
 
 ### Inviare una transazione {#send}
 
-Il 21 dicembre 2026 l'**endpoint pubblico non ha inoltrato transazioni Solana**. `sendTransaction` ha risposto con codice `-32603` e il testo `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`. Letture e simulazione funzionano. Le scritture richiedono un relay: o un tuo gateway, o il relay da riga di comando spiegato in [Inviare senza il gateway pubblico](/developer-guide/svm-testnet-v329#relay). Entrambi sono descritti lì, quindi questa pagina non li ripete.
+L'**endpoint pubblico inoltra le transazioni Solana**: `sendTransaction` su `https://svm-testnet.qore.host` viene accettato una volta che la chiave di firma ha una finestra aperta (vedi sotto). Il 21 dicembre 2026 l'operatore dell'endpoint ha inviato transfer di prova attraverso di esso con la riga di comando Solana e sono stati finalizzati con la transazione carrier `MsgSolanaTransaction` con codice 0 (per esempio la firma Solana `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, slot 12,240,642). Prima, lo stesso giorno, uno dei due nodi dietro l'endpoint non aveva una chiave relayer e rispondeva `-32603` (`this node relays no Solana transactions`); è stato corretto, e se dovessi mai vedere questa risposta, invia di nuovo la richiesta. Puoi anche fare da relay dalla riga di comando o eseguire un tuo gateway, come spiegato in [Inviare senza il gateway pubblico](/developer-guide/svm-testnet-v329#relay).
 
-Cosa richiede la route con relay, come misurato il 21 dicembre 2026:
+Cosa richiede la route con relay da riga di comando, come misurato il 21 dicembre 2026:
 
 * Gas del carrier: `--gas 500000 --fees 50000uqor` ha trasportato un trasferimento con una firma (399,312 gas usati). `--gas 400000` ha esaurito il gas.
 * Un carrier che richiede più di 500,000 gas, come l'istruzione di deploy di un programma, richiede che la transazione Solana firmi una commissione più alta, perché il carrier non può costare più di quanto la transazione Solana ha firmato. `solana program deploy ... --with-compute-unit-price 30000000000` lo ha fatto. Il suo carrier ha usato 1,054,047 gas. L'errore del gateway indica il prezzo esatto da impostare, vedi [Commissioni](/developer-guide/svm-testnet-v329#fees).
@@ -89,7 +89,7 @@ Visto il 21 dicembre 2026:
 * La finestra conteggia la commissione di ogni transazione ammessa. Un deploy di circa 130 transazioni di scrittura a 0.05 QOR ciascuna ha esaurito una finestra da 10 QOR in un solo deploy, quindi pianifica il valore per le scritture, la rent e i trasferimenti.
 * Una finestra richiede una chiave post-quantistica registrata. Vedi [Registrazione della chiave](/developer-guide/key-registration).
 
-Usarlo da un wallet: **Phantom e altri wallet Wallet Standard non sono stati testati in questo passaggio.** Il tuo wallet firma una transazione Ed25519 come qualsiasi transazione Solana, ma la chiave deve prima avere una finestra aperta, e l'endpoint deve fare da relay.
+Usarlo da un wallet: **Phantom e altri wallet Wallet Standard non sono stati testati in questo passaggio.** Il tuo wallet firma una transazione Ed25519 come qualsiasi transazione Solana, ma la chiave deve prima avere una finestra aperta.
 
 ## Fare il deploy di un programma Anchor {#anchor}
 
@@ -126,7 +126,7 @@ Cosa è successo sulla testnet (21 dicembre 2026), con un account usa e getta:
 
 Note da questa esecuzione:
 
-* **L'endpoint pubblico non ha fatto da relay**, quindi ogni scrittura è passata da un piccolo gateway locale che consegnava ogni transazione firmata al relay da riga di comando (`tx svm solana-tx`, poi `tx pqc cosign`). È una configurazione di test mia, non una funzione del prodotto. Una configurazione normale esegue un gateway con una chiave relayer, vedi il link sopra.
+* **Quando ho eseguito questa prova, l'endpoint pubblico non faceva ancora da relay** (lo fa dal tardo 21 dicembre 2026), quindi ogni scrittura è passata da un piccolo gateway locale che consegnava ogni transazione firmata al relay da riga di comando (`tx svm solana-tx`, poi `tx pqc cosign`). È una configurazione di test mia, non una funzione del prodotto. Una configurazione normale esegue un gateway con una chiave relayer, vedi il link sopra.
 * **Le scritture possono essere rifiutate se le invii in fretta.** 37 su circa 130 scritture sono fallite una volta nella mia esecuzione e `solana` ha stampato la seed phrase del buffer con cui riprendere con `--buffer`. Dopo aver recuperato la chiave del buffer e ripreso, il deploy è andato a buon fine. Scrivi prima il buffer, controllalo, poi fai il deploy dal buffer, come dice la guida passo passo.
 * **`anchor deploy` in sé non è stato eseguito in questo passaggio.** Il programma è stato distribuito con `solana program deploy`, che è ciò che `anchor deploy` richiama. Considera `anchor deploy` non testato qui.
 * **Chiamare il programma:** una simulazione dell'istruzione `initialize` del template senza i suoi account ha eseguito il programma e restituito l'errore Anchor `AccountNotEnoughKeys` (3005), dopo 1,920 compute unit. Questo mostra che il programma è stato caricato ed eseguito. Una chiamata riuscita di un'istruzione con gli account giusti **non** è stata fatta in questo passaggio.
@@ -175,7 +175,6 @@ Esecuzione di test del 21 dicembre 2026: un `MsgCrossVMCall` dal mio account al 
 * `executeCrossVMCallWithCallback` ed EVM verso SVM tramite `0x0901` sotto v3.3.0.
 * SVM verso EVM e SVM verso QoreChain Native (nessun programma è elencato).
 * Uno stop da guardiano e un limite sopra 0.
-* Un gateway pubblico che faccia da relay (l'endpoint pubblico non ha fatto da relay il 21 dicembre 2026).
 
 ## Vedi anche {#see-also}
 

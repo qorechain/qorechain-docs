@@ -4,7 +4,7 @@ title: "Upgrade della mainnet alla v3.3.0"
 
 # Upgrade della mainnet alla v3.3.0
 
-La mainnet `qorechain-vladi` esegue la v3.3.0 dal [DATE], applicata all'altezza 4,881,500 dalla proposta di governance 22. La testnet `qorechain-diana` la esegue dall'8 dicembre 2026. Questa pagina elenca che cosa devono cambiare utenti, sviluppatori, exchange e operatori di nodi.
+La mainnet `qorechain-vladi` esegue la v3.3.0 dal 2026-12-22, applicata all'altezza 4,881,500 dalla proposta di governance 22. La testnet `qorechain-diana` la esegue dall'8 dicembre 2026. Questa pagina elenca che cosa devono cambiare utenti, sviluppatori, exchange e operatori di nodi.
 
 ## Che cosa è attivo, per rete {#status}
 

@@ -71,9 +71,9 @@ Solana 명령줄도 `solana program show`, `solana program show --buffers`, `sol
 
 ### 트랜잭션 보내기 {#send}
 
-2026년 12월 21일에 <strong>공개 엔드포인트는 Solana 트랜잭션을 릴레이하지 않았습니다</strong>. `sendTransaction`은 코드 `-32603`과 텍스트 `this node relays no Solana transactions ([svm-rpc] relayer-key is not set)`로 응답했습니다. 읽기와 시뮬레이션은 동작합니다. 쓰기에는 릴레이가 필요합니다. 직접 운영하는 게이트웨이이거나, [공개 게이트웨이 없이 전송하기](/developer-guide/svm-testnet-v329#relay)에 설명된 명령줄 릴레이입니다. 둘 다 거기에 설명되어 있으므로 이 페이지에서는 반복하지 않습니다.
+<strong>공개 엔드포인트는 Solana 트랜잭션을 릴레이합니다</strong>. `https://svm-testnet.qore.host`의 `sendTransaction`은 서명 키에 열린 윈도우가 있으면 받아들여집니다(아래 참조). 2026년 12월 21일에 엔드포인트 운영자가 Solana 명령줄로 이 엔드포인트를 통해 테스트 전송을 보냈고, 캐리어 트랜잭션 `MsgSolanaTransaction`으로 코드 0에서 확정되었습니다(예: Solana 서명 `3CL9imHW1iN6rpczMz773F13tNFtEUX4un1pLbojSQByuGn9GihJSTmn6FaZgqVwmuucNdnAJGv44p91fnujc6Br`, 슬롯 12,240,642). 같은 날 이른 시간에는 엔드포인트 뒤의 두 노드 중 하나에 릴레이어 키가 없어 `-32603`(`this node relays no Solana transactions`)으로 응답했습니다. 이는 수정되었으며, 그런 응답을 보게 되면 요청을 다시 보내세요. 명령줄에서 릴레이하거나 직접 게이트웨이를 운영할 수도 있으며, 이는 [공개 게이트웨이 없이 전송하기](/developer-guide/svm-testnet-v329#relay)에 설명되어 있습니다.
 
-2026년 12월 21일에 측정한, 릴레이 경로에 필요한 것:
+2026년 12월 21일에 측정한, 명령줄 릴레이 경로에 필요한 것:
 
 * 캐리어 가스: `--gas 500000 --fees 50000uqor`로 서명 한 개짜리 전송을 실었습니다(399,312 가스 사용). `--gas 400000`은 가스가 부족했습니다.
 * 프로그램의 배포 명령처럼 500,000 가스 넘게 필요한 캐리어는, 캐리어가 Solana 트랜잭션이 서명한 금액보다 더 비쌀 수 없으므로 Solana 트랜잭션이 더 높은 수수료에 서명해야 합니다. `solana program deploy ... --with-compute-unit-price 30000000000`이 이를 처리했습니다. 이때 캐리어는 1,054,047 가스를 사용했습니다. 게이트웨이의 오류가 설정할 정확한 가격을 알려 주며, [수수료](/developer-guide/svm-testnet-v329#fees)를 참조하세요.
@@ -89,7 +89,7 @@ Solana 키는 양자내성 키로 여는 윈도우 안에서만 사용자의 Qor
 * 윈도우는 허용된 모든 트랜잭션의 수수료를 셉니다. 건당 0.05 QOR인 쓰기 트랜잭션 약 130개로 이루어진 배포 한 번이 10 QOR 윈도우를 다 소진했으므로, 쓰기, 렌트, 전송에 필요한 가치를 계획하세요.
 * 윈도우에는 등록된 양자내성 키가 필요합니다. [키 등록](/developer-guide/key-registration)을 참조하세요.
 
-지갑에서 사용하기: <strong>Phantom과 다른 Wallet Standard 지갑은 이번에 테스트하지 않았습니다.</strong> 지갑은 다른 Solana 트랜잭션처럼 Ed25519 트랜잭션에 서명하지만, 그 키에는 먼저 열린 윈도우가 있어야 하고 엔드포인트가 릴레이해야 합니다.
+지갑에서 사용하기: <strong>Phantom과 다른 Wallet Standard 지갑은 이번에 테스트하지 않았습니다.</strong> 지갑은 다른 Solana 트랜잭션처럼 Ed25519 트랜잭션에 서명하지만, 그 키에는 먼저 열린 윈도우가 있어야 합니다.
 
 ## Anchor 프로그램 배포하기 {#anchor}
 
@@ -126,7 +126,7 @@ solana program deploy target/deploy/hello.so \
 
 이번 실행에서의 참고 사항:
 
-* <strong>공개 엔드포인트가 릴레이하지 않았으므로</strong>, 서명된 각 트랜잭션을 명령줄 릴레이(`tx svm solana-tx`, 그다음 `tx pqc cosign`)에 넘기는 작은 로컬 게이트웨이를 통해 모든 쓰기를 보냈습니다. 이것은 제가 구성한 테스트 환경이며 제품 기능이 아닙니다. 일반적인 구성은 릴레이어 키가 있는 게이트웨이를 운영하며, 위 링크를 참조하세요.
+* <strong>제가 이것을 실행했을 때 공개 엔드포인트는 아직 릴레이하지 않았습니다</strong>(2026년 12월 21일 늦게부터 릴레이합니다). 그래서 서명된 각 트랜잭션을 명령줄 릴레이(`tx svm solana-tx`, 그다음 `tx pqc cosign`)에 넘기는 작은 로컬 게이트웨이를 통해 모든 쓰기를 보냈습니다. 이것은 제가 구성한 테스트 환경이며 제품 기능이 아닙니다. 일반적인 구성은 릴레이어 키가 있는 게이트웨이를 운영하며, 위 링크를 참조하세요.
 * <strong>빠르게 보내면 쓰기가 거부될 수 있습니다.</strong> 이번 실행에서는 약 130번의 쓰기 중 37번이 한 번 실패했고 `solana`가 `--buffer`로 재개할 버퍼 시드 문구를 출력했습니다. 버퍼 키를 복구해 재개하자 배포가 완료되었습니다. 단계별 가이드가 말하듯이 먼저 버퍼를 쓰고, 확인한 다음, 버퍼에서 배포하세요.
 * <strong>`anchor deploy` 자체는 이번에 실행하지 않았습니다.</strong> 프로그램은 `anchor deploy`가 호출하는 `solana program deploy`로 배포했습니다. 여기서 `anchor deploy`는 테스트하지 않은 것으로 취급하세요.
 * <strong>프로그램 호출:</strong> 템플릿의 `initialize` 명령을 계정 없이 시뮬레이션하자 프로그램이 실행되어 1,920 컴퓨트 단위 뒤에 Anchor 오류 `AccountNotEnoughKeys`(3005)를 반환했습니다. 이는 프로그램이 로드되어 실행되었음을 보여 줍니다. 올바른 계정으로 명령을 성공적으로 호출하는 것은 이번에 하지 <strong>않았습니다</strong>.
@@ -175,7 +175,6 @@ SVM 프로그램에서의 호출 방식: 프로그램이 CPI로 네이티브 프
 * v3.3.0에서의 `executeCrossVMCallWithCallback`과 `0x0901`을 통한 EVM에서 SVM으로의 호출.
 * SVM에서 EVM으로, 그리고 SVM에서 QoreChain Native로(등록된 프로그램이 없음).
 * 가디언의 중지와 0보다 큰 한도.
-* 릴레이하는 공개 게이트웨이(공개 엔드포인트는 2026년 12월 21일에 릴레이하지 않았음).
 
 ## 함께 보기 {#see-also}
 

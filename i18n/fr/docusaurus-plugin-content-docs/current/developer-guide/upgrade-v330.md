@@ -4,7 +4,7 @@ title: "Mise à niveau du mainnet vers la v3.3.0"
 
 # Mise à niveau du mainnet vers la v3.3.0
 
-Le mainnet `qorechain-vladi` exécute la v3.3.0 depuis [DATE], appliquée à la hauteur 4,881,500 par la proposition de gouvernance 22. Le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026. Cette page liste ce que les utilisateurs, les développeurs, les exchanges et les opérateurs de nœuds doivent changer.
+Le mainnet `qorechain-vladi` exécute la v3.3.0 depuis 2026-12-22, appliquée à la hauteur 4,881,500 par la proposition de gouvernance 22. Le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026. Cette page liste ce que les utilisateurs, les développeurs, les exchanges et les opérateurs de nœuds doivent changer.
 
 ## Ce qui est actif, par réseau {#status}
 

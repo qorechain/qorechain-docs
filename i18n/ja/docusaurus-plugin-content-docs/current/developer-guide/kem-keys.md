@@ -225,8 +225,6 @@ const out = open({ chainId: "qorechain-diana", purpose: "chat", envelope, keys }
 
 ## QoreX 1.2.9: ML-KEM 鍵ウィンドウ {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9（iOS と Android のアプリ）、0.4.9（Chrome と Firefox の拡張機能）、1.8.6（Safari）では、アカウントの ML-KEM-1024 鍵を公開、置き換え、取り下げできます。ML-KEM 鍵レジストリは v3.2.5 からメインネットで稼働しています。マルチシグアカウントは v3.3.0 から KEM 鍵を保持できます。[QoreX 1.2.9 の新機能](/qorex/whats-new-129)も参照してください。
 
 この鍵は公開暗号化鍵です。他の人はこれを使って、所有者だけが開けられるデータをアカウントに送ります。何にも署名せず、資金を動かすこともできません。

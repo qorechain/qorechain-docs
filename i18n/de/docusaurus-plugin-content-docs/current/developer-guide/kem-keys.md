@@ -225,8 +225,6 @@ Nur die Nutzlast ist vertraulich. Adressen, Beträge, Zeitpunkte und Größen bl
 
 ## QoreX 1.2.9: ML-KEM-Schlüsselfenster {#qorex}
 
-[STORE STATUS: confirm 1.2.9 / 0.4.9 / 1.8.6 are live before publishing]
-
 QoreX 1.2.9 (iOS- und Android-App), 0.4.9 (Chrome- und Firefox-Erweiterung) und 1.8.6 (Safari) können einen ML-KEM-1024-Schlüssel für Ihr Konto veröffentlichen, ersetzen und zurückziehen. Das ML-KEM-Schlüsselregister ist seit v3.2.5 im Mainnet live; Multisig-Konten können ab v3.3.0 einen KEM-Schlüssel halten. Siehe auch [Neu in QoreX 1.2.9](/qorex/whats-new-129).
 
 Der Schlüssel ist ein öffentlicher Verschlüsselungsschlüssel. Andere nutzen ihn, um dem Konto Daten zu senden, die nur sein Inhaber öffnen kann. Er signiert nichts und kann keine Gelder bewegen.
