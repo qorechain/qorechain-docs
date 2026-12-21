@@ -20,6 +20,16 @@ Dieser Abschnitt betrifft die Chain, nicht ein neues QORel-Release. Er beschreib
 - **Mainnet.** IBC über QORel ist in v3.3.0 eingebaut und öffnet sich im Mainnet schrittweise per Governance. Beim Upgrade ist kein Mainnet-Channel offen.
 - **Nicht geändert.** QORel leitet weiterhin nur IBC v1 weiter; siehe [Nicht in dieser Version](#not-in-this-release).
 
+## 0.1.2 {#v0-1-2}
+
+Betreiber auf 0.1.0 sollten auf 0.1.2 aktualisieren. Die [Release-Seite](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2) enthält die Dateien.
+
+- **Die Client-Aktualisierung übersteht eine fehlgeschlagene Prüfung auf Fehlverhalten.** In 0.1.0 stoppte eine fehlgeschlagene Prüfung nach einem Client-Update (zum Beispiel bei einem öffentlichen Node, der hinter seinem Load Balancer zurückliegt) die Aktualisierung dieses Clients. Der Client lief dann nach seiner Trusting Period ab und der Kanal blieb stehen. In 0.1.2 läuft die Aktualisierung weiter und das nächste Update wird erneut geprüft.
+- **Verpackte Client-Updates.** Die Erkennung von Fehlverhalten liest auch eine `MsgUpdateClient`, die in eine authz-`MsgExec`, einen Gruppenvorschlag oder eine `MsgExecute` oder `MsgExecuteBundle` der Konten verpackt ist.
+- **Wiederherstellungsphrasen.** Jede Schreibweise der Wiederherstellungsphrase stellt dieselben Schlüssel wieder her, weil sie in ihre kanonische Form überführt wird, wie es die QoreChain-Wallets und SDKs tun.
+- **Klarere Fehlermeldungen bei der Schlüsselregistrierung.** Wenn die Chain den Besitznachweis (Proof of Possession) ablehnt, teilt QORel mit, dass keine Gebühr erhoben wurde und was zu ändern ist.
+- **Abhängigkeiten.** fips204 0.5.1 (behebt einen Überlauf bei der Verifikation auf 32-Bit-Zielplattformen) sowie Updates für openssl, rustls, h2, tokio und andere.
+
 ## 0.1.0 {#v0-1-0}
 
 Erste Version. Nur Testnet. Auf der [Release-Seite](https://github.com/qorechain/QORel/releases) liegen die Dateien.
@@ -56,7 +66,7 @@ Erste Version. Nur Testnet. Auf der [Release-Seite](https://github.com/qorechain
 
 ## Upgrade {#upgrading}
 
-Es gibt kein früheres QORel-Release. Wechsel von Hermes 1.13 zu QORel 0.1.0:
+Wechsel von QORel 0.1.0 zu 0.1.2: Installieren Sie die neue Version auf dieselbe Weise wie zuvor ([Installation](/qorel/install)) und starten Sie neu. Wechsel von Hermes 1.13 zu QORel:
 
 1. Installieren Sie `qorel` neben oder anstelle von `hermes` ([Installation](/qorel/install)).
 2. Behalten Sie Ihre `config.toml`. Chains ohne `signing` bleiben beim Standard-Signieren und verhalten sich wie zuvor.

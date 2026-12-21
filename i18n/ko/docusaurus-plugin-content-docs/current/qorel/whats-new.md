@@ -20,6 +20,16 @@ sidebar_position: 2
 - **메인넷.** QORel을 통한 IBC는 v3.3.0에 내장되어 있으며, 거버넌스를 통해 단계적으로 메인넷에서 열립니다. 업그레이드 시점에는 열린 메인넷 채널이 없습니다.
 - **변경되지 않은 것.** QORel은 여전히 IBC v1만 릴레이합니다. [이번 릴리스에 없는 것](#not-in-this-release)을 참조하세요.
 
+## 0.1.2 {#v0-1-2}
+
+0.1.0을 사용하는 운영자는 0.1.2로 업그레이드해야 합니다. 파일은 [릴리스 페이지](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2)에 있습니다.
+
+- **클라이언트 갱신이 실패한 misbehaviour 검사에도 유지됩니다.** 0.1.0에서는 클라이언트 업데이트 뒤 검사가 한 번 실패하면(예: 퍼블릭 노드가 로드 밸런서보다 뒤처진 경우) 해당 클라이언트의 갱신이 중단되었습니다. 그러면 클라이언트가 신뢰 기간(trusting period)이 지난 뒤 만료되어 채널이 멈췄습니다. 0.1.2에서는 갱신이 계속 실행되고 다음 업데이트가 다시 검사됩니다.
+- **래핑된 클라이언트 업데이트.** misbehaviour 감지는 authz `MsgExec`, 그룹 제안, 또는 accounts `MsgExecute`나 `MsgExecuteBundle` 안에 래핑된 `MsgUpdateClient`도 읽습니다.
+- **복구 문구.** 복구 문구는 QoreChain 지갑 및 SDK와 같이 표준 형태로 정규화되므로, 어떤 표기든 같은 키를 복원합니다.
+- **더 명확한 키 등록 오류.** 체인이 소유 증명(proof of possession)을 거부하면, QORel은 수수료가 부과되지 않았다는 점과 무엇을 바꿔야 하는지를 알려줍니다.
+- **의존성.** fips204 0.5.1(32비트 대상에서 검증 시 발생하는 오버플로 수정), 그리고 openssl, rustls, h2, tokio 등의 업데이트.
+
 ## 0.1.0 {#v0-1-0}
 
 첫 릴리스. 테스트넷 전용입니다. 파일은 [릴리스 페이지](https://github.com/qorechain/QORel/releases)에 있습니다.
@@ -56,7 +66,7 @@ sidebar_position: 2
 
 ## 업그레이드 {#upgrading}
 
-이전 QORel 릴리스는 없습니다. Hermes 1.13에서 QORel 0.1.0으로 옮기는 방법:
+QORel 0.1.0에서 0.1.2로 옮기려면: 이전과 같은 방법으로 새 버전을 설치하고([설치](/qorel/install)) 재시작하세요. Hermes 1.13에서 QORel로 옮기는 방법:
 
 1. `hermes`와 나란히, 또는 그 대신 `qorel`을 설치합니다([설치](/qorel/install)).
 2. `config.toml`은 그대로 둡니다. `signing`이 없는 체인은 표준 서명을 유지하며 이전처럼 동작합니다.

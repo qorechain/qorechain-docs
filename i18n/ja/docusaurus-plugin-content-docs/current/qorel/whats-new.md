@@ -20,6 +20,16 @@ sidebar_position: 2
 - <strong>メインネット。</strong>QORel による IBC は v3.3.0 に組み込まれており、メインネットではガバナンスを通じて段階的に開通します。アップグレード時点で開いているメインネットのチャネルはありません。
 - <strong>変更なし。</strong>QORel は引き続き IBC v1 のみをリレーします。[このリリースに含まれないもの](#not-in-this-release)を参照してください。
 
+## 0.1.2 {#v0-1-2}
+
+0.1.0 を使っているオペレーターは 0.1.2 にアップグレードしてください。ファイルは[リリースページ](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2)にあります。
+
+- <strong>クライアントの更新は、不正行為チェックの失敗後も継続します。</strong>0.1.0 では、クライアント更新後のチェックが 1 回失敗すると（たとえば、パブリックノードがロードバランサーより遅れている場合など）、そのクライアントの更新が止まっていました。その後、クライアントは信頼期間（trusting period）を過ぎて期限切れとなり、チャネルが止まりました。0.1.2 では更新が動き続け、次の更新が改めてチェックされます。
+- <strong>ラップされたクライアント更新。</strong>不正行為（misbehaviour）の検出は、authz の `MsgExec`、グループ提案、またはアカウントの `MsgExecute` や `MsgExecuteBundle` の中にラップされた `MsgUpdateClient` も読み取ります。
+- <strong>リカバリーフレーズ。</strong>リカバリーフレーズはどの表記で入力しても、正規の形に揃えられるため同じ鍵が復元されます。QoreChain のウォレットや SDK と同じ動作です。
+- <strong>より分かりやすい鍵登録のエラー。</strong>チェーンが所有証明（proof of possession）を拒否した場合、QORel は手数料が課金されなかったことと、何を変更すべきかを伝えます。
+- <strong>依存関係。</strong>fips204 0.5.1（32 ビットターゲットでの検証時のオーバーフローを修正）と、openssl、rustls、h2、tokio などの更新。
+
 ## 0.1.0 {#v0-1-0}
 
 最初のリリースです。テストネット専用です。ファイルは[リリースページ](https://github.com/qorechain/QORel/releases)にあります。
@@ -56,7 +66,7 @@ sidebar_position: 2
 
 ## アップグレード {#upgrading}
 
-以前の QORel リリースはありません。Hermes 1.13 から QORel 0.1.0 への移行:
+QORel 0.1.0 から 0.1.2 への移行: 以前と同じ方法で新しいバージョンをインストールし（[インストール](/qorel/install)）、再起動します。Hermes 1.13 から QORel への移行:
 
 1. `hermes` の隣に、または置き換えて `qorel` をインストールします（[インストール](/qorel/install)）。
 2. `config.toml` はそのまま使います。`signing` のないチェーンは標準署名のままで、以前と同じように動作します。

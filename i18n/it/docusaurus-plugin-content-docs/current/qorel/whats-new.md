@@ -20,6 +20,16 @@ Questa sezione riguarda la chain, non una nuova release di QORel. Descrive che c
 - **Mainnet.** L'IBC tramite QORel è integrato nella v3.3.0, e si apre sulla mainnet passo dopo passo tramite governance. Nessun canale mainnet è aperto all'upgrade.
 - **Non cambiato.** QORel inoltra ancora solo IBC v1; vedi [Non in questa release](#not-in-this-release).
 
+## 0.1.2 {#v0-1-2}
+
+Gli operatori con la 0.1.0 dovrebbero passare alla 0.1.2. La [pagina della release](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2) contiene i file.
+
+- **L'aggiornamento del client sopravvive a un controllo di misbehaviour fallito.** Nella 0.1.0, un solo controllo fallito dopo l'aggiornamento di un client (ad esempio un nodo pubblico in ritardo rispetto al suo load balancer) interrompeva l'aggiornamento di quel client. Il client scadeva allora al termine del suo periodo di trusting e il canale si fermava. Nella 0.1.2 l'aggiornamento continua a funzionare e l'aggiornamento successivo viene controllato di nuovo.
+- **Aggiornamenti del client incapsulati.** Il rilevamento del misbehaviour legge anche un `MsgUpdateClient` incapsulato in un `MsgExec` di authz, in una proposta di gruppo o in un `MsgExecute` o `MsgExecuteBundle` degli account.
+- **Frasi di recupero.** Qualsiasi grafia della frase di recupero ripristina le stesse chiavi, perché viene ricondotta alla sua forma canonica, come fanno i wallet e gli SDK di QoreChain.
+- **Errori di registrazione della chiave più chiari.** Quando la chain rifiuta la proof of possession, QORel indica che non è stata addebitata alcuna commissione e cosa modificare.
+- **Dipendenze.** fips204 0.5.1 (corregge un overflow nella verifica sui target a 32 bit) e aggiornamenti di openssl, rustls, h2, tokio e altri.
+
 ## 0.1.0 {#v0-1-0}
 
 Prima release. Solo testnet. La [pagina della release](https://github.com/qorechain/QORel/releases) contiene i file.
@@ -56,7 +66,7 @@ Prima release. Solo testnet. La [pagina della release](https://github.com/qorech
 
 ## Aggiornamento {#upgrading}
 
-Non esiste una release precedente di QORel. Per passare da Hermes 1.13 a QORel 0.1.0:
+Per passare da QORel 0.1.0 a 0.1.2: installa la nuova versione nello stesso modo di prima ([Installazione](/qorel/install)) e riavvia. Per passare da Hermes 1.13 a QORel:
 
 1. Installa `qorel` accanto a `hermes` o al suo posto ([Installazione](/qorel/install)).
 2. Mantieni il tuo `config.toml`. Le chain senza `signing` restano sulla firma standard e si comportano come prima.

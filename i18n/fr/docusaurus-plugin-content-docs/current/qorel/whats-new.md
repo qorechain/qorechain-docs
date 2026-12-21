@@ -19,6 +19,17 @@ Cette section concerne la chaîne, et non une nouvelle version de QORel. Elle d�
 - **Testé avec dix réseaux partenaires sur le testnet.** Le 20 décembre 2026, le testnet avait 10 canaux de transfert ouverts (`channel-0` à `channel-9`, lus depuis `GET /ibc/core/channel/v1/channels`), testés avec les réseaux de test du Cosmos Hub, d'Osmosis, d'Injective, d'Akash, de Celestia, de Coreum, de dYdX, de Fetch, d'Allora et d'ixo.
 - **Mainnet.** IBC via QORel est intégré à la v3.3.0, avec une ouverture progressive sur le mainnet par la gouvernance. Aucun canal du mainnet n'est ouvert lors de la mise à niveau.
 - **Inchangé.** QORel ne relaie toujours que IBC v1 ; voir [Pas dans cette version](#not-in-this-release).
+
+## 0.1.2 {#v0-1-2}
+
+Les opérateurs sur la 0.1.0 doivent passer à la 0.1.2. La [page de la version](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2) contient les fichiers.
+
+- **Le rafraîchissement du client survit à un échec de la vérification de misbehaviour.** Dans la 0.1.0, un seul échec de vérification après une mise à jour de client (par exemple un nœud public en retard sur son répartiteur de charge) arrêtait le rafraîchissement de ce client. Le client expirait alors à la fin de sa période de confiance (trusting period) et le canal s'arrêtait. Dans la 0.1.2, le rafraîchissement continue et la mise à jour suivante est de nouveau vérifiée.
+- **Mises à jour de client encapsulées.** La détection de misbehaviour lit aussi un `MsgUpdateClient` encapsulé dans un `MsgExec` d'authz, une proposition de groupe, ou un `MsgExecute` ou `MsgExecuteBundle` de comptes.
+- **Phrases de récupération.** Toute graphie de la phrase de récupération restaure les mêmes clés, car elle est ramenée à sa forme canonique, comme le font les portefeuilles et les SDK de QoreChain.
+- **Erreurs d'enregistrement de clé plus claires.** Lorsque la chaîne refuse la preuve de possession, QORel indique qu'aucun frais n'a été prélevé et ce qu'il faut modifier.
+- **Dépendances.** fips204 0.5.1 (corrige un dépassement d'entier dans la vérification sur les cibles 32 bits), et mises à jour de openssl, rustls, h2, tokio et d'autres.
+
 ## 0.1.0 {#v0-1-0}
 
 Première version. Testnet uniquement. La [page des versions](https://github.com/qorechain/QORel/releases) contient les fichiers.
@@ -55,7 +66,7 @@ Première version. Testnet uniquement. La [page des versions](https://github.com
 
 ## Mise à niveau {#upgrading}
 
-Il n'existe aucune version antérieure de QORel. Pour passer de Hermes 1.13 à QORel 0.1.0 :
+Pour passer de QORel 0.1.0 à 0.1.2 : installez la nouvelle version comme avant ([Installation](/qorel/install)) puis redémarrez. Pour passer de Hermes 1.13 à QORel :
 
 1. Installez `qorel` à côté de `hermes` ou à sa place ([Installation](/qorel/install)).
 2. Conservez votre `config.toml`. Les chaînes sans `signing` restent en signature standard et se comportent comme avant.

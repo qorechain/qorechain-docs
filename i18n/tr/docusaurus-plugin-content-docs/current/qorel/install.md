@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QORel tek bir ikili dosyadır: `qorel`. Bu sayfa her kurulum yolunu ve indirdiğiniz şeyin nasıl kontrol edileceğini gösterir. Bir sunucuda, dizüstü bilgisayarda veya container platformunda relayer kuran operatörler içindir. Bir kanal seçin; hepsi aynı programı kurar.
 
-[GitHub Releases](https://github.com/qorechain/QORel/releases) üzerindeki her sürüm bir `qorel-v<version>` etiketi altında yayımlanır (örneğin `qorel-v0.1.0`) ve `gh attestation verify <file> --repo qorechain/QORel` ile kontrol edebileceğiniz bir `SHA256SUMS` dosyası ile derleme menşei doğrulamaları içerir. Depodaki düz `v*` etiketleri (örneğin `v0.1.0`) üst akım Hermes geçmişidir, QORel sürümleri değildir; her zaman `qorel-v` önekini kullanın.
+[GitHub Releases](https://github.com/qorechain/QORel/releases) üzerindeki her sürüm bir `qorel-v<version>` etiketi altında yayımlanır (örneğin `qorel-v0.1.2`) ve `gh attestation verify <file> --repo qorechain/QORel` ile kontrol edebileceğiniz bir `SHA256SUMS` dosyası ile derleme menşei doğrulamaları içerir. Depodaki düz `v*` etiketleri (örneğin `v0.1.2`) üst akım Hermes geçmişidir, QORel sürümleri değildir; her zaman `qorel-v` önekini kullanın.
 
 ## Yenilikler {#innovations}
 
@@ -32,7 +32,7 @@ Windows desteklenmez (üst akım Hermes de onun için sürüm çıkarmaz); conta
 ### Sürüm tarball'ı {#tarball}
 
 ```bash
-V=0.1.0
+V=0.1.2
 T=x86_64-unknown-linux-gnu   # or aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin
 curl -LO https://github.com/qorechain/QORel/releases/download/qorel-v$V/qorel-v$V-$T.tar.gz
 curl -LO https://github.com/qorechain/QORel/releases/download/qorel-v$V/SHA256SUMS
@@ -47,7 +47,7 @@ Tarball'ı açmadan önce sağlama toplamı satırı tarball için `OK` yazdırm
 ### Debian, Ubuntu ve RHEL ailesi {#packages}
 
 ```bash
-V=0.1.0
+V=0.1.2
 sudo apt install ./qorel_${V}_amd64.deb       # or arm64
 sudo dnf install ./qorel-${V}-1.x86_64.rpm    # or aarch64
 ```
@@ -80,10 +80,10 @@ qorel --version
 ### Container {#container}
 
 ```bash
-docker run --rm ghcr.io/qorechain/qorel:0.1.0 --version
+docker run --rm ghcr.io/qorechain/qorel:0.1.2 --version
 docker run -d --name qorel --restart unless-stopped \
   -v $HOME/.qorel:/home/nonroot/.hermes \
-  ghcr.io/qorechain/qorel:0.1.0 start
+  ghcr.io/qorechain/qorel:0.1.2 start
 ```
 
 Yapılandırma dosyası (`config.toml`) ve `keys/` klasörü bağlanan dizinden okunur. Dizin uid 65532'ye ait olmalı ve kipi 0700 olmalıdır.
@@ -91,17 +91,17 @@ Yapılandırma dosyası (`config.toml`) ve `keys/` klasörü bağlanan dizinden 
 İmajı çalıştırmadan önce imzasını doğrulayın:
 
 ```bash
-cosign verify ghcr.io/qorechain/qorel:0.1.0 \
+cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-identity-regexp 'https://github.com/qorechain/QORel/.github/workflows/qorel-release.yml@refs/tags/qorel-v.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Docker Hub kopyası aynı imzayı taşır; bu nedenle aynı komut, `ghcr.io` adı yerine `liviuepure/qorel:0.1.0` ile onu doğrular.
+Docker Hub kopyası aynı imzayı taşır; bu nedenle aynı komut, `ghcr.io` adı yerine `liviuepure/qorel:0.1.0` ile onu doğrular. Docker Hub kopyası hâlâ 0.1.0 sürümüdür ([Nerede yayımlanır](#where-published) bölümüne bakın).
 
 ### Kaynaktan {#from-source}
 
 ```bash
-cargo install --locked --git https://github.com/qorechain/QORel --tag qorel-v0.1.0 ibc-relayer-cli --bin qorel
+cargo install --locked --git https://github.com/qorechain/QORel --tag qorel-v0.1.2 ibc-relayer-cli --bin qorel
 ```
 
 Bunun için Rust 1.85, `protoc` ve `clang` gerekir; Linux'ta ayrıca OpenSSL başlık dosyaları gerekir. OpenSSL'i derlemeye dahil etmek için `--features vendored-openssl` ekleyin.
@@ -126,18 +126,20 @@ qorel --help
 
 | Kanal | Ad | Sürüm | Bağlantı |
 |---|---|---|---|
-| GitHub Releases | `qorel-v0.1.0-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.0 | [qorechain/QORel sürümleri](https://github.com/qorechain/QORel/releases) |
+| GitHub Releases | `qorel-v0.1.2-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.2 | [qorechain/QORel sürümleri](https://github.com/qorechain/QORel/releases) |
 | İndirme yansısı | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
-| Homebrew | `qorechain/tap/qorel` | 0.1.0 | `brew install qorechain/tap/qorel` |
-| Container kayıt defteri | `ghcr.io/qorechain/qorel` | 0.1.0 | `docker pull ghcr.io/qorechain/qorel:0.1.0` |
+| Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
+| Container kayıt defteri | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
 | Container kayıt defteri (Docker Hub) | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
-| Kaynak | `ibc-relayer-cli`, ikili dosya `qorel` | etiket `qorel-v0.1.0` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
+| Kaynak | `ibc-relayer-cli`, ikili dosya `qorel` | etiket `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
+
+Docker Hub kopyası ve indirme yansısı hâlâ 0.1.0 taşır. Henüz 0.1.2'ye güncellenmediler. 0.1.2 için GitHub Releases, `ghcr.io` veya Homebrew kullanın.
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
 - **Windows derlemesi yok.** WSL2 altında container kullanın.
-- **Ön sürüm, büyük dosyalar.** 0.1.0 sürümü GitHub'da ön sürüm (pre-release) olarak yayımlanır. İkili dosyalar henüz strip edilmediği için her sürüm dosyası yaklaşık 110 MB'tır. Aynı imaj Docker Hub'da da `liviuepure/qorel:0.1.0` (ve `:latest`) olarak bulunur; bir `qorechain` ad alanı altında değil, bakımcının kendi ad alanı altındadır.
-- **Sürümü sabitleyin.** Yukarıdaki komutlar `0.1.0` kullanır. `latest` yerine çalıştırmayı düşündüğünüz sürümü kullanın ve daha yenileri için [sürüm sayfasını](https://github.com/qorechain/QORel/releases) okuyun.
+- **Ön sürüm, büyük dosyalar.** 0.1.2 sürümü GitHub'da ön sürüm (pre-release) olarak yayımlanır. İkili dosyalar henüz strip edilmediği için her sürüm dosyası yaklaşık 110 MB'tır. İmaj Docker Hub'da da `liviuepure/qorel:0.1.0` (ve `:latest`) olarak bulunur; bu hâlâ 0.1.0 sürümüdür ve bir `qorechain` ad alanı altında değil, bakımcının kendi ad alanı altındadır.
+- **Sürümü sabitleyin.** Yukarıdaki komutlar `0.1.2` kullanır. `latest` yerine çalıştırmayı düşündüğünüz sürümü kullanın ve daha yenileri için [sürüm sayfasını](https://github.com/qorechain/QORel/releases) okuyun.
 - **Anahtar başına tek süreç.** Aynı relayer anahtarıyla paket servisini ve bir container'ı birlikte çalıştırmayın; aynı anahtarla imzalayan iki süreç hesap sıra numaraları için çekişir.
 - **Anahtar deposu konumu.** Paketler anahtarları `/var/lib/qorel` altında tutar; container onları bağlanan dizinden okur; yapılandırma `key_store_folder` ayarlamadığı sürece tarball kurulumu `~/.hermes/keys` kullanır.
 

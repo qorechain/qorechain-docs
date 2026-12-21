@@ -9,7 +9,7 @@ sidebar_position: 3
 
 QORel es un único binario, `qorel`. Esta página muestra cada forma de instalarlo y cómo comprobar lo que has descargado. Está dirigida a operadores que montan un relayer en un servidor, un portátil o una plataforma de contenedores. Elige un canal; todos instalan el mismo programa.
 
-Cada versión en [GitHub Releases](https://github.com/qorechain/QORel/releases) se publica bajo una etiqueta `qorel-v<version>` (por ejemplo `qorel-v0.1.0`) e incluye un archivo `SHA256SUMS` y atestaciones de procedencia de la compilación que puedes comprobar con `gh attestation verify <file> --repo qorechain/QORel`. Las etiquetas `v*` simples del repositorio (por ejemplo `v0.1.0`) son el historial del Hermes original, no versiones de QORel; usa siempre el prefijo `qorel-v`.
+Cada versión en [GitHub Releases](https://github.com/qorechain/QORel/releases) se publica bajo una etiqueta `qorel-v<version>` (por ejemplo `qorel-v0.1.2`) e incluye un archivo `SHA256SUMS` y atestaciones de procedencia de la compilación que puedes comprobar con `gh attestation verify <file> --repo qorechain/QORel`. Las etiquetas `v*` simples del repositorio (por ejemplo `v0.1.2`) son el historial del Hermes original, no versiones de QORel; usa siempre el prefijo `qorel-v`.
 
 ## Innovaciones {#innovations}
 
@@ -32,7 +32,7 @@ Windows no es compatible (el Hermes original tampoco publica versiones para él)
 ### Tarball de la versión {#tarball}
 
 ```bash
-V=0.1.0
+V=0.1.2
 T=x86_64-unknown-linux-gnu   # or aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin
 curl -LO https://github.com/qorechain/QORel/releases/download/qorel-v$V/qorel-v$V-$T.tar.gz
 curl -LO https://github.com/qorechain/QORel/releases/download/qorel-v$V/SHA256SUMS
@@ -47,7 +47,7 @@ La línea de la suma de comprobación debe imprimir `OK` para el tarball antes d
 ### Debian, Ubuntu y la familia RHEL {#packages}
 
 ```bash
-V=0.1.0
+V=0.1.2
 sudo apt install ./qorel_${V}_amd64.deb       # or arm64
 sudo dnf install ./qorel-${V}-1.x86_64.rpm    # or aarch64
 ```
@@ -80,10 +80,10 @@ qorel --version
 ### Contenedor {#container}
 
 ```bash
-docker run --rm ghcr.io/qorechain/qorel:0.1.0 --version
+docker run --rm ghcr.io/qorechain/qorel:0.1.2 --version
 docker run -d --name qorel --restart unless-stopped \
   -v $HOME/.qorel:/home/nonroot/.hermes \
-  ghcr.io/qorechain/qorel:0.1.0 start
+  ghcr.io/qorechain/qorel:0.1.2 start
 ```
 
 El archivo de configuración (`config.toml`) y la carpeta `keys/` se leen del directorio montado. El directorio debe pertenecer al uid 65532 y tener modo 0700.
@@ -91,17 +91,17 @@ El archivo de configuración (`config.toml`) y la carpeta `keys/` se leen del di
 Verifica la firma de la imagen antes de ejecutarla:
 
 ```bash
-cosign verify ghcr.io/qorechain/qorel:0.1.0 \
+cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-identity-regexp 'https://github.com/qorechain/QORel/.github/workflows/qorel-release.yml@refs/tags/qorel-v.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-La copia de Docker Hub lleva la misma firma, así que el mismo comando la verifica con `liviuepure/qorel:0.1.0` en lugar del nombre `ghcr.io`.
+La copia de Docker Hub lleva la misma firma, así que el mismo comando la verifica con `liviuepure/qorel:0.1.0` en lugar del nombre `ghcr.io`. La copia de Docker Hub sigue siendo la versión 0.1.0 (consulta [Dónde se publica](#where-published)).
 
 ### Desde el código fuente {#from-source}
 
 ```bash
-cargo install --locked --git https://github.com/qorechain/QORel --tag qorel-v0.1.0 ibc-relayer-cli --bin qorel
+cargo install --locked --git https://github.com/qorechain/QORel --tag qorel-v0.1.2 ibc-relayer-cli --bin qorel
 ```
 
 Esto requiere Rust 1.85, `protoc` y `clang`; en Linux también requiere las cabeceras de OpenSSL. Añade `--features vendored-openssl` para compilar OpenSSL en su lugar.
@@ -126,18 +126,20 @@ qorel --help
 
 | Canal | Nombre | Versión | Enlace |
 |---|---|---|---|
-| GitHub Releases | `qorel-v0.1.0-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.0 | [versiones de qorechain/QORel](https://github.com/qorechain/QORel/releases) |
+| GitHub Releases | `qorel-v0.1.2-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.2 | [versiones de qorechain/QORel](https://github.com/qorechain/QORel/releases) |
 | Espejo de descargas | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
-| Homebrew | `qorechain/tap/qorel` | 0.1.0 | `brew install qorechain/tap/qorel` |
-| Registro de contenedores | `ghcr.io/qorechain/qorel` | 0.1.0 | `docker pull ghcr.io/qorechain/qorel:0.1.0` |
+| Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
+| Registro de contenedores | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
 | Registro de contenedores (Docker Hub) | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
-| Código fuente | `ibc-relayer-cli`, binario `qorel` | etiqueta `qorel-v0.1.0` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
+| Código fuente | `ibc-relayer-cli`, binario `qorel` | etiqueta `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
+
+La copia de Docker Hub y el espejo de descargas siguen con la 0.1.0. Todavía no se han actualizado a la 0.1.2. Usa GitHub Releases, `ghcr.io` o Homebrew para obtener la 0.1.2.
 
 ## Límites y problemas conocidos {#limits}
 
 - **Sin compilación para Windows.** Usa el contenedor bajo WSL2.
-- **Prelanzamiento, archivos grandes.** La versión 0.1.0 se publica como prelanzamiento (pre-release) de GitHub. Cada archivo de la versión pesa unos 110 MB, porque los binarios todavía no están reducidos con strip. La misma imagen también está en Docker Hub como `liviuepure/qorel:0.1.0` (y `:latest`), bajo el espacio de nombres del propio mantenedor y no uno de `qorechain`.
-- **Fija la versión.** Los comandos anteriores usan `0.1.0`. Usa la versión que pretendes ejecutar en lugar de `latest`, y consulta la [página de versiones](https://github.com/qorechain/QORel/releases) para ver las más recientes.
+- **Prelanzamiento, archivos grandes.** La versión 0.1.2 se publica como prelanzamiento (pre-release) de GitHub. Cada archivo de la versión pesa unos 110 MB, porque los binarios todavía no están reducidos con strip. La imagen también está en Docker Hub como `liviuepure/qorel:0.1.0` (y `:latest`), que sigue siendo la versión 0.1.0, bajo el espacio de nombres del propio mantenedor y no uno de `qorechain`.
+- **Fija la versión.** Los comandos anteriores usan `0.1.2`. Usa la versión que pretendes ejecutar en lugar de `latest`, y consulta la [página de versiones](https://github.com/qorechain/QORel/releases) para ver las más recientes.
 - **Un proceso por clave.** No ejecutes el servicio del paquete y un contenedor con la misma clave de relayer; dos procesos que firman con la misma clave se pisan los números de secuencia de la cuenta.
 - **Ubicación del almacén de claves.** Los paquetes guardan las claves en `/var/lib/qorel`; el contenedor las lee del directorio montado; una instalación con tarball usa `~/.hermes/keys` salvo que la configuración defina `key_store_folder`.
 

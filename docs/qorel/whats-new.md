@@ -20,6 +20,16 @@ This section is about the chain, not a new QORel release. It describes what Qore
 - **Mainnet.** IBC through QORel is built into v3.3.0, opening on mainnet step by step through governance. No mainnet channel is open at the upgrade.
 - **Not changed.** QORel still relays IBC v1 only; see [Not in this release](#not-in-this-release).
 
+## 0.1.2 {#v0-1-2}
+
+Operators on 0.1.0 should upgrade to 0.1.2. The [release page](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2) has the files.
+
+- **Client refresh survives a failed misbehaviour check.** In 0.1.0, one failed check after a client update (for example a public node lagging behind its load balancer) stopped the refresh of that client. The client then expired after its trusting period and the channel stopped. In 0.1.2 the refresh keeps running and the next update is checked again.
+- **Wrapped client updates.** Misbehaviour detection also reads a `MsgUpdateClient` that is wrapped inside an authz `MsgExec`, a group proposal, or an accounts `MsgExecute` or `MsgExecuteBundle`.
+- **Recovery phrases.** Any spelling of the recovery phrase restores the same keys, because it is folded to its canonical form, as the QoreChain wallets and SDKs do.
+- **Clearer key registration errors.** When the chain refuses the proof of possession, QORel says that no fee was charged and what to change.
+- **Dependencies.** fips204 0.5.1 (fixes an overflow in verification on 32-bit targets), and updates to openssl, rustls, h2, tokio and others.
+
 ## 0.1.0 {#v0-1-0}
 
 First release. Testnet only. The [release page](https://github.com/qorechain/QORel/releases) has the files.
@@ -56,7 +66,7 @@ First release. Testnet only. The [release page](https://github.com/qorechain/QOR
 
 ## Upgrading {#upgrading}
 
-There is no earlier QORel release. Moving from Hermes 1.13 to QORel 0.1.0:
+Moving from QORel 0.1.0 to 0.1.2: install the new version in the same way as before ([Install](/qorel/install)) and restart. Moving from Hermes 1.13 to QORel:
 
 1. Install `qorel` next to or in place of `hermes` ([Install](/qorel/install)).
 2. Keep your `config.toml`. Chains without `signing` stay on standard signing and behave as before.

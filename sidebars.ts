@@ -124,6 +124,7 @@ const sidebars: SidebarsConfig = {
         "developer-guide/upgrade-v330",
         "developer-guide/node-operators-v330",
         "developer-guide/kem-keys",
+        "developer-guide/recovery-envelope",
         "developer-guide/linked-key-signing",
         "developer-guide/cross-vm-callback",
         "developer-guide/svm-v330",

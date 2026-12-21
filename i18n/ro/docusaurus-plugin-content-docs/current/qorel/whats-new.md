@@ -20,6 +20,16 @@ Această secțiune este despre lanț, nu despre o nouă versiune QORel. Descrie 
 - **Mainnet.** IBC prin QORel este încorporat în v3.3.0 și se deschide pe mainnet pas cu pas prin guvernanță. Niciun canal mainnet nu este deschis la upgrade.
 - **Neschimbat.** QORel transmite în continuare doar IBC v1; vezi [Nu este în această versiune](#not-in-this-release).
 
+## 0.1.2 {#v0-1-2}
+
+Operatorii pe 0.1.0 ar trebui să facă upgrade la 0.1.2. [Pagina de release](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2) conține fișierele.
+
+- **Reîmprospătarea clientului supraviețuiește unei verificări de misbehaviour eșuate.** În 0.1.0, o singură verificare eșuată după o actualizare a clientului (de exemplu un nod public rămas în urma load balancer-ului său) oprea reîmprospătarea acelui client. Clientul expira apoi după perioada sa de încredere (trusting period) și canalul se oprea. În 0.1.2 reîmprospătarea continuă să ruleze, iar următoarea actualizare este verificată din nou.
+- **Actualizări de client împachetate.** Detectarea misbehaviour citește și un `MsgUpdateClient` împachetat într-un `MsgExec` authz, într-o propunere de grup sau într-un `MsgExecute` ori `MsgExecuteBundle` de conturi.
+- **Fraze de recuperare.** Orice grafie a frazei de recuperare restaurează aceleași chei, deoarece este adusă la forma canonică, ca în portofelele și SDK-urile QoreChain.
+- **Erori de înregistrare a cheii mai clare.** Când lanțul refuză dovada de posesie (proof of possession), QORel spune că nu s-a perceput nicio taxă și ce trebuie schimbat.
+- **Dependențe.** fips204 0.5.1 (corectează o depășire la verificare pe ținte pe 32 de biți) și actualizări pentru openssl, rustls, h2, tokio și altele.
+
 ## 0.1.0 {#v0-1-0}
 
 Prima versiune. Doar testnet. [Pagina de release](https://github.com/qorechain/QORel/releases) conține fișierele.
@@ -56,7 +66,7 @@ Prima versiune. Doar testnet. [Pagina de release](https://github.com/qorechain/Q
 
 ## Actualizare {#upgrading}
 
-Nu există o versiune QORel anterioară. Trecerea de la Hermes 1.13 la QORel 0.1.0:
+Trecerea de la QORel 0.1.0 la 0.1.2: instalați noua versiune în același mod ca înainte ([Instalare](/qorel/install)) și reporniți. Trecerea de la Hermes 1.13 la QORel:
 
 1. Instalați `qorel` alături de `hermes` sau în locul lui ([Instalare](/qorel/install)).
 2. Păstrați `config.toml`. Lanțurile fără `signing` rămân pe semnarea standard și se comportă ca înainte.

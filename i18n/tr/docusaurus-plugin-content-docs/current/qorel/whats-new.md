@@ -20,6 +20,16 @@ Bu bölüm zincirle ilgilidir, yeni bir QORel sürümüyle değil. QoreChain v3.
 - **Mainnet.** QORel üzerinden IBC, v3.3.0'a yerleşiktir ve mainnet'te yönetişim yoluyla adım adım açılır. Yükseltmede hiçbir mainnet kanalı açık değildir.
 - **Değişmeyen.** QORel hâlâ yalnızca IBC v1 röle eder; bkz. [Bu sürümde olmayanlar](#not-in-this-release).
 
+## 0.1.2 {#v0-1-2}
+
+0.1.0 kullanan operatörler 0.1.2'ye yükseltmelidir. Dosyalar [sürüm sayfasındadır](https://github.com/qorechain/QORel/releases/tag/qorel-v0.1.2).
+
+- **İstemci yenilemesi başarısız bir misbehaviour kontrolünden sonra da sürer.** 0.1.0'da bir istemci güncellemesinden sonra tek bir kontrolün başarısız olması (örneğin bir genel düğümün yük dengeleyicisinin gerisinde kalması) o istemcinin yenilenmesini durduruyordu. İstemci güven süresi (trusting period) dolunca sona eriyor ve kanal duruyordu. 0.1.2'de yenileme çalışmaya devam eder ve bir sonraki güncelleme yeniden kontrol edilir.
+- **Sarmalanmış istemci güncellemeleri.** Misbehaviour tespiti, bir authz `MsgExec`, bir grup önerisi veya bir hesap `MsgExecute` ya da `MsgExecuteBundle` içine sarmalanmış `MsgUpdateClient` mesajını da okur.
+- **Kurtarma ifadeleri.** Kurtarma ifadesinin herhangi bir yazımı aynı anahtarları geri yükler, çünkü QoreChain cüzdanları ve SDK'ları gibi kanonik biçime dönüştürülür.
+- **Daha net anahtar kaydı hataları.** Zincir sahiplik kanıtını (proof of possession) reddettiğinde QORel, ücret alınmadığını ve neyin değiştirilmesi gerektiğini söyler.
+- **Bağımlılıklar.** fips204 0.5.1 (32 bit hedeflerde doğrulamadaki bir taşmayı düzeltir) ve openssl, rustls, h2, tokio ve diğerlerinde güncellemeler.
+
 ## 0.1.0 {#v0-1-0}
 
 İlk sürüm. Yalnızca testnet. Dosyalar [sürüm sayfasındadır](https://github.com/qorechain/QORel/releases).
@@ -56,7 +66,7 @@ Bu bölüm zincirle ilgilidir, yeni bir QORel sürümüyle değil. QoreChain v3.
 
 ## Yükseltme {#upgrading}
 
-Daha önceki bir QORel sürümü yoktur. Hermes 1.13'ten QORel 0.1.0'a geçiş:
+QORel 0.1.0'dan 0.1.2'ye geçiş: yeni sürümü daha önce olduğu gibi kurun ([Kurulum](/qorel/install)) ve yeniden başlatın. Hermes 1.13'ten QORel'e geçiş:
 
 1. `qorel`'i `hermes`'in yanına veya yerine kurun ([Kurulum](/qorel/install)).
 2. `config.toml` dosyanızı koruyun. `signing` ayarı olmayan zincirler standart imzalamada kalır ve eskisi gibi davranır.
