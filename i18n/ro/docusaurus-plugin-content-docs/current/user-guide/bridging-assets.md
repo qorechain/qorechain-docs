@@ -7,34 +7,24 @@ sidebar_position: 5
 
 # Punți pentru active
 
-Acest ghid descrie cum este proiectată mutarea activelor între QoreChain și alte rețele blockchain. Stratul de interoperabilitate al QoreChain este construit în jurul a **37 de configurații de lanț** (36 de lanțuri externe plus Injective, accesat prin IBC) și până la **8 contrapărți IBC** pentru lanțurile din ecosistemul Cosmos.
+Activele se pot muta între QoreChain și alte rețele în două moduri: prin **IBC**, pentru lanțurile din ecosistemul Cosmos, și prin **QCB**, puntea QoreChain, pentru Ethereum, Base, BNB Chain și Solana. Această pagină explică unde se află fiecare astăzi și cum funcționează IBC pe testnet. Cum funcționează QCB este descris pe pagina proprie: [QCB: QoreChain Bridge cu clienți light proprii](/developer-guide/qcb-bridge).
 
-:::caution Nu este activ pe nicio rețea
-Modulul de punte este implementat pe mainnet și testnet, dar **nicio rută de punte nu este activă**: toate cele 37 de configurații de lanț sunt în starea `pending`, fără niciun contract de punte setat, și nu a fost creată vreodată nicio operațiune de punte. Mainnet-ul nu are niciun validator de punte și niciun canal IBC. Testnet-ul are trei validatori de punte înregistrați pentru testare și zece canale ICS-20 deschise către rețele publice de test (vezi [IBC](#ibc-test-channel)). Tot ce urmează descrie designul intenționat. Nu trimite active așteptând să fie transferate prin punte. Vezi [Arhitectura punții](/architecture/bridge-architecture) pentru tabelul stării curente.
+:::caution Nu este deschis pe mainnet
+Mainnet-ul `qorechain-vladi` **nu are niciun canal IBC deschis și nicio rută QCB deschisă**. Ambele sunt încorporate în v3.3.0 și se deschid pe mainnet pas cu pas prin guvernanță. Pe testnet-ul `qorechain-diana` există zece canale ICS-20 deschise către rețele publice de test și patru rute QCB încă `pending`, cu depunerile închise (verificat la 20 decembrie 2026). Nimic de pe această pagină nu mută valoare reală.
 :::
 
 :::note
-Comenzile de mai jos folosesc testnet-ul **`qorechain-diana`** (EVM chain ID **9800**, versiunea de lanț **v3.3.0** din 8 decembrie 2026, după v3.2.10 din 24 noiembrie). Mainnet-ul (**`qorechain-vladi`**, EVM chain ID **9801**) rulează versiunea de lanț **v3.2.10** (din 9 decembrie 2026, înălțimea 4.653.500, propunerea de guvernanță 21; v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie). Înlocuiește chain ID-ul și endpoint-urile de mainnet din pagina **Conectarea la Mainnet** după ce o rută este activată. Stare verificată la 11 decembrie 2026: toate cele 37 de configurații de lanț sunt `pending` pe ambele rețele.
+Comenzile de mai jos folosesc testnet-ul **`qorechain-diana`** (EVM chain ID **9800**). Mainnet-ul este **`qorechain-vladi`** (EVM chain ID **9801**); ambele rulează v3.3.0. Vezi [Rețele](/appendix/networks) pentru endpoint-uri.
 :::
 
 ---
 
-## Starea cu v3.3.0 {#status-v330}
+## Prezentare generală a conexiunilor {#connection-overview}
 
-Puntea QCB este încorporată în v3.3.0 și se deschide pe mainnet pas cu pas prin guvernanță. Folosește propriii clienți light ai QoreChain pentru Ethereum, Base, BNB Chain și Solana și cere un comitet de atestare post-cuantică. Pe mainnet este închisă la upgrade; depunerile de intrare se deschid primele, iar transferurile de ieșire și wQOR rămân dezactivate până după un audit extern. Pe testnet, verificat la 20 decembrie 2026, software-ul este live, trei validatori de punte sunt înregistrați pentru testare, iar toate cele patru rute sunt încă `pending`, cu depunerile închise. Citiți [QCB: QoreChain Bridge cu clienți light proprii](/developer-guide/qcb-bridge) pentru cum funcționează. Unele numere și pași de mai jos pe această pagină provin din designul anterior și sunt înlocuite de acea pagină.
-
----
-
-## Prezentare generală a conexiunilor
-
-QoreChain este proiectat să ofere două protocoale de punte:
-
-| Protocol                                 | Conexiuni                          | Caz de utilizare                                                                 |
-| ---------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
-| **IBC** (Inter-Blockchain Communication) | până la 8 canale (niciunul pe mainnet) | Interoperabilitate nativă cu lanțuri compatibile IBC                          |
-| **QCB** (QoreChain Bridge)               | 37 de configurații (toate pending) | Transferuri cross-chain cu rețele non-IBC prin atestări securizate PQC |
-
-O enumerare completă a fiecărei configurații de lanț se găsește pe pagina **Arhitectura punții**. Acest ghid se concentrează pe modul în care este proiectat să funcționeze un transfer prin punte.
+| Protocol | Pentru | Stare |
+| --- | --- | --- |
+| **IBC** (Inter-Blockchain Communication) | Lanțuri din ecosistemul Cosmos | Zece canale de test pe testnet; niciunul pe mainnet |
+| **QCB** (QoreChain Bridge) | Ethereum, Base, BNB Chain, Solana | Încorporat în v3.3.0; rute `pending` pe testnet, închise pe mainnet |
 
 ---
 
@@ -54,7 +44,7 @@ Citește limitele cu `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (
 
 **Ce rețea ce are (verificat la 11 decembrie 2026).**
 
-| | Mainnet `qorechain-vladi` (acum v3.2.10) | Testnet `qorechain-diana` (acum v3.3.0) |
+| | Mainnet `qorechain-vladi` (v3.3.0) | Testnet `qorechain-diana` (v3.3.0) |
 |---|---|---|
 | Transfer ICS-20 (IBC v1) | Integrat, dar niciun canal nu este deschis | Integrat, zece canale deschise |
 | Limită de rată IBC | Activată, fără limite setate (interogarea răspunde `200`, listă goală) | O limită QOR de 1% la 24 de ore pe fiecare canal |
@@ -82,105 +72,22 @@ Acestea sunt canale între rețele de test; tokenurile nu au valoare. Livrarea u
 
 ---
 
-## Endpoint-uri ale punții QCB
-
-Puntea QoreChain este proiectată să se conecteze la lanțuri externe care acoperă mai multe tipuri de ecosisteme. O selecție reprezentativă a conexiunilor planificate (toate sunt `pending` astăzi):
-
-| Lanț      | Tip de lanț |
-| --------- | ---------- |
-| Ethereum  | EVM        |
-| BSC       | EVM        |
-| Solana    | Solana     |
-| Avalanche | EVM        |
-| Polygon   | EVM        |
-| Arbitrum  | EVM        |
-| TON       | TON        |
-| Sui       | Sui Move   |
-| Optimism  | EVM        |
-| Base      | EVM        |
-| Aptos     | Aptos      |
-| Bitcoin   | Bitcoin    |
-| NEAR      | NEAR       |
-| Cardano   | Cardano    |
-| Polkadot  | Polkadot   |
-| Tezos     | Tezos      |
-| Tron      | Tron       |
-
-Nu este publicată nicio listă de active: configurațiile de lanț nu au încă un registru de active. Consultă pagina **Arhitectura punții** pentru lista completă a configurațiilor de lanț.
-
 ---
 
-## Fluxul de depunere (de la un lanț extern către QoreChain)
+## QCB: unde se poate citi despre el {#qcb}
 
-Secvența proiectată pentru o depunere de la un lanț extern în QoreChain:
+QCB verifică celălalt lanț cu propriii clienți light ai QoreChain și cere un comitet de atestare post-cuantică pentru fiecare depunere. Depunerile de intrare se deschid primele; transferurile de ieșire și QOR învelit rămân dezactivate până după un audit extern. Descrierea completă, fluxul utilizatorului după deschiderea unei rute și funcțiile de siguranță se găsesc la [QCB: QoreChain Bridge cu clienți light proprii](/developer-guide/qcb-bridge). Context de arhitectură: [Arhitectura punții](/architecture/bridge-architecture).
 
-1. **Blocare** — Blochezi tokenurile pe lanțul extern trimițându-le către contractul sau adresa punții QCB.
-2. **Atestare** — Validatorii punții observă tranzacția de blocare și produc atestări semnate PQC.
-3. **Prag** — Odată ce sunt colectate **7 din 10** atestări ale validatorilor, puntea finalizează depunerea.
-4. **Emitere** — Tokenurile înfășurate echivalente sunt emise pe QoreChain și creditate în adresa ta `qor1...`.
+## Securitate {#security-model}
 
-Nu există nicio comandă rulată de utilizator pentru „a începe o depunere”: blochezi pe lanțul extern, iar atestările validatorilor punții creditează contul tău. (Comanda `qorechaind tx bridge deposit` a lanțului creditează o depunere deja atestată și necesită semnăturile validatorilor punții; nu este modalitatea prin care un utilizator începe o depunere.)
+Limitele de siguranță, întârzierile și întrerupătorul automat ale punții sunt descrise pe [pagina QCB](/developer-guide/qcb-bridge). IBC are propria limită de rată, separată, stabilită prin guvernanță (vezi [mai sus](#ibc-testnet-v326)).
 
----
-
-## Fluxul de retragere (de la QoreChain către un lanț extern)
-
-Secvența proiectată pentru o retragere de la QoreChain către un lanț extern:
-
-1. **Ardere** — Arzi tokenurile înfășurate pe QoreChain.
-2. **Atestare** — Validatorii punții observă arderea și produc atestări semnate PQC.
-3. **Prag** — Odată ce sunt colectate **7 din 10** atestări, retragerea este finalizată.
-4. **Deblocare** — Tokenurile originale sunt eliberate pe lanțul extern către adresa de destinație specificată.
-
-**Comandă CLI** (blocată astăzi: niciun lanț nu este activ, deci tranzacția ar fi refuzată):
-
-```bash
-# 1. Build the unsigned transaction
-qorechaind tx bridge withdraw [destination-chain] [destination-address] [asset] [amount] \
-  --from mykey \
-  --chain-id qorechain-diana \
-  --gas 300000 --fees 30000uqor \
-  --generate-only > withdraw.json
-
-# 2. Attach the post-quantum co-signature and broadcast
-qorechaind tx pqc cosign withdraw.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
-```
-
-Fiecare tranzacție pe lane-ul nativ necesită co-semnătura post-cuantică hibridă și o taxă de cel puțin 0.1 uqor pe unitate de gaz; vezi [Prima tranzacție](/getting-started/first-transaction).
-
----
-
-## Modelul de securitate {#security-model}
-
-Puntea QoreChain este proiectată să fie protejată prin mai multe straturi de apărare:
-
-| Mecanism                     | Descriere                                                                                                                                           |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Multisig PQC 7-din-10**    | Fiecare operațiune de punte necesită atestări de la cel puțin 7 din 10 validatori ai punții, fiecare folosind semnături criptografice post-cuantice.  |
-| **Perioadă de contestare de 24 de ore** | Transferurile care depășesc pragul pentru transferuri mari (100,000 QOR) intră într-o fereastră de contestare de 24 de ore, în care validatorii sau observatorii pot semnala tranzacții frauduloase. |
-| **Întrerupătoare automate**  | Proiectate pentru puntea QCB: limitatoare automate opresc operațiunile punții dacă sunt detectate volume anormale sau tipare suspecte, iar operațiunile sunt reluate după o verificare manuală. Se aplică punții QCB, nu IBC; limita de rată IBC există pe ambele rețele și este setată de guvernanță. Mainnet-ul nu are limite și niciun canal; testnet-ul limitează QOR la 1% din ofertă la 24 de ore pe fiecare canal. |
-
----
-
-## Interogarea stării punții
-
-Citește starea punții:
+## Interogarea stării punții {#querying-bridge-status}
 
 ```bash
 qorechaind query bridge config
 qorechaind query bridge chains
 qorechaind query bridge chain ethereum
-qorechaind query bridge validators
-qorechaind query bridge operations
-qorechaind query bridge operation [id]
 ```
 
-Aceleași date sunt disponibile prin REST sub `/qorechain/bridge/v1/` (vezi [Arhitectura punții](/architecture/bridge-architecture#rest-api-endpoints)).
-
----
-
-## Sfaturi
-
-* Verifică întotdeauna ca formatul adresei de destinație să corespundă lanțului țintă (de ex., `0x...` pentru lanțurile EVM, base58 pentru Solana).
-* Transferurile mari (peste 100,000 QOR) sunt proiectate să declanșeze automat perioada de contestare de 24 de ore.
-* Comisioanele punții sunt arse prin canalul de ardere `bridge_fee` (vezi [Operațiuni cu tokenul](/user-guide/token-operations)).
+Aceleași date sunt disponibile prin REST sub `/qorechain/bridge/v1/` (vezi [Arhitectura punții](/architecture/bridge-architecture#rest-api-endpoints)). Citește mereu starea live înainte de a te baza pe o rută: o rută poate fi folosită doar când starea ei nu este `pending`.

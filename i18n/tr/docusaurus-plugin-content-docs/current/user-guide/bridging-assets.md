@@ -7,34 +7,24 @@ sidebar_position: 5
 
 # Varlıkları Köprüleme
 
-Bu kılavuz, QoreChain ile diğer blokzincir ağları arasında varlık taşımanın nasıl çalışacak şekilde tasarlandığını açıklar. QoreChain'in birlikte çalışabilirlik katmanı, **37 zincir yapılandırması** (36 harici zincir ve IBC üzerinden erişilen Injective) ile Cosmos ekosistemi zincirleri için en fazla **8 IBC karşı tarafı** etrafında inşa edilmiştir.
+Varlıklar QoreChain ile diğer ağlar arasında iki yolla taşınabilir: Cosmos ekosistemi zincirleri için **IBC** üzerinden ve Ethereum, Base, BNB Chain ve Solana için QoreChain Köprüsü olan **QCB** üzerinden. Bu sayfa her birinin bugün nerede durduğunu ve IBC'nin testnet'te nasıl çalıştığını açıklar. QCB'nin nasıl çalıştığı kendi sayfasındadır: [QCB: Kendi Hafif İstemcilerine Sahip QoreChain Köprüsü](/developer-guide/qcb-bridge).
 
-:::caution Hiçbir ağda canlı değil
-Köprü modülü mainnet ve testnet'te dağıtılmıştır, ancak **hiçbir köprü rotası aktif değildir**: 37 zincir yapılandırmasının tamamı köprü sözleşmesi ayarlanmamış `pending` durumundadır ve bugüne kadar hiçbir köprü işlemi oluşturulmamıştır. Mainnet'te hiçbir köprü doğrulayıcısı ve hiçbir IBC kanalı yoktur. Testnet'te test için kayıtlı üç köprü doğrulayıcısı ve herkese açık test ağlarına giden on açık ICS-20 kanalı vardır (bkz. [IBC](#ibc-test-channel)). Aşağıdakilerin tümü amaçlanan tasarımı anlatır. Varlıkların köprüleneceğini umarak varlık göndermeyin. Güncel durum tablosu için [Bridge Architecture](/architecture/bridge-architecture) bölümüne bakın.
+:::caution Mainnet'te açık değil
+Mainnet `qorechain-vladi`'de **açık IBC kanalı ve açık QCB rotası yoktur**. İkisi de v3.3.0'a yerleşiktir ve mainnet'te yönetişim yoluyla adım adım açılır. Testnet `qorechain-diana`'da herkese açık test ağlarına giden on açık ICS-20 kanalı ve yatırmaları kapalı, hâlâ `pending` durumunda dört QCB rotası vardır (20 Aralık 2026'da kontrol edildi). Bu sayfadaki hiçbir şey gerçek değer taşımaz.
 :::
 
 :::note
-Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM chain ID **9800**, zincir sürümü **v3.3.0**, 8 Aralık 2026'dan beri, 24 Kasım'dan itibaren çalışan v3.2.10'un ardından) kullanır. Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) **v3.2.10** zincir sürümünü çalıştırır (9 Aralık 2026'dan beri, yükseklik 4.653.500, yönetişim önerisi 21; v3.2.9, 26 Kasım'dan, v3.2.8, 18 Kasım'dan beri). Bir rota etkinleştirildiğinde **Mainnet'e Bağlanma** sayfasındaki mainnet chain ID'sini ve uç noktalarını kullanın. Durum 11 Aralık 2026'da kontrol edildi: her iki ağda da 37 zincir yapılandırmasının tamamı `pending` durumundadır.
+Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM chain ID **9800**) kullanır. Mainnet **`qorechain-vladi`**'dir (EVM chain ID **9801**); ikisi de v3.3.0 çalıştırır. Uç noktalar için [Ağlar](/appendix/networks) sayfasına bakın.
 :::
 
 ---
 
-## v3.3.0 ile durum {#status-v330}
+## Bağlantıya Genel Bakış {#connection-overview}
 
-QCB köprüsü v3.3.0'a yerleşiktir ve mainnet'te yönetişim yoluyla adım adım açılır. Ethereum, Base, BNB Chain ve Solana için QoreChain'in kendi hafif istemcilerini kullanır ve bir kuantum sonrası onay komitesi gerektirir. Mainnet'te yükseltmede kapalıdır; önce gelen yatırmalar açılır, giden transferler ve wQOR harici bir denetimden sonrasına kadar kapalı kalır. Testnet'te, 20 Aralık 2026'da kontrol edildiğinde yazılım canlıdır, test için üç köprü doğrulayıcısı kayıtlıdır ve dört rotanın hepsi hâlâ `pending` durumundadır, yatırmalar kapalıdır. Nasıl çalıştığı için [QCB: Kendi Hafif İstemcilerine Sahip QoreChain Köprüsü](/developer-guide/qcb-bridge) sayfasını okuyun. Bu sayfanın aşağısındaki bazı sayılar ve adımlar önceki tasarımdan gelir ve o sayfayla değiştirilmektedir.
-
----
-
-## Bağlantıya Genel Bakış
-
-QoreChain'in iki köprüleme protokolü sağlaması tasarlanmıştır:
-
-| Protokol                                 | Bağlantılar                         | Kullanım Senaryosu                                                        |
-| ---------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------ |
-| **IBC** (Inter-Blockchain Communication) | en fazla 8 kanal (mainnet'te hiçbiri açık değil) | IBC etkin zincirlerle yerel birlikte çalışabilirlik                      |
-| **QCB** (QoreChain Bridge)               | 37 yapılandırma (hepsi pending)     | PQC ile güvenli onaylar (attestations) aracılığıyla IBC olmayan ağlarla zincirler arası transferler |
-
-Her zincir yapılandırmasının eksiksiz bir listesi **Bridge Architecture** sayfasında bulunur. Bu kılavuz, bir köprü transferinin nasıl çalışacak şekilde tasarlandığına odaklanır.
+| Protokol | Hedef | Durum |
+| --- | --- | --- |
+| **IBC** (Inter-Blockchain Communication) | Cosmos ekosistemi zincirleri | Testnet'te on test kanalı; mainnet'te hiçbiri yok |
+| **QCB** (QoreChain Bridge) | Ethereum, Base, BNB Chain, Solana | v3.3.0'a yerleşik; testnet'te rotalar `pending`, mainnet'te kapalı |
 
 ---
 
@@ -54,7 +44,7 @@ Sınırları `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` ile okuyu
 
 **Hangi ağda ne var (11 Aralık 2026'da kontrol edildi).**
 
-| | Mainnet `qorechain-vladi` (şu an v3.2.10) | Testnet `qorechain-diana` (şu an v3.3.0) |
+| | Mainnet `qorechain-vladi` (v3.3.0) | Testnet `qorechain-diana` (v3.3.0) |
 |---|---|---|
 | ICS-20 transferi (IBC v1) | Yerleşik, ancak açık kanal yok | Yerleşik, on kanal açık |
 | IBC hız sınırı | Etkin, ayarlı sınır yok (sorgu `200` ve boş liste döndürür) | Her kanalda 24 saatte %1 QOR sınırı |
@@ -82,105 +72,22 @@ Bunlar test ağları arasındaki kanallardır; token'ların değeri yoktur. Bir 
 
 ---
 
-## QCB Köprü Uç Noktaları
-
-QoreChain Bridge'in, birden fazla ekosistem türünü kapsayan harici zincirlere bağlanması tasarlanmıştır. Planlanan bağlantıların temsili bir seçkisi (bugün hepsi `pending` durumundadır):
-
-| Zincir    | Zincir Türü |
-| --------- | ----------- |
-| Ethereum  | EVM         |
-| BSC       | EVM         |
-| Solana    | Solana      |
-| Avalanche | EVM         |
-| Polygon   | EVM         |
-| Arbitrum  | EVM         |
-| TON       | TON         |
-| Sui       | Sui Move    |
-| Optimism  | EVM         |
-| Base      | EVM         |
-| Aptos     | Aptos       |
-| Bitcoin   | Bitcoin     |
-| NEAR      | NEAR        |
-| Cardano   | Cardano     |
-| Polkadot  | Polkadot    |
-| Tezos     | Tezos       |
-| Tron      | Tron        |
-
-Hiçbir varlık listesi yayımlanmamıştır: zincir yapılandırmalarında henüz bir varlık kayıt defteri yoktur. Zincir yapılandırmalarının tam listesi için **Bridge Architecture** sayfasına bakın.
-
 ---
 
-## Yatırma Akışı (Harici Zincirden QoreChain'e)
+## QCB: nerede okunur {#qcb}
 
-Bir harici zincirden QoreChain'e yatırma için tasarlanan sıra:
+QCB, diğer zinciri QoreChain'in kendi hafif istemcileriyle doğrular ve her yatırma için kuantum sonrası bir onay komitesi gerektirir. Önce gelen yatırmalar açılır; giden transferler ve sarılmış QOR harici bir denetimden sonrasına kadar kapalı kalır. Tam açıklama, bir rota açıldığında kullanıcı akışı ve güvenlik özellikleri [QCB: Kendi Hafif İstemcilerine Sahip QoreChain Köprüsü](/developer-guide/qcb-bridge) sayfasındadır. Mimari arka plan: [Bridge Architecture](/architecture/bridge-architecture).
 
-1. **Kilitleme** — Tokenları QCB köprü sözleşmesine veya adresine göndererek harici zincirde kilitleyin.
-2. **Onay (Attestation)** — Köprü doğrulayıcıları kilitleme işlemini gözlemler ve PQC imzalı onaylar üretir.
-3. **Eşik** — **10 doğrulayıcıdan 7'sinin** onayı toplandığında köprü yatırmayı kesinleştirir.
-4. **Basım (Mint)** — Eşdeğer sarmalanmış (wrapped) tokenlar QoreChain üzerinde basılır ve `qor1...` adresinize aktarılır.
+## Güvenlik {#security-model}
 
-Kullanıcının çalıştırdığı bir "yatırmayı başlat" komutu yoktur: harici zincirde kilitlersiniz ve köprü doğrulayıcılarının onayları hesabınızı kredilendirir. (Zincirin `qorechaind tx bridge deposit` komutu, zaten onaylanmış bir yatırmayı kredilendirir ve köprü doğrulayıcı imzaları gerektirir; bir kullanıcının yatırma başlatma yolu değildir.)
+Köprünün güvenlik sınırları, gecikmeleri ve devre kesicisi [QCB sayfasında](/developer-guide/qcb-bridge) anlatılmıştır. IBC'nin yönetişim tarafından belirlenen, ayrı ve kendine ait bir hız sınırı vardır ([yukarıya](#ibc-testnet-v326) bakın).
 
----
-
-## Çekme Akışı (QoreChain'den Harici Zincire)
-
-QoreChain'den bir harici zincire çekme için tasarlanan sıra:
-
-1. **Yakma (Burn)** — Sarmalanmış tokenları QoreChain üzerinde yakın.
-2. **Onay (Attestation)** — Köprü doğrulayıcıları yakmayı gözlemler ve PQC imzalı onaylar üretir.
-3. **Eşik** — **10'dan 7** onay toplandığında çekme kesinleştirilir.
-4. **Kilit Açma (Unlock)** — Orijinal tokenlar harici zincirde belirtilen hedef adrese serbest bırakılır.
-
-**CLI komutu** (bugün engelli: hiçbir zincir aktif değil, bu yüzden işlem reddedilir):
-
-```bash
-# 1. Build the unsigned transaction
-qorechaind tx bridge withdraw [destination-chain] [destination-address] [asset] [amount] \
-  --from mykey \
-  --chain-id qorechain-diana \
-  --gas 300000 --fees 30000uqor \
-  --generate-only > withdraw.json
-
-# 2. Attach the post-quantum co-signature and broadcast
-qorechaind tx pqc cosign withdraw.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
-```
-
-Her yerel şerit işlemi, hibrit kuantum sonrası ortak imzayı ve gaz birimi başına en az 0.1 uqor ücreti gerektirir; bkz. [İlk İşlem](/getting-started/first-transaction).
-
----
-
-## Güvenlik Modeli {#security-model}
-
-QoreChain Bridge'in birden fazla savunma katmanıyla güvence altına alınması tasarlanmıştır:
-
-| Mekanizma                    | Açıklama                                                                                                                                              |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **7'de 10 PQC Multisig**     | Her köprü işlemi, her biri kuantum sonrası kriptografik imzalar kullanan 10 köprü doğrulayıcısından en az 7'sinin onayını gerektirir.                  |
-| **24 Saatlik İtiraz Süresi** | Büyük transfer eşiğini (100,000 QOR) aşan transferler, doğrulayıcıların veya gözlemcilerin hileli işlemleri işaretleyebileceği 24 saatlik bir itiraz penceresine girer. |
-| **Devre Kesiciler**          | QCB köprüsü için tasarlanmıştır: otomatik sınırlayıcılar, anormal hacim veya şüpheli desenler tespit edilirse köprü işlemlerini durdurur ve işlemler manuel inceleme sonrasında devam eder. QCB köprüsü için geçerlidir, IBC için değil; IBC hız sınırı her iki ağda da vardır ve yönetişim tarafından belirlenir. Mainnet'te sınır da kanal da yoktur; testnet her kanalda QOR'u 24 saatte arzın %1'i ile sınırlar. |
-
----
-
-## Köprü Durumunu Sorgulama
-
-Köprünün durumunu okuyun:
+## Köprü durumunu sorgulama {#querying-bridge-status}
 
 ```bash
 qorechaind query bridge config
 qorechaind query bridge chains
 qorechaind query bridge chain ethereum
-qorechaind query bridge validators
-qorechaind query bridge operations
-qorechaind query bridge operation [id]
 ```
 
-Aynı veriler `/qorechain/bridge/v1/` altında REST üzerinden de erişilebilir ([Bridge Architecture](/architecture/bridge-architecture#rest-api-endpoints) bölümüne bakın).
-
----
-
-## İpuçları
-
-* Hedef adres biçiminin her zaman hedef zincirle eşleştiğini doğrulayın (ör. EVM zincirleri için `0x...`, Solana için base58).
-* Büyük transferlerin (100,000 QOR üzerinde) 24 saatlik itiraz süresini otomatik olarak tetiklemesi tasarlanmıştır.
-* Köprü ücretleri `bridge_fee` yakma kanalı aracılığıyla yakılır (bkz. [Token İşlemleri](/user-guide/token-operations)).
+Aynı veriler `/qorechain/bridge/v1/` altında REST üzerinden de sunulur ([Bridge Architecture](/architecture/bridge-architecture#rest-api-endpoints) sayfasına bakın). Bir rotaya güvenmeden önce her zaman canlı durumu okuyun: bir rota yalnızca durumu `pending` olmadığında kullanılabilir.

@@ -7,34 +7,24 @@ sidebar_position: 5
 
 # Bridging Assets
 
-This guide describes how moving assets between QoreChain and other blockchain networks is designed to work. QoreChain's interoperability layer is built around **37 chain configurations** (36 external chains plus Injective, reached over IBC) and up to **8 IBC counterparties** for Cosmos-ecosystem chains.
+Assets can move between QoreChain and other networks in two ways: over **IBC**, for chains of the Cosmos ecosystem, and over **QCB**, the QoreChain Bridge, for Ethereum, Base, BNB Chain and Solana. This page explains where each stands today and how IBC works on the testnet. How QCB works is on its own page: [QCB: QoreChain Bridge with Own Light Clients](/developer-guide/qcb-bridge).
 
-:::caution Not live on either network
-The bridge module is deployed on mainnet and testnet, but **no bridge route is active**: all 37 chain configurations are in `pending` status with no bridge contract set, and no bridge operation has ever been created. Mainnet has no bridge validator and no IBC channel. The testnet has three bridge validators registered for testing and ten open ICS-20 channels to public test networks (see [IBC](#ibc-test-channel)). Everything below describes the intended design. Do not send assets expecting them to be bridged. See [Bridge Architecture](/architecture/bridge-architecture) for the current status table.
+:::caution Not open on mainnet
+Mainnet `qorechain-vladi` has **no open IBC channel and no open QCB route**. Both are built into v3.3.0 and open on mainnet step by step through governance. On the testnet `qorechain-diana` there are ten open ICS-20 channels to public test networks and four QCB routes that are still `pending` with deposits closed (checked 20 December 2026). Nothing on this page moves real value.
 :::
 
 :::note
-The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**, chain version **v3.3.0** since 8 December 2026, after v3.2.10 from 24 November). Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) runs chain version **v3.2.10** (since 9 December 2026, height 4,653,500, governance proposal 21; v3.2.9 from 26 November, v3.2.8 from 18 November). Substitute the mainnet chain ID and endpoints from the **Connecting to Mainnet** page once a route is activated. Status checked 11 December 2026: all 37 chain configurations are `pending` on both networks.
+The commands below use the **`qorechain-diana`** testnet (EVM chain ID **9800**). Mainnet is **`qorechain-vladi`** (EVM chain ID **9801**); both run v3.3.0. See [Networks](/appendix/networks) for the endpoints.
 :::
 
 ---
 
-## Status with v3.3.0 {#status-v330}
+## Connection Overview {#connection-overview}
 
-The QCB bridge is built into v3.3.0, opening on mainnet step by step through governance. It uses QoreChain's own light clients for Ethereum, Base, BNB Chain and Solana, and requires a post-quantum attestation committee. On mainnet it is closed at the upgrade; inbound deposits open first, and outbound transfers and wQOR stay off until after an external audit. On the testnet, checked 20 December 2026, the software is live, three bridge validators are registered for testing, and all four routes are still `pending` with deposits closed. Read [QCB: QoreChain Bridge with Own Light Clients](/developer-guide/qcb-bridge) for how it works. Some counts and steps further down this page come from the earlier design and are being replaced by that page.
-
----
-
-## Connection Overview
-
-QoreChain is designed to provide two bridging protocols:
-
-| Protocol                                 | Connections                    | Use Case                                                                 |
-| ---------------------------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| **IBC** (Inter-Blockchain Communication) | up to 8 channels (none on mainnet) | Native interoperability with IBC-enabled chains                          |
-| **QCB** (QoreChain Bridge)               | 37 configurations (all pending) | Cross-chain transfers with non-IBC networks via PQC-secured attestations |
-
-A complete enumeration of every chain configuration lives on the **Bridge Architecture** page. This guide focuses on how a bridge transfer is designed to work.
+| Protocol | For | Status |
+| --- | --- | --- |
+| **IBC** (Inter-Blockchain Communication) | Chains of the Cosmos ecosystem | Ten test channels on the testnet; none on mainnet |
+| **QCB** (QoreChain Bridge) | Ethereum, Base, BNB Chain, Solana | Built into v3.3.0; routes `pending` on the testnet, closed on mainnet |
 
 ---
 
@@ -54,7 +44,7 @@ Read the limits with `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (
 
 **Which network has what (checked 11 December 2026).**
 
-| | Mainnet `qorechain-vladi` (now v3.2.10) | Testnet `qorechain-diana` (now v3.3.0) |
+| | Mainnet `qorechain-vladi` (v3.3.0) | Testnet `qorechain-diana` (v3.3.0) |
 |---|---|---|
 | ICS-20 transfer (IBC v1) | Built in, but no channel is open | Built in, ten channels open |
 | IBC rate limit | Enabled, no limits set (query answers `200`, empty list) | A 1% per 24 hours QOR limit on each channel |
@@ -82,105 +72,22 @@ These are channels between test networks; the tokens have no value. Delivery of 
 
 ---
 
-## QCB Bridge Endpoints
-
-The QoreChain Bridge is designed to connect to external chains spanning multiple ecosystem types. A representative selection of the planned connections (every one is `pending` today):
-
-| Chain     | Chain Type |
-| --------- | ---------- |
-| Ethereum  | EVM        |
-| BSC       | EVM        |
-| Solana    | Solana     |
-| Avalanche | EVM        |
-| Polygon   | EVM        |
-| Arbitrum  | EVM        |
-| TON       | TON        |
-| Sui       | Sui Move   |
-| Optimism  | EVM        |
-| Base      | EVM        |
-| Aptos     | Aptos      |
-| Bitcoin   | Bitcoin    |
-| NEAR      | NEAR       |
-| Cardano   | Cardano    |
-| Polkadot  | Polkadot   |
-| Tezos     | Tezos      |
-| Tron      | Tron       |
-
-No asset list is published: the chain configurations carry no asset registry yet. See the **Bridge Architecture** page for the full list of chain configurations.
-
 ---
 
-## Deposit Flow (External Chain to QoreChain)
+## QCB: where to read about it {#qcb}
 
-The designed sequence for a deposit from an external chain into QoreChain:
+QCB verifies the other chain with QoreChain's own light clients and requires a post-quantum attestation committee for every deposit. Inbound deposits open first; outbound transfers and wrapped QOR stay off until after an external audit. The full description, the user flow once a route opens and the safety features are on [QCB: QoreChain Bridge with Own Light Clients](/developer-guide/qcb-bridge). Architecture background: [Bridge Architecture](/architecture/bridge-architecture).
 
-1. **Lock** — Lock tokens on the external chain by sending them to the QCB bridge contract or address.
-2. **Attestation** — Bridge validators observe the lock transaction and produce PQC-signed attestations.
-3. **Threshold** — Once **7 out of 10** validator attestations are collected, the bridge finalizes the deposit.
-4. **Mint** — The equivalent wrapped tokens are minted on QoreChain and credited to your `qor1...` address.
+## Security {#security-model}
 
-There is no user-run "start a deposit" command: you lock on the external chain, and the bridge validators' attestations credit your account. (The chain's `qorechaind tx bridge deposit` command credits an already-attested deposit and needs bridge-validator signatures; it is not the way a user begins a deposit.)
+Safety limits, delays and the circuit breaker of the bridge are described on the [QCB page](/developer-guide/qcb-bridge). IBC has its own, separate rate limit set by governance (see [above](#ibc-testnet-v326)).
 
----
-
-## Withdraw Flow (QoreChain to External Chain)
-
-The designed sequence for a withdrawal from QoreChain to an external chain:
-
-1. **Burn** — Burn the wrapped tokens on QoreChain.
-2. **Attestation** — Bridge validators observe the burn and produce PQC-signed attestations.
-3. **Threshold** — Once **7 out of 10** attestations are collected, the withdrawal is finalized.
-4. **Unlock** — The original tokens are released on the external chain to the specified destination address.
-
-**CLI command** (blocked today: no chain is active, so the transaction would be refused):
-
-```bash
-# 1. Build the unsigned transaction
-qorechaind tx bridge withdraw [destination-chain] [destination-address] [asset] [amount] \
-  --from mykey \
-  --chain-id qorechain-diana \
-  --gas 300000 --fees 30000uqor \
-  --generate-only > withdraw.json
-
-# 2. Attach the post-quantum co-signature and broadcast
-qorechaind tx pqc cosign withdraw.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
-```
-
-Every native-lane transaction needs the hybrid post-quantum co-signature and a fee of at least 0.1 uqor per unit of gas; see [First Transaction](/getting-started/first-transaction).
-
----
-
-## Security Model {#security-model}
-
-The QoreChain Bridge is designed to be secured by multiple defense layers:
-
-| Mechanism                    | Description                                                                                                                                           |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **7-of-10 PQC Multisig**     | Every bridge operation requires attestations from at least 7 of 10 bridge validators, each using post-quantum cryptographic signatures.               |
-| **24-Hour Challenge Period** | Transfers above the large-transfer threshold (100,000 QOR) enter a 24-hour challenge window during which validators or watchers can flag fraudulent transactions. |
-| **Circuit Breakers**         | Designed for the QCB bridge: automated limiters halt bridge operations if abnormal volume or suspicious patterns are detected, and operations resume after manual review. They apply to the QCB bridge, not to IBC; the IBC rate limit exists on both networks and is set by governance. Mainnet has no limits and no channel; the testnet limits QOR to 1% of supply per 24 hours on each channel. |
-
----
-
-## Querying Bridge Status
-
-Read the bridge's state:
+## Querying bridge status {#querying-bridge-status}
 
 ```bash
 qorechaind query bridge config
 qorechaind query bridge chains
 qorechaind query bridge chain ethereum
-qorechaind query bridge validators
-qorechaind query bridge operations
-qorechaind query bridge operation [id]
 ```
 
-The same data is available over REST under `/qorechain/bridge/v1/` (see [Bridge Architecture](/architecture/bridge-architecture#rest-api-endpoints)).
-
----
-
-## Tips
-
-* Always verify the destination address format matches the target chain (e.g., `0x...` for EVM chains, base58 for Solana).
-* Large transfers (above 100,000 QOR) are designed to trigger the 24-hour challenge period automatically.
-* Bridge fees are burned through the `bridge_fee` burn channel (see [Token Operations](/user-guide/token-operations)).
+The same data is available over REST under `/qorechain/bridge/v1/` (see [Bridge Architecture](/architecture/bridge-architecture#rest-api-endpoints)). Always read the live status before relying on a route: a route is usable only when its status is not `pending`.

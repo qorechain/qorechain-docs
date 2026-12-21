@@ -7,34 +7,24 @@ sidebar_position: 5
 
 # Trasferimento di Asset tramite Bridge
 
-Questa guida descrive come è progettato il funzionamento dello spostamento di asset tra QoreChain e altre reti blockchain. Il livello di interoperabilità di QoreChain è costruito attorno a **37 configurazioni di chain** (36 chain esterne più Injective, raggiunta tramite IBC) e fino a **8 controparti IBC** per le chain dell'ecosistema Cosmos.
+Gli asset possono spostarsi tra QoreChain e altre reti in due modi: tramite **IBC**, per le chain dell'ecosistema Cosmos, e tramite **QCB**, il QoreChain Bridge, per Ethereum, Base, BNB Chain e Solana. Questa pagina spiega a che punto si trova ciascuno oggi e come funziona IBC sulla testnet. Come funziona QCB è descritto nella sua pagina dedicata: [QCB: QoreChain Bridge con light client propri](/developer-guide/qcb-bridge).
 
-:::caution Non attivo su nessuna delle due reti
-Il modulo bridge è distribuito su mainnet e testnet, ma **nessuna route del bridge è attiva**: tutte le 37 configurazioni di chain sono in stato `pending` senza alcun contratto bridge impostato, e non è mai stata creata alcuna operazione del bridge. La mainnet non ha alcun validatore del bridge né alcun canale IBC. La testnet ha tre validatori del bridge registrati per i test e dieci canali ICS-20 aperti verso reti di test pubbliche (vedi [IBC](#ibc-test-channel)). Tutto ciò che segue descrive il design previsto. Non inviare asset aspettandoti che vengano trasferiti tramite bridge. Vedi [Architettura del Bridge](/architecture/bridge-architecture) per la tabella dello stato attuale.
+:::caution Non aperto sulla mainnet
+La mainnet `qorechain-vladi` non ha **alcun canale IBC aperto né alcuna rotta QCB aperta**. Entrambi sono integrati nella v3.3.0 e si aprono sulla mainnet passo dopo passo tramite governance. Sulla testnet `qorechain-diana` ci sono dieci canali ICS-20 aperti verso reti di test pubbliche e quattro rotte QCB ancora `pending` con i depositi chiusi (verificato il 20 dicembre 2026). Nulla in questa pagina sposta valore reale.
 :::
 
 :::note
-I comandi seguenti utilizzano la testnet **`qorechain-diana`** (chain ID EVM **9800**, versione della chain **v3.3.0** dall'8 dicembre 2026, dopo la v3.2.10 dal 24 novembre). La mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) esegue la versione della chain **v3.2.10** (dal 9 dicembre 2026, altezza 4.653.500, proposta di governance 21; la v3.2.9 dal 26 novembre, la v3.2.8 dal 18 novembre). Sostituisci il chain ID e gli endpoint della mainnet indicati nella pagina **Connessione alla Mainnet** una volta attivata una route. Stato verificato l'11 dicembre 2026: tutte le 37 configurazioni di chain sono `pending` su entrambe le reti.
+I comandi seguenti usano la testnet **`qorechain-diana`** (chain ID EVM **9800**). La mainnet è **`qorechain-vladi`** (chain ID EVM **9801**); entrambe usano la v3.3.0. Vedi [Reti](/appendix/networks) per gli endpoint.
 :::
 
 ---
 
-## Stato con la v3.3.0 {#status-v330}
+## Panoramica delle Connessioni {#connection-overview}
 
-Il bridge QCB è integrato nella v3.3.0, e si apre sulla mainnet passo dopo passo tramite governance. Usa i light client propri di QoreChain per Ethereum, Base, BNB Chain e Solana, e richiede un comitato di attestazione post-quantistico. Sulla mainnet è chiuso all'upgrade; si aprono per primi i depositi in ingresso, mentre i trasferimenti in uscita e wQOR restano disattivati fino a dopo un audit esterno. Sulla testnet, verificato il 20 dicembre 2026, il software è live, tre validator del bridge sono registrati per i test, e tutte e quattro le rotte sono ancora `pending` con i depositi chiusi. Leggi [QCB: QoreChain Bridge con light client propri](/developer-guide/qcb-bridge) per come funziona. Alcuni conteggi e passaggi più avanti in questa pagina provengono dal progetto precedente e vengono sostituiti da quella pagina.
-
----
-
-## Panoramica delle Connessioni
-
-QoreChain è progettata per offrire due protocolli di bridging:
-
-| Protocollo                               | Connessioni                          | Caso d'Uso                                                                      |
-| ---------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| **IBC** (Inter-Blockchain Communication) | fino a 8 canali (nessuno sulla mainnet)     | Interoperabilità nativa con le chain abilitate a IBC                            |
-| **QCB** (QoreChain Bridge)               | 37 configurazioni (tutte in sospeso) | Trasferimenti cross-chain con reti non-IBC tramite attestazioni protette da PQC |
-
-Un elenco completo di ogni configurazione di chain è disponibile nella pagina **Architettura del Bridge**. Questa guida si concentra su come è progettato il funzionamento di un trasferimento tramite bridge.
+| Protocollo | Per | Stato |
+| --- | --- | --- |
+| **IBC** (Inter-Blockchain Communication) | Chain dell'ecosistema Cosmos | Dieci canali di test sulla testnet; nessuno sulla mainnet |
+| **QCB** (QoreChain Bridge) | Ethereum, Base, BNB Chain, Solana | Integrato nella v3.3.0; rotte `pending` sulla testnet, chiuse sulla mainnet |
 
 ---
 
@@ -54,7 +44,7 @@ Leggi i limiti con `GET /Stride-Labs/ibc-rate-limiting/ratelimit/ratelimits` (l'
 
 **Quale rete ha cosa (verificato l'11 dicembre 2026).**
 
-| | Mainnet `qorechain-vladi` (ora v3.2.10) | Testnet `qorechain-diana` (ora v3.3.0) |
+| | Mainnet `qorechain-vladi` (v3.3.0) | Testnet `qorechain-diana` (v3.3.0) |
 |---|---|---|
 | Trasferimento ICS-20 (IBC v1) | Integrato, ma nessun canale è aperto | Integrato, dieci canali aperti |
 | Limite di frequenza IBC | Abilitato, nessun limite impostato (la query risponde `200`, elenco vuoto) | Un limite QOR dell'1% ogni 24 ore su ciascun canale |
@@ -82,105 +72,22 @@ Questi sono canali tra reti di test; i token non hanno alcun valore. La consegna
 
 ---
 
-## Endpoint del Bridge QCB
-
-Il QoreChain Bridge è progettato per connettersi a chain esterne appartenenti a più tipologie di ecosistema. Una selezione rappresentativa delle connessioni pianificate (ognuna è oggi `pending`):
-
-| Chain     | Tipo di Chain |
-| --------- | ------------- |
-| Ethereum  | EVM           |
-| BSC       | EVM           |
-| Solana    | Solana        |
-| Avalanche | EVM           |
-| Polygon   | EVM           |
-| Arbitrum  | EVM           |
-| TON       | TON           |
-| Sui       | Sui Move      |
-| Optimism  | EVM           |
-| Base      | EVM           |
-| Aptos     | Aptos         |
-| Bitcoin   | Bitcoin       |
-| NEAR      | NEAR          |
-| Cardano   | Cardano       |
-| Polkadot  | Polkadot      |
-| Tezos     | Tezos         |
-| Tron      | Tron          |
-
-Non è pubblicato alcun elenco di asset: le configurazioni di chain non contengono ancora un registro degli asset. Consulta la pagina **Architettura del Bridge** per l'elenco completo delle configurazioni di chain.
-
 ---
 
-## Flusso di Deposito (da Chain Esterna a QoreChain)
+## QCB: dove leggerne {#qcb}
 
-La sequenza prevista per un deposito da una chain esterna a QoreChain:
+QCB verifica l'altra chain con i light client propri di QoreChain e richiede un comitato di attestazione post-quantistico per ogni deposito. I depositi in ingresso si aprono per primi; i trasferimenti in uscita e il QOR wrapped restano disattivati fino a dopo un audit esterno. La descrizione completa, il flusso utente una volta aperta una rotta e le funzioni di sicurezza si trovano in [QCB: QoreChain Bridge con light client propri](/developer-guide/qcb-bridge). Contesto sull'architettura: [Architettura del Bridge](/architecture/bridge-architecture).
 
-1. **Blocco (Lock)** — Blocca i token sulla chain esterna inviandoli al contratto o all'indirizzo del bridge QCB.
-2. **Attestazione** — I validatori del bridge osservano la transazione di blocco e producono attestazioni firmate con PQC.
-3. **Soglia** — Una volta raccolte **7 attestazioni su 10** dai validatori, il bridge finalizza il deposito.
-4. **Conio (Mint)** — I token wrapped equivalenti vengono coniati su QoreChain e accreditati sul tuo indirizzo `qor1...`.
+## Sicurezza {#security-model}
 
-Non esiste alcun comando "avvia un deposito" eseguibile dall'utente: blocchi sulla chain esterna, e le attestazioni dei validatori del bridge accreditano il tuo account. (Il comando `qorechaind tx bridge deposit` della chain accredita un deposito già attestato e richiede firme dei validatori del bridge; non è il modo in cui un utente avvia un deposito.)
+I limiti di sicurezza, i ritardi e il circuit breaker del bridge sono descritti nella [pagina QCB](/developer-guide/qcb-bridge). IBC ha un proprio limite di frequenza, separato, fissato dalla governance (vedi [sopra](#ibc-testnet-v326)).
 
----
-
-## Flusso di Prelievo (da QoreChain a Chain Esterna)
-
-La sequenza prevista per un prelievo da QoreChain verso una chain esterna:
-
-1. **Bruciatura (Burn)** — Brucia i token wrapped su QoreChain.
-2. **Attestazione** — I validatori del bridge osservano la bruciatura e producono attestazioni firmate con PQC.
-3. **Soglia** — Una volta raccolte **7 attestazioni su 10**, il prelievo viene finalizzato.
-4. **Sblocco (Unlock)** — I token originali vengono rilasciati sulla chain esterna verso l'indirizzo di destinazione specificato.
-
-**Comando CLI** (bloccato oggi: nessuna chain è attiva, quindi la transazione verrebbe rifiutata):
-
-```bash
-# 1. Build the unsigned transaction
-qorechaind tx bridge withdraw [destination-chain] [destination-address] [asset] [amount] \
-  --from mykey \
-  --chain-id qorechain-diana \
-  --gas 300000 --fees 30000uqor \
-  --generate-only > withdraw.json
-
-# 2. Attach the post-quantum co-signature and broadcast
-qorechaind tx pqc cosign withdraw.json --from mykey --pqc-key mypqckey --chain-id qorechain-diana
-```
-
-Ogni transazione della lane nativa richiede la co-firma post-quantistica ibrida e una commissione di almeno 0,1 uqor per unità di gas; vedi [Prima Transazione](/getting-started/first-transaction).
-
----
-
-## Modello di Sicurezza {#security-model}
-
-Il QoreChain Bridge è progettato per essere protetto da più livelli di difesa:
-
-| Meccanismo                                    | Descrizione                                                                                                                                                                                                                  |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Multisig PQC 7-su-10**                      | Ogni operazione del bridge richiede attestazioni da almeno 7 dei 10 validatori del bridge, ciascuno utilizzando firme crittografiche post-quantistiche.                                                                      |
-| **Periodo di Contestazione di 24 Ore**        | I trasferimenti che superano la soglia di trasferimento elevato (100.000 QOR) entrano in una finestra di contestazione di 24 ore durante la quale i validatori o gli osservatori possono segnalare transazioni fraudolente. |
-| **Interruttori Automatici (Circuit Breaker)** | Progettati per il bridge QCB: limitatori automatici bloccano le operazioni del bridge in caso di volumi anomali o pattern sospetti, e le operazioni riprendono dopo una revisione manuale. Si applicano al bridge QCB, non all'IBC; il limite di frequenza IBC esiste su entrambe le reti ed è fissato dalla governance. La mainnet non ha limiti né canali; la testnet limita QOR all'1% dell'offerta ogni 24 ore su ciascun canale. |
-
----
-
-## Interrogazione dello Stato del Bridge
-
-Leggi lo stato del bridge:
+## Interrogazione dello stato del bridge {#querying-bridge-status}
 
 ```bash
 qorechaind query bridge config
 qorechaind query bridge chains
 qorechaind query bridge chain ethereum
-qorechaind query bridge validators
-qorechaind query bridge operations
-qorechaind query bridge operation [id]
 ```
 
-Gli stessi dati sono disponibili via REST sotto `/qorechain/bridge/v1/` (vedi [Architettura del Bridge](/architecture/bridge-architecture#rest-api-endpoints)).
-
----
-
-## Suggerimenti
-
-* Verifica sempre che il formato dell'indirizzo di destinazione corrisponda alla chain di destinazione (ad es. `0x...` per le chain EVM, base58 per Solana).
-* I trasferimenti di importo elevato (oltre 100.000 QOR) sono progettati per attivare automaticamente il periodo di contestazione di 24 ore.
-* Le commissioni del bridge vengono bruciate tramite il canale di bruciatura `bridge_fee` (vedi [Operazioni sul Token](/user-guide/token-operations)).
+Gli stessi dati sono disponibili via REST sotto `/qorechain/bridge/v1/` (vedi [Architettura del Bridge](/architecture/bridge-architecture#rest-api-endpoints)). Leggi sempre lo stato in tempo reale prima di fare affidamento su una rotta: una rotta è utilizzabile solo se il suo stato non è `pending`.
