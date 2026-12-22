@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Hızlı Başlangıç
 
-Bu bölüm, bir hesabın anahtarlarını türetmeyi, yerel hattaki bir işlemi iki anahtarla imzalayıp çevrimdışı doğrulamayı ve isteğe bağlı olarak `qorechain-diana` testnet'ine göndermeyi adım adım anlatır. Node.js 20 veya üzeri. QoreSign 0.2.0'ı kapsar. 4. adımdan sonraki bölümler aynı kütüphaneyi Python ve Go'da gösterir ve işlenmiş bir işlemin nasıl geri okunacağını anlatır.
+Bu bölüm, bir hesabın anahtarlarını türetmeyi, yerel hattaki bir işlemi iki anahtarla imzalayıp çevrimdışı doğrulamayı ve isteğe bağlı olarak `qorechain-diana` testnet'ine göndermeyi adım adım anlatır. Node.js 20 veya üzeri. Güncel sürüm QoreSign 0.3.2'dir (Maven Central'da Kotlin: 0.3.1); bkz. [0.3.0 ile 0.3.2 arasında neler değişti](/qoresign/overview#new-in-0-3). 4. adımdan sonraki bölümler aynı kütüphaneyi Python ve Go'da gösterir ve işlenmiş bir işlemin nasıl geri okunacağını anlatır.
 
 ## 1. Kurulum {#install}
 
@@ -123,7 +123,7 @@ Bu örnekler çevrimdışıdır. Her biri anahtarları herkese açık BIP-39 tes
 
 ### Python {#python}
 
-Python 3.9 veya üzeri; macOS ve Linux için wheel dosyaları (henüz Windows wheel'i yok). Python paketini 0.1.x sürümünden bütün olarak yükseltin: 0.2.0 wheel dosyaları kendi yerel kütüphanelerini taşır.
+Python 3.9 veya üzeri; macOS, Linux ve Windows (x86_64) için wheel dosyaları. Python paketini eski bir sürümden bütün olarak yükseltin: wheel dosyaları kendi yerel kütüphanelerini taşır.
 
 ```bash
 pip install qorechain-qoresign
@@ -150,7 +150,7 @@ Bu en son macOS arm64 ve Linux aarch64 üzerinde yayımlanmış 0.1.1 wheel dosy
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

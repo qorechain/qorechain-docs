@@ -9,7 +9,7 @@ sidebar_position: 32
 
 Le custody kit QoreChain est un guide d'intégration rédigé, un ensemble de vecteurs de test et un petit code de référence destinés aux dépositaires et aux plateformes d'échange qui conservent des fonds de clients sur QoreChain. Il explique ce que le réseau exige sur chaque voie d'exécution, et il montre, dans du code lisible, les parties d'une intégration où l'on se trompe facilement : vérifier une adresse, décoder et vérifier une transaction signée avant sa diffusion, et décider quels transferts entrants créditer.
 
-Il s'adresse aux dépositaires, aux plateformes d'échange, aux processeurs de paiement et aux backends de portefeuilles, ainsi qu'aux ingénieurs et auditeurs qui examinent ces intégrations. Version **0.1.1**, publiée le 12 novembre 2026 (la 0.1.0 a été publiée le 27 octobre 2026), Apache-2.0. Il fonctionne avec le mainnet (`qorechain-vladi`) et le testnet (`qorechain-diana`) ; les vérifications en direct livrées avec lui s'exécutent sur le testnet et sont en lecture seule.
+Il s'adresse aux dépositaires, aux plateformes d'échange, aux processeurs de paiement et aux backends de portefeuilles, ainsi qu'aux ingénieurs et auditeurs qui examinent ces intégrations. Version **0.1.2**, publiée le 15 décembre 2026 (la 0.1.0 a été publiée le 27 octobre 2026), Apache-2.0. Il fonctionne avec le mainnet (`qorechain-vladi`) et le testnet (`qorechain-diana`) ; les vérifications en direct livrées avec lui s'exécutent sur le testnet et sont en lecture seule.
 
 **À lire d'abord : le kit est du code d'exemple, pas une bibliothèque.** Vous clonez le dépôt et vous lisez, copiez ou intégrez le dossier de votre langage. Il n'existe pas de package du kit sur npm, PyPI, crates.io ni Maven Central, par conception. L'unique exception de forme est Go : le dossier Go est un module Go avec une version taguée, donc `go get` peut le récupérer, mais cela reste du code d'exemple sans promesse d'API stable (voir [Ce qui est une bibliothèque et ce qui est du code d'exemple](#library-vs-example)). La signature et la vérification cryptographique proviennent de [QoreSign](/qoresign/overview), qui est une bibliothèque publiée.
 
@@ -32,6 +32,14 @@ Il s'adresse aux dépositaires, aux plateformes d'échange, aux processeurs de p
 6. **Staking pour les clients.** Un dépositaire qui propose le staking suit le guide de staking (délégation, retrait de délégation, redélégation, récompenses, verrous de niveau de staking) et décode chaque message de staking avec `decodeTx` avant de signer.
 7. **Portage vers un autre langage, ou audit.** Une équipe qui écrit sa propre implémentation l'exécute sur `vectors/custody-v1.json` pour montrer qu'elle correspond aux résultats et aux codes d'erreur de référence.
 8. **Répétition avant le mainnet.** Une équipe d'intégration suit la répétition sur testnet (enregistrer la clé, envoi hybride, scan de dépôts, staking, fenêtre EVM, rotation de clé) et la liste de contrôle d'intégration.
+
+## Ce que change la 0.1.2 {#whats-new-012}
+
+- `extractDeposits` ne crédite un transfert que lorsque la réponse est définitive et bien formée : `code` présent et égal à 0, un `txhash` hexadécimal de 64 caractères et une `height` supérieure à 0. Les autres transferts reviennent avec `creditable: false` et le motif `code_missing`, `invalid_txhash` ou `invalid_height`. Auparavant, une réponse sans `code` comptait comme réussie.
+- `decodeTx` refuse avec `MALFORMED_TX` une transaction qui répète un champ non répétable, un montant de coin vide, et un mode info avec à la fois `single` et `multi`. Les valeurs supérieures à 2^32-1 dans les champs uint32 sont refusées.
+- `verifyTx` exige le type de clé publique attendu et `SIGN_MODE_DIRECT`.
+
+Le dernier tag du proxy de modules Go est `code/go/v0.1.1`, qui ne contient pas ces changements ; pour Go, clonez le tag `v0.1.2`.
 
 ## Comment ça fonctionne {#how-it-works}
 
@@ -111,7 +119,7 @@ Le kit est du code de référence : clonez le dépôt, ou intégrez le dossier d
 | Rust | clonez, puis `cd code/rust && cargo build` (pas sur crates.io) | `qorechain-qoresign` 0.1.0 (crates.io) | édition Rust 2021 |
 | Java | clonez, puis `cd code/java && mvn test` (pas sur Maven Central) | `io.github.qorechain:qoresign:0.1.0` (Maven Central), Gson | Java 17 |
 
-QoreSign est publié pour chaque langage utilisé par le kit, Python compris. `verify_tx` dans le code Python nécessite `qorechain-qoresign` 0.1.1 depuis PyPI (macOS et Linux). Le code TypeScript, Go, Rust et Java épingle QoreSign 0.1.0, qui reste publié à côté de la 0.1.1.
+QoreSign est publié pour chaque langage utilisé par le kit, Python compris. `verify_tx` dans le code Python nécessite `qorechain-qoresign` 0.1.1 depuis PyPI (macOS et Linux). Le code TypeScript, Go, Rust et Java épingle QoreSign 0.1.0. Des versions plus récentes de QoreSign existent ; le kit ne les utilise pas.
 
 ### Quickstart {#quickstart}
 
@@ -290,19 +298,19 @@ Raisonnez sur le codespace et le code ensemble, et conservez le log brut.
 - La rotation utilise `MsgRotatePQCKey` : les deux clés signent, la couche propre à la transaction utilise la clé actuelle, et la réutilisation d'une clé antérieure est refusée. Si la clé secp256k1 est exposée, déplacez les fonds vers une nouvelle adresse avec deux clés neuves et fermez toute fenêtre EVM ouverte.
 - Fenêtres EVM : utilisez `native_only` lorsque seul du QOR se déplace. `allowed_targets` limite quels contrats et tokens peuvent être touchés, pas combien : un token listé admet n'importe quel montant, y compris `approve`, ne listez donc jamais de contrats de transfert ou de routeur. Les fenêtres ne bornent que les transactions de la voie EVM signées de façon classique ; les messages Cosmos signés en hybride (appels cross-VM, authz) sont hors de leur champ. Utilisez le plus petit `max_value` et le plus petit `blocks` qui couvrent le lot, et fermez la fenêtre après le lot. Traitez `MsgSetWithdrawAddress`, `MsgRotatePQCKey`, `MsgOpenEVMWindow` et `MsgAuthorizeEVMDelegation` comme des opérations privilégiées.
 - Ne créditez jamais une transaction EVM dont l'événement `ethereum_tx` signale un échec, même si son résultat natif est `code == 0`.
-- Ceci est du code de référence en version 0.1.1. Relisez-le avant de l'utiliser en production. Signalez les vulnérabilités en privé à security@qore.network, y compris les erreurs de documentation pouvant conduire à un crédit erroné ou à une signature non voulue.
+- Ceci est du code de référence en version 0.1.2. Relisez-le avant de l'utiliser en production. Signalez les vulnérabilités en privé à security@qore.network, y compris les erreurs de documentation pouvant conduire à un crédit erroné ou à une signature non voulue.
 
 ## Où c'est publié {#where-published}
 
-Vérifié auprès des registres le 12 novembre 2026.
+Vérifié auprès des registres le 23 décembre 2026.
 
 | Registre | Package | Version | Lien |
 |---|---|---|---|
-| GitHub | `qorechain/qorechain-custody-kit` (les cinq langages, pages de guide, vecteurs) | release `v0.1.1`, publiée le 12 novembre 2026 (`v0.1.0` le 27 octobre 2026) | https://github.com/qorechain/qorechain-custody-kit |
+| GitHub | `qorechain/qorechain-custody-kit` (les cinq langages, pages de guide, vecteurs) | release `v0.1.2`, publiée le 15 décembre 2026 (`v0.1.0` le 27 octobre 2026) | https://github.com/qorechain/qorechain-custody-kit |
 | Proxy de modules Go | `github.com/qorechain/qorechain-custody-kit/code/go` (code d'exemple, récupérable) | v0.1.1 (tag `code/go/v0.1.1`) | https://pkg.go.dev/github.com/qorechain/qorechain-custody-kit/code/go |
 | npm, PyPI, crates.io, Maven Central | non publié : le kit est du code d'exemple à copier ou à intégrer | sans objet | sans objet |
 
-La release GitHub n'a aucun fichier joint ; la release est le tag du dépôt. Dépendances sur lesquelles repose le kit, toutes publiées : `@qorechain/qoresign` sur npm (dernière 0.1.1, le kit épingle la 0.1.0), `qorechain-qoresign` sur PyPI (0.1.1), `qorechain-qoresign` sur crates.io (dernière 0.1.1, le kit épingle la 0.1.0), `github.com/qorechain/qoresign/go` (v0.1.0 et v0.1.1) et `io.github.qorechain:qoresign` sur Maven Central (0.1.0 et 0.1.1).
+La release GitHub n'a aucun fichier joint ; la release est le tag du dépôt. Dépendances sur lesquelles repose le kit, toutes publiées : `@qorechain/qoresign` sur npm, `qorechain-qoresign` sur PyPI et crates.io, `github.com/qorechain/qoresign/go` et `io.github.qorechain:qoresign` sur Maven Central. Le kit épingle la 0.1.0 (`verify_tx` en Python : 0.1.1) ; les dernières versions sont la 0.3.2 (Maven Central : 0.3.1).
 
 Licence Apache-2.0. Mainteneur : QoreChain Association.
 
@@ -314,7 +322,7 @@ Licence Apache-2.0. Mainteneur : QoreChain Association.
 - `extractDeposits` crédite automatiquement `MsgSend`, `MsgMultiSend` et les `MsgEthereumTx` réussis. Les autres messages (retraits de récompenses, appels de contrats, transferts IBC) sont renvoyés pour revue, pas crédités.
 - `verifyTx` vérifie les transactions à signataire unique.
 - Le kit ne couvre pas la voie SVM, qui est fermée sur le mainnet et ouverte sur le testnet. Ne construisez pas de flux de dépôt ou de retrait dessus.
-- Le code propre au kit est du code d'exemple en 0.1.1. Les noms de fonctions et les signatures peuvent changer entre les versions, et le tag du module Go ne promet pas d'API stable.
+- Le code propre au kit est du code d'exemple en 0.1.2. Les noms de fonctions et les signatures peuvent changer entre les versions, et le tag du module Go ne promet pas d'API stable.
 - Seuls les exemples Go et la suite de tests ont été exécutés lors de la rédaction de cette page. Les vérifications en direct et les vérifications de vecteurs dans les quatre autres langages n'ont pas été relancées.
 - Le README Python du dépôt peut encore indiquer que `verify_tx` lève une erreur d'import tant que `qorechain-qoresign` 0.1.1 n'est pas sur PyPI. Cette version est publiée ; la note est donc obsolète.
 - Le guide du kit cite des paramètres (chiffres de gas, valeurs des niveaux de staking) lus le 27 octobre 2026. Lisez-les depuis la chaîne en production.

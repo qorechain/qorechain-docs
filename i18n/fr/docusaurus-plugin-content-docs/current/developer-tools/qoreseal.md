@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal est une bibliothèque open source qui chiffre des données à destination de comptes QoreChain avec ML-KEM-1024 (FIPS 203). Un compte publie sa clé publique ML-KEM-1024 sur la chaîne ; n'importe qui peut alors chiffrer une charge utile que ce compte, et tout autre destinataire ajouté par l'expéditeur, peut lire. Elle s'adresse aux développeurs de dApps qui ont besoin de charges utiles confidentielles (mémos, factures, documents, offres), aux auditeurs qui ont besoin d'un accès en lecture, et aux opérateurs de groupes privés et de sidechains. Elle compose des primitives standard et n'en implémente aucune elle-même. Version **0.1.0**, Apache-2.0, maintenue par la QoreChain Association.
+QoreSeal est une bibliothèque open source qui chiffre des données à destination de comptes QoreChain avec ML-KEM-1024 (FIPS 203). Un compte publie sa clé publique ML-KEM-1024 sur la chaîne ; n'importe qui peut alors chiffrer une charge utile que ce compte, et tout autre destinataire ajouté par l'expéditeur, peut lire. Elle s'adresse aux développeurs de dApps qui ont besoin de charges utiles confidentielles (mémos, factures, documents, offres), aux auditeurs qui ont besoin d'un accès en lecture, et aux opérateurs de groupes privés et de sidechains. Elle compose des primitives standard et n'en implémente aucune elle-même. Version **0.2.2** (Maven Central : 0.2.1), Apache-2.0, maintenue par la QoreChain Association.
 
 Où elle en est au 4 novembre 2026 : le chiffrement lui-même fonctionne hors ligne partout, sans réseau ni compte. Chiffrer vers une adresse lue sur la chaîne nécessite le registre de clés KEM, qui est **en service sur le testnet** (`qorechain-diana`) et **en service sur le mainnet** (`qorechain-vladi`, qui a appliqué la v3.2.5 le 29 octobre 2026 et la v3.2.6 le 4 novembre) : sa route de lecture répond sur les deux. Aucun compte n'y a encore publié de clé sur le mainnet que cette page ait pu trouver. Le paquet est publié pour TypeScript, Rust, Go, Python, Swift, Kotlin/JVM et Android. La construction est un brouillon en attente d'une revue externe avant la 1.0.
 
 QoreSeal protège le contenu d'une charge utile, rien d'autre. Les adresses, l'horodatage des transactions, les montants des transferts, la taille des enveloppes et le nombre de destinataires restent publics sur la chaîne. Ce n'est pas un moyen de rendre les transactions privées.
+
+## Ce que changent les versions 0.2.0 à 0.2.2 {#whats-new-02}
+
+- **Enveloppe version 2 (0.2.0).** Les nouvelles enveloppes sont écrites en version 2, dont l'en-tête s'engage sur la clé de données, de sorte que chaque destinataire d'une même enveloppe lit le même texte en clair ; chaque enveloppe est plus grande de 32 octets. Les paquets actuels ouvrent les versions 1 et 2. Les paquets 0.1.x ne peuvent pas ouvrir la version 2 : mettez donc d'abord à jour le côté des destinataires.
+- **Clés plus strictes (0.2.0).** Les clés publiques X25519 d'ordre 1, 2, 4 ou 8 sont refusées. Les changements de membres et les rotations de groupe sont atomiques.
+- **La 0.2.1** met à jour la bibliothèque post-quantique et passe à QoreSign 0.3.x ; le code Rust qui accède à QoreSign via `qoreseal::qoresign` reçoit ses changements d'API.
+- **0.2.2 (TypeScript).** `buildRegisterKemKeyMessage` et `buildRemoveKemKeyMessage` renvoient un objet message que le `TxClient` du SDK encode. Le code qui construit lui-même le corps de la transaction l'enveloppe dans `encodeKemRegistryMessage`.
+- **0.2.2 (clés).** Les clés d'encapsulation ML-KEM-1024, et les clés ML-DSA-87 des cartes de destinataire, à la structure invalide sont refusées.
 
 ## Innovations {#innovations}
 
@@ -44,7 +52,7 @@ Primitives (QoreSeal n'en implémente aucune) : ML-KEM-1024 (FIPS 203 ; clé d'e
 2. Pour chaque destinataire, une encapsulation ML-KEM-1024 vers la clé du destinataire ; en mode hybride aussi un accord X25519 éphémère avec la clé X25519 du destinataire, et les deux secrets sont combinés avec SHA3-256. Une clé de chiffrement de clé est dérivée avec HKDF-SHA-256 (sel, info `"qorechain-kem-v1|" + chainId + "|" + purpose`) et enveloppe la clé de données avec AES-256-GCM.
 3. La charge utile est chiffrée une seule fois avec la clé de données, en authentifiant tout l'en-tête et les données associées facultatives.
 
-**Structure de l'enveloppe :** magic `QSEL`, version 1, mode, octets d'algorithme, drapeaux, sel, nombre de destinataires, une entrée par destinataire (indice, texte chiffré ML-KEM, clé éphémère X25519 en mode hybride, clé de données enveloppée), nonce, texte chiffré. Taille : `56 + 1,664 x recipients + plaintext` octets en mode hybride et `56 + 1,632 x recipients + plaintext` en mode `mlkem`. D'après la spécification : 1 destinataire et 1 Ko de texte en clair donnent 2 744 octets (hybride) ; 10 destinataires et 1 Ko donnent 17 720 octets.
+**Structure de l'enveloppe :** magic `QSEL`, version (2 depuis la 0.2.0), mode, octets d'algorithme, drapeaux, sel, nombre de destinataires, engagement de clé (version 2), une entrée par destinataire (indice, texte chiffré ML-KEM, clé éphémère X25519 en mode hybride, clé de données enveloppée), nonce, texte chiffré. Taille d'une enveloppe version 2 : `88 + 1,664 x recipients + plaintext` octets en mode hybride et `88 + 1,632 x recipients + plaintext` en mode `mlkem`. Les enveloppes version 1 sont plus petites de 32 octets.
 
 L'identifiant de chaîne et l'objectif ne sont pas écrits dans l'enveloppe : le destinataire doit passer les mêmes valeurs. Un identifiant de chaîne, un objectif ou des données associées erronés, ou toute modification des octets, donne `DECRYPTION_FAILED`.
 
@@ -64,7 +72,7 @@ L'identifiant de chaîne et l'objectif ne sont pas écrits dans l'enveloppe : le
 
 **Groupes privés.** Une charge utile de clé d'époque (`QSEK`, numéro d'époque, clé de 32 octets) est scellée dans une enveloppe ordinaire pour les membres actuels. Un blob de lot (`QSBT`, époque, indice de lot, contexte tel que l'identifiant du rollup, nonce, texte chiffré AES-256-GCM) fait `83 + context length + data length` octets. Engagements : `ciphertextCommitment = SHA3-256(blob)` et `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`, salé pour que des tiers ne puissent pas deviner des contenus à faible entropie.
 
-La spécification est `spec/qoreseal-v1.md` dans le dépôt (statut : brouillon, revue en cours) ; les vecteurs partagés sont `vectors/qoreseal-v1.json`.
+La spécification est `spec/qoreseal-v1.md` dans le dépôt (statut : brouillon, revue en cours) ; les vecteurs partagés sont `vectors/qoreseal-v1.json` et, pour la version 2, `vectors/qoreseal-v2.json`.
 
 ## Comment l'utiliser {#how-to-use}
 
@@ -74,13 +82,13 @@ La spécification est `spec/qoreseal-v1.md` dans le dépôt (statut : brouillon,
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 ou ultérieur ; module ES et CommonJS ; sous-chemins `/network` et `/testing` |
 | Rust | `cargo add qorechain-qoreseal` (nom de bibliothèque `qoreseal`) | Rust stable |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 ou ultérieur ; wheels pour macOS 11+ (arm64, x86_64) et Linux manylinux2014 (x86_64, aarch64) ; pas encore de wheel Windows |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, produit `QoreSeal` | iOS 16, macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17 ; compilateur Kotlin 2.3 ou ultérieur (la compilation échoue avec Kotlin 2.1) |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24 ; règles keep R8 incluses ; compilateur Kotlin 2.3 ou ultérieur |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 ou ultérieur ; wheels pour macOS 11+ (arm64, x86_64) et Linux manylinux2014 (x86_64, aarch64) et Windows (x86_64) |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, produit `QoreSeal` | iOS 16, macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17 ; compilateur Kotlin 2.3 ou ultérieur (la compilation échoue avec Kotlin 2.1) |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24 ; règles keep R8 incluses ; compilateur Kotlin 2.3 ou ultérieur |
 
-Le paquet TypeScript inclut les assistants réseau (`@qorechain/qoreseal/network` : `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Ses dépendances sont `@qorechain/pqc` 0.2.3, `@qorechain/qoresign` 0.1.0 et les bibliothèques noble et scure.
+Le paquet TypeScript inclut les assistants réseau (`@qorechain/qoreseal/network` : `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Ses dépendances sont `@qorechain/pqc` 0.2.6, `@qorechain/qoresign` 0.3.2 et les bibliothèques noble et scure.
 
 ### Sceller et ouvrir hors ligne (TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-Il a affiché `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` puis `other purpose: DECRYPTION_FAILED`. La longueur est 56 + 2 x 1 664 + 19 = 3 403 octets.
+Il a affiché `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` puis `other purpose: DECRYPTION_FAILED`. Avec cette enveloppe 0.1.0 (version 1), la longueur est 56 + 2 x 1 664 + 19 = 3 403 octets ; les versions actuelles écrivent 32 octets de plus.
 
 ### Démarrage rapide 2 : sceller et ouvrir hors ligne (Go) {#quickstart-go}
 
@@ -221,7 +229,7 @@ Voir [Disponibilité des données](/rollups/data-availability) pour la manière 
 Il vous faut un compte `qorechain-diana` que vous contrôlez, avec un peu de QOR de testnet et une clé ML-DSA-87 enregistrée (l'exemple QoreSign `register-and-send` en enregistre une). Utilisez une phrase mnémonique de testnet, jamais une phrase de mainnet, et jamais la phrase de test publique avec des fonds. Ce parcours est décrit d'après le guide du dépôt et n'a pas été exécuté pour cette page.
 
 1. Dérivez les clés à partir de la phrase mnémonique du compte : `deriveSealKeys({ mnemonic })` (indice 0). La phrase mnémonique en est aussi la sauvegarde.
-2. Publiez la clé ML-KEM-1024 : `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, placez-le dans un corps de transaction, signez-le avec `signHybrid` de QoreSign, simulez avec `simulateTx` et envoyez avec `submitWithSignBytesFallback`. En cas de refus, `describeKemRegistryError(res.codespace, res.code)` l'explique.
+2. Publiez la clé ML-KEM-1024 : `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, placez-le dans un corps de transaction (depuis la 0.2.2, enveloppé dans `encodeKemRegistryMessage`), signez-le avec `signHybrid` de QoreSign, simulez avec `simulateTx` et envoyez avec `submitWithSignBytesFallback`. En cas de refus, `describeKemRegistryError(res.codespace, res.code)` l'explique.
 3. Vérifiez-la : `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`. Il répond `{"found":false,"key":null}` pour un compte qui n'a pas publié de clé.
 4. Signez une carte de destinataire : `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })`, et publiez-la là où les expéditeurs peuvent la récupérer.
 5. Côté expéditeur : `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`. Sans carte, passez `mode: "mlkem"`.
@@ -277,21 +285,21 @@ Le 4 novembre 2026, la requête du registre a répondu `{"found":false,"key":nul
 
 ## Où elle est publiée {#where-published}
 
-Vérifié auprès de chaque registre le 4 novembre 2026. Les sept entrées servent la 0.1.0.
+Vérifié auprès de chaque registre le 23 décembre 2026.
 
 | Registre | Paquet | Version | Lien |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Proxy de modules Go | `github.com/qorechain/qoreseal/go` | v0.1.0 (tag `go/v0.1.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0 (wheels pour macOS arm64 et x86_64, Linux x86_64 et aarch64, plus les sources) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `QoreSeal` depuis `github.com/qorechain/qoreseal` | 0.1.0 (binaire `QoreSealFFI.xcframework.zip` dans la release GitHub) | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Proxy de modules Go | `github.com/qorechain/qoreseal/go` | v0.2.2 (tag `go/v0.2.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2 (wheels pour macOS arm64 et x86_64, Linux x86_64 et aarch64, Windows x86_64, plus les sources) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `QoreSeal` depuis `github.com/qorechain/qoreseal` | 0.2.2 (framework binaire sur la release GitHub) | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 Les projets qui utilisent l'un ou l'autre artefact Maven ont besoin du compilateur Kotlin 2.3 ou ultérieur. L'artefact Kotlin/JVM embarque des bibliothèques natives pour macOS (arm64, x86_64), Linux (x86_64, arm64) et Windows (x86_64) ; l'artefact Android couvre arm64-v8a, armeabi-v7a et x86_64.
 
-Source : [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (release v0.1.0). Licence Apache-2.0.
+Source : [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (releases v0.1.0 à v0.2.2). Licence Apache-2.0.
 
 ## Limites et problèmes connus {#limits}
 
@@ -307,7 +315,7 @@ Source : [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) 
 - **L'identifiant de chaîne et l'objectif ne sont pas dans l'enveloppe ;** le destinataire doit les connaître.
 - **Registre sur le mainnet :** la route de lecture est en service depuis la v3.2.5 ; aucune clé n'avait été publiée sur le mainnet au moment de la vérification du 4 novembre 2026, et l'espace de noms JSON-RPC EVM `qor_` n'est pas exposé sur `evm.qore.host` (utilisez la route REST).
 - **Avant la 1.0, construction en attente de revue externe.** Les versions mineures peuvent changer l'API. Lisez la spécification avant de vous y fier.
-- **Pas encore de wheel Python pour Windows** (macOS et Linux uniquement ; les autres plateformes compilent depuis la distribution source, qui nécessite Rust).
+- **Les wheels Python** couvrent macOS, Linux et Windows (x86_64) ; les autres plateformes compilent depuis la distribution source, qui nécessite Rust.
 
 ## Notes de sécurité {#security}
 

@@ -9,7 +9,7 @@ sidebar_position: 2
 
 Acest ghid parcurge derivarea cheilor unui cont, semnarea unei tranzacții de pe
 lane-ul nativ cu ambele chei și verificarea ei, offline, apoi, opțional,
-trimiterea ei pe testnetul `qorechain-diana`. Necesită Node.js 20 sau mai nou. Acoperă QoreSign 0.2.0. Secțiunile de după pasul 4 arată aceeași bibliotecă în Python și Go, precum și cum se citește înapoi o tranzacție confirmată.
+trimiterea ei pe testnetul `qorechain-diana`. Necesită Node.js 20 sau mai nou. Versiunea curentă este QoreSign 0.3.2 (Kotlin pe Maven Central: 0.3.1); vezi [ce s-a schimbat în 0.3.0 până la 0.3.2](/qoresign/overview#new-in-0-3). Secțiunile de după pasul 4 arată aceeași bibliotecă în Python și Go, precum și cum se citește înapoi o tranzacție confirmată.
 
 ## 1. Instalare {#install}
 
@@ -134,7 +134,7 @@ Aceste exemple sunt offline. Fiecare derivă cheile din fraza publică de test B
 
 ### Python {#python}
 
-Python 3.9 sau mai nou; wheel-uri pentru macOS și Linux (încă fără wheel pentru Windows). Actualizați pachetul Python de la 0.1.x în întregime: wheel-urile 0.2.0 conțin propria bibliotecă nativă.
+Python 3.9 sau mai nou; wheel-uri pentru macOS, Linux și Windows (x86_64). Actualizați pachetul Python de la o versiune mai veche în întregime: wheel-urile conțin propria bibliotecă nativă.
 
 ```bash
 pip install qorechain-qoresign
@@ -161,7 +161,7 @@ Acest exemplu a fost rulat ultima oară cu wheel-urile publicate 0.1.1 pe macOS 
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

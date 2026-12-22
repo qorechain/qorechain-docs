@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Bu sayfa iki küçük sunucu tarafı paketini kapsar.
 
-**`@qorechain/chain-bridge`** (0.2.3), klavye başında kimse olmadan QoreChain üzerinde işlem yapan arka uçlar için bir Node.js kütüphanesidir: QOR gönderir, bir hesabın ML-DSA-87 anahtarını kaydeder, hafif düğümleri kaydeder, sözleşmeleri dağıtır ve zincirin lisans yetkilisi anahtarının sahibi için lisans verir ve iptal eder. Sade bir arka ucun tek başına yapamadığı iki şeyi üstlenir: native ray işlemlerinin ihtiyaç duyduğu ML-DSA-87 hibrit imzası ve QoreChain'in özel mesajlarının tam protobuf kodlaması. Sıcak cüzdan işçileri, ödeme ve dashboard arka uçları ve benzeri hizmetler içindir.
+**`@qorechain/chain-bridge`** (0.2.5), klavye başında kimse olmadan QoreChain üzerinde işlem yapan arka uçlar için bir Node.js kütüphanesidir: QOR gönderir, bir hesabın ML-DSA-87 anahtarını kaydeder, hafif düğümleri kaydeder, sözleşmeleri dağıtır ve zincirin lisans yetkilisi anahtarının sahibi için lisans verir ve iptal eder. Sade bir arka ucun tek başına yapamadığı iki şeyi üstlenir: native ray işlemlerinin ihtiyaç duyduğu ML-DSA-87 hibrit imzası ve QoreChain'in özel mesajlarının tam protobuf kodlaması. Sıcak cüzdan işçileri, ödeme ve dashboard arka uçları ve benzeri hizmetler içindir.
 
 **`@qorechain/handles`** (0.1.0), bir QoreX `@handle`'ını bir adrese çözümler ve yanıtı döndürmeden önce kriptografik olarak doğrular. Bir kişinin `qor1...` adresi yerine `@alice` yazmasına izin veren cüzdanlar ve hizmetler içindir.
 
@@ -41,7 +41,7 @@ Her iki paket de kayıt defteri meta verilerinde bir kaynak depo listelemez. Yay
 npm install @qorechain/chain-bridge
 ```
 
-`@qorechain/wallet-adapter` (^0.4.0), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 ve ethers 6 paketlerini çeker. Bunun için test edilmiş bir hızlı başlangıç yoktur; aşağıdaki kod parçası paket tiplerini ve [Borsa entegrasyonu kılavuzunu](/developer-guide/exchange-integration#chain-bridge) izler. 27 Ekim 2026'da yapıcı, `featureIdsFor` ve yöntem listesi yayımlanmış 0.2.3 paketine karşı denetlendi; hiçbir işlem gönderilmedi.
+`@qorechain/wallet-adapter` (^0.6.4), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 ve ethers 6 paketlerini çeker. Bunun için test edilmiş bir hızlı başlangıç yoktur; aşağıdaki kod parçası paket tiplerini ve [Borsa entegrasyonu kılavuzunu](/developer-guide/exchange-integration#chain-bridge) izler. 27 Ekim 2026'da yapıcı, `featureIdsFor` ve yöntem listesi yayımlanmış 0.2.3 paketine karşı denetlendi; hiçbir işlem gönderilmedi.
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ Ana yöntemler:
 | `createVestingAccount`, `createPeriodicVestingAccount` | vesting hesabı oluşturma | imzalayıcı |
 | `featureIdsFor`, `normalizeChain` | yerel yardımcılar | yok |
 
-Her çağrı `{ txHash, code, height, gasUsed }` döndürür ve bir hibrit çağrı ayrıca `signBytesVersion` bildirir. Varsayılan gas fiyatı gas başına 0,1 uqor'dur ve bu ağ tabanıdır (bu fiyattan 300.000 gas'lık bir `sendTokens` 30.000 uqor, bir anahtar kaydı için 6.000.000 gas varsayılanı ise hesap başına bir kez ödediğiniz 600.000 uqor tutar). EVM rayı 18 ondalık kullanır: `deployEvm` içindeki `value` wei cinsindendir. Varsayılan coin tipi 118 anahtarı yerine birleşik eth-native anahtarla (`qor1`, `0x` ve SVM olarak tek kimlik) imzalamak için yapılandırmada `keyType: "eth_secp256k1"` ayarlayın; bu seçenek kaynakta ve cüzdan adaptörü README'sinde vardır ancak tiplerde yoktur.
+Her çağrı `{ txHash, code, height, gasUsed }` döndürür ve bir hibrit çağrı ayrıca `signBytesVersion` bildirir. Varsayılan gas fiyatı gas başına 0,1 uqor'dur ve bu ağ tabanıdır (bu fiyattan 300.000 gas'lık bir `sendTokens` 30.000 uqor tutar). 0.2.5 sürümünden itibaren `registerPqc` imzalı kaydı simüle eder ve simüle edilen gas'ın 1,4 katını gönderir (yaklaşık 400.000, yani hesap başına bir kez ödenen yaklaşık 0,04 QOR ücret), düğüm simüle edemiyorsa 400.000 gönderir; simülasyondaki bir ret hata fırlatır ve hiçbir şey gönderilmez. Bunu kendiniz seçmek için `gasLimit` verin. EVM rayı 18 ondalık kullanır: `deployEvm` içindeki `value` wei cinsindendir. Varsayılan coin tipi 118 anahtarı yerine birleşik eth-native anahtarla (`qor1`, `0x` ve SVM olarak tek kimlik) imzalamak için yapılandırmada `keyType: "eth_secp256k1"` ayarlayın; bu seçenek kaynakta ve cüzdan adaptörü README'sinde vardır ancak tiplerde yoktur.
 
 ### Handle'lar {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3 (20 Ekim 2026'da yayımlandı) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5 (22 Aralık 2026'da yayımlandı) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0 (Ağustos 2026'da yayımlandı) | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 İkisi de Apache-2.0'dır ve yalnızca npm'de yayımlanmıştır (PyPI, crates.io, Maven Central veya Go proxy'sinde değil). Hiçbiri kayıt defteri meta verilerinde bir kaynak depo listelemez, bu yüzden bağlantı verilecek herkese açık bir kaynak sayfası yoktur; kod yayımlanmış tarball'dadır. Canlı sürümleri okumak için bkz. [Canlı sürümler nasıl alınır](/developer-tools/overview#live-versions).

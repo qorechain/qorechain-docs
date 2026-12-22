@@ -69,7 +69,7 @@ if qoresign.IsCode(err, qoresign.CodeSiwqExpired) {
 
 ## 有効期限と最大経過時間 {#expiry}
 
-サーバーが発行するメッセージには、必ず `Expiration Time` を設定してください。`Expiration Time` のないメッセージは、`Issued At` から数えて 600 秒（10 分）を超えると `SIWQ_EXPIRED` で拒否されます。別の上限を使うには、検証関数に最大経過時間を渡します。バインディングごとのオプション名は次のとおりです。
+サーバーが発行するメッセージには、必ず `Expiration Time` を設定してください。QoreSign 0.3.0 以降は、すべてのメッセージに最大経過時間も適用されます。`Expiration Time` がより後であっても、`Issued At` から数えて 600 秒（10 分）を超えたメッセージは `SIWQ_EXPIRED` で拒否されます。より早い `Expiration Time` は引き続き適用されます。メッセージをより長く有効にする場合は、検証関数により大きな最大経過時間を渡します。バインディングごとのオプション名は次のとおりです。
 
 - TypeScript、Swift、Kotlin: `maxAgeSeconds`
 - Python: `max_age_seconds`

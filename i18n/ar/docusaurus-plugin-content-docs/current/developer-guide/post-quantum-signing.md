@@ -50,10 +50,10 @@ sidebar_position: 8
 | Python | `qorechain-pqc` (PyPI) | `pip install qorechain-pqc` (الاستيراد باسم `qorpqc`) | [liboqs-python](https://github.com/open-quantum-safe/liboqs-python) |
 | Go | `github.com/qorechain/qorechain-pqc/go` | `go get github.com/qorechain/qorechain-pqc/go` | [Cloudflare CIRCL](https://github.com/cloudflare/circl) |
 | C | `c/` (مكتبة ساكنة + ترويسة) | البناء من [المستودع](https://github.com/qorechain/qorechain-pqc) | [liboqs](https://github.com/open-quantum-safe/liboqs) + OpenSSL |
-| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.3` | [Bouncy Castle](https://www.bouncycastle.org/) |
+| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.5` | [Bouncy Castle](https://www.bouncycastle.org/) |
 
 :::info التوفر
-روابط JavaScript وRust وPython وGo وJava اللغوية كلها **منشورة** بالإصدار **0.2.3** (npm وcrates.io وPyPI ووكيل وحدات Go باسم `v0.2.3` وMaven Central؛ جرى التحقق في 21 أكتوبر 2026). ثبّتها باستخدام الأوامر أعلاه. توزيعة Python تُثبَّت باسم `qorechain-pqc` لكنها **تُستورَد باسم `qorpqc`**. حزمة **Java** هي `io.github.qorechain:qorechain-pqc:0.2.3` (بخلفية Bouncy Castle). أضاف الإصدار **0.2.0** الدالة `hybridSignBytes` الواعية بالإصدار (أدناه)، وصحّح الإصدار **0.2.1** اسم الترقية الذي يحدد الانتقال إلى v2 على الشبكة الرئيسية، وصحّح الإصدار **0.2.2** الوثائق والتعليقات المتعلقة بالتوقيع المُحوَّط مقابل الحتمي (تقبل السلسلة كليهما؛ وفي رابط JavaScript لم يتغير في الشيفرة سوى ثابت الإصدار)؛ ويحدّث الإصدار **0.2.3** الاعتماديات التشفيرية (Bouncy Castle في Java، و`@noble/post-quantum` في JavaScript) بمخرجات مطابقة. استخدم 0.2.1 أو أحدث. ربط **C** هو مكتبة ساكنة + ترويسة تبنيها بنفسك من [`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc).
+روابط JavaScript وRust وPython وGo وJava اللغوية كلها **منشورة** بالإصدار **0.2.6** على npm وcrates.io وPyPI ووكيل وحدات Go (`v0.2.6`)، وبالإصدار **0.2.5** على Maven Central (جرى التحقق في 23 ديسمبر 2026). ثبّتها باستخدام الأوامر أعلاه. توزيعة Python تُثبَّت باسم `qorechain-pqc` لكنها **تُستورَد باسم `qorpqc`**. حزمة **Java** هي `io.github.qorechain:qorechain-pqc:0.2.5` (بخلفية Bouncy Castle). أضاف الإصدار **0.2.0** الدالة `hybridSignBytes` الواعية بالإصدار (أدناه)، وصحّح الإصدار **0.2.1** اسم الترقية الذي يحدد الانتقال إلى v2 على الشبكة الرئيسية، وصحّح الإصدار **0.2.2** الوثائق والتعليقات المتعلقة بالتوقيع المُحوَّط مقابل الحتمي (تقبل السلسلة كليهما؛ وفي رابط JavaScript لم يتغير في الشيفرة سوى ثابت الإصدار)؛ ويحدّث الإصدار **0.2.3** الاعتماديات التشفيرية (Bouncy Castle في Java، و`@noble/post-quantum` في JavaScript) بمخرجات مطابقة. وتضيف الإصدارات من **0.2.4** إلى **0.2.6** فحوصًا أكثر صرامة للمفاتيح العامة: تُرفَض المفاتيح ذات البنية غير الصالحة. استخدم 0.2.1 أو أحدث. ربط **C** هو مكتبة ساكنة + ترويسة تبنيها بنفسك من [`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc).
 :::
 
 ## التوقيع الحتمي (الافتراضي) {#deterministic-signing}
@@ -285,7 +285,7 @@ pqc.MLDSA.Verify(pk, msg, sig) // true
 هناك ثلاث طرق لإنتاج هذا التوقيع الهجين:
 
 * **سطر الأوامر** — يُرفق `qorechaind tx pqc cosign` توقيع Dilithium-5 المصاحب بالمعاملة ويبثّها (بعد `qorechaind tx pqc gen-key` وتسجيل المفتاح). وهو جزء من الملف التنفيذي الرسمي فقط. راجع [أوامر المعاملات](/cli-reference/transaction-commands).
-* **حزمة QoreChain SDK** — تقوم `buildHybridTx` / `signAndBroadcastHybrid` (مرّر `rest` كي تُحدَّد صيغة بايتات التوقيع) بالعمل المكافئ في TypeScript وPython وGo وRust وJava؛ وفي TypeScript توقّع `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 وما بعده؛ والإصدار 0.15.0 هو الحالي) كل معاملة توقيعاً هجيناً. سجّل مفتاحك أولًا (انظر أعلاه). راجع [حسابات SDK وتوقيع PQC](/sdk/concepts/accounts-pqc).
+* **حزمة QoreChain SDK** — تقوم `buildHybridTx` / `signAndBroadcastHybrid` (مرّر `rest` كي تُحدَّد صيغة بايتات التوقيع) بالعمل المكافئ في TypeScript وPython وGo وRust وJava؛ وفي TypeScript توقّع `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 وما بعده؛ والإصدار 0.16.2 هو الحالي) كل معاملة توقيعاً هجيناً. سجّل مفتاحك أولًا (انظر أعلاه). راجع [حسابات SDK وتوقيع PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` مباشرة** — استخدم `hybridSignBytes` لتأطير بايتات التوقيع و`mldsa.sign` لإنتاج توقيع Dilithium-5، عندما تبني أدوات خارج SDK بإحدى اللغات الست المدعومة.
 
 ## تحسين البصمة على السلسلة

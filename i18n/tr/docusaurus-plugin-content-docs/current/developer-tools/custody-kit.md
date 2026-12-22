@@ -9,7 +9,7 @@ sidebar_position: 32
 
 QoreChain saklama kiti, QoreChain üzerinde müşteri fonlarını tutan saklama kuruluşları ve borsalar için yazılı bir entegrasyon kılavuzu, bir test vektörü kümesi ve küçük referans koddur. Ağın her yürütme rayında ne istediğini açıklar ve bir entegrasyonun yanlış yapılması kolay olan kısımlarını okunabilir kodla gösterir: bir adresi kontrol etmek, imzalı bir işlemi yayınlanmadan önce çözmek ve doğrulamak, ve hangi gelen transferlerin hesaba kaydedileceğine karar vermek.
 
-Saklama kuruluşları, borsalar, ödeme işleyicileri ve cüzdan arka uçları ile bu entegrasyonları inceleyen mühendisler ve denetçiler içindir. Sürüm **0.1.1**, 12 Kasım 2026'da yayınlandı (0.1.0, 27 Ekim 2026'da yayınlanmıştı), Apache-2.0. Mainnet (`qorechain-vladi`) ve testnet (`qorechain-diana`) ile çalışır; birlikte gelen canlı kontroller testnet üzerinde çalışır ve yalnızca okur.
+Saklama kuruluşları, borsalar, ödeme işleyicileri ve cüzdan arka uçları ile bu entegrasyonları inceleyen mühendisler ve denetçiler içindir. Sürüm **0.1.2**, 15 Aralık 2026'da yayınlandı (0.1.0, 27 Ekim 2026'da yayınlanmıştı), Apache-2.0. Mainnet (`qorechain-vladi`) ve testnet (`qorechain-diana`) ile çalışır; birlikte gelen canlı kontroller testnet üzerinde çalışır ve yalnızca okur.
 
 **Önce bunu okuyun: kit örnek koddur, bir kütüphane değildir.** Depoyu klonlar ve dilinize ait klasörü okur, kopyalar veya projenize eklersiniz. Kitin npm, PyPI, crates.io veya Maven Central paketi yoktur, tasarım gereği. Biçimce tek istisna Go'dur: Go klasörü etiketli bir sürümü olan bir Go modülüdür, dolayısıyla `go get` onu getirebilir, ancak yine de kararlı bir API sözü olmayan örnek koddur (bkz. [Kütüphane nedir, örnek kod nedir](#library-vs-example)). İmzalama ve kriptografik doğrulama, yayınlanmış bir kütüphane olan [QoreSign](/qoresign/overview)'dan gelir.
 
@@ -32,6 +32,14 @@ Saklama kuruluşları, borsalar, ödeme işleyicileri ve cüzdan arka uçları i
 6. **Müşteriler için staking.** Staking sunan bir saklama kuruluşu staking kılavuzunu izler (delege etme, delegasyonu geri alma, yeniden delege etme, ödüller, staking kademe kilitleri) ve imzalamadan önce her staking mesajını `decodeTx` ile çözer.
 7. **Başka bir dile taşıma veya denetim.** Kendi uygulamasını yazan bir ekip, referans sonuçlar ve hata kodlarıyla eşleştiğini göstermek için onu `vectors/custody-v1.json` üzerinde çalıştırır.
 8. **Mainnet öncesi prova.** Bir entegrasyon ekibi testnet provasını (anahtar kaydı, hibrit gönderim, para yatırma taraması, staking, EVM penceresi, anahtar rotasyonu) ve entegrasyon kontrol listesini izler.
+
+## 0.1.2 neyi değiştiriyor {#whats-new-012}
+
+- `extractDeposits`, bir transferi yalnızca yanıt nihai ve düzgün biçimliyse alacak olarak kaydeder: `code` mevcut ve 0, 64 karakterlik onaltılık bir `txhash` ve 0'ın üzerinde bir `height`. Diğer transferler `creditable: false` ve `code_missing`, `invalid_txhash` veya `invalid_height` gerekçesiyle döner. Önceden, `code` içermeyen bir yanıt başarılı sayılıyordu.
+- `decodeTx`; tekrarlanmayan bir alanı tekrarlayan, boş bir coin miktarı içeren ve hem `single` hem `multi` içeren bir mode info taşıyan işlemi `MALFORMED_TX` ile reddeder. uint32 alanlarında 2^32-1 üzerindeki değerler reddedilir.
+- `verifyTx`, beklenen açık anahtar türünü ve `SIGN_MODE_DIRECT` kullanımını şart koşar.
+
+Go modül proxy'sindeki en son etiket `code/go/v0.1.1`'dir ve bu değişiklikleri içermez; Go için `v0.1.2` etiketini klonlayın.
 
 ## Nasıl çalışır {#how-it-works}
 
@@ -111,7 +119,7 @@ Kit referans koddur: bir paket kurmak yerine depoyu klonlayın veya dilinize ait
 | Rust | klonlayın, ardından `cd code/rust && cargo build` (crates.io'da değil) | `qorechain-qoresign` 0.1.0 (crates.io) | Rust 2021 edition |
 | Java | klonlayın, ardından `cd code/java && mvn test` (Maven Central'da değil) | `io.github.qorechain:qoresign:0.1.0` (Maven Central), Gson | Java 17 |
 
-QoreSign, Python dahil kitin kullandığı her dil için yayınlanmıştır. Python kodundaki `verify_tx`, PyPI'den `qorechain-qoresign` 0.1.1 gerektirir (macOS ve Linux). TypeScript, Go, Rust ve Java kodu QoreSign 0.1.0'a sabitlenmiştir; bu sürüm 0.1.1'in yanında hâlâ yayındadır.
+QoreSign, Python dahil kitin kullandığı her dil için yayınlanmıştır. Python kodundaki `verify_tx`, PyPI'den `qorechain-qoresign` 0.1.1 gerektirir (macOS ve Linux). TypeScript, Go, Rust ve Java kodu QoreSign 0.1.0'a sabitlenmiştir. Daha yeni QoreSign sürümleri vardır; kit bunları kullanmaz.
 
 ### Hızlı başlangıç {#quickstart}
 
@@ -290,19 +298,19 @@ Codespace ve kod üzerinden birlikte dallanın ve ham günlüğü saklayın.
 - Rotasyon `MsgRotatePQCKey` kullanır: iki anahtar da imzalar, işlemin kendi katmanı mevcut anahtarı kullanır ve önceki bir anahtarın yeniden kullanımı reddedilir. secp256k1 anahtarı açığa çıkarsa, fonları iki anahtarı da yeni olan bir adrese taşıyın ve açık olan her EVM penceresini kapatın.
 - EVM pencereleri: yalnızca QOR hareket ediyorsa `native_only` kullanın. `allowed_targets` hangi kontratlara ve token'lara dokunulabileceğini sınırlar, ne kadar olduğunu değil: listelenen bir token, `approve` dahil her miktarı kabul eder; bu yüzden yönlendirici (forwarder veya router) kontratları asla listelemeyin. Pencereler yalnızca klasik imzalı EVM şeridi işlemlerini sınırlar; hibrit imzalı Cosmos mesajları (VM'ler arası çağrılar, authz) bunların dışındadır. Toplu işi kapsayan en küçük `max_value` ve `blocks` değerlerini seçin ve toplu işten sonra pencereyi kapatın. `MsgSetWithdrawAddress`, `MsgRotatePQCKey`, `MsgOpenEVMWindow` ve `MsgAuthorizeEVMDelegation` işlemlerini ayrıcalıklı işlemler olarak ele alın.
 - `ethereum_tx` olayı bir başarısızlık bildiren bir EVM işlemini, native sonucu `code == 0` olsa bile asla hesaba kaydetmeyin.
-- Bu, 0.1.0 sürümünde referans koddur. Üretimde kullanmadan önce inceleyin. Güvenlik açıklarını, yanlış bir hesaba kaydetmeye veya istenmeyen bir imzaya yol açabilecek belge hataları dahil, security@qore.network adresine özel olarak bildirin.
+- Bu, 0.1.2 sürümünde referans koddur. Üretimde kullanmadan önce inceleyin. Güvenlik açıklarını, yanlış bir hesaba kaydetmeye veya istenmeyen bir imzaya yol açabilecek belge hataları dahil, security@qore.network adresine özel olarak bildirin.
 
 ## Nerede yayınlanıyor {#where-published}
 
-12 Kasım 2026'da kayıt defterlerine karşı kontrol edildi.
+23 Aralık 2026'da kayıt defterlerine karşı kontrol edildi.
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| GitHub | `qorechain/qorechain-custody-kit` (beş dilin tamamı, kılavuz sayfaları, vektörler) | sürüm `v0.1.1`, 12 Kasım 2026'da yayınlandı (`v0.1.0` 27 Ekim 2026'da) | https://github.com/qorechain/qorechain-custody-kit |
+| GitHub | `qorechain/qorechain-custody-kit` (beş dilin tamamı, kılavuz sayfaları, vektörler) | sürüm `v0.1.2`, 15 Aralık 2026'da yayınlandı (`v0.1.0` 27 Ekim 2026'da) | https://github.com/qorechain/qorechain-custody-kit |
 | Go modül proxy'si | `github.com/qorechain/qorechain-custody-kit/code/go` (örnek kod, getirilebilir) | v0.1.1 (etiket `code/go/v0.1.1`) | https://pkg.go.dev/github.com/qorechain/qorechain-custody-kit/code/go |
 | npm, PyPI, crates.io, Maven Central | yayınlanmadı: kit, kopyalanacak veya projeye eklenecek örnek koddur | uygulanamaz | uygulanamaz |
 
-GitHub sürümünde ekli dosya yoktur; sürüm, deponun etiketidir. Kitin üzerine kurulduğu bağımlılıkların hepsi yayınlanmıştır: npm üzerinde `@qorechain/qoresign` (en son 0.1.1, kit 0.1.0'a sabitler), PyPI üzerinde `qorechain-qoresign` (0.1.1), crates.io üzerinde `qorechain-qoresign` (en son 0.1.1, kit 0.1.0'a sabitler), `github.com/qorechain/qoresign/go` (v0.1.0 ve v0.1.1) ve Maven Central üzerinde `io.github.qorechain:qoresign` (0.1.0 ve 0.1.1).
+GitHub sürümünde ekli dosya yoktur; sürüm, deponun etiketidir. Kitin üzerine kurulduğu bağımlılıkların hepsi yayınlanmıştır: npm üzerinde `@qorechain/qoresign`, PyPI ve crates.io üzerinde `qorechain-qoresign`, `github.com/qorechain/qoresign/go` ve Maven Central üzerinde `io.github.qorechain:qoresign`. Kit 0.1.0'a sabitlenmiştir (Python `verify_tx`: 0.1.1); en son sürümler 0.3.2'dir (Maven Central: 0.3.1).
 
 Lisans Apache-2.0. Bakımcı: QoreChain Association.
 
@@ -314,7 +322,7 @@ Lisans Apache-2.0. Bakımcı: QoreChain Association.
 - `extractDeposits`, `MsgSend`, `MsgMultiSend` ve başarılı `MsgEthereumTx` işlemlerini otomatik olarak hesaba kaydeder. Diğer mesajlar (ödül çekimleri, sözleşme çağrıları, IBC transferleri) hesaba kaydedilmez, inceleme için döndürülür.
 - `verifyTx` tek imzalayıcılı işlemleri doğrular.
 - Kit, ana ağda kapalı, test ağında açık olan SVM rayını kapsamaz. Onun üzerine para yatırma veya çekim akışları kurmayın.
-- Kitin kendi kodu 0.1.0 sürümünde örnek koddur. İşlev adları ve imzaları sürümler arasında değişebilir ve Go modülü etiketi kararlı bir API sözü vermez.
+- Kitin kendi kodu 0.1.2 sürümünde örnek koddur. İşlev adları ve imzaları sürümler arasında değişebilir ve Go modülü etiketi kararlı bir API sözü vermez.
 - Bu sayfa yazılırken yalnızca Go örnekleri ve test paketi çalıştırıldı. Diğer dört dildeki canlı kontroller ve vektör kontrolleri yeniden çalıştırılmadı.
 - Deponun Python README dosyası, `qorechain-qoresign` 0.1.1 PyPI'de olana kadar `verify_tx` işlevinin bir içe aktarma hatası verdiğini hâlâ söylüyor olabilir. Bu sürüm yayınlanmıştır, dolayısıyla bu not güncel değildir.
 - Kitin kılavuzu 27 Ekim 2026'da okunan parametreleri (gaz rakamları, staking kademe değerleri) aktarır. Üretimde bunları zincirden okuyun.

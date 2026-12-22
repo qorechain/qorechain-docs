@@ -9,7 +9,7 @@ sidebar_position: 23
 
 Le serveur MCP QoreChain donne aux agents IA et aux outils de développement un accès en lecture à QoreChain via le [Model Context Protocol](https://modelcontextprotocol.io) : blocs, transactions, comptes, validateurs, niveaux de staking, état de la signature hybride secp256k1 plus ML-DSA-87 (FIPS 204), lectures de contrats EVM, simulation et estimations de frais, et transferts non signés que le propriétaire du compte signe dans son propre wallet. Il s'adresse aux développeurs qui connectent un client ou un agent compatible MCP à QoreChain, et aux équipes qui veulent une vue de la chaîne scriptable, en lecture seule, avec une sortie stable.
 
-Le serveur ne signe jamais, ne détient jamais de clés et ne diffuse jamais de transaction. Il s'exécute sur votre machine via stdio, ou comme serveur Streamable HTTP que vous hébergez ou que QoreChain héberge. Version **0.1.1**, publiée le 15 novembre 2026 (0.1.0 le 27 octobre 2026), Apache-2.0. Un jumeau en ligne de commande, [`qore`](/developer-tools/qore-cli), exécute les mêmes outils depuis un terminal.
+Le serveur ne signe jamais, ne détient jamais de clés et ne diffuse jamais de transaction. Il s'exécute sur votre machine via stdio, ou comme serveur Streamable HTTP que vous hébergez ou que QoreChain héberge. Version **0.1.2**, publiée le 17 décembre 2026 (0.1.0 le 27 octobre 2026), Apache-2.0. Depuis la 0.1.1, `get_transaction` signale `success: false`, avec le motif, lorsqu'une exécution par clé liée à l'intérieur d'une transaction réussie a été refusée ; la 0.1.2 refuse davantage de formes de phrases de récupération et de clés privées en entrée. Un jumeau en ligne de commande, [`qore`](/developer-tools/qore-cli), exécute les mêmes outils depuis un terminal.
 
 ## Innovations {#innovations}
 
@@ -245,11 +245,11 @@ Coût : le serveur est gratuit. Les lectures ne coûtent rien. Si vous diffusez 
 
 | Registre | Paquet | Version | Exécution | Notes |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Binaire `qorechain-mcp`. stdio et Streamable HTTP. Node.js 20 ou plus récent |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` ou `uvx qorechain-mcp` | stdio uniquement. Python 3.10 ou plus récent |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | La commande `qore`. Voir [CLI QoreChain](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Binaire `qorechain-mcp`. stdio et Streamable HTTP. Node.js 20 ou plus récent |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` ou `uvx qorechain-mcp` | stdio uniquement. Python 3.10 ou plus récent |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | La commande `qore`. Voir [CLI QoreChain](/developer-tools/qore-cli) |
 
-Source : [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, vérifié le 27 octobre 2026). Le dépôt contient le serveur, la CLI, le paquet Python, la référence des outils, des notes d'auto-hébergement, des exemples de configuration de clients et trois fichiers de compétences pour agents. Il n'a pas d'image de conteneur publiée ; utilisez `npx` ou `pip`.
+Source : [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, vérifié le 23 décembre 2026). Le dépôt contient le serveur, la CLI, le paquet Python, la référence des outils, des notes d'auto-hébergement, des exemples de configuration de clients et trois fichiers de compétences pour agents. Une image de conteneur est publiée sous `ghcr.io/qorechain/qorechain-mcp` (tag `0.1.2`) ; elle exécute `qorechain-mcp serve`.
 
 ## Limites et problèmes connus {#limits}
 
@@ -261,8 +261,7 @@ Source : [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorec
 - **Limites.** Chaque requête en amont a un délai d'attente de 10 secondes et une limite de réponse de 4 MiB, sans nouvelle tentative. Les blocs listent au plus 100 hashes de transactions, les transactions au plus 50 messages, les comptes au plus 100 soldes. Les corps de requêtes HTTP sont limités à 512 KiB. Un mémo fait au plus 256 caractères, et il est public et permanent : n'y mettez donc jamais de secret. La limite de débit d'un serveur auto-hébergé est par instance et conservée en mémoire ; derrière un répartiteur de charge, chaque instance compte pour elle-même.
 - **Non disponibles :** `get_token_holders` (pas d'indexeur sur les points d'accès publics) et `request_faucet` (utilisez le faucet du tableau de bord, qui exige une connexion). Le point d'accès hébergé exige une clé d'API, à demander depuis votre tableau de bord ; l'installation locale n'en a pas besoin.
 - **Le mainnet est explicite.** Les appels vont vers le testnet sauf s'ils nomment `"network": "mainnet"` ou si le serveur a été démarré avec `--network mainnet`.
-- **Aucune image de conteneur n'est publiée.** Exécutez le serveur avec `npx` ou `pip`.
-- **Version.** 0.1.0 est la première version ; les noms d'outils et les schémas peuvent changer dans les versions suivantes, et le fichier généré `spec/tools.json` du dépôt fait référence pour la version que vous avez installée.
+- **Version.** Ce sont des versions 0.1.x ; les noms d'outils et les schémas peuvent changer dans les versions suivantes, et le fichier généré `spec/tools.json` du dépôt fait référence pour la version que vous avez installée.
 
 ## Pages liées {#related}
 

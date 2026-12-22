@@ -58,7 +58,7 @@ Relaying is testnet only today: QORel has been run against `qorechain-diana`, an
 ```yaml
 services:
   qorel:
-    image: ghcr.io/qorechain/qorel:0.1.0
+    image: ghcr.io/qorechain/qorel:0.1.2
     command: ["--config", "/home/nonroot/.hermes/config.toml", "start"]
     network_mode: host          # reach the node on 127.0.0.1
     restart: unless-stopped
@@ -72,9 +72,9 @@ services:
 Add the keys once with the same image, for example:
 
 ```bash
-docker run --rm -v $PWD/qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 \
+docker run --rm -v $PWD/qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 \
   keys add --chain qorechain-diana --key-name relayer --mnemonic-file /home/nonroot/.hermes/relayer.mnemonic
-docker run --rm --network host -v $PWD/qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 \
+docker run --rm --network host -v $PWD/qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 \
   keys register-pqc --chain qorechain-diana
 ```
 
@@ -110,7 +110,7 @@ spec:
           secret: { secretName: qorel-relayer-mnemonic }   # key: mnemonic
       initContainers:
         - name: keys
-          image: ghcr.io/qorechain/qorel:0.1.0
+          image: ghcr.io/qorechain/qorel:0.1.2
           args: ["--config", "/config/config.toml", "keys", "add", "--chain", "qorechain-diana",
                  "--key-name", "relayer", "--mnemonic-file", "/secret/mnemonic", "--overwrite"]
           volumeMounts:
@@ -120,7 +120,7 @@ spec:
         # repeat the init container for each chain in the config
       containers:
         - name: qorel
-          image: ghcr.io/qorechain/qorel:0.1.0
+          image: ghcr.io/qorechain/qorel:0.1.2
           args: ["--config", "/config/config.toml", "start"]
           ports: [{ containerPort: 3001, name: telemetry }]
           resources: { limits: { cpu: "1", memory: 1Gi } }

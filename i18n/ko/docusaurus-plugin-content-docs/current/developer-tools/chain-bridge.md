@@ -9,7 +9,7 @@ sidebar_position: 3
 
 이 페이지는 서버 측의 작은 패키지 두 개를 다룹니다.
 
-**`@qorechain/chain-bridge`**(0.2.3)는 사람이 키보드 앞에 없이 QoreChain에서 동작하는 백엔드를 위한 Node.js 라이브러리입니다. QOR 전송, 계정의 ML-DSA-87 키 등록, 라이트 노드 등록, 컨트랙트 배포를 수행하며, 체인의 라이선스 권한 키를 가진 주체를 위해 라이선스 부여와 취소도 수행합니다. 일반 백엔드가 혼자서는 할 수 없는 두 가지, 즉 네이티브 레인 트랜잭션에 필요한 ML-DSA-87 하이브리드 서명과 QoreChain 커스텀 메시지의 정확한 protobuf 인코딩을 처리합니다. 핫 월렛 워커, 결제 및 대시보드 백엔드 같은 서비스를 위한 패키지입니다.
+**`@qorechain/chain-bridge`**(0.2.5)는 사람이 키보드 앞에 없이 QoreChain에서 동작하는 백엔드를 위한 Node.js 라이브러리입니다. QOR 전송, 계정의 ML-DSA-87 키 등록, 라이트 노드 등록, 컨트랙트 배포를 수행하며, 체인의 라이선스 권한 키를 가진 주체를 위해 라이선스 부여와 취소도 수행합니다. 일반 백엔드가 혼자서는 할 수 없는 두 가지, 즉 네이티브 레인 트랜잭션에 필요한 ML-DSA-87 하이브리드 서명과 QoreChain 커스텀 메시지의 정확한 protobuf 인코딩을 처리합니다. 핫 월렛 워커, 결제 및 대시보드 백엔드 같은 서비스를 위한 패키지입니다.
 
 **`@qorechain/handles`**(0.1.0)는 QoreX `@handle`을 주소로 해석하고, 반환하기 전에 그 답을 암호학적으로 검증합니다. 사용자가 `qor1...` 주소 대신 `@alice`를 입력할 수 있게 하는 지갑과 서비스를 위한 패키지입니다.
 
@@ -41,7 +41,7 @@ sidebar_position: 3
 npm install @qorechain/chain-bridge
 ```
 
-이 패키지는 `@qorechain/wallet-adapter`(^0.4.0), `@qorechain/pqc`(^0.2.1), cosmjs 0.32, ethers 6을 함께 가져옵니다. 테스트된 퀵스타트는 없으며, 아래 스니펫은 패키지 타입 정의와 [거래소 통합 가이드](/developer-guide/exchange-integration#chain-bridge)를 따릅니다. 2026년 10월 27일에 게시된 0.2.3 패키지에 대해 생성자, `featureIdsFor`, 메서드 목록을 확인했으며 트랜잭션은 보내지 않았습니다.
+이 패키지는 `@qorechain/wallet-adapter`(^0.6.4), `@qorechain/pqc`(^0.2.1), cosmjs 0.32, ethers 6을 함께 가져옵니다. 테스트된 퀵스타트는 없으며, 아래 스니펫은 패키지 타입 정의와 [거래소 통합 가이드](/developer-guide/exchange-integration#chain-bridge)를 따릅니다. 2026년 10월 27일에 게시된 0.2.3 패키지에 대해 생성자, `featureIdsFor`, 메서드 목록을 확인했으며 트랜잭션은 보내지 않았습니다.
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ const { txHash, code } = await bridge.sendTokens({ to: "qor1...", amountUqor: "1
 | `createVestingAccount`, `createPeriodicVestingAccount` | 베스팅 계정 생성 | 서명자 |
 | `featureIdsFor`, `normalizeChain` | 로컬 헬퍼 | 없음 |
 
-모든 호출은 `{ txHash, code, height, gasUsed }`를 반환하며, 하이브리드 호출은 `signBytesVersion`도 보고합니다. 기본 가스 가격은 가스당 0.1 uqor로 네트워크 하한입니다(300,000 가스의 `sendTokens`는 이 가격에서 30,000 uqor이고, 키 등록의 기본값 6,000,000 가스는 600,000 uqor이며 계정당 한 번만 지불합니다). EVM 레인은 소수점 18자리를 사용하므로 `deployEvm`의 `value`는 wei 단위입니다. 기본 코인 타입 118 키 대신 통합 eth-native 키(`qor1`, `0x`, SVM으로 표현되는 하나의 신원)로 서명하려면 설정에 `keyType: "eth_secp256k1"`을 지정하세요. 이 옵션은 소스와 지갑 어댑터 README에는 있지만 타입 정의에는 없습니다.
+모든 호출은 `{ txHash, code, height, gasUsed }`를 반환하며, 하이브리드 호출은 `signBytesVersion`도 보고합니다. 기본 가스 가격은 가스당 0.1 uqor로 네트워크 하한입니다(300,000 가스의 `sendTokens`는 이 가격에서 30,000 uqor입니다). 0.2.5부터 `registerPqc`는 서명된 등록을 시뮬레이션하여 시뮬레이션된 가스의 1.4배를 보내며(약 400,000, 수수료 약 0.04 QOR, 계정당 한 번 지불), 노드가 시뮬레이션할 수 없으면 400,000을 사용합니다. 시뮬레이션에서 거부되면 예외가 발생하고 아무것도 전송되지 않습니다. 직접 정하려면 `gasLimit`을 전달하세요. EVM 레인은 소수점 18자리를 사용하므로 `deployEvm`의 `value`는 wei 단위입니다. 기본 코인 타입 118 키 대신 통합 eth-native 키(`qor1`, `0x`, SVM으로 표현되는 하나의 신원)로 서명하려면 설정에 `keyType: "eth_secp256k1"`을 지정하세요. 이 옵션은 소스와 지갑 어댑터 README에는 있지만 타입 정의에는 없습니다.
 
 ### Handles {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3 (2026년 10월 20일 게시) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5 (2026년 12월 22일 게시) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0 (2026년 8월 게시) | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 두 패키지 모두 Apache-2.0이며 npm에만 게시되어 있습니다(PyPI, crates.io, Maven Central, Go 프록시에는 없음). 레지스트리 메타데이터에 소스 저장소가 나열되어 있지 않으므로 연결할 공개 소스 페이지가 없으며, 코드는 게시된 tarball에 들어 있습니다. 실시간 버전을 읽으려면 [실시간 버전 확인 방법](/developer-tools/overview#live-versions)을 참조하세요.

@@ -69,10 +69,13 @@ if qoresign.IsCode(err, qoresign.CodeSiwqExpired) {
 
 ## Geçerlilik süresi ve en yüksek yaş {#expiry}
 
-Sunucunuzun ürettiği mesaja her zaman `Expiration Time` ekleyin. Bu alanı
-taşımayan bir mesaj, `Issued At` değerinden itibaren 600 saniyeden (10 dakika)
-eski olduğunda `SIWQ_EXPIRED` ile reddedilir. Başka bir sınır kullanmak için en
-yüksek yaşı doğrulayıcıya verin. Bağlama göre seçenek adı:
+Sunucunuzun ürettiği mesaja her zaman `Expiration Time` ekleyin. QoreSign
+0.3.0'dan itibaren her mesaja ayrıca bir en yüksek yaş uygulanır: mesaj,
+`Issued At` değerinden itibaren 600 saniyeden (10 dakika) eski olduğunda,
+`Expiration Time` değeri daha geç olsa bile `SIWQ_EXPIRED` ile reddedilir. Daha
+erken bir `Expiration Time` yine geçerlidir. Mesajlarınız daha uzun süre
+geçerliyse doğrulayıcıya daha büyük bir en yüksek yaş verin. Bağlama göre
+seçenek adı:
 
 - TypeScript, Swift ve Kotlin: `maxAgeSeconds`
 - Python: `max_age_seconds`

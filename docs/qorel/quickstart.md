@@ -148,7 +148,7 @@ A transfer that is not delivered before its timeout is refunded to the sender on
 - **Network.** Testnet `qorechain-diana` and the Cosmos Hub public testnet only.
 - **You need.** QORel, a QoreChain testnet node you run (RPC, gRPC and WebSocket), reachable endpoints for the Hub testnet, one funded relayer account on each chain, and the mnemonic for each in a file.
 - **Costs.** Fees in test tokens only: on QoreChain, gas times a price with a floor of 0.1 uqor per gas, with no refund of unused gas.
-- **Container users.** Run each command above as `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>`, with the mnemonic files inside the mounted directory, and `start` as the long-running container ([Install](/qorel/install#container)).
+- **Container users.** Run each command above as `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>`, with the mnemonic files inside the mounted directory, and `start` as the long-running container ([Install](/qorel/install#container)).
 
 ## Where it is published {#where-published}
 

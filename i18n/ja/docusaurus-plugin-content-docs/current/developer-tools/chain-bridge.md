@@ -9,7 +9,7 @@ sidebar_position: 3
 
 このページでは、2 つの小さなサーバーサイドパッケージを扱います。
 
-**`@qorechain/chain-bridge`**（0.2.3）は、キーボードの前に人がいない状態で QoreChain 上で動作するバックエンド向けの Node.js ライブラリです。QOR の送信、アカウントの ML-DSA-87 鍵の登録、ライトノードの登録、コントラクトのデプロイを行い、チェーンのライセンス権限鍵の保持者向けには、ライセンスの付与と取り消しも行います。通常のバックエンド単体ではできない 2 つのこと、つまりネイティブレーンのトランザクションに必要な ML-DSA-87 ハイブリッド署名と、QoreChain のカスタムメッセージの正確なプロトコルバッファエンコーディングを処理します。ホットウォレットワーカー、決済やダッシュボードのバックエンド、同様のサービス向けです。
+**`@qorechain/chain-bridge`**（0.2.5）は、キーボードの前に人がいない状態で QoreChain 上で動作するバックエンド向けの Node.js ライブラリです。QOR の送信、アカウントの ML-DSA-87 鍵の登録、ライトノードの登録、コントラクトのデプロイを行い、チェーンのライセンス権限鍵の保持者向けには、ライセンスの付与と取り消しも行います。通常のバックエンド単体ではできない 2 つのこと、つまりネイティブレーンのトランザクションに必要な ML-DSA-87 ハイブリッド署名と、QoreChain のカスタムメッセージの正確なプロトコルバッファエンコーディングを処理します。ホットウォレットワーカー、決済やダッシュボードのバックエンド、同様のサービス向けです。
 
 **`@qorechain/handles`**（0.1.0）は、QoreX の `@handle` をアドレスに解決し、返す前にその答えを暗号的に検証します。`qor1...` アドレスの代わりに `@alice` と入力できるようにするウォレットやサービス向けです。
 
@@ -41,7 +41,7 @@ sidebar_position: 3
 npm install @qorechain/chain-bridge
 ```
 
-これは `@qorechain/wallet-adapter`（^0.4.0）、`@qorechain/pqc`（^0.2.1）、cosmjs 0.32、ethers 6 を取り込みます。テスト済みのクイックスタートはありません。以下のスニペットは、パッケージの型定義と[取引所統合ガイド](/developer-guide/exchange-integration#chain-bridge)に従っています。2026年10月27日に、コンストラクター、`featureIdsFor`、メソッド一覧を公開済みの 0.2.3 パッケージに対して確認しました。トランザクションは送信していません。
+これは `@qorechain/wallet-adapter`（^0.6.4）、`@qorechain/pqc`（^0.2.1）、cosmjs 0.32、ethers 6 を取り込みます。テスト済みのクイックスタートはありません。以下のスニペットは、パッケージの型定義と[取引所統合ガイド](/developer-guide/exchange-integration#chain-bridge)に従っています。2026年10月27日に、コンストラクター、`featureIdsFor`、メソッド一覧を公開済みの 0.2.3 パッケージに対して確認しました。トランザクションは送信していません。
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ const { txHash, code } = await bridge.sendTokens({ to: "qor1...", amountUqor: "1
 | `createVestingAccount`, `createPeriodicVestingAccount` | ベスティングアカウントの作成 | 署名者 |
 | `featureIdsFor`, `normalizeChain` | ローカルのヘルパー | なし |
 
-すべての呼び出しは `{ txHash, code, height, gasUsed }` を返し、ハイブリッド呼び出しは `signBytesVersion` も報告します。デフォルトのガス価格はガス 1 単位あたり 0.1 uqor で、これがネットワークの下限です（この価格では、ガス 300,000 の `sendTokens` のコストは 30,000 uqor、鍵登録のデフォルトであるガス 6,000,000 のコストは 600,000 uqor で、これはアカウントごとに一度だけ支払います）。EVM レーンは 18 桁の小数を使用し、`deployEvm` の `value` は wei 単位です。デフォルトのコインタイプ 118 の鍵の代わりに、統合されたイーサリアムネイティブ鍵（`qor1`、`0x`、SVM としての 1 つの ID）で署名するには、設定で `keyType: "eth_secp256k1"` を指定します。このオプションはソースとウォレットアダプターの README にありますが、型定義にはありません。
+すべての呼び出しは `{ txHash, code, height, gasUsed }` を返し、ハイブリッド呼び出しは `signBytesVersion` も報告します。デフォルトのガス価格はガス 1 単位あたり 0.1 uqor で、これがネットワークの下限です（この価格では、ガス 300,000 の `sendTokens` のコストは 30,000 uqor です）。0.2.5 以降、`registerPqc` は署名済みの登録をシミュレーションし、シミュレーションで得たガスの 1.4 倍（約 400,000、手数料は約 0.04 QOR で、アカウントごとに一度だけ支払います）を送信します。ノードがシミュレーションできない場合は 400,000 を使います。シミュレーションで拒否された場合は例外がスローされ、何も送信されません。自分で指定するには `gasLimit` を渡します。EVM レーンは 18 桁の小数を使用し、`deployEvm` の `value` は wei 単位です。デフォルトのコインタイプ 118 の鍵の代わりに、統合されたイーサリアムネイティブ鍵（`qor1`、`0x`、SVM としての 1 つの ID）で署名するには、設定で `keyType: "eth_secp256k1"` を指定します。このオプションはソースとウォレットアダプターの README にありますが、型定義にはありません。
 
 ### ハンドル {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | レジストリ | パッケージ | バージョン | リンク |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3（2026年10月20日公開） | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5（2026年12月22日公開） | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0（2026年8月公開） | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 どちらも Apache-2.0 で、npm のみで公開されています（PyPI、crates.io、Maven Central、Go プロキシでは公開されていません）。どちらもレジストリのメタデータにソースリポジトリを記載していないため、リンクできる公開ソースページはなく、コードは公開された tarball に含まれています。最新バージョンを確認するには、[最新バージョンの確認方法](/developer-tools/overview#live-versions)を参照してください。

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Wallet adapter (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` adaugă QoreChain în portofelele Cosmos care expun `signDirect` (Keplr, Leap, Cosmostation) și construiește tranzacțiile pe care le cere lanțul: o tranzacție pe lane-ul nativ trebuie să poarte o semnătură ML-DSA-87 (FIPS 204) alături de semnătura secp256k1 clasică a contului, iar un portofel obișnuit nu o poate produce pe cea ML-DSA-87. Adaptorul o produce, o plasează în corpul tranzacției și apoi cere portofelului nemodificat o semnătură obișnuită. Este destinat dezvoltatorilor de dApp-uri și de portofele, precum și constructorilor de unelte care au nevoie în JavaScript de portofele QoreChain unificate, de mesaje pentru fereastra de autorizare EVM sau de mesaje pentru chei legate (autentificatori). Versiunea curentă este 0.6.1 (9 decembrie 2026).
+`@qorechain/wallet-adapter` adaugă QoreChain în portofelele Cosmos care expun `signDirect` (Keplr, Leap, Cosmostation) și construiește tranzacțiile pe care le cere lanțul: o tranzacție pe lane-ul nativ trebuie să poarte o semnătură ML-DSA-87 (FIPS 204) alături de semnătura secp256k1 clasică a contului, iar un portofel obișnuit nu o poate produce pe cea ML-DSA-87. Adaptorul o produce, o plasează în corpul tranzacției și apoi cere portofelului nemodificat o semnătură obișnuită. Este destinat dezvoltatorilor de dApp-uri și de portofele, precum și constructorilor de unelte care au nevoie în JavaScript de portofele QoreChain unificate, de mesaje pentru fereastra de autorizare EVM sau de mesaje pentru chei legate (autentificatori). Versiunea curentă este 0.6.4 (22 decembrie 2026).
 
 Dacă aveți nevoie doar ca un dApp să trimită o tranzacție din portofelul QoreX al unui utilizator, cea mai scurtă cale este [`qorexSignAndBroadcast`](#qorex) din acest pachet sau pachetele QoreX listate în indexul [Pachete pentru dezvoltatori](/developer-tools/overview#group-qorex). Dacă scrieți un portofel și vreți o bibliotecă completă de semnare în cinci limbaje, citiți mai întâi [QoreSign](/qoresign/overview).
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 De știut:
 
-- Adaptorul semnează; dumneavoastră transmiteți. Nu construiește mesajul de înregistrare a cheii. Înregistrați o singură dată cheia ML-DSA-87 a contului cu [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), cu SDK-ul sau cu CLI-ul (vedeți [Înregistrarea cheii](/developer-guide/post-quantum-signing#pqc-key-registration)); acea primă tranzacție este cea care poate fi semnată clasic.
+- Adaptorul semnează; dumneavoastră transmiteți. De la 0.6.2, `registerPqcKeyMsg` construiește mesajul de înregistrare a cheii cu dovada sa de posesie. Înregistrați o singură dată cheia ML-DSA-87 a contului cu el, cu [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), cu SDK-ul sau cu CLI-ul (vedeți [Înregistrarea cheii](/developer-guide/post-quantum-signing#pqc-key-registration)); acea primă tranzacție este cea care poate fi semnată clasic.
 - O pagină web care deține cheia ML-DSA-87 a contului este un design de evitat. `derivePqcKeyFromWallet`, care obișnuia să o deriveze dintr-o semnătură a portofelului, a fost retrasă în 0.3.0 și aruncă mereu o eroare. Un dApp ar trebui să trimită mesajele către QoreX (mai jos) și să lase portofelul să semneze.
 - Dacă o transmisie este refuzată cu `pqc` cod 21 și ați folosit `"auto"`, apelați `adapter.refreshSignBytesVersion()` și semnați încă o dată; nu reîncercați dacă ați transmis explicit `"v1"` sau `"v2"`. Vedeți [Depanarea codului 21](/developer-guide/post-quantum-signing#code-21).
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semnați tranzacția EVM, deoarece deschiderea unei ferestre avansează secvența contului, care este și nonce-ul său EVM. Începând cu 0.6.0, `openEvmWindowMsg` primește și domeniul ferestrei: `nativeOnly`, `allowedTargets` și, pe o rețea care rulează lanțul v3.2.8 sau ulterior, `validators`, `stakingValidators` și `ibcReceivers`. Context: [Fereastra de autorizare EVM](/sdk/guides/evm#evm-window) și [Prima tranzacție](/getting-started/first-transaction#evm-window).
+Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semnați tranzacția EVM, deoarece deschiderea unei ferestre avansează secvența contului, care este și nonce-ul său EVM. Începând cu 0.6.2, `openEvmWindowMsg` are nevoie de un domeniu (`nativeOnly: true` sau un `allowedTargets` care nu este gol; `unscoped: true` construiește o fereastră fără domeniu). Câmpurile de domeniu, adăugate în 0.6.0, sunt `nativeOnly`, `allowedTargets` și, pe o rețea care rulează lanțul v3.2.8 sau ulterior, `validators`, `stakingValidators` și `ibcReceivers`. Context: [Fereastra de autorizare EVM](/sdk/guides/evm#evm-window) și [Prima tranzacție](/getting-started/first-transaction#evm-window).
 
 ### Alte puncte de intrare
 
@@ -165,9 +166,17 @@ Ordinea contează: deschideți fereastra, apoi citiți nonce-ul EVM, apoi semna�
 | Ajutoare pentru sign-bytes | `hybridSignBytes(version, chainId, body, authInfo)`, `resolveSignBytesVersion`, `signBytesVersionFor`, `SIGN_BYTES_V2_UPGRADES` |
 | Legarea și cheltuirea cu o cheie externă | `linkAuthenticatorMsgs`, `registerAuthenticatorMsg`, `registerEthAuthenticatorMsg`, `revokeAuthenticatorMsg`, funcțiile `buildPhantom*` și `buildMetaMask*` |
 
+## Ce schimbă versiunile 0.6.2 până la 0.6.4 {#whats-new-064}
+
+| Versiune | Modificare |
+|---|---|
+| 0.6.2 (11 decembrie 2026) | `registerPqcKeyMsg` construiește `MsgRegisterPQCKeyV2` cu dovada sa de posesie; `signPqcProofOfPossession` și `pqcProofOfPossessionSignBytes` pentru o cheie păstrată în altă parte |
+| 0.6.3 (15 decembrie 2026) | Autorizări lizibile pentru chei legate (`authorizationText`, `resolveAuthorizationForm`). `openEvmWindowMsg` cere un domeniu. Constructorii de execuție `buildMetaMask*` au nevoie de `rest` sau `authorizationForm`. Acolo unde rețeaua verifică doar digestul simplu, constructorii de execuție Phantom și MetaMask au nevoie de `allowBlindSigning: true`. Verificarea cererilor QoreX refuză un grant authz pentru `MsgGrant` sau `MsgExec` |
+| 0.6.4 (22 decembrie 2026) | Un comision cosmjs (`gas`) este acum citit de `signHybridEth`, `signClassicalEth` și `signHybrid`; un comision fără o limită de gas utilizabilă aruncă o eroare. Forma EIP-712 a autorizării lizibile (`readableFormat: "eip712"`, `authorizationTypedData`). Cheile publice cu o structură invalidă sunt refuzate |
+
 ## Ce schimbă 0.6.0 {#whats-new-060}
 
-0.6.0 (12 noiembrie 2026) adaugă suport pentru lanțul v3.2.8 (testnet-ul îl rulează din 12 noiembrie 2026, mainnet-ul din 18 noiembrie 2026). Regulile noi se aplică pe o rețea de îndată ce rulează v3.2.8, ceea ce fac acum ambele rețele (ambele rulează astăzi o versiune ulterioară, v3.3.0 (mainnet-ul din 22 decembrie 2026), pentru care wallet-adapter 0.6.x nu a fost scris).
+0.6.0 (12 noiembrie 2026) adaugă suport pentru lanțul v3.2.8 (testnet-ul îl rulează din 12 noiembrie 2026, mainnet-ul din 18 noiembrie 2026). Regulile noi se aplică pe o rețea de îndată ce rulează v3.2.8, ceea ce fac acum ambele rețele (ambele rulează astăzi o versiune ulterioară, v3.3.0 (mainnet-ul din 22 decembrie 2026)).
 
 **Schimbări care rup compatibilitatea.**
 
@@ -234,13 +243,13 @@ const msgs = linkAuthenticatorMsgs({
 
 | Registru | Pachet | Versiune | Link |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1 (publicat pe 9 decembrie 2026; 0.6.0 pe 12 noiembrie) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4 (publicat pe 22 decembrie 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Sursa: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (publică, tag `v0.6.1`, Apache-2.0). Nu este publicat pe PyPI, crates.io, Maven Central sau proxy-ul Go. Pagini conexe: [Pachete pentru dezvoltatori](/developer-tools/overview), [QoreSign](/qoresign/overview), [Semnare post-cuantică](/developer-guide/post-quantum-signing), [Integrare Exchange](/developer-guide/exchange-integration).
+Sursa: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (publică, tag `v0.6.4`, Apache-2.0). Nu este publicat pe PyPI, crates.io, Maven Central sau proxy-ul Go. Pagini conexe: [Pachete pentru dezvoltatori](/developer-tools/overview), [QoreSign](/qoresign/overview), [Semnare post-cuantică](/developer-guide/post-quantum-signing), [Integrare Exchange](/developer-guide/exchange-integration).
 
 ## Limite și probleme cunoscute {#limits}
 
-- **Semnează; nu transmite, nu înregistrează chei și nu deschide ferestre.** Nu există nicio funcție care să înregistreze cheia ML-DSA-87 și nimic nu deschide o fereastră EVM în locul dumneavoastră.
+- **Semnează; nu transmite și nu deschide ferestre.** Construiește mesajul de înregistrare a cheii (de la 0.6.2), dar dumneavoastră îl transmiteți, iar nimic nu deschide o fereastră EVM în locul dumneavoastră.
 - **Dovada de posesie.** Înainte de 0.6.0, o înregistrare de cheie făcută cu acest pachet nu purta una. Începând cu 0.6.0, funcțiile de legare o cer (vezi [Ce schimbă 0.6.0](#whats-new-060)); lanțul refuză o legare fără ea de îndată ce rulează v3.2.8 și verifică dovada când este prezentă pe rețelele anterioare ([Dovadă de posesie](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` este retrasă** (0.3.0) și aruncă mereu o eroare. Conturile care au înregistrat o cheie cu ea ar trebui să o rotească cu `rotateFromLegacyWalletKey`.
 - **Domeniul ferestrei.** Înainte de 0.6.0, `openEvmWindowMsg` nu avea câmpuri de domeniu; câmpurile `validators`, `stakingValidators` și `ibcReceivers` au efect doar pe o rețea care rulează lanțul v3.2.8 sau ulterior.

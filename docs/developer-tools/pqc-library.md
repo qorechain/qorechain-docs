@@ -7,7 +7,7 @@ sidebar_position: 20
 
 # Post-Quantum Library (`qorechain-pqc`)
 
-`qorechain-pqc` is the standards-only post-quantum cryptography library that QoreChain tooling is built on. It is for developers of wallets, backends, exchanges and tools who need to create or check the exact keys and signatures the chain uses, without depending on the full [QoreChain SDK](/sdk/overview). It wraps independent implementations of three NIST standards (ML-DSA, FIPS 204, for signatures; ML-KEM, FIPS 203, for key encapsulation; SHAKE-256, FIPS 202, as the hash) behind one API in TypeScript/JavaScript, Python, Rust, Go, Java and C, and adds the helpers that build the bytes a hybrid QoreChain transaction signs. Version **0.2.3**, Apache-2.0, checked against the registries on 27 October 2026.
+`qorechain-pqc` is the standards-only post-quantum cryptography library that QoreChain tooling is built on. It is for developers of wallets, backends, exchanges and tools who need to create or check the exact keys and signatures the chain uses, without depending on the full [QoreChain SDK](/sdk/overview). It wraps independent implementations of three NIST standards (ML-DSA, FIPS 204, for signatures; ML-KEM, FIPS 203, for key encapsulation; SHAKE-256, FIPS 202, as the hash) behind one API in TypeScript/JavaScript, Python, Rust, Go, Java and C, and adds the helpers that build the bytes a hybrid QoreChain transaction signs. Version **0.2.6** (Maven Central: 0.2.5), Apache-2.0, checked against the registries on 23 December 2026.
 
 It is a primitives library. It does not talk to the network, hold keys, register keys on chain or send transactions. For the chain rules around hybrid signatures and key registration read [Post-Quantum Signing](/developer-guide/post-quantum-signing) and [Post-Quantum Security](/architecture/post-quantum-security); for a ready-made signing client use the [SDK](/sdk/overview) or [QoreSign](/qoresign/overview), which both build on these primitives.
 
@@ -18,6 +18,7 @@ It is a primitives library. It does not talk to the network, hold keys, register
 * **Hedged signing as an explicit opt-in that interoperates.** Randomized (hedged) signing is available as `{hedged: true}` in JavaScript, `hedged=True` in Python, `sign_hedged` in Rust, `SignHedged` in Go (added in 0.2.3), `mldsaSignHedged` in Java and `qpqc_mldsa_sign_hedged` in C. A hedged signature made in any of the six languages verifies in all six (36 of 36 combinations checked for 0.2.3). The chain verifies any valid FIPS 204 ML-DSA-87 signature, so it accepts both kinds; the two cannot be told apart without the secret key.
 * **The chain's hybrid sign-bytes, built the way the chain builds them.** Every binding has `hybridSignBytesV1`, `hybridSignBytesV2` and a dispatcher `hybridSignBytes(version, chainId, body, authInfo)` that requires the version. The v2 form is `"qorechain-pqc-hybrid-v2"`, then the chain id with a 64-bit big-endian length, then the transaction body (without the PQC extension) and the auth info, each with a 32-bit big-endian length. All bindings are tested against the chain's known-answer file (`vectors/signbytes-kat-v3.1.98.json`). An empty chain id is refused on the checked entry points, because bytes bound to no chain verify on no network.
 * **The network's sign-bytes version decided by a pure function.** A network verifies exactly one form at a time, and the switch to v2 was applied under two plan names (`v3.2.0` on mainnet at height 2,981,742, `v3.1.98` on the testnet). `SIGN_BYTES_V2_UPGRADES` lists both names and `signBytesVersionForApplied(chainId, appliedHeights)` returns `v1` or `v2` from the applied heights you read from the node. Asking about one name only would misread a network that switched under the other.
+* **Key checks.** Since 0.2.6 every binding has an `isWeakPublicKey` helper (under its own naming), and ML-KEM-1024 encapsulation refuses keys with an invalid structure; in Go, `Verify` also refuses ML-DSA-65 and ML-DSA-87 public keys with an invalid structure. Since 0.2.5 every binding's ML-DSA verify returns false for an all-zero key.
 * **Strict input checking.** `verify` never throws: a wrong-length key or signature, or any other malformed input, returns `false`. `keygen(seed)`, `sign`, `encapsulate` and `decapsulate` throw an error that names the bad argument and its expected length.
 * **Pure JavaScript, no native code.** The npm package runs in Node and in browsers without WebAssembly or add-ons. On an Apple-silicon laptop in the repository's own measurement (0.2.3, 1.5 KB message, one core) ML-DSA-87 signs in about 8 ms in JavaScript and about 0.3 to 0.45 ms in the other five bindings.
 
@@ -33,7 +34,7 @@ All five registry packages expose the same operations: `keygen`, `keygenFromSeed
 | Python (3.9 or later) | `pip install qorechain-pqc` | `from qorpqc import mldsa` |
 | Rust | `cargo add qorechain-pqc` | `use qorechain_pqc::mldsa;` |
 | Go | `go get github.com/qorechain/qorechain-pqc/go` | `import pqc "github.com/qorechain/qorechain-pqc/go"` |
-| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | `import network.qorechain.pqc.Pqc;` |
+| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | `import network.qorechain.pqc.Pqc;` |
 | C | build `c/` from the repository (static library and header) | `qorechain_pqc.h` |
 
 ### Sign and verify, in each language {#examples}
@@ -160,7 +161,7 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 * **No network, account or key is needed to use the library.** It runs offline. A key pair it creates is only a key; to use it on QoreChain the account must register the public key once (see [Post-Quantum Signing](/developer-guide/post-quantum-signing#pqc-key-registration)), and a Cosmos-lane transaction then needs the secp256k1 signature plus the ML-DSA-87 signature (hybrid).
 * **Networks.** The sign-bytes helpers and the vectors match mainnet `qorechain-vladi` and the testnet `qorechain-diana`, mainnet on v3.3.0 since 22 December 2026 and the testnet on v3.3.0 since 8 December 2026 (checked at v3.2.6; not re-checked on any later release). See [Networks](/appendix/networks) for endpoints.
-* **Python needs the liboqs shared library.** `pip install qorechain-pqc` depends on `liboqs-python`, which builds liboqs on first import when it is missing; that needs `git`, CMake and a C compiler on the machine. Install liboqs from your system package manager, or build it ahead of time, in locked-down environments. The Python binding reads keys from the system random number generator and has no seeded key generation in 0.2.3.
+* **Python needs the liboqs shared library.** `pip install qorechain-pqc` depends on `liboqs-python`, which builds liboqs on first import when it is missing; that needs `git`, CMake and a C compiler on the machine. Install liboqs from your system package manager, or build it ahead of time, in locked-down environments. The Python binding reads keys from the system random number generator and has no seeded key generation in 0.2.6.
 * **Go needs Go 1.25 or later** (a requirement since 0.2.1, together with CIRCL 1.6.5 or later).
 * **Java** has been run with JDK 21. The ML-DSA secret key in the Java binding is the 32-byte FIPS 204 seed, not the 4,896-byte expanded key the other bindings use; any other input is refused.
 * **Bouncy Castle pin in Java.** The Java binding is built on Bouncy Castle 1.85 since 0.2.3 (earlier releases used older versions with published advisories, none in the ML-DSA or ML-KEM code the binding calls). Per the project changelog, 1.85 is the latest Bouncy Castle release that still ships the `org.bouncycastle.pqc.crypto` classes, so keep your build on 1.85, and test before letting another dependency pull in a newer release, because later releases no longer ship those classes.
@@ -170,14 +171,14 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 | Registry | Package | Version | Link |
 | --- | --- | --- | --- |
-| npm | `@qorechain/pqc` | 0.2.3 | https://www.npmjs.com/package/@qorechain/pqc |
-| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.3 | https://pypi.org/project/qorechain-pqc/ |
-| crates.io | `qorechain-pqc` | 0.2.3 | https://crates.io/crates/qorechain-pqc |
-| Go module proxy | `github.com/qorechain/qorechain-pqc/go` | v0.2.3 (tag `go/v0.2.3`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
-| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.3 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
-| C | source only, no package registry | tag `v0.2.3` | https://github.com/qorechain/qorechain-pqc |
+| npm | `@qorechain/pqc` | 0.2.6 | https://www.npmjs.com/package/@qorechain/pqc |
+| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.6 | https://pypi.org/project/qorechain-pqc/ |
+| crates.io | `qorechain-pqc` | 0.2.6 | https://crates.io/crates/qorechain-pqc |
+| Go module proxy | `github.com/qorechain/qorechain-pqc/go` | v0.2.6 (tag `go/v0.2.6`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
+| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.5 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
+| C | source only, no package registry | tag `v0.2.6` | https://github.com/qorechain/qorechain-pqc |
 
-Source: https://github.com/qorechain/qorechain-pqc (folders `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). All packages are Apache-2.0. Versions were read from each registry on 4 November 2026 (unchanged since 27 October). The conceptual guide to the same library, including key derivation and rotation, is [Post-Quantum Signing](/developer-guide/post-quantum-signing); the SDK that uses it is described in [SDK Overview](/sdk/overview).
+Source: https://github.com/qorechain/qorechain-pqc (folders `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). All packages are Apache-2.0. Versions were read from each registry on 23 December 2026. The conceptual guide to the same library, including key derivation and rotation, is [Post-Quantum Signing](/developer-guide/post-quantum-signing); the SDK that uses it is described in [SDK Overview](/sdk/overview).
 
 ## Limits and known issues {#limits}
 
@@ -187,5 +188,5 @@ Source: https://github.com/qorechain/qorechain-pqc (folders `js`, `python`, `rus
 * **The Python binding needs a C toolchain the first time** if liboqs is not already installed. The Python quickstart was run with liboqs already present.
 * **The C binding has no registry package and no tested quickstart.** Build it from the repository; it needs liboqs and OpenSSL.
 * **Key sizes are fixed by the standard.** An ML-DSA-87 signature is 4,627 bytes and a public key 2,592 bytes; there is no smaller standard-compatible form.
-* **Older releases.** Use 0.2.1 or later: 0.2.0 introduced the version-aware `hybridSignBytes` (the old two-argument form is now `hybridSignBytesV1`), and 0.2.1 added both upgrade plan names. 0.2.2 and 0.2.3 changed documentation and dependency versions, with identical output.
+* **Older releases.** Use 0.2.1 or later: 0.2.0 introduced the version-aware `hybridSignBytes` (the old two-argument form is now `hybridSignBytesV1`), and 0.2.1 added both upgrade plan names. 0.2.2 and 0.2.3 changed documentation and dependency versions, with identical output. 0.2.4 to 0.2.6 add the key checks above.
 * **Hybrid use still needs the other half.** A hybrid signature carries a secp256k1 signature as well; this library produces only the ML-DSA half. Accounts, registration and the EVM authorization window are chain rules documented in [Post-Quantum Signing](/developer-guide/post-quantum-signing) and the [EVM guide](/developer-guide/evm-development#evm-window).

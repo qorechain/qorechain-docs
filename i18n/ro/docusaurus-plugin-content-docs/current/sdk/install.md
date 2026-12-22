@@ -12,22 +12,23 @@ adaptoarele EVM și SVM (`@qorechain/evm`, `@qorechain/svm`), kit-ul React
 (`@qorechain/react`) și clienții Python, Go, Rust și Java sunt toate
 **publicate** în registrele lor, cu paritate completă cu lanțul nativ (mesaje
 tipizate, interogări, ciclul de viață al tranzacțiilor, tranzacții PQC hibride
-și abonamente WebSocket). Versiunea curentă este **0.15.0**, publicată pe 19 noiembrie 2026
-(pachetele npm pe 9 decembrie 2026); SDK-urile Go și Java sunt la **0.15.1**,
-publicate pe 24 noiembrie 2026 (verificate pe registre la 11 decembrie 2026):
+și abonamente WebSocket). Versiunea curentă este **0.16.2**, publicată pe 22 decembrie 2026;
+SDK-ul Java este la **0.16.1** (17 decembrie 2026), iar Java 0.16.2 vine după
+1 ianuarie 2027 (verificat pe registre la 23 decembrie 2026):
 
 | Registru | Pachet | Versiune |
 | --- | --- | --- |
-| npm | `@qorechain/sdk`, `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`, `create-qorechain-dapp` | 0.15.0 |
-| PyPI | `qorechain-sdk` (import `qorsdk`) | 0.15.0 |
-| crates.io | `qorechain-sdk` (import `qorechain`) | 0.15.0 |
-| Proxy de module Go | `github.com/qorechain/qorechain-sdk/packages/go` | v0.15.1 |
-| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.15.1 (JDK 17 sau mai nou) |
+| npm | `@qorechain/sdk`, `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`, `create-qorechain-dapp` | 0.16.2 |
+| PyPI | `qorechain-sdk` (import `qorsdk`) | 0.16.2 |
+| crates.io | `qorechain-sdk` (import `qorechain`) | 0.16.2 |
+| Proxy de module Go | `github.com/qorechain/qorechain-sdk/packages/go` | v0.16.2 |
+| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.16.1 (JDK 17 sau mai nou) |
 
 Nu există 0.11.0 pentru Python, Rust, Go sau Java: pachetele npm au avut un 0.11.0 pe
 29 octombrie 2026 (kitul pentru dezvoltatori de lanț, vezi mai jos), iar fiecare limbaj a trecut
-împreună de la 0.10.0 la 0.12.0. 0.13.0 a urmat pe 11 noiembrie 2026, iar 0.14.0 pe 12 noiembrie 2026, în fiecare limbaj, iar
-0.15.0 și 0.15.1 după ele (vezi [Ce schimbă 0.15.0 și 0.15.1](#whats-new-0150)).
+împreună de la 0.10.0 la 0.12.0. 0.13.0 a urmat pe 11 noiembrie 2026, iar 0.14.0 pe 12 noiembrie 2026, în fiecare limbaj,
+0.15.0 și 0.15.1 după ele (vezi [Ce schimbă 0.15.0 și 0.15.1](#whats-new-0150)),
+apoi 0.16.0, 0.16.1 și 0.16.2 (vezi [Ce schimbă versiunile 0.16.0 până la 0.16.2](#whats-new-0160)).
 
 Alege limbajul tău mai jos.
 
@@ -49,6 +50,62 @@ interoghează rețeaua și are deci nevoie de endpoint-ul REST (`rest`) pe
 Forma nu s-a schimbat în chain v3.2.3 sau v3.2.4 (v3.2.4 rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; v3.2.5 și v3.2.6 nu au schimbat nimic aici; mainnet a rulat v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie, v3.2.10 din 9 decembrie și rulează v3.3.0 din 22 decembrie 2026): `"auto"`
 se rezolvă la v2 pe ambele rețele, deoarece ambele au aplicat upgrade-ul care a comutat la ea.
 :::
+
+## Ce schimbă versiunile 0.16.0 până la 0.16.2 {#whats-new-0160}
+
+0.16.0 (15 decembrie 2026) adaugă suport client pentru lanțul v3.2.9 și v3.2.10 și
+pentru mai mulți semnatari post-cuantici într-o singură tranzacție. 0.16.1 (17 decembrie 2026)
+verifică lanțul și adresele înainte de semnare și adaugă dovada de posesie pentru
+o cheie înregistrată mai devreme. 0.16.2 (22 decembrie 2026) adaugă suport client pentru lanțul
+**v3.3.0**, pe care îl rulează ambele rețele publice. SDK-ul Java de pe Maven Central este la
+0.16.1, deci nu are încă elementele din 0.16.2; acestea sosesc cu Java 0.16.2
+după 1 ianuarie 2027.
+
+**Modificări de comportament de care trebuie să ții cont.** Numele de mai jos sunt cele din TypeScript; celelalte limbaje
+au echivalente.
+
+| De la | Ce s-a schimbat | Ce trebuie făcut |
+| --- | --- | --- |
+| 0.16.0 | Deschiderea unei ferestre EVM cere un domeniu | Transmite `nativeOnly` sau un `allowedTargets` care nu este gol; o fereastră fără domeniu cere un `unscoped: true` explicit |
+| 0.16.0 | `buildMetaMaskExecuteEvm` și `buildMetaMaskExecuteCosmos` trebuie să știe ce formă verifică rețeaua | Transmite `rest` sau `authorizationForm` |
+| 0.16.0 | Plafonul de gaz EVM folosit când rețeaua nu este întrebată este 16.777.216 | Păstrează limitele de gaz EVM în cadrul lui |
+| 0.16.0 | Conturile unificate citesc fraza într-o singură formă canonică; un index de adresă de 2^31 sau mai mare este refuzat | Dacă o cheie PQC a fost înregistrată dintr-o altă scriere a frazei, rotește-o (`rotatePqcKeyMsgFromRawSpelling`) |
+| 0.16.1 | Semnarea prin `connectTx` sau `TxClient` aruncă `ChainIdMismatchError` când nodul raportează alt lanț | Pe o rețea locală transmite `chainId` sau `checkChainId: false` |
+| 0.16.1 | Un portofel EVM trebuie să fie pe lanțul EVM al rețelei (9801 sau 9800), altfel este aruncată `EvmChainMismatchError` | Lasă portofelul să comute; `allowAnyChain: true` restabilește vechiul comportament |
+| 0.16.1 | Helperele de adrese sunt stricte: 20 de bytes și prefixul `qor` acolo unde se așteaptă un cont; bech32 cu litere mari și mici amestecate este refuzat | Validează adresele înainte de a construi un mesaj |
+| 0.16.1 | `Error` din Rust are variante noi; estimările de comision din Go și Rust acceptă doar un întreg pozitiv mărginit | Adaugă noile ramuri `match` |
+| 0.16.2 | O tranzacție poartă cel mult o semnătură post-cuantică: constructorii multi-semnatar refuză semnatari cu două sau mai multe chei diferite | Trimite o tranzacție pentru fiecare semnatar post-cuantic sau folosește un cont multisig post-cuantic |
+| 0.16.2 | Difuzarea cu așteptare trimite o singură dată, apoi caută tranzacția după hash; un `tx_inclusion_timeout` conține hash-ul | Caută hash-ul mai târziu; nu trimite din nou tranzacția |
+| 0.16.2 | O simulare refuzată aruncă eroarea de tranzacție decodată, cu tipul, codespace-ul și codul | Potrivește după tip, nu după textul erorii sau clasa de eroare cosmjs. `broadcast()` de nivel jos din Python și `broadcast` din Rust returnează în continuare un refuz CheckTx ca răspuns: transmite `raise_on_refusal=True` sau apelează `broadcast_checked` |
+| 0.16.2 | O căutare de tranzacții care potrivește peste 100.000 de tranzacții aruncă `search_too_many_matches` | Transmite un interval de înălțimi |
+| 0.16.2 | Codificatoarele `executeCrossVMCall` refuză un targetVM cu bitul 0x80 setat | Folosește `executeCrossVMCallWithCallback` |
+| 0.16.2 | Construirea unei înregistrări cu dovadă de posesie cere chain id-ul | Transmite `chainId` |
+| 0.16.2 | `directSignerFromPrivateKey` folosește implicit prefixul `qor` | Transmite prefixul dacă te bazai pe `cosmos` |
+| 0.16.2 | `Error` din Rust are o variantă nouă, `Error::Kind` | Adaugă ramura `match` |
+| 0.16.2 | Cheile publice ML-DSA-87, ML-DSA-65 și ML-KEM-1024 cu o structură invalidă sunt refuzate înainte de a fi trimis ceva | Nimic pentru cheile dintr-o generare normală de chei |
+
+**Noutăți în 0.16.2:**
+
+- Constanta de plan `CHAIN_UPGRADE_V3_3_0`.
+- `executeCrossVMCallWithCallback` (selector `0xe152b7a0`; targetVM 1 este
+  CosmWasm, 2 este SVM). Precompilarea bridge `0x0901` răspunde doar după ce
+  guvernanța o deschide; pe mainnet rămâne închisă până atunci.
+- Căutare de tranzacții pe interval de înălțimi (`searchTxsByHeightRange`,
+  `iterateTxsByHeightWindows`).
+- Helpere de difuzare o singură dată și așteptare după hash (`broadcastTxBytesAndWait`,
+  `txHashOf`, `TxInclusionTimeoutError`).
+- `EvmGasCapExceededError` și `estimateEvmGas`: plafonul este de 16.777.216 gaz.
+- Autorizări EIP-712 pentru chei legate (`authorizationTypedData`,
+  `authorizationTypedDataHash`).
+- O verificare a structurii cheii, `hasWeakKeyStructure`: cheile slabe sunt refuzate.
+- Tipuri de erori precum `pqc_single_hybrid_extension`,
+  `pqc_possession_already_proven`, `pqc_key_in_use`, `pqc_key_invalid_length`
+  și `evm_gas_cap_exceeded`.
+
+0.16.0 și 0.16.1 au adăugat și constructorii hibrizi multi-semnatar
+(`buildMultiSignerHybridTx`), constructorii pentru fereastra SVM și bridge-ul QCB, codificatoarele
+de apeluri EVM spre SVM din v3.2.10, autorizările lizibile pentru chei legate și
+`ensurePqcPossessionProven`.
 
 ## Ce schimbă 0.15.0 și 0.15.1 {#whats-new-0150}
 
@@ -209,7 +266,7 @@ constructori pentru nimic introdus după v3.2.4; adăugirile v3.2.5 au venit cu
 4.164.600, propunerea de guvernanță 16; v3.2.6 din 4 noiembrie la înălțimea 4.020.000; v3.2.5 înainte de ea, din 29 octombrie la înălțimea
 3.906.833), a rulat v3.2.8 din 18 noiembrie 2026 (înălțimea 4.273.000, propunerea 17), v3.2.9 din 26 noiembrie 2026 (înălțimea 4.420.000, propunerea 18), a rulat v3.2.10 din 9 decembrie 2026 (înălțimea 4.653.500, propunerea 21) și rulează v3.3.0 din 22 decembrie 2026 (înălțimea 4.881.500, propunerea 22); 0.10.0 a fost construit pentru v3.2.4, iar formatul de semnare nu s-a
 schimbat până la v3.2.7. Testnet-ul a aplicat v3.2.5 și v3.2.6 pe 26 și 27 octombrie 2026, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie și v3.3.0 pe 8 decembrie (nicio versiune SDK nu are constructori pentru mesajele v3.2.7, care sunt pe mainnet din 12 noiembrie 2026). Ce a adus 0.10.0
-(totul este încă în 0.15.0):
+(totul este încă în versiunea curentă):
 
 | Zonă | În 0.10.0 |
 | --- | --- |
@@ -223,7 +280,7 @@ schimbat până la v3.2.7. Testnet-ul a aplicat v3.2.5 și v3.2.6 pe 26 și 27 o
 | Refuzuri în timpul simulării comisionului | Un refuz al lanțului care sosește doar ca text (de exemplu „no bonus to claim") este acum numit pe baza descrierilor de eroare înregistrate ale lanțului, în fiecare limbaj: `decodeTxError` (TypeScript), `SimulationRefusedError` (Python), `tx.DecodeRefusalText` (Go), `tx::decode_refusal_text` (Rust), `TxError.decode` (Java) |
 
 `@qorechain/react` și `create-qorechain-dapp` au trecut împreună cu ea la 0.10.0; ambele
-sunt acum la 0.15.0.
+sunt acum la 0.16.2.
 
 ## Ce a adăugat 0.9.0 {#whats-new-090}
 
@@ -300,7 +357,7 @@ viem este o **dependență peer** — instaleaz-o alături:
 npm i @qorechain/evm viem
 ```
 
-Publicat pe npm la `0.15.0`. Exportă lanțurile viem `qorechain` (chain id 9801) și `qorechainTestnet` (9800) și helperele [ferestrei de autorizare EVM](/sdk/guides/evm#evm-window).
+Publicat pe npm la `0.16.2`. Exportă lanțurile viem `qorechain` (chain id 9801) și `qorechainTestnet` (9800) și helperele [ferestrei de autorizare EVM](/sdk/guides/evm#evm-window).
 
 ### Adaptor SVM
 
@@ -312,7 +369,7 @@ Publicat pe npm la `0.15.0`. Exportă lanțurile viem `qorechain` (chain id 9801
 npm i @qorechain/svm @solana/web3.js
 ```
 
-Publicat pe npm la `0.15.0`.
+Publicat pe npm la `0.16.2`.
 
 ### Kit React
 
@@ -324,18 +381,18 @@ provider, hook-uri și componentele `ConnectButton` / `PqcStatusBadge`.
 npm i @qorechain/react
 ```
 
-Publicat pe npm la `0.15.0`; depinde de `@qorechain/sdk` `^0.15.0`. Vezi [ghidul kit-ului React](/sdk/guides/react).
+Publicat pe npm la `0.16.2`; depinde de `@qorechain/sdk` `^0.16.2`. Vezi [ghidul kit-ului React](/sdk/guides/react).
 
 ### Generatorul de proiecte
 
-`create-qorechain-dapp` (npm, `0.15.0`) generează un dApp gata de rulat:
+`create-qorechain-dapp` (npm, `0.16.2`) generează un dApp gata de rulat:
 
 ```bash
 npm create qorechain-dapp@latest my-dapp
 ```
 
 Fișierele `package.json` generate depind de versiunea de SDK cu care este livrat
-generatorul (`@qorechain/sdk` `^0.15.0`; șabloanele EVM folosesc `@qorechain/evm` `^0.15.0`). Versiunea 0.13.1 a schimbat doar șabloanele, iar versiunile ulterioare conțin acele corecții; vezi [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli#template-fixes-0131). Are și șabloanele `foundry`, `hardhat`, `viem-wagmi` și `cosmwasm` pentru lucrul cu contracte.
+generatorul (`@qorechain/sdk` `^0.16.2`; șabloanele EVM folosesc `@qorechain/evm` `^0.16.2`). Versiunea 0.13.1 a schimbat doar șabloanele, iar versiunile ulterioare conțin acele corecții; vezi [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli#template-fixes-0131). Are și șabloanele `foundry`, `hardhat`, `viem-wagmi` și `cosmwasm` pentru lucrul cu contracte.
 Versiunea 0.8.0 a generatorului scria intervale `^0.3.0`, care pe o versiune 0.x
 rămân în interiorul lui 0.3 și nu pot semna pentru rețelele live; dacă ai generat
 cu 0.8.0, rulează `npm i @qorechain/sdk@latest`. Vezi [referința CLI](/sdk/reference/cli).
@@ -348,7 +405,7 @@ pip install qorechain-sdk
 
 Necesită Python 3.10+. Pachetul livrează indicii de tip și un marker `py.typed`.
 
-> Distribuția se instalează ca `qorechain-sdk` (publicat pe PyPI la `0.15.0`)
+> Distribuția se instalează ca `qorechain-sdk` (publicat pe PyPI la `0.16.2`)
 > dar **se importă ca `qorsdk`**:
 >
 > ```python
@@ -370,8 +427,8 @@ import (
 )
 ```
 
-Publicat ca modul Go autonom (etichetat `packages/go/v0.15.1`). Fixează versiunea
-în mod explicit: `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`.
+Publicat ca modul Go autonom (etichetat `packages/go/v0.16.2`). Fixează versiunea
+în mod explicit: `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`.
 
 ## Rust
 
@@ -390,7 +447,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 Necesită Rust 1.74+. Clienții de citire sunt asincroni (Tokio). Crate-ul se
 importă ca `qorechain` (`use qorechain;`).
 
-> Publicat pe crates.io ca `qorechain-sdk` (0.15.0); `cargo add qorechain-sdk`
+> Publicat pe crates.io ca `qorechain-sdk` (0.16.2); `cargo add qorechain-sdk`
 > instalează cea mai recentă versiune.
 
 ## Java
@@ -401,17 +458,17 @@ Maven (`pom.xml`):
 <dependency>
   <groupId>io.github.qorechain</groupId>
   <artifactId>qorechain-sdk</artifactId>
-  <version>0.15.1</version>
+  <version>0.16.1</version>
 </dependency>
 ```
 
 Sau Gradle:
 
 ```groovy
-implementation 'io.github.qorechain:qorechain-sdk:0.15.1'
+implementation 'io.github.qorechain:qorechain-sdk:0.16.1'
 ```
 
-> Publicat pe Maven Central ca `io.github.qorechain:qorechain-sdk` (0.15.1 este versiunea curentă). Necesită JDK 17 sau mai nou. Central nu are o
+> Publicat pe Maven Central ca `io.github.qorechain:qorechain-sdk` (0.16.1 este versiunea curentă; 0.16.2 vine după 1 ianuarie 2027). Necesită JDK 17 sau mai nou. Central nu are o
 > versiune 0.8.0 sau 0.8.1, așa că pe rețelele live folosește 0.8.2 sau mai nou. 0.9.1 a
 > fost o versiune doar pentru Java care a mutat Bouncy Castle de la 1.80 la 1.85, fără modificări de API.
 
@@ -419,16 +476,16 @@ implementation 'io.github.qorechain:qorechain-sdk:0.15.1'
 
 | Pachet | Scop | Versiune |
 | --- | --- | --- |
-| `@qorechain/wallet-adapter` | Utilitare pentru partea de portofel: generarea portofelului (`generateQoreWallet`), semnare hibridă `eth_secp256k1` (`signHybridEth`, `QoreChainSigner`), înregistrarea rețelei în MetaMask (`addQoreEvmToWallet`), constructori de mesaje pentru authenticator și fereastra EVM (ferestre cu domeniu restrâns din 0.6.0), digestul v2 pentru abstract account. Nu atașează o dovadă de posesie. Dependențe peer: `@cosmjs/proto-signing` și `@cosmjs/stargate` `^0.32` (SDK-ul folosește cosmjs 0.39, deci instalarea ambelor în același proiect face ca npm să raporteze un conflict de peer, `ERESOLVE`; păstrează-le în proiecte separate sau transmite `--legacy-peer-deps`) | 0.6.1 |
-| `@qorechain/chain-bridge` | Worker pe partea de server pentru backend-uri: derivă cheia PQC, semnează hibrid și difuzează (`sendTokens`, `registerPqc` și altele). Transmite `cosmosRest`: cu el, o înregistrare poartă dovada de posesie după ce rețeaua a aplicat v3.2.3 (ambele rețele o cer pentru fiecare înregistrare nouă de la v3.3.0), iar un refuz de aspect PQC este verificat față de lanț înainte de orice reînregistrare (o cheie înregistrată diferită ridică `pqc_key_mismatch` în loc să plătești pentru o a doua înregistrare) | 0.2.3 |
-| `@qorechain/pqc` | Primitive ML-DSA / ML-KEM / SHAKE-256 strict conforme standardelor și `hybridSignBytes` (vezi [Semnare post-cuantică](/developer-guide/post-quantum-signing)); disponibil și pe PyPI, crates.io, Maven Central și proxy-ul Go (Go `v0.2.3`) la aceeași versiune | 0.2.3 |
+| `@qorechain/wallet-adapter` | Utilitare pentru partea de portofel: generarea portofelului (`generateQoreWallet`), semnare hibridă `eth_secp256k1` (`signHybridEth`, `QoreChainSigner`), înregistrarea rețelei în MetaMask (`addQoreEvmToWallet`), constructori de mesaje pentru authenticator și fereastra EVM (un domeniu al ferestrei EVM este obligatoriu de la 0.6.2), digestul v2 pentru abstract account. De la 0.6.2, `registerPqcKeyMsg` construiește înregistrarea cheii cu dovada sa de posesie. Dependențe peer: `@cosmjs/proto-signing` și `@cosmjs/stargate` `^0.32` (SDK-ul folosește cosmjs 0.39, deci instalarea ambelor în același proiect face ca npm să raporteze un conflict de peer, `ERESOLVE`; păstrează-le în proiecte separate sau transmite `--legacy-peer-deps`) | 0.6.4 |
+| `@qorechain/chain-bridge` | Worker pe partea de server pentru backend-uri: derivă cheia PQC, semnează hibrid și difuzează (`sendTokens`, `registerPqc` și altele). Transmite `cosmosRest`: cu el, o înregistrare poartă dovada de posesie după ce rețeaua a aplicat v3.2.3 (ambele rețele o cer pentru fiecare înregistrare nouă de la v3.3.0), iar un refuz de aspect PQC este verificat față de lanț înainte de orice reînregistrare (o cheie înregistrată diferită ridică `pqc_key_mismatch` în loc să plătești pentru o a doua înregistrare) | 0.2.5 |
+| `@qorechain/pqc` | Primitive ML-DSA / ML-KEM / SHAKE-256 strict conforme standardelor și `hybridSignBytes` (vezi [Semnare post-cuantică](/developer-guide/post-quantum-signing)); disponibil și pe PyPI, crates.io, Maven Central și proxy-ul Go (Go `v0.2.6`); Maven Central este la 0.2.5 | 0.2.6 |
 | `@qorechain/handles` | Rezolvare verificată de `@handle` (`HandleClient`): tu furnizezi cheia publică a registrului și un depozit de fixări (pin store), iar fixezi după ce utilizatorul a văzut adresa; pachetul nu fixează niciodată singur. Vezi [Chain bridge și handle-uri](/developer-tools/chain-bridge#handles) | 0.1.0 |
-| `@qorechain/connect` | **Depreciat pe npm și nemaiîntreținut; nu-l folosi pentru lucruri noi. Folosește în schimb [`@qorechain/wallet-adapter`](/developer-tools/wallet-adapter) (înlocuitorii pentru conectarea la QoreX sunt în [prezentarea generală a uneltelor pentru dezvoltatori](/developer-tools/overview#group-connect)).** Un singur conector pentru portofelele EVM, Cosmos și SVM, construit peste wallet adapter (intervalul său peer este `@qorechain/wallet-adapter` `^0.2.1`, care nu include 0.6.1). Nu deschide o [fereastră de autorizare EVM](/sdk/guides/evm#evm-window), deci o trimitere EVM prin el este refuzată până când contul are o cheie înregistrată și o fereastră deschisă | 0.2.1 |
-| `@qorechain/rdk` | Client Rollup Development Kit (vezi [Rollup-uri](/rollups/why)). Începând cu 0.7.0 depinde de `@qorechain/sdk` `^0.10.0` și `@qorechain/evm` `^0.8.0` (verificat pe npm, 4 noiembrie 2026). Un caret pe o versiune 0.x rămâne în interiorul acelui minor, deci o aplicație pe SDK 0.15.0 primește pentru kit o a doua copie imbricată a SDK 0.10.x; țineți cele două separate (nu transmiteți un client de la o copie la cealaltă) până când o versiune a kit-ului trece la un SDK actual. Semnează hibrid doar când transmiți un `pqcKeypair`; citirile funcționează fără el. Publicat și ca `qorechain-rdk` pe PyPI, crates.io și Maven Central și ca modul Go (fixează `@v0.10.0`); de la 0.8.0 acei patru clienți semnează și ei hibrid (versiunile anterioare semnau doar clasic; Java necesită Java 21; Java pe Maven Central rămâne la 0.9.1 până la începutul lui ianuarie). Vezi [RDK 0.8.0: modificări și limite](/rollups/deploying-a-rollup#rdk-050-limits) și [RDK 0.10.0 și v3.3.0](/rollups/rdk-v330) | 0.10.0 |
+| `@qorechain/connect` | **Depreciat pe npm și nemaiîntreținut; nu-l folosi pentru lucruri noi. Folosește în schimb [`@qorechain/wallet-adapter`](/developer-tools/wallet-adapter) (înlocuitorii pentru conectarea la QoreX sunt în [prezentarea generală a uneltelor pentru dezvoltatori](/developer-tools/overview#group-connect)).** Un singur conector pentru portofelele EVM, Cosmos și SVM, construit peste wallet adapter (intervalul său peer este `@qorechain/wallet-adapter` `^0.2.1`, care nu include 0.6.x). Nu deschide o [fereastră de autorizare EVM](/sdk/guides/evm#evm-window), deci o trimitere EVM prin el este refuzată până când contul are o cheie înregistrată și o fereastră deschisă | 0.2.1 |
+| `@qorechain/rdk` | Client Rollup Development Kit (vezi [Rollup-uri](/rollups/why)). Începând cu 0.7.0 depinde de `@qorechain/sdk` `^0.10.0` și `@qorechain/evm` `^0.8.0` (verificat pe npm, 4 noiembrie 2026). Un caret pe o versiune 0.x rămâne în interiorul acelui minor, deci o aplicație pe SDK 0.16.2 primește pentru kit o a doua copie imbricată a SDK 0.10.x; țineți cele două separate (nu transmiteți un client de la o copie la cealaltă) până când o versiune a kit-ului trece la un SDK actual. Semnează hibrid doar când transmiți un `pqcKeypair`; citirile funcționează fără el. Publicat și ca `qorechain-rdk` pe PyPI, crates.io și Maven Central și ca modul Go (fixează `@v0.10.0`); de la 0.8.0 acei patru clienți semnează și ei hibrid (versiunile anterioare semnau doar clasic; Java necesită Java 21; Java pe Maven Central rămâne la 0.9.1 până la începutul lui ianuarie). Vezi [RDK 0.8.0: modificări și limite](/rollups/deploying-a-rollup#rdk-050-limits) și [RDK 0.10.0 și v3.3.0](/rollups/rdk-v330) | 0.10.0 |
 | `@qorechain/rdk-cli` | CLI-ul de operator `qorollup` pentru RDK. De la 0.7.1 comenzile sale de tranzacție (`create`, `pause`, `resume`, `stop`, `withdraw`) semnează hibrid (0.7.0 și versiunile anterioare semnau doar clasic și erau refuzate de rețele); instalat de pe npm, rulează, iar `--version` afișează versiunea instalată (0.6.1 și versiunile anterioare nu afișau nimic) | 0.10.0 |
-| `@qorechain/qoreseal` | QoreSeal: criptează un payload către cheile ML-KEM-1024 pe care conturile le publică în registrul KEM (SDK 0.12.0 și ulterior înregistrează și citesc cheile; QoreSeal face criptarea). Disponibil și pe PyPI (`qorechain-qoreseal`; wheel-uri pentru macOS și Linux, wheel pentru Windows în versiunea următoare), crates.io, Maven Central (`io.github.qorechain:qoreseal` și `qoreseal-android`; consumatorii Kotlin au nevoie de Kotlin 2.3 sau mai nou), proxy-ul de module Go (`github.com/qorechain/qoreseal/go`, Go `v0.1.0`) și ca pachet Swift. Vezi [QoreSeal](/developer-tools/qoreseal) | 0.1.0 |
+| `@qorechain/qoreseal` | QoreSeal: criptează un payload către cheile ML-KEM-1024 pe care conturile le publică în registrul KEM (SDK 0.12.0 și ulterior înregistrează și citesc cheile; QoreSeal face criptarea). Disponibil și pe PyPI (`qorechain-qoreseal`; wheel-uri pentru macOS, Linux și Windows), crates.io, Maven Central (0.2.1; `io.github.qorechain:qoreseal` și `qoreseal-android`; consumatorii Kotlin au nevoie de Kotlin 2.3 sau mai nou), proxy-ul de module Go (`github.com/qorechain/qoreseal/go`, Go `v0.2.2`) și ca pachet Swift. Vezi [QoreSeal](/developer-tools/qoreseal) | 0.2.2 |
 | `@qorechain/asset-kit` | Asset Kit: unelte pentru tokenuri de active din lumea reală cu permisiuni pe EVM Engine, cu clienți în TypeScript, Python, Java și Go și contracte Solidity (`forge install qorechain/qorechain-asset-kit@v0.1.0`). Apache-2.0, cu excepția scripturilor și testelor ERC-3643 (GPL-3.0-or-later). Modulele native pe care le descrie sunt o propunere, nu sunt construite. Disponibil și ca `qorechain-asset-kit` pe PyPI și `io.github.qorechain:asset-kit` pe Maven Central. Vezi [Asset Kit](/developer-tools/asset-kit) | 0.1.0 |
-| `@qorechain/qoresign` | QoreSign: semnare pentru portofel și backend, și `inspectTransaction` pentru a verifica stratul post-cuantic al unei tranzacții comise. Disponibil și pe PyPI, crates.io și Maven Central. Vezi [QoreSign](/qoresign/overview) | 0.2.0 |
+| `@qorechain/qoresign` | QoreSign: semnare pentru portofel și backend, și `inspectTransaction` pentru a verifica stratul post-cuantic al unei tranzacții comise. Disponibil și pe PyPI, crates.io și Maven Central (0.3.1 acolo). Vezi [QoreSign](/qoresign/overview) | 0.3.2 |
 | `create-qorechain-rollup` | Generator de proiecte starter pentru rollup; șabloanele sale depind de `@qorechain/rdk` `^0.10.0` și semnează hibrid când își pot rezolva cheia post-cuantică din `QORE_MNEMONIC` sau `QORE_PQC_SEED_HEX` | 0.10.0 |
 
 ## Următorul pas

@@ -79,7 +79,7 @@ Las páginas de esta sección:
 
 | Página | Qué cubre |
 |---|---|
-| [Novedades](/qorel/whats-new) | Lo que 0.1.0 añade sobre Hermes |
+| [Novedades](/qorel/whats-new) | Lo que cada versión añade sobre Hermes |
 | [Instalación](/qorel/install) | Tarballs, `.deb`, `.rpm`, Homebrew, contenedor, desde el código fuente, y cómo verificar cada uno |
 | [Inicio rápido](/qorel/quickstart) | De la instalación a una primera transferencia en la testnet |
 | [Configuración](/qorel/configuration) | La entrada de cadena de QoreChain, las claves, el gas y las comprobaciones de seguridad |

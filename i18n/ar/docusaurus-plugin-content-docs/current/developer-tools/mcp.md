@@ -9,7 +9,7 @@ sidebar_position: 23
 
 يمنح خادم MCP لـ QoreChain وكلاء الذكاء الاصطناعي وأدوات المطورين وصول قراءة إلى QoreChain عبر [Model Context Protocol](https://modelcontextprotocol.io): الكتل والمعاملات والحسابات والمدققين وطبقات التخزين (staking tiers) وحالة التوقيع الهجين secp256k1 مع ML-DSA-87 (FIPS 204) وقراءات عقود EVM والمحاكاة وتقديرات الرسوم والتحويلات غير الموقّعة التي يوقّعها مالك الحساب في محفظته. وهو موجّه للمطورين الذين يربطون عميلًا أو وكيلًا يدعم MCP بـ QoreChain، وللفرق التي تريد عرضًا للسلسلة قابلًا للبرمجة وللقراءة فقط بمخرجات ثابتة.
 
-لا يوقّع الخادم أبدًا، ولا يحتفظ بمفاتيح، ولا يبثّ معاملة. يعمل على جهازك عبر stdio، أو كخادم Streamable HTTP تستضيفه أنت أو تستضيفه QoreChain. الإصدار **0.1.1**، نُشر في 15 نوفمبر 2026 (وكان 0.1.0 في 27 أكتوبر 2026)، بترخيص Apache-2.0. وتعمل أداة سطر الأوامر المقابلة [`qore`](/developer-tools/qore-cli) بالأدوات نفسها من الطرفية.
+لا يوقّع الخادم أبدًا، ولا يحتفظ بمفاتيح، ولا يبثّ معاملة. يعمل على جهازك عبر stdio، أو كخادم Streamable HTTP تستضيفه أنت أو تستضيفه QoreChain. الإصدار **0.1.2**، نُشر في 17 ديسمبر 2026 (وكان 0.1.0 في 27 أكتوبر 2026)، بترخيص Apache-2.0. ومنذ 0.1.1 تُبلغ `get_transaction` بـ `success: false` مع السبب عند رفض تنفيذ بمفتاح مرتبط داخل معاملة ناجحة؛ ويرفض 0.1.2 صيغًا أكثر من عبارات الاسترداد والمفاتيح الخاصة في المدخلات. وتعمل أداة سطر الأوامر المقابلة [`qore`](/developer-tools/qore-cli) بالأدوات نفسها من الطرفية.
 
 ## الابتكارات {#innovations}
 
@@ -245,11 +245,11 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 
 | السجل | الحزمة | الإصدار | التشغيل | ملاحظات |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | الملف التنفيذي `qorechain-mcp`. stdio وStreamable HTTP. Node.js 20 أو أحدث |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` أو `uvx qorechain-mcp` | stdio فقط. Python 3.10 أو أحدث |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | الأمر `qore`. انظر [QoreChain CLI](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | الملف التنفيذي `qorechain-mcp`. stdio وStreamable HTTP. Node.js 20 أو أحدث |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` أو `uvx qorechain-mcp` | stdio فقط. Python 3.10 أو أحدث |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | الأمر `qore`. انظر [QoreChain CLI](/developer-tools/qore-cli) |
 
-المصدر: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (عام، Apache-2.0، فُحص في 27 أكتوبر 2026). يحوي المستودع الخادم وأداة سطر الأوامر وحزمة Python ومرجع الأدوات وملاحظات الاستضافة الذاتية وأمثلة لإعدادات العملاء وثلاثة ملفات مهارات للوكلاء. وليست له صورة حاويات منشورة؛ استخدم `npx` أو `pip`.
+المصدر: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (عام، Apache-2.0، فُحص في 23 ديسمبر 2026). يحوي المستودع الخادم وأداة سطر الأوامر وحزمة Python ومرجع الأدوات وملاحظات الاستضافة الذاتية وأمثلة لإعدادات العملاء وثلاثة ملفات مهارات للوكلاء. وتُنشر صورة حاويات باسم `ghcr.io/qorechain/qorechain-mcp` (الوسم `0.1.2`)؛ وهي تشغّل `qorechain-mcp serve`.
 
 ## الحدود والمشكلات المعروفة {#limits}
 
@@ -261,8 +261,7 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 - **الحدود.** لكل طلب منبع مهلة 10 ثوانٍ وحد استجابة 4 MiB دون إعادة محاولة. تسرد الكتل 100 تجزئة معاملة كحد أقصى، وتعرض المعاملات 50 رسالة كحد أقصى، والحسابات 100 رصيد كحد أقصى. أجسام طلبات HTTP محدودة بـ 512 KiB. والمذكرة 256 حرفًا كحد أقصى، وهي عامة ودائمة، فلا تضع فيها سرًا أبدًا. وحد المعدل في الخادم المستضاف ذاتيًا خاص بكل نسخة ومحفوظ في الذاكرة؛ وخلف موازن أحمال تعدّ كل نسخة على حدة.
 - **غير متاح:** `get_token_holders` (لا مفهرس على النقاط العامة) و`request_faucet` (استخدم صنبور لوحة التحكم، الذي يحتاج إلى تسجيل دخول). تحتاج النقطة المستضافة إلى مفتاح API يُطلب من لوحة التحكم؛ أما الإعداد المحلي فلا.
 - **الشبكة الرئيسية صريحة.** تذهب الاستدعاءات إلى الشبكة التجريبية ما لم تسمِّ `"network": "mainnet"` أو بدأ الخادم بالخيار `--network mainnet`.
-- **لا تُنشر صورة حاويات.** شغّل الخادم بـ `npx` أو `pip`.
-- **الإصدار.** 0.1.0 هو الإصدار الأول؛ قد تتغير أسماء الأدوات والمخططات في إصدارات لاحقة، والملف المولَّد `spec/tools.json` في المستودع هو المرجع للإصدار الذي ثبّتّه.
+- **الإصدار.** هذه إصدارات من سلسلة 0.1.x؛ قد تتغير أسماء الأدوات والمخططات في إصدارات لاحقة، والملف المولَّد `spec/tools.json` في المستودع هو المرجع للإصدار الذي ثبّتّه.
 
 ## صفحات ذات صلة {#related}
 

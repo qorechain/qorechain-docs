@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # البدء السريع
 
-يشرح هذا الدليل كيفية اشتقاق مفاتيح حساب، وتوقيع معاملة على المسار الأصلي بالمفتاحين والتحقق منها دون اتصال بالشبكة، ثم إرسالها اختياريًا إلى الشبكة التجريبية `qorechain-diana`. يتطلب Node.js 20 أو أحدث. ويغطي QoreSign 0.2.0. تعرض الأقسام التي تلي الخطوة 4 المكتبة نفسها في Python وGo، وكيفية قراءة معاملة مُثبَّتة.
+يشرح هذا الدليل كيفية اشتقاق مفاتيح حساب، وتوقيع معاملة على المسار الأصلي بالمفتاحين والتحقق منها دون اتصال بالشبكة، ثم إرسالها اختياريًا إلى الشبكة التجريبية `qorechain-diana`. يتطلب Node.js 20 أو أحدث. الإصدار الحالي هو QoreSign 0.3.2 (Kotlin على Maven Central: 0.3.1)؛ راجع [ما الذي تغيّر من 0.3.0 إلى 0.3.2](/qoresign/overview#new-in-0-3). تعرض الأقسام التي تلي الخطوة 4 المكتبة نفسها في Python وGo، وكيفية قراءة معاملة مُثبَّتة.
 
 ## 1. التثبيت {#install}
 
@@ -123,7 +123,7 @@ console.log(sim.gasUsed, sim.suggestedGasLimit, sim.balanceDeltas);
 
 ### Python {#python}
 
-يتطلب Python 3.9 أو أحدث؛ عجلات (wheels) لـ macOS وLinux (لا توجد عجلة لـ Windows بعد). رقّوا حزمة Python من 0.1.x كاملةً: فعجلات 0.2.0 تحمل مكتبتها الأصلية الخاصة.
+يتطلب Python 3.9 أو أحدث؛ عجلات (wheels) لـ macOS وLinux وWindows (x86_64). رقّوا حزمة Python من إصدار أقدم كاملةً: فالعجلات تحمل مكتبتها الأصلية الخاصة.
 
 ```bash
 pip install qorechain-qoresign
@@ -150,7 +150,7 @@ print(account.bech32, "verified")
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

@@ -91,14 +91,14 @@ EVM 런타임은 QOR를 **18** 자리 소수(EVM 관례)로 표현하며, 이는
 
 ## 어떤 패키지가 배포되어 있으며, 어디에 있나요?
 
-모두 배포되어 있습니다(2026년 12월 11일 확인). TypeScript 코어(`@qorechain/sdk`, 0.15.0),
-React 키트(`@qorechain/react`, 0.15.0), `create-qorechain-dapp` 스캐폴더(0.15.0),
-그리고 EVM/SVM 어댑터(`@qorechain/evm`, `@qorechain/svm`, 0.15.0)는 npm에 있습니다.
-Python 클라이언트는 PyPI에 있으며(`pip install qorechain-sdk`로 0.15.0 설치, `qorsdk`로
+모두 배포되어 있습니다(2026년 12월 23일 확인). TypeScript 코어(`@qorechain/sdk`, 0.16.2),
+React 키트(`@qorechain/react`, 0.16.2), `create-qorechain-dapp` 스캐폴더(0.16.2),
+그리고 EVM/SVM 어댑터(`@qorechain/evm`, `@qorechain/svm`, 0.16.2)는 npm에 있습니다.
+Python 클라이언트는 PyPI에 있으며(`pip install qorechain-sdk`로 0.16.2 설치, `qorsdk`로
 import), Go 클라이언트는 모듈 프록시에 있습니다
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`). Rust 클라이언트는
-crates.io에 있으며(`cargo add qorechain-sdk`, 0.15.0), Java 클라이언트는 Maven Central에
-있으며(`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 이상), 언어별 전체 설치 명령은
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`). Rust 클라이언트는
+crates.io에 있으며(`cargo add qorechain-sdk`, 0.16.2), Java 클라이언트는 Maven Central에
+있으며(`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 이상. 0.16.2는 2027년 1월 1일 이후에 나옵니다), 언어별 전체 설치 명령은
 [설치](/sdk/install) 문서를 참고하세요.
 
 ## 니모닉이 거부됩니다
@@ -123,7 +123,7 @@ v3.2.0). 하이브리드 트랜잭션이 PQC 검증을 통과하려면 서명자
 같은 서명과 tx 해시를 가집니다. 하이브리드 tx가 `pqc` 코드 21
 (`hybrid_verify_failed`)로 실패한다면 원인은 sign-bytes 버전, 체인 ID, 오래된 PQC
 라이브러리 또는 등록되지 않았거나 다른 키이며, 헤지 서명은 원인이 아닙니다.
-두 네트워크 모두 v2 sign-bytes 형식을 검증하므로 SDK **0.8.1 이상**(현재는 0.15.0이며, Go와 Java는 0.15.1)을
+두 네트워크 모두 v2 sign-bytes 형식을 검증하므로 SDK **0.8.1 이상**(현재는 0.16.2이며, Java는 0.16.1)을
 사용하고 `rest`(또는 `signBytesVersion`)를 전달하세요. 둘 중 하나가 없으면 빌더는
 `qorechain-vladi` / `qorechain-diana`에서 오류를 발생시킵니다. 자세한 내용은
 [코드 21 문제 해결](/developer-guide/post-quantum-signing#code-21) 및
@@ -147,6 +147,10 @@ SDK를 업그레이드하세요. **0.6.0 이하** 버전은
 거부됩니다.
 
 ## SDK는 어떤 체인 버전과 함께 동작하나요?
+
+SDK **0.16.2**는 두 공개 네트워크가 실행하는 체인 **v3.3.0**용 클라이언트
+릴리스입니다(Java SDK는 2027년 1월 1일 이후까지 0.16.1).
+[0.16.0부터 0.16.2까지의 변경 사항](/sdk/install#whats-new-0160)을 참고하세요. 이전 릴리스:
 
 SDK **0.12.0**은 체인 **v3.2.5**(메인넷은 2026년 10월 29일 높이 3,906,833에서,
 테스트넷은 10월 26일부터)를 위한 클라이언트 릴리스입니다. 메인넷은 v3.3.0을(12월 22일부터. v3.2.10은 12월 9일부터, v3.2.9는 11월 26일부터, v3.2.8은 11월 18일부터)

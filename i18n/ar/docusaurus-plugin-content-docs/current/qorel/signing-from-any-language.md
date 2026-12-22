@@ -77,7 +77,7 @@ seed = SHAKE256("qorechain:pqc:v1|" + address + "|" + mnemonic)[:32]
 qorel-signer = "0.1.0"
 ```
 
-أو شغّل `cargo add qorel-signer`. وللبناء من المصدر استخدم اعتمادية git: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+أو شغّل `cargo add qorel-signer`. وللبناء من المصدر استخدم اعتمادية git: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 يوجد استدعاء كامل، يبني الموقِّع الهجين لسلسلة ويسأله عن خيارات الامتداد، في `crates/qorel-signer/README.md` في المستودع. تعمل الحزمة على بايتات protobuf الخام، وترفض الأجسام التي سترفضها السلسلة (خيار امتداد حرج موجود أصلًا، أو `unordered`، أو حقول مجهولة)، ولا ترجع أبدًا إلى sign bytes الإصدار v1 على شبكات QoreChain قبل معرفة الإصدار، وتتحقق من كل توقيع تنشئه، وتصفّر الأسرار وتحجبها في مخرجات `Debug`. وتعيد اختباراتها بناء معاملات قبلها معالج ante في السلسلة، بايتًا ببايت. راجع أيضًا [qorel-signer في النظرة العامة](/qorel/overview#qorel-signer).
 

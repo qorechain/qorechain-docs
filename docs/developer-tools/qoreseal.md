@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal is an open-source library that encrypts data to QoreChain accounts with ML-KEM-1024 (FIPS 203). An account publishes its ML-KEM-1024 public key on chain; anyone can then encrypt a payload that this account, and any other recipient the sender adds, can read. It is for dApp developers who need confidential payloads (memos, invoices, documents, bids), for auditors who need view access, and for operators of private groups and sidechains. It composes standard primitives and implements none of its own. Version **0.1.0**, Apache-2.0, maintained by the QoreChain Association.
+QoreSeal is an open-source library that encrypts data to QoreChain accounts with ML-KEM-1024 (FIPS 203). An account publishes its ML-KEM-1024 public key on chain; anyone can then encrypt a payload that this account, and any other recipient the sender adds, can read. It is for dApp developers who need confidential payloads (memos, invoices, documents, bids), for auditors who need view access, and for operators of private groups and sidechains. It composes standard primitives and implements none of its own. Version **0.2.2** (Maven Central: 0.2.1), Apache-2.0, maintained by the QoreChain Association.
 
 Where it stands on 4 November 2026: the encryption itself works offline anywhere, with no network and no account. Encrypting to an address read from the chain needs the KEM key registry, which is **live on testnet** (`qorechain-diana`) and **live on mainnet** (`qorechain-vladi`, which applied v3.2.5 on 29 October 2026 and v3.2.6 on 4 November): its read route answers on both. No account has published a key on mainnet yet that this page could find. The package is published for TypeScript, Rust, Go, Python, Swift, Kotlin/JVM and Android. The construction is a draft pending an external review before 1.0.
 
 QoreSeal protects the content of a payload, nothing else. Addresses, transaction timing, transfer amounts, envelope sizes and the number of recipients stay public on chain. It is not a way to make transactions private.
+
+## What 0.2.0 to 0.2.2 change {#whats-new-02}
+
+- **Envelope version 2 (0.2.0).** New envelopes are written in version 2, whose header commits to the data key, so every recipient of one envelope reads the same plaintext; each envelope is 32 bytes larger. Current packages open versions 1 and 2. 0.1.x packages cannot open version 2, so upgrade the recipients' side first.
+- **Stricter keys (0.2.0).** X25519 public keys of order 1, 2, 4 or 8 are refused. Group membership changes and rotations are atomic.
+- **0.2.1** updates the post-quantum library and moves to QoreSign 0.3.x; Rust code that reaches QoreSign through `qoreseal::qoresign` gets its API changes.
+- **0.2.2 (TypeScript).** `buildRegisterKemKeyMessage` and `buildRemoveKemKeyMessage` return a message object that the SDK `TxClient` encodes. Code that builds the transaction body itself wraps it in `encodeKemRegistryMessage`.
+- **0.2.2 (keys).** ML-KEM-1024 encapsulation keys, and ML-DSA-87 keys in recipient cards, with an invalid structure are refused.
 
 ## Innovations {#innovations}
 
@@ -44,7 +52,7 @@ Primitives (QoreSeal implements none of them): ML-KEM-1024 (FIPS 203; encapsulat
 2. For each recipient, an ML-KEM-1024 encapsulation to the recipient's key; in hybrid mode also an ephemeral X25519 agreement with the recipient's X25519 key, and the two secrets are combined with SHA3-256. A key-encryption key is derived with HKDF-SHA-256 (salt, info `"qorechain-kem-v1|" + chainId + "|" + purpose`) and wraps the data key with AES-256-GCM.
 3. The payload is encrypted once with the data key, authenticating the whole header and the optional associated data.
 
-**Envelope layout:** magic `QSEL`, version 1, mode, algorithm bytes, flags, salt, recipient count, one entry per recipient (hint, ML-KEM ciphertext, X25519 ephemeral key in hybrid mode, wrapped data key), nonce, ciphertext. Size: `56 + 1,664 x recipients + plaintext` bytes in hybrid mode and `56 + 1,632 x recipients + plaintext` in `mlkem` mode. From the specification: 1 recipient and 1 KB of plaintext is 2,744 bytes (hybrid); 10 recipients and 1 KB is 17,720 bytes.
+**Envelope layout:** magic `QSEL`, version (2 since 0.2.0), mode, algorithm bytes, flags, salt, recipient count, key commitment (version 2), one entry per recipient (hint, ML-KEM ciphertext, X25519 ephemeral key in hybrid mode, wrapped data key), nonce, ciphertext. Size of a version 2 envelope: `88 + 1,664 x recipients + plaintext` bytes in hybrid mode and `88 + 1,632 x recipients + plaintext` in `mlkem` mode. Version 1 envelopes are 32 bytes smaller.
 
 Chain id and purpose are not written into the envelope: the recipient must pass the same values. A wrong chain id, purpose or associated data, or any change to the bytes, gives `DECRYPTION_FAILED`.
 
@@ -64,7 +72,7 @@ Chain id and purpose are not written into the envelope: the recipient must pass 
 
 **Private groups.** An epoch key payload (`QSEK`, epoch number, 32-byte key) is sealed in an ordinary envelope to the current members. A batch blob (`QSBT`, epoch, batch index, context such as the rollup id, nonce, AES-256-GCM ciphertext) is `83 + context length + data length` bytes. Commitments: `ciphertextCommitment = SHA3-256(blob)` and `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`, salted so outsiders cannot guess low-entropy contents.
 
-The specification is `spec/qoreseal-v1.md` in the repository (status: draft, review in progress); the shared vectors are `vectors/qoreseal-v1.json`.
+The specification is `spec/qoreseal-v1.md` in the repository (status: draft, review in progress); the shared vectors are `vectors/qoreseal-v1.json` and, for version 2, `vectors/qoreseal-v2.json`.
 
 ## How to use {#how-to-use}
 
@@ -74,13 +82,13 @@ The specification is `spec/qoreseal-v1.md` in the repository (status: draft, rev
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 or later; ES module and CommonJS; subpaths `/network` and `/testing` |
 | Rust | `cargo add qorechain-qoreseal` (library name `qoreseal`) | stable Rust |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 or later; wheels for macOS 11+ (arm64, x86_64) and Linux manylinux2014 (x86_64, aarch64); no Windows wheel yet |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, product `QoreSeal` | iOS 16, macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17; Kotlin 2.3 or later compiler (compilation fails with Kotlin 2.1) |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24; R8 keep rules included; Kotlin 2.3 or later compiler |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 or later; wheels for macOS 11+ (arm64, x86_64) and Linux manylinux2014 (x86_64, aarch64) and Windows (x86_64) |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, product `QoreSeal` | iOS 16, macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17; Kotlin 2.3 or later compiler (compilation fails with Kotlin 2.1) |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24; R8 keep rules included; Kotlin 2.3 or later compiler |
 
-The TypeScript package includes the network helpers (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Its dependencies are `@qorechain/pqc` 0.2.3, `@qorechain/qoresign` 0.1.0 and the noble and scure libraries.
+The TypeScript package includes the network helpers (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Its dependencies are `@qorechain/pqc` 0.2.6, `@qorechain/qoresign` 0.3.2 and the noble and scure libraries.
 
 ### Seal and open offline (TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-It printed `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` and then `other purpose: DECRYPTION_FAILED`. The length is 56 + 2 x 1,664 + 19 = 3,403 bytes.
+It printed `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` and then `other purpose: DECRYPTION_FAILED`. With that 0.1.0 (version 1) envelope the length is 56 + 2 x 1,664 + 19 = 3,403 bytes; current versions write 32 bytes more.
 
 ### Quickstart 2: seal and open offline (Go) {#quickstart-go}
 
@@ -221,7 +229,7 @@ See [Data availability](/rollups/data-availability) for how rollup batches are p
 You need a `qorechain-diana` account you control with a little testnet QOR and a registered ML-DSA-87 key (the QoreSign example `register-and-send` registers one). Use a testnet mnemonic, never a mainnet one, and never the public test phrase with funds. This flow is described from the repository guide and was not run for this page.
 
 1. Derive the keys from the account mnemonic: `deriveSealKeys({ mnemonic })` (index 0). The mnemonic is also their backup.
-2. Publish the ML-KEM-1024 key: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, put it in a transaction body, sign it with QoreSign `signHybrid`, simulate with `simulateTx` and send with `submitWithSignBytesFallback`. On a refusal, `describeKemRegistryError(res.codespace, res.code)` explains it.
+2. Publish the ML-KEM-1024 key: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, put it in a transaction body (since 0.2.2, wrapped in `encodeKemRegistryMessage`), sign it with QoreSign `signHybrid`, simulate with `simulateTx` and send with `submitWithSignBytesFallback`. On a refusal, `describeKemRegistryError(res.codespace, res.code)` explains it.
 3. Check it: `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`. It answers `{"found":false,"key":null}` for an account that has not published a key.
 4. Sign a recipient card: `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })`, and publish it where senders can fetch it.
 5. Sender side: `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`. Without a card, pass `mode: "mlkem"`.
@@ -277,21 +285,21 @@ On 4 November 2026 the registry query answered `{"found":false,"key":null}` for 
 
 ## Where it is published {#where-published}
 
-Checked against each registry on 4 November 2026. All seven entries serve 0.1.0.
+Checked against each registry on 23 December 2026.
 
 | Registry | Package | Version | Link |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Go module proxy | `github.com/qorechain/qoreseal/go` | v0.1.0 (tag `go/v0.1.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0 (wheels for macOS arm64 and x86_64, Linux x86_64 and aarch64, plus source) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `QoreSeal` from `github.com/qorechain/qoreseal` | 0.1.0 (binary `QoreSealFFI.xcframework.zip` on the GitHub release) | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Go module proxy | `github.com/qorechain/qoreseal/go` | v0.2.2 (tag `go/v0.2.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2 (wheels for macOS arm64 and x86_64, Linux x86_64 and aarch64, Windows x86_64, plus source) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `QoreSeal` from `github.com/qorechain/qoreseal` | 0.2.2 (binary framework on the GitHub release) | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 Projects that use either Maven artifact need the Kotlin 2.3 or later compiler. The Kotlin/JVM artifact bundles native libraries for macOS (arm64, x86_64), Linux (x86_64, arm64) and Windows (x86_64); the Android artifact covers arm64-v8a, armeabi-v7a and x86_64.
 
-Source: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (release v0.1.0). Licence Apache-2.0.
+Source: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (releases v0.1.0 to v0.2.2). Licence Apache-2.0.
 
 ## Limits and known issues {#limits}
 
@@ -307,7 +315,7 @@ Source: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (
 - **Chain id and purpose are not in the envelope;** the recipient must know them.
 - **Mainnet registry:** the read route is live since v3.2.5; no key had been published on mainnet when this was checked on 4 November 2026, and the EVM JSON-RPC `qor_` namespace is not exposed on `evm.qore.host` (use the REST route).
 - **Pre-1.0, construction pending external review.** Minor versions may change the API. Read the specification before relying on it.
-- **No Python wheel for Windows yet** (macOS and Linux only; other platforms build from the source distribution, which needs Rust).
+- **Python wheels** cover macOS, Linux and Windows (x86_64); other platforms build from the source distribution, which needs Rust.
 
 ## Security notes {#security}
 

@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal は、ML-KEM-1024（FIPS 203）でデータを QoreChain アカウント宛てに暗号化するオープンソースのライブラリです。アカウントは ML-KEM-1024 公開鍵をチェーン上に公開します。すると誰でも、そのアカウントと、送信者が追加した他の受信者が読めるペイロードを暗号化できます。機密性の高いペイロード（メモ、請求書、ドキュメント、入札）を必要とする dApp 開発者、閲覧アクセスを必要とする監査人、プライベートグループやサイドチェーンの運営者向けです。標準のプリミティブを組み合わせるもので、独自のプリミティブは一切実装していません。バージョン **0.1.0**、Apache-2.0、QoreChain Association がメンテナンスしています。
+QoreSeal は、ML-KEM-1024（FIPS 203）でデータを QoreChain アカウント宛てに暗号化するオープンソースのライブラリです。アカウントは ML-KEM-1024 公開鍵をチェーン上に公開します。すると誰でも、そのアカウントと、送信者が追加した他の受信者が読めるペイロードを暗号化できます。機密性の高いペイロード（メモ、請求書、ドキュメント、入札）を必要とする dApp 開発者、閲覧アクセスを必要とする監査人、プライベートグループやサイドチェーンの運営者向けです。標準のプリミティブを組み合わせるもので、独自のプリミティブは一切実装していません。バージョン **0.2.2**（Maven Central は 0.2.1）、Apache-2.0、QoreChain Association がメンテナンスしています。
 
 2026年11月4日時点の状況: 暗号化そのものは、ネットワークもアカウントも不要で、どこでもオフラインで動作します。チェーンから読み取ったアドレス宛てに暗号化するには KEM 鍵レジストリが必要で、これはテストネット(`qorechain-diana`)で**稼働中**であり、メインネット(`qorechain-vladi`。2026年10月29日に v3.2.5、11月4日に v3.2.6 を適用)でも**稼働中**です。読み取りルートは両方で応答します。このページで確認できた限り、メインネットではまだ鍵を公開したアカウントはありません。パッケージは TypeScript、Rust、Go、Python、Swift、Kotlin/JVM、Android 向けに公開されています。この構成は、1.0 に先立つ外部レビューを待つドラフトです。
 
 QoreSeal が保護するのはペイロードの内容だけで、それ以外は保護しません。アドレス、トランザクションのタイミング、送金額、エンベロープのサイズ、受信者の数はチェーン上で公開されたままです。トランザクションを秘匿する手段ではありません。
+
+## 0.2.0 から 0.2.2 の変更点 {#whats-new-02}
+
+- **エンベロープのバージョン 2（0.2.0）。** 新しいエンベロープはバージョン 2 で書き込まれます。そのヘッダーはデータ鍵にコミットするため、1 つのエンベロープのすべての受信者が同じ平文を読みます。各エンベロープは 32 バイト大きくなります。現行のパッケージはバージョン 1 と 2 を開けます。0.1.x のパッケージはバージョン 2 を開けないため、先に受信者側をアップグレードしてください。
+- **より厳格な鍵（0.2.0）。** 位数 1、2、4、8 の X25519 公開鍵は拒否されます。グループのメンバー変更とローテーションはアトミックです。
+- **0.2.1** はポスト量子ライブラリを更新し、QoreSign 0.3.x に移行します。`qoreseal::qoresign` を通じて QoreSign を使う Rust コードは、その API 変更の影響を受けます。
+- **0.2.2（TypeScript）。** `buildRegisterKemKeyMessage` と `buildRemoveKemKeyMessage` は、SDK の `TxClient` がエンコードするメッセージオブジェクトを返します。トランザクションボディを自分で組み立てるコードは、それを `encodeKemRegistryMessage` でラップします。
+- **0.2.2（鍵）。** 構造が無効な ML-KEM-1024 カプセル化鍵と、受信者カード内の構造が無効な ML-DSA-87 鍵は拒否されます。
 
 ## 革新点 {#innovations}
 
@@ -44,7 +52,7 @@ QoreSeal が保護するのはペイロードの内容だけで、それ以外�
 2. 受信者ごとに、受信者の鍵に対する ML-KEM-1024 のカプセル化を行います。ハイブリッドモードでは、受信者の X25519 鍵との一時的な X25519 鍵合意も行い、2 つのシークレットを SHA3-256 で結合します。HKDF-SHA-256（ソルト、info は `"qorechain-kem-v1|" + chainId + "|" + purpose`）で鍵暗号化鍵が導出され、AES-256-GCM でデータ鍵をラップします。
 3. ペイロードはデータ鍵で一度だけ暗号化され、ヘッダー全体とオプションの関連データが認証されます。
 
-**エンベロープのレイアウト:** マジック `QSEL`、バージョン 1、モード、アルゴリズムバイト、フラグ、ソルト、受信者数、受信者ごとに 1 エントリ（ヒント、ML-KEM 暗号文、ハイブリッドモードでは X25519 の一時鍵、ラップされたデータ鍵）、ノンス、暗号文。サイズ: ハイブリッドモードでは `56 + 1,664 x recipients + plaintext` バイト、`mlkem` モードでは `56 + 1,632 x recipients + plaintext` バイトです。仕様より: 受信者 1 人で平文 1 KB の場合は 2,744 バイト（ハイブリッド）、受信者 10 人で 1 KB の場合は 17,720 バイトです。
+**エンベロープのレイアウト:** マジック `QSEL`、バージョン（0.2.0 以降は 2）、モード、アルゴリズムバイト、フラグ、ソルト、受信者数、鍵コミットメント（バージョン 2）、受信者ごとに 1 エントリ（ヒント、ML-KEM 暗号文、ハイブリッドモードでは X25519 の一時鍵、ラップされたデータ鍵）、ノンス、暗号文。バージョン 2 のエンベロープのサイズ: ハイブリッドモードでは `88 + 1,664 x recipients + plaintext` バイト、`mlkem` モードでは `88 + 1,632 x recipients + plaintext` バイトです。バージョン 1 のエンベロープは 32 バイト小さくなります。
 
 チェーン ID と目的はエンベロープには書き込まれません。受信者は同じ値を渡す必要があります。チェーン ID、目的、関連データが誤っている場合、またはバイト列に何らかの変更があった場合は、`DECRYPTION_FAILED` になります。
 
@@ -64,7 +72,7 @@ QoreSeal が保護するのはペイロードの内容だけで、それ以外�
 
 **プライベートグループ。** エポック鍵ペイロード（`QSEK`、エポック番号、32 バイトの鍵）は、通常のエンベロープで現在のメンバー宛てに封印されます。バッチ blob（`QSBT`、エポック、バッチインデックス、ロールアップ ID などのコンテキスト、ノンス、AES-256-GCM 暗号文）は `83 + context length + data length` バイトです。コミットメント: `ciphertextCommitment = SHA3-256(blob)` と `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`。部外者がエントロピーの低い内容を推測できないよう、ソルトが付けられています。
 
-仕様はリポジトリの `spec/qoreseal-v1.md` です（ステータス: ドラフト、レビュー進行中）。共有ベクターは `vectors/qoreseal-v1.json` です。
+仕様はリポジトリの `spec/qoreseal-v1.md` です（ステータス: ドラフト、レビュー進行中）。共有ベクターは `vectors/qoreseal-v1.json` と、バージョン 2 用の `vectors/qoreseal-v2.json` です。
 
 ## 使い方 {#how-to-use}
 
@@ -74,13 +82,13 @@ QoreSeal が保護するのはペイロードの内容だけで、それ以外�
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 以降。ES モジュールと CommonJS。サブパス `/network` と `/testing` |
 | Rust | `cargo add qorechain-qoreseal`（ライブラリ名は `qoreseal`） | stable Rust |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal`（import は `qoreseal`） | Python 3.9 以降。macOS 11 以降（arm64、x86_64）と Linux manylinux2014（x86_64、aarch64）向けのホイール。Windows 用ホイールはまだありません |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`、プロダクト `QoreSeal` | iOS 16、macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17。Kotlin 2.3 以降のコンパイラ（Kotlin 2.1 ではコンパイルに失敗します） |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24。R8 の keep ルールを同梱。Kotlin 2.3 以降のコンパイラ |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal`（import は `qoreseal`） | Python 3.9 以降。macOS 11 以降（arm64、x86_64）と Linux manylinux2014（x86_64、aarch64）、Windows（x86_64）向けのホイール |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`、プロダクト `QoreSeal` | iOS 16、macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17。Kotlin 2.3 以降のコンパイラ（Kotlin 2.1 ではコンパイルに失敗します） |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24。R8 の keep ルールを同梱。Kotlin 2.3 以降のコンパイラ |
 
-TypeScript パッケージにはネットワークヘルパー(`@qorechain/qoreseal/network`: `fetchKemKey`、`fetchMlkemPublicKey`、`resolveRecipient`、`sealToAddresses`)が含まれます。依存関係は `@qorechain/pqc` 0.2.3、`@qorechain/qoresign` 0.1.0、および noble と scure のライブラリです。
+TypeScript パッケージにはネットワークヘルパー(`@qorechain/qoreseal/network`: `fetchKemKey`、`fetchMlkemPublicKey`、`resolveRecipient`、`sealToAddresses`)が含まれます。依存関係は `@qorechain/pqc` 0.2.6、`@qorechain/qoresign` 0.3.2、および noble と scure のライブラリです。
 
 ### オフラインでの封印と開封(TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-出力は `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'`、続いて `other purpose: DECRYPTION_FAILED` でした。長さは 56 + 2 x 1,664 + 19 = 3,403 バイトです。
+出力は `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'`、続いて `other purpose: DECRYPTION_FAILED` でした。この 0.1.0（バージョン 1）のエンベロープでは、長さは 56 + 2 x 1,664 + 19 = 3,403 バイトです。現行バージョンは 32 バイト多く書き込みます。
 
 ### クイックスタート 2: オフラインでの封印と開封（Go） {#quickstart-go}
 
@@ -221,7 +229,7 @@ const msg = submitBatchMsg({ sequencer, rollupId: "my-rollup", batchIndex, state
 必要なのは、ご自身が管理する `qorechain-diana` のアカウントで、少量のテストネット QOR と、登録済みの ML-DSA-87 鍵（QoreSign のサンプル `register-and-send` が 1 つ登録します）を持っているものです。テストネット用のニーモニックを使用し、メインネットのものや、資金のある公開テスト用フレーズは決して使わないでください。このフローはリポジトリのガイドに基づく説明で、このページのためには実行していません。
 
 1. アカウントのニーモニックから鍵を導出します: `deriveSealKeys({ mnemonic })`（インデックス 0）。ニーモニックはそのままバックアップにもなります。
-2. ML-KEM-1024 鍵を公開します: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })` を作り、トランザクションボディに入れ、QoreSign の `signHybrid` で署名し、`simulateTx` でシミュレーションして、`submitWithSignBytesFallback` で送信します。拒否された場合は、`describeKemRegistryError(res.codespace, res.code)` が説明します。
+2. ML-KEM-1024 鍵を公開します: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })` を作り、トランザクションボディに入れ（0.2.2 以降は `encodeKemRegistryMessage` でラップします）、QoreSign の `signHybrid` で署名し、`simulateTx` でシミュレーションして、`submitWithSignBytesFallback` で送信します。拒否された場合は、`describeKemRegistryError(res.codespace, res.code)` が説明します。
 3. 確認します: `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`。鍵を公開していないアカウントには `{"found":false,"key":null}` が返ります。
 4. 受信者カードに署名します: `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })`。それを、送信者が取得できる場所に公開します。
 5. 送信者側: `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`。カードがない場合は `mode: "mlkem"` を渡します。
@@ -277,21 +285,21 @@ Python のエラーは安定した `code` を持つ `QoreSealError.Failure` を�
 
 ## 公開場所 {#where-published}
 
-2026年11月4日に、各レジストリで確認しました。7つのエントリすべてが 0.1.0 を提供しています。
+2026年12月23日に、各レジストリで確認しました。
 
 | レジストリ | パッケージ | バージョン | リンク |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Go モジュールプロキシ | `github.com/qorechain/qoreseal/go` | v0.1.0（タグ `go/v0.1.0`） | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0（macOS arm64 と x86_64、Linux x86_64 と aarch64 向けのホイール、およびソース） | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `github.com/qorechain/qoreseal` の `QoreSeal` | 0.1.0（GitHub リリースのバイナリ `QoreSealFFI.xcframework.zip`） | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Go モジュールプロキシ | `github.com/qorechain/qoreseal/go` | v0.2.2（タグ `go/v0.2.2`） | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2（macOS arm64 と x86_64、Linux x86_64 と aarch64、Windows x86_64 向けのホイール、およびソース） | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `github.com/qorechain/qoreseal` の `QoreSeal` | 0.2.2（GitHub リリースのバイナリフレームワーク） | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 どちらの Maven アーティファクトを使うプロジェクトも、Kotlin 2.3 以降のコンパイラが必要です。Kotlin/JVM アーティファクトは、macOS（arm64、x86_64）、Linux（x86_64、arm64）、Windows（x86_64）向けのネイティブライブラリを同梱しています。Android アーティファクトは arm64-v8a、armeabi-v7a、x86_64 をカバーします。
 
-ソース: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal)（リリース v0.1.0）。ライセンスは Apache-2.0 です。
+ソース: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal)（リリース v0.1.0 から v0.2.2）。ライセンスは Apache-2.0 です。
 
 ## 制限と既知の問題 {#limits}
 
@@ -307,7 +315,7 @@ Python のエラーは安定した `code` を持つ `QoreSealError.Failure` を�
 - **チェーン ID と目的はエンベロープに含まれません。** 受信者がそれらを知っている必要があります。
 - **メインネットのレジストリ:** 読み取りルートは v3.2.5 以降稼働中です。2026年11月4日に確認した時点でメインネットに公開された鍵はなく、EVM JSON-RPC の `qor_` 名前空間は `evm.qore.host` では公開されていません（REST ルートを使用してください）。
 - **1.0 より前で、構成は外部レビュー待ちです。** マイナーバージョンで API が変わることがあります。依存する前に仕様を読んでください。
-- **Windows 用の Python ホイールはまだありません**(macOS と Linux のみ。それ以外のプラットフォームはソース配布物からビルドされ、Rust が必要です)。
+- **Python ホイール**は macOS、Linux、Windows（x86_64）をカバーします。それ以外のプラットフォームはソース配布物からビルドされ、Rust が必要です。
 
 ## セキュリティに関する注意 {#security}
 

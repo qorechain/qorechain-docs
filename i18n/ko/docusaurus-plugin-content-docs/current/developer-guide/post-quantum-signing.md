@@ -50,10 +50,10 @@ sidebar_position: 8
 | Python | `qorechain-pqc` (PyPI) | `pip install qorechain-pqc` (import `qorpqc`) | [liboqs-python](https://github.com/open-quantum-safe/liboqs-python) |
 | Go | `github.com/qorechain/qorechain-pqc/go` | `go get github.com/qorechain/qorechain-pqc/go` | [Cloudflare CIRCL](https://github.com/cloudflare/circl) |
 | C | `c/` (정적 라이브러리 + 헤더) | [리포지토리](https://github.com/qorechain/qorechain-pqc)에서 빌드 | [liboqs](https://github.com/open-quantum-safe/liboqs) + OpenSSL |
-| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.3` | [Bouncy Castle](https://www.bouncycastle.org/) |
+| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.5` | [Bouncy Castle](https://www.bouncycastle.org/) |
 
 :::info 가용성
-JavaScript, Rust, Python, Go, Java 바인딩은 모두 버전 **0.2.3**으로 **게시**되어 있습니다(npm, crates.io, PyPI, `v0.2.3`으로 Go 모듈 프록시, Maven Central. 2026년 10월 21일 확인) — 위의 명령어로 설치하세요. Python 배포판은 `qorechain-pqc`로 설치되지만 **`qorpqc`로 임포트**합니다. **Java** 패키지는 `io.github.qorechain:qorechain-pqc:0.2.3`(Bouncy Castle 백엔드)입니다. 버전 **0.2.0**에서 버전 인식형 `hybridSignBytes`(아래 참조)가 추가되었고, **0.2.1**에서는 메인넷에서 v2로의 전환을 나타내는 업그레이드 이름이 수정되었으며, **0.2.2**에서는 헤지드 서명과 결정론적 서명에 관한 문서와 주석이 수정되었으므로(체인은 둘 다 수락하며, JavaScript 바인딩에서는 코드상 버전 상수만 바뀌었습니다), **0.2.3**에서는 동일한 출력을 유지한 채 암호화 의존성(Java의 Bouncy Castle, JavaScript의 `@noble/post-quantum`)이 업데이트되었습니다. 0.2.1 이상을 사용하세요. **C** 바인딩은 [`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc)에서 직접 빌드하는 정적 라이브러리 + 헤더입니다.
+JavaScript, Rust, Python, Go, Java 바인딩은 모두 **게시**되어 있습니다: npm, crates.io, PyPI, Go 모듈 프록시(`v0.2.6`)에는 버전 **0.2.6**, Maven Central에는 **0.2.5**입니다(2026년 12월 23일 확인). 위의 명령어로 설치하세요. Python 배포판은 `qorechain-pqc`로 설치되지만 **`qorpqc`로 임포트**합니다. **Java** 패키지는 `io.github.qorechain:qorechain-pqc:0.2.5`(Bouncy Castle 백엔드)입니다. 버전 **0.2.0**에서 버전 인식형 `hybridSignBytes`(아래 참조)가 추가되었고, **0.2.1**에서는 메인넷에서 v2로의 전환을 나타내는 업그레이드 이름이 수정되었으며, **0.2.2**에서는 헤지드 서명과 결정론적 서명에 관한 문서와 주석이 수정되었으므로(체인은 둘 다 수락하며, JavaScript 바인딩에서는 코드상 버전 상수만 바뀌었습니다), **0.2.3**에서는 동일한 출력을 유지한 채 암호화 의존성(Java의 Bouncy Castle, JavaScript의 `@noble/post-quantum`)이 업데이트되었습니다. **0.2.4**부터 **0.2.6**까지는 더 엄격한 공개 키 검사가 추가되어, 구조가 올바르지 않은 키는 거부됩니다. 0.2.1 이상을 사용하세요. **C** 바인딩은 [`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc)에서 직접 빌드하는 정적 라이브러리 + 헤더입니다.
 :::
 
 ## 결정론적 서명 (기본값) {#deterministic-signing}
@@ -285,7 +285,7 @@ QoreChain의 지갑 호환 **하이브리드 확장 서명 바이트(sign-bytes)
 이 하이브리드 서명을 생성하는 방법은 세 가지입니다:
 
 * **CLI** — `qorechaind tx pqc cosign`이 트랜잭션에 Dilithium-5 공동 서명을 첨부하고 브로드캐스트합니다(`qorechaind tx pqc gen-key` 실행 및 키 등록 이후). 릴리스 바이너리에만 포함되어 있습니다. [트랜잭션 명령어](/cli-reference/transaction-commands)를 참조하세요.
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.15.0)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.16.2)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
 * **`qorechain-pqc` 직접 사용** — 지원되는 6개 언어 중 하나로 SDK 외부에서 툴링을 구축하는 경우, `hybridSignBytes`로 서명 바이트를 프레이밍하고 `mldsa.sign`으로 Dilithium-5 서명을 생성하세요.
 
 ## 온체인 풋프린트 최적화

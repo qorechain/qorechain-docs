@@ -91,14 +91,14 @@ fromBase("1500000"); // "1.5"
 
 ## ما هي الحزم المنشورة، وأين؟
 
-جميعها (جرى التحقق في 11 ديسمبر 2026). نواة TypeScript (`@qorechain/sdk`، 0.15.0)،
-وحزمة React (`@qorechain/react`، 0.15.0)، وأداة البناء `create-qorechain-dapp`
-(0.15.0)، ومحوّلات EVM/SVM (`@qorechain/evm`، `@qorechain/svm`، 0.15.0) متوفرة على
-npm؛ وعميل Python متوفر على PyPI (`pip install qorechain-sdk` بالإصدار 0.15.0،
+جميعها (جرى التحقق في 23 ديسمبر 2026). نواة TypeScript (`@qorechain/sdk`، 0.16.2)،
+وحزمة React (`@qorechain/react`، 0.16.2)، وأداة البناء `create-qorechain-dapp`
+(0.16.2)، ومحوّلات EVM/SVM (`@qorechain/evm`، `@qorechain/svm`، 0.16.2) متوفرة على
+npm؛ وعميل Python متوفر على PyPI (`pip install qorechain-sdk` بالإصدار 0.16.2،
 والاستيراد `qorsdk`)؛ وعميل Go متوفر على وسيط الوحدات (module proxy)
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`)؛ وعميل Rust متوفر
-على crates.io (`cargo add qorechain-sdk`، 0.15.0)؛ وعميل Java متوفر على Maven
-Central (`io.github.qorechain:qorechain-sdk`، 0.15.1، JDK 17 أو أحدث). راجع [التثبيت](/sdk/install)
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`)؛ وعميل Rust متوفر
+على crates.io (`cargo add qorechain-sdk`، 0.16.2)؛ وعميل Java متوفر على Maven
+Central (`io.github.qorechain:qorechain-sdk`، 0.16.1، JDK 17 أو أحدث؛ ويأتي 0.16.2 بعد 1 يناير 2027). راجع [التثبيت](/sdk/install)
 للاطلاع على أوامر كل لغة كاملةً.
 
 ## عبارتي التذكيرية (mnemonic) مرفوضة
@@ -125,7 +125,7 @@ v3.2.0). قبل أن تنجح المعاملة الهجينة في التحقق 
 (`hybrid_verify_failed`)، فالسبب هو إصدار بايتات التوقيع أو معرّف السلسلة أو مكتبة
 PQC قديمة أو مفتاح غير مسجّل أو مختلف، وليس التوقيع المُحوَّط أبدًا.
 تتحقق كلتا الشبكتين من صيغة بايتات التوقيع v2، لذا استخدم الـ SDK بالإصدار
-**0.8.1 أو أحدث** (0.15.0 هو الحالي، و0.15.1 لـ Go وJava) ومرّر `rest` (أو `signBytesVersion`): تُطلق
+**0.8.1 أو أحدث** (0.16.2 هو الحالي، وJava بالإصدار 0.16.1) ومرّر `rest` (أو `signBytesVersion`): تُطلق
 الأدوات المُنشئة (builders) خطأً على `qorechain-vladi` / `qorechain-diana` من دون
 أحدهما. راجع
 [استكشاف أخطاء الرمز 21](/developer-guide/post-quantum-signing#code-21) و
@@ -149,6 +149,9 @@ PQC قديمة أو مفتاح غير مسجّل أو مختلف، وليس ال
 (بما في ذلك eth-native).
 
 ## مع أي إصدارات من السلسلة تعمل الـ SDK؟
+
+الـ SDK بالإصدار **0.16.2** هي إصدار العميل الخاص بالسلسلة **v3.3.0**، التي تشغّلها الشبكتان العامتان (ويبقى Java SDK بالإصدار 0.16.1 إلى ما بعد 1 يناير 2027)؛ راجع
+[ما الذي تغيّره الإصدارات من 0.16.0 إلى 0.16.2](/sdk/install#whats-new-0160). الإصدارات الأقدم:
 
 الـ SDK بالإصدار **0.12.0** هي إصدار العميل الخاص بالسلسلة **v3.2.5** (الشبكة الرئيسية منذ 29 أكتوبر
 2026 عند الارتفاع 3,906,833؛ وشبكة الاختبار منذ 26 أكتوبر). وتعمل الشبكة الرئيسية بالإصدار v3.3.0

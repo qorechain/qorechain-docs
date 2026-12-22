@@ -93,15 +93,15 @@ de EVM), lo cual es distinto de la base `uqor` Native de 10^6.
 
 ## ¿Qué paquetes están publicados y dónde?
 
-Todos (comprobado el 11 de diciembre de 2026). El núcleo de TypeScript
-(`@qorechain/sdk`, 0.15.0), el kit de React (`@qorechain/react`, 0.15.0), el
-generador de proyectos `create-qorechain-dapp` (0.15.0) y los adaptadores EVM/SVM
-(`@qorechain/evm`, `@qorechain/svm`, 0.15.0) están en npm; el cliente de Python
-está en PyPI (`pip install qorechain-sdk` en 0.15.0, importa `qorsdk`); el cliente
+Todos (comprobado el 23 de diciembre de 2026). El núcleo de TypeScript
+(`@qorechain/sdk`, 0.16.2), el kit de React (`@qorechain/react`, 0.16.2), el
+generador de proyectos `create-qorechain-dapp` (0.16.2) y los adaptadores EVM/SVM
+(`@qorechain/evm`, `@qorechain/svm`, 0.16.2) están en npm; el cliente de Python
+está en PyPI (`pip install qorechain-sdk` en 0.16.2, importa `qorsdk`); el cliente
 de Go está en el proxy de módulos
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`); el cliente de
-Rust está en crates.io (`cargo add qorechain-sdk`, 0.15.0); y el cliente de Java
-está en Maven Central (`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 o posterior). Consulta
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`); el cliente de
+Rust está en crates.io (`cargo add qorechain-sdk`, 0.16.2); y el cliente de Java
+está en Maven Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 o posterior; la 0.16.2 llega después del 1 de enero de 2027). Consulta
 [Instalación](/sdk/install) para ver los comandos completos por lenguaje.
 
 ## Mi frase mnemotécnica es rechazada
@@ -130,7 +130,7 @@ híbrida falla con el código 21 de `pqc` (`hybrid_verify_failed`), la causa es 
 versión de los sign-bytes, el chain-id, una biblioteca PQC obsoleta o una clave no
 registrada o distinta, nunca la firma hedged.
 Ambas redes verifican la forma v2 de los sign-bytes, así que usa el SDK **0.8.1 o
-posterior** (la 0.15.0 es la actual; Go y Java, la 0.15.1) y pasa `rest` (o `signBytesVersion`): los
+posterior** (la 0.16.2 es la actual; Java, la 0.16.1) y pasa `rest` (o `signBytesVersion`): los
 constructores lanzan un error en `qorechain-vladi` / `qorechain-diana` si no se
 indica uno de ellos. Consulta
 [Solución de problemas del código 21](/developer-guide/post-quantum-signing#code-21) y
@@ -156,6 +156,10 @@ anteriores son rechazadas en la cadena, en todos los carriles (incluido
 eth-native).
 
 ## ¿Con qué versiones de la cadena funciona el SDK?
+
+El SDK **0.16.2** es la versión de cliente para la cadena **v3.3.0**, que ejecutan ambas
+redes públicas (el SDK de Java está en la 0.16.1 hasta después del 1 de enero de 2027); consulta
+[Qué cambian de la 0.16.0 a la 0.16.2](/sdk/install#whats-new-0160). Versiones anteriores:
 
 El SDK **0.12.0** es la versión de cliente para la cadena **v3.2.5** (la mainnet
 desde el 29 de octubre de 2026 en la altura 3,906,833; la testnet desde el 26 de

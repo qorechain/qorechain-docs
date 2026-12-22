@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` liest QoreChain im Terminal. Es richtet sich an Entwickler, Betreiber und Skripte, die eine Transaktion nachschlagen, prüfen wollen, ob ihre Post-Quanten-Signatur verifiziert, ein Konto oder die Validatorenmenge lesen, eine Transaktion simulieren oder eine unsignierte Überweisung vorbereiten möchten, ohne Code zu schreiben. Jeder Befehl führt ein Tool des [QoreChain MCP-Servers](/developer-tools/mcp) aus, und `--json` gibt genau das JSON aus, das das Tool zurückgibt, sodass ein Skript und ein KI-Agent dieselben Daten sehen.
 
-Nichts wird je signiert oder gesendet, und die CLI hält keine Schlüssel. Version **0.1.1**, veröffentlicht am 15. November 2026 (0.1.0 am 27. Oktober 2026), Apache-2.0, Node.js 20 oder neuer.
+Nichts wird je signiert oder gesendet, und die CLI hält keine Schlüssel. Version **0.1.2**, veröffentlicht am 17. Dezember 2026 (0.1.0 am 27. Oktober 2026), Apache-2.0, Node.js 20 oder neuer. Seit 0.1.1 meldet `qore tx get` `success: false`, wenn eine Ausführung mit verknüpftem Schlüssel innerhalb einer erfolgreichen Transaktion abgelehnt wurde; 0.1.2 lehnt weitere Formen von Wiederherstellungsphrasen und privaten Schlüsseln in der Eingabe ab.
 
 ## Innovationen {#innovations}
 
@@ -149,9 +149,9 @@ Am 27. Oktober 2026 wurden `@qorechain/qore-cli` 0.1.0 und `@qorechain/mcp` 0.1.
 
 | Registry | Paket | Version | Installation | Hinweise |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 oder neuer |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 oder neuer |
 
-Quelle: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), Ordner `packages/cli` (öffentlich, Apache-2.0, geprüft am 27. Oktober 2026). Es gibt keinen Python- oder Rust-Build der CLI; der Server selbst ist ebenfalls auf PyPI als [`qorechain-mcp`](/developer-tools/mcp#where-published) verfügbar.
+Quelle: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), Ordner `packages/cli` (öffentlich, Apache-2.0, geprüft am 23. Dezember 2026). Es gibt keinen Python- oder Rust-Build der CLI; der Server selbst ist ebenfalls auf PyPI als [`qorechain-mcp`](/developer-tools/mcp#where-published) verfügbar.
 
 ## Einschränkungen und bekannte Probleme {#limits}
 

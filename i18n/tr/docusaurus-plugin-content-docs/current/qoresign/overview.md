@@ -11,7 +11,7 @@ QoreSign, QoreChain üzerinde cüzdanlar, borsalar, saklama kuruluşları ve ark
 
 QoreSign, QoreChain'in kendi cüzdanı dışındaki bir cüzdanın bir hesabın ML-DSA-87 anahtarını türetmesine, yerel hattaki işlemleri iki anahtarla imzalamasına, hibrit imzaları yerel olarak doğrulamasına, rastgele mesajları imzalamasına, imzalamadan önce bir işlemi simüle etmesine, işlenmiş bir işlemin nasıl korunduğunu geri okumasına ve Sign In With QoreChain'i uygulamasına olanak tanır. [`qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) bağlayıcıları üzerinde ince bir katmandır ve kendi başına hiçbir kriptografik ilkel eklemez. QoreChain Association tarafından Apache-2.0 lisansı altında sürdürülür.
 
-Güncel sürüm **0.2.0**'dır (10 ve 11 Kasım 2026'da yayımlandı). TypeScript, Rust, Go, Kotlin (JVM ve Android), Swift ve 0.1.1'den beri Python için yayımlanmıştır. Maven Central'da 0.2.0 yayımlandı (QoreSign ve QoreSign Android; 11 Kasım 2026'da kontrol edildi, bkz. [Nerede yayımlandı](#where-published)). Kaynak kod, örnekler ve test vektörleri [qorechain/qoresign](https://github.com/qorechain/qoresign) deposundadır. Ana ağda (`qorechain-vladi`) ve test ağında (`qorechain-diana`) çalışır.
+Güncel sürüm **0.3.2**'dir (22 Aralık 2026). TypeScript, Rust, Go, Swift ve 0.1.1'den beri Python için, ayrıca Kotlin (JVM ve Android) için Maven Central'da yayımlanmıştır; Maven Central'daki sürüm **0.3.1**'dir (23 Aralık 2026'da kontrol edildi; bkz. [Nerede yayımlandı](#where-published)). Kaynak kod, örnekler ve test vektörleri [qorechain/qoresign](https://github.com/qorechain/qoresign) deposundadır. Ana ağda (`qorechain-vladi`) ve test ağında (`qorechain-diana`) çalışır.
 
 ## QoreSign her hatta ne yapar {#lanes}
 
@@ -31,20 +31,32 @@ Her dilde aynı olan çevrimdışı çekirdek:
 - `secp256k1` ve `eth_secp256k1` hesapları için `qor1` adreslerini oluşturur ve ayrıştırır.
 - Yerel hat işlemini iki anahtarla imzalar (`signHybrid`) ya da bir dApp'in oluşturduğu gövdeye yalnızca ML-DSA-87 katmanını ekler (`signPqLayer`). ML-DSA-87 imzaları varsayılan olarak deterministiktir; hedged imzalama bir seçenektir ve ağ ikisini de kabul eder. secp256k1, düşük-S ile RFC 6979 kullanır.
 - Hibrit imzalama baytlarını v1 ve v2 olarak hesaplar (`hybridSignBytes`) ve tam bir hibrit işlemi (`verifyHybridTx`) ya da yalnızca ML-DSA-87 katmanını (`verifyPqLayer`) doğrular.
-- Sahiplik kanıtlı `MsgRegisterPQCKeyV2` oluşturur (`buildRegisterPqKeyMessage`, `signProofOfPossession`) ve dejenere açık anahtarları reddeder.
+- Sahiplik kanıtlı `MsgRegisterPQCKeyV2` oluşturur (`buildRegisterPqKeyMessage`, `signProofOfPossession`) ve dejenere açık anahtarları reddeder (0.3.2'den itibaren yapısı geçersiz açık anahtarlar reddedilir).
 - Rastgele mesajları imzalar ve doğrular (`signMessage`, `verifyMessage`) ve Sign In With QoreChain v1'i uygular (`createSiwqMessage`, `signSiwq`, `verifySiwq`).
 - Hat kurallarını kodda uygular (`decideLane`, `assertHybridLane`, `evaluateLayerState`). Hatalar tüm dillerde ortak, sabit bir kod taşır (`QoreSignError`, örneğin `INVALID_MNEMONIC`, `LANE_NOT_AVAILABLE`, `KEY_NOT_REGISTERED`).
 
 Ağ yardımcıları (TypeScript `@qorechain/qoresign/network`; Go `github.com/qorechain/qoresign/go/network` iki yeni olan dışındaki hepsini içerir):
 
 - `fetchPqKeyStatus`: bir adres için ML-DSA-87 anahtarının kayıtlı olup olmadığı ve hangisi olduğu.
-- `resolveSignBytesVersion`: ağın hangi imzalama baytı biçimini doğruladığı. 0.2.0'dan beri önce ağın protokol özellik listesindeki `pqc-sign-bytes-v2` girdisini okur ve uygulanmış yükseltme denetimini yalnızca liste okunamadığında kullanır.
-- `simulateTx` (kullanılan gaz, önerilen gaz sınırı, adres başına bakiye değişiklikleri), `suggestGasLimit`, `broadcastTx` ve `submitWithSignBytesFallback` (ağ ilkini reddettiğinde diğer imzalama baytı biçimiyle bir yeniden deneme).
+- `resolveSignBytesVersion`: ağın hangi imzalama baytı biçimini doğruladığı. 0.2.0'dan beri önce ağın protokol özellik listesindeki `pqc-sign-bytes-v2` girdisini okur. 0.3.0'dan itibaren listede bulunmayan veya kapalı olarak listelenen bir anahtar, v1 olarak okunmak yerine uygulanmış yükseltme planlarına karşı denetlenir.
+- `simulateTx` (kullanılan gaz, önerilen gaz sınırı, adres başına bakiye değişiklikleri), `suggestGasLimit`, `broadcastTx` ve `submitWithSignBytesFallback` (ağ imzalama baytı sürümünü reddettiğinde bir yeniden deneme; 0.3.0'dan itibaren, `allowV1Fallback` ayarlamadığınız sürece yalnızca v1'den v2'ye).
 - `assertPqLayerMatchesRegisteredKey`: bir dApp'in sağladığı katmanı, cüzdan klasik imzasını eklemeden önce zincirdeki anahtarla karşılaştırır. 0.2.0'dan beri ağın imzalama baytı sürümüne göre denetler.
 - `verifySiwqWithChain` ve `verifyMessageWithChain`: zincirde kayıtlı anahtara karşı doğrulama.
 - `fetchCommittedExtensionTypeUrls`: işlenmiş bir işlemin hangi uzantıları taşıdığını geri okur.
 - 0.1.1'den beri, yalnızca TypeScript: `inspectTransaction` ve `fetchEvmWindow`, aşağıda açıklanmıştır.
 - 0.2.0 ile yeni, TypeScript ve Go: `fetchProtocolFeature`; TypeScript ayrıca `PROTOCOL_FEATURES_PATH` ve `SIGN_BYTES_V2_FEATURE` dışa aktarır.
+
+## 0.3.0 ile 0.3.2 arasındaki yenilikler {#new-in-0-3}
+
+0.2.x sürümünden yükselttiğinizde davranış değişiklikleri:
+
+- **Sign In With QoreChain zincir kimliğini gerektirir (0.3.0).** Her doğrulayıcı beklenen zincir kimliğini gerektirir; eksik veya boş bir değer `INVALID_ARGUMENT` ile başarısız olur.
+- **En yüksek yaş her mesaja uygulanır (0.3.0),** `Expiration Time` değeri daha geç olsa bile. Mesajlarınız 10 dakikadan uzun süre geçerliyse daha büyük bir en yüksek yaş verin.
+- **Alan adı (domain) yalın bir ana bilgisayar adı olmalıdır,** isteğe bağlı bir port ile (0.3.0). Ana bilgisayarı alan adından farklı olan bir URI `SIWQ_DOMAIN_MISMATCH` ile reddedilir.
+- **Daha sıkı ağ yardımcıları (0.3.0).** `inspectTransaction`, `pqc` katmanını yalnızca her iki imza da doğrulandığında, `pqc-layer-present` katmanını ise katman mevcut olup imzalar denetlenemediğinde veya doğrulanmadığında bildirir. `submitWithSignBytesFallback`, `allowV1Fallback` ayarlamadığınız sürece v1 üzerinde yeniden imzalamaz. `simulateTx` ve `broadcastTx` eksik yanıtları reddeder.
+- **Anahtarlar (0.3.0 ile 0.3.2 arası).** Doğrulama, `t1` kısmının tamamı sıfır olan bir açık anahtar için false döndürür ve 0.3.2'den itibaren yapısı geçersiz açık anahtarlar reddedilir. TypeScript `hasWeakKeyStructure`, Go `HasWeakKeyStructure` ve Rust `has_weak_key_structure` ekler.
+- **Parola ifadeleri (passphrase).** Bir BIP-39 parola ifadesi klasik anahtarı ve adresi değiştirir, kanonik ML-DSA-87 anahtarını değiştirmez; kütüphane, bir parola ifadesi verildiğinde uyarır.
+- **Kütüphane.** 0.3.1 ve 0.3.2 kuantum sonrası kütüphaneyi günceller; 0.3.2'de `qorechain-pqc` 0.2.6'ya.
 
 ## 0.2.0 ile gelenler {#new-in-0-2-0}
 
@@ -71,7 +83,7 @@ Ağ yardımcıları (TypeScript `@qorechain/qoresign/network`; Go `github.com/qo
 - imzalayan: adres, anahtar türü, açık anahtar ve sıra numarası;
 - klasik imzanın doğrulanıp doğrulanmadığı;
 - ML-DSA-87 katmanının durumu: mevcut olup olmadığı, kaç katman olduğu, katmanın imzalayanın şu an kayıtlı olan anahtarına karşı doğrulanıp doğrulanmadığı ve hangi imzalama baytı biçimini kullandığı;
-- herkese açık gezginle aynı sınıflandırmayı kullanan bir güvenlik katmanı: `pqc` (ML-DSA-87 katmanını taşır), `enrollment` (bir ML-DSA-87 anahtarı kaydeder veya döndürür; bu işlem tasarım gereği klasik anahtarla imzalanır), `shake` (katmansız bir yerel hat işlemi) veya `classical` (bir EVM hattı işlemi).
+- bir güvenlik katmanı: `pqc` (0.3.0'dan itibaren hem klasik imza hem ML-DSA-87 katmanı doğrulanır), `pqc-layer-present` (0.3.0'dan itibaren, katman mevcuttur ancak imzalar denetlenemedi veya doğrulanmadı), `enrollment` (bir ML-DSA-87 anahtarı kaydeder veya döndürür; bu işlem tasarım gereği klasik anahtarla imzalanır), `shake` (katmansız bir yerel hat işlemi) veya `classical` (bir EVM hattı işlemi).
 
 Ağın tanımadığı bir hash için `undefined` döndürür. Bir düğümden işlenmiş baytların aynısını okumak için bir `rpc` uç noktası verin; verilmezse işlev REST ağ geçidinin yeniden kodladığı baytları kullanır. Hiçbir şey göndermez ve hesap ya da anahtar gerektirmez.
 
@@ -126,11 +138,11 @@ Boyutlar (FIPS 204 ve [boyutlar kılavuzu](/qoresign/guides/sizes-and-transport)
 |---|---|---|---|
 | TypeScript | [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | `npm install @qorechain/qoresign` | Node.js 20 veya üzeri; tarayıcılar |
 | Rust | [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) (kütüphane adı `qoresign`) | `cargo add qorechain-qoresign` | kararlı Rust |
-| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.2.0` | Go 1.25 |
-| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (içe aktarma `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; macOS 11+ (arm64, x86_64) ve Linux (x86_64, aarch64) için wheel dosyaları; henüz Windows wheel'i yok, diğer platformlar kaynak dağıtımından derlenir (Rust 1.95 gerekir) |
-| Swift | [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) içinden `QoreSign` (GitHub sürümünde ikili çerçeve) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, ürün `QoreSign` | iOS 16, macOS 13 |
-| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.2.0")` (Maven Central'da yayımlandı, 11 Kasım 2026'da kontrol edildi) | Java 17, Kotlin 2.3 veya üzeri; macOS (arm64, x86-64), Linux (x86-64, arm64) ve Windows (x86-64) için yerel kütüphaneler |
-| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.2.0")` (Maven Central'da yayımlandı, 11 Kasım 2026'da kontrol edildi) | API 24, Kotlin 2.3 veya üzeri; `arm64-v8a`, `armeabi-v7a`, `x86_64`; R8 koruma kuralları dahildir |
+| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.3.2` | Go 1.25 |
+| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (içe aktarma `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; macOS 11+ (arm64, x86_64), Linux (x86_64, aarch64) ve Windows (x86_64) için wheel dosyaları; diğer platformlar kaynak dağıtımından derlenir (bir Rust araç zinciri gerekir) |
+| Swift | [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) içinden `QoreSign` (GitHub sürümünde ikili çerçeve) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, ürün `QoreSign` | iOS 16, macOS 13 |
+| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.3.1")` (Maven Central'da yayımlandı, 23 Aralık 2026'da kontrol edildi) | Java 17, Kotlin 2.3 veya üzeri; macOS (arm64, x86-64), Linux (x86-64, arm64) ve Windows (x86-64) için yerel kütüphaneler |
+| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.3.1")` (Maven Central'da yayımlandı, 23 Aralık 2026'da kontrol edildi) | API 24, Kotlin 2.3 veya üzeri; `arm64-v8a`, `armeabi-v7a`, `x86_64`; R8 koruma kuralları dahildir |
 
 :::note Kotlin derleyici sürümü
 Kotlin ve Android yapıtları, projenizde **Kotlin 2.3 veya üzeri** derleyiciyi gerektirir. Kotlin 2.1 kullanan bir proje bunlara karşı derlenemez. Bağımlılığı eklemeden önce derlemenin Kotlin sürümünü yükseltin.
@@ -180,7 +192,7 @@ Adlar TypeScript biçiminde verilmiştir. Go aynı adları Go büyük/küçük h
 | `verifyHybridTx`, `verifyPqLayer` | yerel doğrulama | tümü |
 | `buildRegisterPqKeyMessage`, `signProofOfPossession`, `verifyProofOfPossession` | sahiplik kanıtlı anahtar kaydı | tümü |
 | `signMessage`, `verifyMessage` | rastgele mesaj imzalama (ADR-36 artı ML-DSA-87) | tümü |
-| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (en yüksek yaş ve katı zaman damgaları 0.2.0'dan beri) | tümü |
+| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (en yüksek yaş ve katı zaman damgaları 0.2.0'dan beri; 0.3.0'dan itibaren beklenen zincir kimliği zorunludur) | tümü |
 | `parseSiwqTimestamp` | katı dilbilgisindeki bir zaman damgasının Unix milisaniye değeri (0.2.0) | TypeScript, Go (`ParseSiwqTimestamp`) |
 | `decideLane`, `assertHybridLane`, `evaluateLayerState` | hat kuralları; düşürülmüş katmanın tespiti | tümü |
 | `fetchPqKeyStatus`, `resolveSignBytesVersion`, `simulateTx`, `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`, `assertPqLayerMatchesRegisteredKey`, `verifySiwqWithChain`, `verifyMessageWithChain`, `fetchCommittedExtensionTypeUrls` | ağ yardımcıları | TypeScript, Go |
@@ -232,7 +244,7 @@ API referansı: deponun bir kopyasında `pnpm -C packages/ts docs` (TypeScript),
 - `inspectTransaction` ve `fetchEvmWindow` yalnızca TypeScript'te vardır. `inspectTransaction`, katmanı imzalayanın şu an kayıtlı olan anahtarına karşı denetler; bu yüzden bir anahtar döndürmesinden sonra eski bir işlem `verified: false` bildirir.
 - Kanonik türetme mnemonic'i gerektirir. Mnemonic'i olmayan cüzdanlar (donanımda tutulan anahtarlar) rastgele bir anahtar üretir (`pqKeyFromSeed`) ya da HD taslağını kullanır ve o anahtarı kaydeder. Mnemonic kanonik biçimde olmalıdır (küçük harf, tek boşluk); başka yazımlar normalleştirilmez, reddedilir.
 - HD türetme (`deriveHdPqKey`) bir taslaktır ve değişebilir.
-- Python'un henüz Windows wheel'i yoktur. Kotlin ve Android, Kotlin 2.3 veya üzeri derleyiciyi gerektirir.
+- Kotlin ve Android, Kotlin 2.3 veya üzeri derleyiciyi gerektirir.
 - ML-DSA-87 ve secp256k1 uygulamaları `qorechain-pqc`'den (`@noble/post-quantum`, `fips204` ve Cloudflare CIRCL üzerine kurulu) ve `@noble/curves`, `k256` ile `decred/secp256k1` kütüphanelerinden gelir.
 
 ## Güvenlik notları {#security}
@@ -248,19 +260,19 @@ API referansı: deponun bir kopyasında `pnpm -C packages/ts docs` (TypeScript),
 
 ## Nerede yayımlandı {#where-published}
 
-Sürümler kayıt defterlerinde 11 Kasım 2026 tarihinde denetlendi.
+Sürümler kayıt defterlerinde 23 Aralık 2026 tarihinde denetlendi.
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| npm | `@qorechain/qoresign` | 0.2.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
-| crates.io | `qorechain-qoresign` | 0.2.0 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
-| Go modül proxy'si | `github.com/qorechain/qoresign/go` | v0.2.0 (etiket `go/v0.2.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
-| Maven Central | `io.github.qorechain:qoresign` | 0.2.0 (11 Kasım 2026'da kontrol edildi) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
-| Maven Central | `io.github.qorechain:qoresign-android` | 0.2.0 (11 Kasım 2026'da kontrol edildi) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
-| PyPI | `qorechain-qoresign` | 0.2.0 (macOS arm64 ve x86_64, Linux x86_64 ve aarch64 wheel dosyaları, kaynak dağıtımı) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
-| Swift Package Manager | `github.com/qorechain/qoresign` içinden `QoreSign` | 0.2.0 (sürümde ikili `QoreSignFFI.xcframework.zip`) | [GitHub sürümü](https://github.com/qorechain/qoresign/releases/tag/v0.2.0) |
+| npm | `@qorechain/qoresign` | 0.3.2 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
+| crates.io | `qorechain-qoresign` | 0.3.2 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
+| Go modül proxy'si | `github.com/qorechain/qoresign/go` | v0.3.2 (etiket `go/v0.3.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
+| Maven Central | `io.github.qorechain:qoresign` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
+| Maven Central | `io.github.qorechain:qoresign-android` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
+| PyPI | `qorechain-qoresign` | 0.3.2 (macOS arm64 ve x86_64, Linux x86_64 ve aarch64, Windows x86_64 wheel dosyaları, artı kaynak dağıtımı) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
+| Swift Package Manager | `github.com/qorechain/qoresign` içinden `QoreSign` | 0.3.2 (sürümde ikili çerçeve) | [GitHub sürümü](https://github.com/qorechain/qoresign/releases/tag/v0.3.2) |
 
-Depo: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (v0.1.0, v0.1.1 ve v0.2.0 sürümleri).
+Depo: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (v0.1.0 ile v0.3.2 arası sürümler).
 
 ## İlgili sayfalar {#related}
 

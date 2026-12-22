@@ -8,7 +8,7 @@ sidebar_position: 2
 # 빠른 시작
 
 이 문서는 계정 키를 파생하고, 두 키로 Native 레인 트랜잭션에 서명한 뒤 오프라인으로 검증하고, 선택적으로
-`qorechain-diana` 테스트넷으로 전송하는 과정을 안내합니다. Node.js 20 이상이 필요합니다. QoreSign 0.2.0을 다룹니다. 4단계 이후의 섹션에서는 같은 라이브러리를 Python과 Go에서 사용하는 방법과 커밋된 트랜잭션을 다시 읽어 오는 방법을 보여줍니다.
+`qorechain-diana` 테스트넷으로 전송하는 과정을 안내합니다. Node.js 20 이상이 필요합니다. 현재 릴리스는 QoreSign 0.3.2입니다(Maven Central의 Kotlin: 0.3.1). [0.3.0부터 0.3.2까지의 변경 사항](/qoresign/overview#new-in-0-3)을 참고하세요. 4단계 이후의 섹션에서는 같은 라이브러리를 Python과 Go에서 사용하는 방법과 커밋된 트랜잭션을 다시 읽어 오는 방법을 보여줍니다.
 
 ## 1. 설치 {#install}
 
@@ -131,7 +131,7 @@ console.log(sim.gasUsed, sim.suggestedGasLimit, sim.balanceDeltas);
 
 ### Python {#python}
 
-Python 3.9 이상, macOS와 Linux용 wheel 제공(아직 Windows wheel 없음). 0.1.x에서 올릴 때는 Python 패키지를 통째로 업그레이드하세요. 0.2.0 wheel에는 자체 네이티브 라이브러리가 들어 있습니다.
+Python 3.9 이상, macOS, Linux, Windows(x86_64)용 wheel 제공. 이전 버전에서 올릴 때는 Python 패키지를 통째로 업그레이드하세요. wheel에는 자체 네이티브 라이브러리가 들어 있습니다.
 
 ```bash
 pip install qorechain-qoresign
@@ -158,7 +158,7 @@ print(account.bech32, "verified")
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

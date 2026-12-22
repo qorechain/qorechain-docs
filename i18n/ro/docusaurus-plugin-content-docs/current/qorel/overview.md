@@ -79,7 +79,7 @@ Paginile din această secțiune:
 
 | Pagină | Ce acoperă |
 |---|---|
-| [Noutăți](/qorel/whats-new) | Ce adaugă 0.1.0 peste Hermes |
+| [Noutăți](/qorel/whats-new) | Ce adaugă fiecare versiune peste Hermes |
 | [Instalare](/qorel/install) | Tarball, `.deb`, `.rpm`, Homebrew, container, din sursă și cum se verifică fiecare |
 | [Pornire rapidă](/qorel/quickstart) | De la instalare la un prim transfer pe testnet |
 | [Configurare](/qorel/configuration) | Intrarea pentru lanțul QoreChain, cheile, gas-ul și verificările de siguranță |

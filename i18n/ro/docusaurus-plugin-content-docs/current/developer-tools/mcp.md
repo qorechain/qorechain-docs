@@ -9,7 +9,7 @@ sidebar_position: 23
 
 Serverul MCP QoreChain oferă agenților AI și uneltelor pentru dezvoltatori acces de citire la QoreChain prin [Model Context Protocol](https://modelcontextprotocol.io): blocuri, tranzacții, conturi, validatori, niveluri de staking, starea semnăturii hibride secp256k1 plus ML-DSA-87 (FIPS 204), citiri de contracte EVM, simulare și estimări de taxă, precum și transferuri nesemnate pe care proprietarul contului le semnează în propriul portofel. Este pentru dezvoltatorii care conectează la QoreChain un client sau un agent compatibil MCP și pentru echipele care vor o vedere asupra lanțului scriptabilă, doar în citire, cu un format de ieșire stabil.
 
-Serverul nu semnează niciodată, nu ține chei și nu transmite nicio tranzacție în rețea. Rulează pe mașina ta prin stdio sau ca server Streamable HTTP, găzduit de tine sau de QoreChain. Versiunea **0.1.1**, publicată pe 15 noiembrie 2026 (0.1.0 pe 27 octombrie 2026), Apache-2.0. Un geamăn în linie de comandă, [`qore`](/developer-tools/qore-cli), rulează aceleași unelte dintr-un terminal.
+Serverul nu semnează niciodată, nu ține chei și nu transmite nicio tranzacție în rețea. Rulează pe mașina ta prin stdio sau ca server Streamable HTTP, găzduit de tine sau de QoreChain. Versiunea **0.1.2**, publicată pe 17 decembrie 2026 (0.1.0 pe 27 octombrie 2026), Apache-2.0. De la 0.1.1, `get_transaction` raportează `success: false`, cu motivul, când o execuție cu cheie legată din interiorul unei tranzacții reușite a fost refuzată; 0.1.2 refuză în datele de intrare mai multe forme de fraze de recuperare și de chei private. Un geamăn în linie de comandă, [`qore`](/developer-tools/qore-cli), rulează aceleași unelte dintr-un terminal.
 
 ## Inovații {#innovations}
 
@@ -245,11 +245,11 @@ Cost: serverul este gratuit. Citirile nu costă nimic. Dacă transmiți în reț
 
 | Registru | Pachet | Versiune | Rulare | Note |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio și Streamable HTTP. Node.js 20 sau mai nou |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` sau `uvx qorechain-mcp` | Doar stdio. Python 3.10 sau mai nou |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Comanda `qore`. Vezi [CLI-ul QoreChain](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio și Streamable HTTP. Node.js 20 sau mai nou |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` sau `uvx qorechain-mcp` | Doar stdio. Python 3.10 sau mai nou |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Comanda `qore`. Vezi [CLI-ul QoreChain](/developer-tools/qore-cli) |
 
-Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, verificat pe 27 octombrie 2026). Depozitul conține serverul, CLI-ul, pachetul Python, referința uneltelor, note de auto-găzduire, configurări exemplu de client și trei fișiere de skill pentru agenți. Nu are o imagine de container publicată; folosește `npx` sau `pip`.
+Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, verificat pe 23 decembrie 2026). Depozitul conține serverul, CLI-ul, pachetul Python, referința uneltelor, note de auto-găzduire, configurări exemplu de client și trei fișiere de skill pentru agenți. O imagine de container este publicată ca `ghcr.io/qorechain/qorechain-mcp` (eticheta `0.1.2`); ea rulează `qorechain-mcp serve`.
 
 ## Limite și probleme cunoscute {#limits}
 
@@ -261,8 +261,7 @@ Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorecha
 - **Limite.** Fiecare cerere în amonte are un timeout de 10 secunde și o limită de răspuns de 4 MiB, fără reîncercări. Blocurile listează cel mult 100 de hash-uri de tranzacții, tranzacțiile cel mult 50 de mesaje, conturile cel mult 100 de solduri. Corpurile cererilor HTTP sunt limitate la 512 KiB. Un memo are cel mult 256 de caractere și este public și permanent, așa că nu pune niciodată un secret în el. Limita de rată a unui server auto-găzduit este pe instanță și ținută în memorie; în spatele unui load balancer, fiecare instanță numără separat.
 - **Indisponibile:** `get_token_holders` (fără indexer pe endpoint-urile publice) și `request_faucet` (folosește faucet-ul din dashboard, care cere autentificare). Endpoint-ul găzduit are nevoie de o cheie API, solicitată din dashboard-ul tău; configurarea locală nu are nevoie de ea.
 - **Mainnet-ul este explicit.** Apelurile merg pe testnet, cu excepția cazului în care numesc `"network": "mainnet"` sau serverul a fost pornit cu `--network mainnet`.
-- **Nu este publicată nicio imagine de container.** Rulează serverul cu `npx` sau `pip`.
-- **Versiune.** 0.1.0 este prima versiune; numele uneltelor și schemele se pot schimba în versiunile următoare, iar fișierul generat `spec/tools.json` din depozit este referința pentru versiunea pe care ai instalat-o.
+- **Versiune.** Acestea sunt versiuni 0.1.x; numele uneltelor și schemele se pot schimba în versiunile următoare, iar fișierul generat `spec/tools.json` din depozit este referința pentru versiunea pe care ai instalat-o.
 
 ## Pagini conexe {#related}
 

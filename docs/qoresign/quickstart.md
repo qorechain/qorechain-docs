@@ -9,7 +9,7 @@ sidebar_position: 2
 
 This walks through deriving an account's keys, signing a native-lane
 transaction with both keys and verifying it, offline, then optionally sending it
-to the `qorechain-diana` testnet. Node.js 20 or later. It covers QoreSign 0.2.0. The sections after step 4 show the same library in Python and Go, and how to read back a committed transaction.
+to the `qorechain-diana` testnet. Node.js 20 or later. The current release is QoreSign 0.3.2 (Kotlin on Maven Central: 0.3.1); see [what changed in 0.3.0 to 0.3.2](/qoresign/overview#new-in-0-3). The sections after step 4 show the same library in Python and Go, and how to read back a committed transaction.
 
 ## 1. Install {#install}
 
@@ -134,7 +134,7 @@ These examples are offline. Each derives the keys from the public BIP-39 test ph
 
 ### Python {#python}
 
-Python 3.9 or later; wheels for macOS and Linux (no Windows wheel yet). Upgrade the Python package from 0.1.x as a whole: the 0.2.0 wheels carry their own native library.
+Python 3.9 or later; wheels for macOS, Linux and Windows (x86_64). Upgrade the Python package from an older version as a whole: the wheels carry their own native library.
 
 ```bash
 pip install qorechain-qoresign
@@ -161,7 +161,7 @@ This was last run against the published 0.1.1 wheels on macOS arm64 and Linux aa
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

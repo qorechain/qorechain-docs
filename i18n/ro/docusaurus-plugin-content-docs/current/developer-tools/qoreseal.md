@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal este o bibliotecă open-source care criptează date către conturi QoreChain cu ML-KEM-1024 (FIPS 203). Un cont își publică pe lanț cheia publică ML-KEM-1024; oricine poate apoi cripta o sarcină utilă pe care acel cont, și orice alt destinatar adăugat de expeditor, o poate citi. Este pentru dezvoltatorii de dApp-uri care au nevoie de sarcini utile confidențiale (memo-uri, facturi, documente, oferte), pentru auditori care au nevoie de acces de vizualizare și pentru operatorii de grupuri private și sidechain-uri. Compune primitive standard și nu implementează niciuna proprie. Versiunea **0.1.0**, Apache-2.0, întreținută de QoreChain Association.
+QoreSeal este o bibliotecă open-source care criptează date către conturi QoreChain cu ML-KEM-1024 (FIPS 203). Un cont își publică pe lanț cheia publică ML-KEM-1024; oricine poate apoi cripta o sarcină utilă pe care acel cont, și orice alt destinatar adăugat de expeditor, o poate citi. Este pentru dezvoltatorii de dApp-uri care au nevoie de sarcini utile confidențiale (memo-uri, facturi, documente, oferte), pentru auditori care au nevoie de acces de vizualizare și pentru operatorii de grupuri private și sidechain-uri. Compune primitive standard și nu implementează niciuna proprie. Versiunea **0.2.2** (Maven Central: 0.2.1), Apache-2.0, întreținută de QoreChain Association.
 
 Situația la 4 noiembrie 2026: criptarea în sine funcționează offline oriunde, fără rețea și fără cont. Criptarea către o adresă citită de pe lanț are nevoie de registrul de chei KEM, care este **live pe testnet** (`qorechain-diana`) și **live pe mainnet** (`qorechain-vladi`, care a aplicat v3.2.5 pe 29 octombrie 2026 și v3.2.6 pe 4 noiembrie): ruta sa de citire răspunde pe ambele. Niciun cont nu a publicat încă pe mainnet o cheie pe care această pagină să o poată găsi. Pachetul este publicat pentru TypeScript, Rust, Go, Python, Swift, Kotlin/JVM și Android. Construcția este o schiță, în așteptarea unei revizuiri externe înainte de 1.0.
 
 QoreSeal protejează conținutul unei sarcini utile, nimic altceva. Adresele, momentul tranzacțiilor, sumele transferurilor, dimensiunile plicurilor și numărul de destinatari rămân publice pe lanț. Nu este o metodă de a face tranzacțiile private.
+
+## Ce schimbă versiunile 0.2.0 până la 0.2.2 {#whats-new-02}
+
+- **Plic versiunea 2 (0.2.0).** Plicurile noi sunt scrise în versiunea 2, al cărei header se angajează asupra cheii de date, astfel încât toți destinatarii unui plic citesc același text în clar; fiecare plic este cu 32 de octeți mai mare. Pachetele curente deschid versiunile 1 și 2. Pachetele 0.1.x nu pot deschide versiunea 2, așa că actualizați mai întâi partea destinatarilor.
+- **Chei mai stricte (0.2.0).** Cheile publice X25519 de ordin 1, 2, 4 sau 8 sunt refuzate. Modificările de membri ai grupului și rotirile sunt atomice.
+- **0.2.1** actualizează biblioteca post-cuantică și trece la QoreSign 0.3.x; codul Rust care ajunge la QoreSign prin `qoreseal::qoresign` primește modificările de API ale acestuia.
+- **0.2.2 (TypeScript).** `buildRegisterKemKeyMessage` și `buildRemoveKemKeyMessage` returnează un obiect mesaj pe care îl codifică `TxClient` din SDK. Codul care construiește singur corpul tranzacției îl învelește în `encodeKemRegistryMessage`.
+- **0.2.2 (chei).** Cheile de încapsulare ML-KEM-1024 și cheile ML-DSA-87 din cardurile de destinatar care au o structură invalidă sunt refuzate.
 
 ## Inovații {#innovations}
 
@@ -44,7 +52,7 @@ Primitive (QoreSeal nu implementează niciuna): ML-KEM-1024 (FIPS 203; cheie de 
 2. Pentru fiecare destinatar, o încapsulare ML-KEM-1024 către cheia destinatarului; în modul hibrid și un acord X25519 efemer cu cheia X25519 a destinatarului, iar cele două secrete sunt combinate cu SHA3-256. O cheie de criptare a cheii este derivată cu HKDF-SHA-256 (salt, info `"qorechain-kem-v1|" + chainId + "|" + purpose`) și înfășoară cheia de date cu AES-256-GCM.
 3. Sarcina utilă este criptată o singură dată cu cheia de date, autentificând întregul antet și datele asociate opționale.
 
-**Structura plicului:** magic `QSEL`, versiunea 1, mod, octeți de algoritm, flag-uri, salt, număr de destinatari, o intrare pe destinatar (hint, text cifrat ML-KEM, cheie efemeră X25519 în modul hibrid, cheie de date înfășurată), nonce, text cifrat. Dimensiune: `56 + 1,664 x recipients + plaintext` octeți în modul hibrid și `56 + 1,632 x recipients + plaintext` în modul `mlkem`. Din specificație: 1 destinatar și 1 KB de text în clar înseamnă 2.744 octeți (hibrid); 10 destinatari și 1 KB înseamnă 17.720 octeți.
+**Structura plicului:** magic `QSEL`, versiune (2 de la 0.2.0), mod, octeți de algoritm, flag-uri, salt, număr de destinatari, angajament de cheie (versiunea 2), o intrare pe destinatar (hint, text cifrat ML-KEM, cheie efemeră X25519 în modul hibrid, cheie de date înfășurată), nonce, text cifrat. Dimensiunea unui plic versiunea 2: `88 + 1,664 x recipients + plaintext` octeți în modul hibrid și `88 + 1,632 x recipients + plaintext` în modul `mlkem`. Plicurile versiunea 1 sunt cu 32 de octeți mai mici.
 
 Chain id-ul și scopul nu sunt scrise în plic: destinatarul trebuie să transmită aceleași valori. Un chain id, un scop sau niște date asociate greșite, ori orice modificare a octeților, dau `DECRYPTION_FAILED`.
 
@@ -64,7 +72,7 @@ Chain id-ul și scopul nu sunt scrise în plic: destinatarul trebuie să transmi
 
 **Grupuri private.** O sarcină utilă de cheie de epocă (`QSEK`, numărul epocii, cheie de 32 de octeți) este sigilată într-un plic obișnuit către membrii curenți. Un blob de lot (`QSBT`, epocă, indexul lotului, context precum id-ul rollup-ului, nonce, text cifrat AES-256-GCM) are `83 + context length + data length` octeți. Angajamente: `ciphertextCommitment = SHA3-256(blob)` și `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`, sărat astfel încât cei din afară să nu poată ghici conținuturi cu entropie scăzută.
 
-Specificația este `spec/qoreseal-v1.md` din repository (stare: schiță, revizuire în curs); vectorii comuni sunt `vectors/qoreseal-v1.json`.
+Specificația este `spec/qoreseal-v1.md` din repository (stare: schiță, revizuire în curs); vectorii comuni sunt `vectors/qoreseal-v1.json` și, pentru versiunea 2, `vectors/qoreseal-v2.json`.
 
 ## Cum se folosește {#how-to-use}
 
@@ -74,13 +82,13 @@ Specificația este `spec/qoreseal-v1.md` din repository (stare: schiță, revizu
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 sau mai nou; ES module și CommonJS; subpath-urile `/network` și `/testing` |
 | Rust | `cargo add qorechain-qoreseal` (numele bibliotecii `qoreseal`) | Rust stable |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 sau mai nou; wheel-uri pentru macOS 11+ (arm64, x86_64) și Linux manylinux2014 (x86_64, aarch64); încă fără wheel pentru Windows |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, produs `QoreSeal` | iOS 16, macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17; compilator Kotlin 2.3 sau mai nou (compilarea eșuează cu Kotlin 2.1) |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24; reguli R8 keep incluse; compilator Kotlin 2.3 sau mai nou |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal` (import `qoreseal`) | Python 3.9 sau mai nou; wheel-uri pentru macOS 11+ (arm64, x86_64) și Linux manylinux2014 (x86_64, aarch64) și Windows (x86_64) |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, produs `QoreSeal` | iOS 16, macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17; compilator Kotlin 2.3 sau mai nou (compilarea eșuează cu Kotlin 2.1) |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24; reguli R8 keep incluse; compilator Kotlin 2.3 sau mai nou |
 
-Pachetul TypeScript include ajutoarele de rețea (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Dependențele sale sunt `@qorechain/pqc` 0.2.3, `@qorechain/qoresign` 0.1.0 și bibliotecile noble și scure.
+Pachetul TypeScript include ajutoarele de rețea (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Dependențele sale sunt `@qorechain/pqc` 0.2.6, `@qorechain/qoresign` 0.3.2 și bibliotecile noble și scure.
 
 ### Sigilare și deschidere offline (TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-A afișat `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` și apoi `other purpose: DECRYPTION_FAILED`. Lungimea este 56 + 2 x 1.664 + 19 = 3.403 octeți.
+A afișat `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` și apoi `other purpose: DECRYPTION_FAILED`. Cu acel plic 0.1.0 (versiunea 1), lungimea este 56 + 2 x 1.664 + 19 = 3.403 octeți; versiunile curente scriu cu 32 de octeți mai mult.
 
 ### Quickstart 2: sigilare și deschidere offline (Go) {#quickstart-go}
 
@@ -221,7 +229,7 @@ Vedeți [Disponibilitatea datelor](/rollups/data-availability) pentru modul în 
 Aveți nevoie de un cont `qorechain-diana` pe care îl controlați, cu puțin QOR de testnet și o cheie ML-DSA-87 înregistrată (exemplul QoreSign `register-and-send` înregistrează una). Folosiți o mnemonică de testnet, niciodată una de mainnet, și niciodată fraza de test publică cu fonduri. Acest flux este descris după ghidul din repository și nu a fost rulat pentru această pagină.
 
 1. Derivați cheile din mnemonica contului: `deriveSealKeys({ mnemonic })` (index 0). Mnemonica este și backup-ul lor.
-2. Publicați cheia ML-KEM-1024: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, puneți-o într-un corp de tranzacție, semnați-o cu QoreSign `signHybrid`, simulați cu `simulateTx` și trimiteți cu `submitWithSignBytesFallback`. La un refuz, `describeKemRegistryError(res.codespace, res.code)` îl explică.
+2. Publicați cheia ML-KEM-1024: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, puneți-o într-un corp de tranzacție (de la 0.2.2, învelit în `encodeKemRegistryMessage`), semnați-o cu QoreSign `signHybrid`, simulați cu `simulateTx` și trimiteți cu `submitWithSignBytesFallback`. La un refuz, `describeKemRegistryError(res.codespace, res.code)` îl explică.
 3. Verificați: `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`. Răspunde `{"found":false,"key":null}` pentru un cont care nu a publicat o cheie.
 4. Semnați o carte de destinatar: `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })` și publicați-o unde o pot prelua expeditorii.
 5. Partea expeditorului: `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`. Fără carte, transmiteți `mode: "mlkem"`.
@@ -277,21 +285,21 @@ Pe 4 noiembrie 2026, interogarea registrului a răspuns `{"found":false,"key":nu
 
 ## Unde este publicat {#where-published}
 
-Verificat în fiecare registru pe 4 noiembrie 2026. Toate cele șapte intrări servesc 0.1.0.
+Verificat în fiecare registru pe 23 decembrie 2026.
 
 | Registru | Pachet | Versiune | Link |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Go module proxy | `github.com/qorechain/qoreseal/go` | v0.1.0 (tag `go/v0.1.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0 (wheel-uri pentru macOS arm64 și x86_64, Linux x86_64 și aarch64, plus sursa) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `QoreSeal` din `github.com/qorechain/qoreseal` | 0.1.0 (binar `QoreSealFFI.xcframework.zip` în release-ul GitHub) | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Go module proxy | `github.com/qorechain/qoreseal/go` | v0.2.2 (tag `go/v0.2.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2 (wheel-uri pentru macOS arm64 și x86_64, Linux x86_64 și aarch64, Windows x86_64, plus sursa) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `QoreSeal` din `github.com/qorechain/qoreseal` | 0.2.2 (framework binar în release-ul GitHub) | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 Proiectele care folosesc oricare dintre artefactele Maven au nevoie de compilatorul Kotlin 2.3 sau mai nou. Artefactul Kotlin/JVM include biblioteci native pentru macOS (arm64, x86_64), Linux (x86_64, arm64) și Windows (x86_64); artefactul Android acoperă arm64-v8a, armeabi-v7a și x86_64.
 
-Sursa: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (release v0.1.0). Licență Apache-2.0.
+Sursa: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (release-urile v0.1.0 până la v0.2.2). Licență Apache-2.0.
 
 ## Limite și probleme cunoscute {#limits}
 
@@ -307,7 +315,7 @@ Sursa: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (r
 - **Chain id-ul și scopul nu sunt în plic;** destinatarul trebuie să le cunoască.
 - **Registrul pe mainnet:** ruta de citire este live din v3.2.5; nicio cheie nu fusese publicată pe mainnet la verificarea din 4 noiembrie 2026, iar spațiul de nume EVM JSON-RPC `qor_` nu este expus pe `evm.qore.host` (folosiți ruta REST).
 - **Pre-1.0, construcția în așteptarea revizuirii externe.** Versiunile minore pot schimba API-ul. Citiți specificația înainte de a vă baza pe ea.
-- **Încă fără wheel Python pentru Windows** (doar macOS și Linux; celelalte platforme compilează din distribuția sursă, care necesită Rust).
+- **Wheel-urile Python** acoperă macOS, Linux și Windows (x86_64); celelalte platforme compilează din distribuția sursă, care necesită Rust.
 
 ## Note de securitate {#security}
 

@@ -9,7 +9,7 @@ sidebar_position: 2
 
 Ce guide montre comment dériver les clés d'un compte, signer une transaction de la
 voie native avec les deux clés et la vérifier hors ligne, puis, en option, l'envoyer
-sur le testnet `qorechain-diana`. Node.js 20 ou version ultérieure. Il couvre QoreSign 0.2.0. Les sections après l'étape 4 présentent la même bibliothèque en Python et en Go, ainsi que la relecture d'une transaction validée.
+sur le testnet `qorechain-diana`. Node.js 20 ou version ultérieure. La version actuelle est QoreSign 0.3.2 (Kotlin sur Maven Central : 0.3.1) ; voir [ce qui a changé de la 0.3.0 à la 0.3.2](/qoresign/overview#new-in-0-3). Les sections après l'étape 4 présentent la même bibliothèque en Python et en Go, ainsi que la relecture d'une transaction validée.
 
 ## 1. Installer {#install}
 
@@ -138,7 +138,7 @@ Ces exemples fonctionnent hors ligne. Chacun dérive les clés à partir de la p
 
 ### Python {#python}
 
-Python 3.9 ou ultérieur ; wheels pour macOS et Linux (pas encore de wheel Windows). Mettez à jour le package Python depuis la 0.1.x dans son ensemble : les wheels 0.2.0 embarquent leur propre bibliothèque native.
+Python 3.9 ou ultérieur ; wheels pour macOS, Linux et Windows (x86_64). Mettez à jour le package Python depuis une version plus ancienne dans son ensemble : les wheels embarquent leur propre bibliothèque native.
 
 ```bash
 pip install qorechain-qoresign
@@ -165,7 +165,7 @@ Ceci a été exécuté pour la dernière fois avec les wheels 0.1.1 publiées, s
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

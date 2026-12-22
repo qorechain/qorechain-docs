@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Questa pagina tratta due piccoli pacchetti lato server.
 
-**`@qorechain/chain-bridge`** (0.2.3) è una libreria Node.js per backend che operano su QoreChain senza una persona alla tastiera: invia QOR, registra la chiave ML-DSA-87 di un account, registra light node, distribuisce contratti e, per chi detiene la chiave di autorità delle licenze della chain, concede e revoca licenze. Gestisce le due cose che un backend semplice non può fare da solo: la firma ibrida ML-DSA-87 richiesta dalle transazioni sulla lane nativa e l'esatta codifica protobuf dei messaggi personalizzati di QoreChain. È pensata per worker di hot wallet, backend di pagamento e dashboard e servizi simili.
+**`@qorechain/chain-bridge`** (0.2.5) è una libreria Node.js per backend che operano su QoreChain senza una persona alla tastiera: invia QOR, registra la chiave ML-DSA-87 di un account, registra light node, distribuisce contratti e, per chi detiene la chiave di autorità delle licenze della chain, concede e revoca licenze. Gestisce le due cose che un backend semplice non può fare da solo: la firma ibrida ML-DSA-87 richiesta dalle transazioni sulla lane nativa e l'esatta codifica protobuf dei messaggi personalizzati di QoreChain. È pensata per worker di hot wallet, backend di pagamento e dashboard e servizi simili.
 
 **`@qorechain/handles`** (0.1.0) risolve un `@handle` di QoreX in un indirizzo e verifica crittograficamente la risposta prima di restituirla. È pensato per wallet e servizi che permettono di digitare `@alice` invece di un indirizzo `qor1...`.
 
@@ -41,7 +41,7 @@ Nessuno dei due pacchetti riporta un repository sorgente nei metadati del regist
 npm install @qorechain/chain-bridge
 ```
 
-Porta con sé `@qorechain/wallet-adapter` (^0.4.0), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 ed ethers 6. Non esiste un quickstart testato; lo snippet qui sotto segue le tipizzazioni del pacchetto e la [guida all'integrazione per exchange](/developer-guide/exchange-integration#chain-bridge). Il 27 ottobre 2026 il costruttore, `featureIdsFor` e l'elenco dei metodi sono stati verificati sul pacchetto 0.2.3 pubblicato; nessuna transazione è stata inviata.
+Porta con sé `@qorechain/wallet-adapter` (^0.6.4), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 ed ethers 6. Non esiste un quickstart testato; lo snippet qui sotto segue le tipizzazioni del pacchetto e la [guida all'integrazione per exchange](/developer-guide/exchange-integration#chain-bridge). Il 27 ottobre 2026 il costruttore, `featureIdsFor` e l'elenco dei metodi sono stati verificati sul pacchetto 0.2.3 pubblicato; nessuna transazione è stata inviata.
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ Metodi principali:
 | `createVestingAccount`, `createPeriodicVestingAccount` | creazione di account di vesting | signer |
 | `featureIdsFor`, `normalizeChain` | helper locali | nessuna |
 
-Ogni chiamata restituisce `{ txHash, code, height, gasUsed }`, e una chiamata ibrida riporta anche `signBytesVersion`. Il prezzo del gas predefinito è 0,1 uqor per gas, che è il minimo della rete (un `sendTokens` da 300.000 gas costa 30.000 uqor a quel prezzo, e il default di 6.000.000 gas per una registrazione di chiave costa 600.000 uqor, che paghi una sola volta per account). La lane EVM usa 18 decimali: il `value` di `deployEvm` è in wei. Imposta `keyType: "eth_secp256k1"` nella configurazione per firmare con la chiave unificata eth-native (un'unica identità come `qor1`, `0x` e SVM) invece della chiave predefinita con coin type 118; quell'opzione è nel sorgente e nel README del wallet adapter ma non nelle tipizzazioni.
+Ogni chiamata restituisce `{ txHash, code, height, gasUsed }`, e una chiamata ibrida riporta anche `signBytesVersion`. Il prezzo del gas predefinito è 0,1 uqor per gas, che è il minimo della rete (un `sendTokens` da 300.000 gas costa 30.000 uqor a quel prezzo). Dalla 0.2.5 `registerPqc` simula la registrazione firmata e invia 1,4 volte il gas simulato (circa 400.000, una commissione di circa 0,04 QOR, pagata una sola volta per account), oppure 400.000 se il nodo non può simulare; un rifiuto in simulazione genera un'eccezione e non viene inviato nulla. Passa `gasLimit` per sceglierlo tu. La lane EVM usa 18 decimali: il `value` di `deployEvm` è in wei. Imposta `keyType: "eth_secp256k1"` nella configurazione per firmare con la chiave unificata eth-native (un'unica identità come `qor1`, `0x` e SVM) invece della chiave predefinita con coin type 118; quell'opzione è nel sorgente e nel README del wallet adapter ma non nelle tipizzazioni.
 
 ### Handle {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | Registry | Pacchetto | Versione | Link |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3 (pubblicato il 20 ottobre 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5 (pubblicato il 22 dicembre 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0 (pubblicato in agosto 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 Entrambi sono Apache-2.0 e pubblicati solo su npm (non su PyPI, crates.io, Maven Central né sul Go proxy). Nessuno dei due riporta un repository sorgente nei metadati del registry, quindi non c'è una pagina sorgente pubblica da collegare; il codice è nel tarball pubblicato. Per leggere le versioni attuali, vedi [Come ottenere le versioni attuali](/developer-tools/overview#live-versions).

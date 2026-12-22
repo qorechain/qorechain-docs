@@ -79,7 +79,7 @@ Bu bölümdeki sayfalar:
 
 | Sayfa | Kapsadığı konu |
 |---|---|
-| [Yenilikler](/qorel/whats-new) | 0.1.0'ın Hermes'in üzerine eklediği şeyler |
+| [Yenilikler](/qorel/whats-new) | Her sürümün Hermes'in üzerine eklediği şeyler |
 | [Kurulum](/qorel/install) | Tarball, `.deb`, `.rpm`, Homebrew, container, kaynaktan derleme ve her birinin doğrulanması |
 | [Hızlı Başlangıç](/qorel/quickstart) | Kurulumdan testnet'te ilk transfere |
 | [Yapılandırma](/qorel/configuration) | QoreChain zincir girişi, anahtarlar, gas ve güvenlik kontrolleri |

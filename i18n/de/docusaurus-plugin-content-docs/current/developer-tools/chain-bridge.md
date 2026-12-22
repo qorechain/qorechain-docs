@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Diese Seite behandelt zwei kleine serverseitige Pakete.
 
-**`@qorechain/chain-bridge`** (0.2.3) ist eine Node.js-Bibliothek für Backends, die auf QoreChain handeln, ohne dass eine Person an der Tastatur sitzt: Sie sendet QOR, registriert den ML-DSA-87-Schlüssel eines Kontos, registriert Light Nodes, deployt Contracts und vergibt und widerruft für den Inhaber des Lizenz-Autoritätsschlüssels der Chain Lizenzen. Sie übernimmt die beiden Dinge, die ein gewöhnliches Backend nicht allein kann: die hybride ML-DSA-87-Signatur, die Transaktionen der nativen Lane benötigen, und die exakte Protobuf-Kodierung der benutzerdefinierten Nachrichten von QoreChain. Sie richtet sich an Hot-Wallet-Worker, Zahlungs- und Dashboard-Backends und ähnliche Dienste.
+**`@qorechain/chain-bridge`** (0.2.5) ist eine Node.js-Bibliothek für Backends, die auf QoreChain handeln, ohne dass eine Person an der Tastatur sitzt: Sie sendet QOR, registriert den ML-DSA-87-Schlüssel eines Kontos, registriert Light Nodes, deployt Contracts und vergibt und widerruft für den Inhaber des Lizenz-Autoritätsschlüssels der Chain Lizenzen. Sie übernimmt die beiden Dinge, die ein gewöhnliches Backend nicht allein kann: die hybride ML-DSA-87-Signatur, die Transaktionen der nativen Lane benötigen, und die exakte Protobuf-Kodierung der benutzerdefinierten Nachrichten von QoreChain. Sie richtet sich an Hot-Wallet-Worker, Zahlungs- und Dashboard-Backends und ähnliche Dienste.
 
 **`@qorechain/handles`** (0.1.0) löst einen QoreX-`@handle` in eine Adresse auf und verifiziert die Antwort kryptografisch, bevor sie zurückgegeben wird. Es richtet sich an Wallets und Dienste, die eine Person `@alice` statt einer `qor1...`-Adresse eintippen lassen.
 
@@ -41,7 +41,7 @@ Keines der beiden Pakete nennt in seinen Registry-Metadaten ein Quell-Repository
 npm install @qorechain/chain-bridge
 ```
 
-Es zieht `@qorechain/wallet-adapter` (^0.4.0), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 und ethers 6 nach sich. Es gibt dafür keinen getesteten Quickstart; das Snippet unten folgt den Typings des Pakets und dem [Leitfaden zur Börsenintegration](/developer-guide/exchange-integration#chain-bridge). Am 27. Oktober 2026 wurden der Konstruktor, `featureIdsFor` und die Liste der Methoden gegen das veröffentlichte Paket 0.2.3 geprüft; es wurde keine Transaktion gesendet.
+Es zieht `@qorechain/wallet-adapter` (^0.6.4), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 und ethers 6 nach sich. Es gibt dafür keinen getesteten Quickstart; das Snippet unten folgt den Typings des Pakets und dem [Leitfaden zur Börsenintegration](/developer-guide/exchange-integration#chain-bridge). Am 27. Oktober 2026 wurden der Konstruktor, `featureIdsFor` und die Liste der Methoden gegen das veröffentlichte Paket 0.2.3 geprüft; es wurde keine Transaktion gesendet.
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ Wichtigste Methoden:
 | `createVestingAccount`, `createPeriodicVestingAccount` | Erstellung von Vesting-Konten | Signierer |
 | `featureIdsFor`, `normalizeChain` | lokale Helfer | keiner |
 
-Jeder Aufruf liefert `{ txHash, code, height, gasUsed }`, und ein hybrider Aufruf meldet zusätzlich `signBytesVersion`. Der Standard-Gaspreis ist 0,1 uqor pro Gas, die Untergrenze des Netzwerks (ein `sendTokens` mit 300.000 Gas kostet zu diesem Preis 30.000 uqor und das Standard-Gas von 6.000.000 für eine Schlüsselregistrierung 600.000 uqor, die Sie einmal pro Konto zahlen). Die EVM-Lane verwendet 18 Dezimalstellen: Der `value` von `deployEvm` ist in Wei. Setzen Sie `keyType: "eth_secp256k1"` in der Konfiguration, um mit dem vereinheitlichten eth-nativen Schlüssel (eine Identität als `qor1`, `0x` und SVM) statt mit dem Standardschlüssel vom Coin-Typ 118 zu signieren; diese Option steht im Quellcode und in der README des Wallet-Adapters, aber nicht in den Typings.
+Jeder Aufruf liefert `{ txHash, code, height, gasUsed }`, und ein hybrider Aufruf meldet zusätzlich `signBytesVersion`. Der Standard-Gaspreis ist 0,1 uqor pro Gas, die Untergrenze des Netzwerks (ein `sendTokens` mit 300.000 Gas kostet zu diesem Preis 30.000 uqor). Seit 0.2.5 simuliert `registerPqc` die signierte Registrierung und sendet das 1,4-Fache des simulierten Gases (etwa 400.000, eine Gebühr von etwa 0,04 QOR, einmal pro Konto gezahlt), oder 400.000, wenn der Node nicht simulieren kann; eine Ablehnung in der Simulation wirft einen Fehler, und es wird nichts gesendet. Übergeben Sie `gasLimit`, um den Wert selbst zu wählen. Die EVM-Lane verwendet 18 Dezimalstellen: Der `value` von `deployEvm` ist in Wei. Setzen Sie `keyType: "eth_secp256k1"` in der Konfiguration, um mit dem vereinheitlichten eth-nativen Schlüssel (eine Identität als `qor1`, `0x` und SVM) statt mit dem Standardschlüssel vom Coin-Typ 118 zu signieren; diese Option steht im Quellcode und in der README des Wallet-Adapters, aber nicht in den Typings.
 
 ### Handles {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | Registry | Paket | Version | Link |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3 (veröffentlicht am 20. Oktober 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5 (veröffentlicht am 22. Dezember 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0 (veröffentlicht im August 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 Beide stehen unter Apache-2.0 und sind nur auf npm veröffentlicht (nicht auf PyPI, crates.io, Maven Central oder dem Go-Proxy). Keines nennt in seinen Registry-Metadaten ein Quell-Repository, es gibt also keine öffentliche Quellcode-Seite zum Verlinken; der Code liegt im veröffentlichten Tarball. Zum Lesen der Live-Versionen siehe [So erhalten Sie Live-Versionen](/developer-tools/overview#live-versions).

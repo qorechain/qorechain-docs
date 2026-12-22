@@ -11,7 +11,7 @@ QoreSign este o bibliotecă open-source pentru semnarea hibridă secp256k1 + ML-
 
 QoreSign permite unui portofel diferit de cel propriu al QoreChain să deriveze cheia ML-DSA-87 a unui cont, să semneze cu ambele chei tranzacțiile de pe lane-ul nativ, să verifice local semnăturile hibride, să semneze mesaje arbitrare, să simuleze o tranzacție înainte de semnare, să citească înapoi cum a fost protejată o tranzacție confirmată și să implementeze Sign In With QoreChain. Este un strat subțire peste bindingurile [`qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) și nu adaugă primitive criptografice proprii. Este întreținut de QoreChain Association sub licența Apache-2.0.
 
-Versiunea curentă este **0.2.0** (publicată la 10 și 11 noiembrie 2026). Este publicată în TypeScript, Rust, Go, Kotlin (JVM și Android), Swift și, de la 0.1.1, Python. Pe Maven Central, 0.2.0 este publicat (verificat la 11 noiembrie 2026; vezi [Unde este publicat](#where-published)). Sursa, exemplele și vectorii de test se găsesc în depozitul [qorechain/qoresign](https://github.com/qorechain/qoresign). Funcționează pe mainnet (`qorechain-vladi`) și pe testnet (`qorechain-diana`).
+Versiunea curentă este **0.3.2** (22 decembrie 2026). Este publicată în TypeScript, Rust, Go, Swift și, de la 0.1.1, Python, și pe Maven Central pentru Kotlin (JVM și Android), unde versiunea este **0.3.1** (verificat la 23 decembrie 2026; vezi [Unde este publicat](#where-published)). Sursa, exemplele și vectorii de test se găsesc în depozitul [qorechain/qoresign](https://github.com/qorechain/qoresign). Funcționează pe mainnet (`qorechain-vladi`) și pe testnet (`qorechain-diana`).
 
 ## Ce face QoreSign pe fiecare lane {#lanes}
 
@@ -31,20 +31,32 @@ Nucleul offline, identic în fiecare limbaj:
 - Construiește și parsează adrese `qor1` pentru conturi `secp256k1` și `eth_secp256k1`.
 - Semnează o tranzacție de pe lane-ul nativ cu ambele chei (`signHybrid`) sau adaugă doar stratul ML-DSA-87 la un corp construit de un dApp (`signPqLayer`). Semnăturile ML-DSA-87 sunt deterministe implicit; semnarea hedged este o opțiune, iar rețeaua le acceptă pe amândouă. secp256k1 folosește RFC 6979 cu low-S.
 - Calculează sign-bytes hibrid v1 și v2 (`hybridSignBytes`) și verifică o tranzacție hibridă completă (`verifyHybridTx`) sau doar stratul ML-DSA-87 (`verifyPqLayer`).
-- Construiește `MsgRegisterPQCKeyV2` cu dovadă de posesie (`buildRegisterPqKeyMessage`, `signProofOfPossession`) și refuză cheile publice degenerate.
+- Construiește `MsgRegisterPQCKeyV2` cu dovadă de posesie (`buildRegisterPqKeyMessage`, `signProofOfPossession`) și refuză cheile publice degenerate (de la 0.3.2, cheile publice cu o structură invalidă sunt refuzate).
 - Semnează și verifică mesaje arbitrare (`signMessage`, `verifyMessage`) și implementează Sign In With QoreChain v1 (`createSiwqMessage`, `signSiwq`, `verifySiwq`).
 - Aplică în cod regulile pe lane-uri (`decideLane`, `assertHybridLane`, `evaluateLayerState`). Erorile poartă un cod stabil, comun tuturor limbajelor (`QoreSignError`, de exemplu `INVALID_MNEMONIC`, `LANE_NOT_AVAILABLE`, `KEY_NOT_REGISTERED`).
 
 Helperi de rețea (TypeScript `@qorechain/qoresign/network`; Go `github.com/qorechain/qoresign/go/network` le are pe toate, cu excepția celor două noi):
 
 - `fetchPqKeyStatus`: dacă o cheie ML-DSA-87 este înregistrată pentru o adresă și care anume.
-- `resolveSignBytesVersion`: ce formă de sign-bytes verifică rețeaua. De la 0.2.0 citește mai întâi intrarea `pqc-sign-bytes-v2` din lista de funcționalități de protocol a rețelei și folosește verificarea upgrade-ului aplicat doar când lista nu poate fi citită.
-- `simulateTx` (gas consumat, limită de gas sugerată, variații de sold pe adresă), `suggestGasLimit`, `broadcastTx` și `submitWithSignBytesFallback` (o reîncercare cu cealaltă formă de sign-bytes când rețeaua o refuză pe prima).
+- `resolveSignBytesVersion`: ce formă de sign-bytes verifică rețeaua. De la 0.2.0 citește mai întâi intrarea `pqc-sign-bytes-v2` din lista de funcționalități de protocol a rețelei. De la 0.3.0, un comutator care nu este listat, sau este listat ca oprit, este verificat față de planurile de upgrade aplicate, în loc să fie citit ca v1.
+- `simulateTx` (gas consumat, limită de gas sugerată, variații de sold pe adresă), `suggestGasLimit`, `broadcastTx` și `submitWithSignBytesFallback` (o reîncercare când rețeaua refuză versiunea de sign-bytes; de la 0.3.0 doar de la v1 la v2, dacă nu setați `allowV1Fallback`).
 - `assertPqLayerMatchesRegisteredKey`: verifică un strat furnizat de un dApp față de cheia de pe lanț, înainte ca portofelul să adauge semnătura clasică. De la 0.2.0 verifică față de versiunea sign-bytes a rețelei.
 - `verifySiwqWithChain` și `verifyMessageWithChain`: verificare față de cheia înregistrată pe lanț.
 - `fetchCommittedExtensionTypeUrls`: citește înapoi ce extensii a purtat o tranzacție confirmată.
 - De la 0.1.1, doar TypeScript: `inspectTransaction` și `fetchEvmWindow`, descrise mai jos.
 - Nou în 0.2.0, TypeScript și Go: `fetchProtocolFeature`; TypeScript exportă și `PROTOCOL_FEATURES_PATH` și `SIGN_BYTES_V2_FEATURE`.
+
+## Noutăți în versiunile 0.3.0 până la 0.3.2 {#new-in-0-3}
+
+Modificări de comportament când faceți upgrade de la 0.2.x:
+
+- **Sign In With QoreChain are nevoie de chain id (0.3.0).** Fiecare verificator cere chain id-ul așteptat; o valoare lipsă sau goală eșuează cu `INVALID_ARGUMENT`.
+- **Vârsta maximă se aplică fiecărui mesaj (0.3.0),** și atunci când `Expiration Time` este mai târziu. Transmiteți o vârstă maximă mai mare dacă mesajele dumneavoastră sunt valabile mai mult de 10 minute.
+- **Domeniul trebuie să fie un host simplu** cu un port opțional (0.3.0). Un URI al cărui host diferă de domeniu este refuzat cu `SIWQ_DOMAIN_MISMATCH`.
+- **Ajutoare de rețea mai stricte (0.3.0).** `inspectTransaction` raportează nivelul `pqc` doar când ambele semnături se verifică și `pqc-layer-present` când stratul există, dar acestea nu au putut fi verificate sau nu au trecut verificarea. `submitWithSignBytesFallback` nu semnează din nou peste v1 decât dacă setați `allowV1Fallback`. `simulateTx` și `broadcastTx` refuză răspunsurile incomplete.
+- **Chei (0.3.0 până la 0.3.2).** Verificarea returnează false pentru o cheie publică a cărei parte `t1` este formată doar din zerouri, iar de la 0.3.2 cheile publice cu o structură invalidă sunt refuzate. TypeScript adaugă `hasWeakKeyStructure`, Go `HasWeakKeyStructure`, iar Rust `has_weak_key_structure`.
+- **Passphrase-uri.** Un passphrase BIP-39 schimbă cheia clasică și adresa, nu cheia canonică ML-DSA-87; biblioteca avertizează când este transmis unul.
+- **Bibliotecă.** 0.3.1 și 0.3.2 actualizează biblioteca post-cuantică, la `qorechain-pqc` 0.2.6 în 0.3.2.
 
 ## Noutăți în 0.2.0 {#new-in-0-2-0}
 
@@ -71,7 +83,7 @@ Publicat la 10 și 11 noiembrie 2026 (release v0.2.0 pe GitHub la 11 noiembrie).
 - semnatarul: adresă, tip de cheie, cheie publică și secvență;
 - dacă semnătura clasică se verifică;
 - starea stratului ML-DSA-87: prezent sau nu, câte straturi, dacă stratul se verifică față de cheia pe care semnatarul o are înregistrată acum și ce formă de sign-bytes a folosit;
-- un nivel de securitate, cu aceeași clasificare ca explorerul public: `pqc` (poartă stratul ML-DSA-87), `enrollment` (înregistrează sau rotește o cheie ML-DSA-87, care se semnează intenționat cu cheia clasică), `shake` (o tranzacție de pe lane-ul nativ fără strat) sau `classical` (o tranzacție de pe lane-ul EVM).
+- un nivel de securitate: `pqc` (de la 0.3.0, se verifică atât semnătura clasică, cât și stratul ML-DSA-87), `pqc-layer-present` (de la 0.3.0, stratul există, dar semnăturile nu au putut fi verificate sau nu au trecut verificarea), `enrollment` (înregistrează sau rotește o cheie ML-DSA-87, care se semnează intenționat cu cheia clasică), `shake` (o tranzacție de pe lane-ul nativ fără strat) sau `classical` (o tranzacție de pe lane-ul EVM).
 
 Returnează `undefined` pentru un hash pe care rețeaua nu-l cunoaște. Transmiteți un endpoint `rpc` pentru a citi de la un nod octeții exacți confirmați; fără el, funcția folosește octeți re-codificați de gateway-ul REST. Nu trimite nimic și nu are nevoie de cont sau de cheie.
 
@@ -126,11 +138,11 @@ Dimensiuni (FIPS 204 și [ghidul de dimensiuni](/qoresign/guides/sizes-and-trans
 |---|---|---|---|
 | TypeScript | [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | `npm install @qorechain/qoresign` | Node.js 20 sau mai nou; browsere |
 | Rust | [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) (numele bibliotecii `qoresign`) | `cargo add qorechain-qoresign` | Rust stable |
-| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.2.0` | Go 1.25 |
-| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; wheel-uri pentru macOS 11+ (arm64, x86_64) și Linux (x86_64, aarch64); încă fără wheel pentru Windows, celelalte platforme se construiesc din distribuția sursă (necesită Rust 1.95) |
-| Swift | `QoreSign` din [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) (binary framework în release-ul GitHub) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, produs `QoreSign` | iOS 16, macOS 13 |
-| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.2.0")` publicat pe Maven Central, 0.2.0 (verificat la 11 noiembrie 2026) | Java 17, Kotlin 2.3 sau mai nou; biblioteci native pentru macOS (arm64, x86-64), Linux (x86-64, arm64) și Windows (x86-64) |
-| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.2.0")` publicat pe Maven Central, 0.2.0 (verificat la 11 noiembrie 2026) | API 24, Kotlin 2.3 sau mai nou; `arm64-v8a`, `armeabi-v7a`, `x86_64`; reguli R8 keep incluse |
+| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.3.2` | Go 1.25 |
+| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; wheel-uri pentru macOS 11+ (arm64, x86_64), Linux (x86_64, aarch64) și Windows (x86_64); celelalte platforme se construiesc din distribuția sursă (necesită un toolchain Rust) |
+| Swift | `QoreSign` din [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) (binary framework în release-ul GitHub) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, produs `QoreSign` | iOS 16, macOS 13 |
+| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.3.1")` (pe Maven Central, verificat la 23 decembrie 2026) | Java 17, Kotlin 2.3 sau mai nou; biblioteci native pentru macOS (arm64, x86-64), Linux (x86-64, arm64) și Windows (x86-64) |
+| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.3.1")` (pe Maven Central, verificat la 23 decembrie 2026) | API 24, Kotlin 2.3 sau mai nou; `arm64-v8a`, `armeabi-v7a`, `x86_64`; reguli R8 keep incluse |
 
 :::note Versiunea compilatorului Kotlin
 Artefactele Kotlin și Android au nevoie în proiectul dumneavoastră de compilatorul **Kotlin 2.3 sau mai nou**. Un proiect pe Kotlin 2.1 nu se compilează împotriva lor. Ridicați versiunea Kotlin a build-ului înainte de a adăuga dependența.
@@ -180,7 +192,7 @@ Numele sunt date în forma TypeScript. Go folosește aceleași nume în stilul G
 | `verifyHybridTx`, `verifyPqLayer` | verificare locală | toate |
 | `buildRegisterPqKeyMessage`, `signProofOfPossession`, `verifyProofOfPossession` | înregistrarea cheii cu dovadă de posesie | toate |
 | `signMessage`, `verifyMessage` | semnarea de mesaje arbitrare (ADR-36 plus ML-DSA-87) | toate |
-| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (vârstă maximă și marcaje de timp stricte de la 0.2.0) | toate |
+| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (vârstă maximă și marcaje de timp stricte de la 0.2.0; chain id-ul așteptat este obligatoriu de la 0.3.0) | toate |
 | `parseSiwqTimestamp` | milisecundele Unix ale unui marcaj în gramatica strictă (0.2.0) | TypeScript, Go (`ParseSiwqTimestamp`) |
 | `decideLane`, `assertHybridLane`, `evaluateLayerState` | regulile pe lane-uri; detectarea unui strat omis | toate |
 | `fetchPqKeyStatus`, `resolveSignBytesVersion`, `simulateTx`, `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`, `assertPqLayerMatchesRegisteredKey`, `verifySiwqWithChain`, `verifyMessageWithChain`, `fetchCommittedExtensionTypeUrls` | helperi de rețea | TypeScript, Go |
@@ -232,7 +244,7 @@ Referința API: într-o clonă a depozitului, rulați `pnpm -C packages/ts docs`
 - `inspectTransaction` și `fetchEvmWindow` există doar în TypeScript. `inspectTransaction` verifică stratul față de cheia pe care semnatarul o are înregistrată acum, așa că, după o rotație de cheie, o tranzacție mai veche raportează `verified: false`.
 - Derivarea canonică necesită mnemonica. Portofelele fără ea (chei păstrate în hardware) generează o cheie aleatoare (`pqKeyFromSeed`) sau folosesc draftul HD și înregistrează acea cheie. Mnemonica trebuie să fie în formă canonică (litere mici, spații simple); alte scrieri sunt refuzate, nu normalizate.
 - Derivarea HD (`deriveHdPqKey`) este un draft și se poate schimba.
-- Python nu are încă wheel pentru Windows. Kotlin și Android au nevoie de compilatorul Kotlin 2.3 sau mai nou.
+- Kotlin și Android au nevoie de compilatorul Kotlin 2.3 sau mai nou.
 - Implementările ML-DSA-87 și secp256k1 provin din `qorechain-pqc` (construit pe `@noble/post-quantum`, `fips204` și Cloudflare CIRCL) și din `@noble/curves`, `k256` și `decred/secp256k1`.
 
 ## Note de securitate {#security}
@@ -248,19 +260,19 @@ Referința API: într-o clonă a depozitului, rulați `pnpm -C packages/ts docs`
 
 ## Unde este publicat {#where-published}
 
-Versiuni verificate în registre la 11 noiembrie 2026.
+Versiuni verificate în registre la 23 decembrie 2026.
 
 | Registru | Pachet | Versiune | Link |
 |---|---|---|---|
-| npm | `@qorechain/qoresign` | 0.2.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
-| crates.io | `qorechain-qoresign` | 0.2.0 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
-| Go module proxy | `github.com/qorechain/qoresign/go` | v0.2.0 (tag `go/v0.2.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
-| Maven Central | `io.github.qorechain:qoresign` | Publicat (Maven Central, v0.2.0), verificat la 11 noiembrie 2026 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
-| Maven Central | `io.github.qorechain:qoresign-android` | Publicat (Maven Central, v0.2.0), verificat la 11 noiembrie 2026 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
-| PyPI | `qorechain-qoresign` | 0.2.0 (wheel-uri macOS arm64 și x86_64, Linux x86_64 și aarch64, distribuție sursă) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
-| Swift Package Manager | `QoreSign` din `github.com/qorechain/qoresign` | 0.2.0 (binarul `QoreSignFFI.xcframework.zip` în release) | [Release GitHub](https://github.com/qorechain/qoresign/releases/tag/v0.2.0) |
+| npm | `@qorechain/qoresign` | 0.3.2 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
+| crates.io | `qorechain-qoresign` | 0.3.2 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
+| Go module proxy | `github.com/qorechain/qoresign/go` | v0.3.2 (tag `go/v0.3.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
+| Maven Central | `io.github.qorechain:qoresign` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
+| Maven Central | `io.github.qorechain:qoresign-android` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
+| PyPI | `qorechain-qoresign` | 0.3.2 (wheel-uri pentru macOS arm64 și x86_64, Linux x86_64 și aarch64, Windows x86_64, plus sursa) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
+| Swift Package Manager | `QoreSign` din `github.com/qorechain/qoresign` | 0.3.2 (framework binar în release) | [Release GitHub](https://github.com/qorechain/qoresign/releases/tag/v0.3.2) |
 
-Depozit: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (release-urile v0.1.0, v0.1.1, v0.2.0).
+Depozit: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (release-urile v0.1.0 până la v0.3.2).
 
 ## Pagini conexe {#related}
 

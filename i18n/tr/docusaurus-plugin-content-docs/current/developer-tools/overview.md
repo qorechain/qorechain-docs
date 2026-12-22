@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain, geliştirici araçlarını genel kayıt defterlerinde (npm, PyPI, crates.io, Go modül proxy'si, Maven Central ve Swift Package Manager) küçük paketler olarak yayınlar. Bu sayfa dizindir: her paketin ne işe yaradığı, tam kayıt defteri adı, dili, güncel sürümü, kurulum komutu ve durumu ile nasıl kullanılacağını nerede okuyacağınız. QoreChain üzerinde dApp, cüzdan, arka uç ve rollup geliştiren ve bir kılavuzu okumadan önce doğru paketi seçmek isteyen geliştiriciler içindir.
 
-Tablolardaki sürümler 11 Aralık 2026 tarihinde kayıt defterlerinden okunmuştur. Mainnet `qorechain-vladi` v3.3.0 çalıştırır (22 Aralık 2026'da 4.881.500 yüksekliğinde, yönetişim önerisi 22 ile uygulandı; v3.2.10, 9 Aralık'ta 4.653.500 yüksekliğinde, öneri 21; v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de). Testnet `qorechain-diana` v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da ve v3.2.10'u 24 Kasım 2026'da, v3.3.0'ı ise 8 Aralık 2026'da (11.529.500 yüksekliği, testnet önerisi 73) uyguladı; yani her iki ağ da artık v3.3.0 çalıştırır. Bu tablolardaki hiçbir paketin, sayfasında aksi belirtilmedikçe v3.2.7 mesajları için oluşturucusu yoktur. Yayınlanmış olarak listelenen her paket Apache-2.0 lisanslıdır.
+Tablolardaki sürümler 23 Aralık 2026 tarihinde kayıt defterlerinden okunmuştur. Mainnet `qorechain-vladi` v3.3.0 çalıştırır (22 Aralık 2026'da 4.881.500 yüksekliğinde, yönetişim önerisi 22 ile uygulandı; v3.2.10, 9 Aralık'ta 4.653.500 yüksekliğinde, öneri 21; v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de). Testnet `qorechain-diana` v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da ve v3.2.10'u 24 Kasım 2026'da, v3.3.0'ı ise 8 Aralık 2026'da (11.529.500 yüksekliği, testnet önerisi 73) uyguladı; yani her iki ağ da artık v3.3.0 çalıştırır. Bu tablolardaki hiçbir paketin, sayfasında aksi belirtilmedikçe v3.2.7 mesajları için oluşturucusu yoktur. Yayınlanmış olarak listelenen her paket Apache-2.0 lisanslıdır.
 
 ## Yenilikler {#innovations}
 
@@ -40,7 +40,7 @@ Ne geliştirdiğinize göre seçin.
 | QoreChain'i saklama kuruluşu veya borsa olarak entegre etmek (adres kontrolleri, çekim doğrulaması, para yatırma kaydı) | Saklama kiti | [Saklama kiti](/developer-tools/custody-kit) |
 | Bir düğümün, bir ağın veya Solidity kaynaklarının kriptografisini CycloneDX CBOM olarak envantere almak | QoreScan | [QoreScan](/developer-tools/qorescan) |
 | Testnet üzerinde izinli bir gerçek dünya varlığı token'ının prototipini yapmak (ERC-3643, CMTAT, kısıtlı paylı kasalar, kuantum sonrası hamil kontrolü) | Asset Kit | [Asset Kit](/developer-tools/asset-kit) |
-| QoreChain üzerinde Foundry, Hardhat veya viem ile Solidity ya da CosmWasm projeleri geliştirmek ve test etmek | Zincir geliştirici kiti (SDK 0.15.0'a dahil) | [Zincir geliştirici kiti](/developer-tools/chain-dev-sdk) |
+| QoreChain üzerinde Foundry, Hardhat veya viem ile Solidity ya da CosmWasm projeleri geliştirmek ve test etmek | Zincir geliştirici kiti (SDK 0.16.2'a dahil) | [Zincir geliştirici kiti](/developer-tools/chain-dev-sdk) |
 
 Bir paket kurun ve önce hızlı başlangıcını genel testnet üzerinde çalıştırın. Okumalar için hesap, anahtar veya ücret gerekmez.
 
@@ -84,31 +84,31 @@ Kılavuzlar: [SDK genel bakış](/sdk/overview), [Kurulum](/sdk/install), [React
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.15.0 | `npm install @qorechain/sdk` | Yayınlandı |
-| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.15.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Yayınlandı. Provider, hook'lar, `ConnectButton` ve PQC durum rozeti (`PqcStatusBadge` ve 0.10.0'dan korunan `QuantumSafeBadge`) |
-| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.15.0 | `npm install @qorechain/evm viem` | Yayınlandı. viem zincir tanımlarını ve EVM pencere yardımcılarını içerir (bkz. [Zincir geliştirici kiti](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.15.0 | `npm install @qorechain/svm @solana/web3.js` | Yayınlandı. SVM rayı ana ağda kapalıdır (orada yalnızca okuma), test ağında açıktır |
-| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.15.0 | `npx create-qorechain-dapp my-dapp` | Yayınlandı. Yedi şablon |
-| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.15.0 | `pip install qorechain-sdk` | Yayınlandı |
-| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.15.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Yayınlandı |
-| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.15.1 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1` | Yayınlandı |
-| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.15.1 | `implementation("io.github.qorechain:qorechain-sdk:0.15.1")` | Yayımlandı (Maven Central, v0.15.1; JDK 17+) |
+| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.16.2 | `npm install @qorechain/sdk` | Yayınlandı |
+| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.16.2 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Yayınlandı. Provider, hook'lar, `ConnectButton` ve PQC durum rozeti (`PqcStatusBadge` ve 0.10.0'dan korunan `QuantumSafeBadge`) |
+| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.16.2 | `npm install @qorechain/evm viem` | Yayınlandı. viem zincir tanımlarını ve EVM pencere yardımcılarını içerir (bkz. [Zincir geliştirici kiti](#group-chain-dev-sdk)) |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.16.2 | `npm install @qorechain/svm @solana/web3.js` | Yayınlandı. SVM rayı ana ağda kapalıdır (orada yalnızca okuma), test ağında açıktır |
+| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.16.2 | `npx create-qorechain-dapp my-dapp` | Yayınlandı. Yedi şablon |
+| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.16.2 | `pip install qorechain-sdk` | Yayınlandı |
+| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.16.2 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Yayınlandı |
+| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.16.2 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2` | Yayınlandı |
+| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.16.1 | `implementation("io.github.qorechain:qorechain-sdk:0.16.1")` | Yayımlandı (Maven Central, v0.16.1; JDK 17+) |
 
-SDK 0.15.0 güncel sürümdür (19 Kasım 2026; npm paketleri 9 Aralık 2026) ve Go ile Java SDK'ları 0.15.1'dedir (24 Kasım 2026). 0.15.0, beş dilin tümünde bir düzeltme ve sağlamlaştırma sürümüdür; Rust'ta `derive_pqc_canonical` artık bir `Result` döndürür (geriye uyumsuz bir değişiklik). 0.15.1 (Go ve Java), Go'da mnemonic normalleştirmesini ve Java'da Base58 çözmeyi düzeltir. SDK 0.14.0 (12 Kasım 2026) zincir v3.2.8 için istemci desteği ekledi: anahtar bağlantıları için sahiplik kanıtı, değer taşıyan anahtarlar için harcama kuralları, tüm alanlı yönetişim parametresi güncellemeleri, yürütme sonuçları, yeni EVM pencere kapsamı alanları, gas limitleri; bkz. [0.14.0 neyi değiştiriyor](/sdk/install#whats-new-0140). SDK 0.13.0 (11 Kasım 2026) seed yolu hesap yardımcısını değiştirdi; bu yardımcı artık bir `QRC1` kurtarma kodu veya bağımsız 32 baytlık bir PQC sırrı gerektirir; mnemonic hesapları, imzalama ve zincir davranışı değişmemiştir; bkz. [0.13.0 neyi değiştiriyor](/sdk/install#whats-new-0130). SDK 0.12.0, 30 Ekim 2026'dan itibaren güncel sürümdü. 0.10.0 ile karşılaştırıldığında ön ayarlar varsayılan olarak herkese açık uç noktaları kullanır (mainnet `api.qore.host`, `rpc.qore.host`, `evm.qore.host`; testnet için `-testnet` ana bilgisayarları; önceden varsayılan localhost'tu), yerel ön ayarın zincir kimliği `qorechain-devnet`'tir, v3.2.5 veya daha yeni düğümlerde gaz kesindir (simülasyon çarpı 1,02 artı 2.000; eski yol eski düğümler için korunur), ML-KEM-1024 anahtar kayıt defteri desteklenir (kaydetme, silme ve `/qorechain/pqc/v1/kem/\{address\}` sorgusu) ve [zincir geliştirici kiti](#group-chain-dev-sdk) dahildir. Hibrit imzalama değişmemiştir. Python, Rust, Go ve Java paketleri doğrudan 0.10.0'dan 0.12.0'a geçti; beş npm paketinin ayrıca kit içeriğini taşıyan bir 0.11.0 sürümü de vardır (29 Ekim 2026), 0.12.0 onun yerini alır.
+SDK 0.16.2 güncel sürümdür (22 Aralık 2026); Java SDK'sı 0.16.1'dedir ve Java 0.16.2, 1 Ocak 2027'den sonra gelecektir. 0.16.0 ile 0.16.2 arası zincir v3.2.9 ile v3.3.0 için istemci desteği ekler ve bazı davranışları değiştirir; bkz. [0.16.0 ile 0.16.2 arasındaki değişiklikler](/sdk/install#whats-new-0160). 0.15.0 (19 Kasım 2026) ve 0.15.1 (Go ve Java) düzeltme ve sağlamlaştırma sürümleriydi. SDK 0.14.0 (12 Kasım 2026) zincir v3.2.8 için istemci desteği ekledi: anahtar bağlantıları için sahiplik kanıtı, değer taşıyan anahtarlar için harcama kuralları, tüm alanlı yönetişim parametresi güncellemeleri, yürütme sonuçları, yeni EVM pencere kapsamı alanları, gas limitleri; bkz. [0.14.0 neyi değiştiriyor](/sdk/install#whats-new-0140). SDK 0.13.0 (11 Kasım 2026) seed yolu hesap yardımcısını değiştirdi; bu yardımcı artık bir `QRC1` kurtarma kodu veya bağımsız 32 baytlık bir PQC sırrı gerektirir; mnemonic hesapları, imzalama ve zincir davranışı değişmemiştir; bkz. [0.13.0 neyi değiştiriyor](/sdk/install#whats-new-0130). SDK 0.12.0, 30 Ekim 2026'dan itibaren güncel sürümdü. 0.10.0 ile karşılaştırıldığında ön ayarlar varsayılan olarak herkese açık uç noktaları kullanır (mainnet `api.qore.host`, `rpc.qore.host`, `evm.qore.host`; testnet için `-testnet` ana bilgisayarları; önceden varsayılan localhost'tu), yerel ön ayarın zincir kimliği `qorechain-devnet`'tir, v3.2.5 veya daha yeni düğümlerde gaz kesindir (simülasyon çarpı 1,02 artı 2.000; eski yol eski düğümler için korunur), ML-KEM-1024 anahtar kayıt defteri desteklenir (kaydetme, silme ve `/qorechain/pqc/v1/kem/\{address\}` sorgusu) ve [zincir geliştirici kiti](#group-chain-dev-sdk) dahildir. Hibrit imzalama değişmemiştir. Python, Rust, Go ve Java paketleri doğrudan 0.10.0'dan 0.12.0'a geçti; beş npm paketinin ayrıca kit içeriğini taşıyan bir 0.11.0 sürümü de vardır (29 Ekim 2026), 0.12.0 onun yerini alır.
 
 ### QoreSign {#group-qoresign}
 
-Kılavuzlar: [QoreSign genel bakış](/qoresign/overview), [Hızlı başlangıç](/qoresign/quickstart), [Test vektörleri](/qoresign/vectors). Kaynak: [qorechain/qoresign](https://github.com/qorechain/qoresign). 0.2.0 sürümü 10 ve 11 Kasım 2026'da yayınlandı (0.1.1 27 Ekim 2026'da). Swift, Kotlin ve Python kullanıcıları paketi ve yerel kütüphanesini birlikte yükseltir; bkz. [0.2.0'daki yenilikler](/qoresign/overview#new-in-0-2-0). QoreSign yerel olarak imzalar; sizin için anahtar tutmaz ve eşik (threshold), MPC veya donanım cüzdanı imzalaması yapmaz.
+Kılavuzlar: [QoreSign genel bakış](/qoresign/overview), [Hızlı başlangıç](/qoresign/quickstart), [Test vektörleri](/qoresign/vectors). Kaynak: [qorechain/qoresign](https://github.com/qorechain/qoresign). 0.3.2 sürümü 22 Aralık 2026'da yayınlandı (0.3.0 15 Aralık'ta, 0.3.1 17 Aralık'ta). 0.3.0'dan itibaren her Sign In With QoreChain doğrulayıcısı beklenen zincir kimliğini gerektirir. 0.3.2'den itibaren yapısı geçersiz açık anahtarlar reddedilir. Maven Central 0.3.1'dedir. Swift, Kotlin ve Python kullanıcıları paketi ve yerel kütüphanesini birlikte yükseltir. QoreSign yerel olarak imzalar; sizin için anahtar tutmaz ve eşik (threshold), MPC veya donanım cüzdanı imzalaması yapmaz.
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | TypeScript | 0.2.0 | `npm install @qorechain/qoresign` | Yayınlandı. `inspectTransaction` ve `fetchEvmWindow` (0.1.1'den beri) ile 0.2.0'da yeni olan `parseSiwqTimestamp` ve `fetchProtocolFeature` içerir |
-| [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) | Rust (`qoresign` olarak içe aktarılır) | 0.2.0 | `cargo add qorechain-qoresign` | Yayınlandı |
-| [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | Go | v0.2.0 | `go get github.com/qorechain/qoresign/go@v0.2.0` | Yayınlandı |
-| [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) | Python 3.9+ (`qoresign` olarak içe aktarılır) | 0.2.0 | `pip install qorechain-qoresign` | Yayınlandı (Python 0.1.1'den beri). macOS (arm64, x86_64) ve Linux (x86_64, aarch64) için wheel'ler; henüz Windows wheel'i yok. Yalnızca çevrimdışı işlevler |
-| `QoreSign` (Swift paketi) | Swift (iOS 16+, macOS 13+) | 0.2.0 | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, ürün `QoreSign` | Bir GitHub sürümü olarak yayınlandı; ikili framework buradan indirilir |
-| [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.2.0 | `implementation("io.github.qorechain:qoresign:0.2.0")` | Yayımlandı (Maven Central, v0.2.0) |
-| [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.2.0 | `implementation("io.github.qorechain:qoresign-android:0.2.0")` | Yayımlandı (Maven Central, v0.2.0). JVM yapıtıyla aynı API; örneği yalnızca JVM yapıtı üzerinde çalıştırıldı, bir Android cihazda çalıştırılmadı |
+| [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | TypeScript | 0.3.2 | `npm install @qorechain/qoresign` | Yayınlandı. `inspectTransaction` ve `fetchEvmWindow` (0.1.1'den beri) ile 0.2.0'dan beri `parseSiwqTimestamp` ve `fetchProtocolFeature` içerir |
+| [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) | Rust (`qoresign` olarak içe aktarılır) | 0.3.2 | `cargo add qorechain-qoresign` | Yayınlandı |
+| [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | Go | v0.3.2 | `go get github.com/qorechain/qoresign/go@v0.3.2` | Yayınlandı |
+| [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) | Python 3.9+ (`qoresign` olarak içe aktarılır) | 0.3.2 | `pip install qorechain-qoresign` | Yayınlandı (Python 0.1.1'den beri). macOS (arm64, x86_64), Linux (x86_64, aarch64) ve Windows (x86_64) için wheel'ler. Yalnızca çevrimdışı işlevler |
+| `QoreSign` (Swift paketi) | Swift (iOS 16+, macOS 13+) | 0.3.2 | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, ürün `QoreSign` | Bir GitHub sürümü olarak yayınlandı; ikili framework buradan indirilir |
+| [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.3.1 | `implementation("io.github.qorechain:qoresign:0.3.1")` | Yayımlandı (Maven Central, v0.3.1) |
+| [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.3.1 | `implementation("io.github.qorechain:qoresign-android:0.3.1")` | Yayımlandı (Maven Central, v0.3.1). JVM yapıtıyla aynı API; örneği yalnızca JVM yapıtı üzerinde çalıştırıldı, bir Android cihazda çalıştırılmadı |
 
 Kotlin ve Android yapıtları projenizde Kotlin 2.3 veya daha yeni derleyiciyi gerektirir; Kotlin 2.1 kullanan bir proje bunlara karşı derlenemez.
 
@@ -116,17 +116,17 @@ TypeScript paketinde bir `@qorechain/qoresign/network` alt yolu vardır ve Go mo
 
 ### QoreSeal {#group-qoreseal}
 
-Sayfa: [QoreSeal](/developer-tools/qoreseal). Kaynak: [qorechain/qoreseal](https://github.com/qorechain/qoreseal). QoreSeal 0.1.0, verileri ML-KEM-1024 (FIPS 203) ile QoreChain hesaplarına, özel gruplara ve yan zincirlere şifreler. Şifreleme çevrimdışı çalışır; bir alıcının anahtarını zincirden okumak, testnet'te canlı olan ve okuma rotası v3.2.5'ten beri mainnet'te yanıt veren KEM anahtar kayıt defterini gerektirir (29 Ekim 2026'da uygulandı; 4 Kasım 2026'da kontrol edildiğinde orada henüz yayımlanmış bir anahtar yoktu). Yapı, 1.0 öncesinde harici bir incelemeyi beklemektedir.
+Sayfa: [QoreSeal](/developer-tools/qoreseal). Kaynak: [qorechain/qoreseal](https://github.com/qorechain/qoreseal). QoreSeal 0.2.2, verileri ML-KEM-1024 (FIPS 203) ile QoreChain hesaplarına, özel gruplara ve yan zincirlere şifreler. Şifreleme çevrimdışı çalışır; bir alıcının anahtarını zincirden okumak, testnet'te canlı olan ve okuma rotası v3.2.5'ten beri mainnet'te yanıt veren KEM anahtar kayıt defterini gerektirir (29 Ekim 2026'da uygulandı; 4 Kasım 2026'da kontrol edildiğinde orada henüz yayımlanmış bir anahtar yoktu). Yapı, 1.0 öncesinde harici bir incelemeyi beklemektedir.
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/qoreseal`](https://www.npmjs.com/package/@qorechain/qoreseal) | TypeScript (Node.js 20+) | 0.1.0 | `npm install @qorechain/qoreseal` | Yayınlandı. `/network` yardımcılarını içerir |
-| [`qorechain-qoreseal`](https://crates.io/crates/qorechain-qoreseal) | Rust (`qoreseal` olarak içe aktarılır) | 0.1.0 | `cargo add qorechain-qoreseal` | Yayınlandı |
-| [`github.com/qorechain/qoreseal/go`](https://pkg.go.dev/github.com/qorechain/qoreseal/go) | Go | v0.1.0 | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Yayınlandı |
-| [`qorechain-qoreseal`](https://pypi.org/project/qorechain-qoreseal/) | Python 3.9+ (`qoreseal` olarak içe aktarılır) | 0.1.0 | `pip install qorechain-qoreseal` | Yayınlandı. macOS (arm64, x86_64) ve Linux (x86_64, aarch64) için wheel'ler; henüz Windows wheel'i yok |
-| `QoreSeal` (Swift paketi) | Swift (iOS 16+, macOS 13+) | 0.1.0 | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, ürün `QoreSeal` | Bir GitHub sürümü olarak yayınlandı; ikili framework buradan indirilir |
-| [`io.github.qorechain:qoreseal`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.1.0 | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Maven Central'da yayınlandı |
-| [`io.github.qorechain:qoreseal-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.1.0 | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | Maven Central'da yayınlandı |
+| [`@qorechain/qoreseal`](https://www.npmjs.com/package/@qorechain/qoreseal) | TypeScript (Node.js 20+) | 0.2.2 | `npm install @qorechain/qoreseal` | Yayınlandı. `/network` yardımcılarını içerir |
+| [`qorechain-qoreseal`](https://crates.io/crates/qorechain-qoreseal) | Rust (`qoreseal` olarak içe aktarılır) | 0.2.2 | `cargo add qorechain-qoreseal` | Yayınlandı |
+| [`github.com/qorechain/qoreseal/go`](https://pkg.go.dev/github.com/qorechain/qoreseal/go) | Go | v0.2.2 | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Yayınlandı |
+| [`qorechain-qoreseal`](https://pypi.org/project/qorechain-qoreseal/) | Python 3.9+ (`qoreseal` olarak içe aktarılır) | 0.2.2 | `pip install qorechain-qoreseal` | Yayınlandı. macOS (arm64, x86_64), Linux (x86_64, aarch64) ve Windows (x86_64) için wheel'ler |
+| `QoreSeal` (Swift paketi) | Swift (iOS 16+, macOS 13+) | 0.2.2 | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, ürün `QoreSeal` | Bir GitHub sürümü olarak yayınlandı; ikili framework buradan indirilir |
+| [`io.github.qorechain:qoreseal`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.2.1 | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Maven Central'da yayınlandı |
+| [`io.github.qorechain:qoreseal-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.2.1 | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | Maven Central'da yayınlandı |
 
 ### PQ hafif istemci {#group-pq-light-client}
 
@@ -144,7 +144,7 @@ Sayfa: [Saklama kiti](/developer-tools/custody-kit). Kaynak: [qorechain/qorechai
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| GitHub sürümü `v0.1.1` | TypeScript, Python, Go, Rust, Java | 0.1.1 | `git clone https://github.com/qorechain/qorechain-custody-kit`, ardından dilinize ait klasörü derleyin | Yayınlandı, 12 Kasım 2026 (0.1.0, 27 Ekim 2026). Tasarım gereği npm, PyPI, crates.io veya Maven paketi yok |
+| GitHub sürümü `v0.1.2` | TypeScript, Python, Go, Rust, Java | 0.1.2 | `git clone https://github.com/qorechain/qorechain-custody-kit`, ardından dilinize ait klasörü derleyin | Yayınlandı, 15 Aralık 2026 (0.1.0, 27 Ekim 2026). Tasarım gereği npm, PyPI, crates.io veya Maven paketi yok |
 | [`github.com/qorechain/qorechain-custody-kit/code/go`](https://pkg.go.dev/github.com/qorechain/qorechain-custody-kit/code/go) | Go (paket `custodykit`) | v0.1.1 | `go get github.com/qorechain/qorechain-custody-kit/code/go@v0.1.1` | Yayınlandı |
 
 ### QoreScan {#group-qorescan}
@@ -170,11 +170,11 @@ Sayfa: [Asset Kit](/developer-tools/asset-kit). Kaynak: [qorechain/qorechain-ass
 | [`@qorechain/asset-kit`](https://www.npmjs.com/package/@qorechain/asset-kit) | TypeScript (öneri için istemci) | 0.1.0 | `npm install @qorechain/asset-kit` | Yayınlandı |
 | [`qorechain-asset-kit`](https://pypi.org/project/qorechain-asset-kit/) | Python 3.10+ (öneri için istemci; `qorechain_asset_kit` olarak içe aktarılır) | 0.1.0 | `pip install qorechain-asset-kit` | Yayınlandı |
 
-### Zincir geliştirici kiti (SDK 0.15.0) {#group-chain-dev-sdk}
+### Zincir geliştirici kiti (SDK 0.16.2) {#group-chain-dev-sdk}
 
 Sayfa: [Zincir geliştirici kiti](/developer-tools/chain-dev-sdk). Kaynak: [qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk). QoreChain SDK'nın Solidity ve akıllı sözleşme ekiplerine yönelik bölümü: `@qorechain/evm` içinde viem zincir tanımları ve EVM yetkilendirme penceresi yardımcıları, dört `create-qorechain-dapp` şablonu (Foundry, Hardhat 3, wagmi'li viem ve bir QoreChain Native token'ı), EVM hızlı başlangıçları ve QoreChain EVM'in Ethereum'dan nasıl farklılaştığını anlatan bir sayfa.
 
-**Canlıdır ve SDK 0.15.0'a dahildir** (0.12.0'dan beri): ayrı bir paket yoktur. [SDK tablosundaki](#group-sdk) paketleri kurun (zincir tanımları ve pencere yardımcıları için `@qorechain/evm` 0.15.0, şablonlar için `create-qorechain-dapp` 0.15.0). Kit içeriği ilk olarak npm'de 0.11.0 olarak göründü (29 Ekim 2026); 0.12.0 onun yerini alır.
+**Canlıdır ve SDK 0.16.2'a dahildir** (0.12.0'dan beri): ayrı bir paket yoktur. [SDK tablosundaki](#group-sdk) paketleri kurun (zincir tanımları ve pencere yardımcıları için `@qorechain/evm` 0.16.2, şablonlar için `create-qorechain-dapp` 0.16.2). Kit içeriği ilk olarak npm'de 0.11.0 olarak göründü (29 Ekim 2026); 0.12.0 onun yerini alır.
 
 ### Rollup Development Kit (RDK) {#group-rdk}
 
@@ -196,12 +196,12 @@ Kılavuz: [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing). K
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/pqc`](https://www.npmjs.com/package/@qorechain/pqc) | TypeScript | 0.2.3 | `npm install @qorechain/pqc` | Yayınlandı |
-| [`qorechain-pqc`](https://pypi.org/project/qorechain-pqc/) | Python (3.9+) | 0.2.3 | `pip install qorechain-pqc` | Yayınlandı. liboqs gerekir; eksikse ilk içe aktarma onu derler (git, CMake ve bir C derleyicisi) |
-| [`qorechain-pqc`](https://crates.io/crates/qorechain-pqc) | Rust | 0.2.3 | `cargo add qorechain-pqc` | Yayınlandı |
-| [`github.com/qorechain/qorechain-pqc/go`](https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go) | Go | v0.2.3 | `go get github.com/qorechain/qorechain-pqc/go` | Yayınlandı |
-| [`io.github.qorechain:qorechain-pqc`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc) | Java | 0.2.3 | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | Yayınlandı |
-| C kütüphanesi | C | 0.2.3 | depodan `c/` dizinini derleyin (liboqs ve OpenSSL gerekir) | Yalnızca kaynak, paket kayıt defteri yok |
+| [`@qorechain/pqc`](https://www.npmjs.com/package/@qorechain/pqc) | TypeScript | 0.2.6 | `npm install @qorechain/pqc` | Yayınlandı |
+| [`qorechain-pqc`](https://pypi.org/project/qorechain-pqc/) | Python (3.9+) | 0.2.6 | `pip install qorechain-pqc` | Yayınlandı. liboqs gerekir; eksikse ilk içe aktarma onu derler (git, CMake ve bir C derleyicisi) |
+| [`qorechain-pqc`](https://crates.io/crates/qorechain-pqc) | Rust | 0.2.6 | `cargo add qorechain-pqc` | Yayınlandı |
+| [`github.com/qorechain/qorechain-pqc/go`](https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go) | Go | v0.2.6 | `go get github.com/qorechain/qorechain-pqc/go` | Yayınlandı |
+| [`io.github.qorechain:qorechain-pqc`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc) | Java | 0.2.5 | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | Yayınlandı |
+| C kütüphanesi | C | 0.2.6 | depodan `c/` dizinini derleyin (liboqs ve OpenSSL gerekir) | Yalnızca kaynak, paket kayıt defteri yok |
 
 ### Cüzdan adaptörü {#group-wallet-adapter}
 
@@ -209,7 +209,7 @@ Sayfa: [Cüzdan adaptörü](/developer-tools/wallet-adapter). Kaynak: [qorechain
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES modülü, tür tanımlı düz JavaScript) | 0.6.1 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Yayınlandı. Test edilmiş hızlı başlangıç yok |
+| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES modülü, tür tanımlı düz JavaScript) | 0.6.4 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Yayınlandı. Test edilmiş hızlı başlangıç yok |
 
 ### Chain bridge {#group-chain-bridge}
 
@@ -217,7 +217,7 @@ Sayfa: [Chain bridge ve handle'lar](/developer-tools/chain-bridge).
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/chain-bridge`](https://www.npmjs.com/package/@qorechain/chain-bridge) | TypeScript (Node.js sunucusu) | 0.2.3 | `npm install @qorechain/chain-bridge` | Yayınlandı. Test edilmiş hızlı başlangıç yok. Kayıt defteri hiçbir kaynak deposu listelemiyor |
+| [`@qorechain/chain-bridge`](https://www.npmjs.com/package/@qorechain/chain-bridge) | TypeScript (Node.js sunucusu) | 0.2.5 | `npm install @qorechain/chain-bridge` | Yayınlandı. Test edilmiş hızlı başlangıç yok. Kayıt defteri hiçbir kaynak deposu listelemiyor |
 
 ### Handle'lar {#group-handles}
 
@@ -261,7 +261,7 @@ Kılavuz: [Geliştiriciler için QoreX](/qorex/overview#developers). Kaynak: [qo
 
 | Paket | Nerede | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| QORel (`qorel`) | GitHub sürümü `qorel-v0.1.0`, Homebrew, konteyner `ghcr.io/qorechain/qorel` | 0.1.0 | `brew install qorechain/tap/qorel` | Ön sürüm olarak yayımlandı. Yalnızca IBC v1; yalnızca testnet. Bkz. [QORel](/qorel/overview) |
+| QORel (`qorel`) | GitHub sürümü `qorel-v0.1.2`, Homebrew, konteyner `ghcr.io/qorechain/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` | Ön sürüm olarak yayımlandı. Yalnızca IBC v1; yalnızca testnet. Bkz. [QORel](/qorel/overview) |
 
 ### MCP sunucusu ve CLI {#group-mcp}
 
@@ -269,9 +269,9 @@ Sayfalar: [QoreChain MCP sunucusu](/developer-tools/mcp), [QoreChain CLI](/devel
 
 | Paket | Dil | Sürüm | Kurulum | Durum |
 |---|---|---|---|---|
-| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js sunucusu, bin `qorechain-mcp`) | 0.1.1 | `npx -y @qorechain/mcp` | Yayımlandı. stdio ve Streamable HTTP. Barındırılan bir uç nokta olan `https://mcp.qorechain.io/mcp` bir API anahtarı gerektirir, dashboard'unuzdan talep edilir |
-| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.1 | `pip install qorechain-mcp` (veya `uvx qorechain-mcp`) | Yayımlandı. npm paketiyle aynı araçlar; yalnızca stdio |
-| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Yayımlandı. `--json` çıktısı MCP araç çıktısıyla aynıdır |
+| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js sunucusu, bin `qorechain-mcp`) | 0.1.2 | `npx -y @qorechain/mcp` | Yayımlandı. stdio ve Streamable HTTP. Barındırılan bir uç nokta olan `https://mcp.qorechain.io/mcp` bir API anahtarı gerektirir, dashboard'unuzdan talep edilir |
+| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.2 | `pip install qorechain-mcp` (veya `uvx qorechain-mcp`) | Yayımlandı. npm paketiyle aynı araçlar; yalnızca stdio |
+| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Yayımlandı. `--json` çıktısı MCP araç çıktısıyla aynıdır |
 
 ### Henüz kullanılamayanlar {#planned}
 
@@ -279,7 +279,6 @@ Yukarıda listelenen her paket yayınlanmıştır. Henüz kullanılamayanlar:
 
 | Öğe | Durum |
 |---|---|
-| Windows için QoreSeal ve QoreSign Python wheel'leri | Derlenmedi; yalnızca macOS ve Linux wheel'leri. Diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir |
 | Asset Kit yerel modülleri (`x/asset`, `x/identity`, `x/compliance`, `x/settlement`, `x/attest`) | Bir öneri; hiçbir ağda yoktur ve bunları ekleyen bir yükseltme planlanmamıştır |
 | QoreX synpress uzantı modu | Bugün hata fırlatır (QoreX entegrasyonları tablosuna bakın) |
 
@@ -301,14 +300,14 @@ Kapsamlı (scoped) bir npm adı için `@` işaretini koruyun, örneğin `https:/
 ## Sınırlar ve bilinen sorunlar {#limits}
 
 - **İki canlı ağ, iki zincir sürümü.** Mainnet v3.3.0 (22 Aralık 2026'dan beri), testnet ise v3.3.0 (8 Aralık 2026'dan beri) çalıştırır. Yalnızca testnet'te bulunan bir özellik (örneğin EVM PQC precompile'ları) kendi sayfasında işaretlenir.
-- **Henüz canlı değil:** Asset Kit yerel modülleri (planlanmamış bir öneri), QoreSign ve QoreSeal Python paketleri için Windows wheel'leri, mainnet üzerinde SVM işlemleri (ray testnet'te açıktır) ve mainnet üzerindeki EVM precompile'ları (yalnızca testnet'te etkindir; ray ray liste için [SDK genel bakış](/sdk/overview) sayfasına bakın).
+- **Henüz canlı değil:** Asset Kit yerel modülleri (planlanmamış bir öneri), mainnet üzerinde SVM işlemleri (ray testnet'te açıktır) ve mainnet üzerindeki EVM precompile'ları (yalnızca testnet'te etkindir; ray ray liste için [SDK genel bakış](/sdk/overview) sayfasına bakın).
 - **QoreSeal kayıt defteri ve PQ hafif istemci.** Zincirden okunan bir adrese şifrelemek, testnet'te canlı olan KEM anahtar kayıt defterini gerektirir; okuma rotası v3.2.5'ten beri mainnet'te yanıt verir (4 Kasım 2026'da yeniden kontrol edildi: mainnet'te henüz hiçbir anahtar yayımlanmamıştı). PQ hafif istemci iki ağdan hiçbirine bağlanmaz; kontrol noktaları için planlanmış bir zincir desteği yoktur.
 - **Kotlin 2.3 veya daha yeni.** QoreSign ve QoreSeal Kotlin ile Android yapıtları Kotlin 2.3 veya daha yeni derleyiciyi gerektirir; Kotlin 2.1 bunlara karşı derlenemez.
-- **Windows wheel'i yok.** QoreSign ve QoreSeal Python paketlerinin yalnızca macOS ve Linux için wheel'leri vardır; diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir.
+- **Python wheel'leri.** QoreSign ve QoreSeal Python paketlerinin macOS, Linux ve Windows (x86_64) için wheel'leri vardır; diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir.
 - **Çalıştırılmayan örnekler:** bildirim dosyasındaki 45 hızlı başlangıç girdisinden 43'ü çalıştı ve geçti (27 ile 29 Ekim 2026 arası). İki Android örneği (QoreSign ve QoreSeal), kodlarını JVM yapıtlarının örnekleriyle paylaşır ve bir cihazda çalıştırılmadı. Cüzdan adaptörü, chain bridge, handle'lar, MCP sunucusu ve CLI için hızlı başlangıç girdisi yoktur; bu nedenle bu kılavuzdaki örnekleri paket tür tanımlarından ve kaynaktan gelir ve uçtan uca çalıştırılmamıştır.
 - **0.6.2 öncesi `@qorechain/rdk-cli`,** npm bin bağlantısı üzerinden başlatıldığında hiçbir şey yazdırmadı ve `--version` çıktısı 0.4.1 idi. **0.7.0 öncesi `@qorechain/rdk`** zincirde hiç doğrulanmayan çekim kanıtları üretiyordu. 0.10.0 kullanın (Java: Ocak başına kadar 0.9.1).
 - **cosmjs sürüm çakışması.** `@qorechain/wallet-adapter` ve `@qorechain/chain-bridge` cosmjs 0.32 kullanır; SDK cosmjs 0.39 kullanır. Adaptörü SDK'nın yanına aynı projeye kurmak npm'in `ERESOLVE` bildirmesine yol açar. Bunları ayrı projelerde tutun veya `--legacy-peer-deps` geçirin.
 - **Eski RDK sürümlerinde iç içe SDK kopyası.** `@qorechain/rdk` 0.6.2 ve öncesi `@qorechain/sdk` `^0.9.0` sürümüne bağlıdır; bu yüzden SDK 0.10.0 kullanan bir uygulama ikinci, iç içe bir SDK 0.9.x kopyası aldı. 0.7.0'dan itibaren kit `@qorechain/sdk` `^0.10.0` sürümüne bağlıdır ve tek bir kopyayı paylaşır. **`@qorechain/rdk` 0.8.0 ile 0.10.0 arası hâlâ `@qorechain/sdk` `^0.10.0` sürümüne bağlıdır**; bu yüzden SDK 0.12.0 veya sonrasını kullanan ve bunlardan birini kuran bir uygulama ayrıca iç içe bir SDK 0.10.x (ve `@qorechain/evm` 0.8.x) alır; bir 0.x sürümündeki caret aralığı daha yeni küçük sürümleri almaz (0.9.1 paket meta verisi 11 Aralık 2026'da okundu).
 - **0.8.0 öncesi yalnızca klasik imzalayan RDK istemcileri.** 0.8.0 öncesi Python, Rust, Go ve Java RDK istemcileri yalnızca klasik imzalar, ki native ray bunu her iki ağda da reddeder (`qorollup` da 0.7.1 öncesinde böyleydi); kuantum sonrası anahtar çifti verildiğinde beş dilin hepsinde hibrit imzalayan 0.8.0'a yükseltin.
 - **Herkese açık kaynak deposu olmayan paketler.** `@qorechain/chain-bridge` ve `@qorechain/handles`, kayıt defteri meta verisinde bir kaynak deposu listelemez. Yayınlanmış paket içeriğini npm üzerinde okuyabilirsiniz.
-- **Python `qorechain-pqc`,** 0.2.3 sürümünde tohumlu anahtar üretimine sahip değildir ve liboqs gerektirir.
+- **Python `qorechain-pqc`,** 0.2.6 sürümünde tohumlu anahtar üretimine sahip değildir ve liboqs gerektirir.

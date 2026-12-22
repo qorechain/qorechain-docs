@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # محوّل المحفظة (`@qorechain/wallet-adapter`)
 
-يضيف `@qorechain/wallet-adapter` شبكة QoreChain إلى محافظ Cosmos التي تتيح `signDirect` (Keplr وLeap وCosmostation)، ويبني المعاملات التي تشترطها السلسلة: يجب أن تحمل معاملة مسار Native توقيع ML-DSA-87 (FIPS 204) بجانب توقيع secp256k1 الكلاسيكي للحساب، ولا تستطيع المحفظة العادية إنتاج توقيع ML-DSA-87. يُنتجه المحوّل، ويضعه في جسم المعاملة، ثم يطلب من المحفظة غير المعدَّلة توقيعاً عادياً. وهو موجّه لمطوري تطبيقات dApp والمحافظ، ولبُناة الأدوات الذين يحتاجون إلى محافظ QoreChain موحّدة أو رسائل نافذة تفويض EVM أو رسائل المفاتيح المرتبطة (المصادِقات) في JavaScript. الإصدار الحالي هو 0.6.1 (9 ديسمبر 2026).
+يضيف `@qorechain/wallet-adapter` شبكة QoreChain إلى محافظ Cosmos التي تتيح `signDirect` (Keplr وLeap وCosmostation)، ويبني المعاملات التي تشترطها السلسلة: يجب أن تحمل معاملة مسار Native توقيع ML-DSA-87 (FIPS 204) بجانب توقيع secp256k1 الكلاسيكي للحساب، ولا تستطيع المحفظة العادية إنتاج توقيع ML-DSA-87. يُنتجه المحوّل، ويضعه في جسم المعاملة، ثم يطلب من المحفظة غير المعدَّلة توقيعاً عادياً. وهو موجّه لمطوري تطبيقات dApp والمحافظ، ولبُناة الأدوات الذين يحتاجون إلى محافظ QoreChain موحّدة أو رسائل نافذة تفويض EVM أو رسائل المفاتيح المرتبطة (المصادِقات) في JavaScript. الإصدار الحالي هو 0.6.4 (22 ديسمبر 2026).
 
 إذا كنت تحتاج فقط إلى أن يرسل تطبيق dApp معاملة من محفظة QoreX الخاصة بالمستخدم، فأقصر طريق هو [`qorexSignAndBroadcast`](#qorex) في هذه الحزمة، أو حزم QoreX المدرجة في فهرس [حزم المطورين](/developer-tools/overview#group-qorex). وإذا كنت تكتب محفظة وتريد مكتبة توقيع كاملة بخمس لغات، فاقرأ [QoreSign](/qoresign/overview) أولاً.
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 أمور يجب معرفتها:
 
-- المحوّل يوقّع وأنت تبث. لا يبني رسالة تسجيل المفتاح. سجّل مفتاح ML-DSA-87 للحساب مرة واحدة عبر [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`) أو SDK أو سطر الأوامر (راجع [تسجيل مفتاحك](/developer-guide/post-quantum-signing#pqc-key-registration))؛ وتلك المعاملة الأولى هي التي يجوز توقيعها توقيعاً كلاسيكياً.
+- المحوّل يوقّع وأنت تبث. منذ 0.6.2 تبني `registerPqcKeyMsg` رسالة تسجيل المفتاح مع إثبات الحيازة. سجّل مفتاح ML-DSA-87 للحساب مرة واحدة بها، عبر [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`) أو SDK أو سطر الأوامر (راجع [تسجيل مفتاحك](/developer-guide/post-quantum-signing#pqc-key-registration))؛ وتلك المعاملة الأولى هي التي يجوز توقيعها توقيعاً كلاسيكياً.
 - أن تحمل صفحة ويب مفتاح ML-DSA-87 للحساب تصميمٌ ينبغي تجنّبه. أما `derivePqcKeyFromWallet` التي كانت تشتقه من توقيع المحفظة فقد سُحبت في 0.3.0 وتُطلق خطأً دائماً. على تطبيق dApp أن يرسل الرسائل إلى QoreX (أدناه) ويترك المحفظة توقّع.
 - إذا رُفض البث بالرمز 21 من `pqc` وكنت قد استخدمت `"auto"`، فاستدعِ `adapter.refreshSignBytesVersion()` ووقّع مرة أخرى؛ ولا تعِد المحاولة إذا مرّرت `"v1"` أو `"v2"` صراحةً. راجع [استكشاف أخطاء الرمز 21](/developer-guide/post-quantum-signing#code-21).
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-الترتيب مهم: افتح النافذة، ثم اقرأ nonce الخاص بـ EVM، ثم وقّع معاملة EVM، لأن فتح النافذة يزيد تسلسل الحساب، وهو أيضاً nonce الخاص بـ EVM. ومنذ 0.6.0 تقبل `openEvmWindowMsg` أيضًا نطاق النافذة: `nativeOnly` و`allowedTargets` وعلى شبكة تشغّل سلسلة v3.2.8 أو أحدث الحقول `validators` و`stakingValidators` و`ibcReceivers`. الخلفية: [نافذة تفويض EVM](/sdk/guides/evm#evm-window) و[معاملتك الأولى](/getting-started/first-transaction#evm-window).
+الترتيب مهم: افتح النافذة، ثم اقرأ nonce الخاص بـ EVM، ثم وقّع معاملة EVM، لأن فتح النافذة يزيد تسلسل الحساب، وهو أيضاً nonce الخاص بـ EVM. ومنذ 0.6.2 تحتاج `openEvmWindowMsg` إلى نطاق (`nativeOnly: true` أو `allowedTargets` غير فارغة؛ أما `unscoped: true` فتبني نافذة بلا نطاق). وحقول النطاق، المضافة في 0.6.0، هي `nativeOnly` و`allowedTargets`، وعلى شبكة تشغّل سلسلة v3.2.8 أو أحدث الحقول `validators` و`stakingValidators` و`ibcReceivers`. الخلفية: [نافذة تفويض EVM](/sdk/guides/evm#evm-window) و[معاملتك الأولى](/getting-started/first-transaction#evm-window).
 
 ### نقاط دخول أخرى
 
@@ -165,9 +166,17 @@ if (!status.live) {
 | مساعدات sign-bytes | `hybridSignBytes(version, chainId, body, authInfo)`، `resolveSignBytesVersion`، `signBytesVersionFor`، `SIGN_BYTES_V2_UPGRADES` |
 | الربط والإنفاق بمفتاح خارجي | `linkAuthenticatorMsgs`، `registerAuthenticatorMsg`، `registerEthAuthenticatorMsg`، `revokeAuthenticatorMsg`، ودوال `buildPhantom*` و`buildMetaMask*` |
 
+## ما الذي تغيّره الإصدارات من 0.6.2 إلى 0.6.4 {#whats-new-064}
+
+| الإصدار | التغيير |
+|---|---|
+| 0.6.2 (11 ديسمبر 2026) | تبني `registerPqcKeyMsg` الرسالة `MsgRegisterPQCKeyV2` مع إثبات الحيازة؛ و`signPqcProofOfPossession` و`pqcProofOfPossessionSignBytes` لمفتاح محفوظ في مكان آخر |
+| 0.6.3 (15 ديسمبر 2026) | تفويضات مقروءة للمفاتيح المرتبطة (`authorizationText`، `resolveAuthorizationForm`). تشترط `openEvmWindowMsg` نطاقًا. تحتاج دوال بناء التنفيذ `buildMetaMask*` إلى `rest` أو `authorizationForm`. وحيث لا تتحقق الشبكة إلا من الملخّص المجرد، تحتاج دوال بناء التنفيذ لـ Phantom وMetaMask إلى `allowBlindSigning: true`. ويرفض فحص طلبات QoreX منحة authz لـ `MsgGrant` أو `MsgExec` |
+| 0.6.4 (22 ديسمبر 2026) | صارت `signHybridEth` و`signClassicalEth` و`signHybrid` تقرأ رسم cosmjs (`gas`)؛ والرسم الخالي من حد غاز صالح يُطلق خطأً. صيغة EIP-712 للتفويض المقروء (`readableFormat: "eip712"`، `authorizationTypedData`). تُرفَض المفاتيح العامة ذات البنية غير الصالحة |
+
 ## ما الذي يغيّره 0.6.0 {#whats-new-060}
 
-يضيف 0.6.0 (12 نوفمبر 2026) دعم سلسلة v3.2.8 (تعمل شبكة الاختبار بها منذ 12 نوفمبر 2026، والشبكة الرئيسية منذ 18 نوفمبر 2026). تسري القواعد الجديدة على الشبكة متى شغّلت v3.2.8، وهو ما تفعله الآن الشبكتان معًا (وتشغّل الاثنتان اليوم إصدارًا أحدث، v3.3.0 (الشبكة الرئيسية منذ 22 ديسمبر 2026)، لم يُكتب wallet-adapter 0.6.x مقابله).
+يضيف 0.6.0 (12 نوفمبر 2026) دعم سلسلة v3.2.8 (تعمل شبكة الاختبار بها منذ 12 نوفمبر 2026، والشبكة الرئيسية منذ 18 نوفمبر 2026). تسري القواعد الجديدة على الشبكة متى شغّلت v3.2.8، وهو ما تفعله الآن الشبكتان معًا (وتشغّل الاثنتان اليوم إصدارًا أحدث، v3.3.0 (الشبكة الرئيسية منذ 22 ديسمبر 2026)).
 
 **تغييرات كاسرة.**
 
@@ -234,13 +243,13 @@ const msgs = linkAuthenticatorMsgs({
 
 | السجل | الحزمة | الإصدار | الرابط |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1 (نُشر في 9 ديسمبر 2026؛ و0.6.0 في 12 نوفمبر) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4 (نُشر في 22 ديسمبر 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-المصدر: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (عام، الوسم `v0.6.1`، ترخيص Apache-2.0). لا تُنشر على PyPI ولا crates.io ولا Maven Central ولا وكيل Go. ذات صلة: [حزم المطورين](/developer-tools/overview)، [QoreSign](/qoresign/overview)، [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)، [تكامل البورصات](/developer-guide/exchange-integration).
+المصدر: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (عام، الوسم `v0.6.4`، ترخيص Apache-2.0). لا تُنشر على PyPI ولا crates.io ولا Maven Central ولا وكيل Go. ذات صلة: [حزم المطورين](/developer-tools/overview)، [QoreSign](/qoresign/overview)، [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)، [تكامل البورصات](/developer-guide/exchange-integration).
 
 ## الحدود والمشكلات المعروفة {#limits}
 
-- **يوقّع ولا يبث ولا يسجّل المفاتيح ولا يفتح النوافذ.** لا توجد دالة تسجّل مفتاح ML-DSA-87، ولا شيء يفتح نافذة EVM نيابةً عنك.
+- **يوقّع ولا يبث ولا يفتح النوافذ.** يبني رسالة تسجيل المفتاح (منذ 0.6.2)، لكنك أنت من يبثّها، ولا شيء يفتح نافذة EVM نيابةً عنك.
 - **إثبات الحيازة.** قبل 0.6.0 كان تسجيل المفتاح المنجز بهذه الحزمة لا يحمل إثباتاً. ومنذ 0.6.0 تشترط دوال الربط إثباتاً (راجع [ما الذي يغيّره 0.6.0](#whats-new-060))؛ وترفض السلسلة الربط بلا إثبات متى شغّلت v3.2.8، وتتحقق من الإثبات عند وجوده على الشبكات الأقدم ([إثبات الحيازة](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` مسحوبة** (0.3.0) وتُطلق خطأً دائماً. على الحسابات التي سجّلت مفتاحاً بواسطتها أن تدوّره عبر `rotateFromLegacyWalletKey`.
 - **نطاق النافذة.** قبل 0.6.0 لم تكن في `openEvmWindowMsg` حقول للنطاق؛ والحقول `validators` و`stakingValidators` و`ibcReceivers` لا تسري إلا على شبكة تشغّل سلسلة v3.2.8 أو أحدث.

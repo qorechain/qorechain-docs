@@ -69,10 +69,13 @@ if qoresign.IsCode(err, qoresign.CodeSiwqExpired) {
 
 ## Scadenza ed età massima {#expiry}
 
-Imposta sempre `Expiration Time` sul messaggio che il tuo server emette. Un
-messaggio senza questo campo viene rifiutato con `SIWQ_EXPIRED` quando ha più di
-600 secondi (10 minuti), contati da `Issued At`. Per usare un altro limite, passa
-l'età massima al verificatore. Il nome dell'opzione per ogni binding:
+Imposta sempre `Expiration Time` sul messaggio che il tuo server emette. Da
+QoreSign 0.3.0 a ogni messaggio si applica anche un'età massima: viene rifiutato
+con `SIWQ_EXPIRED` quando ha più di 600 secondi (10 minuti), contati da
+`Issued At`, anche quando il suo `Expiration Time` è successivo. Un
+`Expiration Time` precedente si applica comunque. Se i tuoi messaggi restano
+validi più a lungo, passa al verificatore un'età massima maggiore. Il nome
+dell'opzione per ogni binding:
 
 - TypeScript, Swift e Kotlin: `maxAgeSeconds`
 - Python: `max_age_seconds`

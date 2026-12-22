@@ -44,7 +44,7 @@ v3.3.0 릴리스는 네트워크로 들어오는 모든 것에 양자내성 보�
 ## 지갑과 도구
 
 - <strong>QoreX 1.2.9</strong>는 이전 키를 한 번 자동으로 증명하고, 연결된 키에 읽을 수 있는 인증을 보여 주며, ML-KEM 키 창을 추가합니다. [ML-KEM 키](/developer-guide/kem-keys#qorex)를 참조하세요.
-- <strong>SDK:</strong> TypeScript, Python, Go, Rust, Java용 SDK 0.16.1, `@qorechain/wallet-adapter` 0.6.3, `@qorechain/chain-bridge` 0.2.4, `@qorechain/pqc` 0.2.5, QoreSign 0.3.1, QoreSeal 0.2.1.
+- <strong>SDK:</strong> TypeScript, Python, Go, Rust용 [SDK 0.16.2](/sdk/install#whats-new-0160)(Java는 2027년 1월 1일 이후까지 0.16.1), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2, QoreSeal 0.2.2.
 
 ## 업그레이드 당일
 

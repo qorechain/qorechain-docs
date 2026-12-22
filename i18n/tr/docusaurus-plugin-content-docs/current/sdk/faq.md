@@ -93,14 +93,14 @@ EVM çalışma zamanının QOR'u **18** ondalık basamakla temsil ettiğini unut
 
 ## Hangi paketler yayımlandı ve nerede?
 
-Hepsi (11 Aralık 2026'da kontrol edildi). TypeScript çekirdeği (`@qorechain/sdk`, 0.15.0),
-React kiti (`@qorechain/react`, 0.15.0), `create-qorechain-dapp` iskele aracı
-(0.15.0) ve EVM/SVM adaptörleri (`@qorechain/evm`, `@qorechain/svm`, 0.15.0) npm'de;
-Python istemcisi PyPI'da (`pip install qorechain-sdk`, sürüm 0.15.0, import
+Hepsi (23 Aralık 2026'da kontrol edildi). TypeScript çekirdeği (`@qorechain/sdk`, 0.16.2),
+React kiti (`@qorechain/react`, 0.16.2), `create-qorechain-dapp` iskele aracı
+(0.16.2) ve EVM/SVM adaptörleri (`@qorechain/evm`, `@qorechain/svm`, 0.16.2) npm'de;
+Python istemcisi PyPI'da (`pip install qorechain-sdk`, sürüm 0.16.2, import
 `qorsdk`); Go istemcisi modül proxy'sinde
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`); Rust istemcisi
-crates.io'da (`cargo add qorechain-sdk`, 0.15.0); Java istemcisi ise Maven
-Central'da (`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 veya üzeri). Dil başına tüm komutlar için
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`); Rust istemcisi
+crates.io'da (`cargo add qorechain-sdk`, 0.16.2); Java istemcisi ise Maven
+Central'da (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 veya üzeri; 0.16.2, 1 Ocak 2027'den sonra gelecek). Dil başına tüm komutlar için
 [Kurulum](/sdk/install) bölümüne bakın.
 
 ## Anımsatıcı ifadem (mnemonic) reddediliyor
@@ -128,7 +128,7 @@ Hibrit bir tx `pqc` kodu 21 (`hybrid_verify_failed`) ile başarısız olursa ned
 sign-bytes sürümü, chain-id, eski bir PQC kütüphanesi veya kayıtlı olmayan ya da
 farklı bir anahtardır; hedged imzalama asla neden değildir.
 Her iki ağ da v2 sign-bytes biçimini doğrular; bu yüzden SDK **0.8.1 veya daha
-yenisini** kullanın (güncel sürüm 0.15.0, Go ve Java 0.15.1) ve `rest` (veya `signBytesVersion`) geçirin:
+yenisini** kullanın (güncel sürüm 0.16.2, Java 0.16.1) ve `rest` (veya `signBytesVersion`) geçirin:
 bunlardan biri yoksa oluşturucular `qorechain-vladi` / `qorechain-diana` üzerinde
 hata fırlatır.
 [Kod 21 sorun giderme](/developer-guide/post-quantum-signing#code-21) ve
@@ -153,6 +153,10 @@ serileştiriyordu ve zincirin tx kod çözücüsü bunu CheckTx aşamasında red
 şeritte (eth-native dahil) zincir üzerinde reddedilir.
 
 ## SDK hangi zincir sürümleriyle çalışır?
+
+SDK **0.16.2**, her iki genel ağın da çalıştırdığı zincir **v3.3.0** için istemci
+sürümüdür (Java SDK'sı 1 Ocak 2027 sonrasına kadar 0.16.1'dedir); bkz.
+[0.16.0 ile 0.16.2 arasındaki değişiklikler](/sdk/install#whats-new-0160). Önceki sürümler:
 
 SDK **0.12.0**, zincir **v3.2.5** için istemci sürümüdür (mainnet'te 29 Ekim
 2026'dan beri, 3.906.833 yüksekliğinde; testnet'te 26 Ekim'den beri). Mainnet v3.3.0

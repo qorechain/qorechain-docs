@@ -44,7 +44,7 @@ Diese Funktionen sind in der Binärdatei v3.3.0 enthalten und laufen heute im Te
 ## Wallets und Werkzeuge
 
 - **QoreX 1.2.9** weist einen älteren Schlüssel automatisch und einmalig nach; zeigt für verknüpfte Schlüssel eine lesbare Autorisierung; und fügt ein ML-KEM-Schlüsselfenster hinzu. Siehe [ML-KEM-Schlüssel](/developer-guide/kem-keys#qorex).
-- **SDKs:** SDK 0.16.1 in TypeScript, Python, Go, Rust und Java, `@qorechain/wallet-adapter` 0.6.3, `@qorechain/chain-bridge` 0.2.4, `@qorechain/pqc` 0.2.5, QoreSign 0.3.1 und QoreSeal 0.2.1.
+- **SDKs:** [SDK 0.16.2](/sdk/install#whats-new-0160) in TypeScript, Python, Go und Rust (Java 0.16.1 bis nach dem 1. Januar 2027), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 und QoreSeal 0.2.2.
 
 ## Upgrade-Tag
 

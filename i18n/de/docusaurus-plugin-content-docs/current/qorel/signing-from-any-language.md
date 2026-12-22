@@ -77,7 +77,7 @@ Der Relayer baut eine Transaktion in dieser Reihenfolge: den Body ohne Erweiteru
 qorel-signer = "0.1.0"
 ```
 
-Oder führen Sie `cargo add qorel-signer` aus. Um aus dem Quellcode zu bauen, verwenden Sie stattdessen eine Git-Abhängigkeit: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+Oder führen Sie `cargo add qorel-signer` aus. Um aus dem Quellcode zu bauen, verwenden Sie stattdessen eine Git-Abhängigkeit: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 Ein vollständiger Aufruf, der den Hybrid-Signer für eine Chain baut und ihn nach den Erweiterungsoptionen fragt, steht in `crates/qorel-signer/README.md` im Repository. Das Crate arbeitet auf rohen Protobuf-Bytes, verweigert Bodys, die die Chain ablehnen würde (eine bereits vorhandene kritische Erweiterungsoption, `unordered`, unbekannte Felder), fällt in QoreChain-Netzwerken nie auf v1-Sign-Bytes zurück, solange die Version nicht bekannt ist, prüft jede Signatur, die es erzeugt, und nullt Geheimnisse und schwärzt sie in der `Debug`-Ausgabe. Seine Tests bauen Transaktionen, die der Ante-Handler der Chain akzeptiert hat, Byte für Byte nach. Siehe auch [qorel-signer in der Übersicht](/qorel/overview#qorel-signer).
 

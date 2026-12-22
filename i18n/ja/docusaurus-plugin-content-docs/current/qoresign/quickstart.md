@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # クイックスタート
 
-ここでは、アカウントの鍵を導出し、両方の鍵でネイティブレーンのトランザクションに署名してオフラインで検証し、さらに必要に応じて `qorechain-diana` テストネットへ送信するまでを説明します。Node.js 20 以降が必要です。対象は QoreSign 0.2.0 です。ステップ 4 以降のセクションでは、同じライブラリを Python と Go で使う方法と、コミット済みトランザクションの読み戻し方を示します。
+ここでは、アカウントの鍵を導出し、両方の鍵でネイティブレーンのトランザクションに署名してオフラインで検証し、さらに必要に応じて `qorechain-diana` テストネットへ送信するまでを説明します。Node.js 20 以降が必要です。現在のリリースは QoreSign 0.3.2 です（Maven Central の Kotlin は 0.3.1）。[0.3.0 から 0.3.2 の変更点](/qoresign/overview#new-in-0-3)を参照してください。ステップ 4 以降のセクションでは、同じライブラリを Python と Go で使う方法と、コミット済みトランザクションの読み戻し方を示します。
 
 ## 1. インストール {#install}
 
@@ -123,7 +123,7 @@ console.log(sim.gasUsed, sim.suggestedGasLimit, sim.balanceDeltas);
 
 ### Python {#python}
 
-Python 3.9 以降。macOS と Linux 用のホイールがあります（Windows 用ホイールはまだありません）。0.1.x から Python パッケージをアップグレードするときは、パッケージ全体を入れ替えてください。0.2.0 のホイールには専用のネイティブライブラリが含まれています。
+Python 3.9 以降。macOS、Linux、Windows（x86_64）用のホイールがあります。古いバージョンから Python パッケージをアップグレードするときは、パッケージ全体を入れ替えてください。ホイールには専用のネイティブライブラリが含まれています。
 
 ```bash
 pip install qorechain-qoresign
@@ -150,7 +150,7 @@ print(account.bech32, "verified")
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

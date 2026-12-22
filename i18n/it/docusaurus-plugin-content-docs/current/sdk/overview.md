@@ -48,7 +48,7 @@ aperti agli account ordinari (sulla testnet l'istanziazione è aperta e il caric
 xQORE e l'astrazione del gas non sono disponibili. Ogni guida ripete l'avvertenza dove si
 applica.
 
-L'SDK pubblicato (0.15.0; Go e Java 0.15.1) firma nella forma che entrambe le reti verificano
+L'SDK pubblicato (0.16.2; Java 0.16.1) firma nella forma che entrambe le reti verificano
 (sign-bytes ibridi v2, risolti dallo stato della chain), e il formato di firma,
 gli indirizzi, i decimali, i memo e le commissioni non sono cambiati nella v3.2.3, v3.2.4, v3.2.5 né v3.2.6 (la mainnet ha eseguito la v3.2.7 dal 12 novembre 2026,
 altezza 4.164.600, proposta di governance 16, dopo la v3.2.6 del 4 novembre, ha eseguito la v3.2.8 dal 18 novembre 2026, altezza 4.273.000, proposta di governance 17, ha eseguito la v3.2.9 dal 26 novembre 2026, altezza 4.420.000, proposta di governance 18, ha eseguito la v3.2.10 dal 9 dicembre 2026, altezza 4.653.500, proposta di governance 21, ed esegue la v3.3.0 dal 22 dicembre 2026, altezza 4.881.500, proposta di governance 22; la testnet ha applicato la v3.2.6 il 27 ottobre, la v3.2.7 il 6 novembre, la v3.2.8 il 12 novembre e la v3.2.9 il 20 novembre, la v3.2.10 il 24 novembre, ed esegue la v3.3.0 dall'8 dicembre 2026, altezza 11.529.500, proposta accelerata 73 della testnet; l'SDK 0.14.0 ha i builder per le aggiunte della v3.2.8, e le nuove regole della v3.2.8 valgono su entrambe le reti; i messaggi della v3.2.7 sono sulla mainnet dal 12 novembre 2026). Include
@@ -125,15 +125,15 @@ derivazione, aritmetica delle denominazioni e superfici di lettura.
 
 | Pacchetto | Linguaggio | Installazione | Stato |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Pubblicato (npm, v0.15.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Pubblicato (PyPI, v0.15.0) |
-| `qorechain-sdk` (modulo Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Pubblicato (proxy Go, tag `packages/go/v0.15.1`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Pubblicato (crates.io, v0.15.0) |
-| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.15.1` | Pubblicato (Maven Central, v0.15.1; JDK 17+) |
-| `@qorechain/evm` | TypeScript (adapter EVM) | `npm i @qorechain/evm viem` | Pubblicato (npm, v0.15.0) |
-| `@qorechain/svm` | TypeScript (adapter SVM) | `npm i @qorechain/svm @solana/web3.js` | Pubblicato (npm, v0.15.0) |
-| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Pubblicato (npm, v0.15.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Pubblicato (npm, v0.15.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Pubblicato (npm, v0.16.2) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Pubblicato (PyPI, v0.16.2) |
+| `qorechain-sdk` (modulo Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Pubblicato (proxy Go, tag `packages/go/v0.16.2`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Pubblicato (crates.io, v0.16.2) |
+| `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | Pubblicato (Maven Central, v0.16.1; JDK 17+) |
+| `@qorechain/evm` | TypeScript (adapter EVM) | `npm i @qorechain/evm viem` | Pubblicato (npm, v0.16.2) |
+| `@qorechain/svm` | TypeScript (adapter SVM) | `npm i @qorechain/svm @solana/web3.js` | Pubblicato (npm, v0.16.2) |
+| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Pubblicato (npm, v0.16.2) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Pubblicato (npm, v0.16.2) |
 
 > La distribuzione Python si installa come `qorechain-sdk` ma **si importa come
 > `qorsdk`**. Tutti i client sono pubblicati sui rispettivi registri — vedi
@@ -148,16 +148,16 @@ moduli Cosmos standard, client di query tipizzati, il ciclo di vita completo
 delle transazioni (auto-gas, decodifica degli errori, tracciamento delle tx,
 ricerca di blocchi/tx), transazioni post-quantistiche ibride e sottoscrizioni
 WebSocket. Tutti questi client sono **pubblicati**: TypeScript su npm
-(`@qorechain/sdk` 0.15.0), Python su PyPI (`qorechain-sdk` 0.15.0, import
-`qorsdk`), Go sul module proxy (tag `packages/go/v0.15.1`), Rust su
-crates.io (`qorechain-sdk` 0.15.0) e Java su Maven Central
-(`io.github.qorechain:qorechain-sdk` 0.15.1). Gli adapter di esecuzione EVM/SVM
-(`@qorechain/evm`, `@qorechain/svm`, entrambi 0.15.0), il kit `@qorechain/react`
-(0.15.0) e la CLI di scaffolding `create-qorechain-dapp` (0.15.0) sono solo
+(`@qorechain/sdk` 0.16.2), Python su PyPI (`qorechain-sdk` 0.16.2, import
+`qorsdk`), Go sul module proxy (tag `packages/go/v0.16.2`), Rust su
+crates.io (`qorechain-sdk` 0.16.2) e Java su Maven Central
+(`io.github.qorechain:qorechain-sdk` 0.16.1; la 0.16.2 arriva dopo il 1° gennaio 2027). Gli adapter di esecuzione EVM/SVM
+(`@qorechain/evm`, `@qorechain/svm`, entrambi 0.16.2), il kit `@qorechain/react`
+(0.16.2) e la CLI di scaffolding `create-qorechain-dapp` (0.16.2) sono solo
 TypeScript e anch'essi pubblicati su npm. Vedi
 [Installazione](/sdk/install#related-packages) per i pacchetti complementari.
 
-## Novità nelle versioni da 0.6 a 0.15 {#whats-new-in-06-07-08-09-and-010}
+## Novità nelle versioni da 0.6 a 0.16 {#whats-new-in-06-07-08-09-and-010}
 
 **0.6.0 — account eth-native unificati (chain v3.1.83).** Una chiave
 `eth_secp256k1` è un'unica identità di 20 byte resa in tutte e tre le codifiche
@@ -262,6 +262,12 @@ possesso vengono scelte prima in base agli interruttori delle funzionalità di p
 PQC canonica legge la mnemonic in un'unica forma e ne rifiuta una non valida, e le chiamate
 cross-VM impostano correttamente la VM di origine predefinita. Vedi
 [Cosa cambiano la 0.15.0 e la 0.15.1](/sdk/install#whats-new-0150).
+
+**Dalla 0.16.0 alla 0.16.2, supporto client per la chain dalla v3.2.9 alla v3.3.0.** Controlli
+del chain id, della chain EVM e degli indirizzi prima della firma, un ambito obbligatorio per la
+finestra EVM, una sola firma post-quantistica per transazione, trasmissione una sola volta e poi
+attesa tramite hash, e il metodo di callback cross-VM. Vedi
+[Cosa cambiano le versioni dalla 0.16.0 alla 0.16.2](/sdk/install#whats-new-0160).
 
 ## Dove andare adesso
 

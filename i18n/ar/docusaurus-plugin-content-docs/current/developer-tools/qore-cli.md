@@ -9,7 +9,7 @@ sidebar_position: 24
 
 تقرأ `qore` بيانات QoreChain من الطرفية. وهي موجّهة للمطورين والمشغّلين والسكربتات التي تريد البحث عن معاملة، أو التحقق من أن توقيعها ما بعد الكمّي يتحقق، أو قراءة حساب أو مجموعة المدققين، أو محاكاة معاملة، أو تجهيز تحويل غير موقّع، دون كتابة شيفرة. كل أمر يشغّل أداة واحدة من [خادم MCP لـ QoreChain](/developer-tools/mcp)، وتطبع `--json` بالضبط ملف JSON الذي تعيده الأداة، فيرى السكربت ووكيل الذكاء الاصطناعي البيانات نفسها.
 
-لا يُوقَّع شيء ولا يُبَثّ شيء أبدًا، ولا تحتفظ الأداة بمفاتيح. الإصدار **0.1.1**، نُشر في 15 نوفمبر 2026 (وكان 0.1.0 في 27 أكتوبر 2026)، بترخيص Apache-2.0، ويحتاج إلى Node.js 20 أو أحدث.
+لا يُوقَّع شيء ولا يُبَثّ شيء أبدًا، ولا تحتفظ الأداة بمفاتيح. الإصدار **0.1.2**، نُشر في 17 ديسمبر 2026 (وكان 0.1.0 في 27 أكتوبر 2026)، بترخيص Apache-2.0، ويحتاج إلى Node.js 20 أو أحدث. ومنذ 0.1.1 يُبلغ `qore tx get` بـ `success: false` عند رفض تنفيذ بمفتاح مرتبط داخل معاملة ناجحة؛ ويرفض 0.1.2 صيغًا أكثر من عبارات الاسترداد والمفاتيح الخاصة في المدخلات.
 
 ## الابتكارات {#innovations}
 
@@ -149,9 +149,9 @@ qore simulate transfer.json | jq '{ok, gas_used, suggested_gas_limit, refusal}'
 
 | السجل | الحزمة | الإصدار | التثبيت | ملاحظات |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | الملف التنفيذي `qore`. Node.js 20 أو أحدث |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | الملف التنفيذي `qore`. Node.js 20 أو أحدث |
 
-المصدر: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)، المجلد `packages/cli` (عام، Apache-2.0، فُحص في 27 أكتوبر 2026). لا توجد نسخة Python أو Rust من الأداة؛ والخادم نفسه موجود أيضًا على PyPI باسم [`qorechain-mcp`](/developer-tools/mcp#where-published).
+المصدر: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)، المجلد `packages/cli` (عام، Apache-2.0، فُحص في 23 ديسمبر 2026). لا توجد نسخة Python أو Rust من الأداة؛ والخادم نفسه موجود أيضًا على PyPI باسم [`qorechain-mcp`](/developer-tools/mcp#where-published).
 
 ## الحدود والمشكلات المعروفة {#limits}
 

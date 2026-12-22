@@ -7,7 +7,7 @@ sidebar_position: 20
 
 # Kuantum Sonrası Kütüphane (`qorechain-pqc`)
 
-`qorechain-pqc`, QoreChain araçlarının üzerine kurulduğu, yalnızca standartlara dayalı kuantum sonrası kriptografi kütüphanesidir. Zincirin kullandığı anahtarları ve imzaları, tam [QoreChain SDK](/sdk/overview)'ya bağımlı olmadan oluşturmak veya denetlemek isteyen cüzdan, arka uç, borsa ve araç geliştiricilerine yöneliktir. Üç NIST standardının bağımsız uygulamalarını (imzalar için ML-DSA, FIPS 204; anahtar kapsülleme için ML-KEM, FIPS 203; özet işlevi olarak SHAKE-256, FIPS 202) TypeScript/JavaScript, Python, Rust, Go, Java ve C'de tek bir API arkasında sarmalar ve bir hibrit QoreChain işleminin imzaladığı baytları oluşturan yardımcıları ekler. Sürüm **0.2.3**, Apache-2.0, 27 Ekim 2026'da kayıt defterlerine karşı kontrol edildi.
+`qorechain-pqc`, QoreChain araçlarının üzerine kurulduğu, yalnızca standartlara dayalı kuantum sonrası kriptografi kütüphanesidir. Zincirin kullandığı anahtarları ve imzaları, tam [QoreChain SDK](/sdk/overview)'ya bağımlı olmadan oluşturmak veya denetlemek isteyen cüzdan, arka uç, borsa ve araç geliştiricilerine yöneliktir. Üç NIST standardının bağımsız uygulamalarını (imzalar için ML-DSA, FIPS 204; anahtar kapsülleme için ML-KEM, FIPS 203; özet işlevi olarak SHAKE-256, FIPS 202) TypeScript/JavaScript, Python, Rust, Go, Java ve C'de tek bir API arkasında sarmalar ve bir hibrit QoreChain işleminin imzaladığı baytları oluşturan yardımcıları ekler. Sürüm **0.2.6** (Maven Central: 0.2.5), Apache-2.0, 23 Aralık 2026'da kayıt defterlerine karşı kontrol edildi.
 
 Bu bir primitifler kütüphanesidir. Ağla konuşmaz, anahtar tutmaz, anahtarları zincirde kaydetmez ve işlem göndermez. Hibrit imzalar ve anahtar kaydı etrafındaki zincir kuralları için [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing) ve [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security) sayfalarını okuyun; hazır bir imzalama istemcisi için ikisi de bu primitifler üzerine kurulu olan [SDK](/sdk/overview) veya [QoreSign](/qoresign/overview) kullanın.
 
@@ -18,6 +18,7 @@ Bu bir primitifler kütüphanesidir. Ağla konuşmaz, anahtar tutmaz, anahtarlar
 * **Birlikte çalışan, açıkça tercih edilen hedged imzalama.** Rastgeleleştirilmiş (hedged) imzalama JavaScript'te `{hedged: true}`, Python'da `hedged=True`, Rust'ta `sign_hedged`, Go'da `SignHedged` (0.2.3'te eklendi), Java'da `mldsaSignHedged` ve C'de `qpqc_mldsa_sign_hedged` olarak sunulur. Altı dilden herhangi birinde üretilen bir hedged imza altısında da doğrulanır (0.2.3 için 36 kombinasyonun 36'sı denetlendi). Zincir geçerli her FIPS 204 ML-DSA-87 imzasını doğrular; bu yüzden iki türü de kabul eder ve ikisi gizli anahtar olmadan birbirinden ayırt edilemez.
 * **Zincirin hibrit sign-bytes'ı, zincirin oluşturduğu şekilde oluşturulur.** Her bağlamada `hybridSignBytesV1`, `hybridSignBytesV2` ve sürümü zorunlu kılan bir dağıtıcı `hybridSignBytes(version, chainId, body, authInfo)` vardır. v2 biçimi `"qorechain-pqc-hybrid-v2"`, ardından 64 bitlik big-endian uzunlukla zincir kimliği, ardından her biri 32 bitlik big-endian uzunlukla işlem gövdesi (PQC uzantısı olmadan) ve auth info şeklindedir. Tüm bağlamalar zincirin bilinen yanıt dosyasına (`vectors/signbytes-kat-v3.1.98.json`) karşı test edilir. Denetlenen giriş noktalarında boş bir zincir kimliği reddedilir, çünkü hiçbir zincire bağlı olmayan baytlar hiçbir ağda doğrulanmaz.
 * **Ağın sign-bytes sürümü saf bir işlevle belirlenir.** Bir ağ aynı anda tam olarak bir biçimi doğrular ve v2'ye geçiş iki plan adı altında uygulandı (ana ağda 2.981.742 yüksekliğinde `v3.2.0`, test ağında `v3.1.98`). `SIGN_BYTES_V2_UPGRADES` her iki adı listeler ve `signBytesVersionForApplied(chainId, appliedHeights)`, düğümden okuduğunuz uygulanmış yüksekliklerden `v1` veya `v2` döndürür. Yalnızca bir adı sormak, diğeri altında geçiş yapmış bir ağı yanlış okurdu.
+* **Anahtar denetimleri.** 0.2.6'dan itibaren her binding'de (kendi adlandırmasıyla) bir `isWeakPublicKey` yardımcısı vardır ve ML-KEM-1024 kapsülleme, yapısı geçersiz anahtarları reddeder; Go'da `Verify` ayrıca yapısı geçersiz ML-DSA-65 ve ML-DSA-87 açık anahtarlarını reddeder. 0.2.5'ten itibaren her binding'in ML-DSA doğrulaması, tamamı sıfır olan bir anahtar için false döndürür.
 * **Sıkı girdi denetimi.** `verify` asla hata fırlatmaz: yanlış uzunlukta bir anahtar veya imza ya da başka herhangi bir bozuk girdi `false` döndürür. `keygen(seed)`, `sign`, `encapsulate` ve `decapsulate`, hatalı argümanı ve beklenen uzunluğunu belirten bir hata fırlatır.
 * **Saf JavaScript, yerel kod yok.** npm paketi Node'da ve tarayıcılarda WebAssembly veya eklenti olmadan çalışır. Deponun kendi ölçümünde bir Apple-silicon dizüstü bilgisayarda (0.2.3, 1,5 KB mesaj, tek çekirdek) ML-DSA-87, JavaScript'te yaklaşık 8 ms'de, diğer beş bağlamada yaklaşık 0,3 ila 0,45 ms'de imzalar.
 
@@ -33,7 +34,7 @@ Beş kayıt defteri paketinin tümü aynı işlemleri sunar: `keygen`, `keygenFr
 | Python (3.9 veya üstü) | `pip install qorechain-pqc` | `from qorpqc import mldsa` |
 | Rust | `cargo add qorechain-pqc` | `use qorechain_pqc::mldsa;` |
 | Go | `go get github.com/qorechain/qorechain-pqc/go` | `import pqc "github.com/qorechain/qorechain-pqc/go"` |
-| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | `import network.qorechain.pqc.Pqc;` |
+| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | `import network.qorechain.pqc.Pqc;` |
 | C | depodan `c/` derleyin (statik kütüphane ve başlık) | `qorechain_pqc.h` |
 
 ### Her dilde imzalama ve doğrulama {#examples}
@@ -160,7 +161,7 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 * **Kütüphaneyi kullanmak için ağ, hesap veya anahtar gerekmez.** Çevrimdışı çalışır. Oluşturduğu bir anahtar çifti yalnızca bir anahtardır; QoreChain'de kullanmak için hesabın açık anahtarı bir kez kaydetmesi gerekir ([Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing#pqc-key-registration) sayfasına bakın) ve bir Cosmos ray işlemi bundan sonra secp256k1 imzasını artı ML-DSA-87 imzasını (hibrit) gerektirir.
 * **Ağlar.** Sign-bytes yardımcıları ve vektörler, ana ağ `qorechain-vladi` ve test ağı `qorechain-diana` ile eşleşir; ana ağ 22 Aralık 2026'dan beri v3.3.0'da, test ağı 8 Aralık 2026'dan beri v3.3.0'dadır (v3.2.6'da kontrol edildi; sonraki hiçbir sürümde yeniden kontrol edilmedi). Uç noktalar için [Ağlar](/appendix/networks) sayfasına bakın.
-* **Python, liboqs paylaşımlı kütüphanesini gerektirir.** `pip install qorechain-pqc`, eksik olduğunda liboqs'u ilk içe aktarmada derleyen `liboqs-python`'a bağlıdır; bunun için makinede `git`, CMake ve bir C derleyicisi gerekir. Kilitli ortamlarda liboqs'u sistem paket yöneticinizden kurun veya önceden derleyin. Python bağlaması anahtarları sistemin rastgele sayı üretecinden okur ve 0.2.3'te tohumlu anahtar üretimi yoktur.
+* **Python, liboqs paylaşımlı kütüphanesini gerektirir.** `pip install qorechain-pqc`, eksik olduğunda liboqs'u ilk içe aktarmada derleyen `liboqs-python`'a bağlıdır; bunun için makinede `git`, CMake ve bir C derleyicisi gerekir. Kilitli ortamlarda liboqs'u sistem paket yöneticinizden kurun veya önceden derleyin. Python bağlaması anahtarları sistemin rastgele sayı üretecinden okur ve 0.2.6'te tohumlu anahtar üretimi yoktur.
 * **Go, Go 1.25 veya üstünü gerektirir** (CIRCL 1.6.5 veya üstüyle birlikte, 0.2.1'den beri geçerli bir gereksinim).
 * **Java**, JDK 21 ile çalıştırılmıştır. Java bağlamasındaki ML-DSA gizli anahtarı, diğer bağlamaların kullandığı 4.896 baytlık genişletilmiş anahtar değil, 32 baytlık FIPS 204 tohumudur; başka herhangi bir girdi reddedilir.
 * **Java'da Bouncy Castle sabitlemesi.** Java bağlaması 0.2.3'ten beri Bouncy Castle 1.85 üzerine kuruludur (önceki sürümler, bağlamanın çağırdığı ML-DSA veya ML-KEM kodunda hiçbiri olmayan, yayımlanmış güvenlik uyarıları bulunan eski sürümleri kullanıyordu). Proje değişiklik günlüğüne göre 1.85, `org.bouncycastle.pqc.crypto` sınıflarını hâlâ içeren en son Bouncy Castle sürümüdür; bu yüzden derlemenizi 1.85'te tutun ve başka bir bağımlılığın daha yeni bir sürümü çekmesine izin vermeden önce test edin, çünkü sonraki sürümler bu sınıfları artık içermez.
@@ -170,14 +171,14 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 | --- | --- | --- | --- |
-| npm | `@qorechain/pqc` | 0.2.3 | https://www.npmjs.com/package/@qorechain/pqc |
-| PyPI | `qorechain-pqc` (içe aktarma `qorpqc`) | 0.2.3 | https://pypi.org/project/qorechain-pqc/ |
-| crates.io | `qorechain-pqc` | 0.2.3 | https://crates.io/crates/qorechain-pqc |
-| Go modül proxy'si | `github.com/qorechain/qorechain-pqc/go` | v0.2.3 (etiket `go/v0.2.3`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
-| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.3 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
-| C | yalnızca kaynak, kayıt defteri paketi yok | etiket `v0.2.3` | https://github.com/qorechain/qorechain-pqc |
+| npm | `@qorechain/pqc` | 0.2.6 | https://www.npmjs.com/package/@qorechain/pqc |
+| PyPI | `qorechain-pqc` (içe aktarma `qorpqc`) | 0.2.6 | https://pypi.org/project/qorechain-pqc/ |
+| crates.io | `qorechain-pqc` | 0.2.6 | https://crates.io/crates/qorechain-pqc |
+| Go modül proxy'si | `github.com/qorechain/qorechain-pqc/go` | v0.2.6 (etiket `go/v0.2.6`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
+| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.5 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
+| C | yalnızca kaynak, kayıt defteri paketi yok | etiket `v0.2.6` | https://github.com/qorechain/qorechain-pqc |
 
-Kaynak: https://github.com/qorechain/qorechain-pqc (klasörler `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). Tüm paketler Apache-2.0'dır. Sürümler 4 Kasım 2026'da her kayıt defterinden okunmuştur (27 Ekim'den beri değişmedi). Aynı kütüphanenin, anahtar türetme ve rotasyonu da içeren kavramsal kılavuzu [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing) sayfasıdır; onu kullanan SDK [SDK Genel Bakış](/sdk/overview) sayfasında anlatılır.
+Kaynak: https://github.com/qorechain/qorechain-pqc (klasörler `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). Tüm paketler Apache-2.0'dır. Sürümler 23 Aralık 2026'da her kayıt defterinden okunmuştur. Aynı kütüphanenin, anahtar türetme ve rotasyonu da içeren kavramsal kılavuzu [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing) sayfasıdır; onu kullanan SDK [SDK Genel Bakış](/sdk/overview) sayfasında anlatılır.
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
@@ -187,5 +188,5 @@ Kaynak: https://github.com/qorechain/qorechain-pqc (klasörler `js`, `python`, `
 * **Python bağlaması, liboqs zaten kurulu değilse ilk seferde bir C araç zincirine ihtiyaç duyar.** Python hızlı başlangıcı liboqs zaten mevcutken çalıştırıldı.
 * **C bağlamasının kayıt defteri paketi ve test edilmiş bir hızlı başlangıcı yoktur.** Depodan derleyin; liboqs ve OpenSSL gerektirir.
 * **Anahtar boyutlarını standart belirler.** Bir ML-DSA-87 imzası 4.627 bayt, açık anahtarı 2.592 bayttır; standartla uyumlu daha küçük bir biçim yoktur.
-* **Eski sürümler.** 0.2.1 veya üstünü kullanın: 0.2.0 sürüm farkındalıklı `hybridSignBytes`'ı getirdi (eski iki argümanlı biçim artık `hybridSignBytesV1`'dir) ve 0.2.1 her iki yükseltme plan adını ekledi. 0.2.2 ve 0.2.3 belgeleri ve bağımlılık sürümlerini değiştirdi, çıktı aynıdır.
+* **Eski sürümler.** 0.2.1 veya üstünü kullanın: 0.2.0 sürüm farkındalıklı `hybridSignBytes`'ı getirdi (eski iki argümanlı biçim artık `hybridSignBytesV1`'dir) ve 0.2.1 her iki yükseltme plan adını ekledi. 0.2.2 ve 0.2.3 belgeleri ve bağımlılık sürümlerini değiştirdi, çıktı aynıdır. 0.2.4 ile 0.2.6 arası yukarıdaki anahtar denetimlerini ekler.
 * **Hibrit kullanım yine de diğer yarıyı gerektirir.** Bir hibrit imza ayrıca bir secp256k1 imzası taşır; bu kütüphane yalnızca ML-DSA yarısını üretir. Hesaplar, kayıt ve EVM yetkilendirme penceresi, [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing) ve [EVM kılavuzunda](/developer-guide/evm-development#evm-window) belgelenen zincir kurallarıdır.

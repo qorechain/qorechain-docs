@@ -77,7 +77,7 @@ seed = SHAKE256("qorechain:pqc:v1|" + address + "|" + mnemonic)[:32]
 qorel-signer = "0.1.0"
 ```
 
-또는 `cargo add qorel-signer`를 실행하세요. 소스에서 빌드하려면 git 의존성을 사용하세요: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+또는 `cargo add qorel-signer`를 실행하세요. 소스에서 빌드하려면 git 의존성을 사용하세요: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 체인에 맞는 하이브리드 서명기를 만들고 확장 옵션을 요청하는 전체 호출 예는 저장소의 `crates/qorel-signer/README.md`에 있습니다. 이 크레이트는 원시 protobuf 바이트로 동작하고, 체인이 거부할 본문(이미 있는 critical 확장 옵션, `unordered`, 알 수 없는 필드)을 거절하며, 버전을 알기 전에는 QoreChain 네트워크에서 v1 sign bytes로 되돌아가지 않고, 자신이 만든 각 서명을 검증하며, 비밀 값을 제로화하고 `Debug` 출력에서 가립니다. 테스트는 체인의 ante 핸들러가 받아들인 트랜잭션을 바이트 단위로 다시 구성합니다. [개요의 qorel-signer](/qorel/overview#qorel-signer)도 참고하세요.
 

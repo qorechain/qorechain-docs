@@ -9,7 +9,7 @@ sidebar_position: 23
 
 QoreChain MCP sunucusu, yapay zeka ajanlarına ve geliştirici araçlarına [Model Context Protocol](https://modelcontextprotocol.io) üzerinden QoreChain'e okuma erişimi sağlar: bloklar, işlemler, hesaplar, doğrulayıcılar, staking katmanları, hibrit secp256k1 artı ML-DSA-87 (FIPS 204) imzasının durumu, EVM sözleşme okumaları, simülasyon ve ücret tahminleri ve hesap sahibinin kendi cüzdanında imzaladığı imzasız transferler. MCP destekli bir istemciyi veya ajanı QoreChain'e bağlayan geliştiriciler ve zincire kararlı çıktıyla, betiklenebilir, salt okunur bir görünüm isteyen ekipler içindir.
 
-Sunucu asla imzalamaz, asla anahtar tutmaz ve asla bir işlemi yayınlamaz. Makinenizde stdio üzerinden ya da sizin veya QoreChain'in barındırdığı bir Streamable HTTP sunucusu olarak çalışır. Sürüm **0.1.1**, 15 Kasım 2026'da yayınlandı (0.1.0 27 Ekim 2026'da), Apache-2.0. Komut satırı ikizi [`qore`](/developer-tools/qore-cli), aynı araçları bir terminalden çalıştırır.
+Sunucu asla imzalamaz, asla anahtar tutmaz ve asla bir işlemi yayınlamaz. Makinenizde stdio üzerinden ya da sizin veya QoreChain'in barındırdığı bir Streamable HTTP sunucusu olarak çalışır. Sürüm **0.1.2**, 17 Aralık 2026'da yayınlandı (0.1.0 27 Ekim 2026'da), Apache-2.0. 0.1.1 sürümünden itibaren `get_transaction`, başarılı bir işlemin içindeki bağlı anahtar yürütmesi reddedildiğinde, gerekçesiyle birlikte `success: false` bildirir; 0.1.2, girdide daha fazla kurtarma ifadesi ve özel anahtar biçimini reddeder. Komut satırı ikizi [`qore`](/developer-tools/qore-cli), aynı araçları bir terminalden çalıştırır.
 
 ## Yenilikler {#innovations}
 
@@ -245,11 +245,11 @@ Maliyet: sunucu ücretsizdir. Okumalar hiçbir şeye mal olmaz. `prepare_transfe
 
 | Kayıt defteri | Paket | Sürüm | Çalıştırma | Notlar |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio ve Streamable HTTP. Node.js 20 veya üzeri |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` veya `uvx qorechain-mcp` | Yalnızca stdio. Python 3.10 veya üzeri |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | `qore` komutu. Bkz. [QoreChain CLI](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio ve Streamable HTTP. Node.js 20 veya üzeri |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` veya `uvx qorechain-mcp` | Yalnızca stdio. Python 3.10 veya üzeri |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | `qore` komutu. Bkz. [QoreChain CLI](/developer-tools/qore-cli) |
 
-Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (genel, Apache-2.0, 27 Ekim 2026'da kontrol edildi). Depo; sunucuyu, CLI'ı, Python paketini, araç başvurusunu, kendi sunucunuzu barındırma notlarını, örnek istemci yapılandırmalarını ve üç ajan beceri dosyasını içerir. Yayınlanmış bir kapsayıcı imajı yoktur; `npx` veya `pip` kullanın.
+Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (genel, Apache-2.0, 23 Aralık 2026'da kontrol edildi). Depo; sunucuyu, CLI'ı, Python paketini, araç başvurusunu, kendi sunucunuzu barındırma notlarını, örnek istemci yapılandırmalarını ve üç ajan beceri dosyasını içerir. Bir kapsayıcı imajı `ghcr.io/qorechain/qorechain-mcp` (etiket `0.1.2`) olarak yayınlanmıştır; `qorechain-mcp serve` çalıştırır.
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
@@ -261,8 +261,7 @@ Kaynak: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorech
 - **Sınırlar.** Her üst akış isteğinin 10 saniyelik bir zaman aşımı ve 4 MiB'lık bir yanıt sınırı vardır, yeniden deneme yoktur. Bloklar en fazla 100 işlem karması, işlemler en fazla 50 mesaj, hesaplar en fazla 100 bakiye listeler. HTTP istek gövdeleri 512 KiB ile sınırlıdır. Bir not en fazla 256 karakterdir ve herkese açık ve kalıcıdır, bu yüzden içine asla bir gizli bilgi koymayın. Kendi barındırdığınız bir sunucunun hız sınırı örnek başınadır ve bellekte tutulur; bir yük dengeleyicinin arkasında her örnek kendi başına sayar.
 - **Kullanılamayan:** `get_token_holders` (genel uç noktalarda indeksleyici yok) ve `request_faucet` (oturum açmayı gerektiren dashboard faucet'ini kullanın). Barındırılan uç nokta, dashboard'unuzdan talep edilen bir API anahtarı gerektirir; yerel kurulum gerektirmez.
 - **Mainnet açıkça belirtilir.** Çağrılar, `"network": "mainnet"` belirtmedikçe veya sunucu `--network mainnet` ile başlatılmadıkça testnet'e gider.
-- **Kapsayıcı imajı yayınlanmamıştır.** Sunucuyu `npx` veya `pip` ile çalıştırın.
-- **Sürüm.** 0.1.0 ilk sürümdür; araç adları ve şemalar sonraki sürümlerde değişebilir ve depodaki üretilmiş `spec/tools.json`, kurduğunuz sürüm için başvuru kaynağıdır.
+- **Sürüm.** Bunlar 0.1.x sürümleridir; araç adları ve şemalar sonraki sürümlerde değişebilir ve depodaki üretilmiş `spec/tools.json`, kurduğunuz sürüm için başvuru kaynağıdır.
 
 ## İlgili sayfalar {#related}
 

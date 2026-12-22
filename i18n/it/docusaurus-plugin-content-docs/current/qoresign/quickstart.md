@@ -10,7 +10,7 @@ sidebar_position: 2
 Questa guida mostra come derivare le chiavi di un account, firmare una
 transazione sulla corsia Native con entrambe le chiavi e verificarla, offline,
 quindi, facoltativamente, inviarla alla testnet `qorechain-diana`. Richiede
-Node.js 20 o successivo. Riguarda QoreSign 0.2.0. Le sezioni dopo il passo 4 mostrano la stessa libreria in Python e Go, e come rileggere una transazione confermata.
+Node.js 20 o successivo. La release attuale è QoreSign 0.3.2 (Kotlin su Maven Central: 0.3.1); vedi [cosa è cambiato dalla 0.3.0 alla 0.3.2](/qoresign/overview#new-in-0-3). Le sezioni dopo il passo 4 mostrano la stessa libreria in Python e Go, e come rileggere una transazione confermata.
 
 ## 1. Installazione {#install}
 
@@ -137,7 +137,7 @@ Questi esempi sono offline. Ognuno deriva le chiavi dalla frase di test pubblica
 
 ### Python {#python}
 
-Python 3.9 o successivo; wheel per macOS e Linux (nessuna wheel per Windows per ora). Aggiorna il pacchetto Python dalla 0.1.x nel suo insieme: le wheel 0.2.0 includono la propria libreria nativa.
+Python 3.9 o successivo; wheel per macOS, Linux e Windows (x86_64). Aggiorna nel suo insieme il pacchetto Python da una versione precedente: le wheel includono la propria libreria nativa.
 
 ```bash
 pip install qorechain-qoresign
@@ -164,7 +164,7 @@ L'esempio è stato eseguito l'ultima volta con le wheel 0.1.1 pubblicate su macO
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

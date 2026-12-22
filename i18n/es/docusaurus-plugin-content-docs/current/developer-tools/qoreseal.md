@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal es una biblioteca de código abierto que cifra datos para cuentas de QoreChain con ML-KEM-1024 (FIPS 203). Una cuenta publica su clave pública ML-KEM-1024 en la cadena; cualquiera puede entonces cifrar una carga que esa cuenta, y cualquier otro destinatario que añada el remitente, puede leer. Está pensada para desarrolladores de dApps que necesitan cargas confidenciales (memos, facturas, documentos, pujas), para auditores que necesitan acceso de lectura y para operadores de grupos privados y sidechains. Compone primitivas estándar y no implementa ninguna propia. Versión **0.1.0**, Apache-2.0, mantenida por la QoreChain Association.
+QoreSeal es una biblioteca de código abierto que cifra datos para cuentas de QoreChain con ML-KEM-1024 (FIPS 203). Una cuenta publica su clave pública ML-KEM-1024 en la cadena; cualquiera puede entonces cifrar una carga que esa cuenta, y cualquier otro destinatario que añada el remitente, puede leer. Está pensada para desarrolladores de dApps que necesitan cargas confidenciales (memos, facturas, documentos, pujas), para auditores que necesitan acceso de lectura y para operadores de grupos privados y sidechains. Compone primitivas estándar y no implementa ninguna propia. Versión **0.2.2** (Maven Central: 0.2.1), Apache-2.0, mantenida por la QoreChain Association.
 
 Dónde está a 4 de noviembre de 2026: el cifrado en sí funciona sin conexión en cualquier lugar, sin red ni cuenta. Cifrar para una dirección leída de la cadena necesita el registro de claves KEM, que está **activo en la testnet** (`qorechain-diana`) y **activo en la mainnet** (`qorechain-vladi`, que aplicó v3.2.5 el 29 de octubre de 2026 y v3.2.6 el 4 de noviembre): su ruta de lectura responde en ambas. Ninguna cuenta ha publicado todavía una clave en la mainnet que esta página haya podido encontrar. El paquete está publicado para TypeScript, Rust, Go, Python, Swift, Kotlin/JVM y Android. La construcción es un borrador a la espera de una revisión externa antes de la 1.0.
 
 QoreSeal protege el contenido de una carga, nada más. Las direcciones, el momento de las transacciones, los importes de las transferencias, los tamaños de los sobres y el número de destinatarios siguen siendo públicos en la cadena. No es una forma de hacer privadas las transacciones.
+
+## Qué cambian de la 0.2.0 a la 0.2.2 {#whats-new-02}
+
+- **Versión 2 del sobre (0.2.0).** Los sobres nuevos se escriben en la versión 2, cuya cabecera se compromete con la clave de datos, de modo que todos los destinatarios de un mismo sobre leen el mismo texto en claro; cada sobre es 32 bytes más grande. Los paquetes actuales abren las versiones 1 y 2. Los paquetes 0.1.x no pueden abrir la versión 2, así que actualiza primero el lado de los destinatarios.
+- **Claves más estrictas (0.2.0).** Las claves públicas X25519 de orden 1, 2, 4 u 8 se rechazan. Los cambios de miembros de grupo y las rotaciones son atómicos.
+- **0.2.1** actualiza la biblioteca post-cuántica y pasa a QoreSign 0.3.x; el código Rust que accede a QoreSign mediante `qoreseal::qoresign` recibe sus cambios de API.
+- **0.2.2 (TypeScript).** `buildRegisterKemKeyMessage` y `buildRemoveKemKeyMessage` devuelven un objeto de mensaje que codifica el `TxClient` del SDK. El código que construye el cuerpo de la transacción por sí mismo lo envuelve en `encodeKemRegistryMessage`.
+- **0.2.2 (claves).** Las claves de encapsulación ML-KEM-1024, y las claves ML-DSA-87 en las tarjetas de destinatario, con una estructura no válida se rechazan.
 
 ## Innovaciones {#innovations}
 
@@ -44,7 +52,7 @@ Primitivas (QoreSeal no implementa ninguna): ML-KEM-1024 (FIPS 203; clave de enc
 2. Para cada destinatario, una encapsulación ML-KEM-1024 hacia la clave del destinatario; en modo híbrido también un acuerdo X25519 efímero con la clave X25519 del destinatario, y los dos secretos se combinan con SHA3-256. Se deriva una clave de cifrado de claves con HKDF-SHA-256 (sal, info `"qorechain-kem-v1|" + chainId + "|" + purpose`) que envuelve la clave de datos con AES-256-GCM.
 3. La carga se cifra una sola vez con la clave de datos, autenticando toda la cabecera y los datos asociados opcionales.
 
-**Estructura del sobre:** magic `QSEL`, versión 1, modo, bytes de algoritmo, indicadores, sal, número de destinatarios, una entrada por destinatario (pista, texto cifrado ML-KEM, clave efímera X25519 en modo híbrido, clave de datos envuelta), nonce, texto cifrado. Tamaño: `56 + 1,664 x recipients + plaintext` bytes en modo híbrido y `56 + 1,632 x recipients + plaintext` en modo `mlkem`. Según la especificación: 1 destinatario y 1 KB de texto en claro son 2,744 bytes (híbrido); 10 destinatarios y 1 KB son 17,720 bytes.
+**Estructura del sobre:** magic `QSEL`, versión (2 desde la 0.2.0), modo, bytes de algoritmo, indicadores, sal, número de destinatarios, compromiso de clave (versión 2), una entrada por destinatario (pista, texto cifrado ML-KEM, clave efímera X25519 en modo híbrido, clave de datos envuelta), nonce, texto cifrado. Tamaño de un sobre de versión 2: `88 + 1,664 x recipients + plaintext` bytes en modo híbrido y `88 + 1,632 x recipients + plaintext` en modo `mlkem`. Los sobres de versión 1 son 32 bytes más pequeños.
 
 El chain id y el propósito no se escriben en el sobre: el destinatario debe pasar los mismos valores. Un chain id, un propósito o unos datos asociados incorrectos, o cualquier cambio en los bytes, dan `DECRYPTION_FAILED`.
 
@@ -64,7 +72,7 @@ El chain id y el propósito no se escriben en el sobre: el destinatario debe pas
 
 **Grupos privados.** Una carga de clave de época (`QSEK`, número de época, clave de 32 bytes) se sella en un sobre normal para los miembros actuales. Un blob de lote (`QSBT`, época, índice de lote, contexto como el id del rollup, nonce, texto cifrado AES-256-GCM) tiene `83 + context length + data length` bytes. Compromisos: `ciphertextCommitment = SHA3-256(blob)` y `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`, salado para que los ajenos no puedan adivinar contenidos de baja entropía.
 
-La especificación es `spec/qoreseal-v1.md` en el repositorio (estado: borrador, revisión en curso); los vectores compartidos son `vectors/qoreseal-v1.json`.
+La especificación es `spec/qoreseal-v1.md` en el repositorio (estado: borrador, revisión en curso); los vectores compartidos son `vectors/qoreseal-v1.json` y, para la versión 2, `vectors/qoreseal-v2.json`.
 
 ## Cómo usarlo {#how-to-use}
 
@@ -74,13 +82,13 @@ La especificación es `spec/qoreseal-v1.md` en el repositorio (estado: borrador,
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 o posterior; módulo ES y CommonJS; subrutas `/network` y `/testing` |
 | Rust | `cargo add qorechain-qoreseal` (nombre de la biblioteca `qoreseal`) | Rust estable |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal` (importar `qoreseal`) | Python 3.9 o posterior; wheels para macOS 11+ (arm64, x86_64) y Linux manylinux2014 (x86_64, aarch64); todavía no hay wheel para Windows |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, producto `QoreSeal` | iOS 16, macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17; compilador Kotlin 2.3 o posterior (la compilación falla con Kotlin 2.1) |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24; reglas keep de R8 incluidas; compilador Kotlin 2.3 o posterior |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal` (importar `qoreseal`) | Python 3.9 o posterior; wheels para macOS 11+ (arm64, x86_64) y Linux manylinux2014 (x86_64, aarch64) y Windows (x86_64) |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, producto `QoreSeal` | iOS 16, macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17; compilador Kotlin 2.3 o posterior (la compilación falla con Kotlin 2.1) |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24; reglas keep de R8 incluidas; compilador Kotlin 2.3 o posterior |
 
-El paquete de TypeScript incluye los ayudantes de red (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Sus dependencias son `@qorechain/pqc` 0.2.3, `@qorechain/qoresign` 0.1.0 y las bibliotecas noble y scure.
+El paquete de TypeScript incluye los ayudantes de red (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Sus dependencias son `@qorechain/pqc` 0.2.6, `@qorechain/qoresign` 0.3.2 y las bibliotecas noble y scure.
 
 ### Sellar y abrir sin conexión (TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-Imprimió `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` y después `other purpose: DECRYPTION_FAILED`. La longitud es 56 + 2 x 1,664 + 19 = 3,403 bytes.
+Imprimió `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` y después `other purpose: DECRYPTION_FAILED`. Con ese sobre de la 0.1.0 (versión 1) la longitud es 56 + 2 x 1,664 + 19 = 3,403 bytes; las versiones actuales escriben 32 bytes más.
 
 ### Quickstart 2: sellar y abrir sin conexión (Go) {#quickstart-go}
 
@@ -221,7 +229,7 @@ Consulte [Disponibilidad de datos](/rollups/data-availability) para saber cómo 
 Necesita una cuenta de `qorechain-diana` que usted controle, con un poco de QOR de testnet y una clave ML-DSA-87 registrada (el ejemplo `register-and-send` de QoreSign registra una). Use una mnemónica de testnet, nunca una de la mainnet, y nunca la frase de prueba pública con fondos. Este flujo se describe a partir de la guía del repositorio y no se ejecutó para esta página.
 
 1. Derive las claves de la mnemónica de la cuenta: `deriveSealKeys({ mnemonic })` (índice 0). La mnemónica es también su copia de seguridad.
-2. Publique la clave ML-KEM-1024: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, póngala en el cuerpo de una transacción, fírmela con `signHybrid` de QoreSign, simule con `simulateTx` y envíe con `submitWithSignBytesFallback`. Si es rechazada, `describeKemRegistryError(res.codespace, res.code)` lo explica.
+2. Publique la clave ML-KEM-1024: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, póngala en el cuerpo de una transacción (desde la 0.2.2, envuelta en `encodeKemRegistryMessage`), fírmela con `signHybrid` de QoreSign, simule con `simulateTx` y envíe con `submitWithSignBytesFallback`. Si es rechazada, `describeKemRegistryError(res.codespace, res.code)` lo explica.
 3. Compruébelo: `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`. Responde `{"found":false,"key":null}` para una cuenta que no ha publicado una clave.
 4. Firme una tarjeta de destinatario: `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })`, y publíquela donde los remitentes puedan obtenerla.
 5. Lado del remitente: `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`. Sin tarjeta, pase `mode: "mlkem"`.
@@ -277,21 +285,21 @@ El 4 de noviembre de 2026 la consulta al registro respondió `{"found":false,"ke
 
 ## Dónde se publica {#where-published}
 
-Comprobado contra cada registro el 4 de noviembre de 2026. Las siete entradas sirven 0.1.0.
+Comprobado contra cada registro el 23 de diciembre de 2026.
 
 | Registro | Paquete | Versión | Enlace |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Proxy de módulos de Go | `github.com/qorechain/qoreseal/go` | v0.1.0 (etiqueta `go/v0.1.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0 (wheels para macOS arm64 y x86_64, Linux x86_64 y aarch64, más el código fuente) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `QoreSeal` desde `github.com/qorechain/qoreseal` | 0.1.0 (binario `QoreSealFFI.xcframework.zip` en la versión de GitHub) | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Proxy de módulos de Go | `github.com/qorechain/qoreseal/go` | v0.2.2 (etiqueta `go/v0.2.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2 (wheels para macOS arm64 y x86_64, Linux x86_64 y aarch64, Windows x86_64, más el código fuente) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `QoreSeal` desde `github.com/qorechain/qoreseal` | 0.2.2 (framework binario en la versión de GitHub) | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 Los proyectos que usan cualquiera de los dos artefactos de Maven necesitan el compilador Kotlin 2.3 o posterior. El artefacto Kotlin/JVM incluye bibliotecas nativas para macOS (arm64, x86_64), Linux (x86_64, arm64) y Windows (x86_64); el artefacto de Android cubre arm64-v8a, armeabi-v7a y x86_64.
 
-Código fuente: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (versión v0.1.0). Licencia Apache-2.0.
+Código fuente: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (versiones v0.1.0 a v0.2.2). Licencia Apache-2.0.
 
 ## Límites y problemas conocidos {#limits}
 
@@ -307,7 +315,7 @@ Código fuente: [github.com/qorechain/qoreseal](https://github.com/qorechain/qor
 - **El chain id y el propósito no están en el sobre;** el destinatario debe conocerlos.
 - **Registro en la mainnet:** la ruta de lectura está activa desde v3.2.5; no se había publicado ninguna clave en la mainnet cuando se comprobó el 4 de noviembre de 2026, y el espacio de nombres `qor_` del JSON-RPC de EVM no se expone en `evm.qore.host` (use la ruta REST).
 - **Previo a la 1.0, construcción pendiente de revisión externa.** Las versiones menores pueden cambiar la API. Lea la especificación antes de depender de ella.
-- **Todavía no hay wheel de Python para Windows** (solo macOS y Linux; otras plataformas compilan desde la distribución de código fuente, que necesita Rust).
+- **Los wheels de Python** cubren macOS, Linux y Windows (x86_64); otras plataformas compilan desde la distribución de código fuente, que necesita Rust.
 
 ## Notas de seguridad {#security}
 

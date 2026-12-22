@@ -11,7 +11,7 @@ QoreSign es una biblioteca de código abierto para la firma híbrida secp256k1 +
 
 QoreSign permite que una cartera distinta de la propia de QoreChain derive la clave ML-DSA-87 de una cuenta, firme transacciones del carril nativo con ambas claves, verifique firmas híbridas de forma local, firme mensajes arbitrarios, simule una transacción antes de firmarla, lea cómo se protegió una transacción confirmada e implemente Sign In With QoreChain. Es una capa delgada sobre los bindings de [`qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) y no añade primitivas criptográficas propias. La mantiene la QoreChain Association bajo la licencia Apache-2.0.
 
-La versión actual es la **0.2.0** (publicada el 10 y 11 de noviembre de 2026). Está publicada en TypeScript, Rust, Go, Kotlin (JVM y Android), Swift y, desde la 0.1.1, Python. También está publicada en Maven Central (0.2.0, comprobado el 11 de noviembre de 2026; consulta [Dónde está publicado](#where-published)). El código fuente, los ejemplos y los vectores de prueba están en el repositorio [qorechain/qoresign](https://github.com/qorechain/qoresign). Funciona en mainnet (`qorechain-vladi`) y en la testnet (`qorechain-diana`).
+La versión actual es la **0.3.2** (22 de diciembre de 2026). Está publicada en TypeScript, Rust, Go, Swift y, desde la 0.1.1, Python, y en Maven Central para Kotlin (JVM y Android), donde la versión es la **0.3.1** (comprobado el 23 de diciembre de 2026; consulta [Dónde está publicado](#where-published)). El código fuente, los ejemplos y los vectores de prueba están en el repositorio [qorechain/qoresign](https://github.com/qorechain/qoresign). Funciona en mainnet (`qorechain-vladi`) y en la testnet (`qorechain-diana`).
 
 ## Qué hace QoreSign en cada carril {#lanes}
 
@@ -31,20 +31,32 @@ Núcleo sin conexión, igual en todos los lenguajes:
 - Construye y analiza direcciones `qor1` para cuentas `secp256k1` y `eth_secp256k1`.
 - Firma una transacción del carril nativo con ambas claves (`signHybrid`), o añade solo la capa ML-DSA-87 a un cuerpo que construyó una dApp (`signPqLayer`). Las firmas ML-DSA-87 son deterministas por defecto; la firma hedged es una opción, y la red acepta ambas. secp256k1 usa RFC 6979 con low-S.
 - Calcula los sign-bytes híbridos v1 y v2 (`hybridSignBytes`) y verifica una transacción híbrida completa (`verifyHybridTx`) o solo la capa ML-DSA-87 (`verifyPqLayer`).
-- Construye `MsgRegisterPQCKeyV2` con una prueba de posesión (`buildRegisterPqKeyMessage`, `signProofOfPossession`) y rechaza las claves públicas degeneradas.
+- Construye `MsgRegisterPQCKeyV2` con una prueba de posesión (`buildRegisterPqKeyMessage`, `signProofOfPossession`) y rechaza las claves públicas degeneradas (desde la 0.3.2, las claves públicas con una estructura no válida se rechazan).
 - Firma y verifica mensajes arbitrarios (`signMessage`, `verifyMessage`) e implementa Sign In With QoreChain v1 (`createSiwqMessage`, `signSiwq`, `verifySiwq`).
 - Aplica las reglas de carril en código (`decideLane`, `assertHybridLane`, `evaluateLayerState`). Los errores llevan un código estable compartido por todos los lenguajes (`QoreSignError`, por ejemplo `INVALID_MNEMONIC`, `LANE_NOT_AVAILABLE`, `KEY_NOT_REGISTERED`).
 
 Helpers de red (TypeScript `@qorechain/qoresign/network`; Go `github.com/qorechain/qoresign/go/network` los tiene todos excepto los dos nuevos):
 
 - `fetchPqKeyStatus`: indica si hay una clave ML-DSA-87 registrada para una dirección y cuál es.
-- `resolveSignBytesVersion`: qué forma de sign-bytes verifica la red. Desde la 0.2.0 lee primero la entrada `pqc-sign-bytes-v2` de la lista de funciones de protocolo de la red y usa la comprobación de actualización aplicada solo cuando no se puede leer la lista.
-- `simulateTx` (gas usado, límite de gas sugerido, cambios de saldo por dirección), `suggestGasLimit`, `broadcastTx` y `submitWithSignBytesFallback` (un reintento con la otra forma de sign-bytes cuando la red rechaza la primera).
+- `resolveSignBytesVersion`: qué forma de sign-bytes verifica la red. Desde la 0.2.0 lee primero la entrada `pqc-sign-bytes-v2` de la lista de funciones de protocolo de la red. Desde la 0.3.0, un interruptor que no figura, o que figura como desactivado, se comprueba contra los planes de actualización aplicados en lugar de interpretarse como v1.
+- `simulateTx` (gas usado, límite de gas sugerido, cambios de saldo por dirección), `suggestGasLimit`, `broadcastTx` y `submitWithSignBytesFallback` (un reintento cuando la red rechaza la versión de sign-bytes; desde la 0.3.0 solo de v1 a v2, salvo que definas `allowV1Fallback`).
 - `assertPqLayerMatchesRegisteredKey`: comprueba una capa aportada por una dApp contra la clave en la cadena antes de que la cartera añada su firma clásica. Desde la 0.2.0 comprueba contra la versión de sign-bytes de la red.
 - `verifySiwqWithChain` y `verifyMessageWithChain`: verificación contra la clave registrada en la cadena.
 - `fetchCommittedExtensionTypeUrls`: lee qué extensiones llevaba una transacción confirmada.
 - Desde la 0.1.1, solo TypeScript: `inspectTransaction` y `fetchEvmWindow`, descritos más abajo.
 - Novedad de la 0.2.0, TypeScript y Go: `fetchProtocolFeature`; TypeScript también exporta `PROTOCOL_FEATURES_PATH` y `SIGN_BYTES_V2_FEATURE`.
+
+## Novedades de la 0.3.0 a la 0.3.2 {#new-in-0-3}
+
+Cambios de comportamiento al actualizar desde 0.2.x:
+
+- **Sign In With QoreChain necesita el chain id (0.3.0).** Todos los verificadores exigen el chain id esperado; un valor ausente o vacío falla con `INVALID_ARGUMENT`.
+- **La antigüedad máxima se aplica a todos los mensajes (0.3.0),** también cuando su `Expiration Time` es posterior. Pasa una antigüedad máxima mayor si tus mensajes son válidos durante más de 10 minutos.
+- **El dominio debe ser un host sin más** con un puerto opcional (0.3.0). Una URI cuyo host difiere del dominio se rechaza con `SIWQ_DOMAIN_MISMATCH`.
+- **Ayudantes de red más estrictos (0.3.0).** `inspectTransaction` informa el nivel `pqc` solo cuando se verifican ambas firmas, y `pqc-layer-present` cuando la capa está pero no se pudieron comprobar o no se verificaron. `submitWithSignBytesFallback` no vuelve a firmar con v1 salvo que definas `allowV1Fallback`. `simulateTx` y `broadcastTx` rechazan las respuestas incompletas.
+- **Claves (0.3.0 a 0.3.2).** La verificación devuelve false para una clave pública cuya parte `t1` es toda cero, y desde la 0.3.2 las claves públicas con una estructura no válida se rechazan. TypeScript añade `hasWeakKeyStructure`, Go `HasWeakKeyStructure` y Rust `has_weak_key_structure`.
+- **Frases de contraseña.** Una passphrase BIP-39 cambia la clave y la dirección clásicas, no la clave canónica ML-DSA-87; la biblioteca avisa cuando se pasa una.
+- **Biblioteca.** Las versiones 0.3.1 y 0.3.2 actualizan la biblioteca post-cuántica, a `qorechain-pqc` 0.2.6 en la 0.3.2.
 
 ## Novedades de la 0.2.0 {#new-in-0-2-0}
 
@@ -71,7 +83,7 @@ Publicada el 10 y 11 de noviembre de 2026 (release v0.2.0 en GitHub el 11 de nov
 - el firmante: dirección, tipo de clave, clave pública y secuencia;
 - si la firma clásica se verifica;
 - el estado de la capa ML-DSA-87: presente o no, cuántas capas, si la capa se verifica contra la clave que el firmante tiene registrada ahora y qué forma de sign-bytes usó;
-- un nivel de seguridad, con la misma clasificación que el explorador público: `pqc` (lleva la capa ML-DSA-87), `enrollment` (registra o rota una clave ML-DSA-87, que por diseño se firma con la clave clásica), `shake` (una transacción del carril nativo sin la capa) o `classical` (una transacción del carril EVM).
+- un nivel de seguridad: `pqc` (desde la 0.3.0, se verifican tanto la firma clásica como la capa ML-DSA-87), `pqc-layer-present` (desde la 0.3.0, la capa está pero las firmas no se pudieron comprobar o no se verificaron), `enrollment` (registra o rota una clave ML-DSA-87, que por diseño se firma con la clave clásica), `shake` (una transacción del carril nativo sin la capa) o `classical` (una transacción del carril EVM).
 
 Devuelve `undefined` para un hash que la red no conoce. Pasa un endpoint `rpc` para leer de un nodo los bytes exactos confirmados; sin él, la función usa bytes que la pasarela REST vuelve a codificar. No envía nada y no necesita cuenta ni clave.
 
@@ -126,11 +138,11 @@ Tamaños (FIPS 204 y la [guía de tamaños](/qoresign/guides/sizes-and-transport
 |---|---|---|---|
 | TypeScript | [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | `npm install @qorechain/qoresign` | Node.js 20 o posterior; navegadores |
 | Rust | [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) (nombre de la biblioteca `qoresign`) | `cargo add qorechain-qoresign` | Rust estable |
-| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.2.0` | Go 1.25 |
-| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; wheels para macOS 11+ (arm64, x86_64) y Linux (x86_64, aarch64); aún no hay wheel para Windows, otras plataformas compilan desde la distribución de código fuente (requiere Rust 1.95) |
-| Swift | `QoreSign` de [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) (framework binario en la release de GitHub) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, producto `QoreSign` | iOS 16, macOS 13 |
-| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.2.0")` (publicada en Maven Central, comprobado el 11 de noviembre de 2026) | Java 17, Kotlin 2.3 o posterior; bibliotecas nativas para macOS (arm64, x86-64), Linux (x86-64, arm64) y Windows (x86-64) |
-| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.2.0")` (publicada en Maven Central, comprobado el 11 de noviembre de 2026) | API 24, Kotlin 2.3 o posterior; `arm64-v8a`, `armeabi-v7a`, `x86_64`; reglas keep de R8 incluidas |
+| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.3.2` | Go 1.25 |
+| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+; wheels para macOS 11+ (arm64, x86_64), Linux (x86_64, aarch64) y Windows (x86_64); otras plataformas compilan desde la distribución de código fuente (requiere un toolchain de Rust) |
+| Swift | `QoreSign` de [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign) (framework binario en la release de GitHub) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, producto `QoreSign` | iOS 16, macOS 13 |
+| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.3.1")` (publicada en Maven Central, comprobado el 23 de diciembre de 2026) | Java 17, Kotlin 2.3 o posterior; bibliotecas nativas para macOS (arm64, x86-64), Linux (x86-64, arm64) y Windows (x86-64) |
+| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.3.1")` (publicada en Maven Central, comprobado el 23 de diciembre de 2026) | API 24, Kotlin 2.3 o posterior; `arm64-v8a`, `armeabi-v7a`, `x86_64`; reglas keep de R8 incluidas |
 
 :::note Versión del compilador de Kotlin
 Los artefactos de Kotlin y Android necesitan el compilador de **Kotlin 2.3 o posterior** en tu proyecto. Un proyecto con Kotlin 2.1 falla al compilar contra ellos. Sube la versión de Kotlin de la compilación antes de añadir la dependencia.
@@ -180,7 +192,7 @@ Los nombres se dan en la forma de TypeScript. Go usa los mismos nombres con su c
 | `verifyHybridTx`, `verifyPqLayer` | verificación local | todos |
 | `buildRegisterPqKeyMessage`, `signProofOfPossession`, `verifyProofOfPossession` | registro de claves con prueba de posesión | todos |
 | `signMessage`, `verifyMessage` | firma de mensajes arbitrarios (ADR-36 más ML-DSA-87) | todos |
-| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (edad máxima y marcas de tiempo estrictas desde la 0.2.0) | todos |
+| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1 (edad máxima y marcas de tiempo estrictas desde la 0.2.0; el chain id esperado es obligatorio desde la 0.3.0) | todos |
 | `parseSiwqTimestamp` | milisegundos Unix de una marca de tiempo en la gramática estricta (0.2.0) | TypeScript, Go (`ParseSiwqTimestamp`) |
 | `decideLane`, `assertHybridLane`, `evaluateLayerState` | reglas de carril; detección de una capa descartada | todos |
 | `fetchPqKeyStatus`, `resolveSignBytesVersion`, `simulateTx`, `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`, `assertPqLayerMatchesRegisteredKey`, `verifySiwqWithChain`, `verifyMessageWithChain`, `fetchCommittedExtensionTypeUrls` | helpers de red | TypeScript, Go |
@@ -232,7 +244,7 @@ Referencia de la API: en un clon del repositorio, ejecuta `pnpm -C packages/ts d
 - `inspectTransaction` y `fetchEvmWindow` existen solo en TypeScript. `inspectTransaction` comprueba la capa contra la clave que el firmante tiene registrada ahora, así que tras una rotación de clave una transacción anterior informa `verified: false`.
 - La derivación canónica necesita el mnemónico. Las carteras que no lo tienen (claves en hardware) generan una clave aleatoria (`pqKeyFromSeed`) o usan el borrador HD, y registran esa clave. El mnemónico debe estar en forma canónica (minúsculas, espacios simples); otras grafías se rechazan, no se normalizan.
 - La derivación HD (`deriveHdPqKey`) es un borrador y puede cambiar.
-- Python aún no tiene wheel para Windows. Kotlin y Android necesitan el compilador de Kotlin 2.3 o posterior.
+- Kotlin y Android necesitan el compilador de Kotlin 2.3 o posterior.
 - Las implementaciones de ML-DSA-87 y secp256k1 provienen de `qorechain-pqc` (construido sobre `@noble/post-quantum`, `fips204` y Cloudflare CIRCL) y de `@noble/curves`, `k256` y `decred/secp256k1`.
 
 ## Notas de seguridad {#security}
@@ -248,19 +260,19 @@ Referencia de la API: en un clon del repositorio, ejecuta `pnpm -C packages/ts d
 
 ## Dónde está publicado {#where-published}
 
-Versiones comprobadas en los registros el 11 de noviembre de 2026.
+Versiones comprobadas en los registros el 23 de diciembre de 2026.
 
 | Registro | Paquete | Versión | Enlace |
 |---|---|---|---|
-| npm | `@qorechain/qoresign` | 0.2.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
-| crates.io | `qorechain-qoresign` | 0.2.0 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
-| Proxy de módulos de Go | `github.com/qorechain/qoresign/go` | v0.2.0 (tag `go/v0.2.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
-| Maven Central | `io.github.qorechain:qoresign` | Publicado (0.2.0, comprobado el 11 de noviembre de 2026) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
-| Maven Central | `io.github.qorechain:qoresign-android` | Publicado (0.2.0, comprobado el 11 de noviembre de 2026) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
-| PyPI | `qorechain-qoresign` | 0.2.0 (wheels de macOS arm64 y x86_64, Linux x86_64 y aarch64, distribución de código fuente) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
-| Swift Package Manager | `QoreSign` de `github.com/qorechain/qoresign` | 0.2.0 (binario `QoreSignFFI.xcframework.zip` en la release) | [Release de GitHub](https://github.com/qorechain/qoresign/releases/tag/v0.2.0) |
+| npm | `@qorechain/qoresign` | 0.3.2 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
+| crates.io | `qorechain-qoresign` | 0.3.2 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
+| Proxy de módulos de Go | `github.com/qorechain/qoresign/go` | v0.3.2 (tag `go/v0.3.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
+| Maven Central | `io.github.qorechain:qoresign` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
+| Maven Central | `io.github.qorechain:qoresign-android` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
+| PyPI | `qorechain-qoresign` | 0.3.2 (wheels de macOS arm64 y x86_64, Linux x86_64 y aarch64, Windows x86_64, más el código fuente) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
+| Swift Package Manager | `QoreSign` de `github.com/qorechain/qoresign` | 0.3.2 (framework binario en la release) | [Release de GitHub](https://github.com/qorechain/qoresign/releases/tag/v0.3.2) |
 
-Repositorio: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (releases v0.1.0, v0.1.1, v0.2.0).
+Repositorio: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (releases v0.1.0 a v0.3.2).
 
 ## Páginas relacionadas {#related}
 

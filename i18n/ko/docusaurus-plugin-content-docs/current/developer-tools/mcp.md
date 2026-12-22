@@ -9,7 +9,7 @@ sidebar_position: 23
 
 QoreChain MCP 서버는 [Model Context Protocol](https://modelcontextprotocol.io)을 통해 AI 에이전트와 개발자 도구에 QoreChain 읽기 접근을 제공합니다. 블록, 트랜잭션, 계정, 검증자, 스테이킹 티어, 하이브리드 secp256k1 + ML-DSA-87(FIPS 204) 서명의 상태, EVM 컨트랙트 읽기, 시뮬레이션과 수수료 추정, 그리고 계정 소유자가 자신의 지갑에서 서명하는 미서명 전송을 다룹니다. MCP를 지원하는 클라이언트나 에이전트를 QoreChain에 연결하려는 개발자, 그리고 출력이 안정적인 스크립트 가능한 읽기 전용 체인 뷰를 원하는 팀을 위한 서버입니다.
 
-이 서버는 서명하지 않고, 키를 보관하지 않으며, 트랜잭션을 브로드캐스트하지 않습니다. stdio를 통해 사용자의 컴퓨터에서 실행하거나, 직접 호스팅하거나 QoreChain이 호스팅하는 Streamable HTTP 서버로 실행합니다. 버전 **0.1.1**, 2026년 11월 15일 게시(0.1.0은 2026년 10월 27일), Apache-2.0입니다. 명령줄 쌍둥이인 [`qore`](/developer-tools/qore-cli)는 터미널에서 같은 도구를 실행합니다.
+이 서버는 서명하지 않고, 키를 보관하지 않으며, 트랜잭션을 브로드캐스트하지 않습니다. stdio를 통해 사용자의 컴퓨터에서 실행하거나, 직접 호스팅하거나 QoreChain이 호스팅하는 Streamable HTTP 서버로 실행합니다. 버전 **0.1.2**, 2026년 12월 17일 게시(0.1.0은 2026년 10월 27일), Apache-2.0입니다. 0.1.1부터 `get_transaction`은 성공한 트랜잭션 안의 연결 키 실행이 거부된 경우 사유와 함께 `success: false`를 보고하며, 0.1.2는 입력에서 더 많은 형태의 복구 문구와 개인 키를 거부합니다. 명령줄 쌍둥이인 [`qore`](/developer-tools/qore-cli)는 터미널에서 같은 도구를 실행합니다.
 
 ## 혁신 {#innovations}
 
@@ -245,11 +245,11 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 
 | 레지스트리 | 패키지 | 버전 | 실행 | 비고 |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio 및 Streamable HTTP. Node.js 20 이상 |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` 또는 `uvx qorechain-mcp` | stdio 전용. Python 3.10 이상 |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | `qore` 명령. [QoreChain CLI](/developer-tools/qore-cli) 참고 |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio 및 Streamable HTTP. Node.js 20 이상 |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` 또는 `uvx qorechain-mcp` | stdio 전용. Python 3.10 이상 |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | `qore` 명령. [QoreChain CLI](/developer-tools/qore-cli) 참고 |
 
-소스: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (공개, Apache-2.0, 2026년 10월 27일 확인). 저장소에는 서버, CLI, Python 패키지, 도구 레퍼런스, 셀프 호스팅 안내, 클라이언트 설정 예제, 에이전트 스킬 파일 세 개가 들어 있습니다. 게시된 컨테이너 이미지는 없으므로 `npx` 또는 `pip`를 사용하세요.
+소스: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (공개, Apache-2.0, 2026년 12월 23일 확인). 저장소에는 서버, CLI, Python 패키지, 도구 레퍼런스, 셀프 호스팅 안내, 클라이언트 설정 예제, 에이전트 스킬 파일 세 개가 들어 있습니다. 컨테이너 이미지는 `ghcr.io/qorechain/qorechain-mcp`(태그 `0.1.2`)로 게시되며 `qorechain-mcp serve`를 실행합니다.
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
@@ -261,8 +261,7 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 * **제한.** 각 업스트림 요청에는 10초 타임아웃과 4 MiB 응답 제한이 있고 재시도는 없습니다. 블록은 트랜잭션 해시를 최대 100개, 트랜잭션은 메시지를 최대 50개, 계정은 잔액을 최대 100개까지 나열합니다. HTTP 요청 본문은 512 KiB로 제한됩니다. 메모는 최대 256자이며 공개되고 영구적이므로 비밀 정보를 넣지 마세요. 셀프 호스팅 서버의 속도 제한은 인스턴스별이며 메모리에 저장됩니다. 로드 밸런서 뒤에서는 각 인스턴스가 따로 집계합니다.
 * **사용할 수 없음:** `get_token_holders`(공개 엔드포인트에 인덱서 없음)와 `request_faucet`(로그인이 필요한 대시보드 Faucet 사용). 호스팅 엔드포인트에는 대시보드에서 요청하는 API 키가 필요하지만, 로컬 설정에는 필요하지 않습니다.
 * **메인넷은 명시적으로 지정.** 호출에서 `"network": "mainnet"`을 지정하거나 서버를 `--network mainnet`으로 시작하지 않으면 호출은 테스트넷으로 갑니다.
-* **컨테이너 이미지는 게시되지 않습니다.** `npx` 또는 `pip`로 서버를 실행하세요.
-* **버전.** 0.1.0은 첫 번째 릴리스입니다. 이후 버전에서 도구 이름과 스키마가 바뀔 수 있으며, 저장소의 생성된 `spec/tools.json`이 설치한 버전의 레퍼런스입니다.
+* **버전.** 0.1.x 릴리스입니다. 이후 버전에서 도구 이름과 스키마가 바뀔 수 있으며, 저장소의 생성된 `spec/tools.json`이 설치한 버전의 레퍼런스입니다.
 
 ## 관련 페이지 {#related}
 

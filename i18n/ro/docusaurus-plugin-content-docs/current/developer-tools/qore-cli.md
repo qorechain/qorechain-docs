@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` citește QoreChain din terminal. Este pentru dezvoltatori, operatori și scripturi care vor să caute o tranzacție, să verifice dacă semnătura ei post-cuantică se validează, să citească un cont sau setul de validatori, să simuleze o tranzacție ori să pregătească un transfer nesemnat, fără să scrie cod. Fiecare comandă rulează o unealtă a [serverului MCP QoreChain](/developer-tools/mcp), iar `--json` afișează exact JSON-ul pe care îl returnează unealta, astfel încât un script și un agent AI văd aceleași date.
 
-Nimic nu este semnat sau transmis în rețea vreodată, iar CLI-ul nu ține chei. Versiunea **0.1.1**, publicată pe 15 noiembrie 2026 (0.1.0 pe 27 octombrie 2026), Apache-2.0, Node.js 20 sau mai nou.
+Nimic nu este semnat sau transmis în rețea vreodată, iar CLI-ul nu ține chei. Versiunea **0.1.2**, publicată pe 17 decembrie 2026 (0.1.0 pe 27 octombrie 2026), Apache-2.0, Node.js 20 sau mai nou. De la 0.1.1, `qore tx get` raportează `success: false` când o execuție cu cheie legată din interiorul unei tranzacții reușite a fost refuzată; 0.1.2 refuză în datele de intrare mai multe forme de fraze de recuperare și de chei private.
 
 ## Inovații {#innovations}
 
@@ -149,9 +149,9 @@ Pe 27 octombrie 2026 `@qorechain/qore-cli` 0.1.0 și `@qorechain/mcp` 0.1.0 au f
 
 | Registru | Pachet | Versiune | Instalare | Note |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 sau mai nou |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Bin `qore`. Node.js 20 sau mai nou |
 
-Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), folderul `packages/cli` (public, Apache-2.0, verificat pe 27 octombrie 2026). Nu există o variantă Python sau Rust a CLI-ului; serverul în sine este disponibil și pe PyPI ca [`qorechain-mcp`](/developer-tools/mcp#where-published).
+Sursa: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp), folderul `packages/cli` (public, Apache-2.0, verificat pe 23 decembrie 2026). Nu există o variantă Python sau Rust a CLI-ului; serverul în sine este disponibil și pe PyPI ca [`qorechain-mcp`](/developer-tools/mcp#where-published).
 
 ## Limite și probleme cunoscute {#limits}
 

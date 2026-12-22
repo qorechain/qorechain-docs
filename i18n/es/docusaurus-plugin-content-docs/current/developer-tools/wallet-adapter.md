@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Wallet adapter (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` añade QoreChain a los monederos de Cosmos que exponen `signDirect` (Keplr, Leap, Cosmostation) y construye las transacciones que exige la cadena: una transacción del carril nativo debe llevar una firma ML-DSA-87 (FIPS 204) junto a la firma secp256k1 clásica de la cuenta, y un monedero estándar no puede producir la firma ML-DSA-87. El adapter la produce, la coloca en el cuerpo de la transacción y luego pide al monedero, sin modificar, una firma ordinaria. Está pensado para desarrolladores de dApps y monederos, y para quienes crean herramientas que necesitan en JavaScript monederos unificados de QoreChain, mensajes de la ventana de autorización EVM o mensajes de claves vinculadas (authenticators). La versión actual es la 0.6.1 (9 de diciembre de 2026).
+`@qorechain/wallet-adapter` añade QoreChain a los monederos de Cosmos que exponen `signDirect` (Keplr, Leap, Cosmostation) y construye las transacciones que exige la cadena: una transacción del carril nativo debe llevar una firma ML-DSA-87 (FIPS 204) junto a la firma secp256k1 clásica de la cuenta, y un monedero estándar no puede producir la firma ML-DSA-87. El adapter la produce, la coloca en el cuerpo de la transacción y luego pide al monedero, sin modificar, una firma ordinaria. Está pensado para desarrolladores de dApps y monederos, y para quienes crean herramientas que necesitan en JavaScript monederos unificados de QoreChain, mensajes de la ventana de autorización EVM o mensajes de claves vinculadas (authenticators). La versión actual es la 0.6.4 (22 de diciembre de 2026).
 
 Si solo necesitas que una dApp envíe una transacción desde el monedero QoreX de un usuario, el camino más corto es [`qorexSignAndBroadcast`](#qorex) de este paquete, o los paquetes de QoreX listados en el índice de [Paquetes para desarrolladores](/developer-tools/overview#group-qorex). Si estás escribiendo un monedero y quieres una biblioteca de firma completa en cinco lenguajes, lee primero [QoreSign](/qoresign/overview).
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 Cosas que debes saber:
 
-- El adapter firma; tú difundes. No construye el mensaje de registro de clave. Registra una sola vez la clave ML-DSA-87 de la cuenta con [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), el SDK o la CLI (consulta [Registrar tu clave](/developer-guide/post-quantum-signing#pqc-key-registration)); esa primera transacción es la que puede firmarse de forma clásica.
+- El adapter firma; tú difundes. Desde la 0.6.2, `registerPqcKeyMsg` construye el mensaje de registro de clave con su prueba de posesión. Registra una sola vez la clave ML-DSA-87 de la cuenta con él, con [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), el SDK o la CLI (consulta [Registrar tu clave](/developer-guide/post-quantum-signing#pqc-key-registration)); esa primera transacción es la que puede firmarse de forma clásica.
 - Una página web que guarda la clave ML-DSA-87 de la cuenta es un diseño que conviene evitar. `derivePqcKeyFromWallet`, que antes la derivaba de una firma de monedero, se retiró en la 0.3.0 y siempre lanza un error. Una dApp debe enviar los mensajes a QoreX (más abajo) y dejar que el monedero firme.
 - Si una difusión es rechazada con `pqc` código 21 y usaste `"auto"`, llama a `adapter.refreshSignBytesVersion()` y firma una vez más; no reintentes si pasaste un `"v1"` o `"v2"` explícito. Consulta [Solución de problemas del código 21](/developer-guide/post-quantum-signing#code-21).
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-El orden importa: abre la ventana, luego lee el nonce EVM y después firma la transacción EVM, porque abrir una ventana avanza la secuencia de la cuenta, que es también su nonce EVM. Desde la 0.6.0, `openEvmWindowMsg` también admite el alcance de la ventana: `nativeOnly`, `allowedTargets` y, en una red que ejecute la cadena v3.2.8 o posterior, `validators`, `stakingValidators` e `ibcReceivers`. Contexto: [Ventana de autorización EVM](/sdk/guides/evm#evm-window) y [Tu primera transacción](/getting-started/first-transaction#evm-window).
+El orden importa: abre la ventana, luego lee el nonce EVM y después firma la transacción EVM, porque abrir una ventana avanza la secuencia de la cuenta, que es también su nonce EVM. Desde la 0.6.2, `openEvmWindowMsg` necesita un alcance (`nativeOnly: true` o un `allowedTargets` no vacío; `unscoped: true` construye una ventana sin él). Los campos de alcance, añadidos en la 0.6.0, son `nativeOnly`, `allowedTargets` y, en una red que ejecute la cadena v3.2.8 o posterior, `validators`, `stakingValidators` e `ibcReceivers`. Contexto: [Ventana de autorización EVM](/sdk/guides/evm#evm-window) y [Tu primera transacción](/getting-started/first-transaction#evm-window).
 
 ### Otros puntos de entrada
 
@@ -165,9 +166,17 @@ El orden importa: abre la ventana, luego lee el nonce EVM y después firma la tr
 | Ayudantes de sign-bytes | `hybridSignBytes(version, chainId, body, authInfo)`, `resolveSignBytesVersion`, `signBytesVersionFor`, `SIGN_BYTES_V2_UPGRADES` |
 | Vincular y gastar con una clave externa | `linkAuthenticatorMsgs`, `registerAuthenticatorMsg`, `registerEthAuthenticatorMsg`, `revokeAuthenticatorMsg`, las funciones `buildPhantom*` y `buildMetaMask*` |
 
+## Qué cambian de la 0.6.2 a la 0.6.4 {#whats-new-064}
+
+| Versión | Cambio |
+|---|---|
+| 0.6.2 (11 de diciembre de 2026) | `registerPqcKeyMsg` construye `MsgRegisterPQCKeyV2` con su prueba de posesión; `signPqcProofOfPossession` y `pqcProofOfPossessionSignBytes` para una clave guardada en otro sitio |
+| 0.6.3 (15 de diciembre de 2026) | Autorizaciones legibles para claves vinculadas (`authorizationText`, `resolveAuthorizationForm`). `openEvmWindowMsg` exige un alcance. Los constructores de ejecución `buildMetaMask*` necesitan `rest` o `authorizationForm`. Donde la red solo verifica el digest sin más, los constructores de ejecución de Phantom y MetaMask necesitan `allowBlindSigning: true`. La comprobación de solicitudes de QoreX rechaza un authz grant de `MsgGrant` o `MsgExec` |
+| 0.6.4 (22 de diciembre de 2026) | `signHybridEth`, `signClassicalEth` y `signHybrid` ahora leen una comisión de cosmjs (`gas`); una comisión sin un límite de gas utilizable lanza un error. Forma EIP-712 de la autorización legible (`readableFormat: "eip712"`, `authorizationTypedData`). Las claves públicas con una estructura no válida se rechazan |
+
 ## Qué cambia la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan una versión posterior, la v3.3.0 (la mainnet desde el 22 de diciembre de 2026), para la que no se escribió el wallet-adapter 0.6.x).
+La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan una versión posterior, la v3.3.0 (la mainnet desde el 22 de diciembre de 2026)).
 
 **Cambios incompatibles.**
 
@@ -234,13 +243,13 @@ La 0.5.0 (11 de noviembre de 2026) tiene un cambio incompatible. `walletFromSeed
 
 | Registro | Paquete | Versión | Enlace |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1 (publicada el 9 de diciembre de 2026; la 0.6.0 el 12 de noviembre) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4 (publicada el 22 de diciembre de 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Código fuente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (público, etiqueta `v0.6.1`, Apache-2.0). No está publicado en PyPI, crates.io, Maven Central ni en el proxy de Go. Relacionado: [Paquetes para desarrolladores](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma poscuántica](/developer-guide/post-quantum-signing), [Guía para Exchanges e Integradores](/developer-guide/exchange-integration).
+Código fuente: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (público, etiqueta `v0.6.4`, Apache-2.0). No está publicado en PyPI, crates.io, Maven Central ni en el proxy de Go. Relacionado: [Paquetes para desarrolladores](/developer-tools/overview), [QoreSign](/qoresign/overview), [Firma poscuántica](/developer-guide/post-quantum-signing), [Guía para Exchanges e Integradores](/developer-guide/exchange-integration).
 
 ## Límites y problemas conocidos {#limits}
 
-- **Firma; no difunde, no registra claves ni abre ventanas.** No hay ninguna función que registre la clave ML-DSA-87, y nada abre una ventana EVM por ti.
+- **Firma; no difunde ni abre ventanas.** Construye el mensaje de registro de clave (desde la 0.6.2), pero la difusión la haces tú, y nada abre una ventana EVM por ti.
 - **Prueba de posesión.** Antes de la 0.6.0, un registro de clave hecho con este paquete no llevaba ninguna. Desde la 0.6.0 las funciones de vínculo la exigen (consulta [Qué cambia la 0.6.0](#whats-new-060)); la cadena rechaza un vínculo sin ella cuando ejecuta la v3.2.8, y verifica la prueba cuando está presente en las redes anteriores ([Prueba de posesión](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` está retirada** (0.3.0) y siempre lanza un error. Las cuentas que registraron una clave con ella deben rotarla con `rotateFromLegacyWalletKey`.
 - **Alcance de la ventana.** Antes de la 0.6.0, `openEvmWindowMsg` no tenía campos de alcance; los campos `validators`, `stakingValidators` e `ibcReceivers` solo surten efecto en una red que ejecute la cadena v3.2.8 o posterior.

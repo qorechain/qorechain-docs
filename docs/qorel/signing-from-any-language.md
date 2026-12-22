@@ -77,7 +77,7 @@ The relayer builds a transaction in this order: encode the body without any co-s
 qorel-signer = "0.1.0"
 ```
 
-Or run `cargo add qorel-signer`. To build from the source instead, use a git dependency: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+Or run `cargo add qorel-signer`. To build from the source instead, use a git dependency: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 A complete call, building the hybrid signer for a chain and asking it for the extension options, is in `crates/qorel-signer/README.md` in the repository. The crate works on raw protobuf bytes, refuses bodies the chain would reject (an existing critical extension option, `unordered`, unknown fields), never falls back to v1 sign bytes on QoreChain networks before the version is known, verifies each signature it makes, and zeroizes secrets and redacts them in `Debug` output. Its tests rebuild, byte for byte, transactions the chain's ante handler accepted. See also [qorel-signer on the overview](/qorel/overview#qorel-signer).
 

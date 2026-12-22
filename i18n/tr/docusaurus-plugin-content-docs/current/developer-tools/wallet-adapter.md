@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Cüzdan adaptörü (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter`, `signDirect` sunan Cosmos cüzdanlarına (Keplr, Leap, Cosmostation) QoreChain'i ekler ve zincirin gerektirdiği işlemleri oluşturur: bir native ray işlemi, hesabın klasik secp256k1 imzasının yanında bir ML-DSA-87 (FIPS 204) imzası taşımalıdır ve standart bir cüzdan ML-DSA-87 imzasını üretemez. Adaptör onu üretir, işlem gövdesine yerleştirir ve ardından değiştirilmemiş cüzdandan sıradan bir imza ister. dApp ve cüzdan geliştiricilerine, ayrıca JavaScript'te birleşik QoreChain cüzdanlarına, EVM yetkilendirme penceresi mesajlarına veya bağlı anahtar (authenticator) mesajlarına ihtiyaç duyan araç geliştiricilerine yöneliktir. Güncel sürüm 0.6.1'dir (9 Aralık 2026).
+`@qorechain/wallet-adapter`, `signDirect` sunan Cosmos cüzdanlarına (Keplr, Leap, Cosmostation) QoreChain'i ekler ve zincirin gerektirdiği işlemleri oluşturur: bir native ray işlemi, hesabın klasik secp256k1 imzasının yanında bir ML-DSA-87 (FIPS 204) imzası taşımalıdır ve standart bir cüzdan ML-DSA-87 imzasını üretemez. Adaptör onu üretir, işlem gövdesine yerleştirir ve ardından değiştirilmemiş cüzdandan sıradan bir imza ister. dApp ve cüzdan geliştiricilerine, ayrıca JavaScript'te birleşik QoreChain cüzdanlarına, EVM yetkilendirme penceresi mesajlarına veya bağlı anahtar (authenticator) mesajlarına ihtiyaç duyan araç geliştiricilerine yöneliktir. Güncel sürüm 0.6.4'tür (22 Aralık 2026).
 
 Tek ihtiyacınız bir dApp'in kullanıcının QoreX cüzdanından bir işlem göndermesiyse en kısa yol, bu paketteki [`qorexSignAndBroadcast`](#qorex) işlevi veya [Geliştirici paketleri](/developer-tools/overview#group-qorex) dizininde listelenen QoreX paketleridir. Bir cüzdan yazıyorsanız ve beş dilde eksiksiz bir imzalama kütüphanesi istiyorsanız önce [QoreSign](/qoresign/overview) sayfasını okuyun.
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 Bilmeniz gerekenler:
 
-- Adaptör imzalar; yayını siz yaparsınız. Anahtar kayıt mesajını oluşturmaz. Hesabın ML-DSA-87 anahtarını bir kez [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), SDK veya CLI ile kaydedin ([Anahtarınızı kaydetme](/developer-guide/post-quantum-signing#pqc-key-registration) bölümüne bakın); klasik olarak imzalanabilen işlem bu ilk işlemdir.
+- Adaptör imzalar; yayını siz yaparsınız. 0.6.2'den itibaren `registerPqcKeyMsg`, anahtar kayıt mesajını sahiplik kanıtıyla birlikte oluşturur. Hesabın ML-DSA-87 anahtarını bir kez onunla, [QoreSign](/qoresign/quickstart) (`buildRegisterPqKeyMessage`), SDK veya CLI ile kaydedin ([Anahtarınızı kaydetme](/developer-guide/post-quantum-signing#pqc-key-registration) bölümüne bakın); klasik olarak imzalanabilen işlem bu ilk işlemdir.
 - Hesabın ML-DSA-87 anahtarını tutan bir web sayfası, kaçınılması gereken bir tasarımdır. Anahtarı bir cüzdan imzasından türeten `derivePqcKeyFromWallet`, 0.3.0'da kaldırıldı ve her zaman hata fırlatır. Bir dApp mesajları QoreX'e (aşağıda) göndermeli ve imzalamayı cüzdana bırakmalıdır.
 - Bir yayın `pqc` kod 21 ile reddedilirse ve `"auto"` kullandıysanız `adapter.refreshSignBytesVersion()` çağırın ve bir kez daha imzalayın; açık bir `"v1"` veya `"v2"` verdiyseniz yeniden denemeyin. Bkz. [Kod 21 sorun giderme](/developer-guide/post-quantum-signing#code-21).
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM işlemini imzalayın; çünkü bir pencere açmak hesabın sırasını, yani aynı zamanda EVM nonce'unu ilerletir. 0.6.0'dan itibaren `openEvmWindowMsg` pencere kapsamını da alır: `nativeOnly`, `allowedTargets` ve zincir v3.2.8 veya sonrasını çalıştıran bir ağda `validators`, `stakingValidators` ve `ibcReceivers`. Arka plan: [EVM yetkilendirme penceresi](/sdk/guides/evm#evm-window) ve [İlk İşleminiz](/getting-started/first-transaction#evm-window).
+Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM işlemini imzalayın; çünkü bir pencere açmak hesabın sırasını, yani aynı zamanda EVM nonce'unu ilerletir. 0.6.2'den itibaren `openEvmWindowMsg` bir kapsam gerektirir (`nativeOnly: true` veya boş olmayan bir `allowedTargets`; `unscoped: true` kapsamsız bir pencere oluşturur). 0.6.0'da eklenen kapsam alanları `nativeOnly`, `allowedTargets` ve zincir v3.2.8 veya sonrasını çalıştıran bir ağda `validators`, `stakingValidators` ve `ibcReceivers` alanlarıdır. Arka plan: [EVM yetkilendirme penceresi](/sdk/guides/evm#evm-window) ve [İlk İşleminiz](/getting-started/first-transaction#evm-window).
 
 ### Diğer giriş noktaları
 
@@ -165,9 +166,17 @@ Sıra önemlidir: önce pencereyi açın, sonra EVM nonce'unu okuyun, sonra EVM 
 | Sign-bytes yardımcıları | `hybridSignBytes(version, chainId, body, authInfo)`, `resolveSignBytesVersion`, `signBytesVersionFor`, `SIGN_BYTES_V2_UPGRADES` |
 | Harici bir anahtarla bağlama ve harcama | `linkAuthenticatorMsgs`, `registerAuthenticatorMsg`, `registerEthAuthenticatorMsg`, `revokeAuthenticatorMsg`, `buildPhantom*` ve `buildMetaMask*` işlevleri |
 
+## 0.6.2 ile 0.6.4 arasındaki değişiklikler {#whats-new-064}
+
+| Sürüm | Değişiklik |
+|---|---|
+| 0.6.2 (11 Aralık 2026) | `registerPqcKeyMsg`, `MsgRegisterPQCKeyV2` mesajını sahiplik kanıtıyla oluşturur; başka yerde tutulan bir anahtar için `signPqcProofOfPossession` ve `pqcProofOfPossessionSignBytes` |
+| 0.6.3 (15 Aralık 2026) | Bağlı anahtarlar için okunabilir yetkilendirmeler (`authorizationText`, `resolveAuthorizationForm`). `openEvmWindowMsg` bir kapsam gerektirir. `buildMetaMask*` yürütme oluşturucuları `rest` veya `authorizationForm` gerektirir. Ağın yalnızca çıplak özeti doğruladığı yerlerde Phantom ve MetaMask yürütme oluşturucuları `allowBlindSigning: true` gerektirir. QoreX istek denetimi, `MsgGrant` veya `MsgExec` için bir authz yetkisini reddeder |
+| 0.6.4 (22 Aralık 2026) | Artık cosmjs ücreti (`gas`) `signHybridEth`, `signClassicalEth` ve `signHybrid` tarafından okunur; kullanılabilir gaz sınırı olmayan bir ücret hata fırlatır. Okunabilir yetkilendirmenin EIP-712 biçimi (`readableFormat: "eip712"`, `authorizationTypedData`). Yapısı geçersiz açık anahtarlar reddedilir |
+
 ## 0.6.0 neyi değiştiriyor {#whats-new-060}
 
-0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (bugün ikisi de daha sonraki bir sürümü çalıştırır: v3.3.0 (ana ağda 22 Aralık 2026'dan beri); wallet-adapter 0.6.x bunun için yazılmamıştır).
+0.6.0 (12 Kasım 2026), zincir v3.2.8 için destek ekler (test ağı 12 Kasım 2026'dan beri, ana ağ 18 Kasım 2026'dan beri onu çalıştırır). Yeni kurallar, bir ağ v3.2.8 çalıştırdığında o ağda geçerli olur; artık iki ağ da çalıştırıyor (bugün ikisi de daha sonraki bir sürümü çalıştırır: v3.3.0 (ana ağda 22 Aralık 2026'dan beri)).
 
 **Uyumsuz değişiklikler.**
 
@@ -234,13 +243,13 @@ const msgs = linkAuthenticatorMsgs({
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1 (9 Aralık 2026'da yayımlandı; 0.6.0 12 Kasım'da) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4 (22 Aralık 2026'da yayımlandı) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-Kaynak: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (herkese açık, etiket `v0.6.1`, Apache-2.0). PyPI, crates.io, Maven Central veya Go proxy'sinde yayımlanmamıştır. İlgili: [Geliştirici paketleri](/developer-tools/overview), [QoreSign](/qoresign/overview), [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing), [Borsa entegrasyonu](/developer-guide/exchange-integration).
+Kaynak: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (herkese açık, etiket `v0.6.4`, Apache-2.0). PyPI, crates.io, Maven Central veya Go proxy'sinde yayımlanmamıştır. İlgili: [Geliştirici paketleri](/developer-tools/overview), [QoreSign](/qoresign/overview), [Kuantum Sonrası İmzalama](/developer-guide/post-quantum-signing), [Borsa entegrasyonu](/developer-guide/exchange-integration).
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
-- **İmzalar; yayınlamaz, anahtar kaydetmez ve pencere açmaz.** ML-DSA-87 anahtarını kaydeden bir işlev yoktur ve sizin için bir EVM penceresi açan hiçbir şey yoktur.
+- **İmzalar; yayınlamaz ve pencere açmaz.** Anahtar kayıt mesajını oluşturur (0.6.2'den itibaren), ancak yayınını siz yaparsınız ve sizin için bir EVM penceresi açan hiçbir şey yoktur.
 - **Sahiplik kanıtı.** 0.6.0 öncesinde bu paketle yapılan bir anahtar kaydı kanıt taşımıyordu. 0.6.0'dan itibaren bağlama işlevleri bir kanıt gerektirir (bkz. [0.6.0 neyi değiştiriyor](#whats-new-060)); zincir v3.2.8 çalıştırdığında kanıtsız bir bağlantıyı reddeder, önceki ağlarda ise bir kanıt mevcut olduğunda onu doğrular ([Sahiplik kanıtı](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet` kaldırılmıştır** (0.3.0) ve her zaman hata fırlatır. Onunla anahtar kaydeden hesaplar, anahtarlarını `rotateFromLegacyWalletKey` ile rotasyona sokmalıdır.
 - **Pencere kapsamı.** 0.6.0 öncesinde `openEvmWindowMsg` kapsam alanlarına sahip değildi; `validators`, `stakingValidators` ve `ibcReceivers` alanları yalnızca zincir v3.2.8 veya sonrasını çalıştıran bir ağda etki eder.

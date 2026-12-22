@@ -77,7 +77,7 @@ Relayer-ul construiește o tranzacție în această ordine: codifică corpul fă
 qorel-signer = "0.1.0"
 ```
 
-Sau rulați `cargo add qorel-signer`. Pentru a compila din sursă, folosiți o dependență git: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+Sau rulați `cargo add qorel-signer`. Pentru a compila din sursă, folosiți o dependență git: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 Un apel complet, care construiește semnatarul hibrid pentru un lanț și îi cere opțiunile de extensie, se află în `crates/qorel-signer/README.md` din depozit. Crate-ul lucrează pe octeți protobuf bruți, refuză corpurile pe care lanțul le-ar respinge (o opțiune de extensie critică existentă, `unordered`, câmpuri necunoscute), nu revine niciodată la octeți de semnat v1 pe rețelele QoreChain înainte ca versiunea să fie cunoscută, verifică fiecare semnătură pe care o face și zeroizează secretele și le maschează în ieșirea `Debug`. Testele sale reconstruiesc, octet cu octet, tranzacții pe care ante handler-ul lanțului le-a acceptat. Vezi și [qorel-signer în prezentarea generală](/qorel/overview#qorel-signer).
 

@@ -9,7 +9,7 @@ sidebar_position: 23
 
 The QoreChain MCP server gives AI agents and developer tools read access to QoreChain through the [Model Context Protocol](https://modelcontextprotocol.io): blocks, transactions, accounts, validators, staking tiers, the status of the hybrid secp256k1 plus ML-DSA-87 (FIPS 204) signature, EVM contract reads, simulation and fee estimates, and unsigned transfers that the account owner signs in their own wallet. It is for developers who connect an MCP-capable client or agent to QoreChain, and for teams who want a scriptable, read-only view of the chain with stable output.
 
-The server never signs, never holds keys and never broadcasts a transaction. It runs on your machine over stdio, or as a Streamable HTTP server that you host or that QoreChain hosts. Version **0.1.1**, published on 15 November 2026 (0.1.0 on 27 October 2026), Apache-2.0. A command-line twin, [`qore`](/developer-tools/qore-cli), runs the same tools from a terminal.
+The server never signs, never holds keys and never broadcasts a transaction. It runs on your machine over stdio, or as a Streamable HTTP server that you host or that QoreChain hosts. Version **0.1.2**, published on 17 December 2026 (0.1.0 on 27 October 2026), Apache-2.0. Since 0.1.1 `get_transaction` reports `success: false`, with the reason, when a linked-key execution inside a successful transaction was refused; 0.1.2 refuses more forms of recovery phrases and private keys in input. A command-line twin, [`qore`](/developer-tools/qore-cli), runs the same tools from a terminal.
 
 ## Innovations {#innovations}
 
@@ -245,11 +245,11 @@ Cost: the server is free. Reads cost nothing. If you broadcast a transaction tha
 
 | Registry | Package | Version | Run | Notes |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio and Streamable HTTP. Node.js 20 or later |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` or `uvx qorechain-mcp` | stdio only. Python 3.10 or later |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | The `qore` command. See [QoreChain CLI](/developer-tools/qore-cli) |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`. stdio and Streamable HTTP. Node.js 20 or later |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` or `uvx qorechain-mcp` | stdio only. Python 3.10 or later |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | The `qore` command. See [QoreChain CLI](/developer-tools/qore-cli) |
 
-Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, checked 27 October 2026). The repository holds the server, the CLI, the Python package, the tools reference, self-hosting notes, example client configurations and three agent skill files. It does not have a published container image; use `npx` or `pip`.
+Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp) (public, Apache-2.0, checked 23 December 2026). The repository holds the server, the CLI, the Python package, the tools reference, self-hosting notes, example client configurations and three agent skill files. A container image is published as `ghcr.io/qorechain/qorechain-mcp` (tag `0.1.2`); it runs `qorechain-mcp serve`.
 
 ## Limits and known issues {#limits}
 
@@ -261,8 +261,7 @@ Source: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorech
 - **Limits.** Each upstream request has a 10 second timeout and a 4 MiB response limit, with no retries. Blocks list at most 100 transaction hashes, transactions at most 50 messages, accounts at most 100 balances. HTTP request bodies are limited to 512 KiB. A memo is at most 256 characters, and it is public and permanent, so never put a secret in it. The rate limit of a self-hosted server is per instance and held in memory; behind a load balancer, each instance counts on its own.
 - **Not available:** `get_token_holders` (no indexer on the public endpoints) and `request_faucet` (use the dashboard faucet, which needs sign-in). The hosted endpoint needs an API key, requested from your dashboard; the local setup does not.
 - **Mainnet is explicit.** Calls go to testnet unless they name `"network": "mainnet"` or the server was started with `--network mainnet`.
-- **No container image is published.** Run the server with `npx` or `pip`.
-- **Version.** 0.1.0 is the first release; tool names and schemas can change in later versions, and the generated `spec/tools.json` in the repository is the reference for the version you installed.
+- **Version.** These are 0.1.x releases; tool names and schemas can change in later versions, and the generated `spec/tools.json` in the repository is the reference for the version you installed.
 
 ## Related pages {#related}
 

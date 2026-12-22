@@ -10,7 +10,7 @@ sidebar_position: 2
 Diese Anleitung zeigt, wie Sie die Schlüssel eines Kontos ableiten, eine
 Transaktion der nativen Lane mit beiden Schlüsseln signieren und offline prüfen
 und sie anschließend optional an das Testnet `qorechain-diana` senden.
-Node.js 20 oder höher. Sie behandelt QoreSign 0.2.0. Die Abschnitte nach Schritt 4 zeigen dieselbe Bibliothek in Python und Go und wie Sie eine bestätigte Transaktion nachlesen.
+Node.js 20 oder höher. Die aktuelle Version ist QoreSign 0.3.2 (Kotlin auf Maven Central: 0.3.1); siehe [Was sich in 0.3.0 bis 0.3.2 geändert hat](/qoresign/overview#new-in-0-3). Die Abschnitte nach Schritt 4 zeigen dieselbe Bibliothek in Python und Go und wie Sie eine bestätigte Transaktion nachlesen.
 
 ## 1. Installation {#install}
 
@@ -139,7 +139,7 @@ Diese Beispiele laufen offline. Jedes leitet die Schlüssel aus der öffentliche
 
 ### Python {#python}
 
-Python 3.9 oder höher; Wheels für macOS und Linux (noch kein Windows-Wheel). Aktualisieren Sie das Python-Paket von 0.1.x als Ganzes: Die Wheels von 0.2.0 bringen ihre eigene native Bibliothek mit.
+Python 3.9 oder höher; Wheels für macOS, Linux und Windows (x86_64). Aktualisieren Sie das Python-Paket von einer älteren Version als Ganzes: Die Wheels bringen ihre eigene native Bibliothek mit.
 
 ```bash
 pip install qorechain-qoresign
@@ -166,7 +166,7 @@ Dies wurde zuletzt mit den veröffentlichten 0.1.1-Wheels auf macOS arm64 und Li
 ### Go {#go}
 
 ```bash
-go get github.com/qorechain/qoresign/go@v0.2.0
+go get github.com/qorechain/qoresign/go@v0.3.2
 ```
 
 ```go

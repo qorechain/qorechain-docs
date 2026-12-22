@@ -7,7 +7,7 @@ sidebar_position: 20
 
 # مكتبة ما بعد الكمّ (`qorechain-pqc`)
 
-`qorechain-pqc` هي مكتبة التشفير ما بعد الكمّي المعتمدة على المعايير فقط، والتي تُبنى عليها أدوات QoreChain. وهي موجّهة لمطوري المحافظ والخوادم الخلفية والبورصات والأدوات الذين يحتاجون إلى إنشاء المفاتيح والتواقيع التي تستخدمها السلسلة بدقة أو فحصها، دون الاعتماد على [QoreChain SDK](/sdk/overview) الكامل. تغلّف تطبيقات مستقلة لثلاثة معايير من NIST (ML-DSA، FIPS 204، للتواقيع؛ وML-KEM، FIPS 203، لتغليف المفاتيح؛ وSHAKE-256، FIPS 202، بوصفها دالة التجزئة) خلف واجهة برمجية واحدة في TypeScript/JavaScript وPython وRust وGo وJava وC، وتضيف المساعدات التي تبني البايتات التي توقّعها معاملة QoreChain الهجينة. الإصدار **0.2.3**، ترخيص Apache-2.0، جرى فحصه مقابل السجلات في 27 أكتوبر 2026.
+`qorechain-pqc` هي مكتبة التشفير ما بعد الكمّي المعتمدة على المعايير فقط، والتي تُبنى عليها أدوات QoreChain. وهي موجّهة لمطوري المحافظ والخوادم الخلفية والبورصات والأدوات الذين يحتاجون إلى إنشاء المفاتيح والتواقيع التي تستخدمها السلسلة بدقة أو فحصها، دون الاعتماد على [QoreChain SDK](/sdk/overview) الكامل. تغلّف تطبيقات مستقلة لثلاثة معايير من NIST (ML-DSA، FIPS 204، للتواقيع؛ وML-KEM، FIPS 203، لتغليف المفاتيح؛ وSHAKE-256، FIPS 202، بوصفها دالة التجزئة) خلف واجهة برمجية واحدة في TypeScript/JavaScript وPython وRust وGo وJava وC، وتضيف المساعدات التي تبني البايتات التي توقّعها معاملة QoreChain الهجينة. الإصدار **0.2.6** (على Maven Central: 0.2.5)، ترخيص Apache-2.0، جرى فحصه مقابل السجلات في 23 ديسمبر 2026.
 
 هي مكتبة أساسيات (primitives). لا تتصل بالشبكة ولا تحتفظ بالمفاتيح ولا تسجّل المفاتيح على السلسلة ولا ترسل المعاملات. لقواعد السلسلة المتعلقة بالتواقيع الهجينة وتسجيل المفاتيح اقرأ [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing) و[الأمان ما بعد الكمّي](/architecture/post-quantum-security)؛ وللحصول على عميل توقيع جاهز استخدم [SDK](/sdk/overview) أو [QoreSign](/qoresign/overview)، وكلاهما مبني على هذه الأساسيات.
 
@@ -18,6 +18,7 @@ sidebar_position: 20
 * **التوقيع المحصَّن (hedged) خيار صريح يعمل بتوافق.** التوقيع العشوائي (المحصَّن) متاح بالصيغة `{hedged: true}` في JavaScript و`hedged=True` في Python و`sign_hedged` في Rust و`SignHedged` في Go (أُضيفت في 0.2.3) و`mldsaSignHedged` في Java و`qpqc_mldsa_sign_hedged` في C. التوقيع المحصَّن المُنتَج بأي من اللغات الست يُتحقَّق منه في الست جميعاً (فُحصت 36 من 36 تركيبة للإصدار 0.2.3). تتحقق السلسلة من أي توقيع ML-DSA-87 صالح وفق FIPS 204، فتقبل النوعين؛ ولا يمكن التمييز بينهما دون المفتاح السري.
 * **sign-bytes الهجينة للسلسلة، مبنية بالطريقة التي تبنيها بها السلسلة.** في كل رابطة `hybridSignBytesV1` و`hybridSignBytesV2` ودالة موزِّعة `hybridSignBytes(version, chainId, body, authInfo)` تشترط الإصدار. صيغة v2 هي `"qorechain-pqc-hybrid-v2"`، ثم معرّف السلسلة مع طول بـ 64 بتاً بترتيب big-endian، ثم جسم المعاملة (دون امتداد PQC) ومعلومات المصادقة، لكل منهما طول بـ 32 بتاً بترتيب big-endian. تُختبر كل الروابط مقابل ملف الإجابات المعروفة للسلسلة (`vectors/signbytes-kat-v3.1.98.json`). ويُرفض معرّف السلسلة الفارغ في نقاط الدخول المفحوصة، لأن البايتات غير المرتبطة بأي سلسلة لا يُتحقَّق منها على أي شبكة.
 * **إصدار sign-bytes للشبكة تحدده دالة نقية.** تتحقق الشبكة من صيغة واحدة فقط في كل مرة، وطُبّق التحول إلى v2 تحت اسمَي خطة (`v3.2.0` على الشبكة الرئيسية عند الارتفاع 2,981,742 و`v3.1.98` على شبكة الاختبار). تسرد `SIGN_BYTES_V2_UPGRADES` الاسمين، وتعيد `signBytesVersionForApplied(chainId, appliedHeights)` القيمة `v1` أو `v2` من الارتفاعات المطبَّقة التي تقرؤها من العقدة. والسؤال عن اسم واحد فقط قد يسيء قراءة شبكة تحولت تحت الاسم الآخر.
+* **فحوص المفاتيح.** منذ 0.2.6 لكل رابط دالة مساعدة `isWeakPublicKey` (بتسميته الخاصة)، ويرفض تغليف ML-KEM-1024 المفاتيح ذات البنية غير الصالحة؛ وفي Go ترفض `Verify` أيضًا مفاتيح ML-DSA-65 وML-DSA-87 العامة ذات البنية غير الصالحة. ومنذ 0.2.5 يعيد التحقق بـ ML-DSA في كل رابط القيمة false لمفتاح كله أصفار.
 * **فحص صارم للمدخلات.** لا تُطلق `verify` أي خطأ: المفتاح أو التوقيع بطول خاطئ، أو أي مدخل مشوَّه آخر، يعيد `false`. أما `keygen(seed)` و`sign` و`encapsulate` و`decapsulate` فتُطلق خطأً يسمّي المعامل الخاطئ وطوله المتوقع.
 * **JavaScript خالصة، دون شيفرة أصلية.** تعمل حزمة npm في Node وفي المتصفحات دون WebAssembly أو إضافات. في قياس المستودع نفسه على حاسوب محمول بمعالج Apple silicon (الإصدار 0.2.3، رسالة 1.5 كيلوبايت، نواة واحدة) يوقّع ML-DSA-87 في نحو 8 مللي ثانية في JavaScript ونحو 0.3 إلى 0.45 مللي ثانية في الروابط الخمس الأخرى.
 
@@ -33,7 +34,7 @@ sidebar_position: 20
 | Python (3.9 أو أحدث) | `pip install qorechain-pqc` | `from qorpqc import mldsa` |
 | Rust | `cargo add qorechain-pqc` | `use qorechain_pqc::mldsa;` |
 | Go | `go get github.com/qorechain/qorechain-pqc/go` | `import pqc "github.com/qorechain/qorechain-pqc/go"` |
-| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | `import network.qorechain.pqc.Pqc;` |
+| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | `import network.qorechain.pqc.Pqc;` |
 | C | ابنِ `c/` من المستودع (مكتبة ساكنة وترويسة) | `qorechain_pqc.h` |
 
 ### التوقيع والتحقق في كل لغة {#examples}
@@ -160,7 +161,7 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 * **لا حاجة إلى شبكة ولا حساب ولا مفتاح لاستخدام المكتبة.** تعمل دون اتصال. زوج المفاتيح الذي تنشئه ليس إلا مفتاحاً؛ ولاستخدامه على QoreChain يجب أن يسجّل الحساب المفتاح العام مرة واحدة (راجع [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing#pqc-key-registration))، وبعدها تحتاج معاملة مسار Cosmos إلى توقيع secp256k1 مع توقيع ML-DSA-87 (هجين).
 * **الشبكات.** تطابق مساعدات sign-bytes والمتجهات الشبكة الرئيسية `qorechain-vladi` وشبكة الاختبار `qorechain-diana`، الشبكة الرئيسية على v3.3.0 منذ 22 ديسمبر 2026 وشبكة الاختبار على v3.3.0 منذ 8 ديسمبر 2026 (جرى التحقق عند v3.2.6؛ ولم يُعَد التحقق على أي إصدار لاحق). راجع [الشبكات](/appendix/networks) لنقاط النهاية.
-* **تحتاج Python إلى المكتبة المشتركة liboqs.** تعتمد `pip install qorechain-pqc` على `liboqs-python`، التي تبني liboqs عند أول استيراد إذا كانت غير موجودة؛ وهذا يحتاج إلى `git` وCMake ومترجم C على الجهاز. ثبّت liboqs من مدير الحزم في نظامك، أو ابنِها مسبقاً، في البيئات المقيَّدة. تقرأ رابطة Python المفاتيح من مولّد الأرقام العشوائية للنظام وليس فيها توليد مفاتيح من بذرة في 0.2.3.
+* **تحتاج Python إلى المكتبة المشتركة liboqs.** تعتمد `pip install qorechain-pqc` على `liboqs-python`، التي تبني liboqs عند أول استيراد إذا كانت غير موجودة؛ وهذا يحتاج إلى `git` وCMake ومترجم C على الجهاز. ثبّت liboqs من مدير الحزم في نظامك، أو ابنِها مسبقاً، في البيئات المقيَّدة. تقرأ رابطة Python المفاتيح من مولّد الأرقام العشوائية للنظام وليس فيها توليد مفاتيح من بذرة في 0.2.6.
 * **تحتاج Go إلى Go 1.25 أو أحدث** (متطلب منذ 0.2.1، مع CIRCL 1.6.5 أو أحدث).
 * **Java** جرى تشغيلها مع JDK 21. المفتاح السري لـ ML-DSA في رابطة Java هو بذرة FIPS 204 ذات 32 بايتاً، لا المفتاح الموسَّع ذو 4,896 بايتاً الذي تستخدمه الروابط الأخرى؛ ويُرفض أي مدخل آخر.
 * **تثبيت Bouncy Castle في Java.** مبنية رابطة Java على Bouncy Castle 1.85 منذ 0.2.3 (استخدمت الإصدارات الأقدم نسخاً أقدم لها تنبيهات منشورة، ولا يقع أي منها في شيفرة ML-DSA أو ML-KEM التي تستدعيها الرابطة). وبحسب سجل التغييرات في المشروع، فإن 1.85 هو آخر إصدار من Bouncy Castle ما زال يتضمن فئات `org.bouncycastle.pqc.crypto`، فأبقِ مشروعك على 1.85، واختبر قبل أن تدع اعتمادية أخرى تجلب إصداراً أحدث، لأن الإصدارات اللاحقة لم تعد تتضمن تلك الفئات.
@@ -170,14 +171,14 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 | السجل | الحزمة | الإصدار | الرابط |
 | --- | --- | --- | --- |
-| npm | `@qorechain/pqc` | 0.2.3 | https://www.npmjs.com/package/@qorechain/pqc |
-| PyPI | `qorechain-pqc` (الاستيراد `qorpqc`) | 0.2.3 | https://pypi.org/project/qorechain-pqc/ |
-| crates.io | `qorechain-pqc` | 0.2.3 | https://crates.io/crates/qorechain-pqc |
-| وكيل وحدات Go | `github.com/qorechain/qorechain-pqc/go` | v0.2.3 (الوسم `go/v0.2.3`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
-| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.3 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
-| C | مصدر فقط، دون سجل حزم | الوسم `v0.2.3` | https://github.com/qorechain/qorechain-pqc |
+| npm | `@qorechain/pqc` | 0.2.6 | https://www.npmjs.com/package/@qorechain/pqc |
+| PyPI | `qorechain-pqc` (الاستيراد `qorpqc`) | 0.2.6 | https://pypi.org/project/qorechain-pqc/ |
+| crates.io | `qorechain-pqc` | 0.2.6 | https://crates.io/crates/qorechain-pqc |
+| وكيل وحدات Go | `github.com/qorechain/qorechain-pqc/go` | v0.2.6 (الوسم `go/v0.2.6`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
+| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.5 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
+| C | مصدر فقط، دون سجل حزم | الوسم `v0.2.6` | https://github.com/qorechain/qorechain-pqc |
 
-المصدر: https://github.com/qorechain/qorechain-pqc (المجلدات `js` و`python` و`rust` و`go` و`java` و`c` و`vectors`). كل الحزم بترخيص Apache-2.0. قُرئت الإصدارات من كل سجل في 4 نوفمبر 2026 (دون تغيير منذ 27 أكتوبر). الدليل المفاهيمي للمكتبة نفسها، بما فيه اشتقاق المفاتيح وتدويرها، هو [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)؛ أما SDK الذي يستخدمها فموصوف في [نظرة عامة على SDK](/sdk/overview).
+المصدر: https://github.com/qorechain/qorechain-pqc (المجلدات `js` و`python` و`rust` و`go` و`java` و`c` و`vectors`). كل الحزم بترخيص Apache-2.0. قُرئت الإصدارات من كل سجل في 23 ديسمبر 2026. الدليل المفاهيمي للمكتبة نفسها، بما فيه اشتقاق المفاتيح وتدويرها، هو [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing)؛ أما SDK الذي يستخدمها فموصوف في [نظرة عامة على SDK](/sdk/overview).
 
 ## الحدود والمشكلات المعروفة {#limits}
 
@@ -187,5 +188,5 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 * **تحتاج رابطة Python إلى سلسلة أدوات C في المرة الأولى** إذا لم تكن liboqs مثبّتة. شُغّل البدء السريع لـ Python مع وجود liboqs مسبقاً.
 * **لا حزمة سجل لرابطة C ولا بدء سريع مُختبَر.** ابنِها من المستودع؛ وهي تحتاج إلى liboqs وOpenSSL.
 * **أحجام المفاتيح يحددها المعيار.** توقيع ML-DSA-87 حجمه 4,627 بايتاً ومفتاحه العام 2,592 بايتاً؛ ولا توجد صيغة أصغر متوافقة مع المعيار.
-* **الإصدارات الأقدم.** استخدم 0.2.1 أو أحدث: أدخل 0.2.0 دالة `hybridSignBytes` المدركة للإصدار (والصيغة القديمة بمعاملين هي الآن `hybridSignBytesV1`)، وأضاف 0.2.1 اسمَي خطة الترقية كليهما. غيّر 0.2.2 و0.2.3 التوثيق وإصدارات الاعتماديات، بمخرجات مطابقة.
+* **الإصدارات الأقدم.** استخدم 0.2.1 أو أحدث: أدخل 0.2.0 دالة `hybridSignBytes` المدركة للإصدار (والصيغة القديمة بمعاملين هي الآن `hybridSignBytesV1`)، وأضاف 0.2.1 اسمَي خطة الترقية كليهما. غيّر 0.2.2 و0.2.3 التوثيق وإصدارات الاعتماديات، بمخرجات مطابقة. وتضيف الإصدارات من 0.2.4 إلى 0.2.6 فحوص المفاتيح المذكورة أعلاه.
 * **الاستخدام الهجين ما زال يحتاج إلى النصف الآخر.** يحمل التوقيع الهجين توقيع secp256k1 أيضاً؛ وهذه المكتبة تُنتج نصف ML-DSA فقط. الحسابات والتسجيل ونافذة تفويض EVM قواعد في السلسلة موثقة في [التوقيع ما بعد الكمّي](/developer-guide/post-quantum-signing) و[دليل EVM](/developer-guide/evm-development#evm-window).

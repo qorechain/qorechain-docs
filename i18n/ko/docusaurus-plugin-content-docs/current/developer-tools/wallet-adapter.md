@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # 지갑 어댑터 (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter`는 `signDirect`를 제공하는 Cosmos 지갑(Keplr, Leap, Cosmostation)에 QoreChain을 추가하고, 체인이 요구하는 트랜잭션을 구성합니다. 네이티브 레인 트랜잭션은 계정의 기존 secp256k1 서명과 함께 ML-DSA-87(FIPS 204) 서명을 담아야 하는데, 일반 지갑은 ML-DSA-87 서명을 만들 수 없습니다. 어댑터가 이 서명을 만들어 트랜잭션 본문에 넣은 다음, 수정되지 않은 지갑에 일반 서명을 요청합니다. dApp 및 지갑 개발자, 그리고 JavaScript에서 통합 QoreChain 지갑, EVM 인가 윈도우 메시지, 연결된 키(authenticator) 메시지가 필요한 도구 제작자를 위한 패키지입니다. 현재 버전은 0.6.1입니다(2026년 12월 9일).
+`@qorechain/wallet-adapter`는 `signDirect`를 제공하는 Cosmos 지갑(Keplr, Leap, Cosmostation)에 QoreChain을 추가하고, 체인이 요구하는 트랜잭션을 구성합니다. 네이티브 레인 트랜잭션은 계정의 기존 secp256k1 서명과 함께 ML-DSA-87(FIPS 204) 서명을 담아야 하는데, 일반 지갑은 ML-DSA-87 서명을 만들 수 없습니다. 어댑터가 이 서명을 만들어 트랜잭션 본문에 넣은 다음, 수정되지 않은 지갑에 일반 서명을 요청합니다. dApp 및 지갑 개발자, 그리고 JavaScript에서 통합 QoreChain 지갑, EVM 인가 윈도우 메시지, 연결된 키(authenticator) 메시지가 필요한 도구 제작자를 위한 패키지입니다. 현재 버전은 0.6.4입니다(2026년 12월 22일).
 
 dApp에서 사용자의 QoreX 지갑으로 트랜잭션을 보내기만 하면 된다면, 가장 빠른 방법은 이 패키지의 [`qorexSignAndBroadcast`](#qorex)나 [개발자 패키지](/developer-tools/overview#group-qorex) 색인에 나열된 QoreX 패키지입니다. 지갑을 직접 만들면서 다섯 개 언어의 전체 서명 라이브러리가 필요하다면 먼저 [QoreSign](/qoresign/overview)을 읽으세요.
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 알아둘 점:
 
-- 어댑터는 서명하고, 브로드캐스트는 직접 합니다. 키 등록 메시지는 만들지 않습니다. 계정의 ML-DSA-87 키는 [QoreSign](/qoresign/quickstart)(`buildRegisterPqKeyMessage`), SDK, CLI로 한 번 등록하세요([키 등록](/developer-guide/post-quantum-signing#pqc-key-registration) 참조). 이 첫 트랜잭션은 기존 방식으로 서명할 수 있는 유일한 트랜잭션입니다.
+- 어댑터는 서명하고, 브로드캐스트는 직접 합니다. 0.6.2부터 `registerPqcKeyMsg`는 소유 증명이 포함된 키 등록 메시지를 만듭니다. 계정의 ML-DSA-87 키는 이 함수, [QoreSign](/qoresign/quickstart)(`buildRegisterPqKeyMessage`), SDK 또는 CLI로 한 번 등록하세요([키 등록](/developer-guide/post-quantum-signing#pqc-key-registration) 참조). 이 첫 트랜잭션은 기존 방식으로 서명할 수 있는 유일한 트랜잭션입니다.
 - 웹 페이지가 계정의 ML-DSA-87 키를 보관하는 설계는 피해야 합니다. 지갑 서명으로 키를 파생하던 `derivePqcKeyFromWallet`은 0.3.0에서 폐기되었으며 항상 오류를 발생시킵니다. dApp은 메시지를 QoreX(아래)로 보내 지갑이 서명하도록 해야 합니다.
 - `"auto"`를 사용했는데 브로드캐스트가 `pqc` 코드 21로 거부되면 `adapter.refreshSignBytesVersion()`을 호출하고 한 번 더 서명하세요. 명시적으로 `"v1"` 또는 `"v2"`를 지정했다면 재시도하지 마세요. [코드 21 문제 해결](/developer-guide/post-quantum-signing#code-21)을 참조하세요.
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-순서가 중요합니다. 윈도우를 열고, EVM 논스를 읽고, EVM 트랜잭션에 서명하세요. 윈도우를 열면 계정의 시퀀스가 증가하고 이 시퀀스가 곧 EVM 논스이기 때문입니다. 0.6.0부터 `openEvmWindowMsg`는 윈도우 범위도 받습니다. `nativeOnly`, `allowedTargets`, 그리고 체인 v3.2.8 이상을 실행하는 네트워크에서는 `validators`, `stakingValidators`, `ibcReceivers`입니다. 배경 설명: [EVM 인가 윈도우](/sdk/guides/evm#evm-window), [첫 트랜잭션](/getting-started/first-transaction#evm-window).
+순서가 중요합니다. 윈도우를 열고, EVM 논스를 읽고, EVM 트랜잭션에 서명하세요. 윈도우를 열면 계정의 시퀀스가 증가하고 이 시퀀스가 곧 EVM 논스이기 때문입니다. 0.6.2부터 `openEvmWindowMsg`에는 범위가 필요합니다(`nativeOnly: true` 또는 비어 있지 않은 `allowedTargets`. `unscoped: true`는 범위 없는 윈도우를 만듭니다). 0.6.0에서 추가된 범위 필드는 `nativeOnly`, `allowedTargets`, 그리고 체인 v3.2.8 이상을 실행하는 네트워크에서는 `validators`, `stakingValidators`, `ibcReceivers`입니다. 배경 설명: [EVM 인가 윈도우](/sdk/guides/evm#evm-window), [첫 트랜잭션](/getting-started/first-transaction#evm-window).
 
 ### 기타 진입점
 
@@ -165,9 +166,17 @@ if (!status.live) {
 | 서명 바이트 헬퍼 | `hybridSignBytes(version, chainId, body, authInfo)`, `resolveSignBytesVersion`, `signBytesVersionFor`, `SIGN_BYTES_V2_UPGRADES` |
 | 외부 키로 연결 및 지출 | `linkAuthenticatorMsgs`, `registerAuthenticatorMsg`, `registerEthAuthenticatorMsg`, `revokeAuthenticatorMsg`, `buildPhantom*` 및 `buildMetaMask*` 함수 |
 
+## 0.6.2부터 0.6.4까지의 변경 사항 {#whats-new-064}
+
+| 버전 | 변경 사항 |
+|---|---|
+| 0.6.2 (2026년 12월 11일) | `registerPqcKeyMsg`가 소유 증명이 포함된 `MsgRegisterPQCKeyV2`를 만듦. 다른 곳에 보관된 키를 위한 `signPqcProofOfPossession`과 `pqcProofOfPossessionSignBytes` |
+| 0.6.3 (2026년 12월 15일) | 연결된 키를 위한 읽을 수 있는 승인(`authorizationText`, `resolveAuthorizationForm`). `openEvmWindowMsg`에 범위가 필요함. `buildMetaMask*` 실행 빌더에 `rest` 또는 `authorizationForm`이 필요함. 네트워크가 bare digest만 검증하는 경우 Phantom 및 MetaMask 실행 빌더에 `allowBlindSigning: true`가 필요함. QoreX 요청 검사는 `MsgGrant` 또는 `MsgExec`의 authz 승인을 거부함 |
+| 0.6.4 (2026년 12월 22일) | 이제 `signHybridEth`, `signClassicalEth`, `signHybrid`가 cosmjs 수수료(`gas`)를 읽음. 사용할 수 있는 가스 한도가 없는 수수료는 예외를 발생시킴. 읽을 수 있는 승인의 EIP-712 형식(`readableFormat: "eip712"`, `authorizationTypedData`). 구조가 올바르지 않은 공개 키는 거부됨 |
+
 ## 0.6.0의 변경 사항 {#whats-new-060}
 
-0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(현재 두 네트워크 모두 이후 릴리스인 v3.3.0(메인넷은 2026년 12월 22일부터)을 실행하며, wallet-adapter 0.6.x는 이를 기준으로 작성되지 않았습니다).
+0.6.0(2026년 11월 12일)은 체인 v3.2.8 지원을 추가합니다(테스트넷은 2026년 11월 12일부터, 메인넷은 2026년 11월 18일부터 실행 중입니다). 새 규칙은 네트워크가 v3.2.8을 실행하는 시점부터 적용되며, 현재 두 네트워크 모두 실행하고 있습니다(현재 두 네트워크 모두 이후 릴리스인 v3.3.0(메인넷은 2026년 12월 22일부터)을 실행합니다).
 
 **호환성을 깨는 변경.**
 
@@ -234,13 +243,13 @@ const msgs = linkAuthenticatorMsgs({
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1 (2026년 12월 9일 게시. 0.6.0은 11월 12일) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4 (2026년 12월 22일 게시) | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-소스: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (공개, 태그 `v0.6.1`, Apache-2.0). PyPI, crates.io, Maven Central, Go 프록시에는 게시되지 않았습니다. 관련 문서: [개발자 패키지](/developer-tools/overview), [QoreSign](/qoresign/overview), [포스트 퀀텀 서명](/developer-guide/post-quantum-signing), [거래소 통합](/developer-guide/exchange-integration).
+소스: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter) (공개, 태그 `v0.6.4`, Apache-2.0). PyPI, crates.io, Maven Central, Go 프록시에는 게시되지 않았습니다. 관련 문서: [개발자 패키지](/developer-tools/overview), [QoreSign](/qoresign/overview), [포스트 퀀텀 서명](/developer-guide/post-quantum-signing), [거래소 통합](/developer-guide/exchange-integration).
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **서명만 하며, 브로드캐스트, 키 등록, 윈도우 열기는 하지 않습니다.** ML-DSA-87 키를 등록하는 함수는 없고, 대신 EVM 윈도우를 열어주는 것도 없습니다.
+- **서명만 하며, 브로드캐스트하거나 윈도우를 열지는 않습니다.** 키 등록 메시지는 만들지만(0.6.2부터) 브로드캐스트는 직접 해야 하며, 대신 EVM 윈도우를 열어주는 것도 없습니다.
 - **소유 증명.** 0.6.0 이전에는 이 패키지로 만든 키 등록에 소유 증명이 없었습니다. 0.6.0부터 연결 함수가 이를 요구하며([0.6.0의 변경 사항](#whats-new-060) 참조), 체인은 v3.2.8을 실행하면 증명 없는 연결을 거부하고, 이전 네트워크에서는 증명이 있을 때 검증합니다([소유 증명](/developer-guide/post-quantum-signing#proof-of-possession)).
 - **`derivePqcKeyFromWallet`은 폐기되었으며**(0.3.0) 항상 오류를 발생시킵니다. 이 함수로 키를 등록한 계정은 `rotateFromLegacyWalletKey`로 로테이션해야 합니다.
 - **윈도우 범위.** 0.6.0 이전에는 `openEvmWindowMsg`에 범위 필드가 없었습니다. `validators`, `stakingValidators`, `ibcReceivers` 필드는 체인 v3.2.8 이상을 실행하는 네트워크에서만 효력이 있습니다.

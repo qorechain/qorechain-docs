@@ -77,7 +77,7 @@ Relayer bir işlemi şu sırayla oluşturur: gövdeyi hiçbir ortak imzalayıcı
 qorel-signer = "0.1.0"
 ```
 
-Ya da `cargo add qorel-signer` çalıştırın. Kaynaktan derlemek için bir git bağımlılığı kullanın: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+Ya da `cargo add qorel-signer` çalıştırın. Kaynaktan derlemek için bir git bağımlılığı kullanın: `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 Bir zincir için hibrit imzalayıcıyı oluşturan ve ondan uzantı seçeneklerini isteyen eksiksiz bir çağrı, depodaki `crates/qorel-signer/README.md` dosyasındadır. Crate ham protobuf baytları üzerinde çalışır, zincirin reddedeceği gövdeleri reddeder (mevcut bir kritik uzantı seçeneği, `unordered`, bilinmeyen alanlar), sürüm bilinmeden önce QoreChain ağlarında asla v1 sign bytes'a geri dönmez, ürettiği her imzayı doğrular ve gizli verileri sıfırlar, `Debug` çıktısında da gizler. Testleri, zincirin ante handler'ının kabul ettiği işlemleri bayt bayt yeniden oluşturur. Ayrıca bkz. [genel bakışta qorel-signer](/qorel/overview#qorel-signer).
 

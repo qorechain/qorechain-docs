@@ -7,7 +7,7 @@ sidebar_position: 20
 
 # 포스트 퀀텀 라이브러리 (`qorechain-pqc`)
 
-`qorechain-pqc`는 QoreChain 도구가 기반으로 삼는, 표준만을 구현한 포스트 퀀텀 암호 라이브러리입니다. 전체 [QoreChain SDK](/sdk/overview)에 의존하지 않고 체인이 사용하는 정확한 키와 서명을 만들거나 검사해야 하는 지갑, 백엔드, 거래소, 도구 개발자를 위한 라이브러리입니다. 세 가지 NIST 표준(서명용 ML-DSA(FIPS 204), 키 캡슐화용 ML-KEM(FIPS 203), 해시용 SHAKE-256(FIPS 202))의 독립 구현을 TypeScript/JavaScript, Python, Rust, Go, Java, C에서 하나의 API로 감싸고, 하이브리드 QoreChain 트랜잭션이 서명하는 바이트를 만드는 헬퍼를 추가합니다. 버전 **0.2.3**, Apache-2.0이며, 2026년 10월 27일에 레지스트리에서 확인했습니다.
+`qorechain-pqc`는 QoreChain 도구가 기반으로 삼는, 표준만을 구현한 포스트 퀀텀 암호 라이브러리입니다. 전체 [QoreChain SDK](/sdk/overview)에 의존하지 않고 체인이 사용하는 정확한 키와 서명을 만들거나 검사해야 하는 지갑, 백엔드, 거래소, 도구 개발자를 위한 라이브러리입니다. 세 가지 NIST 표준(서명용 ML-DSA(FIPS 204), 키 캡슐화용 ML-KEM(FIPS 203), 해시용 SHAKE-256(FIPS 202))의 독립 구현을 TypeScript/JavaScript, Python, Rust, Go, Java, C에서 하나의 API로 감싸고, 하이브리드 QoreChain 트랜잭션이 서명하는 바이트를 만드는 헬퍼를 추가합니다. 버전 **0.2.6**(Maven Central: 0.2.5), Apache-2.0이며, 2026년 12월 23일에 레지스트리에서 확인했습니다.
 
 이 라이브러리는 프리미티브 라이브러리입니다. 네트워크와 통신하지 않고, 키를 보관하지 않으며, 체인에 키를 등록하거나 트랜잭션을 보내지 않습니다. 하이브리드 서명과 키 등록에 관한 체인 규칙은 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)과 [포스트 양자 보안](/architecture/post-quantum-security)을 읽으세요. 바로 사용할 수 있는 서명 클라이언트가 필요하면 이 프리미티브 위에 구축된 [SDK](/sdk/overview)나 [QoreSign](/qoresign/overview)을 사용하세요.
 
@@ -18,6 +18,7 @@ sidebar_position: 20
 * **상호 운용되는, 명시적으로 선택하는 헤지드 서명.** 무작위(헤지드) 서명은 JavaScript의 `{hedged: true}`, Python의 `hedged=True`, Rust의 `sign_hedged`, Go의 `SignHedged`(0.2.3에서 추가), Java의 `mldsaSignHedged`, C의 `qpqc_mldsa_sign_hedged`로 사용할 수 있습니다. 여섯 언어 중 어느 것에서 만든 헤지드 서명도 여섯 언어 모두에서 검증됩니다(0.2.3에서 36개 조합 중 36개 확인). 체인은 유효한 FIPS 204 ML-DSA-87 서명이면 무엇이든 검증하므로 두 종류 모두 받아들이며, 비밀 키 없이는 둘을 구별할 수 없습니다.
 * **체인이 만드는 방식 그대로 만드는 체인의 하이브리드 서명 바이트.** 모든 바인딩에 `hybridSignBytesV1`, `hybridSignBytesV2`, 그리고 버전을 필수로 받는 디스패처 `hybridSignBytes(version, chainId, body, authInfo)`가 있습니다. v2 형식은 `"qorechain-pqc-hybrid-v2"`, 64비트 빅엔디언 길이가 붙은 체인 id, 그리고 각각 32비트 빅엔디언 길이가 붙은 트랜잭션 본문(PQC 확장 제외)과 auth info로 이루어집니다. 모든 바인딩은 체인의 알려진 정답 파일(`vectors/signbytes-kat-v3.1.98.json`)에 대해 테스트됩니다. 어떤 체인에도 바인딩되지 않은 바이트는 어떤 네트워크에서도 검증되지 않으므로, 검사가 적용된 진입점은 빈 체인 id를 거부합니다.
 * **순수 함수로 결정되는 네트워크의 서명 바이트 버전.** 네트워크는 한 번에 정확히 하나의 형식만 검증하며, v2로의 전환은 두 가지 플랜 이름(메인넷의 `v3.2.0`(높이 2,981,742), 테스트넷의 `v3.1.98`)으로 적용되었습니다. `SIGN_BYTES_V2_UPGRADES`는 두 이름을 모두 나열하고, `signBytesVersionForApplied(chainId, appliedHeights)`는 노드에서 읽은 적용 높이로부터 `v1` 또는 `v2`를 반환합니다. 한 이름만 조회하면 다른 이름으로 전환한 네트워크를 잘못 판단하게 됩니다.
+* **키 검사.** 0.2.6부터 모든 바인딩에 `isWeakPublicKey` 헬퍼(각 언어의 명명 방식 사용)가 있으며, ML-KEM-1024 캡슐화는 구조가 올바르지 않은 키를 거부합니다. Go에서는 `Verify`도 구조가 올바르지 않은 ML-DSA-65 및 ML-DSA-87 공개 키를 거부합니다. 0.2.5부터 모든 바인딩의 ML-DSA 검증은 모두 0인 키에 대해 false를 반환합니다.
 * **엄격한 입력 검사.** `verify`는 절대 오류를 던지지 않습니다. 길이가 맞지 않는 키나 서명, 그 밖의 잘못된 입력은 `false`를 반환합니다. `keygen(seed)`, `sign`, `encapsulate`, `decapsulate`는 잘못된 인수와 기대 길이를 알려주는 오류를 던집니다.
 * **순수 JavaScript, 네이티브 코드 없음.** npm 패키지는 WebAssembly나 애드온 없이 Node와 브라우저에서 실행됩니다. 저장소 자체 측정(0.2.3, 1.5 KB 메시지, 코어 1개)에서 Apple 실리콘 노트북 기준으로 ML-DSA-87 서명에 걸리는 시간은 JavaScript에서 약 8 ms, 나머지 다섯 바인딩에서 약 0.3 ~ 0.45 ms입니다.
 
@@ -33,7 +34,7 @@ sidebar_position: 20
 | Python (3.9 이상) | `pip install qorechain-pqc` | `from qorpqc import mldsa` |
 | Rust | `cargo add qorechain-pqc` | `use qorechain_pqc::mldsa;` |
 | Go | `go get github.com/qorechain/qorechain-pqc/go` | `import pqc "github.com/qorechain/qorechain-pqc/go"` |
-| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | `import network.qorechain.pqc.Pqc;` |
+| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | `import network.qorechain.pqc.Pqc;` |
 | C | 저장소의 `c/`를 빌드 (정적 라이브러리와 헤더) | `qorechain_pqc.h` |
 
 ### 언어별 서명 및 검증 {#examples}
@@ -160,7 +161,7 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 * **라이브러리를 사용하는 데 네트워크, 계정, 키가 필요하지 않습니다.** 오프라인에서 실행됩니다. 라이브러리가 만든 키 쌍은 단지 키일 뿐입니다. QoreChain에서 사용하려면 계정이 공개 키를 한 번 등록해야 하며([포스트 퀀텀 서명](/developer-guide/post-quantum-signing#pqc-key-registration) 참조), 이후 Cosmos 레인 트랜잭션에는 secp256k1 서명과 ML-DSA-87 서명(하이브리드)이 모두 필요합니다.
 * **네트워크.** 서명 바이트 헬퍼와 벡터는 메인넷 `qorechain-vladi`와 테스트넷 `qorechain-diana`에 맞춰져 있으며, 메인넷은 2026년 12월 22일부터 v3.3.0이고 테스트넷은 2026년 12월 8일부터 v3.3.0입니다(v3.2.6에서 확인했으며 이후 어떤 릴리스에서도 다시 확인하지 않았습니다). 엔드포인트는 [네트워크](/appendix/networks)를 참조하세요.
-* **Python에는 liboqs 공유 라이브러리가 필요합니다.** `pip install qorechain-pqc`는 `liboqs-python`에 의존하며, 이 패키지는 liboqs가 없으면 첫 가져오기 때 이를 빌드합니다. 이를 위해 머신에 `git`, CMake, C 컴파일러가 필요합니다. 제한된 환경에서는 시스템 패키지 관리자로 liboqs를 설치하거나 미리 빌드해 두세요. Python 바인딩은 시스템 난수 생성기에서 키를 읽으며 0.2.3에는 시드 기반 키 생성이 없습니다.
+* **Python에는 liboqs 공유 라이브러리가 필요합니다.** `pip install qorechain-pqc`는 `liboqs-python`에 의존하며, 이 패키지는 liboqs가 없으면 첫 가져오기 때 이를 빌드합니다. 이를 위해 머신에 `git`, CMake, C 컴파일러가 필요합니다. 제한된 환경에서는 시스템 패키지 관리자로 liboqs를 설치하거나 미리 빌드해 두세요. Python 바인딩은 시스템 난수 생성기에서 키를 읽으며 0.2.6에는 시드 기반 키 생성이 없습니다.
 * **Go는 Go 1.25 이상이 필요합니다**(0.2.1부터의 요구 사항이며, CIRCL 1.6.5 이상과 함께).
 * **Java**는 JDK 21로 실행해 보았습니다. Java 바인딩의 ML-DSA 비밀 키는 다른 바인딩이 사용하는 4,896바이트 확장 키가 아니라 32바이트 FIPS 204 시드이며, 그 외의 입력은 거부됩니다.
 * **Java의 Bouncy Castle 고정.** Java 바인딩은 0.2.3부터 Bouncy Castle 1.85 위에 구축되어 있습니다(이전 릴리스는 공개된 보안 권고가 있는 이전 버전을 사용했으나, 바인딩이 호출하는 ML-DSA 또는 ML-KEM 코드에는 해당 사항이 없었습니다). 프로젝트 변경 기록에 따르면 1.85는 `org.bouncycastle.pqc.crypto` 클래스를 여전히 포함하는 마지막 Bouncy Castle 릴리스이므로, 빌드를 1.85에 유지하고, 다른 의존성이 더 새로운 릴리스를 끌어오기 전에 테스트하세요. 이후 릴리스에는 해당 클래스가 더 이상 포함되지 않습니다.
@@ -170,14 +171,14 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 | --- | --- | --- | --- |
-| npm | `@qorechain/pqc` | 0.2.3 | https://www.npmjs.com/package/@qorechain/pqc |
-| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.3 | https://pypi.org/project/qorechain-pqc/ |
-| crates.io | `qorechain-pqc` | 0.2.3 | https://crates.io/crates/qorechain-pqc |
-| Go 모듈 프록시 | `github.com/qorechain/qorechain-pqc/go` | v0.2.3 (태그 `go/v0.2.3`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
-| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.3 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
-| C | 소스만 제공, 패키지 레지스트리 없음 | 태그 `v0.2.3` | https://github.com/qorechain/qorechain-pqc |
+| npm | `@qorechain/pqc` | 0.2.6 | https://www.npmjs.com/package/@qorechain/pqc |
+| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.6 | https://pypi.org/project/qorechain-pqc/ |
+| crates.io | `qorechain-pqc` | 0.2.6 | https://crates.io/crates/qorechain-pqc |
+| Go 모듈 프록시 | `github.com/qorechain/qorechain-pqc/go` | v0.2.6 (태그 `go/v0.2.6`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
+| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.5 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
+| C | 소스만 제공, 패키지 레지스트리 없음 | 태그 `v0.2.6` | https://github.com/qorechain/qorechain-pqc |
 
-소스: https://github.com/qorechain/qorechain-pqc (폴더 `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). 모든 패키지는 Apache-2.0입니다. 버전은 2026년 11월 4일에 각 레지스트리에서 읽었습니다(10월 27일 이후 변경 없음). 키 파생과 로테이션을 포함해 같은 라이브러리를 개념적으로 설명하는 가이드는 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)이며, 이를 사용하는 SDK는 [SDK 개요](/sdk/overview)에 설명되어 있습니다.
+소스: https://github.com/qorechain/qorechain-pqc (폴더 `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). 모든 패키지는 Apache-2.0입니다. 버전은 2026년 12월 23일에 각 레지스트리에서 읽었습니다. 키 파생과 로테이션을 포함해 같은 라이브러리를 개념적으로 설명하는 가이드는 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)이며, 이를 사용하는 SDK는 [SDK 개요](/sdk/overview)에 설명되어 있습니다.
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
@@ -187,5 +188,5 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 * **Python 바인딩은 liboqs가 아직 설치되어 있지 않으면 처음에 C 툴체인이 필요합니다.** Python 퀵스타트는 liboqs가 이미 있는 상태에서 실행했습니다.
 * **C 바인딩에는 레지스트리 패키지와 테스트된 퀵스타트가 없습니다.** 저장소에서 빌드하세요. liboqs와 OpenSSL이 필요합니다.
 * **키 크기는 표준이 정합니다.** ML-DSA-87 서명은 4,627바이트, 공개 키는 2,592바이트이며, 표준과 호환되는 더 작은 형식은 없습니다.
-* **이전 릴리스.** 0.2.1 이상을 사용하세요. 0.2.0에서 버전을 인식하는 `hybridSignBytes`가 도입되었고(이전의 인수 두 개짜리 형식은 이제 `hybridSignBytesV1`), 0.2.1에서 두 업그레이드 플랜 이름이 모두 추가되었습니다. 0.2.2와 0.2.3은 문서와 의존성 버전을 변경했으며 출력은 동일합니다.
+* **이전 릴리스.** 0.2.1 이상을 사용하세요. 0.2.0에서 버전을 인식하는 `hybridSignBytes`가 도입되었고(이전의 인수 두 개짜리 형식은 이제 `hybridSignBytesV1`), 0.2.1에서 두 업그레이드 플랜 이름이 모두 추가되었습니다. 0.2.2와 0.2.3은 문서와 의존성 버전을 변경했으며 출력은 동일합니다. 0.2.4부터 0.2.6까지는 위의 키 검사를 추가합니다.
 * **하이브리드 사용에는 나머지 절반도 필요합니다.** 하이브리드 서명에는 secp256k1 서명도 포함됩니다. 이 라이브러리는 ML-DSA 절반만 만듭니다. 계정, 등록, EVM 인가 윈도우는 [포스트 퀀텀 서명](/developer-guide/post-quantum-signing)과 [EVM 가이드](/developer-guide/evm-development#evm-window)에 문서화된 체인 규칙입니다.

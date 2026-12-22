@@ -69,9 +69,11 @@ if qoresign.IsCode(err, qoresign.CodeSiwqExpired) {
 
 ## 만료와 최대 유효 기간 {#expiry}
 
-서버가 발급하는 메시지에는 항상 `Expiration Time`을 설정하세요. 이 값이 없는 메시지는
-`Issued At`부터 600초(10분)가 지나면 `SIWQ_EXPIRED`로 거부됩니다. 다른 한도를
-사용하려면 검증기에 최대 유효 기간을 전달하세요. 바인딩별 옵션 이름은 다음과 같습니다.
+서버가 발급하는 메시지에는 항상 `Expiration Time`을 설정하세요. QoreSign 0.3.0부터는
+모든 메시지에 최대 유효 기간도 적용됩니다. `Issued At`부터 600초(10분)가 지난 메시지는
+`Expiration Time`이 더 늦더라도 `SIWQ_EXPIRED`로 거부됩니다. 더 이른
+`Expiration Time`은 그대로 적용됩니다. 메시지의 유효 기간이 더 길다면 검증기에
+더 큰 최대 유효 기간을 전달하세요. 바인딩별 옵션 이름은 다음과 같습니다.
 
 - TypeScript, Swift, Kotlin: `maxAgeSeconds`
 - Python: `max_age_seconds`

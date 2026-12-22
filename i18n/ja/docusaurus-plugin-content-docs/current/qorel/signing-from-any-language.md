@@ -77,7 +77,7 @@ seed = SHAKE256("qorechain:pqc:v1|" + address + "|" + mnemonic)[:32]
 qorel-signer = "0.1.0"
 ```
 
-または `cargo add qorel-signer` を実行してください。ソースからビルドする場合は、代わりに git 依存を使います。`qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`。
+または `cargo add qorel-signer` を実行してください。ソースからビルドする場合は、代わりに git 依存を使います。`qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`。
 
 チェーン向けのハイブリッドシグナーを構築し、拡張オプションを尋ねる完全な呼び出し例は、リポジトリの `crates/qorel-signer/README.md` にあります。このクレートは生の protobuf バイト列を扱い、チェーンが拒否するボディ（既存のクリティカルな拡張オプション、`unordered`、不明なフィールド）を拒否し、バージョンが判明する前に QoreChain ネットワークで v1 の sign bytes にフォールバックすることはなく、作成した各署名を検証し、シークレットをゼロ化して `Debug` 出力ではマスクします。そのテストでは、チェーンの ante ハンドラーが受理したトランザクションを、バイト単位で再構築します。[概要の qorel-signer](/qorel/overview#qorel-signer)も参照してください。
 

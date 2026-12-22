@@ -79,7 +79,7 @@ qorel start
 
 | ページ | 内容 |
 |---|---|
-| [新機能](/qorel/whats-new) | 0.1.0 が Hermes に追加するもの |
+| [新機能](/qorel/whats-new) | 各リリースが Hermes に追加するもの |
 | [インストール](/qorel/install) | tarball、`.deb`、`.rpm`、Homebrew、コンテナ、ソースから、およびそれぞれの検証方法 |
 | [クイックスタート](/qorel/quickstart) | インストールからテストネットでの最初の転送まで |
 | [設定](/qorel/configuration) | QoreChain のチェーンエントリ、鍵、ガス、安全チェック |

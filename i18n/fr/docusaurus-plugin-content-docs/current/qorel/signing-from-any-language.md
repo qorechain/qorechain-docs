@@ -77,7 +77,7 @@ Le relayeur construit une transaction dans cet ordre : encoder le corps sans auc
 qorel-signer = "0.1.0"
 ```
 
-Ou exécutez `cargo add qorel-signer`. Pour compiler à partir des sources, utilisez plutôt une dépendance git : `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.0" }`.
+Ou exécutez `cargo add qorel-signer`. Pour compiler à partir des sources, utilisez plutôt une dépendance git : `qorel-signer = { git = "https://github.com/qorechain/QORel", tag = "qorel-v0.1.2" }`.
 
 Un appel complet, qui construit le signataire hybride pour une chaîne et lui demande les options d'extension, figure dans `crates/qorel-signer/README.md` dans le dépôt. Le crate travaille sur des octets protobuf bruts, refuse les corps que la chaîne rejetterait (une option d'extension critique existante, `unordered`, des champs inconnus), ne retombe jamais sur les sign bytes v1 sur les réseaux QoreChain tant que la version n'est pas connue, vérifie chaque signature qu'il produit, met les secrets à zéro et les masque dans la sortie `Debug`. Ses tests reconstruisent, octet pour octet, des transactions que l'ante handler de la chaîne a acceptées. Voir aussi [qorel-signer dans la présentation](/qorel/overview#qorel-signer).
 

@@ -9,7 +9,7 @@ sidebar_position: 24
 
 `qore` は、ターミナルから QoreChain を読み取ります。コードを書かずに、トランザクションの照会、そのポスト量子署名が検証に成功するかの確認、アカウントやバリデーターセットの読み取り、トランザクションのシミュレーション、未署名の送金の準備を行いたい開発者、オペレーター、スクリプト向けです。すべてのコマンドは [QoreChain MCP サーバー](/developer-tools/mcp)のツールを 1 つ実行し、`--json` はそのツールが返す JSON をそのまま出力するため、スクリプトと AI エージェントは同じデータを見ることになります。
 
-署名やブロードキャストは一切行われず、CLI は鍵を保持しません。バージョンは **0.1.1**、2026年11月15日に公開され（0.1.0 は2026年10月27日）、ライセンスは Apache-2.0、Node.js 20 以降が必要です。
+署名やブロードキャストは一切行われず、CLI は鍵を保持しません。バージョンは **0.1.2**、2026年12月17日に公開され（0.1.0 は2026年10月27日）、ライセンスは Apache-2.0、Node.js 20 以降が必要です。0.1.1 以降、`qore tx get` は、成功したトランザクション内の連携キーによる実行が拒否された場合に `success: false` を報告します。0.1.2 では、入力に含まれるより多くの形式のリカバリーフレーズと秘密鍵を拒否します。
 
 ## 革新点 {#innovations}
 
@@ -149,9 +149,9 @@ qore simulate transfer.json | jq '{ok, gas_used, suggested_gas_limit, refusal}'
 
 | レジストリ | パッケージ | バージョン | インストール | 備考 |
 |---|---|---|---|---|
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Bin `qore`。Node.js 20 以降 |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Bin `qore`。Node.js 20 以降 |
 
-ソース: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)、フォルダー `packages/cli`（公開、Apache-2.0、2026年10月27日に確認）。CLI の Python 版や Rust 版はありません。サーバー自体も PyPI に [`qorechain-mcp`](/developer-tools/mcp#where-published) として公開されています。
+ソース: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)、フォルダー `packages/cli`（公開、Apache-2.0、2026年12月23日に確認）。CLI の Python 版や Rust 版はありません。サーバー自体も PyPI に [`qorechain-mcp`](/developer-tools/mcp#where-published) として公開されています。
 
 ## 制限と既知の問題 {#limits}
 

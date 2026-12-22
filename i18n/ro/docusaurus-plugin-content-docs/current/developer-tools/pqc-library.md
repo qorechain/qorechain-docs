@@ -7,7 +7,7 @@ sidebar_position: 20
 
 # Biblioteca post-cuantică (`qorechain-pqc`)
 
-`qorechain-pqc` este biblioteca de criptografie post-cuantică, strict pe baza standardelor, pe care sunt construite uneltele QoreChain. Este destinată dezvoltatorilor de portofele, backend-uri, exchange-uri și unelte care trebuie să creeze sau să verifice exact cheile și semnăturile pe care le folosește lanțul, fără a depinde de întregul [SDK QoreChain](/sdk/overview). Învelește implementări independente ale a trei standarde NIST (ML-DSA, FIPS 204, pentru semnături; ML-KEM, FIPS 203, pentru încapsularea cheilor; SHAKE-256, FIPS 202, ca hash) în spatele unui singur API în TypeScript/JavaScript, Python, Rust, Go, Java și C, și adaugă ajutoarele care construiesc octeții pe care îi semnează o tranzacție hibridă QoreChain. Versiunea **0.2.3**, Apache-2.0, verificată în registre pe 27 octombrie 2026.
+`qorechain-pqc` este biblioteca de criptografie post-cuantică, strict pe baza standardelor, pe care sunt construite uneltele QoreChain. Este destinată dezvoltatorilor de portofele, backend-uri, exchange-uri și unelte care trebuie să creeze sau să verifice exact cheile și semnăturile pe care le folosește lanțul, fără a depinde de întregul [SDK QoreChain](/sdk/overview). Învelește implementări independente ale a trei standarde NIST (ML-DSA, FIPS 204, pentru semnături; ML-KEM, FIPS 203, pentru încapsularea cheilor; SHAKE-256, FIPS 202, ca hash) în spatele unui singur API în TypeScript/JavaScript, Python, Rust, Go, Java și C, și adaugă ajutoarele care construiesc octeții pe care îi semnează o tranzacție hibridă QoreChain. Versiunea **0.2.6** (Maven Central: 0.2.5), Apache-2.0, verificată în registre pe 23 decembrie 2026.
 
 Este o bibliotecă de primitive. Nu comunică cu rețeaua, nu deține chei, nu înregistrează chei pe lanț și nu trimite tranzacții. Pentru regulile lanțului privind semnăturile hibride și înregistrarea cheilor citiți [Semnare post-cuantică](/developer-guide/post-quantum-signing) și [Securitate post-cuantică](/architecture/post-quantum-security); pentru un client de semnare gata făcut folosiți [SDK-ul](/sdk/overview) sau [QoreSign](/qoresign/overview), ambele construite pe aceste primitive.
 
@@ -18,6 +18,7 @@ Este o bibliotecă de primitive. Nu comunică cu rețeaua, nu deține chei, nu �
 * **Semnarea hedged ca opțiune explicită, care interoperează.** Semnarea randomizată (hedged) este disponibilă ca `{hedged: true}` în JavaScript, `hedged=True` în Python, `sign_hedged` în Rust, `SignHedged` în Go (adăugat în 0.2.3), `mldsaSignHedged` în Java și `qpqc_mldsa_sign_hedged` în C. O semnătură hedged făcută în oricare dintre cele șase limbaje se verifică în toate șase (36 din 36 de combinații verificate pentru 0.2.3). Lanțul verifică orice semnătură ML-DSA-87 FIPS 204 validă, deci le acceptă pe ambele tipuri; cele două nu pot fi deosebite fără cheia secretă.
 * **Sign-bytes hibride ale lanțului, construite așa cum le construiește lanțul.** Fiecare binding are `hybridSignBytesV1`, `hybridSignBytesV2` și un dispecer `hybridSignBytes(version, chainId, body, authInfo)` care cere versiunea. Forma v2 este `"qorechain-pqc-hybrid-v2"`, apoi ID-ul lanțului cu o lungime big-endian pe 64 de biți, apoi corpul tranzacției (fără extensia PQC) și auth info, fiecare cu o lungime big-endian pe 32 de biți. Toate binding-urile sunt testate cu fișierul de răspunsuri cunoscute al lanțului (`vectors/signbytes-kat-v3.1.98.json`). Un ID de lanț gol este refuzat pe punctele de intrare verificate, deoarece octeții legați de niciun lanț nu se verifică pe nicio rețea.
 * **Versiunea de sign-bytes a rețelei decisă de o funcție pură.** O rețea verifică exact o singură formă la un moment dat, iar trecerea la v2 a fost aplicată sub două nume de plan (`v3.2.0` pe mainnet la înălțimea 2.981.742, `v3.1.98` pe testnet). `SIGN_BYTES_V2_UPGRADES` listează ambele nume, iar `signBytesVersionForApplied(chainId, appliedHeights)` returnează `v1` sau `v2` pe baza înălțimilor aplicate pe care le citiți de la nod. Întrebarea despre un singur nume ar interpreta greșit o rețea care a trecut sub celălalt.
+* **Verificări de chei.** De la 0.2.6, fiecare binding are un helper `isWeakPublicKey` (cu propria convenție de denumire), iar încapsularea ML-KEM-1024 refuză cheile cu o structură invalidă; în Go, `Verify` refuză și cheile publice ML-DSA-65 și ML-DSA-87 cu o structură invalidă. De la 0.2.5, verificarea ML-DSA din fiecare binding returnează false pentru o cheie formată doar din zerouri.
 * **Verificarea strictă a intrărilor.** `verify` nu aruncă niciodată o eroare: o cheie sau o semnătură cu lungime greșită, ori orice altă intrare malformată, returnează `false`. `keygen(seed)`, `sign`, `encapsulate` și `decapsulate` aruncă o eroare care numește argumentul greșit și lungimea așteptată.
 * **JavaScript pur, fără cod nativ.** Pachetul npm rulează în Node și în browsere fără WebAssembly sau add-on-uri. Pe un laptop Apple silicon, în măsurătoarea proprie a repository-ului (0.2.3, mesaj de 1,5 KB, un nucleu), ML-DSA-87 semnează în aproximativ 8 ms în JavaScript și în aproximativ 0,3 până la 0,45 ms în celelalte cinci binding-uri.
 
@@ -33,7 +34,7 @@ Toate cele cinci pachete din registre expun aceleași operații: `keygen`, `keyg
 | Python (3.9 sau mai nou) | `pip install qorechain-pqc` | `from qorpqc import mldsa` |
 | Rust | `cargo add qorechain-pqc` | `use qorechain_pqc::mldsa;` |
 | Go | `go get github.com/qorechain/qorechain-pqc/go` | `import pqc "github.com/qorechain/qorechain-pqc/go"` |
-| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | `import network.qorechain.pqc.Pqc;` |
+| Java | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | `import network.qorechain.pqc.Pqc;` |
 | C | compilați `c/` din repository (bibliotecă statică și header) | `qorechain_pqc.h` |
 
 ### Semnați și verificați, în fiecare limbaj {#examples}
@@ -160,7 +161,7 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 * **Nu este nevoie de rețea, cont sau cheie pentru a folosi biblioteca.** Rulează offline. O pereche de chei creată de ea este doar o cheie; pentru a o folosi pe QoreChain, contul trebuie să înregistreze o singură dată cheia publică (vedeți [Semnare post-cuantică](/developer-guide/post-quantum-signing#pqc-key-registration)), iar o tranzacție pe lane-ul Cosmos are apoi nevoie de semnătura secp256k1 plus semnătura ML-DSA-87 (hibrid).
 * **Rețele.** Ajutoarele pentru sign-bytes și vectorii corespund mainnet `qorechain-vladi` și testnet `qorechain-diana`, mainnet-ul pe v3.3.0 din 22 decembrie 2026 și testnet-ul pe v3.3.0 din 8 decembrie 2026 (verificat la v3.2.6; nu a fost reverificat la nicio versiune ulterioară). Vedeți [Rețele](/appendix/networks) pentru endpoint-uri.
-* **Python are nevoie de biblioteca partajată liboqs.** `pip install qorechain-pqc` depinde de `liboqs-python`, care compilează liboqs la primul import când lipsește; asta cere `git`, CMake și un compilator C pe mașină. În medii restricționate, instalați liboqs din managerul de pachete al sistemului sau compilați-l în avans. Binding-ul Python citește cheile din generatorul de numere aleatorii al sistemului și nu are generare de chei din seed în 0.2.3.
+* **Python are nevoie de biblioteca partajată liboqs.** `pip install qorechain-pqc` depinde de `liboqs-python`, care compilează liboqs la primul import când lipsește; asta cere `git`, CMake și un compilator C pe mașină. În medii restricționate, instalați liboqs din managerul de pachete al sistemului sau compilați-l în avans. Binding-ul Python citește cheile din generatorul de numere aleatorii al sistemului și nu are generare de chei din seed în 0.2.6.
 * **Go cere Go 1.25 sau mai nou** (o cerință din 0.2.1, împreună cu CIRCL 1.6.5 sau mai nou).
 * **Java** a fost rulat cu JDK 21. Cheia secretă ML-DSA din binding-ul Java este seed-ul FIPS 204 de 32 de octeți, nu cheia expandată de 4.896 de octeți pe care o folosesc celelalte binding-uri; orice altă intrare este refuzată.
 * **Pin-ul Bouncy Castle în Java.** Binding-ul Java este construit pe Bouncy Castle 1.85 începând cu 0.2.3 (versiunile anterioare foloseau versiuni mai vechi cu avertismente publicate, niciunul în codul ML-DSA sau ML-KEM pe care îl apelează binding-ul). Conform changelog-ului proiectului, 1.85 este ultima versiune Bouncy Castle care mai include clasele `org.bouncycastle.pqc.crypto`, deci păstrați build-ul pe 1.85 și testați înainte de a lăsa o altă dependență să aducă o versiune mai nouă, deoarece versiunile ulterioare nu mai includ acele clase.
@@ -170,14 +171,14 @@ const signBytes = hybridSignBytes(version, chainId, bodyWithoutPqcExt, authInfoB
 
 | Registru | Pachet | Versiune | Link |
 | --- | --- | --- | --- |
-| npm | `@qorechain/pqc` | 0.2.3 | https://www.npmjs.com/package/@qorechain/pqc |
-| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.3 | https://pypi.org/project/qorechain-pqc/ |
-| crates.io | `qorechain-pqc` | 0.2.3 | https://crates.io/crates/qorechain-pqc |
-| Go module proxy | `github.com/qorechain/qorechain-pqc/go` | v0.2.3 (tag `go/v0.2.3`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
-| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.3 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
-| C | doar sursă, fără registru de pachete | tag `v0.2.3` | https://github.com/qorechain/qorechain-pqc |
+| npm | `@qorechain/pqc` | 0.2.6 | https://www.npmjs.com/package/@qorechain/pqc |
+| PyPI | `qorechain-pqc` (import `qorpqc`) | 0.2.6 | https://pypi.org/project/qorechain-pqc/ |
+| crates.io | `qorechain-pqc` | 0.2.6 | https://crates.io/crates/qorechain-pqc |
+| Go module proxy | `github.com/qorechain/qorechain-pqc/go` | v0.2.6 (tag `go/v0.2.6`) | https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go |
+| Maven Central | `io.github.qorechain:qorechain-pqc` | 0.2.5 | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc |
+| C | doar sursă, fără registru de pachete | tag `v0.2.6` | https://github.com/qorechain/qorechain-pqc |
 
-Sursa: https://github.com/qorechain/qorechain-pqc (folderele `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). Toate pachetele sunt Apache-2.0. Versiunile au fost citite din fiecare registru pe 4 noiembrie 2026 (neschimbate din 27 octombrie). Ghidul conceptual pentru aceeași bibliotecă, inclusiv derivarea și rotirea cheilor, este [Semnare post-cuantică](/developer-guide/post-quantum-signing); SDK-ul care o folosește este descris în [Prezentarea generală a SDK-ului](/sdk/overview).
+Sursa: https://github.com/qorechain/qorechain-pqc (folderele `js`, `python`, `rust`, `go`, `java`, `c`, `vectors`). Toate pachetele sunt Apache-2.0. Versiunile au fost citite din fiecare registru pe 23 decembrie 2026. Ghidul conceptual pentru aceeași bibliotecă, inclusiv derivarea și rotirea cheilor, este [Semnare post-cuantică](/developer-guide/post-quantum-signing); SDK-ul care o folosește este descris în [Prezentarea generală a SDK-ului](/sdk/overview).
 
 ## Limite și probleme cunoscute {#limits}
 
@@ -187,5 +188,5 @@ Sursa: https://github.com/qorechain/qorechain-pqc (folderele `js`, `python`, `ru
 * **Binding-ul Python are nevoie de un toolchain C prima dată** dacă liboqs nu este deja instalat. Quickstart-ul Python a fost rulat cu liboqs deja prezent.
 * **Binding-ul C nu are pachet în registru și nici quickstart testat.** Compilați-l din repository; are nevoie de liboqs și OpenSSL.
 * **Dimensiunile cheilor sunt fixate de standard.** O semnătură ML-DSA-87 are 4.627 de octeți și o cheie publică 2.592 de octeți; nu există o formă mai mică compatibilă cu standardul.
-* **Versiuni mai vechi.** Folosiți 0.2.1 sau mai nou: 0.2.0 a introdus `hybridSignBytes` conștient de versiune (vechea formă cu două argumente este acum `hybridSignBytesV1`), iar 0.2.1 a adăugat ambele nume de plan de actualizare. 0.2.2 și 0.2.3 au schimbat documentația și versiunile dependențelor, cu rezultat identic.
+* **Versiuni mai vechi.** Folosiți 0.2.1 sau mai nou: 0.2.0 a introdus `hybridSignBytes` conștient de versiune (vechea formă cu două argumente este acum `hybridSignBytesV1`), iar 0.2.1 a adăugat ambele nume de plan de actualizare. 0.2.2 și 0.2.3 au schimbat documentația și versiunile dependențelor, cu rezultat identic. Versiunile 0.2.4 până la 0.2.6 adaugă verificările de chei de mai sus.
 * **Utilizarea hibridă are încă nevoie de cealaltă jumătate.** O semnătură hibridă poartă și o semnătură secp256k1; această bibliotecă produce doar jumătatea ML-DSA. Conturile, înregistrarea și fereastra de autorizare EVM sunt reguli ale lanțului documentate în [Semnare post-cuantică](/developer-guide/post-quantum-signing) și în [ghidul EVM](/developer-guide/evm-development#evm-window).

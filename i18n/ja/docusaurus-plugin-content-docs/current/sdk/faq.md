@@ -89,14 +89,14 @@ fromBase("1500000"); // "1.5"
 
 ## どのパッケージがどこで公開されていますか？
 
-すべて公開されています（2026年12月11日確認）。TypeScript コア（`@qorechain/sdk`、0.15.0）、
-React キット（`@qorechain/react`、0.15.0）、`create-qorechain-dapp` スキャフォルダ
-（0.15.0。0.13.1 のテンプレート修正も含みます）、および EVM/SVM アダプタ（`@qorechain/evm`、`@qorechain/svm`、0.15.0）は
+すべて公開されています（2026年12月23日確認）。TypeScript コア（`@qorechain/sdk`、0.16.2）、
+React キット（`@qorechain/react`、0.16.2）、`create-qorechain-dapp` スキャフォルダ
+（0.16.2）、および EVM/SVM アダプタ（`@qorechain/evm`、`@qorechain/svm`、0.16.2）は
 npm で公開されています。Python クライアントは PyPI にあります（`pip install qorechain-sdk`、
-バージョン 0.15.0、インポート名は `qorsdk`）。Go クライアントはモジュールプロキシにあります
-（`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`）。Rust クライアントは
-crates.io にあります（`cargo add qorechain-sdk`、0.15.0）。Java クライアントは Maven
-Central にあります（`io.github.qorechain:qorechain-sdk`、0.15.1、JDK 17 以降）。
+バージョン 0.16.2、インポート名は `qorsdk`）。Go クライアントはモジュールプロキシにあります
+（`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`）。Rust クライアントは
+crates.io にあります（`cargo add qorechain-sdk`、0.16.2）。Java クライアントは Maven
+Central にあります（`io.github.qorechain:qorechain-sdk`、0.16.1、JDK 17 以降。0.16.2 は2027年1月1日より後に公開されます）。
 言語ごとの完全なコマンドは [インストール](/sdk/install) を参照してください。
 
 ## ニーモニックが拒否されます
@@ -121,7 +121,7 @@ TypeScript では、クライアントに鍵ペアを渡すと
 SDK は（0.5.1 以降）既定で決定的に署名するため、トランザクションの署名と tx ハッシュは常に同じになります。
 ハイブリッド tx が `pqc` コード 21（`hybrid_verify_failed`）で失敗する原因は、sign-bytes のバージョン、
 チェーン ID、古い PQC ライブラリ、または未登録もしくは別の鍵であり、hedged 署名が原因になることはありません。
-両ネットワークとも v2 形式の sign-bytes を検証するため、SDK **0.8.1 以降**（現行は 0.15.0、Go と Java は 0.15.1）を使用し、
+両ネットワークとも v2 形式の sign-bytes を検証するため、SDK **0.8.1 以降**（現行は 0.16.2、Java は 0.16.1）を使用し、
 `rest`（または `signBytesVersion`）を渡してください。どちらも指定しない場合、ビルダーは
 `qorechain-vladi` / `qorechain-diana` で例外を送出します。詳細は
 [コード 21 のトラブルシューティング](/developer-guide/post-quantum-signing#code-21) と
@@ -145,6 +145,8 @@ SDK をアップグレードしてください。**0.6.0 以前**のバージョ
 オンチェーンで拒否されます。
 
 ## SDK はどのチェーンバージョンで動作しますか？
+
+SDK **0.16.2** は、両公開ネットワークが実行しているチェーン **v3.3.0** 向けのクライアントリリースです（Java SDK は2027年1月1日より後まで 0.16.1 です）。[0.16.0 から 0.16.2 の変更点](/sdk/install#whats-new-0160)を参照してください。以前のリリース:
 
 SDK **0.12.0** は、チェーン **v3.2.5**（メインネットは2026年10月29日に高さ 3,906,833 で適用、
 テストネットは 10月26日から）向けのクライアントリリースです。メインネットは v3.3.0

@@ -9,7 +9,7 @@ sidebar_position: 23
 
 QoreChain MCP サーバーは、[Model Context Protocol](https://modelcontextprotocol.io) を通じて、AI エージェントや開発者ツールに QoreChain への読み取りアクセスを提供します。ブロック、トランザクション、アカウント、バリデーター、ステーキングティア、ハイブリッド secp256k1 + ML-DSA-87（FIPS 204）署名のステータス、EVM コントラクトの読み取り、シミュレーションと手数料の見積もり、そしてアカウント所有者が自分のウォレットで署名する未署名の送金を扱えます。MCP 対応のクライアントやエージェントを QoreChain に接続したい開発者と、出力が安定した、スクリプト化可能な読み取り専用のチェーンビューを求めるチーム向けです。
 
-このサーバーは署名せず、鍵を保持せず、トランザクションをブロードキャストすることもありません。お使いのマシン上で stdio により動作するか、ご自身または QoreChain がホストする Streamable HTTP サーバーとして動作します。バージョンは **0.1.1**、2026年11月15日に公開され（0.1.0 は2026年10月27日）、ライセンスは Apache-2.0 です。コマンドラインの対となる [`qore`](/developer-tools/qore-cli) が、同じツールをターミナルから実行します。
+このサーバーは署名せず、鍵を保持せず、トランザクションをブロードキャストすることもありません。お使いのマシン上で stdio により動作するか、ご自身または QoreChain がホストする Streamable HTTP サーバーとして動作します。バージョンは **0.1.2**、2026年12月17日に公開され（0.1.0 は2026年10月27日）、ライセンスは Apache-2.0 です。0.1.1 以降、`get_transaction` は、成功したトランザクション内の連携キーによる実行が拒否された場合、理由とともに `success: false` を報告します。0.1.2 では、入力に含まれるより多くの形式のリカバリーフレーズと秘密鍵を拒否します。コマンドラインの対となる [`qore`](/developer-tools/qore-cli) が、同じツールをターミナルから実行します。
 
 ## 革新点 {#innovations}
 
@@ -245,11 +245,11 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 
 | レジストリ | パッケージ | バージョン | 実行 | 備考 |
 |---|---|---|---|---|
-| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.1 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`。stdio と Streamable HTTP。Node.js 20 以降 |
-| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.1 | `pip install qorechain-mcp` または `uvx qorechain-mcp` | stdio のみ。Python 3.10 以降 |
-| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.1 | `npm install -g @qorechain/qore-cli` | `qore` コマンド。[QoreChain CLI](/developer-tools/qore-cli) を参照 |
+| npm | [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | 0.1.2 | `npx -y @qorechain/mcp` | Bin `qorechain-mcp`。stdio と Streamable HTTP。Node.js 20 以降 |
+| PyPI | [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | 0.1.2 | `pip install qorechain-mcp` または `uvx qorechain-mcp` | stdio のみ。Python 3.10 以降 |
+| npm | [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | 0.1.2 | `npm install -g @qorechain/qore-cli` | `qore` コマンド。[QoreChain CLI](/developer-tools/qore-cli) を参照 |
 
-ソース: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)（公開、Apache-2.0、2026年10月27日に確認）。このリポジトリには、サーバー、CLI、Python パッケージ、ツールリファレンス、セルフホスティングの注意事項、クライアント設定の例、3 つのエージェントスキルファイルが含まれています。公開されたコンテナイメージはありません。`npx` または `pip` を使用してください。
+ソース: [github.com/qorechain/qorechain-mcp](https://github.com/qorechain/qorechain-mcp)（公開、Apache-2.0、2026年12月23日に確認）。このリポジトリには、サーバー、CLI、Python パッケージ、ツールリファレンス、セルフホスティングの注意事項、クライアント設定の例、3 つのエージェントスキルファイルが含まれています。コンテナイメージは `ghcr.io/qorechain/qorechain-mcp`（タグ `0.1.2`）として公開されており、`qorechain-mcp serve` を実行します。
 
 ## 制限と既知の問題 {#limits}
 
@@ -261,8 +261,7 @@ curl -s -X POST https://mcp.qorechain.io/mcp \
 - **制限。** 上流へのリクエストごとに、10 秒のタイムアウトと 4 MiB のレスポンス上限があり、リトライはありません。ブロックは最大 100 件のトランザクションハッシュ、トランザクションは最大 50 件のメッセージ、アカウントは最大 100 件の残高を一覧表示します。HTTP リクエスト本文は 512 KiB に制限されます。メモは最大 256 文字で、公開され永続的に残るため、秘密情報を入れないでください。セルフホストしたサーバーのレート制限はインスタンスごとで、メモリ内に保持されます。ロードバランサーの背後では、各インスタンスがそれぞれ別々にカウントします。
 - **利用できないもの:** `get_token_holders`（公開エンドポイントにインデクサーがない）と `request_faucet`（サインインが必要なダッシュボードのファウセットを使用してください）。ホスト型エンドポイントには API キーが必要で、ダッシュボードから申請します。ローカル構成では不要です。
 - **メインネットは明示的に指定します。** 呼び出しは、`"network": "mainnet"` を指定するか、サーバーを `--network mainnet` で起動しない限り、テストネットに送られます。
-- **コンテナイメージは公開されていません。** サーバーは `npx` または `pip` で実行してください。
-- **バージョン。** 0.1.0 は最初のリリースです。ツール名とスキーマは今後のバージョンで変更される可能性があり、リポジトリ内の生成された `spec/tools.json` が、インストールしたバージョンのリファレンスです。
+- **バージョン。** これらは 0.1.x のリリースです。ツール名とスキーマは今後のバージョンで変更される可能性があり、リポジトリ内の生成された `spec/tools.json` が、インストールしたバージョンのリファレンスです。
 
 ## 関連ページ {#related}
 

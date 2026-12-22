@@ -79,7 +79,7 @@ Les pages de cette section :
 
 | Page | Contenu |
 |---|---|
-| [Nouveautés](/qorel/whats-new) | Ce que la 0.1.0 ajoute par rapport à Hermes |
+| [Nouveautés](/qorel/whats-new) | Ce que chaque version ajoute par rapport à Hermes |
 | [Installation](/qorel/install) | Archives, `.deb`, `.rpm`, Homebrew, conteneur, depuis les sources, et comment vérifier chacun |
 | [Démarrage rapide](/qorel/quickstart) | De l'installation à un premier transfert sur le testnet |
 | [Configuration](/qorel/configuration) | L'entrée de chaîne QoreChain, les clés, le gas et les vérifications de sécurité |
@@ -101,7 +101,7 @@ Les pages de cette section :
 
 | Où | Quoi | Version |
 |---|---|---|
-| [GitHub : qorechain/QORel](https://github.com/qorechain/QORel) | Sources, tickets, et page des versions avec archives, `.deb`, `.rpm`, `SHA256SUMS` et attestations de build | 0.1.0 |
+| [GitHub : qorechain/QORel](https://github.com/qorechain/QORel) | Sources, tickets, et page des versions avec archives, `.deb`, `.rpm`, `SHA256SUMS` et attestations de build | 0.1.2 |
 | Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
 | `ghcr.io/qorechain/qorel` | Image de conteneur (amd64 et arm64, distroless, non root, signée avec cosign) | 0.1.2 |
 | Crate `qorel-signer` | La couche de signature ; `cargo add qorel-signer`, ou le dépôt à `crates/qorel-signer` comme dépendance git | crates.io (0.1.0, publié le 11 novembre 2026) |

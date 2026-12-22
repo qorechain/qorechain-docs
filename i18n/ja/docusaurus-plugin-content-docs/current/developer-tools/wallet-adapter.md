@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # ウォレットアダプター (`@qorechain/wallet-adapter`)
 
-`@qorechain/wallet-adapter` は、`signDirect` を公開している Cosmos ウォレット（Keplr、Leap、Cosmostation）に QoreChain を追加し、チェーンが要求するトランザクションを構築します。ネイティブレーンのトランザクションには、アカウントの従来型 secp256k1 署名に加えて ML-DSA-87（FIPS 204）署名が必要ですが、標準のウォレットは ML-DSA-87 署名を作成できません。アダプターがそれを作成してトランザクションボディに配置し、その後、変更されていないウォレットに通常の署名を依頼します。dApp 開発者とウォレット開発者に加え、JavaScript で統合 QoreChain ウォレット、EVM 認可ウィンドウのメッセージ、またはリンクキー（オーセンティケーター）のメッセージを扱う必要があるツール開発者向けです。現在のバージョンは 0.6.1（2026年12月9日）です。
+`@qorechain/wallet-adapter` は、`signDirect` を公開している Cosmos ウォレット（Keplr、Leap、Cosmostation）に QoreChain を追加し、チェーンが要求するトランザクションを構築します。ネイティブレーンのトランザクションには、アカウントの従来型 secp256k1 署名に加えて ML-DSA-87（FIPS 204）署名が必要ですが、標準のウォレットは ML-DSA-87 署名を作成できません。アダプターがそれを作成してトランザクションボディに配置し、その後、変更されていないウォレットに通常の署名を依頼します。dApp 開発者とウォレット開発者に加え、JavaScript で統合 QoreChain ウォレット、EVM 認可ウィンドウのメッセージ、またはリンクキー（オーセンティケーター）のメッセージを扱う必要があるツール開発者向けです。現在のバージョンは 0.6.4（2026年12月22日）です。
 
 dApp からユーザーの QoreX ウォレットでトランザクションを送信するだけであれば、最短の方法はこのパッケージの [`qorexSignAndBroadcast`](#qorex)、または[開発者パッケージ](/developer-tools/overview#group-qorex)のインデックスに掲載されている QoreX パッケージです。ウォレットを開発していて、5 つの言語に対応した完全な署名ライブラリが必要な場合は、まず [QoreSign](/qoresign/overview) を読んでください。
 
@@ -105,7 +105,7 @@ const txRaw = await adapter.signHybrid({ messages, fee, sequence }); // TxRaw by
 
 知っておくべきこと:
 
-- アダプターは署名し、ブロードキャストはあなたが行います。鍵登録メッセージは構築しません。アカウントの ML-DSA-87 鍵は、[QoreSign](/qoresign/quickstart)（`buildRegisterPqKeyMessage`）、SDK、または CLI で一度だけ登録してください（[鍵の登録](/developer-guide/post-quantum-signing#pqc-key-registration)を参照）。この最初のトランザクションは、従来型の署名でもかまいません。
+- アダプターは署名し、ブロードキャストはあなたが行います。0.6.2 以降、`registerPqcKeyMsg` は所有証明付きの鍵登録メッセージを構築します。アカウントの ML-DSA-87 鍵は、これ、[QoreSign](/qoresign/quickstart)（`buildRegisterPqKeyMessage`）、SDK、または CLI のいずれかで一度だけ登録してください（[鍵の登録](/developer-guide/post-quantum-signing#pqc-key-registration)を参照）。この最初のトランザクションは、従来型の署名でもかまいません。
 - アカウントの ML-DSA-87 鍵をウェブページが保持する設計は避けるべきです。以前はウォレット署名から鍵を導出していた `derivePqcKeyFromWallet` は 0.3.0 で廃止され、常に例外をスローします。dApp はメッセージを QoreX（下記）に送り、ウォレットに署名させてください。
 - `pqc` コード 21 でブロードキャストが拒否され、`"auto"` を使っていた場合は、`adapter.refreshSignBytesVersion()` を呼び出してもう一度署名してください。明示的な `"v1"` または `"v2"` を渡していた場合は再試行しないでください。[コード 21 のトラブルシューティング](/developer-guide/post-quantum-signing#code-21)を参照してください。
 
@@ -149,12 +149,13 @@ if (!status.live) {
     blocks: 300,        // 1 to 17280
     maxTxs: 3,          // 1 to 1000
     maxValue: "250000", // uqor: value plus the maximum fee of each admitted transaction
+    nativeOnly: true,   // a scope is required since 0.6.2: this or allowedTargets
   });
   // sign it with signHybrid (or signHybridEth) and broadcast: it is an ordinary Cosmos-lane message
 }
 ```
 
-順序が重要です。ウィンドウを開き、次に EVM ノンスを読み取り、その後で EVM トランザクションに署名してください。ウィンドウを開くとアカウントのシーケンスが進み、それが EVM ノンスでもあるためです。0.6.0 以降、`openEvmWindowMsg` はウィンドウのスコープも受け取ります。`nativeOnly`、`allowedTargets`、そしてチェーン v3.2.8 以降を実行しているネットワークでは `validators`、`stakingValidators`、`ibcReceivers` です。背景: [EVM 認可ウィンドウ](/sdk/guides/evm#evm-window)と[初めてのトランザクション](/getting-started/first-transaction#evm-window)。
+順序が重要です。ウィンドウを開き、次に EVM ノンスを読み取り、その後で EVM トランザクションに署名してください。ウィンドウを開くとアカウントのシーケンスが進み、それが EVM ノンスでもあるためです。0.6.2 以降、`openEvmWindowMsg` にはスコープが必要です（`nativeOnly: true` か空でない `allowedTargets`。`unscoped: true` はスコープなしのウィンドウを構築します）。0.6.0 で追加されたスコープのフィールドは、`nativeOnly`、`allowedTargets`、そしてチェーン v3.2.8 以降を実行しているネットワークでは `validators`、`stakingValidators`、`ibcReceivers` です。背景: [EVM 認可ウィンドウ](/sdk/guides/evm#evm-window)と[初めてのトランザクション](/getting-started/first-transaction#evm-window)。
 
 ### その他のエントリーポイント
 
@@ -165,9 +166,17 @@ if (!status.live) {
 | 署名対象バイト列のヘルパー | `hybridSignBytes(version, chainId, body, authInfo)`, `resolveSignBytesVersion`, `signBytesVersionFor`, `SIGN_BYTES_V2_UPGRADES` |
 | 外部鍵のリンクと支出 | `linkAuthenticatorMsgs`, `registerAuthenticatorMsg`, `registerEthAuthenticatorMsg`, `revokeAuthenticatorMsg`, `buildPhantom*` および `buildMetaMask*` 関数 |
 
+## 0.6.2 から 0.6.4 の変更点 {#whats-new-064}
+
+| バージョン | 変更内容 |
+|---|---|
+| 0.6.2（2026年12月11日） | `registerPqcKeyMsg` が所有証明付きの `MsgRegisterPQCKeyV2` を構築。別の場所に保管されている鍵向けの `signPqcProofOfPossession` と `pqcProofOfPossessionSignBytes` |
+| 0.6.3（2026年12月15日） | リンクキー向けの読める形式の認可（`authorizationText`、`resolveAuthorizationForm`）。`openEvmWindowMsg` はスコープが必須。`buildMetaMask*` の実行ビルダーには `rest` または `authorizationForm` が必要。ネットワークが生のダイジェストしか検証しない場合、Phantom と MetaMask の実行ビルダーには `allowBlindSigning: true` が必要。QoreX のリクエストチェックは `MsgGrant` または `MsgExec` の authz グラントを拒否 |
+| 0.6.4（2026年12月22日） | cosmjs の手数料（`gas`）を `signHybridEth`、`signClassicalEth`、`signHybrid` が読み取るようになり、使えるガス上限がない手数料は例外をスローします。読める形式の認可の EIP-712 形式（`readableFormat: "eip712"`、`authorizationTypedData`）。構造が無効な公開鍵は拒否されます |
+
 ## 0.6.0 の変更点 {#whats-new-060}
 
-0.6.0（2026年11月12日）は、チェーン v3.2.8 のサポートを追加します（テストネットは 2026年11月12日から、メインネットは 2026年11月18日から v3.2.8 を実行しています）。新しいルールは、ネットワークが v3.2.8 を実行した時点から適用されます。現在は両方のネットワークが該当します(現在はどちらもより新しいリリース v3.3.0(メインネットは 2026年12月22日から)を実行しており、wallet-adapter 0.6.x はこれを想定して書かれていません)。
+0.6.0（2026年11月12日）は、チェーン v3.2.8 のサポートを追加します（テストネットは 2026年11月12日から、メインネットは 2026年11月18日から v3.2.8 を実行しています）。新しいルールは、ネットワークが v3.2.8 を実行した時点から適用されます。現在は両方のネットワークが該当します(現在はどちらもより新しいリリース v3.3.0(メインネットは 2026年12月22日から)を実行しています)。
 
 **破壊的変更。**
 
@@ -234,13 +243,13 @@ const msgs = linkAuthenticatorMsgs({
 
 | レジストリ | パッケージ | バージョン | リンク |
 |---|---|---|---|
-| npm | `@qorechain/wallet-adapter` | 0.6.1（2026年12月9日公開。0.6.0 は11月12日） | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
+| npm | `@qorechain/wallet-adapter` | 0.6.4（2026年12月22日公開） | [npmjs.com](https://www.npmjs.com/package/@qorechain/wallet-adapter) |
 
-ソース: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter)（公開、タグ `v0.6.1`、Apache-2.0）。PyPI、crates.io、Maven Central、Go プロキシでは公開されていません。関連: [開発者パッケージ](/developer-tools/overview)、[QoreSign](/qoresign/overview)、[ポスト量子署名](/developer-guide/post-quantum-signing)、[取引所統合](/developer-guide/exchange-integration)。
+ソース: [github.com/qorechain/qorechain-wallet-adapter](https://github.com/qorechain/qorechain-wallet-adapter)（公開、タグ `v0.6.4`、Apache-2.0）。PyPI、crates.io、Maven Central、Go プロキシでは公開されていません。関連: [開発者パッケージ](/developer-tools/overview)、[QoreSign](/qoresign/overview)、[ポスト量子署名](/developer-guide/post-quantum-signing)、[取引所統合](/developer-guide/exchange-integration)。
 
 ## 制限と既知の問題 {#limits}
 
-- **署名のみを行い、ブロードキャスト、鍵の登録、ウィンドウを開くことはしません。** ML-DSA-87 鍵を登録する関数はなく、EVM ウィンドウを代わりに開くものもありません。
+- **署名のみを行い、ブロードキャストやウィンドウを開くことはしません。** 鍵登録メッセージは構築します（0.6.2 以降）が、ブロードキャストはあなたが行います。EVM ウィンドウを代わりに開くものもありません。
 - **所有証明。** 0.6.0 より前は、このパッケージで行った鍵登録には所有証明が付きませんでした。0.6.0 以降、リンク用の関数は所有証明を必須とします（[0.6.0 の変更点](#whats-new-060)を参照）。チェーンは v3.2.8 を実行すると、証明のないリンクを拒否します。それより前のネットワークでは、証明がある場合にそれを検証します（[所有証明](/developer-guide/post-quantum-signing#proof-of-possession)）。
 - **`derivePqcKeyFromWallet` は廃止されており**（0.3.0）、常に例外をスローします。それで鍵を登録したアカウントは、`rotateFromLegacyWalletKey` でローテーションしてください。
 - **ウィンドウのスコープ。** 0.6.0 より前、`openEvmWindowMsg` にはスコープのフィールドがありませんでした。`validators`、`stakingValidators`、`ibcReceivers` のフィールドは、チェーン v3.2.8 以降を実行しているネットワークでのみ有効になります。

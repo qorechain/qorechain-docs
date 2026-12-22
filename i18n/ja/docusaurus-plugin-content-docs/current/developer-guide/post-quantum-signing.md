@@ -50,10 +50,10 @@ sidebar_position: 8
 | Python | `qorechain-pqc` (PyPI) | `pip install qorechain-pqc`（インポートは `qorpqc`） | [liboqs-python](https://github.com/open-quantum-safe/liboqs-python) |
 | Go | `github.com/qorechain/qorechain-pqc/go` | `go get github.com/qorechain/qorechain-pqc/go` | [Cloudflare CIRCL](https://github.com/cloudflare/circl) |
 | C | `c/`（静的ライブラリ + ヘッダー） | [リポジトリ](https://github.com/qorechain/qorechain-pqc)からビルド | [liboqs](https://github.com/open-quantum-safe/liboqs) + OpenSSL |
-| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.3` | [Bouncy Castle](https://www.bouncycastle.org/) |
+| Java | `io.github.qorechain:qorechain-pqc` (Maven Central) | `io.github.qorechain:qorechain-pqc:0.2.5` | [Bouncy Castle](https://www.bouncycastle.org/) |
 
 :::info 提供状況
-JavaScript、Rust、Python、Go、Java の各バインディングはすべてバージョン **0.2.3** として**公開済み**です（npm、crates.io、PyPI、`v0.2.3` としての Go モジュールプロキシ、Maven Central。2026年10月21日に確認）。上記のコマンドでインストールできます。Python ディストリビューションは `qorechain-pqc` としてインストールされますが、**インポート名は `qorpqc`** です。**Java** パッケージは `io.github.qorechain:qorechain-pqc:0.2.3`（Bouncy Castle バックエンド）です。バージョン **0.2.0** でバージョン対応の `hybridSignBytes`（後述）が追加され、**0.2.1** でメインネットの v2 への切り替えを示すアップグレード名が修正され、**0.2.2** で hedged 署名と決定論的署名に関するドキュメントとコメントが修正されました（チェーンは両方を受け入れます。JavaScript バインディングでは、コード上で変わったのはバージョン定数だけです）。**0.2.3** で暗号関連の依存ライブラリ（Java では Bouncy Castle、JavaScript では `@noble/post-quantum`）が更新されました（出力は同一です）。0.2.1 以降を使用してください。**C** バインディングは静的ライブラリ + ヘッダーであり、[`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) からご自身でビルドします。
+JavaScript、Rust、Python、Go、Java の各バインディングはすべて**公開済み**です。npm、crates.io、PyPI、Go モジュールプロキシ（`v0.2.6`）ではバージョン **0.2.6**、Maven Central では **0.2.5** です（2026年12月23日に確認）。上記のコマンドでインストールできます。Python ディストリビューションは `qorechain-pqc` としてインストールされますが、**インポート名は `qorpqc`** です。**Java** パッケージは `io.github.qorechain:qorechain-pqc:0.2.5`（Bouncy Castle バックエンド）です。バージョン **0.2.0** でバージョン対応の `hybridSignBytes`（後述）が追加され、**0.2.1** でメインネットの v2 への切り替えを示すアップグレード名が修正され、**0.2.2** で hedged 署名と決定論的署名に関するドキュメントとコメントが修正されました（チェーンは両方を受け入れます。JavaScript バインディングでは、コード上で変わったのはバージョン定数だけです）。**0.2.3** で暗号関連の依存ライブラリ（Java では Bouncy Castle、JavaScript では `@noble/post-quantum`）が更新されました（出力は同一です）。**0.2.4** から **0.2.6** では公開鍵のチェックがより厳格になり、構造が無効な鍵は拒否されます。0.2.1 以降を使用してください。**C** バインディングは静的ライブラリ + ヘッダーであり、[`github.com/qorechain/qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) からご自身でビルドします。
 :::
 
 ## 決定論的署名（デフォルト） {#deterministic-signing}
@@ -285,7 +285,7 @@ QoreChain のウォレット互換な**ハイブリッド拡張 sign-bytes フ�
 このハイブリッド署名を生成する方法は 3 つあります:
 
 * **CLI** — `qorechaind tx pqc cosign` がトランザクションに Dilithium-5 の副署名を添付してブロードキャストします（事前に `qorechaind tx pqc gen-key` を実行し、鍵を登録しておきます）。リリース版バイナリにのみ含まれています。[トランザクションコマンド](/cli-reference/transaction-commands)を参照してください。
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`（sign-bytes の形式が解決されるよう `rest` を渡します）が TypeScript、Python、Go、Rust、Java で同等の処理を行います。TypeScript では、`client.connectTx(signer, { pqcKeypair })`（SDK 0.9.0 以降。現在のリリースは 0.15.0）がすべてのトランザクションをハイブリッド署名します。先に鍵を登録してください（上記参照）。[SDK アカウントと PQC 署名](/sdk/concepts/accounts-pqc)を参照してください。
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`（sign-bytes の形式が解決されるよう `rest` を渡します）が TypeScript、Python、Go、Rust、Java で同等の処理を行います。TypeScript では、`client.connectTx(signer, { pqcKeypair })`（SDK 0.9.0 以降。現在のリリースは 0.16.2）がすべてのトランザクションをハイブリッド署名します。先に鍵を登録してください（上記参照）。[SDK アカウントと PQC 署名](/sdk/concepts/accounts-pqc)を参照してください。
 * **`qorechain-pqc` を直接使用** — サポートされている 6 言語のいずれかで SDK 外のツールを構築する場合は、`hybridSignBytes` で sign bytes をフレーミングし、`mldsa.sign` で Dilithium-5 署名を生成してください。
 
 ## オンチェーンフットプリントの最適化

@@ -11,7 +11,7 @@ QoreSign은 지갑, 거래소, 수탁 기관, 백엔드를 위해 QoreChain에�
 
 QoreSign을 사용하면 QoreChain 자체 지갑이 아닌 지갑도 계정의 ML-DSA-87 키를 파생하고, 두 키로 Native 레인 트랜잭션에 서명하고, 하이브리드 서명을 로컬에서 검증하고, 임의의 메시지에 서명하고, 서명 전에 트랜잭션을 시뮬레이션하고, 커밋된 트랜잭션이 어떻게 보호되었는지 다시 읽어 오고, Sign In With QoreChain을 구현할 수 있습니다. QoreSign은 [`qorechain-pqc`](https://github.com/qorechain/qorechain-pqc) 바인딩 위에 놓인 얇은 계층이며, 자체 암호 프리미티브를 추가하지 않습니다. QoreChain Association이 Apache-2.0 라이선스로 유지 관리합니다.
 
-현재 릴리스는 **0.2.0**(2026년 11월 10일과 11일에 게시)입니다. TypeScript, Rust, Go, Kotlin(JVM 및 Android), Swift로 게시되어 있으며, 0.1.1부터 Python도 게시됩니다. Maven Central에도 0.2.0이 게시되어 있습니다(2026년 11월 11일 확인, [게시 위치](#where-published) 참고). 소스, 예제, 테스트 벡터는 [qorechain/qoresign](https://github.com/qorechain/qoresign) 저장소에 있습니다. 메인넷(`qorechain-vladi`)과 테스트넷(`qorechain-diana`)에서 동작합니다.
+현재 릴리스는 **0.3.2**(2026년 12월 22일)입니다. TypeScript, Rust, Go, Swift로 게시되어 있으며, 0.1.1부터 Python도 게시됩니다. Kotlin(JVM 및 Android)은 Maven Central에 게시되어 있고 버전은 **0.3.1**입니다(2026년 12월 23일 확인, [게시 위치](#where-published) 참고). 소스, 예제, 테스트 벡터는 [qorechain/qoresign](https://github.com/qorechain/qoresign) 저장소에 있습니다. 메인넷(`qorechain-vladi`)과 테스트넷(`qorechain-diana`)에서 동작합니다.
 
 ## 레인별 QoreSign의 기능 {#lanes}
 
@@ -32,20 +32,32 @@ QoreSign을 사용하면 QoreChain 자체 지갑이 아닌 지갑도 계정의 M
 - `secp256k1` 및 `eth_secp256k1` 계정의 `qor1` 주소를 만들고 파싱합니다.
 - 두 키로 Native 레인 트랜잭션에 서명하거나(`signHybrid`), dApp이 만든 본문에 ML-DSA-87 계층만 추가합니다(`signPqLayer`). ML-DSA-87 서명은 기본적으로 결정적이며, 헤지(hedged) 서명은 옵션이고 네트워크는 둘 다 받아들입니다. secp256k1은 low-S를 적용한 RFC 6979를 사용합니다.
 - 하이브리드 sign-bytes v1과 v2를 계산하고(`hybridSignBytes`), 전체 하이브리드 트랜잭션(`verifyHybridTx`) 또는 ML-DSA-87 계층만(`verifyPqLayer`) 검증합니다.
-- 소유 증명이 포함된 `MsgRegisterPQCKeyV2`를 만들고(`buildRegisterPqKeyMessage`, `signProofOfPossession`) 퇴화된 공개 키를 거부합니다.
+- 소유 증명이 포함된 `MsgRegisterPQCKeyV2`를 만들고(`buildRegisterPqKeyMessage`, `signProofOfPossession`) 퇴화된 공개 키를 거부합니다(0.3.2부터는 구조가 올바르지 않은 공개 키가 거부됩니다).
 - 임의의 메시지에 서명하고 검증하며(`signMessage`, `verifyMessage`), Sign In With QoreChain v1을 구현합니다(`createSiwqMessage`, `signSiwq`, `verifySiwq`).
 - 레인 규칙을 코드로 적용합니다(`decideLane`, `assertHybridLane`, `evaluateLayerState`). 오류는 모든 언어가 공유하는 안정적인 코드를 가집니다(`QoreSignError`, 예: `INVALID_MNEMONIC`, `LANE_NOT_AVAILABLE`, `KEY_NOT_REGISTERED`).
 
 네트워크 헬퍼(TypeScript `@qorechain/qoresign/network`, Go `github.com/qorechain/qoresign/go/network`에는 새로 추가된 두 가지를 제외한 모두가 있음):
 
 - `fetchPqKeyStatus`: 주소에 ML-DSA-87 키가 등록되어 있는지, 있다면 어떤 키인지.
-- `resolveSignBytesVersion`: 네트워크가 검증하는 sign-bytes 형식. 0.2.0부터 네트워크 프로토콜 기능 목록의 `pqc-sign-bytes-v2` 항목을 먼저 읽고, 목록을 읽을 수 없을 때만 적용된 업그레이드 확인을 사용합니다.
-- `simulateTx`(사용된 가스, 권장 가스 한도, 주소별 잔액 변화), `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`(네트워크가 첫 번째 형식을 거부하면 다른 sign-bytes 형식으로 한 번 재시도).
+- `resolveSignBytesVersion`: 네트워크가 검증하는 sign-bytes 형식. 0.2.0부터 네트워크 프로토콜 기능 목록의 `pqc-sign-bytes-v2` 항목을 먼저 읽습니다. 0.3.0부터는 목록에 없거나 꺼진 것으로 표시된 스위치를 v1으로 간주하지 않고 적용된 업그레이드 플랜과 대조합니다.
+- `simulateTx`(사용된 가스, 권장 가스 한도, 주소별 잔액 변화), `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`(네트워크가 sign-bytes 버전을 거부하면 한 번 재시도. 0.3.0부터는 `allowV1Fallback`을 설정하지 않으면 v1에서 v2로만 재시도).
 - `assertPqLayerMatchesRegisteredKey`: 지갑이 클래식 서명을 추가하기 전에, dApp이 제공한 계층을 체인에 있는 키와 대조합니다. 0.2.0부터 네트워크의 sign-bytes 버전을 기준으로 확인합니다.
 - `verifySiwqWithChain` 및 `verifyMessageWithChain`: 체인에 등록된 키를 기준으로 한 검증.
 - `fetchCommittedExtensionTypeUrls`: 커밋된 트랜잭션이 어떤 확장을 담았는지 읽어 옵니다.
 - 0.1.1부터, TypeScript 전용: 아래에서 설명하는 `inspectTransaction`과 `fetchEvmWindow`.
 - 0.2.0에서 새로 추가됨, TypeScript와 Go: `fetchProtocolFeature`. TypeScript는 `PROTOCOL_FEATURES_PATH`와 `SIGN_BYTES_V2_FEATURE`도 내보냅니다.
+
+## 0.3.0부터 0.3.2까지의 새로운 기능 {#new-in-0-3}
+
+0.2.x에서 업그레이드할 때의 동작 변경 사항입니다.
+
+- **Sign In With QoreChain에 체인 id가 필요합니다(0.3.0).** 모든 검증기는 예상 체인 id를 요구하며, 값이 없거나 비어 있으면 `INVALID_ARGUMENT`로 실패합니다.
+- **최대 유효 기간은 모든 메시지에 적용됩니다(0.3.0).** `Expiration Time`이 더 늦은 경우에도 마찬가지입니다. 메시지의 유효 기간이 10분보다 길다면 더 큰 최대 유효 기간을 전달하세요.
+- **도메인은 선택적 포트가 붙은 순수 호스트여야 합니다**(0.3.0). 호스트가 도메인과 다른 URI는 `SIWQ_DOMAIN_MISMATCH`로 거부됩니다.
+- **더 엄격한 네트워크 헬퍼(0.3.0).** `inspectTransaction`은 두 서명이 모두 검증될 때만 등급 `pqc`를 보고하고, 계층은 있지만 서명을 확인할 수 없었거나 검증되지 않은 경우에는 `pqc-layer-present`를 보고합니다. `submitWithSignBytesFallback`은 `allowV1Fallback`을 설정하지 않으면 v1으로 다시 서명하지 않습니다. `simulateTx`와 `broadcastTx`는 불완전한 응답을 거부합니다.
+- **키(0.3.0부터 0.3.2까지).** `t1` 부분이 모두 0인 공개 키에 대해서는 검증이 false를 반환하며, 0.3.2부터는 구조가 올바르지 않은 공개 키가 거부됩니다. TypeScript에는 `hasWeakKeyStructure`, Go에는 `HasWeakKeyStructure`, Rust에는 `has_weak_key_structure`가 추가됩니다.
+- **패스프레이즈.** BIP-39 패스프레이즈는 클래식 키와 주소를 바꾸지만 표준 ML-DSA-87 키는 바꾸지 않습니다. 패스프레이즈를 전달하면 라이브러리가 경고합니다.
+- **라이브러리.** 0.3.1과 0.3.2는 포스트 퀀텀 라이브러리를 업데이트하며, 0.3.2에서는 `qorechain-pqc` 0.2.6입니다.
 
 ## 0.2.0의 새로운 기능 {#new-in-0-2-0}
 
@@ -72,7 +84,7 @@ QoreSign을 사용하면 QoreChain 자체 지갑이 아닌 지갑도 계정의 M
 - 서명자: 주소, 키 유형, 공개 키, 시퀀스.
 - 클래식 서명이 검증되는지 여부.
 - ML-DSA-87 계층의 상태: 존재 여부, 계층 수, 서명자가 현재 등록한 키에 대해 계층이 검증되는지 여부, 사용된 sign-bytes 형식.
-- 공개 익스플로러와 동일한 분류를 사용하는 보안 등급: `pqc`(ML-DSA-87 계층을 포함), `enrollment`(ML-DSA-87 키를 등록하거나 교체하며, 설계상 클래식 키로 서명됨), `shake`(계층이 없는 Native 레인 트랜잭션) 또는 `classical`(EVM 레인 트랜잭션).
+- 보안 등급: `pqc`(0.3.0부터는 클래식 서명과 ML-DSA-87 계층이 모두 검증됨), `pqc-layer-present`(0.3.0부터, 계층은 있지만 서명을 확인할 수 없었거나 검증되지 않음), `enrollment`(ML-DSA-87 키를 등록하거나 교체하며, 설계상 클래식 키로 서명됨), `shake`(계층이 없는 Native 레인 트랜잭션) 또는 `classical`(EVM 레인 트랜잭션).
 
 네트워크가 모르는 해시에는 `undefined`를 반환합니다. 노드에서 커밋된 정확한 바이트를 읽으려면 `rpc` 엔드포인트를 전달하세요. 전달하지 않으면 REST 게이트웨이가 다시 인코딩한 바이트를 사용합니다. 아무것도 전송하지 않으며 계정이나 키가 필요하지 않습니다.
 
@@ -127,11 +139,11 @@ console.log("EVM window:", win.found, win.live);
 |---|---|---|---|
 | TypeScript | [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | `npm install @qorechain/qoresign` | Node.js 20 이상, 브라우저 |
 | Rust | [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) (라이브러리 이름 `qoresign`) | `cargo add qorechain-qoresign` | 안정(stable) Rust |
-| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.2.0` | Go 1.25 |
-| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+, macOS 11+(arm64, x86_64) 및 Linux(x86_64, aarch64)용 wheel, 아직 Windows wheel 없음, 다른 플랫폼은 소스 배포판에서 빌드(Rust 1.95 필요) |
-| Swift | [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign)의 `QoreSign` (GitHub 릴리스의 바이너리 프레임워크) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, 제품 `QoreSign` | iOS 16, macOS 13 |
-| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.2.0")`(Maven Central에 게시됨, 2026년 11월 11일 확인) | Java 17, Kotlin 2.3 이상, macOS(arm64, x86-64), Linux(x86-64, arm64), Windows(x86-64)용 네이티브 라이브러리 |
-| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.2.0")`(Maven Central에 게시됨, 2026년 11월 11일 확인) | API 24, Kotlin 2.3 이상, `arm64-v8a`, `armeabi-v7a`, `x86_64`, R8 keep 규칙 포함 |
+| Go | [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | `go get github.com/qorechain/qoresign/go@v0.3.2` | Go 1.25 |
+| Python | [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) (import `qoresign`) | `pip install qorechain-qoresign` | Python 3.9+, macOS 11+(arm64, x86_64), Linux(x86_64, aarch64), Windows(x86_64)용 wheel, 다른 플랫폼은 소스 배포판에서 빌드(Rust 툴체인 필요) |
+| Swift | [`github.com/qorechain/qoresign`](https://github.com/qorechain/qoresign)의 `QoreSign` (GitHub 릴리스의 바이너리 프레임워크) | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, 제품 `QoreSign` | iOS 16, macOS 13 |
+| Kotlin / JVM | [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | `implementation("io.github.qorechain:qoresign:0.3.1")`(Maven Central에 게시됨, 2026년 12월 23일 확인) | Java 17, Kotlin 2.3 이상, macOS(arm64, x86-64), Linux(x86-64, arm64), Windows(x86-64)용 네이티브 라이브러리 |
+| Android | [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | `implementation("io.github.qorechain:qoresign-android:0.3.1")`(Maven Central에 게시됨, 2026년 12월 23일 확인) | API 24, Kotlin 2.3 이상, `arm64-v8a`, `armeabi-v7a`, `x86_64`, R8 keep 규칙 포함 |
 
 :::note Kotlin 컴파일러 버전
 Kotlin 및 Android 아티팩트를 사용하려면 프로젝트에 **Kotlin 2.3 이상** 컴파일러가 필요합니다. Kotlin 2.1을 쓰는 프로젝트는 컴파일에 실패합니다. 의존성을 추가하기 전에 빌드의 Kotlin 버전을 올리세요.
@@ -181,7 +193,7 @@ verifyHybridTx({
 | `verifyHybridTx`, `verifyPqLayer` | 로컬 검증 | 전체 |
 | `buildRegisterPqKeyMessage`, `signProofOfPossession`, `verifyProofOfPossession` | 소유 증명을 포함한 키 등록 | 전체 |
 | `signMessage`, `verifyMessage` | 임의 메시지 서명(ADR-36 및 ML-DSA-87) | 전체 |
-| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1(0.2.0부터 최대 유효 기간과 엄격한 타임스탬프) | 전체 |
+| `createSiwqMessage`, `parseSiwqMessage`, `signSiwq`, `verifySiwq` | Sign In With QoreChain v1(0.2.0부터 최대 유효 기간과 엄격한 타임스탬프, 0.3.0부터 예상 체인 id 필수) | 전체 |
 | `parseSiwqTimestamp` | 엄격한 문법의 타임스탬프를 Unix 밀리초로 변환(0.2.0) | TypeScript, Go(`ParseSiwqTimestamp`) |
 | `decideLane`, `assertHybridLane`, `evaluateLayerState` | 레인 규칙, 누락된 계층 감지 | 전체 |
 | `fetchPqKeyStatus`, `resolveSignBytesVersion`, `simulateTx`, `suggestGasLimit`, `broadcastTx`, `submitWithSignBytesFallback`, `assertPqLayerMatchesRegisteredKey`, `verifySiwqWithChain`, `verifyMessageWithChain`, `fetchCommittedExtensionTypeUrls` | 네트워크 헬퍼 | TypeScript, Go |
@@ -234,7 +246,7 @@ API 레퍼런스: 저장소를 클론한 뒤 `pnpm -C packages/ts docs`(TypeScri
 - `inspectTransaction`과 `fetchEvmWindow`는 TypeScript에만 있습니다. `inspectTransaction`은 서명자가 현재 등록한 키에 대해 계층을 검사하므로, 키 교체 후에는 이전 트랜잭션이 `verified: false`로 보고됩니다.
 - 표준 파생에는 니모닉이 필요합니다. 니모닉이 없는 지갑(하드웨어에 보관된 키)은 무작위 키(`pqKeyFromSeed`)를 생성하거나 HD 초안을 사용하고, 그 키를 등록합니다. 니모닉은 표준 형식(소문자, 공백 하나)이어야 하며, 다른 표기는 정규화되지 않고 거부됩니다.
 - HD 파생(`deriveHdPqKey`)은 초안이며 변경될 수 있습니다.
-- Python에는 아직 Windows wheel이 없습니다. Kotlin과 Android에는 Kotlin 2.3 이상 컴파일러가 필요합니다.
+- Kotlin과 Android에는 Kotlin 2.3 이상 컴파일러가 필요합니다.
 - ML-DSA-87 및 secp256k1 구현은 `qorechain-pqc`(`@noble/post-quantum`, `fips204`, Cloudflare CIRCL 기반)와 `@noble/curves`, `k256`, `decred/secp256k1`에서 가져옵니다.
 
 ## 보안 참고 사항 {#security}
@@ -250,19 +262,19 @@ API 레퍼런스: 저장소를 클론한 뒤 `pnpm -C packages/ts docs`(TypeScri
 
 ## 게시 위치 {#where-published}
 
-2026년 11월 11일에 각 레지스트리에서 확인한 버전입니다.
+2026년 12월 23일에 각 레지스트리에서 확인한 버전입니다.
 
 | 레지스트리 | 패키지 | 버전 | 링크 |
 |---|---|---|---|
-| npm | `@qorechain/qoresign` | 0.2.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
-| crates.io | `qorechain-qoresign` | 0.2.0 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
-| Go module proxy | `github.com/qorechain/qoresign/go` | v0.2.0 (태그 `go/v0.2.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
-| Maven Central | `io.github.qorechain:qoresign` | 0.2.0 (2026년 11월 11일 확인) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
-| Maven Central | `io.github.qorechain:qoresign-android` | 0.2.0 (2026년 11월 11일 확인) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
-| PyPI | `qorechain-qoresign` | 0.2.0 (macOS arm64 및 x86_64, Linux x86_64 및 aarch64 wheel, 소스 배포판) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
-| Swift Package Manager | `github.com/qorechain/qoresign`의 `QoreSign` | 0.2.0 (릴리스의 바이너리 `QoreSignFFI.xcframework.zip`) | [GitHub 릴리스](https://github.com/qorechain/qoresign/releases/tag/v0.2.0) |
+| npm | `@qorechain/qoresign` | 0.3.2 | [npmjs.com](https://www.npmjs.com/package/@qorechain/qoresign) |
+| crates.io | `qorechain-qoresign` | 0.3.2 | [crates.io](https://crates.io/crates/qorechain-qoresign) |
+| Go module proxy | `github.com/qorechain/qoresign/go` | v0.3.2 (태그 `go/v0.3.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoresign/go) |
+| Maven Central | `io.github.qorechain:qoresign` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) |
+| Maven Central | `io.github.qorechain:qoresign-android` | 0.3.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) |
+| PyPI | `qorechain-qoresign` | 0.3.2 (macOS arm64 및 x86_64, Linux x86_64 및 aarch64, Windows x86_64용 wheel, 소스 배포판) | [pypi.org](https://pypi.org/project/qorechain-qoresign/) |
+| Swift Package Manager | `github.com/qorechain/qoresign`의 `QoreSign` | 0.3.2 (릴리스의 바이너리 프레임워크) | [GitHub 릴리스](https://github.com/qorechain/qoresign/releases/tag/v0.3.2) |
 
-저장소: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (릴리스 v0.1.0, v0.1.1, v0.2.0).
+저장소: [github.com/qorechain/qoresign](https://github.com/qorechain/qoresign) (릴리스 v0.1.0부터 v0.3.2까지).
 
 ## 관련 페이지 {#related}
 

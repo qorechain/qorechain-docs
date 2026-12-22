@@ -93,14 +93,14 @@ EVM), che è distinto dalla base Native `uqor` di 10^6.
 
 ## Quali pacchetti sono pubblicati, e dove?
 
-Tutti (verificato l'11 dicembre 2026). Il core TypeScript (`@qorechain/sdk`, 0.15.0),
-il kit React (`@qorechain/react`, 0.15.0), lo scaffolder `create-qorechain-dapp`
-(0.15.0) e gli adapter EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.15.0) sono su
-npm; il client Python è su PyPI (`pip install qorechain-sdk` alla 0.15.0, import
+Tutti (verificato il 23 dicembre 2026). Il core TypeScript (`@qorechain/sdk`, 0.16.2),
+il kit React (`@qorechain/react`, 0.16.2), lo scaffolder `create-qorechain-dapp`
+(0.16.2) e gli adapter EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.16.2) sono su
+npm; il client Python è su PyPI (`pip install qorechain-sdk` alla 0.16.2, import
 `qorsdk`); il client Go è sul module proxy
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1`); il client Rust è su
-crates.io (`cargo add qorechain-sdk`, 0.15.0); e il client Java è su Maven
-Central (`io.github.qorechain:qorechain-sdk`, 0.15.1, JDK 17 o successivo). Vedi [Installazione](/sdk/install)
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`); il client Rust è su
+crates.io (`cargo add qorechain-sdk`, 0.16.2); e il client Java è su Maven
+Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 o successivo; la 0.16.2 arriva dopo il 1° gennaio 2027). Vedi [Installazione](/sdk/install)
 per i comandi completi per ogni linguaggio.
 
 ## Il mio mnemonic viene rifiutato
@@ -130,7 +130,7 @@ tx. Se una tx ibrida fallisce con codice `pqc` 21 (`hybrid_verify_failed`), la
 causa è la versione dei sign-bytes, il chain-id, una libreria PQC obsoleta o una
 chiave non registrata o diversa, mai la firma hedged.
 Entrambe le reti verificano la forma v2 dei sign-bytes, quindi usa l'SDK
-**0.8.1 o successivo** (la 0.15.0 è quella attuale, Go e Java alla 0.15.1) e passa `rest` (oppure
+**0.8.1 o successivo** (la 0.16.2 è quella attuale, Java 0.16.1) e passa `rest` (oppure
 `signBytesVersion`): i builder lanciano un errore su `qorechain-vladi` /
 `qorechain-diana` se manca uno dei due.
 Vedi
@@ -156,6 +156,10 @@ linguaggi — le transazioni ibride costruite con versioni più vecchie vengono
 rifiutate on-chain, in ogni lane (incluso eth-native).
 
 ## Con quali versioni della chain funziona l'SDK?
+
+L'SDK **0.16.2** è la release client per la chain **v3.3.0**, eseguita da entrambe le reti
+pubbliche (l'SDK Java è alla 0.16.1 fino a dopo il 1° gennaio 2027); vedi
+[Cosa cambiano le versioni dalla 0.16.0 alla 0.16.2](/sdk/install#whats-new-0160). Release precedenti:
 
 L'SDK **0.12.0** è la release client per la chain **v3.2.5** (mainnet dal 29 ottobre
 2026 all'altezza 3.906.833; la testnet dal 26 ottobre). La mainnet esegue la v3.3.0

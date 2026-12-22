@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain veröffentlicht sein Entwickler-Tooling als kleine Pakete in den öffentlichen Registries (npm, PyPI, crates.io, Go-Modul-Proxy, Maven Central und Swift Package Manager). Diese Seite ist der Index: wofür jedes Paket gedacht ist, sein exakter Registry-Name, die Sprache, die aktuelle Version, der Installationsbefehl und der Status sowie wo Sie nachlesen, wie man es verwendet. Sie richtet sich an Entwickler, die dApps, Wallets, Backends und Rollups auf QoreChain bauen und vor dem Lesen einer Anleitung das passende Paket auswählen möchten.
 
-Die Versionen in den Tabellen wurden am 11. Dezember 2026 aus den Registries gelesen. Das Mainnet `qorechain-vladi` läuft auf v3.3.0 (angewendet am 22. Dezember 2026 bei Höhe 4.881.500, Governance-Vorschlag 22; v3.2.10 am 9. Dezember bei Höhe 4.653.500, Vorschlag 21; v3.2.9 am 26. November, v3.2.8 am 18. November, v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober). Das Testnet `qorechain-diana` hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November und v3.2.10 am 24. November 2026 sowie v3.3.0 am 8. Dezember 2026 (Höhe 11.529.500, Testnet-Vorschlag 73) angewendet, beide Netzwerke laufen jetzt also auf v3.3.0. Kein Paket in diesen Tabellen hat Builder für die v3.2.7-Nachrichten, sofern seine Seite es nicht anders angibt. Jedes als veröffentlicht aufgeführte Paket steht unter der Apache-2.0-Lizenz.
+Die Versionen in den Tabellen wurden am 23. Dezember 2026 aus den Registries gelesen. Das Mainnet `qorechain-vladi` läuft auf v3.3.0 (angewendet am 22. Dezember 2026 bei Höhe 4.881.500, Governance-Vorschlag 22; v3.2.10 am 9. Dezember bei Höhe 4.653.500, Vorschlag 21; v3.2.9 am 26. November, v3.2.8 am 18. November, v3.2.7 am 12. November, v3.2.6 am 4. November, v3.2.5 am 29. Oktober). Das Testnet `qorechain-diana` hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November, v3.2.9 am 20. November und v3.2.10 am 24. November 2026 sowie v3.3.0 am 8. Dezember 2026 (Höhe 11.529.500, Testnet-Vorschlag 73) angewendet, beide Netzwerke laufen jetzt also auf v3.3.0. Kein Paket in diesen Tabellen hat Builder für die v3.2.7-Nachrichten, sofern seine Seite es nicht anders angibt. Jedes als veröffentlicht aufgeführte Paket steht unter der Apache-2.0-Lizenz.
 
 ## Innovationen {#innovations}
 
@@ -40,7 +40,7 @@ Wählen Sie danach, was Sie bauen.
 | QoreChain als Verwahrer oder Börse integrieren (Adressprüfungen, Verifikation von Auszahlungen, Gutschrift von Einzahlungen) | Custody Kit | [Custody Kit](/developer-tools/custody-kit) |
 | Die Kryptografie eines Nodes, eines Netzwerks oder von Solidity-Quellen als CycloneDX-CBOM inventarisieren | QoreScan | [QoreScan](/developer-tools/qorescan) |
 | Einen zugangsbeschränkten Token für reale Vermögenswerte im Testnet prototypisch bauen (ERC-3643, CMTAT, Vaults mit beschränkten Anteilen, Post-Quantum-Halterprüfung) | Asset Kit | [Asset Kit](/developer-tools/asset-kit) |
-| Solidity- oder CosmWasm-Projekte auf QoreChain mit Foundry, Hardhat oder viem bauen und testen | Chain Developer Kit (enthalten in SDK 0.15.0) | [Chain Developer Kit](/developer-tools/chain-dev-sdk) |
+| Solidity- oder CosmWasm-Projekte auf QoreChain mit Foundry, Hardhat oder viem bauen und testen | Chain Developer Kit (enthalten in SDK 0.16.2) | [Chain Developer Kit](/developer-tools/chain-dev-sdk) |
 
 Installieren Sie ein Paket und führen Sie seinen Quickstart zuerst gegen das öffentliche Testnet aus. Lesezugriffe brauchen kein Konto, keinen Schlüssel und keine Gebühr.
 
@@ -84,31 +84,31 @@ Anleitungen: [SDK-Überblick](/sdk/overview), [Installation](/sdk/install), [Rea
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.15.0 | `npm install @qorechain/sdk` | Veröffentlicht |
-| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.15.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Veröffentlicht. Provider, Hooks, `ConnectButton` und das PQC-Statusabzeichen (`PqcStatusBadge`, und `QuantumSafeBadge` bleibt seit 0.10.0 erhalten) |
-| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.15.0 | `npm install @qorechain/evm viem` | Veröffentlicht. Enthält die viem-Chain-Definitionen und die EVM-Fensterhelfer (siehe [Chain Developer Kit](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.15.0 | `npm install @qorechain/svm @solana/web3.js` | Veröffentlicht. Die SVM-Lane ist im Mainnet geschlossen (dort nur Lesezugriffe) und im Testnet offen |
-| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.15.0 | `npx create-qorechain-dapp my-dapp` | Veröffentlicht. Sieben Vorlagen |
-| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.15.0 | `pip install qorechain-sdk` | Veröffentlicht |
-| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.15.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Veröffentlicht |
-| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.15.1 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.15.1` | Veröffentlicht |
-| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.15.1 | `implementation("io.github.qorechain:qorechain-sdk:0.15.1")` | Veröffentlicht (Maven Central, v0.15.1; JDK 17+) |
+| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.16.2 | `npm install @qorechain/sdk` | Veröffentlicht |
+| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.16.2 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Veröffentlicht. Provider, Hooks, `ConnectButton` und das PQC-Statusabzeichen (`PqcStatusBadge`, und `QuantumSafeBadge` bleibt seit 0.10.0 erhalten) |
+| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.16.2 | `npm install @qorechain/evm viem` | Veröffentlicht. Enthält die viem-Chain-Definitionen und die EVM-Fensterhelfer (siehe [Chain Developer Kit](#group-chain-dev-sdk)) |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.16.2 | `npm install @qorechain/svm @solana/web3.js` | Veröffentlicht. Die SVM-Lane ist im Mainnet geschlossen (dort nur Lesezugriffe) und im Testnet offen |
+| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.16.2 | `npx create-qorechain-dapp my-dapp` | Veröffentlicht. Sieben Vorlagen |
+| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.16.2 | `pip install qorechain-sdk` | Veröffentlicht |
+| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.16.2 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Veröffentlicht |
+| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.16.2 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2` | Veröffentlicht |
+| [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.16.1 | `implementation("io.github.qorechain:qorechain-sdk:0.16.1")` | Veröffentlicht (Maven Central, v0.16.1; JDK 17+) |
 
-SDK 0.15.0 ist aktuell (19. November 2026; die npm-Pakete 9. Dezember 2026), die SDKs für Go und Java stehen bei 0.15.1 (24. November 2026). 0.15.0 ist in allen fünf Sprachen ein Fix- und Härtungs-Release; in Rust gibt `derive_pqc_canonical` jetzt ein `Result` zurück (eine inkompatible Änderung). 0.15.1 (Go und Java) behebt die Normalisierung der Mnemonic in Go und die Base58-Dekodierung in Java. SDK 0.14.0 (12. November 2026) brachte Client-Unterstützung für Chain v3.2.8: Besitznachweis für Schlüsselverknüpfungen, Ausgabenregeln für Schlüssel, die Werte bewegen, Aktualisierung der Governance-Parameter mit allen Feldern, Ausführungsergebnisse, neue Felder für den Umfang des EVM-Fensters, Gas-Limits; siehe [Was 0.14.0 ändert](/sdk/install#whats-new-0140). SDK 0.13.0 (11. November 2026) änderte den Konto-Helfer des Seed-Pfads, der nun einen `QRC1`-Wiederherstellungscode oder ein unabhängiges 32-Byte-PQC-Geheimnis braucht; Mnemonic-Konten, Signieren und Chain-Verhalten sind unverändert; siehe [Was 0.13.0 ändert](/sdk/install#whats-new-0130)). SDK 0.12.0 war vom 30. Oktober 2026 an aktuell. Gegenüber 0.10.0 verwenden die Presets standardmäßig die öffentlichen Endpunkte (Mainnet `api.qore.host`, `rpc.qore.host`, `evm.qore.host`; Testnet die `-testnet`-Hosts; zuvor war der Standard localhost), das lokale Preset hat die Chain-ID `qorechain-devnet`, das Gas ist auf Nodes ab v3.2.5 exakt (Simulation mal 1,02 plus 2.000; der alte Pfad bleibt für ältere Nodes), das ML-KEM-1024-Schlüsselregister wird unterstützt (registrieren, löschen und `/qorechain/pqc/v1/kem/\{address\}` abfragen), und das [Chain Developer Kit](#group-chain-dev-sdk) ist enthalten. Das hybride Signieren ist unverändert. Die Pakete für Python, Rust, Go und Java sind direkt von 0.10.0 auf 0.12.0 gegangen; die fünf npm-Pakete haben außerdem eine 0.11.0 (29. Oktober 2026) mit dem Kit-Inhalt, die 0.12.0 ablöst.
+SDK 0.16.2 ist aktuell (22. Dezember 2026); das Java SDK steht bei 0.16.1, und Java 0.16.2 folgt nach dem 1. Januar 2027. 0.16.0 bis 0.16.2 bringen Client-Unterstützung für Chain v3.2.9 bis v3.3.0 und ändern einiges am Verhalten; siehe [Was 0.16.0 bis 0.16.2 ändern](/sdk/install#whats-new-0160). 0.15.0 (19. November 2026) und 0.15.1 (Go und Java) waren Fix- und Härtungs-Releases. SDK 0.14.0 (12. November 2026) brachte Client-Unterstützung für Chain v3.2.8: Besitznachweis für Schlüsselverknüpfungen, Ausgabenregeln für Schlüssel, die Werte bewegen, Aktualisierung der Governance-Parameter mit allen Feldern, Ausführungsergebnisse, neue Felder für den Umfang des EVM-Fensters, Gas-Limits; siehe [Was 0.14.0 ändert](/sdk/install#whats-new-0140). SDK 0.13.0 (11. November 2026) änderte den Konto-Helfer des Seed-Pfads, der nun einen `QRC1`-Wiederherstellungscode oder ein unabhängiges 32-Byte-PQC-Geheimnis braucht; Mnemonic-Konten, Signieren und Chain-Verhalten sind unverändert; siehe [Was 0.13.0 ändert](/sdk/install#whats-new-0130). SDK 0.12.0 war vom 30. Oktober 2026 an aktuell. Gegenüber 0.10.0 verwenden die Presets standardmäßig die öffentlichen Endpunkte (Mainnet `api.qore.host`, `rpc.qore.host`, `evm.qore.host`; Testnet die `-testnet`-Hosts; zuvor war der Standard localhost), das lokale Preset hat die Chain-ID `qorechain-devnet`, das Gas ist auf Nodes ab v3.2.5 exakt (Simulation mal 1,02 plus 2.000; der alte Pfad bleibt für ältere Nodes), das ML-KEM-1024-Schlüsselregister wird unterstützt (registrieren, löschen und `/qorechain/pqc/v1/kem/\{address\}` abfragen), und das [Chain Developer Kit](#group-chain-dev-sdk) ist enthalten. Das hybride Signieren ist unverändert. Die Pakete für Python, Rust, Go und Java sind direkt von 0.10.0 auf 0.12.0 gegangen; die fünf npm-Pakete haben außerdem eine 0.11.0 (29. Oktober 2026) mit dem Kit-Inhalt, die 0.12.0 ablöst.
 
 ### QoreSign {#group-qoresign}
 
-Anleitungen: [QoreSign-Überblick](/qoresign/overview), [Quickstart](/qoresign/quickstart), [Testvektoren](/qoresign/vectors). Quellcode: [qorechain/qoresign](https://github.com/qorechain/qoresign). Version 0.2.0 wurde am 10. und 11. November 2026 veröffentlicht (0.1.1 am 27. Oktober 2026). Nutzer von Swift, Kotlin und Python aktualisieren das Paket und seine native Bibliothek gemeinsam; siehe [Neuerungen in 0.2.0](/qoresign/overview#new-in-0-2-0). QoreSign signiert lokal; es hält keine Schlüssel für Sie und führt kein Threshold-, MPC- oder Hardware-Wallet-Signieren durch.
+Anleitungen: [QoreSign-Überblick](/qoresign/overview), [Quickstart](/qoresign/quickstart), [Testvektoren](/qoresign/vectors). Quellcode: [qorechain/qoresign](https://github.com/qorechain/qoresign). Version 0.3.2 wurde am 22. Dezember 2026 veröffentlicht (0.3.0 am 15. Dezember, 0.3.1 am 17. Dezember). Seit 0.3.0 braucht jeder Verifizierer für Sign In With QoreChain die erwartete Chain-ID. Seit 0.3.2 werden öffentliche Schlüssel mit ungültiger Struktur abgelehnt. Maven Central steht bei 0.3.1. Nutzer von Swift, Kotlin und Python aktualisieren das Paket und seine native Bibliothek gemeinsam. QoreSign signiert lokal; es hält keine Schlüssel für Sie und führt kein Threshold-, MPC- oder Hardware-Wallet-Signieren durch.
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | TypeScript | 0.2.0 | `npm install @qorechain/qoresign` | Veröffentlicht. Enthält `inspectTransaction` und `fetchEvmWindow` (seit 0.1.1) und, neu in 0.2.0, `parseSiwqTimestamp` und `fetchProtocolFeature` |
-| [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) | Rust (Import als `qoresign`) | 0.2.0 | `cargo add qorechain-qoresign` | Veröffentlicht |
-| [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | Go | v0.2.0 | `go get github.com/qorechain/qoresign/go@v0.2.0` | Veröffentlicht |
-| [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) | Python 3.9+ (Import als `qoresign`) | 0.2.0 | `pip install qorechain-qoresign` | Veröffentlicht (Python seit 0.1.1). Wheels für macOS (arm64, x86_64) und Linux (x86_64, aarch64); noch kein Windows-Wheel. Nur Offline-Funktionen |
-| `QoreSign` (Swift-Paket) | Swift (iOS 16+, macOS 13+) | 0.2.0 | `.package(url: "https://github.com/qorechain/qoresign", from: "0.2.0")`, Produkt `QoreSign` | Als GitHub-Release veröffentlicht; das Binär-Framework wird daraus heruntergeladen |
-| [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.2.0 | `implementation("io.github.qorechain:qoresign:0.2.0")` | Veröffentlicht (Maven Central, v0.2.0; geprüft am 11. November 2026) |
-| [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.2.0 | `implementation("io.github.qorechain:qoresign-android:0.2.0")` | Veröffentlicht (Maven Central, v0.2.0; geprüft am 11. November 2026). Dieselbe API wie das JVM-Artefakt; sein Beispiel wurde nur mit dem JVM-Artefakt ausgeführt, nicht auf einem Android-Gerät |
+| [`@qorechain/qoresign`](https://www.npmjs.com/package/@qorechain/qoresign) | TypeScript | 0.3.2 | `npm install @qorechain/qoresign` | Veröffentlicht. Enthält `inspectTransaction` und `fetchEvmWindow` (seit 0.1.1) und, seit 0.2.0, `parseSiwqTimestamp` und `fetchProtocolFeature` |
+| [`qorechain-qoresign`](https://crates.io/crates/qorechain-qoresign) | Rust (Import als `qoresign`) | 0.3.2 | `cargo add qorechain-qoresign` | Veröffentlicht |
+| [`github.com/qorechain/qoresign/go`](https://pkg.go.dev/github.com/qorechain/qoresign/go) | Go | v0.3.2 | `go get github.com/qorechain/qoresign/go@v0.3.2` | Veröffentlicht |
+| [`qorechain-qoresign`](https://pypi.org/project/qorechain-qoresign/) | Python 3.9+ (Import als `qoresign`) | 0.3.2 | `pip install qorechain-qoresign` | Veröffentlicht (Python seit 0.1.1). Wheels für macOS (arm64, x86_64), Linux (x86_64, aarch64) und Windows (x86_64). Nur Offline-Funktionen |
+| `QoreSign` (Swift-Paket) | Swift (iOS 16+, macOS 13+) | 0.3.2 | `.package(url: "https://github.com/qorechain/qoresign", from: "0.3.2")`, Produkt `QoreSign` | Als GitHub-Release veröffentlicht; das Binär-Framework wird daraus heruntergeladen |
+| [`io.github.qorechain:qoresign`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.3.1 | `implementation("io.github.qorechain:qoresign:0.3.1")` | Veröffentlicht (Maven Central, v0.3.1) |
+| [`io.github.qorechain:qoresign-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoresign-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.3.1 | `implementation("io.github.qorechain:qoresign-android:0.3.1")` | Veröffentlicht (Maven Central, v0.3.1). Dieselbe API wie das JVM-Artefakt; sein Beispiel wurde nur mit dem JVM-Artefakt ausgeführt, nicht auf einem Android-Gerät |
 
 Die Kotlin- und Android-Artefakte benötigen in Ihrem Projekt den Kotlin-Compiler 2.3 oder neuer; ein Projekt mit Kotlin 2.1 lässt sich dagegen nicht kompilieren.
 
@@ -116,17 +116,17 @@ Das TypeScript-Paket hat einen Unterpfad `@qorechain/qoresign/network`, und das 
 
 ### QoreSeal {#group-qoreseal}
 
-Seite: [QoreSeal](/developer-tools/qoreseal). Quellcode: [qorechain/qoreseal](https://github.com/qorechain/qoreseal). QoreSeal 0.1.0 verschlüsselt Daten mit ML-KEM-1024 (FIPS 203) an QoreChain-Konten, private Gruppen und Sidechains. Die Verschlüsselung funktioniert offline; das Lesen des Schlüssels eines Empfängers von der Chain braucht das KEM-Schlüsselregister, das im Testnet live ist und dessen Leseroute im Mainnet seit v3.2.5 antwortet (angewendet am 29. Oktober 2026; dort war beim Prüfen am 4. November 2026 noch kein Schlüssel veröffentlicht). Die Konstruktion wartet vor 1.0 auf eine externe Prüfung.
+Seite: [QoreSeal](/developer-tools/qoreseal). Quellcode: [qorechain/qoreseal](https://github.com/qorechain/qoreseal). QoreSeal 0.2.2 verschlüsselt Daten mit ML-KEM-1024 (FIPS 203) an QoreChain-Konten, private Gruppen und Sidechains. Die Verschlüsselung funktioniert offline; das Lesen des Schlüssels eines Empfängers von der Chain braucht das KEM-Schlüsselregister, das im Testnet live ist und dessen Leseroute im Mainnet seit v3.2.5 antwortet (angewendet am 29. Oktober 2026; dort war beim Prüfen am 4. November 2026 noch kein Schlüssel veröffentlicht). Die Konstruktion wartet vor 1.0 auf eine externe Prüfung.
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/qoreseal`](https://www.npmjs.com/package/@qorechain/qoreseal) | TypeScript (Node.js 20+) | 0.1.0 | `npm install @qorechain/qoreseal` | Veröffentlicht. Enthält die `/network`-Helfer |
-| [`qorechain-qoreseal`](https://crates.io/crates/qorechain-qoreseal) | Rust (Import als `qoreseal`) | 0.1.0 | `cargo add qorechain-qoreseal` | Veröffentlicht |
-| [`github.com/qorechain/qoreseal/go`](https://pkg.go.dev/github.com/qorechain/qoreseal/go) | Go | v0.1.0 | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Veröffentlicht |
-| [`qorechain-qoreseal`](https://pypi.org/project/qorechain-qoreseal/) | Python 3.9+ (Import als `qoreseal`) | 0.1.0 | `pip install qorechain-qoreseal` | Veröffentlicht. Wheels für macOS (arm64, x86_64) und Linux (x86_64, aarch64); noch kein Windows-Wheel |
-| `QoreSeal` (Swift-Paket) | Swift (iOS 16+, macOS 13+) | 0.1.0 | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, Produkt `QoreSeal` | Als GitHub-Release veröffentlicht; das Binär-Framework wird daraus heruntergeladen |
-| [`io.github.qorechain:qoreseal`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.1.0 | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Auf Maven Central veröffentlicht |
-| [`io.github.qorechain:qoreseal-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.1.0 | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | Auf Maven Central veröffentlicht |
+| [`@qorechain/qoreseal`](https://www.npmjs.com/package/@qorechain/qoreseal) | TypeScript (Node.js 20+) | 0.2.2 | `npm install @qorechain/qoreseal` | Veröffentlicht. Enthält die `/network`-Helfer |
+| [`qorechain-qoreseal`](https://crates.io/crates/qorechain-qoreseal) | Rust (Import als `qoreseal`) | 0.2.2 | `cargo add qorechain-qoreseal` | Veröffentlicht |
+| [`github.com/qorechain/qoreseal/go`](https://pkg.go.dev/github.com/qorechain/qoreseal/go) | Go | v0.2.2 | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Veröffentlicht |
+| [`qorechain-qoreseal`](https://pypi.org/project/qorechain-qoreseal/) | Python 3.9+ (Import als `qoreseal`) | 0.2.2 | `pip install qorechain-qoreseal` | Veröffentlicht. Wheels für macOS (arm64, x86_64), Linux (x86_64, aarch64) und Windows (x86_64) |
+| `QoreSeal` (Swift-Paket) | Swift (iOS 16+, macOS 13+) | 0.2.2 | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, Produkt `QoreSeal` | Als GitHub-Release veröffentlicht; das Binär-Framework wird daraus heruntergeladen |
+| [`io.github.qorechain:qoreseal`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) | Kotlin / JVM (JVM 17+, Kotlin 2.3+) | 0.2.1 | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Auf Maven Central veröffentlicht |
+| [`io.github.qorechain:qoreseal-android`](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) | Kotlin (Android API 24+, Kotlin 2.3+) | 0.2.1 | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | Auf Maven Central veröffentlicht |
 
 ### PQ-Light-Client {#group-pq-light-client}
 
@@ -144,7 +144,7 @@ Seite: [Custody Kit](/developer-tools/custody-kit). Quellcode: [qorechain/qorech
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| GitHub-Release `v0.1.1` | TypeScript, Python, Go, Rust, Java | 0.1.1 | `git clone https://github.com/qorechain/qorechain-custody-kit`, dann den Ordner für Ihre Sprache bauen | Veröffentlicht, 12. November 2026 (0.1.0 am 27. Oktober 2026). Bewusst kein npm-, PyPI-, crates.io- oder Maven-Paket |
+| GitHub-Release `v0.1.2` | TypeScript, Python, Go, Rust, Java | 0.1.2 | `git clone https://github.com/qorechain/qorechain-custody-kit`, dann den Ordner für Ihre Sprache bauen | Veröffentlicht, 15. Dezember 2026 (0.1.0 am 27. Oktober 2026). Bewusst kein npm-, PyPI-, crates.io- oder Maven-Paket |
 | [`github.com/qorechain/qorechain-custody-kit/code/go`](https://pkg.go.dev/github.com/qorechain/qorechain-custody-kit/code/go) | Go (Paket `custodykit`) | v0.1.1 | `go get github.com/qorechain/qorechain-custody-kit/code/go@v0.1.1` | Veröffentlicht |
 
 ### QoreScan {#group-qorescan}
@@ -170,11 +170,11 @@ Seite: [Asset Kit](/developer-tools/asset-kit). Quellcode: [qorechain/qorechain-
 | [`@qorechain/asset-kit`](https://www.npmjs.com/package/@qorechain/asset-kit) | TypeScript (Client für den Vorschlag) | 0.1.0 | `npm install @qorechain/asset-kit` | Veröffentlicht |
 | [`qorechain-asset-kit`](https://pypi.org/project/qorechain-asset-kit/) | Python 3.10+ (Client für den Vorschlag; Import als `qorechain_asset_kit`) | 0.1.0 | `pip install qorechain-asset-kit` | Veröffentlicht |
 
-### Chain Developer Kit (SDK 0.15.0) {#group-chain-dev-sdk}
+### Chain Developer Kit (SDK 0.16.2) {#group-chain-dev-sdk}
 
 Seite: [Chain Developer Kit](/developer-tools/chain-dev-sdk). Quellcode: [qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk). Der Teil von QoreChain SDK für Solidity- und Smart-Contract-Teams: viem-Chain-Definitionen und Helfer für EVM-Autorisierungsfenster in `@qorechain/evm`, vier `create-qorechain-dapp`-Templates (Foundry, Hardhat 3, viem mit wagmi und ein QoreChain-Native-Token), EVM-Quickstarts und eine Seite dazu, wie sich die QoreChain-EVM von Ethereum unterscheidet.
 
-Es ist **live und in SDK 0.15.0 enthalten** (seit 0.12.0): Es gibt kein separates Paket. Installieren Sie die Pakete aus der [SDK-Tabelle](#group-sdk) (`@qorechain/evm` 0.15.0 für die Chain-Definitionen und Fensterhelfer, `create-qorechain-dapp` 0.15.0 für die Templates). Der Kit-Inhalt erschien zuerst als 0.11.0 auf npm (29. Oktober 2026); 0.12.0 löst sie ab.
+Es ist **live und in SDK 0.16.2 enthalten** (seit 0.12.0): Es gibt kein separates Paket. Installieren Sie die Pakete aus der [SDK-Tabelle](#group-sdk) (`@qorechain/evm` 0.16.2 für die Chain-Definitionen und Fensterhelfer, `create-qorechain-dapp` 0.16.2 für die Templates). Der Kit-Inhalt erschien zuerst als 0.11.0 auf npm (29. Oktober 2026); 0.12.0 löst sie ab.
 
 ### Rollup Development Kit (RDK) {#group-rdk}
 
@@ -196,12 +196,12 @@ Anleitung: [Post-Quantum-Signierung](/developer-guide/post-quantum-signing). Que
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/pqc`](https://www.npmjs.com/package/@qorechain/pqc) | TypeScript | 0.2.3 | `npm install @qorechain/pqc` | Veröffentlicht |
-| [`qorechain-pqc`](https://pypi.org/project/qorechain-pqc/) | Python (3.9+) | 0.2.3 | `pip install qorechain-pqc` | Veröffentlicht. Benötigt liboqs; der erste Import baut sie, falls sie fehlt (git, CMake und ein C-Compiler) |
-| [`qorechain-pqc`](https://crates.io/crates/qorechain-pqc) | Rust | 0.2.3 | `cargo add qorechain-pqc` | Veröffentlicht |
-| [`github.com/qorechain/qorechain-pqc/go`](https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go) | Go | v0.2.3 | `go get github.com/qorechain/qorechain-pqc/go` | Veröffentlicht |
-| [`io.github.qorechain:qorechain-pqc`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc) | Java | 0.2.3 | `implementation("io.github.qorechain:qorechain-pqc:0.2.3")` | Veröffentlicht |
-| C-Bibliothek | C | 0.2.3 | `c/` aus dem Repository bauen (benötigt liboqs und OpenSSL) | Nur Quellcode, keine Paket-Registry |
+| [`@qorechain/pqc`](https://www.npmjs.com/package/@qorechain/pqc) | TypeScript | 0.2.6 | `npm install @qorechain/pqc` | Veröffentlicht |
+| [`qorechain-pqc`](https://pypi.org/project/qorechain-pqc/) | Python (3.9+) | 0.2.6 | `pip install qorechain-pqc` | Veröffentlicht. Benötigt liboqs; der erste Import baut sie, falls sie fehlt (git, CMake und ein C-Compiler) |
+| [`qorechain-pqc`](https://crates.io/crates/qorechain-pqc) | Rust | 0.2.6 | `cargo add qorechain-pqc` | Veröffentlicht |
+| [`github.com/qorechain/qorechain-pqc/go`](https://pkg.go.dev/github.com/qorechain/qorechain-pqc/go) | Go | v0.2.6 | `go get github.com/qorechain/qorechain-pqc/go` | Veröffentlicht |
+| [`io.github.qorechain:qorechain-pqc`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-pqc) | Java | 0.2.5 | `implementation("io.github.qorechain:qorechain-pqc:0.2.5")` | Veröffentlicht |
+| C-Bibliothek | C | 0.2.6 | `c/` aus dem Repository bauen (benötigt liboqs und OpenSSL) | Nur Quellcode, keine Paket-Registry |
 
 ### Wallet-Adapter {#group-wallet-adapter}
 
@@ -209,7 +209,7 @@ Seite: [Wallet-Adapter](/developer-tools/wallet-adapter). Quellcode: [qorechain/
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES-Modul, reines JavaScript mit Typings) | 0.6.1 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Veröffentlicht. Kein getesteter Quickstart |
+| [`@qorechain/wallet-adapter`](https://www.npmjs.com/package/@qorechain/wallet-adapter) | TypeScript (ES-Modul, reines JavaScript mit Typings) | 0.6.4 | `npm install @qorechain/wallet-adapter @cosmjs/stargate @cosmjs/proto-signing` | Veröffentlicht. Kein getesteter Quickstart |
 
 ### Chain-Bridge {#group-chain-bridge}
 
@@ -217,7 +217,7 @@ Seite: [Chain-Bridge und Handles](/developer-tools/chain-bridge).
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/chain-bridge`](https://www.npmjs.com/package/@qorechain/chain-bridge) | TypeScript (Node.js-Server) | 0.2.3 | `npm install @qorechain/chain-bridge` | Veröffentlicht. Kein getesteter Quickstart. Die Registry listet kein Quell-Repository |
+| [`@qorechain/chain-bridge`](https://www.npmjs.com/package/@qorechain/chain-bridge) | TypeScript (Node.js-Server) | 0.2.5 | `npm install @qorechain/chain-bridge` | Veröffentlicht. Kein getesteter Quickstart. Die Registry listet kein Quell-Repository |
 
 ### Handles {#group-handles}
 
@@ -261,7 +261,7 @@ Anleitung: [QoreX, für Entwickler](/qorex/overview#developers). Quellcode: [qor
 
 | Paket | Wo | Version | Installation | Status |
 |---|---|---|---|---|
-| QORel (`qorel`) | GitHub-Release `qorel-v0.1.0`, Homebrew, Container `ghcr.io/qorechain/qorel` | 0.1.0 | `brew install qorechain/tap/qorel` | Als Vorabversion veröffentlicht. Nur IBC v1; nur Testnet. Siehe [QORel](/qorel/overview) |
+| QORel (`qorel`) | GitHub-Release `qorel-v0.1.2`, Homebrew, Container `ghcr.io/qorechain/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` | Als Vorabversion veröffentlicht. Nur IBC v1; nur Testnet. Siehe [QORel](/qorel/overview) |
 
 ### MCP-Server und CLI {#group-mcp}
 
@@ -269,9 +269,9 @@ Seiten: [QoreChain-MCP-Server](/developer-tools/mcp), [QoreChain-CLI](/developer
 
 | Paket | Sprache | Version | Installation | Status |
 |---|---|---|---|---|
-| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js-Server, Bin `qorechain-mcp`) | 0.1.1 | `npx -y @qorechain/mcp` | Veröffentlicht. stdio und Streamable HTTP. Ein gehosteter Endpunkt, `https://mcp.qorechain.io/mcp`, braucht einen API-Schlüssel, der in Ihrem Dashboard angefordert wird |
-| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.1 | `pip install qorechain-mcp` (oder `uvx qorechain-mcp`) | Veröffentlicht. Dieselben Tools wie das npm-Paket; nur stdio |
-| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.1 | `npm install -g @qorechain/qore-cli` | Veröffentlicht. `--json`-Ausgabe identisch mit der Ausgabe der MCP-Tools |
+| [`@qorechain/mcp`](https://www.npmjs.com/package/@qorechain/mcp) | TypeScript (Node.js-Server, Bin `qorechain-mcp`) | 0.1.2 | `npx -y @qorechain/mcp` | Veröffentlicht. stdio und Streamable HTTP. Ein gehosteter Endpunkt, `https://mcp.qorechain.io/mcp`, braucht einen API-Schlüssel, der in Ihrem Dashboard angefordert wird |
+| [`qorechain-mcp`](https://pypi.org/project/qorechain-mcp/) | Python (3.10+) | 0.1.2 | `pip install qorechain-mcp` (oder `uvx qorechain-mcp`) | Veröffentlicht. Dieselben Tools wie das npm-Paket; nur stdio |
+| [`@qorechain/qore-cli`](https://www.npmjs.com/package/@qorechain/qore-cli) | TypeScript (CLI `qore`) | 0.1.2 | `npm install -g @qorechain/qore-cli` | Veröffentlicht. `--json`-Ausgabe identisch mit der Ausgabe der MCP-Tools |
 
 ### Noch nicht verfügbar {#planned}
 
@@ -279,7 +279,6 @@ Jedes oben aufgeführte Paket ist veröffentlicht. Was noch nicht verfügbar ist
 
 | Punkt | Status |
 |---|---|
-| Windows-Wheels für QoreSeal und QoreSign (Python) | Nicht gebaut; nur Wheels für macOS und Linux. Andere Plattformen bauen aus der Quelldistribution, die Rust braucht |
 | Native Module des Asset Kit (`x/asset`, `x/identity`, `x/compliance`, `x/settlement`, `x/attest`) | Ein Vorschlag; sie existieren in keinem Netzwerk, und kein Upgrade, das sie hinzufügt, ist eingeplant |
 | QoreX-synpress-Erweiterungsmodus | Wirft heute einen Fehler (siehe die Tabelle der QoreX-Integrationen) |
 
@@ -301,14 +300,14 @@ Behalten Sie bei einem npm-Namen mit Scope das `@`, zum Beispiel `https://regist
 ## Grenzen und bekannte Probleme {#limits}
 
 - **Zwei Live-Netzwerke, zwei Chain-Versionen.** Das Mainnet läuft auf v3.3.0 (seit dem 22. Dezember 2026) und das Testnet auf v3.3.0 (seit dem 8. Dezember 2026). Eine Funktion, die nur im Testnet existiert (zum Beispiel die EVM-PQC-Precompiles), ist auf ihrer eigenen Seite gekennzeichnet.
-- **Noch nicht live:** die nativen Module des Asset Kit (ein Vorschlag, der nicht eingeplant ist), Windows-Wheels für die Python-Pakete von QoreSign und QoreSeal, SVM-Transaktionen im Mainnet (im Testnet ist die Lane offen) und die EVM-Precompiles im Mainnet (sie sind nur im Testnet aktiv; die Liste nach Lane finden Sie im [SDK-Überblick](/sdk/overview)).
+- **Noch nicht live:** die nativen Module des Asset Kit (ein Vorschlag, der nicht eingeplant ist), SVM-Transaktionen im Mainnet (im Testnet ist die Lane offen) und die EVM-Precompiles im Mainnet (sie sind nur im Testnet aktiv; die Liste nach Lane finden Sie im [SDK-Überblick](/sdk/overview)).
 - **QoreSeal-Register und der PQ-Light-Client.** Das Verschlüsseln an eine von der Chain gelesene Adresse braucht das KEM-Schlüsselregister, das im Testnet live ist, und dessen Leseroute im Mainnet seit v3.2.5 antwortet (am 4. November 2026 erneut geprüft: Im Mainnet war noch kein Schlüssel veröffentlicht). Der PQ-Light-Client verbindet sich mit keinem der beiden Netzwerke; für seine Checkpoints ist keine Chain-Unterstützung geplant.
 - **Kotlin 2.3 oder neuer.** Die Kotlin- und Android-Artefakte von QoreSign und QoreSeal benötigen den Kotlin-Compiler 2.3 oder neuer; mit Kotlin 2.1 lassen sie sich nicht kompilieren.
-- **Keine Windows-Wheels.** Die Python-Pakete von QoreSign und QoreSeal haben Wheels nur für macOS und Linux; andere Plattformen bauen aus der Quellcode-Distribution, die Rust benötigt.
+- **Python-Wheels.** Die Python-Pakete von QoreSign und QoreSeal haben Wheels für macOS, Linux und Windows (x86_64); andere Plattformen bauen aus der Quellcode-Distribution, die Rust benötigt.
 - **Nicht ausgeführte Beispiele:** Von den 45 Quickstart-Einträgen im Manifest liefen 43 und bestanden (27. bis 29. Oktober 2026). Die zwei Android-Beispiele (QoreSign und QoreSeal) teilen ihren Code mit den Beispielen der JVM-Artefakte und wurden nicht auf einem Gerät ausgeführt. Wallet-Adapter, Chain-Bridge, Handles, MCP-Server und CLI haben keinen Quickstart-Eintrag, daher stammen ihre Beispiele in diesem Handbuch aus den Typings und dem Quellcode des Pakets und wurden nicht Ende zu Ende ausgeführt.
 - **`@qorechain/rdk-cli` vor 0.6.2** gab beim Start über den npm-Bin-Link nichts aus, und sein `--version` gab 0.4.1 aus. **`@qorechain/rdk` vor 0.7.0** baute Withdrawal-Proofs, die on-chain nie verifiziert wurden. Verwenden Sie 0.10.0 (Java: 0.9.1 bis Anfang Januar).
 - **cosmjs-Versionskonflikt.** `@qorechain/wallet-adapter` und `@qorechain/chain-bridge` verwenden cosmjs 0.32; das SDK verwendet cosmjs 0.39. Wer den Adapter neben dem SDK in einem Projekt installiert, lässt npm `ERESOLVE` melden. Halten Sie sie in getrennten Projekten oder übergeben Sie `--legacy-peer-deps`.
 - **Verschachtelte SDK-Kopie in älteren RDK-Releases.** `@qorechain/rdk` 0.6.2 und früher hängen von `@qorechain/sdk` `^0.9.0` ab, sodass eine App mit SDK 0.10.0 eine zweite, verschachtelte SDK-0.9.x-Kopie erhielt. Ab 0.7.0 hängt das Kit von `@qorechain/sdk` `^0.10.0` ab und teilt sich eine Kopie. **`@qorechain/rdk` 0.8.0 bis 0.10.0 hängen weiterhin von `@qorechain/sdk` `^0.10.0` ab**, sodass eine App mit SDK 0.12.0 oder neuer, die eines davon installiert, ebenfalls ein verschachteltes SDK 0.10.x (und `@qorechain/evm` 0.8.x) erhält; ein Caret-Bereich auf einer 0.x-Version übernimmt keine neueren Minor-Versionen (Paket-Metadaten von 0.9.1 am 11. Dezember 2026 gelesen).
 - **Nur klassische RDK-Clients vor 0.8.0.** Die RDK-Clients für Python, Rust, Go und Java vor 0.8.0 signieren nur klassisch, was die Native-Lane in beiden Netzwerken ablehnt (und `qorollup` tat dies vor 0.7.1); aktualisieren Sie auf 0.8.0 oder neuer, die in allen fünf Sprachen hybrid signieren, sofern ein Post-Quanten-Schlüsselpaar übergeben wird.
 - **Pakete ohne öffentliches Quell-Repository.** `@qorechain/chain-bridge` und `@qorechain/handles` listen in ihren Registry-Metadaten kein Quell-Repository. Den veröffentlichten Paketinhalt können Sie auf npm lesen.
-- **Python-`qorechain-pqc`** hat in 0.2.3 keine Schlüsselerzeugung aus einem Seed und benötigt liboqs.
+- **Python-`qorechain-pqc`** hat in 0.2.6 keine Schlüsselerzeugung aus einem Seed und benötigt liboqs.

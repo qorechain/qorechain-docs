@@ -44,7 +44,7 @@ These features are in the v3.3.0 binary and run on the testnet today. On mainnet
 ## Wallets and tools
 
 - **QoreX 1.2.9** proves an older key automatically, once; shows linked keys a readable authorization; and adds an ML-KEM key window. See [ML-KEM keys](/developer-guide/kem-keys#qorex).
-- **SDKs:** SDK 0.16.1 in TypeScript, Python, Go, Rust and Java, `@qorechain/wallet-adapter` 0.6.3, `@qorechain/chain-bridge` 0.2.4, `@qorechain/pqc` 0.2.5, QoreSign 0.3.1 and QoreSeal 0.2.1.
+- **SDKs:** [SDK 0.16.2](/sdk/install#whats-new-0160) in TypeScript, Python, Go and Rust (Java 0.16.1 until after 1 January 2027), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 and QoreSeal 0.2.2.
 
 ## Upgrade day
 

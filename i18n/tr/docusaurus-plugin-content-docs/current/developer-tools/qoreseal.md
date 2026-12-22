@@ -7,11 +7,19 @@ sidebar_position: 30
 
 # QoreSeal (`qoreseal`)
 
-QoreSeal, verileri QoreChain hesaplarına ML-KEM-1024 (FIPS 203) ile şifreleyen açık kaynaklı bir kütüphanedir. Bir hesap ML-KEM-1024 genel anahtarını zincirde yayımlar; ardından herkes, o hesabın ve gönderenin eklediği diğer alıcıların okuyabileceği bir yük (payload) şifreleyebilir. Gizli yükler (notlar, faturalar, belgeler, teklifler) gerektiren dApp geliştiricileri, görüntüleme erişimine ihtiyaç duyan denetçiler ve özel grupların ve yan zincirlerin operatörleri için tasarlanmıştır. Standart ilkelleri bir araya getirir ve kendisi hiçbirini uygulamaz. Sürüm **0.1.0**, Apache-2.0, bakımını QoreChain Association yapar.
+QoreSeal, verileri QoreChain hesaplarına ML-KEM-1024 (FIPS 203) ile şifreleyen açık kaynaklı bir kütüphanedir. Bir hesap ML-KEM-1024 genel anahtarını zincirde yayımlar; ardından herkes, o hesabın ve gönderenin eklediği diğer alıcıların okuyabileceği bir yük (payload) şifreleyebilir. Gizli yükler (notlar, faturalar, belgeler, teklifler) gerektiren dApp geliştiricileri, görüntüleme erişimine ihtiyaç duyan denetçiler ve özel grupların ve yan zincirlerin operatörleri için tasarlanmıştır. Standart ilkelleri bir araya getirir ve kendisi hiçbirini uygulamaz. Sürüm **0.2.2** (Maven Central: 0.2.1), Apache-2.0, bakımını QoreChain Association yapar.
 
 4 Kasım 2026 itibarıyla durumu: şifrelemenin kendisi ağ ve hesap olmadan, her yerde çevrimdışı çalışır. Zincirden okunan bir adrese şifrelemek için KEM anahtar kayıt defteri gerekir; bu kayıt defteri **test ağında canlıdır** (`qorechain-diana`) ve **ana ağda canlıdır** (`qorechain-vladi`, 29 Ekim 2026'da v3.2.5'i ve 4 Kasım'da v3.2.6'yı uyguladı): okuma rotası her ikisinde de yanıt verir. Ana ağda henüz bir anahtar yayımlayan hesap yok; bu sayfa bulamadı. Paket TypeScript, Rust, Go, Python, Swift, Kotlin/JVM ve Android için yayımlanmıştır. Yapı, 1.0 öncesinde harici bir incelemeyi bekleyen bir taslaktır.
 
 QoreSeal yalnızca bir yükün içeriğini korur, başka bir şeyi değil. Adresler, işlem zamanlaması, transfer tutarları, zarf (envelope) boyutları ve alıcı sayısı zincirde herkese açık kalır. İşlemleri gizli yapmanın bir yolu değildir.
+
+## 0.2.0 ile 0.2.2 arasındaki değişiklikler {#whats-new-02}
+
+- **Zarf sürümü 2 (0.2.0).** Yeni zarflar sürüm 2 olarak yazılır; bu sürümün başlığı veri anahtarına bağlılık taahhüdü içerir, böylece bir zarfın her alıcısı aynı düz metni okur; her zarf 32 bayt daha büyüktür. Güncel paketler sürüm 1 ve 2'yi açar. 0.1.x paketleri sürüm 2'yi açamaz, bu yüzden önce alıcı tarafını yükseltin.
+- **Daha sıkı anahtarlar (0.2.0).** Mertebesi 1, 2, 4 veya 8 olan X25519 açık anahtarları reddedilir. Grup üyeliği değişiklikleri ve rotasyonlar atomiktir.
+- **0.2.1**, kuantum sonrası kütüphaneyi günceller ve QoreSign 0.3.x'e geçer; QoreSign'a `qoreseal::qoresign` üzerinden erişen Rust kodu onun API değişikliklerini alır.
+- **0.2.2 (TypeScript).** `buildRegisterKemKeyMessage` ve `buildRemoveKemKeyMessage`, SDK `TxClient`'ının kodladığı bir mesaj nesnesi döndürür. İşlem gövdesini kendisi oluşturan kod, bunu `encodeKemRegistryMessage` ile sarar.
+- **0.2.2 (anahtarlar).** Yapısı geçersiz ML-KEM-1024 kapsülleme anahtarları ve alıcı kartlarındaki ML-DSA-87 anahtarları reddedilir.
 
 ## Yenilikler {#innovations}
 
@@ -44,7 +52,7 @@ QoreSeal yalnızca bir yükün içeriğini korur, başka bir şeyi değil. Adres
 2. Her alıcı için, alıcının anahtarına bir ML-KEM-1024 kapsüllemesi yapılır; hibrit modda ayrıca alıcının X25519 anahtarıyla geçici bir X25519 anlaşması yapılır ve iki sır SHA3-256 ile birleştirilir. HKDF-SHA-256 ile (tuz, info `"qorechain-kem-v1|" + chainId + "|" + purpose`) bir anahtar şifreleme anahtarı türetilir ve veri anahtarını AES-256-GCM ile sarar.
 3. Yük, veri anahtarıyla bir kez şifrelenir; tüm başlık ve isteğe bağlı ilişkili veri doğrulanır.
 
-**Zarf düzeni:** sihirli değer `QSEL`, sürüm 1, mod, algoritma baytları, bayraklar, tuz, alıcı sayısı, her alıcı için bir girdi (ipucu, ML-KEM şifreli metni, hibrit modda X25519 geçici anahtarı, sarılmış veri anahtarı), nonce, şifreli metin. Boyut: hibrit modda `56 + 1,664 x recipients + plaintext` bayt ve `mlkem` modunda `56 + 1,632 x recipients + plaintext`. Spesifikasyondan: 1 alıcı ve 1 KB düz metin 2.744 bayttır (hibrit); 10 alıcı ve 1 KB 17.720 bayttır.
+**Zarf düzeni:** sihirli değer `QSEL`, sürüm (0.2.0'dan itibaren 2), mod, algoritma baytları, bayraklar, tuz, alıcı sayısı, anahtar taahhüdü (sürüm 2), her alıcı için bir girdi (ipucu, ML-KEM şifreli metni, hibrit modda X25519 geçici anahtarı, sarılmış veri anahtarı), nonce, şifreli metin. Sürüm 2 zarfının boyutu: hibrit modda `88 + 1,664 x recipients + plaintext` bayt ve `mlkem` modunda `88 + 1,632 x recipients + plaintext`. Sürüm 1 zarfları 32 bayt daha küçüktür.
 
 Zincir kimliği ve amaç zarfa yazılmaz: alıcı aynı değerleri vermelidir. Yanlış bir zincir kimliği, amaç veya ilişkili veri ya da baytlarda herhangi bir değişiklik `DECRYPTION_FAILED` sonucunu verir.
 
@@ -64,7 +72,7 @@ Zincir kimliği ve amaç zarfa yazılmaz: alıcı aynı değerleri vermelidir. Y
 
 **Özel gruplar.** Bir dönem anahtarı yükü (`QSEK`, dönem numarası, 32 baytlık anahtar), sıradan bir zarfta mevcut üyelere mühürlenir. Bir batch blob'u (`QSBT`, dönem, batch indeksi, rollup kimliği gibi bağlam, nonce, AES-256-GCM şifreli metni) `83 + context length + data length` bayttır. Taahhütler: `ciphertextCommitment = SHA3-256(blob)` ve `plaintextCommitment = SHA3-256("qorechain-qoreseal-batch-v1" || commitSalt || data)`; dışarıdakilerin düşük entropili içerikleri tahmin edememesi için tuzlanmıştır.
 
-Spesifikasyon, depodaki `spec/qoreseal-v1.md` dosyasıdır (durum: taslak, inceleme sürüyor); paylaşılan vektörler `vectors/qoreseal-v1.json` dosyasındadır.
+Spesifikasyon, depodaki `spec/qoreseal-v1.md` dosyasıdır (durum: taslak, inceleme sürüyor); paylaşılan vektörler `vectors/qoreseal-v1.json` ve sürüm 2 için `vectors/qoreseal-v2.json` dosyalarındadır.
 
 ## Nasıl kullanılır {#how-to-use}
 
@@ -74,13 +82,13 @@ Spesifikasyon, depodaki `spec/qoreseal-v1.md` dosyasıdır (durum: taslak, incel
 |---|---|---|
 | TypeScript | `npm install @qorechain/qoreseal` | Node.js 20 veya üstü; ES modülü ve CommonJS; `/network` ve `/testing` alt yolları |
 | Rust | `cargo add qorechain-qoreseal` (kütüphane adı `qoreseal`) | kararlı Rust |
-| Go | `go get github.com/qorechain/qoreseal/go@v0.1.0` | Go 1.25 |
-| Python | `pip install qorechain-qoreseal` (içe aktarma `qoreseal`) | Python 3.9 veya üstü; macOS 11+ (arm64, x86_64) ve Linux manylinux2014 (x86_64, aarch64) için wheel'ler; henüz Windows wheel'i yok |
-| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.1.0")`, ürün `QoreSeal` | iOS 16, macOS 13 |
-| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.1.0")` | Java 17; Kotlin 2.3 veya üstü derleyici (Kotlin 2.1 ile derleme başarısız olur) |
-| Android | `implementation("io.github.qorechain:qoreseal-android:0.1.0")` | API 24; R8 koruma kuralları dahil; Kotlin 2.3 veya üstü derleyici |
+| Go | `go get github.com/qorechain/qoreseal/go@v0.2.2` | Go 1.25 |
+| Python | `pip install qorechain-qoreseal` (içe aktarma `qoreseal`) | Python 3.9 veya üstü; macOS 11+ (arm64, x86_64), Linux manylinux2014 (x86_64, aarch64) ve Windows (x86_64) için wheel'ler |
+| Swift | `.package(url: "https://github.com/qorechain/qoreseal", from: "0.2.2")`, ürün `QoreSeal` | iOS 16, macOS 13 |
+| Kotlin / JVM | `implementation("io.github.qorechain:qoreseal:0.2.1")` | Java 17; Kotlin 2.3 veya üstü derleyici (Kotlin 2.1 ile derleme başarısız olur) |
+| Android | `implementation("io.github.qorechain:qoreseal-android:0.2.1")` | API 24; R8 koruma kuralları dahil; Kotlin 2.3 veya üstü derleyici |
 
-TypeScript paketi ağ yardımcılarını içerir (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Bağımlılıkları `@qorechain/pqc` 0.2.3, `@qorechain/qoresign` 0.1.0 ile noble ve scure kütüphaneleridir.
+TypeScript paketi ağ yardımcılarını içerir (`@qorechain/qoreseal/network`: `fetchKemKey`, `fetchMlkemPublicKey`, `resolveRecipient`, `sealToAddresses`). Bağımlılıkları `@qorechain/pqc` 0.2.6, `@qorechain/qoresign` 0.3.2 ile noble ve scure kütüphaneleridir.
 
 ### Çevrimdışı mühürleme ve açma (TypeScript) {#quickstart-typescript}
 
@@ -131,7 +139,7 @@ except qs.QoreSealError.Failure as e:
     print("other purpose:", e.code)
 ```
 
-Çıktı olarak `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` ve ardından `other purpose: DECRYPTION_FAILED` yazdırdı. Uzunluk 56 + 2 x 1.664 + 19 = 3.403 bayttır.
+Çıktı olarak `3403 qoreseal:UVNFTAEBAgE b'amount due: 120 QOR'` ve ardından `other purpose: DECRYPTION_FAILED` yazdırdı. Bu 0.1.0 (sürüm 1) zarfında uzunluk 56 + 2 x 1.664 + 19 = 3.403 bayttır; güncel sürümler 32 bayt daha fazla yazar.
 
 ### Hızlı başlangıç 2: çevrimdışı mühürleme ve açma (Go) {#quickstart-go}
 
@@ -221,7 +229,7 @@ Rollup batch'lerinin nasıl gönderildiği için [Veri erişilebilirliği](/roll
 Kontrol ettiğiniz, biraz test ağı QOR'u olan ve kayıtlı bir ML-DSA-87 anahtarı bulunan bir `qorechain-diana` hesabına ihtiyacınız var (QoreSign örneği `register-and-send` bir tane kaydeder). Bir test ağı anımsatıcı ifadesi kullanın; asla bir ana ağ ifadesi ve asla fon içeren herkese açık test ifadesi kullanmayın. Bu akış depo kılavuzundan aktarılmıştır ve bu sayfa için çalıştırılmadı.
 
 1. Anahtarları hesap anımsatıcı ifadesinden türetin: `deriveSealKeys({ mnemonic })` (indeks 0). Anımsatıcı ifade aynı zamanda yedekleridir.
-2. ML-KEM-1024 anahtarını yayımlayın: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, bunu bir işlem gövdesine koyun, QoreSign `signHybrid` ile imzalayın, `simulateTx` ile simüle edin ve `submitWithSignBytesFallback` ile gönderin. Bir reddetmede `describeKemRegistryError(res.codespace, res.code)` bunu açıklar.
+2. ML-KEM-1024 anahtarını yayımlayın: `buildRegisterKemKeyMessage({ sender: address, mlkemPublicKey: sealKeys.mlkemPublicKey })`, bunu bir işlem gövdesine koyun (0.2.2'den itibaren `encodeKemRegistryMessage` ile sarılmış olarak), QoreSign `signHybrid` ile imzalayın, `simulateTx` ile simüle edin ve `submitWithSignBytesFallback` ile gönderin. Bir reddetmede `describeKemRegistryError(res.codespace, res.code)` bunu açıklar.
 3. Kontrol edin: `GET https://api-testnet.qore.host/qorechain/pqc/v1/kem/<address>`. Anahtar yayımlamamış bir hesap için `{"found":false,"key":null}` yanıtını verir.
 4. Bir alıcı kartı imzalayın: `signRecipientCard({ chainId: "qorechain-diana", address, keys: sealKeys, classicalKey, pqKey })` ve göndericilerin alabileceği bir yerde yayımlayın.
 5. Gönderici tarafı: `sealToAddresses({ rest: "https://api-testnet.qore.host", chainId: "qorechain-diana", purpose: "note", recipients: [{ address, card }], plaintext })`. Kart yoksa `mode: "mlkem"` verin.
@@ -277,21 +285,21 @@ Python hataları sabit bir `code` ile `QoreSealError.Failure` fırlatır; Go hat
 
 ## Nerede yayımlanır {#where-published}
 
-Her kayıt defterine karşı 4 Kasım 2026'da denetlendi. Yedi kaydın tamamı 0.1.0 sunuyor.
+Her kayıt defterine karşı 23 Aralık 2026'da denetlendi.
 
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 |---|---|---|---|
-| npm | `@qorechain/qoreseal` | 0.1.0 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
-| crates.io | `qorechain-qoreseal` | 0.1.0 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
-| Go modül proxy'si | `github.com/qorechain/qoreseal/go` | v0.1.0 (etiket `go/v0.1.0`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
-| PyPI | `qorechain-qoreseal` | 0.1.0 (macOS arm64 ve x86_64, Linux x86_64 ve aarch64 için wheel'ler, artı kaynak) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
-| Swift Package Manager | `github.com/qorechain/qoreseal` içinden `QoreSeal` | 0.1.0 (GitHub sürümünde ikili `QoreSealFFI.xcframework.zip`) | [release v0.1.0](https://github.com/qorechain/qoreseal/releases/tag/v0.1.0) |
-| Maven Central | `io.github.qorechain:qoreseal` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
-| Maven Central | `io.github.qorechain:qoreseal-android` | 0.1.0 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
+| npm | `@qorechain/qoreseal` | 0.2.2 | [npmjs.com/package/@qorechain/qoreseal](https://www.npmjs.com/package/@qorechain/qoreseal) |
+| crates.io | `qorechain-qoreseal` | 0.2.2 | [crates.io/crates/qorechain-qoreseal](https://crates.io/crates/qorechain-qoreseal) |
+| Go modül proxy'si | `github.com/qorechain/qoreseal/go` | v0.2.2 (etiket `go/v0.2.2`) | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qoreseal/go) |
+| PyPI | `qorechain-qoreseal` | 0.2.2 (macOS arm64 ve x86_64, Linux x86_64 ve aarch64, Windows x86_64 için wheel'ler, artı kaynak) | [pypi.org/project/qorechain-qoreseal](https://pypi.org/project/qorechain-qoreseal/) |
+| Swift Package Manager | `github.com/qorechain/qoreseal` içinden `QoreSeal` | 0.2.2 (GitHub sürümünde ikili framework) | [release v0.2.2](https://github.com/qorechain/qoreseal/releases/tag/v0.2.2) |
+| Maven Central | `io.github.qorechain:qoreseal` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal) |
+| Maven Central | `io.github.qorechain:qoreseal-android` | 0.2.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qoreseal-android) |
 
 Her iki Maven yapıtını kullanan projeler Kotlin 2.3 veya üstü derleyici gerektirir. Kotlin/JVM yapıtı macOS (arm64, x86_64), Linux (x86_64, arm64) ve Windows (x86_64) için yerel kütüphaneleri paketler; Android yapıtı arm64-v8a, armeabi-v7a ve x86_64'ü kapsar.
 
-Kaynak: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (sürüm v0.1.0). Lisans Apache-2.0.
+Kaynak: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (v0.1.0 ile v0.2.2 arası sürümler). Lisans Apache-2.0.
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
@@ -307,7 +315,7 @@ Kaynak: [github.com/qorechain/qoreseal](https://github.com/qorechain/qoreseal) (
 - **Zincir kimliği ve amaç zarfta değildir;** alıcı bunları bilmelidir.
 - **Ana ağ kayıt defteri:** okuma rotası v3.2.5'ten beri canlıdır; bu 4 Kasım 2026'da kontrol edildiğinde ana ağda henüz bir anahtar yayımlanmamıştı ve EVM JSON-RPC `qor_` ad alanı `evm.qore.host` üzerinde sunulmaz (REST rotasını kullanın).
 - **1.0 öncesi, yapı harici incelemeyi bekliyor.** Küçük sürümler API'yi değiştirebilir. Güvenmeden önce spesifikasyonu okuyun.
-- **Henüz Windows için Python wheel'i yok** (yalnızca macOS ve Linux; diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir).
+- **Python wheel'leri** macOS, Linux ve Windows'u (x86_64) kapsar; diğer platformlar, Rust gerektiren kaynak dağıtımından derlenir.
 
 ## Güvenlik notları {#security}
 

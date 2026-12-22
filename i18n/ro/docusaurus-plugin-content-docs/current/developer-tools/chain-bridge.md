@@ -9,7 +9,7 @@ sidebar_position: 3
 
 Această pagină acoperă două pachete mici, pentru partea de server.
 
-**`@qorechain/chain-bridge`** (0.2.3) este o bibliotecă Node.js pentru backend-uri care acționează pe QoreChain fără o persoană la tastatură: trimite QOR, înregistrează cheia ML-DSA-87 a unui cont, înregistrează light node-uri, implementează contracte și, pentru deținătorul cheii de autoritate de licențiere a lanțului, acordă și revocă licențe. Se ocupă de cele două lucruri pe care un backend simplu nu le poate face singur: semnătura hibridă ML-DSA-87 de care au nevoie tranzacțiile pe lane-ul nativ și codificarea protobuf exactă a mesajelor personalizate ale QoreChain. Este destinat lucrătorilor de tip hot wallet, backend-urilor de plăți și de dashboard și serviciilor similare.
+**`@qorechain/chain-bridge`** (0.2.5) este o bibliotecă Node.js pentru backend-uri care acționează pe QoreChain fără o persoană la tastatură: trimite QOR, înregistrează cheia ML-DSA-87 a unui cont, înregistrează light node-uri, implementează contracte și, pentru deținătorul cheii de autoritate de licențiere a lanțului, acordă și revocă licențe. Se ocupă de cele două lucruri pe care un backend simplu nu le poate face singur: semnătura hibridă ML-DSA-87 de care au nevoie tranzacțiile pe lane-ul nativ și codificarea protobuf exactă a mesajelor personalizate ale QoreChain. Este destinat lucrătorilor de tip hot wallet, backend-urilor de plăți și de dashboard și serviciilor similare.
 
 **`@qorechain/handles`** (0.1.0) rezolvă un `@handle` QoreX într-o adresă și verifică criptografic răspunsul înainte de a-l returna. Este destinat portofelelor și serviciilor care permit unei persoane să scrie `@alice` în loc de o adresă `qor1...`.
 
@@ -41,7 +41,7 @@ Niciunul dintre pachete nu listează un repository sursă în metadatele din reg
 npm install @qorechain/chain-bridge
 ```
 
-Aduce `@qorechain/wallet-adapter` (^0.4.0), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 și ethers 6. Nu există un quickstart testat pentru el; fragmentul de mai jos urmează tipurile pachetului și [ghidul de integrare Exchange](/developer-guide/exchange-integration#chain-bridge). Pe 27 octombrie 2026, constructorul, `featureIdsFor` și lista de metode au fost verificate pe pachetul publicat 0.2.3; nu a fost trimisă nicio tranzacție.
+Aduce `@qorechain/wallet-adapter` (^0.6.4), `@qorechain/pqc` (^0.2.1), cosmjs 0.32 și ethers 6. Nu există un quickstart testat pentru el; fragmentul de mai jos urmează tipurile pachetului și [ghidul de integrare Exchange](/developer-guide/exchange-integration#chain-bridge). Pe 27 octombrie 2026, constructorul, `featureIdsFor` și lista de metode au fost verificate pe pachetul publicat 0.2.3; nu a fost trimisă nicio tranzacție.
 
 ```js
 import { ChainBridge } from "@qorechain/chain-bridge";
@@ -73,7 +73,7 @@ Metodele principale:
 | `createVestingAccount`, `createPeriodicVestingAccount` | crearea de conturi cu vesting | semnatar |
 | `featureIdsFor`, `normalizeChain` | ajutoare locale | niciuna |
 
-Fiecare apel returnează `{ txHash, code, height, gasUsed }`, iar un apel hibrid raportează și `signBytesVersion`. Prețul implicit al gazului este 0,1 uqor per gaz, adică pragul minim al rețelei (un `sendTokens` de 300.000 de gaz costă 30.000 uqor la acest preț, iar limita implicită de 6.000.000 de gaz pentru o înregistrare de cheie costă 600.000 uqor, pe care o plătiți o singură dată per cont). Lane-ul EVM folosește 18 zecimale: `value` din `deployEvm` este în wei. Setați `keyType: "eth_secp256k1"` în configurație pentru a semna cu cheia unificată eth-native (o identitate ca `qor1`, `0x` și SVM) în loc de cheia implicită coin-type-118; această opțiune este în sursă și în README-ul wallet adapter, dar nu în tipuri.
+Fiecare apel returnează `{ txHash, code, height, gasUsed }`, iar un apel hibrid raportează și `signBytesVersion`. Prețul implicit al gazului este 0,1 uqor per gaz, adică pragul minim al rețelei (un `sendTokens` de 300.000 de gaz costă 30.000 uqor la acest preț). De la 0.2.5, `registerPqc` simulează înregistrarea semnată și trimite de 1,4 ori gazul simulat (aproximativ 400.000, un comision de aproximativ 0,04 QOR, plătit o singură dată per cont) sau 400.000 dacă nodul nu poate simula; un refuz la simulare aruncă o eroare și nu se trimite nimic. Transmiteți `gasLimit` pentru a-l alege dumneavoastră. Lane-ul EVM folosește 18 zecimale: `value` din `deployEvm` este în wei. Setați `keyType: "eth_secp256k1"` în configurație pentru a semna cu cheia unificată eth-native (o identitate ca `qor1`, `0x` și SVM) în loc de cheia implicită coin-type-118; această opțiune este în sursă și în README-ul wallet adapter, dar nu în tipuri.
 
 ### Handles {#handles}
 
@@ -116,7 +116,7 @@ await client.pin(record, pins, Date.now());
 
 | Registru | Pachet | Versiune | Link |
 |---|---|---|---|
-| npm | `@qorechain/chain-bridge` | 0.2.3 (publicat pe 20 octombrie 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
+| npm | `@qorechain/chain-bridge` | 0.2.5 (publicat pe 22 decembrie 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/chain-bridge) |
 | npm | `@qorechain/handles` | 0.1.0 (publicat în august 2026) | [npmjs.com](https://www.npmjs.com/package/@qorechain/handles) |
 
 Ambele sunt Apache-2.0 și publicate doar pe npm (nu pe PyPI, crates.io, Maven Central sau proxy-ul Go). Niciunul nu listează un repository sursă în metadatele din registru, deci nu există o pagină sursă publică de legat; codul se află în arhiva publicată. Pentru a citi versiunile live, vedeți [Cum obții versiunile live](/developer-tools/overview#live-versions).
