@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: Sözleşme Denetleyicisi
-sidebar_label: Sözleşme Denetleyicisi
+title: "Contract Studio: Denetim"
+sidebar_label: "Contract Studio: Denetim"
 sidebar_position: 7
 ---
 
-# Sözleşme Denetleyicisi
+# Contract Studio: Denetim
 
-**Sözleşme Denetleyicisi** (kenar çubuğunda **Build** altında, öğe adı **AI Audit**), yapıştırılan sözleşme kaynağının güvenlik incelemesini QoreChain'in yapay zeka asistanı **QCAIA** ile çalıştırır ve bir puan, bir risk seviyesi ve önerilen düzeltmelerle birlikte bulgular döndürür. Bir sözleşmeyi test edip dağıtmadan önce hızlı bir ikinci bakış isteyen geliştiriciler içindir. Resmi bir denetim değildir ve insan incelemesinin yerini tutmaz.
+**Audit**, [Contract Studio](/dashboard/smart-contract-creator) akışının ikinci adımıdır (Describe, Audit, Deploy). Sözleşme kaynağının güvenlik incelemesini QoreChain'in yapay zeka asistanı **QCAIA** ile çalıştırır ve bir puan, bir risk seviyesi ve önerilen düzeltmelerle birlikte bulgular döndürür. Az önce ürettiğiniz sözleşmeyi denetleyebilir veya kendi kodunuzu yapıştırabilirsiniz. Bir sözleşmeyi test edip dağıtmadan önce hızlı bir ikinci bakış isteyen geliştiriciler içindir. Resmi bir denetim değildir ve insan incelemesinin yerini tutmaz.
 
 ## Yenilikler {#innovations}
 
@@ -21,10 +21,10 @@ sidebar_position: 7
 
 ### Bir denetim çalıştırma
 
-1. Oturum açın (gereklidir) ve **AI Audit** öğesini açın.
-2. **Blockchain** (varsayılan "Auto-detect from code"), **Name (Optional)** ve **Contract Source Code** alanlarını doldurun.
+1. Oturum açın (gereklidir), **Contract Studio** öğesini açın ve **Audit** adımını seçin.
+2. Az önce ürettiğiniz sözleşme önceden doldurulmuş olur. Aksi halde **Blockchain** (varsayılan "Auto-detect from code"), **Name (Optional)** ve **Contract Source Code** alanlarını doldurun.
 3. **Run Security Audit** öğesini seçin, ardından "Confirm Security Audit" iletişim kutusunu onaylayın.
-4. **Security Report** aynı sayfada satır içinde görünür. **Export PDF** onu kaydeder.
+4. **Security Report** aynı sayfada satır içinde görünür. **Export PDF** onu kaydeder. **Continue to deploy** sizi **Deploy** adımına götürür.
 
 **Asgari örnek:** bir ERC-20 yapıştırın, otomatik algılamayı bırakın, **Run Security Audit**, Confirm, **Export PDF**.
 
@@ -53,7 +53,7 @@ Bir denetimi, dağıtımdan önceki son adım olarak çalıştırın ve herhangi
 
 ## Nasıl erişilir {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit) veya ana sayfadaki **New Audit**.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit) veya ana sayfadaki **New Audit**. Eski `/audit` adresi buraya yönlendirir.
 - **Hesap:** bir denetim çalıştırmak için oturum açmak gereklidir. `/audits` listesi ve `/audits/<id>` adresindeki herkese açık raporlar hesap olmadan açılır.
 - **Ağlar:** her ikisinde de çalışır. Günlük ücretsiz kuralı aynıdır; ücretli ek denetimler yalnızca testnet'te vardır.
 - **Maliyet:** her UTC gününün ilk denetimi ücretsizdir; testnet'teki ek denetimler test QOR'a mal olur; mainnet'teki ek denetimler ertesi günü bekler.
@@ -62,7 +62,7 @@ Bir denetimi, dağıtımdan önceki son adım olarak çalıştırın ve herhangi
 
 | Yüzey | Adres | Hesap |
 | --- | --- | --- |
-| Denetim çalıştırma | `dashboard.qorechain.io/audit` | Oturum açmak gerekli |
+| Denetim çalıştırma | `dashboard.qorechain.io/smart-contract-creator?step=audit` | Oturum açmak gerekli |
 | All Security Audits | `dashboard.qorechain.io/audits` | Yok |
 | Bir rapor | `dashboard.qorechain.io/audits/<id>` | Herkese açıksa yok; aksi halde sahibi |
 
@@ -73,5 +73,5 @@ Bir denetimi, dağıtımdan önceki son adım olarak çalıştırın ve herhangi
 
 ## İlgili
 
-- [Akıllı Sözleşme Oluşturucu](/dashboard/smart-contract-creator) - QCAIA ile sözleşme üretin.
+- [Contract Studio](/dashboard/smart-contract-creator) - QCAIA ile sözleşme üretin ve dağıtın.
 - [Kuantum Sonrası Güvenlik](/architecture/post-quantum-security) - QoreChain'in hesapları ve imzaları nasıl güvence altına aldığı.

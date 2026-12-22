@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: コントラクト監査ツール
-sidebar_label: コントラクト監査ツール
+title: "Contract Studio: 監査"
+sidebar_label: "Contract Studio: 監査"
 sidebar_position: 7
 ---
 
-# コントラクト監査ツール
+# Contract Studio: 監査
 
-**コントラクト監査ツール**（サイドバーの **Build**、項目 **AI Audit**）は、貼り付けられたコントラクトのソースコードに対して、QoreChain の AI アシスタントである **QCAIA** によるセキュリティレビューを実行し、スコア、リスクレベル、推奨される修正案付きの発見事項を返します。テストやデプロイの前にコントラクトを素早く再確認したい開発者向けです。正式な監査ではなく、人によるレビューの代わりにもなりません。
+**Audit** は [Contract Studio](/dashboard/smart-contract-creator) の2番目のステップです（Describe、Audit、Deploy）。QoreChain の AI アシスタントである **QCAIA** によってコントラクトのソースコードのセキュリティレビューを実行し、スコア、リスクレベル、推奨される修正案付きの発見事項を返します。生成したばかりのコントラクトを監査することも、ご自身のコードを貼り付けることもできます。テストやデプロイの前にコントラクトを素早く再確認したい開発者向けです。正式な監査ではなく、人によるレビューの代わりにもなりません。
 
 ## イノベーション {#innovations}
 
@@ -21,10 +21,10 @@ sidebar_position: 7
 
 ### 監査を実行する
 
-1. サインインして（必須）**AI Audit** を開きます。
-2. **Blockchain**（デフォルトは「Auto-detect from code」）、**Name (Optional)**、**Contract Source Code** を入力します。
+1. サインインして（必須）**Contract Studio** を開き、**Audit** ステップを選択します。
+2. 生成したばかりのコントラクトは入力済みです。それ以外の場合は、**Blockchain**（デフォルトは「Auto-detect from code」）、**Name (Optional)**、**Contract Source Code** を入力します。
 3. **Run Security Audit** を選択し、「Confirm Security Audit」ダイアログで確認します。
-4. **Security Report** が同じページ内にインラインで表示されます。**Export PDF** で保存できます。
+4. **Security Report** が同じページ内にインラインで表示されます。**Export PDF** で保存できます。**Continue to deploy** で **Deploy** ステップに進みます。
 
 **最小限の例:** ERC-20 を貼り付け、自動検出のまま **Run Security Audit**、Confirm、**Export PDF** の順に操作します。
 
@@ -53,7 +53,7 @@ sidebar_position: 7
 
 ## アクセス方法 {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit)、またはホームページの **New Audit**。
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit)、またはホームページの **New Audit**。以前のアドレス `/audit` はここにリダイレクトされます。
 - **アカウント:** 監査の実行にはサインインが必要です。`/audits` の一覧と `/audits/<id>` の公開レポートは、アカウントなしで開けます。
 - **ネットワーク:** 両方のネットワークで動作します。1 日 1 回無料のルールは同じで、有料の追加監査はテストネットにのみあります。
 - **費用:** 各 UTC 日の最初の監査は無料です。テストネットの追加分はテスト QOR がかかり、メインネットの追加分は翌日まで待ちます。
@@ -62,7 +62,7 @@ sidebar_position: 7
 
 | 画面 | アドレス | アカウント |
 | --- | --- | --- |
-| 監査を実行 | `dashboard.qorechain.io/audit` | サインインが必要 |
+| 監査を実行 | `dashboard.qorechain.io/smart-contract-creator?step=audit` | サインインが必要 |
 | All Security Audits | `dashboard.qorechain.io/audits` | 不要 |
 | レポート | `dashboard.qorechain.io/audits/<id>` | 公開なら不要、それ以外は所有者 |
 
@@ -73,5 +73,5 @@ sidebar_position: 7
 
 ## 関連項目
 
-- [スマートコントラクトクリエーター](/dashboard/smart-contract-creator) - QCAIA でコントラクトを生成します。
+- [Contract Studio](/dashboard/smart-contract-creator) - QCAIA でコントラクトを生成してデプロイします。
 - [ポスト量子セキュリティ](/architecture/post-quantum-security) - QoreChain がアカウントと署名をどのように保護しているか。

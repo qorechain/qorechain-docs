@@ -234,5 +234,5 @@ El aprendizaje federado se encuentra actualmente en la fase de especificación d
 ## Relacionado
 
 * [Motor de consenso PRISM](/architecture/prism-consensus-engine) — la capa de IA diseñada para la optimización del consenso (hoy solo observación).
-* [Creador de contratos inteligentes](/dashboard/smart-contract-creator) — generación de contratos asistida por IA en el Dashboard.
-* [Auditor de contratos](/dashboard/contract-auditor) — revisión de seguridad de contratos asistida por IA.
+* [Contract Studio](/dashboard/smart-contract-creator): generación, auditoría y despliegue de contratos asistidos por IA en el Dashboard.
+* [Contract Studio: Auditoría](/dashboard/contract-auditor): revisión de seguridad de contratos asistida por IA.

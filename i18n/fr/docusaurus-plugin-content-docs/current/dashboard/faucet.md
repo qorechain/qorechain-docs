@@ -56,7 +56,7 @@ Trois jetons de test supplémentaires existent sur le testnet pour le fest des b
 
 - Envoyer et recevoir sur la page [Wallet](/dashboard/wallet).
 - Essayer un [swap](/dashboard/trade) avec les jetons de test QoreSwap.
-- Déployer et tester des contrats depuis le [Smart Contract Creator](/dashboard/smart-contract-creator) avant de passer au mainnet.
+- Déployer et tester des contrats depuis le [Contract Studio](/dashboard/smart-contract-creator) avant de passer au mainnet.
 - Tester une configuration de nœud ou de validateur sur le testnet avec les outils de [Nodes & Validators](/dashboard/tools-hub).
 
 ## Comment y accéder {#how-to-access}

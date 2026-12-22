@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: Contract Auditor
-sidebar_label: Contract Auditor
+title: "Contract Studio: Audit"
+sidebar_label: "Contract Studio: Audit"
 sidebar_position: 7
 ---
 
-# Contract Auditor
+# Contract Studio: Audit
 
-The **Contract Auditor** (sidebar **Build**, entry **AI Audit**) runs a security review of pasted contract source with **QCAIA**, QoreChain's AI assistant, and returns a score, a risk level and findings with recommended fixes. It is for developers who want a fast second look at a contract before testing and deploying it. It is not a formal audit and does not replace human review.
+**Audit** is the second step of [Contract Studio](/dashboard/smart-contract-creator) (Describe, Audit, Deploy). It runs a security review of contract source with **QCAIA**, QoreChain's AI assistant, and returns a score, a risk level and findings with recommended fixes. You can audit the contract you just generated or paste your own code. It is for developers who want a fast second look at a contract before testing and deploying it. It is not a formal audit and does not replace human review.
 
 ## Innovations {#innovations}
 
@@ -21,10 +21,10 @@ The **Contract Auditor** (sidebar **Build**, entry **AI Audit**) runs a security
 
 ### Run an audit
 
-1. Sign in (required) and open **AI Audit**.
-2. Fill **Blockchain** (default "Auto-detect from code"), **Name (Optional)** and **Contract Source Code**.
+1. Sign in (required), open **Contract Studio** and select the **Audit** step.
+2. A contract you just generated is filled in. Otherwise fill **Blockchain** (default "Auto-detect from code"), **Name (Optional)** and **Contract Source Code**.
 3. Select **Run Security Audit**, then confirm the "Confirm Security Audit" dialog.
-4. The **Security Report** appears inline on the same page. **Export PDF** saves it.
+4. The **Security Report** appears inline on the same page. **Export PDF** saves it. **Continue to deploy** takes you to the **Deploy** step.
 
 **Minimal example:** paste an ERC-20, keep auto-detect, **Run Security Audit**, Confirm, **Export PDF**.
 
@@ -53,7 +53,7 @@ Run an audit as the last step before deploying, and re-run it after any change. 
 
 ## How to access {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit), or **New Audit** on the home page.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit), or **New Audit** on the home page. The old address `/audit` redirects there.
 - **Account:** sign-in is required to run an audit. The `/audits` list and public reports at `/audits/<id>` open without an account.
 - **Networks:** works on both. The free-daily rule is the same; paid extra audits exist on testnet only.
 - **Cost:** the first audit each UTC day is free; testnet extras cost test QOR; mainnet extras wait for the next day.
@@ -62,7 +62,7 @@ Run an audit as the last step before deploying, and re-run it after any change. 
 
 | Surface | Address | Account |
 | --- | --- | --- |
-| Run an audit | `dashboard.qorechain.io/audit` | Sign-in required |
+| Run an audit | `dashboard.qorechain.io/smart-contract-creator?step=audit` | Sign-in required |
 | All Security Audits | `dashboard.qorechain.io/audits` | None |
 | A report | `dashboard.qorechain.io/audits/<id>` | None if public; owner otherwise |
 
@@ -73,5 +73,5 @@ Run an audit as the last step before deploying, and re-run it after any change. 
 
 ## Related
 
-- [Smart Contract Creator](/dashboard/smart-contract-creator) - generate contracts with QCAIA.
+- [Contract Studio](/dashboard/smart-contract-creator) - generate and deploy contracts with QCAIA.
 - [Post-Quantum Security](/architecture/post-quantum-security) - how QoreChain secures accounts and signatures.

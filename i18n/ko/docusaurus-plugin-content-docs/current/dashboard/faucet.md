@@ -56,7 +56,7 @@ sidebar_position: 9
 
 - [지갑](/dashboard/wallet) 페이지에서 송금하고 수신합니다.
 - QoreSwap 테스트 토큰으로 [스왑](/dashboard/trade)을 시도합니다.
-- 메인넷으로 이동하기 전에 [스마트 컨트랙트 크리에이터](/dashboard/smart-contract-creator)에서 컨트랙트를 배포하고 테스트합니다.
+- 메인넷으로 이동하기 전에 [Contract Studio](/dashboard/smart-contract-creator)에서 컨트랙트를 배포하고 테스트합니다.
 - [노드 및 검증자](/dashboard/tools-hub)의 도구로 테스트넷에서 노드 또는 검증자 설정을 테스트합니다.
 
 ## 접근 방법 {#how-to-access}

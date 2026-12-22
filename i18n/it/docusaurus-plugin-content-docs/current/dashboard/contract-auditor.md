@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: Contract Auditor
-sidebar_label: Contract Auditor
+title: "Contract Studio: Audit"
+sidebar_label: "Contract Studio: Audit"
 sidebar_position: 7
 ---
 
-# Contract Auditor
+# Contract Studio: Audit
 
-Il **Contract Auditor** (barra laterale **Build**, voce **AI Audit**) esegue una revisione di sicurezza del codice sorgente di un contratto incollato con **QCAIA**, l'assistente IA di QoreChain, e restituisce un punteggio, un livello di rischio e dei risultati con correzioni consigliate. È pensato per gli sviluppatori che vogliono un secondo sguardo rapido su un contratto prima di testarlo e distribuirlo. Non è un audit formale e non sostituisce la revisione umana.
+**Audit** è il secondo passo di [Contract Studio](/dashboard/smart-contract-creator) (Describe, Audit, Deploy). Esegue una revisione di sicurezza del codice sorgente di un contratto con **QCAIA**, l'assistente IA di QoreChain, e restituisce un punteggio, un livello di rischio e dei risultati con correzioni consigliate. Puoi fare l'audit del contratto che hai appena generato o incollare il tuo codice. È pensato per gli sviluppatori che vogliono un secondo sguardo rapido su un contratto prima di testarlo e distribuirlo. Non è un audit formale e non sostituisce la revisione umana.
 
 ## Innovazioni {#innovations}
 
@@ -21,10 +21,10 @@ Il **Contract Auditor** (barra laterale **Build**, voce **AI Audit**) esegue una
 
 ### Eseguire un audit
 
-1. Accedi (obbligatorio) e apri **AI Audit**.
-2. Compila **Blockchain** (predefinito "Auto-detect from code"), **Name (Optional)** e **Contract Source Code**.
+1. Accedi (obbligatorio), apri **Contract Studio** e seleziona il passo **Audit**.
+2. Un contratto che hai appena generato è già inserito. Altrimenti compila **Blockchain** (predefinito "Auto-detect from code"), **Name (Optional)** e **Contract Source Code**.
 3. Seleziona **Run Security Audit**, poi conferma la finestra "Confirm Security Audit".
-4. Il **Security Report** compare nella stessa pagina. **Export PDF** lo salva.
+4. Il **Security Report** compare nella stessa pagina. **Export PDF** lo salva. **Continue to deploy** ti porta al passo **Deploy**.
 
 **Esempio minimo:** incolla un ERC-20, lascia il rilevamento automatico, **Run Security Audit**, Confirm, **Export PDF**.
 
@@ -53,7 +53,7 @@ Esegui un audit come ultimo passaggio prima del deploy e ripetilo dopo ogni modi
 
 ## Come accedere {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit), oppure **New Audit** nella home page.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit), oppure **New Audit** nella home page. Il vecchio indirizzo `/audit` reindirizza lì.
 - **Account:** per eseguire un audit è necessario accedere. L'elenco `/audits` e i report pubblici su `/audits/<id>` si aprono senza account.
 - **Reti:** funziona su entrambe. La regola dell'audit gratuito giornaliero è la stessa; gli audit extra a pagamento esistono solo sulla testnet.
 - **Costo:** il primo audit di ogni giorno UTC è gratuito; gli extra sulla testnet costano QOR di test; gli extra sulla mainnet attendono il giorno successivo.
@@ -62,7 +62,7 @@ Esegui un audit come ultimo passaggio prima del deploy e ripetilo dopo ogni modi
 
 | Superficie | Indirizzo | Account |
 | --- | --- | --- |
-| Eseguire un audit | `dashboard.qorechain.io/audit` | Accesso obbligatorio |
+| Eseguire un audit | `dashboard.qorechain.io/smart-contract-creator?step=audit` | Accesso obbligatorio |
 | All Security Audits | `dashboard.qorechain.io/audits` | Nessuno |
 | Un report | `dashboard.qorechain.io/audits/<id>` | Nessuno se pubblico; altrimenti il proprietario |
 
@@ -73,5 +73,5 @@ Esegui un audit come ultimo passaggio prima del deploy e ripetilo dopo ogni modi
 
 ## Correlati
 
-- [Smart Contract Creator](/dashboard/smart-contract-creator) - genera contratti con QCAIA.
+- [Contract Studio](/dashboard/smart-contract-creator) - genera e distribuisci contratti con QCAIA.
 - [Post-Quantum Security](/architecture/post-quantum-security) - come QoreChain protegge account e firme.

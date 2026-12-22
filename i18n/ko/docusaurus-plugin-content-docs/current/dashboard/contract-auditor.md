@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: 컨트랙트 감사기
-sidebar_label: 컨트랙트 감사기
+title: "Contract Studio: 감사"
+sidebar_label: "Contract Studio: 감사"
 sidebar_position: 7
 ---
 
-# 컨트랙트 감사기
+# Contract Studio: 감사
 
-**컨트랙트 감사기(Contract Auditor)**(사이드바 **Build**, 항목 **AI Audit**)는 QoreChain의 AI 어시스턴트인 **QCAIA**로 붙여넣은 컨트랙트 소스의 보안 검토를 실행하고, 점수, 위험 수준, 그리고 권장 수정안이 포함된 발견 사항을 반환합니다. 컨트랙트를 테스트하고 배포하기 전에 빠른 두 번째 검토를 원하는 개발자를 위한 도구입니다. 정식 감사가 아니며 사람의 검토를 대체하지 않습니다.
+**Audit**은 [Contract Studio](/dashboard/smart-contract-creator)의 두 번째 단계입니다(Describe, Audit, Deploy). QoreChain의 AI 어시스턴트인 **QCAIA**로 컨트랙트 소스의 보안 검토를 실행하고, 점수, 위험 수준, 그리고 권장 수정안이 포함된 발견 사항을 반환합니다. 방금 생성한 컨트랙트를 감사하거나 직접 작성한 코드를 붙여넣을 수 있습니다. 컨트랙트를 테스트하고 배포하기 전에 빠른 두 번째 검토를 원하는 개발자를 위한 도구입니다. 정식 감사가 아니며 사람의 검토를 대체하지 않습니다.
 
 ## 혁신 {#innovations}
 
@@ -21,10 +21,10 @@ sidebar_position: 7
 
 ### 감사 실행
 
-1. 로그인하고(필수) **AI Audit**를 엽니다.
-2. **Blockchain**(기본값 "Auto-detect from code"), **Name (Optional)**, **Contract Source Code**를 채웁니다.
+1. 로그인하고(필수) **Contract Studio**를 연 다음 **Audit** 단계를 선택합니다.
+2. 방금 생성한 컨트랙트는 자동으로 채워져 있습니다. 그렇지 않으면 **Blockchain**(기본값 "Auto-detect from code"), **Name (Optional)**, **Contract Source Code**를 채웁니다.
 3. **Run Security Audit**를 선택한 다음 "Confirm Security Audit" 대화 상자를 확인합니다.
-4. **Security Report**가 같은 페이지에 인라인으로 나타납니다. **Export PDF**로 저장할 수 있습니다.
+4. **Security Report**가 같은 페이지에 인라인으로 나타납니다. **Export PDF**로 저장할 수 있습니다. **Continue to deploy**를 누르면 **Deploy** 단계로 이동합니다.
 
 **최소 예시:** ERC-20을 붙여넣고, 자동 감지를 유지한 채 **Run Security Audit**, Confirm, **Export PDF** 순으로 진행합니다.
 
@@ -53,7 +53,7 @@ sidebar_position: 7
 
 ## 접근 방법 {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit) 또는 홈 페이지의 **New Audit**.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit) 또는 홈 페이지의 **New Audit**. 이전 주소 `/audit`은 이곳으로 리디렉션됩니다.
 - **계정:** 감사를 실행하려면 로그인이 필요합니다. `/audits` 목록과 `/audits/<id>`의 공개 보고서는 계정 없이 열립니다.
 - **네트워크:** 두 네트워크 모두에서 작동합니다. 매일 무료 규칙은 동일하며, 유료 추가 감사는 테스트넷에만 있습니다.
 - **비용:** 각 UTC 날짜의 첫 감사는 무료이고, 테스트넷의 추가 감사는 테스트 QOR가 들며, 메인넷의 추가 감사는 다음 날까지 대기합니다.
@@ -62,7 +62,7 @@ sidebar_position: 7
 
 | 화면 | 주소 | 계정 |
 | --- | --- | --- |
-| 감사 실행 | `dashboard.qorechain.io/audit` | 로그인 필요 |
+| 감사 실행 | `dashboard.qorechain.io/smart-contract-creator?step=audit` | 로그인 필요 |
 | All Security Audits | `dashboard.qorechain.io/audits` | 없음 |
 | 보고서 | `dashboard.qorechain.io/audits/<id>` | 공개이면 없음, 그렇지 않으면 소유자 |
 
@@ -73,5 +73,5 @@ sidebar_position: 7
 
 ## 관련 문서
 
-- [스마트 컨트랙트 생성기](/dashboard/smart-contract-creator) - QCAIA로 컨트랙트를 생성합니다.
+- [Contract Studio](/dashboard/smart-contract-creator) - QCAIA로 컨트랙트를 생성하고 배포합니다.
 - [포스트 양자 보안](/architecture/post-quantum-security) - QoreChain이 계정과 서명을 보호하는 방식입니다.

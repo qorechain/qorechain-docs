@@ -228,7 +228,7 @@ Affiche ce qui reste de la fenêtre : 1 transaction, exactement le budget que vo
 
 ### Auditer le contrat avant de le déployer {#vault-audit}
 
-Le dossier `audit/` contient le premier brouillon du contrat, avec de vrais bogues, et la version corrigée. Il montre un flux en deux temps avec l'[Auditeur de contrats](/dashboard/contract-auditor) du tableau de bord : auditez le brouillon, corrigez chaque constat avec un test, auditez le contrat final et conservez les deux rapports. Un audit automatique ne remplace pas un audit humain avant le mainnet. Pour Solidity, la note de préparation au quantique affiche « Not scored », ce qui est normal : sur l'EVM, la vérification post-quantique est faite par la chaîne via le precompile. Voir `audit/README.md` dans le dossier, et la page [Precompiles EVM](/developer-guide/evm-precompiles) pour les adresses des precompiles et le gas.
+Le dossier `audit/` contient le premier brouillon du contrat, avec de vrais bogues, et la version corrigée. Il montre un flux en deux temps avec l'[étape Audit](/dashboard/contract-auditor) du Contract Studio du tableau de bord : auditez le brouillon, corrigez chaque constat avec un test, auditez le contrat final et conservez les deux rapports. Un audit automatique ne remplace pas un audit humain avant le mainnet. Pour Solidity, la note de préparation au quantique affiche « Not scored », ce qui est normal : sur l'EVM, la vérification post-quantique est faite par la chaîne via le precompile. Voir `audit/README.md` dans le dossier, et la page [Precompiles EVM](/developer-guide/evm-precompiles) pour les adresses des precompiles et le gas.
 
 ## Partie 2 : un agent payeur de factures avec des limites imposées par la chaîne {#part-2}
 

@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Nodes & Validators
 
-The **Nodes & Validators** page (sidebar **Build** group, address `/tools`; it was called Tools and Tools Hub before 27 October 2026) is the operator page of the Dashboard. It has five tabs, in this order: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** and **Rollups**. It is for people who want to run a validator or a light node, or to ask for an application rollup. The SDK tab moved to the public [Developers](/dashboard/developers) page, which also holds the builder tools (PQC key status, simulator, signing playground, QoreX test wallet).
+The **Nodes & Validators** page (sidebar **Network** group, entry **Validators and nodes**, address `/tools`; it was called Tools and Tools Hub before 27 October 2026) is the operator page of the Dashboard. It has five tabs, in this order: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** and **Rollups**. It is for people who want to run a validator or a light node, or to ask for an application rollup. The SDK tab moved to the public [Developers](/dashboard/developers) page, which also holds the builder tools (PQC key status, simulator, signing playground, QoreX test wallet).
 
 ## Innovations {#innovations}
 
@@ -75,7 +75,7 @@ The tab is titled **Request a Rollup**. Fill in the form: a name, the virtual ma
 
 ## How to access {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), or **Nodes & Validators** in the sidebar **Build** group.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), or **Validators and nodes** in the sidebar **Network** group.
 - **Sign-in:** required for the whole page, on both networks.
 - **Network:** follow the header. The $50 licence purchase is mainnet only; the free licence is testnet only.
 - **Costs:** applying is free; the validator programme fee is $1,000 and is paid only after selection; a mainnet light node licence is $50; the testnet licence is free.

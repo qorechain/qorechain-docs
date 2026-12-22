@@ -56,7 +56,7 @@ Testnet'te geliştirici festivali için üç ek test token'ı vardır: **fUSD** 
 
 - [Cüzdan](/dashboard/wallet) sayfasında gönderin ve alın.
 - QoreSwap test token'larıyla bir [takas](/dashboard/trade) deneyin.
-- Mainnet'e geçmeden önce [Akıllı Sözleşme Oluşturucu](/dashboard/smart-contract-creator) ile sözleşmeleri dağıtın ve test edin.
+- Mainnet'e geçmeden önce [Contract Studio](/dashboard/smart-contract-creator) ile sözleşmeleri dağıtın ve test edin.
 - Bir düğüm veya doğrulayıcı kurulumunu, [Düğümler ve Doğrulayıcılar](/dashboard/tools-hub) sayfasındaki araçlarla testnet'e karşı test edin.
 
 ## Nasıl erişilir {#how-to-access}

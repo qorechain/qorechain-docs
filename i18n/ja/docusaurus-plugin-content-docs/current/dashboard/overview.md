@@ -23,34 +23,29 @@ sidebar_position: 1
 
 ### レイアウト
 
-**ヘッダー。** ネットワークの切り替え、続いて **Sign In** またはプロフィールメニュー (Profile、Edit Profile、Theme、Language、Rewards、Referral、Docs、Log out) があります。
+**ヘッダー。** ネットワークの切り替え、続いて **Sign In** またはプロフィールメニュー (Profile、Edit Profile、Theme、Language、Public sale、Rewards、Referral、Docs、Log out) があります。
 
-**デスクトップのサイドバー (順番どおり):**
+**サイドバー (順番どおり):**
 
-| エントリ | ページ | 内容 |
+| グループ | エントリ | 内容 |
 | --- | --- | --- |
-| **Discover** | `/` | ホーム: ヒーローボタン **Create Smart Contract** と **Explore Network**、「Dashboard Overview」のカウンター、作成されたコントラクトの一覧、最新の公開監査、トップコントリビューター、そして **Start Generating**、**New Audit**、**Claim Tokens** を備えた「Developer Toolkit」。 |
-| **Public Sale** | `/public-sale` | 既存の参加者は、割り当て、ベスティングのタイムライン、クレームを確認できます。 |
-| **Wallet** | [Wallet](/dashboard/wallet) | 残高、履歴、受け取り、そして (メインネットでは) QoreX を通じた送金とステーキング。 |
-| **Faucet** | [Faucet](/dashboard/faucet) | 無料のテストネットトークン。 |
-| **Explorer** | [Explorer](/dashboard/explorer) | ブロック、トランザクション、アドレス、バリデータ。 |
-| **Trade** | [Trade](/dashboard/trade) | テストトークンのスワップ画面。 |
-| **Earn** グループ | [Quests](/dashboard/quests) | Quests、Leaderboard、Badges。 |
-| **Games** | [Quests](/dashboard/quests#games) | QoreChain Arcade。 |
-| **Build** グループ | [Smart Contract Creator](/dashboard/smart-contract-creator)、[Contract Auditor](/dashboard/contract-auditor)、[Nodes & Validators](/dashboard/tools-hub) (`/tools`)、[Developers](/dashboard/developers) | コントラクトツール、オペレーター向けページ（5 つのタブ: Validator Program、Validator Application、Light Node、Node Registration、Rollups）、公開の開発者ページ（7 つのタブ: SDKs、Transaction inspector、PQ key status、Simulator、Signing playground、QoreX test wallet、AI agents (MCP)）。Nodes & Validators のエントリは以前「Tools」というラベルでした。その SDK タブは Developers に移動しました。 |
-| **FAQ** | `/faq` | アプリ内ヘルプ。一部は古くなっています。リファレンスはこのマニュアルです。 |
+| **Home** | `/` | ヒーローボタン **Create Smart Contract** と **Explore Network**、「Dashboard Overview」のカウンター、作成されたコントラクトの一覧、最新の公開監査、トップコントリビューター、そして **Start Generating**、**New Audit**、**Claim Tokens** を備えた「Developer Toolkit」。 |
+| **Wallet** | [Wallet](/dashboard/wallet)、[Faucet](/dashboard/faucet) (テストネットのみ)、[Trade](/dashboard/trade) | 残高、履歴、受け取り、(メインネットでは) QoreX を通じた送金とステーキング、無料のテストネットトークン、テストトークンのスワップ画面。 |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator)、My contracts (`/contracts`)、[Developers](/dashboard/developers) | コントラクトの記述、監査、デプロイ。保存したコントラクト。公開の開発者ページ（7 つのタブ: SDKs、Transaction inspector、PQ key status、Simulator、Signing playground、QoreX test wallet、AI agents (MCP)）。 |
+| **Network** | [Validators and nodes](/dashboard/tools-hub) (`/tools`)、Governance (`/governance`)、NFT market (`/nft`)、Cross-chain (テストネットのみ)、[Explorer](/dashboard/explorer) | オペレーター向けページ（5 つのタブ: Validator Program、Validator Application、Light Node、Node Registration、Rollups）、ガバナンスと NFT のページ（メインネットでの操作はまだ開放されていません）、`explore.qore.network` のスタンドアロンエクスプローラー。 |
+| **Earn** | [Quests](/dashboard/quests)、Leaderboard、Badges、[Games](/dashboard/quests#games) | クエストと QoreChain Arcade。 |
+| **Ecosystem** | Build platform、Docs、Get QoreX、Directory、Build on QoreChain、Grants、Bug bounty、Submit a project | ダッシュボードの外で開くリンク。 |
+| (下部) | **FAQ** (`/faq`) | アプリ内ヘルプ。一部は古くなっています。リファレンスはこのマニュアルです。 |
 
 [Validators](/dashboard/validators) ページ (`/validators`) にはサイドバーのリンクがありません。アドレスを指定して開いてください。
-
-**モバイル。** 下部のバー (Discover、Wallet、Faucet、続いて Explorer、Trade、Quests) と、残りを収めた中央のファンメニュー。
 
 ### サインインする {#sign-in}
 
 ダッシュボードには 2 つの層があります。サインインする**ダッシュボードアカウント**と、それに接続する**ウォレット**です。閲覧にウォレットは不要です。
 
 - **ページが読み込まれる前にサインインへリダイレクトされるもの:** Profile、[Wallet](/dashboard/wallet)、Rewards、Referral、[Quests](/dashboard/quests)、[Trade](/dashboard/trade)、[Faucet](/dashboard/faucet)、Connection、Contracts、Public Sale、そして保存されたすべてのコントラクトページ `/smart-contract-creator/<id>`。
-- **サインアウト状態のとき「Authentication Required」画面が表示されるもの:** [Nodes & Validators](/dashboard/tools-hub)、[Validators](/dashboard/validators)、FAQ、[AI Audit](/dashboard/contract-auditor)、Badges、Leaderboard、Games。
-- **アカウントなしで開けるもの:** Discover ホーム、両ネットワークの [Explorer](/dashboard/explorer) 詳細ページ (トランザクション、ブロック、アドレス、バリデータ)、テストネットの Explorer 概要、[Smart Contract Creator](/dashboard/smart-contract-creator) のランディングページ (無料で 1 回生成できます)、`/audits` の監査一覧と公開された監査レポート、そして [Developers](/dashboard/developers) ページ。
+- **サインアウト状態のとき「Authentication Required」画面が表示されるもの:** [Nodes & Validators](/dashboard/tools-hub)、[Validators](/dashboard/validators)、FAQ、Contract Studio の [Audit と Deploy のステップ](/dashboard/contract-auditor)、Badges、Leaderboard、Games。
+- **アカウントなしで開けるもの:** Discover ホーム、両ネットワークの [Explorer](/dashboard/explorer) 詳細ページ (トランザクション、ブロック、アドレス、バリデータ)、テストネットの Explorer 概要、[Contract Studio](/dashboard/smart-contract-creator) の Describe ステップ (無料で 1 回生成できます)、`/audits` の監査一覧と公開された監査レポート、そして [Developers](/dashboard/developers) ページ。
 - **サインアウト状態でのメインネット:** メインネットのデータを表示するページ (ホームのカウンター、Wallet、Trade、Explorer の概要) には「Sign in to view mainnet」と **Sign In** ボタンが表示されます。
 
 ### ネットワークを選択する {#select-network}
@@ -94,7 +89,7 @@ sidebar_position: 1
 
 ### 1 回限りのリスク承認 {#risk-acknowledgement}
 
-承認カードは、ブラウザで初めてメインネットの **Wallet**、**Trade**、**Explorer の概要**、**ホームの統計**を表示する前に現れます。すべてのメインネットのページで必要なわけではありません。Explorer の詳細ページ、Creator、その他のページは承認なしで開きます。ブラウザごとに 1 回同意してください。ブラウザのデータを消去すると、再び表示されます。
+承認カードは、ブラウザで初めてメインネットの **Wallet**、**Trade**、**Explorer の概要**、**ホームの統計**を表示する前に現れます。すべてのメインネットのページで必要なわけではありません。Explorer の詳細ページ、Contract Studio、その他のページは承認なしで開きます。ブラウザごとに 1 回同意してください。ブラウザのデータを消去すると、再び表示されます。
 
 ## アクセス方法 {#how-to-access}
 
@@ -113,7 +108,7 @@ sidebar_position: 1
 | スタンドアロンのエクスプローラー | [explore.qore.network](https://explore.qore.network) (別のアプリです。[Explorer](/dashboard/explorer#standalone-explorer) を参照) | メインネットとテストネット | なし |
 | 公開エンドポイント | `rpc.qore.host`、`api.qore.host`、`evm.qore.host`、`svm.qore.host`、および `*-testnet` の各バリアント | メインネットとテストネット | なし |
 
-このセクションのページ: [Explorer](/dashboard/explorer)、[Wallet](/dashboard/wallet)、[Trade](/dashboard/trade)、[Bridge](/dashboard/bridge)、[Smart Contract Creator](/dashboard/smart-contract-creator)、[Contract Auditor](/dashboard/contract-auditor)、[Staking & Validators](/dashboard/staking-and-validators)、[Validators](/dashboard/validators)、[Faucet](/dashboard/faucet)、[Quests, Badges, Leaderboard and Games](/dashboard/quests)、[Nodes & Validators](/dashboard/tools-hub)、[Developers](/dashboard/developers)。
+このセクションのページ: [Explorer](/dashboard/explorer)、[Wallet](/dashboard/wallet)、[Trade](/dashboard/trade)、[Bridge](/dashboard/bridge)、[Contract Studio](/dashboard/smart-contract-creator)、[Contract Studio: 監査](/dashboard/contract-auditor)、[Staking & Validators](/dashboard/staking-and-validators)、[Validators](/dashboard/validators)、[Faucet](/dashboard/faucet)、[Quests, Badges, Leaderboard and Games](/dashboard/quests)、[Nodes & Validators](/dashboard/tools-hub)、[Developers](/dashboard/developers)。
 
 ## 制限事項と既知の問題 {#limits}
 

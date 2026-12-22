@@ -1,16 +1,29 @@
 ---
 slug: /dashboard/smart-contract-creator
-title: Smart Contract Creator
-sidebar_label: Smart Contract Creator
+title: Contract Studio
+sidebar_label: Contract Studio
 sidebar_position: 6
 ---
 
-# Smart Contract Creator
+# Contract Studio
 
-The **Smart Contract Creator** (sidebar **Build**, entry **SC Creator**) turns a plain-language description into contract source for a blockchain you choose, using **QCAIA**, QoreChain's AI assistant. It is for builders who want a first draft of a token, NFT collection, vault or multisig, or a contract in a language they do not write daily, and who then review, test and deploy it themselves.
+**Contract Studio** (sidebar **Build**) is one flow with three steps: **Describe**, **Audit** and **Deploy**. You describe what you want in plain language, **QCAIA**, QoreChain's AI assistant, writes the contract, you audit it, then you deploy it or download the source. It replaces the separate Smart Contract Creator and Contract Auditor entries. It is for builders who want a first draft of a token, NFT collection, vault or multisig, or a contract in a language they do not write daily, and who then review, test and deploy it themselves.
+
+## Where each contract can run {#availability}
+
+The **Where it can run** table at the top of the studio is read live from each network. As read on 22 December 2026:
+
+| Contract type | Mainnet | Testnet |
+| --- | --- | --- |
+| EVM (Solidity) | Live | Live |
+| QoreChain Native (CosmWasm) | Opens after governance vote | Testnet, governance-approved codes only |
+| SVM (Solana programs) | Opens after governance vote | Testnet |
+| Other chains | Generate and audit only | Generate and audit only |
+
+A cell that says **Opens after governance vote** means that network has not opened that lane. You can still generate, audit and download the code.
 
 :::tip Always review and test
-Generated code is a strong starting point, not a substitute for review. Read the contract, test it on [testnet](/getting-started/connecting-to-testnet), and run it through the [Contract Auditor](/dashboard/contract-auditor) before deploying anything of value.
+Generated code is a strong starting point, not a substitute for review. Read the contract, test it on [testnet](/getting-started/connecting-to-testnet), and run it through the [Audit step](/dashboard/contract-auditor) before deploying anything of value.
 :::
 
 ## Innovations {#innovations}
@@ -19,7 +32,7 @@ Generated code is a strong starting point, not a substitute for review. Read the
 - **A free generation every UTC day when signed in.** The first generation of each UTC day is free on both networks. After that, on testnet each generation is paid in test QOR from your test wallet after a "Confirm Contract Generation" dialog that shows the "Generation Cost". On mainnet the Dashboard holds no keys, so further generations are refused until the next UTC day.
 - **Starters that fill everything.** **Token**, **NFT collection**, **Locked vault** and **2-of-3 multisig** each fill a complete prompt, set the target to QoreChain and pick a template. The "PQC Token" and "PQC NFT" templates describe contracts for accounts that sign with ML-DSA-87.
 - **17 target blockchains,** each with its own templates plus "Custom (describe in prompt)": QoreChain, Cosmos, Ethereum, Solana, Avalanche, NEAR, Polygon, BSC, TON, Cardano, Polkadot, Tezos, Arbitrum, Optimism, Sui, Aptos and Tron.
-- **Non-custodial deploy on mainnet EVM.** The Dashboard compiles the contract and returns **unsigned** deployment data. Any injected EVM wallet (MetaMask, Rabby, Coinbase Wallet) adds or switches to chain 9801, then signs and broadcasts; the Dashboard records the address afterwards.
+- **Non-custodial deploy on mainnet EVM.** The Dashboard compiles the contract and returns **unsigned** deployment data. Your wallet signs and broadcasts it, and the Dashboard records the address afterwards. The wallet needs a registered post-quantum key and an open EVM window, which the **QoreX browser extension** provides when you approve (see [below](#deploy-mainnet)).
 - **Approved QoreChain Native contracts on testnet.** During the testnet fest, contract uploads are reviewed through governance, so the generated code is not uploaded. You instantiate an approved contract, with the list read live from the chain: CW20 token (cw20-base), NFT collection (cw721-base), Member group (cw4-group), Multisig (cw3-fixed-multisig) and Counter example (qore-counter). The instantiate message is prefilled and editable.
 - **Compile feedback in the dialog.** Errors show inline, the dialog asks for constructor arguments it cannot infer, and token fields are pre-read from the code or the prompt.
 - **Private by default, forkable when public.** The owner toggles **Public** or **Private**; a non-owner of a public contract can **Fork** it.
@@ -28,7 +41,7 @@ Generated code is a strong starting point, not a substitute for review. Read the
 
 ### Generate a contract
 
-1. Open **SC Creator**. The page title reads "What would you like to build?".
+1. Open **Contract Studio**. You start on the **Describe** step.
 2. **Start from an example, or describe your own.** Under "Or start from an example:" pick a starter, or write your own in **Contract Description**. The more specific you are, the better the result.
 3. Choose the **Target Blockchain**. The language and category show under it ("Language: ... | Category: ..."). Changing the chain automatically picks that chain's first template, so choose **Custom (describe in prompt)** in **Contract Type** yourself if you want your description alone to drive the result.
 4. Signed in only: choose a **Generation Tier** (Standard or Premium). Premium is not available on mainnet.
@@ -38,7 +51,8 @@ Generated code is a strong starting point, not a substitute for review. Read the
 
 The contract shows in a syntax-highlighted view with these actions:
 
-- **Deploy**,
+- **Audit this contract**, which takes you to the [Audit step](/dashboard/contract-auditor),
+- **Deploy** (on the **Deploy** step),
 - **Edit Now**,
 - **Download File** (in the right format for the chosen chain),
 - **Copy Code**.
@@ -53,19 +67,19 @@ The **Edit** page offers **Save Changes** (owner) or **Save as New Contract** (w
 
 ### Deploy your contract {#deploy}
 
-Deploy lives on the result and edit pages. The dialog shows a banner "Target: TESTNET ... 9800" or "Target: MAINNET ... 9801".
+Deploy is the third step of the studio; a saved contract can also be deployed from its edit page. Audit is recommended but you can **Skip the audit**. Audit and Deploy need sign-in. The dialog shows a banner "Target: TESTNET ... 9800" or "Target: MAINNET ... 9801".
 
 #### On mainnet (EVM), non-custodial {#deploy-mainnet}
 
 The Dashboard never holds your keys and never signs for you.
 
-1. Select **Deploy** on a contract whose target runs on the QoreChain EVM, with the header on **Mainnet**. If this is your first mainnet view of Wallet, Trade or the Explorer overview in this browser, you accept the [one-time acknowledgement](/dashboard/overview#risk-acknowledgement) there; the Creator itself shows no extra risk screen.
-2. Select **Deploy from your wallet**. Any injected EVM wallet works; the dialog itself adds or switches the network (chain 9801).
-3. Since chain v3.2.0 the EVM lane also needs the deploying account to hold a registered ML-DSA-87 key and an **open EVM authorisation window**, opened from QoreX (see [Sending with MetaMask](/dashboard/wallet#send-metamask)). Without them the chain refuses the deployment.
-4. The Dashboard compiles and hands the unsigned transaction to your wallet. Wait for "Confirm in your wallet..." and review network, gas and data.
+1. With the header on **Mainnet**, open the **Deploy** step (or select **Deploy** on a saved contract) for a contract that runs on the QoreChain EVM.
+2. Use the **QoreX browser extension**. When you approve the deployment, it holds your ML-DSA-87 key and opens the EVM authorisation window itself. The QoreX phone app cannot deploy from this dialog yet.
+3. Every EVM transaction on QoreChain needs a registered ML-DSA-87 key and a live EVM authorisation window for the sender. Another injected wallet, such as MetaMask, cannot add the post-quantum signature, so it works only if the account already has both, with a window that allows creating contracts. Otherwise the Dashboard refuses before anything is signed (see [Sending with MetaMask](/dashboard/wallet#send-metamask)).
+4. Wait for "Confirm in your wallet..." and review network, gas and data. The gas limit is never above the chain's `tx_max_gas` (16,777,216 since v3.3.0); a contract that needs more cannot be deployed in one transaction.
 5. Once it confirms, the Dashboard records the contract address with your saved contracts.
 
-Other targets on mainnet show "Direct deploy not available for this contract". QoreChain Native and SVM deploys are not offered on mainnet, and there is no CosmWasm publishing from the Dashboard.
+On mainnet, QoreChain Native and SVM deploys are not open: the studio shows **Opens after governance vote**, and you can download the source.
 
 #### On testnet, one click {#deploy-testnet}
 
@@ -75,10 +89,11 @@ Other targets on mainnet show "Direct deploy not available for this contract". Q
   2. Check the **Instantiate message (JSON)**. It is prefilled from your token fields and editable; an approved code the Dashboard does not recognise appears with an empty message.
   3. Set the **Label \***, then select **Instantiate on Testnet**. It is signed with your testnet wallet, and the result shows the contract address and the transaction.
   
-  Custom contracts go to the QoreChain EVM (Solidity).
-- Only EVM contracts and approved QoreChain Native codes can be deployed from the Dashboard. A contract written for another EVM chain (Polygon, BSC, Arbitrum and so on) deploys to the QoreChain EVM, not to that chain's own network; contracts for non-EVM chains cannot be deployed from here.
+  Custom contracts go to the QoreChain EVM (Solidity). Where code upload is decided by governance, the studio also offers **Propose this code**, which submits your compiled `.wasm` file as a governance proposal with a deposit.
+- **SVM:** on the **Deploy** step, a Solana program compiles in the cloud (about 1 to 2 minutes) and deploys to the testnet SVM lane.
+- A contract written for another EVM chain (Polygon, BSC, Arbitrum and so on) deploys to the QoreChain EVM, not to that chain's own network; contracts for other non-EVM chains can only be generated, audited and downloaded.
 
-**Minimal example (testnet):** select **Token**, **Generate Smart Contract**, Confirm, **Deploy**, pick "CW20 token (cw20-base)", Label `my-token`, **Instantiate on Testnet**.
+**Minimal example (testnet):** select **Token**, **Generate Smart Contract**, Confirm, **Audit this contract** or skip to **Deploy**, pick "CW20 token (cw20-base)", Label `my-token`, **Instantiate on Testnet**.
 
 ### Share and reuse
 
@@ -86,7 +101,7 @@ Contracts are **private by default**. As the owner, set a contract to **Public**
 
 ## How to access {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator) (also **Create Smart Contract** on the home page).
+- **URL:** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator) (also **Create Smart Contract** on the home page). The address `/audit` now opens the Audit step: `/smart-contract-creator?step=audit`.
 - **Account:** the landing page and one free generation work without an account. Everything else (further generations, saved contracts, the contract and edit pages, deploy) needs sign-in; see [Sign in](/dashboard/overview#sign-in).
 - **Network:** generation works on both. Testnet deploys use your Dashboard test wallet; mainnet EVM deploys use your own wallet.
 - **Costs:** the first generation each UTC day is free. After that, testnet generations are paid in test QOR; mainnet generations wait for the next UTC day. Deploys pay network gas.
@@ -95,19 +110,20 @@ Contracts are **private by default**. As the owner, set a contract to **Public**
 
 | Surface | Address | Networks |
 | --- | --- | --- |
-| Creator and saved contracts | `dashboard.qorechain.io/smart-contract-creator` | Generation on both networks |
-| EVM deploy | Result and edit pages | Testnet one-click; mainnet from your own wallet |
-| QoreChain Native deploy | Result and edit pages | Testnet, approved codes only |
+| Contract Studio and saved contracts | `dashboard.qorechain.io/smart-contract-creator` | Generation on both networks |
+| EVM deploy | Deploy step and edit page | Testnet one-click; mainnet from your own wallet |
+| QoreChain Native deploy | Deploy step and edit page | Testnet, approved codes; mainnet after a governance vote |
+| SVM deploy | Deploy step and edit page | Testnet; mainnet after a governance vote |
 
 ## Limits and known issues {#limits}
 
-- **Not offered:** Solana deploys (the server refuses them), Native or SVM deploys on mainnet, deploys to other chains' public networks, and Premium on mainnet.
+- **Not offered:** QoreChain Native and SVM deploys on mainnet until governance opens them, deploys to other chains' public networks, deploys from the QoreX phone app, and Premium on mainnet.
 - **Testnet Native deploys** instantiate only governance-approved codes; your generated source is not uploaded.
 - **Free-try results** have no Deploy and no Edit.
 - **Review everything** before deploying; generated code can contain mistakes.
 
 ## Related
 
-- [Contract Auditor](/dashboard/contract-auditor) - run a security analysis on a contract.
+- [Contract Studio: Audit](/dashboard/contract-auditor) - run a security analysis on a contract.
 - [EVM Development](/developer-guide/evm-development) - deploying contracts to QoreChain's runtimes.
 - [CosmWasm Development](/developer-guide/cosmwasm-development) - the QoreChain Native runtime.

@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: Auditor de contracte
-sidebar_label: Auditor de contracte
+title: "Contract Studio: Audit"
+sidebar_label: "Contract Studio: Audit"
 sidebar_position: 7
 ---
 
-# Auditor de contracte
+# Contract Studio: Audit
 
-**Auditorul de contracte** (bara laterală **Build**, intrarea **AI Audit**) rulează o analiză de securitate a codului sursă al unui contract lipit în pagină, cu **QCAIA**, asistentul AI al QoreChain, și returnează un scor, un nivel de risc și constatări cu soluții recomandate. Este destinat dezvoltatorilor care vor o a doua verificare rapidă a unui contract înainte de a-l testa și a-l implementa. Nu este un audit formal și nu înlocuiește analiza făcută de oameni.
+**Audit** este al doilea pas din [Contract Studio](/dashboard/smart-contract-creator) (Describe, Audit, Deploy). Rulează o analiză de securitate a codului sursă al unui contract cu **QCAIA**, asistentul AI al QoreChain, și returnează un scor, un nivel de risc și constatări cu soluții recomandate. Poți audita contractul pe care tocmai l-ai generat sau poți lipi propriul cod. Este destinat dezvoltatorilor care vor o a doua verificare rapidă a unui contract înainte de a-l testa și a-l implementa. Nu este un audit formal și nu înlocuiește analiza făcută de oameni.
 
 ## Inovații {#innovations}
 
@@ -21,10 +21,10 @@ sidebar_position: 7
 
 ### Rulează un audit
 
-1. Autentifică-te (obligatoriu) și deschide **AI Audit**.
-2. Completează **Blockchain** (implicit „Auto-detect from code”), **Name (Optional)** și **Contract Source Code**.
+1. Autentifică-te (obligatoriu), deschide **Contract Studio** și selectează pasul **Audit**.
+2. Un contract pe care tocmai l-ai generat este deja completat. Altfel, completează **Blockchain** (implicit „Auto-detect from code”), **Name (Optional)** și **Contract Source Code**.
 3. Selectează **Run Security Audit**, apoi confirmă fereastra „Confirm Security Audit”.
-4. **Security Report** apare direct pe aceeași pagină. **Export PDF** îl salvează.
+4. **Security Report** apare direct pe aceeași pagină. **Export PDF** îl salvează. **Continue to deploy** te duce la pasul **Deploy**.
 
 **Exemplu minimal:** lipește un ERC-20, păstrează detectarea automată, **Run Security Audit**, Confirm, **Export PDF**.
 
@@ -53,7 +53,7 @@ Rulează un audit ca ultim pas înainte de deploy și reia-l după orice modific
 
 ## Cum se accesează {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit), sau **New Audit** pe pagina de start.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit), sau **New Audit** pe pagina de start. Vechea adresă `/audit` redirecționează acolo.
 - **Cont:** autentificarea este necesară pentru a rula un audit. Lista `/audits` și rapoartele publice de la `/audits/<id>` se deschid fără cont.
 - **Rețele:** funcționează pe ambele. Regula auditului gratuit zilnic este aceeași; auditurile suplimentare plătite există doar pe testnet.
 - **Cost:** primul audit din fiecare zi UTC este gratuit; cele suplimentare pe testnet costă QOR de test; cele suplimentare pe mainnet așteaptă ziua următoare.
@@ -62,7 +62,7 @@ Rulează un audit ca ultim pas înainte de deploy și reia-l după orice modific
 
 | Suprafață | Adresă | Cont |
 | --- | --- | --- |
-| Rulează un audit | `dashboard.qorechain.io/audit` | Autentificare necesară |
+| Rulează un audit | `dashboard.qorechain.io/smart-contract-creator?step=audit` | Autentificare necesară |
 | All Security Audits | `dashboard.qorechain.io/audits` | Niciunul |
 | Un raport | `dashboard.qorechain.io/audits/<id>` | Niciunul dacă este public; altfel, proprietarul |
 
@@ -73,5 +73,5 @@ Rulează un audit ca ultim pas înainte de deploy și reia-l după orice modific
 
 ## Înrudite
 
-- [Creator de contracte inteligente](/dashboard/smart-contract-creator) - generează contracte cu QCAIA.
+- [Contract Studio](/dashboard/smart-contract-creator) - generează și implementează contracte cu QCAIA.
 - [Securitate post-cuantică](/architecture/post-quantum-security) - cum securizează QoreChain conturile și semnăturile.

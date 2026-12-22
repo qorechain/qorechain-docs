@@ -234,5 +234,5 @@ Fiecare rundă este configurată cu participanți minimi/maximi, timeout, rată 
 ## Conexe
 
 * [Motorul de consens PRISM](/architecture/prism-consensus-engine) — stratul AI conceput pentru optimizarea consensului (în prezent doar observare).
-* [Creator de contracte inteligente](/dashboard/smart-contract-creator) — generarea de contracte asistată de AI în Dashboard.
-* [Auditor de contracte](/dashboard/contract-auditor) — revizuirea securității contractelor asistată de AI.
+* [Contract Studio](/dashboard/smart-contract-creator): generarea, auditul și implementarea de contracte asistate de AI în Dashboard.
+* [Contract Studio: Audit](/dashboard/contract-auditor): revizuirea securității contractelor asistată de AI.

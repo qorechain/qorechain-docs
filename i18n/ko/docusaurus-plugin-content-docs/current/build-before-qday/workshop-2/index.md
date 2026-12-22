@@ -228,7 +228,7 @@ pnpm window status
 
 ### 배포 전에 컨트랙트 감사하기 {#vault-audit}
 
-`audit/` 폴더에는 실제 버그가 있는 컨트랙트 초안과 수정된 버전이 들어 있습니다. 대시보드의 [컨트랙트 감사기](/dashboard/contract-auditor)를 사용한 2단계 흐름을 보여 줍니다. 초안을 감사하고, 모든 지적 사항을 테스트와 함께 수정하고, 최종 컨트랙트를 감사한 다음 두 보고서를 모두 보관합니다. 자동 감사는 메인넷 전에 사람이 하는 감사를 대신하지 않습니다. Solidity에서는 양자 준비도 등급이 "Not scored"로 표시되는데, 이는 정상입니다. EVM에서는 포스트 양자 확인을 체인이 precompile을 통해 하기 때문입니다. 폴더의 `audit/README.md`와, precompile 주소와 가스가 나와 있는 [EVM Precompiles](/developer-guide/evm-precompiles) 페이지를 참고하세요.
+`audit/` 폴더에는 실제 버그가 있는 컨트랙트 초안과 수정된 버전이 들어 있습니다. 대시보드 Contract Studio의 [Audit 단계](/dashboard/contract-auditor)를 사용한 2단계 흐름을 보여 줍니다. 초안을 감사하고, 모든 지적 사항을 테스트와 함께 수정하고, 최종 컨트랙트를 감사한 다음 두 보고서를 모두 보관합니다. 자동 감사는 메인넷 전에 사람이 하는 감사를 대신하지 않습니다. Solidity에서는 양자 준비도 등급이 "Not scored"로 표시되는데, 이는 정상입니다. EVM에서는 포스트 양자 확인을 체인이 precompile을 통해 하기 때문입니다. 폴더의 `audit/README.md`와, precompile 주소와 가스가 나와 있는 [EVM Precompiles](/developer-guide/evm-precompiles) 페이지를 참고하세요.
 
 ## 파트 2: 체인이 한도를 강제하는 청구서 결제 에이전트 {#part-2}
 

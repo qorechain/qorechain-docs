@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: Contract Auditor
-sidebar_label: Contract Auditor
+title: "Contract Studio: Audit"
+sidebar_label: "Contract Studio: Audit"
 sidebar_position: 7
 ---
 
-# Contract Auditor
+# Contract Studio: Audit
 
-Der **Contract Auditor** (Seitenleiste **Build**, Eintrag **AI Audit**) führt mit **QCAIA**, dem KI-Assistenten von QoreChain, eine Sicherheitsprüfung des eingefügten Contract-Quellcodes durch und liefert einen Score, eine Risikostufe und Befunde mit empfohlenen Behebungen. Er richtet sich an Entwickler, die vor dem Testen und Deployen eines Contracts schnell eine zweite Einschätzung wollen. Er ist kein formales Audit und ersetzt keine Prüfung durch Menschen.
+**Audit** ist der zweite Schritt im [Contract Studio](/dashboard/smart-contract-creator) (Describe, Audit, Deploy). Er führt mit **QCAIA**, dem KI-Assistenten von QoreChain, eine Sicherheitsprüfung des Contract-Quellcodes durch und liefert einen Score, eine Risikostufe und Befunde mit empfohlenen Behebungen. Sie können den gerade generierten Contract prüfen lassen oder eigenen Code einfügen. Er richtet sich an Entwickler, die vor dem Testen und Deployen eines Contracts schnell eine zweite Einschätzung wollen. Er ist kein formales Audit und ersetzt keine Prüfung durch Menschen.
 
 ## Innovationen {#innovations}
 
@@ -21,10 +21,10 @@ Der **Contract Auditor** (Seitenleiste **Build**, Eintrag **AI Audit**) führt m
 
 ### Ein Audit durchführen
 
-1. Melden Sie sich an (erforderlich) und öffnen Sie **AI Audit**.
-2. Füllen Sie **Blockchain** (Standard „Auto-detect from code“), **Name (Optional)** und **Contract Source Code** aus.
+1. Melden Sie sich an (erforderlich), öffnen Sie **Contract Studio** und wählen Sie den Schritt **Audit**.
+2. Ein gerade generierter Contract ist bereits eingetragen. Andernfalls füllen Sie **Blockchain** (Standard „Auto-detect from code“), **Name (Optional)** und **Contract Source Code** aus.
 3. Wählen Sie **Run Security Audit** und bestätigen Sie dann den Dialog „Confirm Security Audit“.
-4. Der **Security Report** erscheint direkt auf derselben Seite. Mit **Export PDF** speichern Sie ihn.
+4. Der **Security Report** erscheint direkt auf derselben Seite. Mit **Export PDF** speichern Sie ihn. **Continue to deploy** bringt Sie zum Schritt **Deploy**.
 
 **Minimales Beispiel:** Fügen Sie einen ERC-20 ein, lassen Sie die automatische Erkennung aktiv, **Run Security Audit**, Confirm, **Export PDF**.
 
@@ -53,7 +53,7 @@ Führen Sie ein Audit als letzten Schritt vor dem Deployen durch und wiederholen
 
 ## Zugang {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit) oder **New Audit** auf der Startseite.
+- **URL:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit) oder **New Audit** auf der Startseite. Die alte Adresse `/audit` leitet dorthin weiter.
 - **Konto:** Zum Durchführen eines Audits ist eine Anmeldung erforderlich. Die Liste unter `/audits` und öffentliche Berichte unter `/audits/<id>` lassen sich ohne Konto öffnen.
 - **Netzwerke:** funktioniert in beiden. Die Regel zum täglichen kostenlosen Audit ist dieselbe; kostenpflichtige zusätzliche Audits gibt es nur im Testnet.
 - **Kosten:** Das erste Audit eines jeden UTC-Tages ist kostenlos; zusätzliche Audits im Testnet kosten Test-QOR; zusätzliche Audits im Mainnet warten bis zum nächsten Tag.
@@ -62,7 +62,7 @@ Führen Sie ein Audit als letzten Schritt vor dem Deployen durch und wiederholen
 
 | Oberfläche | Adresse | Konto |
 | --- | --- | --- |
-| Ein Audit durchführen | `dashboard.qorechain.io/audit` | Anmeldung erforderlich |
+| Ein Audit durchführen | `dashboard.qorechain.io/smart-contract-creator?step=audit` | Anmeldung erforderlich |
 | All Security Audits | `dashboard.qorechain.io/audits` | Keines |
 | Ein Bericht | `dashboard.qorechain.io/audits/<id>` | Keines, wenn öffentlich; sonst der Eigentümer |
 
@@ -73,5 +73,5 @@ Führen Sie ein Audit als letzten Schritt vor dem Deployen durch und wiederholen
 
 ## Verwandte Themen
 
-- [Smart Contract Creator](/dashboard/smart-contract-creator) - Contracts mit QCAIA generieren.
+- [Contract Studio](/dashboard/smart-contract-creator) - Contracts mit QCAIA generieren und deployen.
 - [Post-Quantum-Sicherheit](/architecture/post-quantum-security) - wie QoreChain Konten und Signaturen absichert.

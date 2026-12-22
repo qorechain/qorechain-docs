@@ -228,7 +228,7 @@ pnpm window status
 
 ### デプロイの前にコントラクトを監査する {#vault-audit}
 
-`audit/` フォルダーには、実際のバグを含むコントラクトの最初のドラフトと、修正版が入っています。ダッシュボードの[コントラクト監査](/dashboard/contract-auditor)を使った2段階の流れを示します: ドラフトを監査し、すべての指摘をテスト付きで修正し、最終版のコントラクトを監査して、両方のレポートを保管します。自動監査は、メインネットの前に行う人による監査の代わりにはなりません。Solidity では、量子対応の評価は「Not scored」と表示されますが、これは想定どおりです。EVM では、ポスト量子の検証は precompile を通じてチェーンが行うからです。フォルダー内の `audit/README.md` と、precompile のアドレスとガスについては [EVM Precompile](/developer-guide/evm-precompiles) のページを参照してください。
+`audit/` フォルダーには、実際のバグを含むコントラクトの最初のドラフトと、修正版が入っています。ダッシュボードの Contract Studio の [Audit ステップ](/dashboard/contract-auditor)を使った2段階の流れを示します: ドラフトを監査し、すべての指摘をテスト付きで修正し、最終版のコントラクトを監査して、両方のレポートを保管します。自動監査は、メインネットの前に行う人による監査の代わりにはなりません。Solidity では、量子対応の評価は「Not scored」と表示されますが、これは想定どおりです。EVM では、ポスト量子の検証は precompile を通じてチェーンが行うからです。フォルダー内の `audit/README.md` と、precompile のアドレスとガスについては [EVM Precompile](/developer-guide/evm-precompiles) のページを参照してください。
 
 ## パート2: チェーンが上限を強制する、支払い代行エージェント {#part-2}
 

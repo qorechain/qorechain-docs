@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # ノードとバリデーター
 
-**Nodes & Validators** ページ（サイドバーの **Build** グループ、アドレスは `/tools`。2026年10月27日までは Tools および Tools Hub と呼ばれていました）は、Dashboardの運用者向けページです。次の順序で5つのタブがあります。**Validator Program**、**Validator Application**、**Light Node**、**Node Registration**、**Rollups** です。バリデーターやライトノードを運用したい方、またはアプリケーションロールアップを依頼したい方向けのページです。SDKタブは公開ページの[Developers](/dashboard/developers)に移動しました。Developersページには、ビルダー向けツール（PQC鍵のステータス、シミュレーター、署名プレイグラウンド、QoreXテストウォレット）もあります。
+**Nodes & Validators** ページ（サイドバーの **Network** グループ、項目 **Validators and nodes**、アドレスは `/tools`。2026年10月27日までは Tools および Tools Hub と呼ばれていました）は、Dashboardの運用者向けページです。次の順序で5つのタブがあります。**Validator Program**、**Validator Application**、**Light Node**、**Node Registration**、**Rollups** です。バリデーターやライトノードを運用したい方、またはアプリケーションロールアップを依頼したい方向けのページです。SDKタブは公開ページの[Developers](/dashboard/developers)に移動しました。Developersページには、ビルダー向けツール（PQC鍵のステータス、シミュレーター、署名プレイグラウンド、QoreXテストウォレット）もあります。
 
 ## イノベーション {#innovations}
 
@@ -75,7 +75,7 @@ sidebar_position: 11
 
 ## アクセス方法 {#how-to-access}
 
-- **URL：** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools)、またはサイドバーの **Build** グループにある **Nodes & Validators**。
+- **URL：** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools)、またはサイドバーの **Network** グループにある **Validators and nodes**。
 - **サインイン：** ページ全体で必要です。両方のネットワークで同じです。
 - **ネットワーク：** ヘッダーに従います。$50のライセンス購入はメインネットのみ、無料ライセンスはテストネットのみです。
 - **費用：** 申請は無料です。バリデーターのプログラム手数料は$1,000で、選考通過後にのみ支払います。メインネットのライトノードライセンスは$50、テストネットのライセンスは無料です。

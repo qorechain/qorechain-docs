@@ -234,5 +234,5 @@ L'apprentissage fédéré est actuellement au stade de spécification d'interfac
 ## Voir aussi
 
 * [Moteur de consensus PRISM](/architecture/prism-consensus-engine) — la couche d'IA conçue pour l'optimisation du consensus (observation uniquement aujourd'hui).
-* [Créateur de contrats intelligents](/dashboard/smart-contract-creator) — génération de contrats assistée par l'IA dans le Dashboard.
-* [Auditeur de contrats](/dashboard/contract-auditor) — revue de sécurité de contrats assistée par l'IA.
+* [Contract Studio](/dashboard/smart-contract-creator) : génération, audit et déploiement de contrats assistés par l'IA dans le Dashboard.
+* [Contract Studio : Audit](/dashboard/contract-auditor) — revue de sécurité de contrats assistée par l'IA.

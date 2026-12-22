@@ -234,5 +234,5 @@ L'apprendimento federato è attualmente nella fase di specifica dell'interfaccia
 ## Correlati
 
 * [Motore di Consenso PRISM](/architecture/prism-consensus-engine) — il livello AI progettato per l'ottimizzazione del consenso (oggi solo osservazione).
-* [Smart Contract Creator](/dashboard/smart-contract-creator) — generazione di contratti assistita dall'AI nella Dashboard.
-* [Contract Auditor](/dashboard/contract-auditor) — revisione della sicurezza dei contratti assistita dall'AI.
+* [Contract Studio](/dashboard/smart-contract-creator): generazione, audit e deploy di contratti assistiti dall'AI nella Dashboard.
+* [Contract Studio: Audit](/dashboard/contract-auditor) — revisione della sicurezza dei contratti assistita dall'AI.

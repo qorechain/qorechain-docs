@@ -228,7 +228,7 @@ Muestra lo que queda de la ventana: 1 transacción, exactamente el presupuesto q
 
 ### Audita el contrato antes de desplegarlo {#vault-audit}
 
-La carpeta `audit/` contiene el primer borrador del contrato, con errores reales, y la versión corregida. Muestra un flujo en dos etapas con el [Contract Auditor](/dashboard/contract-auditor) del panel: audita el borrador, corrige cada hallazgo con una prueba, audita el contrato final y conserva ambos informes. Una auditoría automática no sustituye a una auditoría humana antes de mainnet. Para Solidity, la calificación de preparación cuántica muestra "Not scored", y es lo esperado: en la EVM, la comprobación poscuántica la hace la cadena mediante el precompile. Consulta `audit/README.md` en la carpeta y la página [EVM Precompiles](/developer-guide/evm-precompiles) para ver las direcciones de los precompiles y el gas.
+La carpeta `audit/` contiene el primer borrador del contrato, con errores reales, y la versión corregida. Muestra un flujo en dos etapas con el [paso Audit](/dashboard/contract-auditor) del Contract Studio del panel: audita el borrador, corrige cada hallazgo con una prueba, audita el contrato final y conserva ambos informes. Una auditoría automática no sustituye a una auditoría humana antes de mainnet. Para Solidity, la calificación de preparación cuántica muestra "Not scored", y es lo esperado: en la EVM, la comprobación poscuántica la hace la cadena mediante el precompile. Consulta `audit/README.md` en la carpeta y la página [EVM Precompiles](/developer-guide/evm-precompiles) para ver las direcciones de los precompiles y el gas.
 
 ## Parte 2: un agente que paga facturas con límites que aplica la cadena {#part-2}
 

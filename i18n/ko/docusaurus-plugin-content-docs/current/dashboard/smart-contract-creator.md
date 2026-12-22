@@ -1,16 +1,29 @@
 ---
 slug: /dashboard/smart-contract-creator
-title: 스마트 컨트랙트 생성기
-sidebar_label: 스마트 컨트랙트 생성기
+title: Contract Studio
+sidebar_label: Contract Studio
 sidebar_position: 6
 ---
 
-# 스마트 컨트랙트 생성기
+# Contract Studio
 
-**스마트 컨트랙트 생성기**(사이드바 **Build**, 항목 **SC Creator**)는 QoreChain의 AI 어시스턴트인 **QCAIA**를 사용해, 일반 언어로 작성한 설명을 여러분이 선택한 블록체인용 컨트랙트 소스로 바꿔 줍니다. 토큰, NFT 컬렉션, 볼트 또는 멀티시그의 초안이 필요하거나 평소 작성하지 않는 언어로 된 컨트랙트가 필요한 빌더를 위한 도구이며, 이후 검토, 테스트, 배포는 직접 진행합니다.
+**Contract Studio**(사이드바 **Build**)는 **Describe**, **Audit**, **Deploy**의 세 단계로 이루어진 하나의 흐름입니다. 원하는 것을 일반 언어로 설명하면 QoreChain의 AI 어시스턴트인 **QCAIA**가 컨트랙트를 작성하고, 여러분은 이를 감사한 다음 배포하거나 소스를 다운로드합니다. 기존의 별도 항목이던 Smart Contract Creator와 Contract Auditor를 대체합니다. 토큰, NFT 컬렉션, 볼트 또는 멀티시그의 초안이 필요하거나 평소 작성하지 않는 언어로 된 컨트랙트가 필요한 빌더를 위한 도구이며, 이후 검토, 테스트, 배포는 직접 진행합니다.
+
+## 각 컨트랙트를 실행할 수 있는 곳 {#availability}
+
+스튜디오 상단의 **Where it can run** 표는 각 네트워크에서 실시간으로 읽어 옵니다. 2026년 12월 22일에 읽은 내용은 다음과 같습니다.
+
+| 컨트랙트 유형 | 메인넷 | 테스트넷 |
+| --- | --- | --- |
+| EVM (Solidity) | 사용 가능 | 사용 가능 |
+| QoreChain Native (CosmWasm) | Opens after governance vote | 테스트넷, 거버넌스 승인 코드만 |
+| SVM (Solana 프로그램) | Opens after governance vote | 테스트넷 |
+| 기타 체인 | 생성 및 감사만 | 생성 및 감사만 |
+
+**Opens after governance vote**라고 표시된 칸은 해당 네트워크가 그 레인을 아직 열지 않았다는 뜻입니다. 코드 생성, 감사, 다운로드는 그대로 할 수 있습니다.
 
 :::tip 항상 검토하고 테스트하세요
-생성된 코드는 훌륭한 출발점일 뿐 검토를 대체하지 않습니다. 컨트랙트를 읽어 보고, [테스트넷](/getting-started/connecting-to-testnet)에서 테스트하고, 가치 있는 것을 배포하기 전에 [컨트랙트 감사기](/dashboard/contract-auditor)로 점검하세요.
+생성된 코드는 훌륭한 출발점일 뿐 검토를 대체하지 않습니다. 컨트랙트를 읽어 보고, [테스트넷](/getting-started/connecting-to-testnet)에서 테스트하고, 가치 있는 것을 배포하기 전에 [Audit 단계](/dashboard/contract-auditor)를 거치세요.
 :::
 
 ## 혁신 {#innovations}
@@ -19,7 +32,7 @@ sidebar_position: 6
 - **로그인하면 UTC 기준 매일 무료 생성 1회.** 매 UTC 일의 첫 생성은 두 네트워크 모두에서 무료입니다. 그 이후에는 테스트넷에서 "Generation Cost"를 보여 주는 "Confirm Contract Generation" 대화상자를 거쳐 테스트 지갑의 테스트 QOR로 생성마다 비용을 지불합니다. 메인넷에서는 대시보드가 키를 보관하지 않으므로, 이후 생성은 다음 UTC 일까지 거부됩니다.
 - **모든 것을 채워 주는 스타터.** **Token**, **NFT collection**, **Locked vault**, **2-of-3 multisig**는 각각 완전한 프롬프트를 채우고, 대상을 QoreChain으로 설정하며, 템플릿을 선택합니다. "PQC Token"과 "PQC NFT" 템플릿은 ML-DSA-87로 서명하는 계정을 위한 컨트랙트를 설명합니다.
 - **17개 대상 블록체인.** 각 체인마다 고유한 템플릿과 "Custom (describe in prompt)"이 있습니다: QoreChain, Cosmos, Ethereum, Solana, Avalanche, NEAR, Polygon, BSC, TON, Cardano, Polkadot, Tezos, Arbitrum, Optimism, Sui, Aptos, Tron.
-- **메인넷 EVM에서의 논커스터디얼 배포.** 대시보드는 컨트랙트를 컴파일하고 **서명되지 않은** 배포 데이터를 반환합니다. 주입형 EVM 지갑(MetaMask, Rabby, Coinbase Wallet)이 체인 9801을 추가하거나 전환한 뒤 서명하고 브로드캐스트하며, 이후 대시보드가 주소를 기록합니다.
+- **메인넷 EVM에서의 논커스터디얼 배포.** 대시보드는 컨트랙트를 컴파일하고 **서명되지 않은** 배포 데이터를 반환합니다. 여러분의 지갑이 서명하고 브로드캐스트하며, 이후 대시보드가 주소를 기록합니다. 지갑에는 등록된 포스트 양자 키와 열려 있는 EVM 창이 필요하며, 승인하면 **QoreX browser extension**이 이를 제공합니다([아래](#deploy-mainnet) 참조).
 - **테스트넷의 승인된 QoreChain Native 컨트랙트.** 테스트넷 페스트 기간 동안 컨트랙트 업로드는 거버넌스를 통해 검토되므로, 생성된 코드는 업로드되지 않습니다. 승인된 컨트랙트를 인스턴스화하며, 목록은 체인에서 실시간으로 읽어옵니다: CW20 token (cw20-base), NFT collection (cw721-base), Member group (cw4-group), Multisig (cw3-fixed-multisig), Counter example (qore-counter). 인스턴스화 메시지는 미리 채워지며 편집할 수 있습니다.
 - **대화상자에서 컴파일 피드백 제공.** 오류가 인라인으로 표시되고, 대화상자는 추론할 수 없는 생성자 인수를 요청하며, 토큰 필드는 코드 또는 프롬프트에서 미리 읽어 채워집니다.
 - **기본은 비공개, 공개하면 포크 가능.** 소유자가 **Public** 또는 **Private**을 전환하며, 공개 컨트랙트의 소유자가 아닌 사용자는 **Fork**할 수 있습니다.
@@ -28,7 +41,7 @@ sidebar_position: 6
 
 ### 컨트랙트 생성하기
 
-1. **SC Creator**를 엽니다. 페이지 제목은 "What would you like to build?"입니다.
+1. **Contract Studio**를 엽니다. **Describe** 단계에서 시작합니다.
 2. **예시로 시작하거나 직접 설명하세요.** "Or start from an example:" 아래에서 스타터를 선택하거나 **Contract Description**에 직접 작성하세요. 구체적으로 작성할수록 더 좋은 결과를 얻을 수 있습니다.
 3. **Target Blockchain**을 선택합니다. 그 아래에 언어와 카테고리가 표시됩니다("Language: ... | Category: ..."). 체인을 바꾸면 해당 체인의 첫 번째 템플릿이 자동으로 선택되므로, 설명만으로 결과를 만들고 싶다면 **Contract Type**에서 직접 **Custom (describe in prompt)**을 선택하세요.
 4. 로그인한 경우에만: **Generation Tier**(Standard 또는 Premium)를 선택합니다. Premium은 메인넷에서 사용할 수 없습니다.
@@ -38,7 +51,8 @@ sidebar_position: 6
 
 컨트랙트는 구문 강조 뷰로 표시되며 다음 동작을 제공합니다:
 
-- **Deploy**,
+- **Audit this contract**([Audit 단계](/dashboard/contract-auditor)로 이동합니다),
+- **Deploy**(**Deploy** 단계에서),
 - **Edit Now**,
 - **Download File**(선택한 체인에 맞는 형식),
 - **Copy Code**.
@@ -53,19 +67,19 @@ sidebar_position: 6
 
 ### 컨트랙트 배포하기 {#deploy}
 
-배포는 결과 페이지와 편집 페이지에서 할 수 있습니다. 대화상자에는 "Target: TESTNET ... 9800" 또는 "Target: MAINNET ... 9801" 배너가 표시됩니다.
+배포는 스튜디오의 세 번째 단계이며, 저장된 컨트랙트는 편집 페이지에서도 배포할 수 있습니다. 감사를 권장하지만 **Skip the audit**로 건너뛸 수 있습니다. Audit과 Deploy는 로그인이 필요합니다. 대화상자에는 "Target: TESTNET ... 9800" 또는 "Target: MAINNET ... 9801" 배너가 표시됩니다.
 
 #### 메인넷(EVM), 논커스터디얼 {#deploy-mainnet}
 
 대시보드는 여러분의 키를 보관하지 않으며 여러분을 대신해 서명하지도 않습니다.
 
-1. 대상이 QoreChain EVM에서 실행되는 컨트랙트에서 헤더를 **Mainnet**으로 두고 **Deploy**를 선택하세요. 이 브라우저에서 Wallet, Trade 또는 Explorer 개요를 메인넷으로 처음 보는 경우라면 그곳에서 [1회성 위험 고지 동의](/dashboard/overview#risk-acknowledgement)에 동의합니다. 생성기 자체에는 추가 위험 화면이 없습니다.
-2. **Deploy from your wallet**을 선택하세요. 주입형 EVM 지갑이면 어느 것이든 사용할 수 있으며, 대화상자가 직접 네트워크(체인 9801)를 추가하거나 전환합니다.
-3. 체인 v3.2.0부터 EVM 레인은 배포하는 계정이 등록된 ML-DSA-87 키와 QoreX에서 연 **열려 있는 EVM 승인 창**을 보유해야 합니다([MetaMask로 전송](/dashboard/wallet#send-metamask) 참조). 이것이 없으면 체인이 배포를 거부합니다.
-4. 대시보드가 컴파일하고 서명되지 않은 트랜잭션을 지갑에 전달합니다. "Confirm in your wallet..."이 표시될 때까지 기다린 뒤 네트워크, 가스, 데이터를 검토하세요.
+1. 헤더를 **Mainnet**으로 둔 상태에서, QoreChain EVM에서 실행되는 컨트랙트의 **Deploy** 단계를 열거나 저장된 컨트랙트에서 **Deploy**를 선택하세요.
+2. **QoreX browser extension**을 사용하세요. 배포를 승인하면 확장 프로그램이 ML-DSA-87 키를 보유하고 EVM 승인 창을 직접 엽니다. QoreX 휴대폰 앱에서는 아직 이 대화상자로 배포할 수 없습니다.
+3. QoreChain의 모든 EVM 트랜잭션에는 발신자의 등록된 ML-DSA-87 키와 유효한 EVM 승인 창이 필요합니다. MetaMask 같은 다른 주입형 지갑은 포스트 양자 서명을 추가할 수 없으므로, 계정에 이미 둘 다 있고 창이 컨트랙트 생성을 허용하는 경우에만 작동합니다. 그렇지 않으면 대시보드는 아무것도 서명되기 전에 거부합니다([MetaMask로 전송](/dashboard/wallet#send-metamask) 참조).
+4. "Confirm in your wallet..."이 표시될 때까지 기다린 뒤 네트워크, 가스, 데이터를 검토하세요. 가스 한도는 체인의 `tx_max_gas`(v3.3.0부터 16,777,216)를 넘지 않습니다. 그보다 많이 필요한 컨트랙트는 한 번의 트랜잭션으로 배포할 수 없습니다.
 5. 확정되면 대시보드가 컨트랙트 주소를 저장된 컨트랙트와 함께 기록합니다.
 
-메인넷의 다른 대상에는 "Direct deploy not available for this contract"가 표시됩니다. 메인넷에서는 QoreChain Native와 SVM 배포가 제공되지 않으며, 대시보드에서 CosmWasm을 게시하는 기능도 없습니다.
+메인넷에서는 QoreChain Native와 SVM 배포가 열려 있지 않습니다. 스튜디오에는 **Opens after governance vote**가 표시되며, 소스는 다운로드할 수 있습니다.
 
 #### 테스트넷, 원클릭 {#deploy-testnet}
 
@@ -75,10 +89,11 @@ sidebar_position: 6
   2. **Instantiate message (JSON)**를 확인합니다. 토큰 필드에서 미리 채워지며 편집할 수 있습니다. 대시보드가 인식하지 못하는 승인된 코드는 빈 메시지로 표시됩니다.
   3. **Label \***을 설정한 뒤 **Instantiate on Testnet**을 선택합니다. 테스트넷 지갑으로 서명되며, 결과에 컨트랙트 주소와 트랜잭션이 표시됩니다.
   
-  사용자 지정 컨트랙트는 QoreChain EVM(Solidity)으로 배포합니다.
-- 대시보드에서 배포할 수 있는 것은 EVM 컨트랙트와 승인된 QoreChain Native 코드뿐입니다. 다른 EVM 체인(Polygon, BSC, Arbitrum 등)용으로 작성된 컨트랙트는 해당 체인 자체 네트워크가 아니라 QoreChain EVM에 배포되며, 비 EVM 체인용 컨트랙트는 여기에서 배포할 수 없습니다.
+  사용자 지정 컨트랙트는 QoreChain EVM(Solidity)으로 배포합니다. 코드 업로드가 거버넌스로 결정되는 곳에서는 스튜디오가 **Propose this code**도 제공하며, 컴파일된 `.wasm` 파일을 보증금과 함께 거버넌스 제안으로 제출합니다.
+- **SVM:** **Deploy** 단계에서 Solana 프로그램은 클라우드에서 컴파일되어(약 1~2분) 테스트넷 SVM 레인에 배포됩니다.
+- 다른 EVM 체인(Polygon, BSC, Arbitrum 등)용으로 작성된 컨트랙트는 해당 체인 자체 네트워크가 아니라 QoreChain EVM에 배포됩니다. 그 밖의 비 EVM 체인용 컨트랙트는 생성, 감사, 다운로드만 할 수 있습니다.
 
-**최소 예시(테스트넷):** **Token**을 선택하고, **Generate Smart Contract**, Confirm, **Deploy**를 차례로 누른 다음 "CW20 token (cw20-base)"를 선택하고, Label을 `my-token`으로 입력한 뒤 **Instantiate on Testnet**을 선택합니다.
+**최소 예시(테스트넷):** **Token**을 선택하고, **Generate Smart Contract**, Confirm을 누른 다음 **Audit this contract**를 누르거나 **Deploy**로 건너뛰고, "CW20 token (cw20-base)"를 선택하고, Label을 `my-token`으로 입력한 뒤 **Instantiate on Testnet**을 선택합니다.
 
 ### 공유 및 재사용
 
@@ -86,7 +101,7 @@ sidebar_position: 6
 
 ## 접근 방법 {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator) (홈페이지의 **Create Smart Contract**로도 접근할 수 있습니다).
+- **URL:** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator) (홈페이지의 **Create Smart Contract**로도 접근할 수 있습니다). `/audit` 주소는 이제 Audit 단계 `/smart-contract-creator?step=audit`을 엽니다.
 - **계정:** 랜딩 페이지와 무료 생성 1회는 계정 없이 사용할 수 있습니다. 그 외 모든 기능(추가 생성, 저장된 컨트랙트, 컨트랙트 및 편집 페이지, 배포)은 로그인이 필요합니다. [로그인](/dashboard/overview#sign-in)을 참고하세요.
 - **네트워크:** 생성은 두 네트워크 모두에서 작동합니다. 테스트넷 배포는 대시보드 테스트 지갑을, 메인넷 EVM 배포는 본인의 지갑을 사용합니다.
 - **비용:** 매 UTC 일의 첫 생성은 무료입니다. 그 이후 테스트넷 생성은 테스트 QOR로 지불하며, 메인넷 생성은 다음 UTC 일까지 기다려야 합니다. 배포에는 네트워크 가스가 듭니다.
@@ -95,19 +110,20 @@ sidebar_position: 6
 
 | 화면 | 주소 | 네트워크 |
 | --- | --- | --- |
-| 생성기 및 저장된 컨트랙트 | `dashboard.qorechain.io/smart-contract-creator` | 두 네트워크 모두에서 생성 |
-| EVM 배포 | 결과 및 편집 페이지 | 테스트넷은 원클릭, 메인넷은 본인 지갑에서 |
-| QoreChain Native 배포 | 결과 및 편집 페이지 | 테스트넷, 승인된 코드만 |
+| Contract Studio 및 저장된 컨트랙트 | `dashboard.qorechain.io/smart-contract-creator` | 두 네트워크 모두에서 생성 |
+| EVM 배포 | Deploy 단계 및 편집 페이지 | 테스트넷은 원클릭, 메인넷은 본인 지갑에서 |
+| QoreChain Native 배포 | Deploy 단계 및 편집 페이지 | 테스트넷, 승인된 코드; 메인넷은 거버넌스 투표 후 |
+| SVM 배포 | Deploy 단계 및 편집 페이지 | 테스트넷; 메인넷은 거버넌스 투표 후 |
 
 ## 제한 사항 및 알려진 문제 {#limits}
 
-- **제공되지 않음:** Solana 배포(서버가 거부합니다), 메인넷의 Native 또는 SVM 배포, 다른 체인의 퍼블릭 네트워크로의 배포, 메인넷의 Premium.
+- **제공되지 않음:** 거버넌스가 열기 전까지의 메인넷 QoreChain Native 및 SVM 배포, 다른 체인의 퍼블릭 네트워크로의 배포, QoreX 휴대폰 앱에서의 배포, 메인넷의 Premium.
 - **테스트넷 Native 배포**는 거버넌스에서 승인된 코드만 인스턴스화하며, 생성된 소스는 업로드되지 않습니다.
 - **무료 체험 결과**에는 Deploy와 Edit가 없습니다.
 - 배포하기 전에 **모든 것을 검토하세요.** 생성된 코드에는 실수가 포함될 수 있습니다.
 
 ## 관련 문서
 
-- [컨트랙트 감사기](/dashboard/contract-auditor) - 컨트랙트에 대해 보안 분석을 실행합니다.
+- [Contract Studio: 감사](/dashboard/contract-auditor) - 컨트랙트에 대해 보안 분석을 실행합니다.
 - [EVM 개발](/developer-guide/evm-development) - QoreChain 런타임에 컨트랙트 배포하기.
 - [CosmWasm 개발](/developer-guide/cosmwasm-development) - QoreChain Native 런타임.

@@ -234,5 +234,5 @@ Federated learning is currently at the interface specification stage; it is not 
 ## Related
 
 * [PRISM Consensus Engine](/architecture/prism-consensus-engine) — the AI layer designed for consensus optimization (observation only today).
-* [Smart Contract Creator](/dashboard/smart-contract-creator) — AI-assisted contract generation in the Dashboard.
-* [Contract Auditor](/dashboard/contract-auditor) — AI-assisted contract security review.
+* [Contract Studio](/dashboard/smart-contract-creator): AI-assisted contract generation, audit and deployment in the Dashboard.
+* [Contract Studio: Audit](/dashboard/contract-auditor) — AI-assisted contract security review.

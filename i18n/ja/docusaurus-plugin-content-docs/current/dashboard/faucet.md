@@ -56,7 +56,7 @@ sidebar_position: 9
 
 - [ウォレット](/dashboard/wallet)ページで送受信する。
 - QoreSwap のテストトークンで[スワップ](/dashboard/trade)を試す。
-- メインネットに進む前に、[スマートコントラクトクリエーター](/dashboard/smart-contract-creator)からコントラクトをデプロイしてテストする。
+- メインネットに進む前に、[Contract Studio](/dashboard/smart-contract-creator) からコントラクトをデプロイしてテストする。
 - [ノードとバリデーター](/dashboard/tools-hub)のツールを使って、テストネットに対してノードやバリデーターのセットアップをテストする。
 
 ## アクセス方法 {#how-to-access}

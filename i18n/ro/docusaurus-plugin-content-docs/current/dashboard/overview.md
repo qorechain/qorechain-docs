@@ -23,34 +23,29 @@ Această secțiune este un ghid pentru utilizator: ce face fiecare pagină, cum 
 
 ### Structura
 
-**Antet.** Comutatorul de rețea, apoi **Sign In** sau un meniu de profil (Profile, Edit Profile, Theme, Language, Rewards, Referral, Docs, Log out).
+**Antet.** Comutatorul de rețea, apoi **Sign In** sau un meniu de profil (Profile, Edit Profile, Theme, Language, Public sale, Rewards, Referral, Docs, Log out).
 
-**Bara laterală pe desktop, în ordine:**
+**Bara laterală, în ordine:**
 
-| Intrare | Pagină | Ce este |
+| Grup | Intrări | Ce sunt |
 | --- | --- | --- |
-| **Discover** | `/` | Acasă: butoanele din hero **Create Smart Contract** și **Explore Network**, contoarele „Dashboard Overview", liste cu contractele create, ultimele audituri publice și cei mai activi contribuitori, plus un „Developer Toolkit" cu **Start Generating**, **New Audit** și **Claim Tokens**. |
-| **Public Sale** | `/public-sale` | Participanții existenți își văd alocarea, calendarul de vesting și revendicarea. |
-| **Wallet** | [Wallet](/dashboard/wallet) | Sold, istoric, primire și (pe mainnet) trimitere și staking prin QoreX. |
-| **Faucet** | [Faucet](/dashboard/faucet) | Tokenuri de testnet gratuite. |
-| **Explorer** | [Explorer](/dashboard/explorer) | Blocuri, tranzacții, adrese și validatori. |
-| **Trade** | [Trade](/dashboard/trade) | Ecran de swap cu tokenuri de test. |
-| Grupul **Earn** | [Quests](/dashboard/quests) | Quests, Leaderboard, Badges. |
-| **Games** | [Quests](/dashboard/quests#games) | QoreChain Arcade. |
-| Grupul **Build** | [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Nodes & Validators](/dashboard/tools-hub) (`/tools`), [Developers](/dashboard/developers) | Unelte pentru contracte, pagina operatorului (cinci file: Validator Program, Validator Application, Light Node, Node Registration, Rollups) și pagina publică pentru dezvoltatori (șapte file: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). Intrarea Nodes & Validators se numea înainte „Tools"; fila sa SDK s-a mutat la Developers. |
-| **FAQ** | `/faq` | Ajutor în aplicație. Părți din el sunt depășite; acest manual este referința. |
+| **Home** | `/` | Butoanele din hero **Create Smart Contract** și **Explore Network**, contoarele „Dashboard Overview", liste cu contractele create, ultimele audituri publice și cei mai activi contribuitori, plus un „Developer Toolkit" cu **Start Generating**, **New Audit** și **Claim Tokens**. |
+| **Wallet** | [Wallet](/dashboard/wallet), [Faucet](/dashboard/faucet) (doar testnet), [Trade](/dashboard/trade) | Sold, istoric, primire, (pe mainnet) trimitere și staking prin QoreX, tokenuri de testnet gratuite și ecranul de swap cu tokenuri de test. |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator), My contracts (`/contracts`), [Developers](/dashboard/developers) | Descrierea, auditul și implementarea contractelor; contractele tale salvate; pagina publică pentru dezvoltatori (șapte file: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). |
+| **Network** | [Validators and nodes](/dashboard/tools-hub) (`/tools`), Governance (`/governance`), NFT market (`/nft`), Cross-chain (doar testnet), [Explorer](/dashboard/explorer) | Pagina operatorului (cinci file: Validator Program, Validator Application, Light Node, Node Registration, Rollups), paginile de guvernanță și NFT (acțiunile pe mainnet nu sunt încă deschise) și exploratorul de sine stătător de la `explore.qore.network`. |
+| **Earn** | [Quests](/dashboard/quests), Leaderboard, Badges, [Games](/dashboard/quests#games) | Quests și QoreChain Arcade. |
+| **Ecosystem** | Build platform, Docs, Get QoreX, Directory, Build on QoreChain, Grants, Bug bounty, Submit a project | Linkuri care se deschid în afara Dashboard-ului. |
+| (jos) | **FAQ** (`/faq`) | Ajutor în aplicație. Părți din el sunt depășite; acest manual este referința. |
 
 Pagina [Validators](/dashboard/validators) (`/validators`) nu are link în bara laterală; deschide-o după adresă.
-
-**Mobil.** O bară de jos (Discover, Wallet, Faucet, apoi Explorer, Trade, Quests) plus un meniu central în evantai cu restul.
 
 ### Autentificare {#sign-in}
 
 Dashboard-ul are două straturi: un **cont de Dashboard** cu care te autentifici și **portofelul** pe care îl conectezi la el. Navigarea nu necesită niciodată un portofel.
 
 - **Redirecționat la autentificare înainte de încărcarea paginii:** Profile, [Wallet](/dashboard/wallet), Rewards, Referral, [Quests](/dashboard/quests), [Trade](/dashboard/trade), [Faucet](/dashboard/faucet), Connection, Contracts, Public Sale și fiecare pagină de contract salvat `/smart-contract-creator/<id>`.
-- **Afișează un ecran „Authentication Required" când nu ești autentificat:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, [AI Audit](/dashboard/contract-auditor), Badges, Leaderboard și Games.
-- **Deschise fără cont:** pagina principală Discover, paginile de detaliu din [Explorer](/dashboard/explorer) (tranzacție, bloc, adresă, validatori) pe ambele rețele, prezentarea generală din Explorer pe testnet, pagina de întâmpinare [Smart Contract Creator](/dashboard/smart-contract-creator) (o generare gratuită), lista de audituri de la `/audits` și rapoartele publice de audit, precum și pagina [Developers](/dashboard/developers).
+- **Afișează un ecran „Authentication Required" când nu ești autentificat:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, [pașii Audit și Deploy](/dashboard/contract-auditor) din Contract Studio, Badges, Leaderboard și Games.
+- **Deschise fără cont:** pagina principală Discover, paginile de detaliu din [Explorer](/dashboard/explorer) (tranzacție, bloc, adresă, validatori) pe ambele rețele, prezentarea generală din Explorer pe testnet, pasul Describe din [Contract Studio](/dashboard/smart-contract-creator) (o generare gratuită), lista de audituri de la `/audits` și rapoartele publice de audit, precum și pagina [Developers](/dashboard/developers).
 - **Mainnet fără autentificare:** paginile care afișează date de mainnet (contoarele din pagina principală, Wallet, Trade, prezentarea generală din Explorer) arată „Sign in to view mainnet" și un buton **Sign In**.
 
 ### Alege-ți rețeaua {#select-network}
@@ -94,7 +89,7 @@ Odată conectat, pagina Wallet îți afișează adresa cu soldul și istoricul. 
 
 ### Confirmarea de risc unică {#risk-acknowledgement}
 
-Cardul de confirmare apare înaintea primei vizualizări de mainnet în **Wallet**, **Trade**, **prezentarea generală din Explorer** sau **statisticile din pagina principală** într-un browser. Nu este cerut pentru fiecare pagină de mainnet: paginile de detaliu din Explorer, Creator și celelalte pagini se deschid fără el. Acceptă-l o dată per browser; ștergerea datelor browserului îl afișează din nou.
+Cardul de confirmare apare înaintea primei vizualizări de mainnet în **Wallet**, **Trade**, **prezentarea generală din Explorer** sau **statisticile din pagina principală** într-un browser. Nu este cerut pentru fiecare pagină de mainnet: paginile de detaliu din Explorer, Contract Studio și celelalte pagini se deschid fără el. Acceptă-l o dată per browser; ștergerea datelor browserului îl afișează din nou.
 
 ## Cum accesezi {#how-to-access}
 
@@ -113,7 +108,7 @@ Cardul de confirmare apare înaintea primei vizualizări de mainnet în **Wallet
 | Explorer independent | [explore.qore.network](https://explore.qore.network) (o aplicație separată, vezi [Explorer](/dashboard/explorer#standalone-explorer)) | Mainnet și testnet | Niciuna |
 | Endpoint-uri publice | `rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`, cu variantele `*-testnet` | Mainnet și testnet | Niciuna |
 
-Paginile acestei secțiuni: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard și Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) și [Developers](/dashboard/developers).
+Paginile acestei secțiuni: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Contract Studio](/dashboard/smart-contract-creator), [Contract Studio: Audit](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard și Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) și [Developers](/dashboard/developers).
 
 ## Limite și probleme cunoscute {#limits}
 

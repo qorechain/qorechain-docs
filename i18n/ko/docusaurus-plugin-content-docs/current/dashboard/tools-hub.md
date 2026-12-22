@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # 노드 및 검증인
 
-**Nodes & Validators** 페이지(사이드바 **Build** 그룹, 주소 `/tools`; 2026년 10월 27일 이전에는 Tools와 Tools Hub라고 불렀습니다)는 Dashboard의 운영자 페이지입니다. 다섯 개의 탭이 있으며 순서는 **Validator Program**, **Validator Application**, **Light Node**, **Node Registration**, **Rollups**입니다. 검증인이나 라이트 노드를 운영하려는 사람, 또는 애플리케이션 롤업을 요청하려는 사람을 위한 페이지입니다. SDK 탭은 공개 [개발자](/dashboard/developers) 페이지로 옮겨졌으며, 이곳에는 빌더 도구(PQC 키 상태, 시뮬레이터, 서명 플레이그라운드, QoreX test wallet)도 있습니다.
+**Nodes & Validators** 페이지(사이드바 **Network** 그룹의 **Validators and nodes** 항목, 주소 `/tools`; 2026년 10월 27일 이전에는 Tools와 Tools Hub라고 불렀습니다)는 Dashboard의 운영자 페이지입니다. 다섯 개의 탭이 있으며 순서는 **Validator Program**, **Validator Application**, **Light Node**, **Node Registration**, **Rollups**입니다. 검증인이나 라이트 노드를 운영하려는 사람, 또는 애플리케이션 롤업을 요청하려는 사람을 위한 페이지입니다. SDK 탭은 공개 [개발자](/dashboard/developers) 페이지로 옮겨졌으며, 이곳에는 빌더 도구(PQC 키 상태, 시뮬레이터, 서명 플레이그라운드, QoreX test wallet)도 있습니다.
 
 ## 혁신 사항 {#innovations}
 
@@ -75,7 +75,7 @@ sidebar_position: 11
 
 ## 접근 방법 {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), 또는 사이드바 **Build** 그룹의 **Nodes & Validators**.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), 또는 사이드바 **Network** 그룹의 **Validators and nodes**.
 - **로그인:** 두 네트워크 모두에서 페이지 전체에 필요합니다.
 - **네트워크:** 헤더를 따릅니다. $50 라이선스 구매는 메인넷 전용이며, 무료 라이선스는 테스트넷 전용입니다.
 - **비용:** 신청은 무료입니다. 검증인 프로그램 수수료는 $1,000이며 선정된 후에만 납부합니다. 메인넷 라이트 노드 라이선스는 $50이고, 테스트넷 라이선스는 무료입니다.

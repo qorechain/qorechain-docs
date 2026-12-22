@@ -56,7 +56,7 @@ Für das Builder-Fest existieren im Testnet drei zusätzliche Test-Token: **fUSD
 
 - Senden und empfangen Sie auf der [Wallet](/dashboard/wallet)-Seite.
 - Probieren Sie einen [Swap](/dashboard/trade) mit den QoreSwap-Test-Token aus.
-- Deployen und testen Sie Contracts mit dem [Smart Contract Creator](/dashboard/smart-contract-creator), bevor Sie zum Mainnet wechseln.
+- Deployen und testen Sie Contracts mit dem [Contract Studio](/dashboard/smart-contract-creator), bevor Sie zum Mainnet wechseln.
 - Testen Sie ein Node- oder Validator-Setup im Testnet mit den Werkzeugen unter [Nodes & Validators](/dashboard/tools-hub).
 
 ## So greifen Sie darauf zu {#how-to-access}

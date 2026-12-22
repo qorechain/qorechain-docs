@@ -23,34 +23,29 @@ sidebar_position: 1
 
 ### التخطيط
 
-**الترويسة.** مفتاح تبديل الشبكة، ثم **Sign In** أو قائمة الملف الشخصي (Profile وEdit Profile وTheme وLanguage وRewards وReferral وDocs وLog out).
+**الترويسة.** مفتاح تبديل الشبكة، ثم **Sign In** أو قائمة الملف الشخصي (Profile وEdit Profile وTheme وLanguage وPublic sale وRewards وReferral وDocs وLog out).
 
-**الشريط الجانبي على سطح المكتب، بالترتيب:**
+**الشريط الجانبي، بالترتيب:**
 
-| الإدخال | الصفحة | ما هو |
+| المجموعة | الإدخالات | ما هي |
 | --- | --- | --- |
-| **Discover** | `/` | الرئيسية: زرّا الواجهة **Create Smart Contract** و**Explore Network**، وعدّادات "Dashboard Overview"، وقوائم العقود المنشأة وأحدث عمليات التدقيق العامة وأبرز المساهمين، و"Developer Toolkit" مع **Start Generating** و**New Audit** و**Claim Tokens**. |
-| **Public Sale** | `/public-sale` | يرى المشاركون الحاليون تخصيصهم وجدول الاستحقاق والمطالبة. |
-| **Wallet** | [المحفظة](/dashboard/wallet) | الرصيد والسجلّ والاستلام، و(على الشبكة الرئيسية) الإرسال والتخزين عبر QoreX. |
-| **Faucet** | [الصنبور](/dashboard/faucet) | رموز مجانية لشبكة الاختبار. |
-| **Explorer** | [المستكشف](/dashboard/explorer) | الكتل والمعاملات والعناوين والمدقّقون. |
-| **Trade** | [التداول](/dashboard/trade) | شاشة تبادل بالرموز التجريبية. |
-| مجموعة **Earn** | [المهام](/dashboard/quests) | Quests وLeaderboard وBadges. |
-| **Games** | [المهام](/dashboard/quests#games) | QoreChain Arcade. |
-| مجموعة **Build** | [منشئ العقود الذكية](/dashboard/smart-contract-creator)، [مدقّق العقود](/dashboard/contract-auditor)، [العقد والمدقّقون](/dashboard/tools-hub) (`/tools`)، [المطورون](/dashboard/developers) | أدوات العقود، وصفحة المشغّلين (خمسة تبويبات: Validator Program وValidator Application وLight Node وNode Registration وRollups) وصفحة المطورين العامة (سبعة تبويبات: SDKs وTransaction inspector وPQ key status وSimulator وSigning playground وQoreX test wallet وAI agents (MCP)). كان إدخال Nodes & Validators يحمل سابقًا التسمية "Tools"؛ وانتقل تبويب SDK الخاص به إلى المطورين. |
-| **FAQ** | `/faq` | مساعدة داخل التطبيق. أجزاء منها قديمة؛ هذا الدليل هو المرجع. |
+| **Home** | `/` | زرّا الواجهة **Create Smart Contract** و**Explore Network**، وعدّادات "Dashboard Overview"، وقوائم العقود المنشأة وأحدث عمليات التدقيق العامة وأبرز المساهمين، و"Developer Toolkit" مع **Start Generating** و**New Audit** و**Claim Tokens**. |
+| **Wallet** | [المحفظة](/dashboard/wallet)، [الصنبور](/dashboard/faucet) (الشبكة التجريبية فقط)، [التداول](/dashboard/trade) | الرصيد والسجلّ والاستلام، و(على الشبكة الرئيسية) الإرسال والتخزين عبر QoreX، ورموز مجانية لشبكة الاختبار وشاشة تبادل بالرموز التجريبية. |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator)، My contracts (`/contracts`)، [المطورون](/dashboard/developers) | وصف العقود وتدقيقها ونشرها؛ وعقودك المحفوظة؛ وصفحة المطورين العامة (سبعة تبويبات: SDKs وTransaction inspector وPQ key status وSimulator وSigning playground وQoreX test wallet وAI agents (MCP)). |
+| **Network** | [المدقّقون والعقد](/dashboard/tools-hub) (`/tools`)، Governance (`/governance`)، NFT market (`/nft`)، Cross-chain (الشبكة التجريبية فقط)، [المستكشف](/dashboard/explorer) | صفحة المشغّلين (خمسة تبويبات: Validator Program وValidator Application وLight Node وNode Registration وRollups)، وصفحتا الحوكمة وNFT (إجراءات الشبكة الرئيسية غير متاحة بعد)، والمستكشف المستقل على `explore.qore.network`. |
+| **Earn** | [المهام](/dashboard/quests)، Leaderboard، Badges، [الألعاب](/dashboard/quests#games) | المهام وQoreChain Arcade. |
+| **Ecosystem** | Build platform، Docs، Get QoreX، Directory، Build on QoreChain، Grants، Bug bounty، Submit a project | روابط تفتح خارج لوحة التحكم. |
+| (الأسفل) | **FAQ** (`/faq`) | مساعدة داخل التطبيق. أجزاء منها قديمة؛ هذا الدليل هو المرجع. |
 
 صفحة [المدقّقون](/dashboard/validators) (`/validators`) ليس لها رابط في الشريط الجانبي؛ افتحها عبر عنوانها.
-
-**الهاتف المحمول.** شريط سفلي (Discover وWallet وFaucet، ثم Explorer وTrade وQuests) مع قائمة مروحية في الوسط تضم الباقي.
 
 ### تسجيل الدخول {#sign-in}
 
 لوحة التحكم لها طبقتان: **حساب لوحة التحكم** الذي تسجّل الدخول به، و**المحفظة** التي تربطها به. لا يتطلب التصفح محفظة أبدًا.
 
 - **إعادة التوجيه إلى تسجيل الدخول قبل تحميل الصفحة:** الملف الشخصي (Profile)، و[المحفظة](/dashboard/wallet)، وRewards، وReferral، و[المهام](/dashboard/quests)، و[التداول](/dashboard/trade)، و[الصنبور](/dashboard/faucet)، وConnection، وContracts، وPublic Sale، وكل صفحة عقد محفوظ `/smart-contract-creator/<id>`.
-- **تعرض شاشة "Authentication Required" عندما تكون غير مسجّل الدخول:** [العقد والمدقّقون](/dashboard/tools-hub)، و[المدقّقون](/dashboard/validators)، وFAQ، و[تدقيق الذكاء الاصطناعي](/dashboard/contract-auditor)، وBadges، وLeaderboard، وGames.
-- **مفتوحة دون حساب:** الصفحة الرئيسية Discover، وصفحات تفاصيل [المستكشف](/dashboard/explorer) (المعاملة والكتلة والعنوان والمدقّقون) على الشبكتين، ونظرة المستكشف العامة على شبكة الاختبار، وصفحة [منشئ العقود الذكية](/dashboard/smart-contract-creator) الرئيسية (عملية إنشاء مجانية واحدة)، وقائمة عمليات التدقيق في `/audits` وتقارير التدقيق العامة، وصفحة [المطورون](/dashboard/developers).
+- **تعرض شاشة "Authentication Required" عندما تكون غير مسجّل الدخول:** [العقد والمدقّقون](/dashboard/tools-hub)، و[المدقّقون](/dashboard/validators)، وFAQ، و[خطوتا Audit وDeploy](/dashboard/contract-auditor) في Contract Studio، وBadges، وLeaderboard، وGames.
+- **مفتوحة دون حساب:** الصفحة الرئيسية Discover، وصفحات تفاصيل [المستكشف](/dashboard/explorer) (المعاملة والكتلة والعنوان والمدقّقون) على الشبكتين، ونظرة المستكشف العامة على شبكة الاختبار، وخطوة Describe في [Contract Studio](/dashboard/smart-contract-creator) (عملية إنشاء مجانية واحدة)، وقائمة عمليات التدقيق في `/audits` وتقارير التدقيق العامة، وصفحة [المطورون](/dashboard/developers).
 - **الشبكة الرئيسية وأنت غير مسجّل الدخول:** الصفحات التي تعرض بيانات الشبكة الرئيسية (عدّادات الصفحة الرئيسية، والمحفظة، والتداول، ونظرة المستكشف العامة) تعرض "Sign in to view mainnet" وزر **Sign In**.
 
 ### اختر شبكتك {#select-network}
@@ -94,7 +89,7 @@ sidebar_position: 1
 
 ### إقرار المخاطر لمرة واحدة {#risk-acknowledgement}
 
-تظهر بطاقة الإقرار قبل أول عرض لـ **Wallet** أو **Trade** أو **نظرة المستكشف العامة** أو **إحصاءات الصفحة الرئيسية** على الشبكة الرئيسية في المتصفح. وهي غير مطلوبة لكل صفحة على الشبكة الرئيسية: فصفحات تفاصيل المستكشف والمنشئ والصفحات الأخرى تُفتح بدونها. اقبله مرة واحدة لكل متصفح؛ ومسح بيانات المتصفح يعيد إظهاره.
+تظهر بطاقة الإقرار قبل أول عرض لـ **Wallet** أو **Trade** أو **نظرة المستكشف العامة** أو **إحصاءات الصفحة الرئيسية** على الشبكة الرئيسية في المتصفح. وهي غير مطلوبة لكل صفحة على الشبكة الرئيسية: فصفحات تفاصيل المستكشف وصفحة Contract Studio والصفحات الأخرى تُفتح بدونها. اقبله مرة واحدة لكل متصفح؛ ومسح بيانات المتصفح يعيد إظهاره.
 
 ## كيفية الوصول {#how-to-access}
 
@@ -113,7 +108,7 @@ sidebar_position: 1
 | المستكشف المستقل | [explore.qore.network](https://explore.qore.network) (تطبيق منفصل، راجع [المستكشف](/dashboard/explorer#standalone-explorer)) | الشبكة الرئيسية وشبكة الاختبار | لا يوجد |
 | نقاط النهاية العامة | `rpc.qore.host` و`api.qore.host` و`evm.qore.host` و`svm.qore.host`، مع النسخ `*-testnet` | الشبكة الرئيسية وشبكة الاختبار | لا يوجد |
 
-صفحات هذا القسم: [المستكشف](/dashboard/explorer)، [المحفظة](/dashboard/wallet)، [التداول](/dashboard/trade)، [الجسر](/dashboard/bridge)، [منشئ العقود الذكية](/dashboard/smart-contract-creator)، [مدقّق العقود](/dashboard/contract-auditor)، [التحصيص والمدقّقون](/dashboard/staking-and-validators)، [المدقّقون](/dashboard/validators)، [الصنبور](/dashboard/faucet)، [المهام والشارات ولوحة المتصدرين والألعاب](/dashboard/quests)، [العقد والمدقّقون](/dashboard/tools-hub) و[المطورون](/dashboard/developers).
+صفحات هذا القسم: [المستكشف](/dashboard/explorer)، [المحفظة](/dashboard/wallet)، [التداول](/dashboard/trade)، [الجسر](/dashboard/bridge)، [Contract Studio](/dashboard/smart-contract-creator)، [Contract Studio: التدقيق](/dashboard/contract-auditor)، [التحصيص والمدقّقون](/dashboard/staking-and-validators)، [المدقّقون](/dashboard/validators)، [الصنبور](/dashboard/faucet)، [المهام والشارات ولوحة المتصدرين والألعاب](/dashboard/quests)، [العقد والمدقّقون](/dashboard/tools-hub) و[المطورون](/dashboard/developers).
 
 ## الحدود والمشكلات المعروفة {#limits}
 

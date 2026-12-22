@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Düğümler ve Doğrulayıcılar
 
-**Nodes & Validators** sayfası (kenar çubuğu **Build** grubu, adres `/tools`; 27 Ekim 2026'dan önce Tools ve Tools Hub olarak adlandırılıyordu), Dashboard'un operatör sayfasıdır. Şu sırayla beş sekmesi vardır: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** ve **Rollups**. Bir doğrulayıcı veya hafif düğüm çalıştırmak ya da bir uygulama rollup'ı talep etmek isteyenler içindir. SDK sekmesi, geliştirici araçlarını da içeren (PQC anahtar durumu, simülatör, imzalama oyun alanı, QoreX test cüzdanı) herkese açık [Geliştiriciler](/dashboard/developers) sayfasına taşındı.
+**Nodes & Validators** sayfası (kenar çubuğu **Network** grubu, **Validators and nodes** girişi, adres `/tools`; 27 Ekim 2026'dan önce Tools ve Tools Hub olarak adlandırılıyordu), Dashboard'un operatör sayfasıdır. Şu sırayla beş sekmesi vardır: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** ve **Rollups**. Bir doğrulayıcı veya hafif düğüm çalıştırmak ya da bir uygulama rollup'ı talep etmek isteyenler içindir. SDK sekmesi, geliştirici araçlarını da içeren (PQC anahtar durumu, simülatör, imzalama oyun alanı, QoreX test cüzdanı) herkese açık [Geliştiriciler](/dashboard/developers) sayfasına taşındı.
 
 ## Yenilikler {#innovations}
 
@@ -75,7 +75,7 @@ Sekmenin başlığı **Request a Rollup**'tır. Formu doldurun: bir ad, sanal ma
 
 ## Nasıl erişilir {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools) veya kenar çubuğu **Build** grubunda **Nodes & Validators**.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools) veya kenar çubuğu **Network** grubunda **Validators and nodes**.
 - **Oturum açma:** her iki ağda da sayfanın tamamı için gereklidir.
 - **Ağ:** üst bilgiyi izleyin. $50'lık lisans satın alma yalnızca mainnet içindir; ücretsiz lisans yalnızca testnet içindir.
 - **Maliyetler:** başvurmak ücretsizdir; doğrulayıcı program ücreti $1,000'dır ve yalnızca seçildikten sonra ödenir; bir mainnet hafif düğüm lisansı $50'dır; testnet lisansı ücretsizdir.

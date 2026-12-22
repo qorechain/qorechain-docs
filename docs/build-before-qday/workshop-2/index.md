@@ -228,7 +228,7 @@ Shows what is left of the window: 1 transaction, exactly the budget you gave it.
 
 ### Audit the contract before you deploy {#vault-audit}
 
-The `audit/` folder holds the first draft of the contract, with real bugs, and the fixed version. It shows a two-stage flow with the dashboard's [Contract Auditor](/dashboard/contract-auditor): audit the draft, fix every finding with a test, audit the final contract and keep both reports. An automatic audit does not replace a human audit before mainnet. For Solidity the quantum readiness rating shows "Not scored", which is expected: on the EVM the post-quantum check is done by the chain through the precompile. See `audit/README.md` in the folder, and the [EVM Precompiles](/developer-guide/evm-precompiles) page for the precompile addresses and gas.
+The `audit/` folder holds the first draft of the contract, with real bugs, and the fixed version. It shows a two-stage flow with the [Audit step](/dashboard/contract-auditor) of the dashboard's Contract Studio: audit the draft, fix every finding with a test, audit the final contract and keep both reports. An automatic audit does not replace a human audit before mainnet. For Solidity the quantum readiness rating shows "Not scored", which is expected: on the EVM the post-quantum check is done by the chain through the precompile. See `audit/README.md` in the folder, and the [EVM Precompiles](/developer-guide/evm-precompiles) page for the precompile addresses and gas.
 
 ## Part 2: a bill-paying agent with limits the chain enforces {#part-2}
 

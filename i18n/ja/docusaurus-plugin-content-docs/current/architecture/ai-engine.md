@@ -234,5 +234,5 @@ Pending --> Training --> Aggregating --> Complete
 ## 関連項目
 
 * [PRISMコンセンサスエンジン](/architecture/prism-consensus-engine) — コンセンサス最適化のために設計されたAI層（現時点では観測のみ）。
-* [スマートコントラクトクリエーター](/dashboard/smart-contract-creator) — ダッシュボードでのAI支援コントラクト生成。
-* [コントラクト監査ツール](/dashboard/contract-auditor) — AI支援によるコントラクトセキュリティレビュー。
+* [Contract Studio](/dashboard/smart-contract-creator)：ダッシュボードでのAI支援コントラクト生成、監査、デプロイ。
+* [Contract Studio: 監査](/dashboard/contract-auditor) — AI支援によるコントラクトセキュリティレビュー。

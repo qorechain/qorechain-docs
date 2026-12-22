@@ -56,7 +56,7 @@ Existen tres tokens de prueba adicionales en la testnet para el fest de builders
 
 - Envía y recibe en la página del [Monedero](/dashboard/wallet).
 - Prueba un [swap](/dashboard/trade) con los tokens de prueba de QoreSwap.
-- Despliega y prueba contratos desde el [Creador de contratos inteligentes](/dashboard/smart-contract-creator) antes de pasar a mainnet.
+- Despliega y prueba contratos desde [Contract Studio](/dashboard/smart-contract-creator) antes de pasar a mainnet.
 - Prueba la configuración de un nodo o validador en testnet con las herramientas de [Nodos y validadores](/dashboard/tools-hub).
 
 ## Cómo acceder {#how-to-access}

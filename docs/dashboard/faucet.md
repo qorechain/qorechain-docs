@@ -56,7 +56,7 @@ Three extra test tokens exist on the testnet for the builder fest: **fUSD** (Fes
 
 - Send and receive on the [Wallet](/dashboard/wallet) page.
 - Try a [swap](/dashboard/trade) with the QoreSwap test tokens.
-- Deploy and test contracts from the [Smart Contract Creator](/dashboard/smart-contract-creator) before moving to mainnet.
+- Deploy and test contracts from the [Contract Studio](/dashboard/smart-contract-creator) before moving to mainnet.
 - Test a node or validator setup against testnet with the tools on [Nodes & Validators](/dashboard/tools-hub).
 
 ## How to access {#how-to-access}

@@ -23,34 +23,29 @@ Bu bölüm bir kullanıcı kılavuzudur: her sayfanın ne işe yaradığı, nas�
 
 ### Düzen
 
-**Başlık.** Ağ anahtarı, ardından **Sign In** veya bir profil menüsü (Profile, Edit Profile, Theme, Language, Rewards, Referral, Docs, Log out).
+**Başlık.** Ağ anahtarı, ardından **Sign In** veya bir profil menüsü (Profile, Edit Profile, Theme, Language, Public sale, Rewards, Referral, Docs, Log out).
 
-**Masaüstü kenar çubuğu, sırasıyla:**
+**Kenar çubuğu, sırasıyla:**
 
-| Giriş | Sayfa | Nedir |
+| Grup | Girişler | Nedir |
 | --- | --- | --- |
-| **Discover** | `/` | Ana sayfa: **Create Smart Contract** ve **Explore Network** hero düğmeleri, "Dashboard Overview" sayaçları, oluşturulan sözleşmelerin, son herkese açık denetimlerin ve en iyi katkıda bulunanların listeleri ve **Start Generating**, **New Audit** ve **Claim Tokens** içeren bir "Developer Toolkit". |
-| **Public Sale** | `/public-sale` | Mevcut katılımcılar tahsisatlarını, vesting zaman çizelgesini ve claim işlemini görür. |
-| **Wallet** | [Wallet](/dashboard/wallet) | Bakiye, geçmiş, alma ve (mainnet) QoreX üzerinden gönderme ve stake etme. |
-| **Faucet** | [Faucet](/dashboard/faucet) | Ücretsiz testnet tokenleri. |
-| **Explorer** | [Explorer](/dashboard/explorer) | Bloklar, işlemler, adresler ve doğrulayıcılar. |
-| **Trade** | [Trade](/dashboard/trade) | Test tokeni takas ekranı. |
-| **Earn** grubu | [Quests](/dashboard/quests) | Quests, Leaderboard, Badges. |
-| **Games** | [Quests](/dashboard/quests#games) | QoreChain Arcade. |
-| **Build** grubu | [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Nodes & Validators](/dashboard/tools-hub) (`/tools`), [Developers](/dashboard/developers) | Sözleşme araçları, operatör sayfası (beş sekme: Validator Program, Validator Application, Light Node, Node Registration, Rollups) ve herkese açık geliştirici sayfası (yedi sekme: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). Nodes & Validators girişi eskiden "Tools" olarak etiketlenirdi; SDK sekmesi Developers sayfasına taşındı. |
-| **FAQ** | `/faq` | Uygulama içi yardım. Bir kısmı güncel değildir; başvuru kaynağı bu kılavuzdur. |
+| **Home** | `/` | **Create Smart Contract** ve **Explore Network** hero düğmeleri, "Dashboard Overview" sayaçları, oluşturulan sözleşmelerin, son herkese açık denetimlerin ve en iyi katkıda bulunanların listeleri ve **Start Generating**, **New Audit** ve **Claim Tokens** içeren bir "Developer Toolkit". |
+| **Wallet** | [Wallet](/dashboard/wallet), [Faucet](/dashboard/faucet) (yalnızca testnet), [Trade](/dashboard/trade) | Bakiye, geçmiş, alma, (mainnet) QoreX üzerinden gönderme ve stake etme, ücretsiz testnet tokenleri ve test tokeni takas ekranı. |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator), My contracts (`/contracts`), [Developers](/dashboard/developers) | Sözleşmeleri tanımlama, denetleme ve dağıtma; kayıtlı sözleşmeleriniz; herkese açık geliştirici sayfası (yedi sekme: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). |
+| **Network** | [Validators and nodes](/dashboard/tools-hub) (`/tools`), Governance (`/governance`), NFT market (`/nft`), Cross-chain (yalnızca testnet), [Explorer](/dashboard/explorer) | Operatör sayfası (beş sekme: Validator Program, Validator Application, Light Node, Node Registration, Rollups), yönetişim ve NFT sayfaları (mainnet işlemleri henüz açık değil) ve `explore.qore.network` adresindeki bağımsız gezgin. |
+| **Earn** | [Quests](/dashboard/quests), Leaderboard, Badges, [Games](/dashboard/quests#games) | Quests ve QoreChain Arcade. |
+| **Ecosystem** | Build platform, Docs, Get QoreX, Directory, Build on QoreChain, Grants, Bug bounty, Submit a project | Dashboard dışında açılan bağlantılar. |
+| (altta) | **FAQ** (`/faq`) | Uygulama içi yardım. Bir kısmı güncel değildir; başvuru kaynağı bu kılavuzdur. |
 
 [Validators](/dashboard/validators) sayfasının (`/validators`) kenar çubuğunda bağlantısı yoktur; adresiyle açın.
-
-**Mobil.** Alt çubuk (Discover, Wallet, Faucet, ardından Explorer, Trade, Quests) ve geri kalanını içeren ortadaki bir yelpaze menü.
 
 ### Oturum açın {#sign-in}
 
 Dashboard'un iki katmanı vardır: oturum açtığınız bir **Dashboard hesabı** ve ona bağladığınız **cüzdan**. Gezinmek hiçbir zaman cüzdan gerektirmez.
 
 - **Sayfa yüklenmeden önce oturum açmaya yönlendirilenler:** Profile, [Wallet](/dashboard/wallet), Rewards, Referral, [Quests](/dashboard/quests), [Trade](/dashboard/trade), [Faucet](/dashboard/faucet), Connection, Contracts, Public Sale ve kayıtlı her sözleşme sayfası `/smart-contract-creator/<id>`.
-- **Oturum kapalıyken "Authentication Required" ekranı gösterenler:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, [AI Audit](/dashboard/contract-auditor), Badges, Leaderboard ve Games.
-- **Hesap olmadan açık olanlar:** Discover ana sayfası, her iki ağdaki [Explorer](/dashboard/explorer) ayrıntı sayfaları (işlem, blok, adres, doğrulayıcılar), testnet'teki Explorer genel bakışı, [Smart Contract Creator](/dashboard/smart-contract-creator) açılış sayfası (bir ücretsiz üretim), `/audits` adresindeki denetim listesi ve herkese açık denetim raporları ile [Developers](/dashboard/developers) sayfası.
+- **Oturum kapalıyken "Authentication Required" ekranı gösterenler:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, Contract Studio'nun [Audit ve Deploy adımları](/dashboard/contract-auditor), Badges, Leaderboard ve Games.
+- **Hesap olmadan açık olanlar:** Discover ana sayfası, her iki ağdaki [Explorer](/dashboard/explorer) ayrıntı sayfaları (işlem, blok, adres, doğrulayıcılar), testnet'teki Explorer genel bakışı, [Contract Studio](/dashboard/smart-contract-creator) Describe adımı (bir ücretsiz üretim), `/audits` adresindeki denetim listesi ve herkese açık denetim raporları ile [Developers](/dashboard/developers) sayfası.
 - **Oturum kapalıyken mainnet:** mainnet verilerini gösteren sayfalar (ana sayfa sayaçları, Wallet, Trade, Explorer genel bakışı) "Sign in to view mainnet" yazısını ve bir **Sign In** düğmesini gösterir.
 
 ### Ağınızı seçin {#select-network}
@@ -94,7 +89,7 @@ Bağlandıktan sonra, Wallet sayfası adresinizi bakiyesi ve geçmişiyle göste
 
 ### Tek seferlik risk onayı {#risk-acknowledgement}
 
-Onay kartı, bir tarayıcıda ilk mainnet **Wallet**, **Trade**, **Explorer genel bakışı** veya **ana sayfa istatistikleri** görünümünden önce görünür. Her mainnet sayfası için gerekli değildir: Explorer ayrıntı sayfaları, Creator ve diğer sayfalar onsuz açılır. Tarayıcı başına bir kez kabul edin; tarayıcının verilerini temizlemek onu yeniden gösterir.
+Onay kartı, bir tarayıcıda ilk mainnet **Wallet**, **Trade**, **Explorer genel bakışı** veya **ana sayfa istatistikleri** görünümünden önce görünür. Her mainnet sayfası için gerekli değildir: Explorer ayrıntı sayfaları, Contract Studio ve diğer sayfalar onsuz açılır. Tarayıcı başına bir kez kabul edin; tarayıcının verilerini temizlemek onu yeniden gösterir.
 
 ## Nasıl erişilir {#how-to-access}
 
@@ -113,7 +108,7 @@ Onay kartı, bir tarayıcıda ilk mainnet **Wallet**, **Trade**, **Explorer gene
 | Bağımsız explorer | [explore.qore.network](https://explore.qore.network) (ayrı bir uygulama, bkz. [Explorer](/dashboard/explorer#standalone-explorer)) | Mainnet ve testnet | Yok |
 | Herkese açık endpoint'ler | `rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`, `*-testnet` varyantlarıyla | Mainnet ve testnet | Yok |
 
-Bu bölümün sayfaları: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard ve Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) ve [Developers](/dashboard/developers).
+Bu bölümün sayfaları: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Contract Studio](/dashboard/smart-contract-creator), [Contract Studio: Denetim](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard ve Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) ve [Developers](/dashboard/developers).
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 

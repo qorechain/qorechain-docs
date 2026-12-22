@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Noduri și validatori
 
-Pagina **Nodes & Validators** (grupul **Build** din bara laterală, adresa `/tools`; se numea Tools și Tools Hub înainte de 27 octombrie 2026) este pagina pentru operatori a Dashboard-ului. Are cinci tab-uri, în această ordine: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** și **Rollups**. Este destinată celor care vor să ruleze un validator sau un light node ori să ceară un rollup de aplicație. Tab-ul SDK s-a mutat pe pagina publică [Developers](/dashboard/developers), care conține și uneltele pentru constructori (starea cheii PQC, simulatorul, signing playground, QoreX test wallet).
+Pagina **Nodes & Validators** (grupul **Network** din bara laterală, intrarea **Validators and nodes**, adresa `/tools`; se numea Tools și Tools Hub înainte de 27 octombrie 2026) este pagina pentru operatori a Dashboard-ului. Are cinci tab-uri, în această ordine: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** și **Rollups**. Este destinată celor care vor să ruleze un validator sau un light node ori să ceară un rollup de aplicație. Tab-ul SDK s-a mutat pe pagina publică [Developers](/dashboard/developers), care conține și uneltele pentru constructori (starea cheii PQC, simulatorul, signing playground, QoreX test wallet).
 
 ## Inovații {#innovations}
 
@@ -75,7 +75,7 @@ Tab-ul se numește **Request a Rollup**. Completați formularul: un nume, mașin
 
 ## Cum se accesează {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools) sau **Nodes & Validators** în grupul **Build** din bara laterală.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools) sau **Validators and nodes** în grupul **Network** din bara laterală.
 - **Autentificare:** necesară pentru întreaga pagină, pe ambele rețele.
 - **Rețea:** urmează antetul. Cumpărarea licenței de $50 este doar pe mainnet; licența gratuită este doar pe testnet.
 - **Costuri:** aplicarea este gratuită; taxa programului de validatori este de $1,000 și se plătește doar după selecție; o licență de light node pe mainnet costă $50; licența de testnet este gratuită.

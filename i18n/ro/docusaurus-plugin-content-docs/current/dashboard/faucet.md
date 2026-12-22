@@ -56,7 +56,7 @@ Trei tokenuri de test suplimentare există pe testnet pentru fest-ul builderilor
 
 - Trimite și primește pe pagina [Wallet](/dashboard/wallet).
 - Încearcă un [swap](/dashboard/trade) cu tokenurile de test QoreSwap.
-- Fă deploy și testează contracte din [Smart Contract Creator](/dashboard/smart-contract-creator) înainte de a trece la mainnet.
+- Fă deploy și testează contracte din [Contract Studio](/dashboard/smart-contract-creator) înainte de a trece la mainnet.
 - Testează configurarea unui nod sau a unui validator pe testnet cu instrumentele din [Noduri și validatori](/dashboard/tools-hub).
 
 ## Cum se accesează {#how-to-access}

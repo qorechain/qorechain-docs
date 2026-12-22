@@ -228,7 +228,7 @@ Mostra che cosa resta della finestra: 1 transazione, esattamente il budget che l
 
 ### Fai l'audit del contratto prima di distribuirlo {#vault-audit}
 
-La cartella `audit/` contiene la prima bozza del contratto, con bug veri, e la versione corretta. Mostra un flusso in due fasi con il [Contract Auditor](/dashboard/contract-auditor) della dashboard: fai l'audit della bozza, correggi ogni risultato con un test, fai l'audit del contratto finale e conserva entrambi i report. Un audit automatico non sostituisce un audit umano prima della mainnet. Per Solidity la valutazione di prontezza quantistica mostra "Not scored", ed è normale: sull'EVM il controllo post-quantistico lo fa la catena tramite il precompile. Vedi `audit/README.md` nella cartella e la pagina [Precompile EVM](/developer-guide/evm-precompiles) per gli indirizzi dei precompile e il gas.
+La cartella `audit/` contiene la prima bozza del contratto, con bug veri, e la versione corretta. Mostra un flusso in due fasi con il [passo Audit](/dashboard/contract-auditor) del Contract Studio della dashboard: fai l'audit della bozza, correggi ogni risultato con un test, fai l'audit del contratto finale e conserva entrambi i report. Un audit automatico non sostituisce un audit umano prima della mainnet. Per Solidity la valutazione di prontezza quantistica mostra "Not scored", ed è normale: sull'EVM il controllo post-quantistico lo fa la catena tramite il precompile. Vedi `audit/README.md` nella cartella e la pagina [Precompile EVM](/developer-guide/evm-precompiles) per gli indirizzi dei precompile e il gas.
 
 ## Parte 2: un agente che paga le bollette con limiti imposti dalla catena {#part-2}
 

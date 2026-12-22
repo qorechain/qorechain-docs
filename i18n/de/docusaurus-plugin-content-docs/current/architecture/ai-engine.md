@@ -234,5 +234,5 @@ Das föderierte Lernen befindet sich derzeit im Stadium der Schnittstellenspezif
 ## Verwandte Themen
 
 * [PRISM Consensus Engine](/architecture/prism-consensus-engine) — die für die Konsensoptimierung vorgesehene KI-Schicht (derzeit nur Beobachtung).
-* [Smart Contract Creator](/dashboard/smart-contract-creator) — KI-gestützte Vertragsgenerierung im Dashboard.
-* [Contract Auditor](/dashboard/contract-auditor) — KI-gestützte Sicherheitsprüfung von Verträgen.
+* [Contract Studio](/dashboard/smart-contract-creator): KI-gestützte Generierung, Prüfung und Deployment von Verträgen im Dashboard.
+* [Contract Studio: Audit](/dashboard/contract-auditor): KI-gestützte Sicherheitsprüfung von Verträgen.

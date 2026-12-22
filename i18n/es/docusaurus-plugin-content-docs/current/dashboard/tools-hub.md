@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Nodes & Validators
 
-La página **Nodes & Validators** (barra lateral grupo **Build**, dirección `/tools`; se llamaba Tools y Tools Hub antes del 27 de octubre de 2026) es la página de operador del Dashboard. Tiene cinco pestañas, en este orden: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** y **Rollups**. Está pensada para quienes quieren ejecutar un validador o un light node, o solicitar un rollup de aplicación. La pestaña SDK pasó a la página pública [Developers](/dashboard/developers), que también contiene las herramientas para constructores (estado de la clave PQC, simulador, signing playground, QoreX test wallet).
+La página **Nodes & Validators** (barra lateral grupo **Network**, entrada **Validators and nodes**, dirección `/tools`; se llamaba Tools y Tools Hub antes del 27 de octubre de 2026) es la página de operador del Dashboard. Tiene cinco pestañas, en este orden: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** y **Rollups**. Está pensada para quienes quieren ejecutar un validador o un light node, o solicitar un rollup de aplicación. La pestaña SDK pasó a la página pública [Developers](/dashboard/developers), que también contiene las herramientas para constructores (estado de la clave PQC, simulador, signing playground, QoreX test wallet).
 
 ## Innovaciones {#innovations}
 
@@ -75,7 +75,7 @@ La pestaña se titula **Request a Rollup**. Completa el formulario: un nombre, l
 
 ## Cómo acceder {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), o **Nodes & Validators** en el grupo **Build** de la barra lateral.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), o **Validators and nodes** en el grupo **Network** de la barra lateral.
 - **Inicio de sesión:** obligatorio para toda la página, en ambas redes.
 - **Red:** sigue el encabezado. La compra de la licencia de $50 es solo de mainnet; la licencia gratuita es solo de testnet.
 - **Costes:** presentar la solicitud es gratis; la tarifa del programa de validadores es de $1,000 y se paga solo tras la selección; una licencia de light node de mainnet cuesta $50; la licencia de testnet es gratuita.

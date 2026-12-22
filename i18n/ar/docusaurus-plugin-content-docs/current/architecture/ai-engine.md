@@ -234,5 +234,5 @@ Pending --> Training --> Aggregating --> Complete
 ## ذات صلة
 
 * [محرك إجماع PRISM](/architecture/prism-consensus-engine) — طبقة الذكاء الاصطناعي المصمَّمة لتحسين الإجماع (مراقبة فقط حالياً).
-* [منشئ العقود الذكية](/dashboard/smart-contract-creator) — توليد العقود بمساعدة الذكاء الاصطناعي في لوحة التحكم.
-* [مدقق العقود](/dashboard/contract-auditor) — مراجعة أمان العقود بمساعدة الذكاء الاصطناعي.
+* [Contract Studio](/dashboard/smart-contract-creator): إنشاء العقود وتدقيقها ونشرها بمساعدة الذكاء الاصطناعي في لوحة التحكم.
+* [Contract Studio: التدقيق](/dashboard/contract-auditor): مراجعة أمان العقود بمساعدة الذكاء الاصطناعي.

@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Nodes & Validators
 
-La pagina **Nodes & Validators** (barra laterale gruppo **Build**, indirizzo `/tools`; prima del 27 ottobre 2026 si chiamava Tools e Tools Hub) è la pagina per gli operatori della Dashboard. Ha cinque schede, in questo ordine: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** e **Rollups**. È pensata per chi vuole gestire un validatore o un light node, o richiedere un rollup applicativo. La scheda SDK si è spostata nella pagina pubblica [Sviluppatori](/dashboard/developers), che contiene anche gli strumenti per chi costruisce (stato delle chiavi PQC, simulatore, signing playground, QoreX test wallet).
+La pagina **Nodes & Validators** (gruppo **Network** della barra laterale, voce **Validators and nodes**, indirizzo `/tools`; prima del 27 ottobre 2026 si chiamava Tools e Tools Hub) è la pagina per gli operatori della Dashboard. Ha cinque schede, in questo ordine: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** e **Rollups**. È pensata per chi vuole gestire un validatore o un light node, o richiedere un rollup applicativo. La scheda SDK si è spostata nella pagina pubblica [Sviluppatori](/dashboard/developers), che contiene anche gli strumenti per chi costruisce (stato delle chiavi PQC, simulatore, signing playground, QoreX test wallet).
 
 ## Innovazioni {#innovations}
 
@@ -75,7 +75,7 @@ La scheda si intitola **Request a Rollup**. Compila il modulo: un nome, la macch
 
 ## Come accedere {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), oppure **Nodes & Validators** nel gruppo **Build** della barra laterale.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), oppure **Validators and nodes** nel gruppo **Network** della barra laterale.
 - **Accesso:** richiesto per l'intera pagina, su entrambe le reti.
 - **Rete:** segui l'intestazione. L'acquisto della licenza da $50 è solo mainnet; la licenza gratuita è solo testnet.
 - **Costi:** fare domanda è gratuito; la quota di programma per i validatori è di $1,000 e si paga solo dopo la selezione; una licenza light node mainnet costa $50; la licenza testnet è gratuita.

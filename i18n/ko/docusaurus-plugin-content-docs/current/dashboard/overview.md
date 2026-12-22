@@ -23,34 +23,29 @@ sidebar_position: 1
 
 ### 레이아웃
 
-**헤더.** 네트워크 전환, 그다음 **Sign In** 또는 프로필 메뉴(Profile, Edit Profile, Theme, Language, Rewards, Referral, Docs, Log out).
+**헤더.** 네트워크 전환, 그다음 **Sign In** 또는 프로필 메뉴(Profile, Edit Profile, Theme, Language, Public sale, Rewards, Referral, Docs, Log out).
 
-**데스크톱 사이드바(순서대로):**
+**사이드바(순서대로):**
 
-| 항목 | 페이지 | 설명 |
+| 그룹 | 항목 | 설명 |
 | --- | --- | --- |
-| **Discover** | `/` | 홈: 히어로 버튼 **Create Smart Contract**와 **Explore Network**, "Dashboard Overview" 카운터, 생성된 컨트랙트·최신 공개 감사·상위 기여자 목록, 그리고 **Start Generating**, **New Audit**, **Claim Tokens**가 있는 "Developer Toolkit". |
-| **Public Sale** | `/public-sale` | 기존 참여자는 자신의 할당량, 베스팅 일정, 청구를 확인합니다. |
-| **Wallet** | [Wallet](/dashboard/wallet) | 잔액, 내역, 받기, 그리고 (메인넷에서) QoreX를 통한 보내기와 스테이킹. |
-| **Faucet** | [Faucet](/dashboard/faucet) | 무료 테스트넷 토큰. |
-| **Explorer** | [Explorer](/dashboard/explorer) | 블록, 트랜잭션, 주소, 밸리데이터. |
-| **Trade** | [Trade](/dashboard/trade) | 테스트 토큰 스왑 화면. |
-| **Earn** 그룹 | [Quests](/dashboard/quests) | Quests, Leaderboard, Badges. |
-| **Games** | [Quests](/dashboard/quests#games) | QoreChain Arcade. |
-| **Build** 그룹 | [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Nodes & Validators](/dashboard/tools-hub) (`/tools`), [Developers](/dashboard/developers) | 컨트랙트 도구, 운영자 페이지(탭 5개: Validator Program, Validator Application, Light Node, Node Registration, Rollups), 그리고 공개 개발자 페이지(탭 7개: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). Nodes & Validators 항목은 예전에 "Tools"라는 이름이었으며, 그 SDK 탭은 Developers로 옮겨졌습니다. |
-| **FAQ** | `/faq` | 앱 내 도움말. 일부는 최신이 아니므로 이 매뉴얼이 기준입니다. |
+| **Home** | `/` | 히어로 버튼 **Create Smart Contract**와 **Explore Network**, "Dashboard Overview" 카운터, 생성된 컨트랙트·최신 공개 감사·상위 기여자 목록, 그리고 **Start Generating**, **New Audit**, **Claim Tokens**가 있는 "Developer Toolkit". |
+| **Wallet** | [Wallet](/dashboard/wallet), [Faucet](/dashboard/faucet)(테스트넷 전용), [Trade](/dashboard/trade) | 잔액, 내역, 받기, (메인넷에서) QoreX를 통한 보내기와 스테이킹, 무료 테스트넷 토큰, 테스트 토큰 스왑 화면. |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator), My contracts(`/contracts`), [Developers](/dashboard/developers) | 컨트랙트 설명, 감사, 배포, 저장된 컨트랙트, 공개 개발자 페이지(탭 7개: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). |
+| **Network** | [Validators and nodes](/dashboard/tools-hub)(`/tools`), Governance(`/governance`), NFT market(`/nft`), Cross-chain(테스트넷 전용), [Explorer](/dashboard/explorer) | 운영자 페이지(탭 5개: Validator Program, Validator Application, Light Node, Node Registration, Rollups), 거버넌스 및 NFT 페이지(메인넷 작업은 아직 열리지 않았습니다), 그리고 `explore.qore.network`의 독립형 익스플로러. |
+| **Earn** | [Quests](/dashboard/quests), Leaderboard, Badges, [Games](/dashboard/quests#games) | Quests와 QoreChain Arcade. |
+| **Ecosystem** | Build platform, Docs, Get QoreX, Directory, Build on QoreChain, Grants, Bug bounty, Submit a project | 대시보드 외부에서 열리는 링크. |
+| (하단) | **FAQ**(`/faq`) | 앱 내 도움말. 일부는 최신이 아니므로 이 매뉴얼이 기준입니다. |
 
 [Validators](/dashboard/validators) 페이지(`/validators`)에는 사이드바 링크가 없으며, 주소로 직접 엽니다.
-
-**모바일.** 하단 바(Discover, Wallet, Faucet, 그다음 Explorer, Trade, Quests)와 나머지 항목이 있는 가운데 부채꼴 메뉴.
 
 ### 로그인 {#sign-in}
 
 대시보드는 두 개의 계층으로 이루어져 있습니다. 로그인하는 **대시보드 계정**과, 그 계정에 연결하는 **지갑**입니다. 둘러보는 데는 지갑이 필요하지 않습니다.
 
 - **페이지가 로드되기 전에 로그인으로 리디렉션되는 페이지:** Profile, [Wallet](/dashboard/wallet), Rewards, Referral, [Quests](/dashboard/quests), [Trade](/dashboard/trade), [Faucet](/dashboard/faucet), Connection, Contracts, Public Sale, 그리고 저장된 모든 컨트랙트 페이지 `/smart-contract-creator/<id>`.
-- **로그아웃 상태에서 "Authentication Required" 화면이 표시되는 페이지:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, [AI Audit](/dashboard/contract-auditor), Badges, Leaderboard, Games.
-- **계정 없이 열 수 있는 페이지:** Discover 홈, 두 네트워크의 [Explorer](/dashboard/explorer) 상세 페이지(트랜잭션, 블록, 주소, 밸리데이터), 테스트넷의 Explorer 개요, [Smart Contract Creator](/dashboard/smart-contract-creator) 랜딩 페이지(무료 생성 1회), `/audits`의 감사 목록과 공개 감사 보고서, 그리고 [Developers](/dashboard/developers) 페이지.
+- **로그아웃 상태에서 "Authentication Required" 화면이 표시되는 페이지:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, Contract Studio의 [Audit 및 Deploy 단계](/dashboard/contract-auditor), Badges, Leaderboard, Games.
+- **계정 없이 열 수 있는 페이지:** Discover 홈, 두 네트워크의 [Explorer](/dashboard/explorer) 상세 페이지(트랜잭션, 블록, 주소, 밸리데이터), 테스트넷의 Explorer 개요, [Contract Studio](/dashboard/smart-contract-creator)의 Describe 단계(무료 생성 1회), `/audits`의 감사 목록과 공개 감사 보고서, 그리고 [Developers](/dashboard/developers) 페이지.
 - **로그아웃 상태에서 메인넷 보기:** 메인넷 데이터를 보여주는 페이지(홈 카운터, Wallet, Trade, Explorer 개요)에는 "Sign in to view mainnet"과 **Sign In** 버튼이 표시됩니다.
 
 ### 네트워크 선택하기 {#select-network}
@@ -94,7 +89,7 @@ sidebar_position: 1
 
 ### 일회성 위험 고지 {#risk-acknowledgement}
 
-고지 카드는 브라우저에서 처음 메인넷 **Wallet**, **Trade**, **Explorer 개요** 또는 **홈 통계**를 보기 전에 나타납니다. 모든 메인넷 페이지에 필요한 것은 아닙니다. Explorer 상세 페이지, Creator 및 기타 페이지는 이것 없이 열립니다. 브라우저당 한 번 동의하면 되며, 브라우저 데이터를 지우면 다시 표시됩니다.
+고지 카드는 브라우저에서 처음 메인넷 **Wallet**, **Trade**, **Explorer 개요** 또는 **홈 통계**를 보기 전에 나타납니다. 모든 메인넷 페이지에 필요한 것은 아닙니다. Explorer 상세 페이지, Contract Studio 및 기타 페이지는 이것 없이 열립니다. 브라우저당 한 번 동의하면 되며, 브라우저 데이터를 지우면 다시 표시됩니다.
 
 ## 이용 방법 {#how-to-access}
 
@@ -113,7 +108,7 @@ sidebar_position: 1
 | 독립형 익스플로러 | [explore.qore.network](https://explore.qore.network) (별도 앱, [Explorer](/dashboard/explorer#standalone-explorer) 참고) | 메인넷 및 테스트넷 | 없음 |
 | 공개 엔드포인트 | `rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`, `*-testnet` 변형 포함 | 메인넷 및 테스트넷 | 없음 |
 
-이 섹션의 페이지: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard and Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub), [Developers](/dashboard/developers).
+이 섹션의 페이지: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Contract Studio](/dashboard/smart-contract-creator), [Contract Studio: 감사](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard and Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub), [Developers](/dashboard/developers).
 
 ## 제한 사항 및 알려진 문제 {#limits}
 

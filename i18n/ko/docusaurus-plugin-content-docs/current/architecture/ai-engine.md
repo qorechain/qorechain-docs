@@ -234,5 +234,5 @@ Pending --> Training --> Aggregating --> Complete
 ## 관련 문서
 
 * [PRISM 합의 엔진](/architecture/prism-consensus-engine) — 합의 최적화를 위해 설계된 AI 계층(현재는 관찰 전용).
-* [스마트 컨트랙트 생성기](/dashboard/smart-contract-creator) — 대시보드의 AI 지원 컨트랙트 생성.
-* [컨트랙트 감사기](/dashboard/contract-auditor) — AI 지원 컨트랙트 보안 검토.
+* [Contract Studio](/dashboard/smart-contract-creator): 대시보드의 AI 지원 컨트랙트 생성, 감사, 배포.
+* [Contract Studio: 감사](/dashboard/contract-auditor): AI 지원 컨트랙트 보안 검토.

@@ -234,5 +234,5 @@ Federe öğrenme şu anda arayüz belirtimi aşamasındadır; uygulanmamıştır
 ## İlgili
 
 * [PRISM Konsensüs Motoru](/architecture/prism-consensus-engine) — konsensüs optimizasyonu için tasarlanmış yapay zeka katmanı (bugün yalnızca gözlem).
-* [Akıllı Sözleşme Oluşturucu](/dashboard/smart-contract-creator) — Kontrol Panelinde yapay zeka destekli sözleşme üretimi.
-* [Sözleşme Denetleyici](/dashboard/contract-auditor) — yapay zeka destekli sözleşme güvenlik incelemesi.
+* [Contract Studio](/dashboard/smart-contract-creator): Kontrol Panelinde yapay zeka destekli sözleşme üretimi, denetimi ve dağıtımı.
+* [Contract Studio: Denetim](/dashboard/contract-auditor): yapay zeka destekli sözleşme güvenlik incelemesi.

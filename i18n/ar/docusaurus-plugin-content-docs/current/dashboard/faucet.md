@@ -56,7 +56,7 @@ sidebar_position: 9
 
 - الإرسال والاستلام في صفحة [المحفظة](/dashboard/wallet).
 - تجربة [مبادلة](/dashboard/trade) برموز QoreSwap التجريبية.
-- نشر العقود واختبارها من [منشئ العقود الذكية](/dashboard/smart-contract-creator) قبل الانتقال إلى الشبكة الرئيسية.
+- نشر العقود واختبارها من [Contract Studio](/dashboard/smart-contract-creator) قبل الانتقال إلى الشبكة الرئيسية.
 - اختبار إعداد عقدة أو مدقق على الشبكة التجريبية بالأدوات الموجودة في [العقد والمدققون](/dashboard/tools-hub).
 
 ## كيفية الوصول {#how-to-access}

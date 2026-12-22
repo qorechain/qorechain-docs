@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Nodes & Validators
 
-Die Seite **Nodes & Validators** (Seitenleistengruppe **Build**, Adresse `/tools`; sie hieß vor dem 27. Oktober 2026 Tools und Tools Hub) ist die Betreiberseite des Dashboards. Sie hat fünf Tabs, in dieser Reihenfolge: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** und **Rollups**. Sie richtet sich an Personen, die einen Validator oder einen Light Node betreiben oder ein Anwendungs-Rollup anfragen möchten. Der SDK-Tab ist auf die öffentliche Seite [Developers](/dashboard/developers) umgezogen, die auch die Builder-Tools enthält (PQC-Schlüsselstatus, Simulator, Signing playground, QoreX test wallet).
+Die Seite **Nodes & Validators** (Seitenleistengruppe **Network**, Eintrag **Validators and nodes**, Adresse `/tools`; sie hieß vor dem 27. Oktober 2026 Tools und Tools Hub) ist die Betreiberseite des Dashboards. Sie hat fünf Tabs, in dieser Reihenfolge: **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** und **Rollups**. Sie richtet sich an Personen, die einen Validator oder einen Light Node betreiben oder ein Anwendungs-Rollup anfragen möchten. Der SDK-Tab ist auf die öffentliche Seite [Developers](/dashboard/developers) umgezogen, die auch die Builder-Tools enthält (PQC-Schlüsselstatus, Simulator, Signing playground, QoreX test wallet).
 
 ## Innovationen {#innovations}
 
@@ -75,7 +75,7 @@ Der Tab heißt **Request a Rollup**. Fülle das Formular aus: ein Name, die virt
 
 ## Zugang {#how-to-access}
 
-- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), oder **Nodes & Validators** in der Seitenleistengruppe **Build**.
+- **URL:** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), oder **Validators and nodes** in der Seitenleistengruppe **Network**.
 - **Anmeldung:** für die gesamte Seite erforderlich, auf beiden Netzwerken.
 - **Netzwerk:** der Kopfzeile folgen. Der Kauf der 50-$-Lizenz ist nur im Mainnet möglich; die kostenlose Lizenz nur im Testnet.
 - **Kosten:** Die Bewerbung ist kostenlos; die Programmgebühr für Validatoren beträgt 1.000 $ und wird erst nach der Auswahl bezahlt; eine Mainnet-Light-Node-Lizenz kostet 50 $; die Testnet-Lizenz ist kostenlos.

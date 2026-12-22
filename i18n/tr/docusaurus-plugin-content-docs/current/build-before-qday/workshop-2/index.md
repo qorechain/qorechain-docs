@@ -228,7 +228,7 @@ Pencereden geriye ne kaldığını gösterir: 1 işlem, tam olarak ona verdiğin
 
 ### Dağıtmadan önce kontratı denetleyin {#vault-audit}
 
-`audit/` klasörü, kontratın gerçek hatalar içeren ilk taslağını ve düzeltilmiş sürümünü barındırır. Kontrol panelindeki [Contract Auditor](/dashboard/contract-auditor) ile iki aşamalı bir akışı gösterir: taslağı denetleyin, her bulguyu bir testle düzeltin, son kontratı denetleyin ve iki raporu da saklayın. Otomatik bir denetim, mainnet öncesi bir insan denetiminin yerini tutmaz. Solidity için kuantum hazırlık derecesi "Not scored" gösterir ve bu beklenen bir durumdur: EVM'de post-kuantum kontrolü zincir, precompile aracılığıyla yapar. Klasördeki `audit/README.md` dosyasına ve precompile adresleri ile gaz için [EVM Precompiles](/developer-guide/evm-precompiles) sayfasına bakın.
+`audit/` klasörü, kontratın gerçek hatalar içeren ilk taslağını ve düzeltilmiş sürümünü barındırır. Kontrol panelindeki Contract Studio'nun [Audit adımı](/dashboard/contract-auditor) ile iki aşamalı bir akışı gösterir: taslağı denetleyin, her bulguyu bir testle düzeltin, son kontratı denetleyin ve iki raporu da saklayın. Otomatik bir denetim, mainnet öncesi bir insan denetiminin yerini tutmaz. Solidity için kuantum hazırlık derecesi "Not scored" gösterir ve bu beklenen bir durumdur: EVM'de post-kuantum kontrolü zincir, precompile aracılığıyla yapar. Klasördeki `audit/README.md` dosyasına ve precompile adresleri ile gaz için [EVM Precompiles](/developer-guide/evm-precompiles) sayfasına bakın.
 
 ## 2. Bölüm: limitlerini zincirin uyguladığı, fatura ödeyen bir ajan {#part-2}
 

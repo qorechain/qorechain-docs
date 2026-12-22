@@ -1,13 +1,13 @@
 ---
 slug: /dashboard/contract-auditor
-title: مدقِّق العقود
-sidebar_label: مدقِّق العقود
+title: "Contract Studio: التدقيق"
+sidebar_label: "Contract Studio: التدقيق"
 sidebar_position: 7
 ---
 
-# مدقِّق العقود
+# Contract Studio: التدقيق
 
-يُجري **مدقِّق العقود** (في الشريط الجانبي **Build**، والبند **AI Audit**) مراجعة أمنية لشيفرة العقد التي تلصقها باستخدام **QCAIA**، المساعد الذكي لـ QoreChain، ويُعيد درجة ومستوى مخاطر واكتشافات مع إصلاحات موصى بها. وهو موجَّه إلى المطوّرين الذين يريدون نظرة ثانية سريعة على عقد قبل اختباره ونشره. وهو ليس تدقيقًا رسميًا ولا يغني عن المراجعة البشرية.
+**Audit** هي الخطوة الثانية في [Contract Studio](/dashboard/smart-contract-creator) (Describe ثم Audit ثم Deploy). وهي تُجري مراجعة أمنية للشيفرة المصدرية للعقد باستخدام **QCAIA**، المساعد الذكي لـ QoreChain، وتُعيد درجة ومستوى مخاطر واكتشافات مع إصلاحات موصى بها. يمكنك تدقيق العقد الذي أنشأته للتو أو لصق شيفرتك الخاصة. وهي موجَّهة إلى المطوّرين الذين يريدون نظرة ثانية سريعة على عقد قبل اختباره ونشره. وهي ليست تدقيقًا رسميًا ولا تغني عن المراجعة البشرية.
 
 ## الابتكارات {#innovations}
 
@@ -21,10 +21,10 @@ sidebar_position: 7
 
 ### إجراء تدقيق
 
-1. سجِّل الدخول (مطلوب) وافتح **AI Audit**.
-2. املأ **Blockchain** (الافتراضي "Auto-detect from code") و**Name (Optional)** و**Contract Source Code**.
+1. سجِّل الدخول (مطلوب) وافتح **Contract Studio** واختر خطوة **Audit**.
+2. يكون العقد الذي أنشأته للتو معبّأً مسبقًا. وإلا فاملأ **Blockchain** (الافتراضي "Auto-detect from code") و**Name (Optional)** و**Contract Source Code**.
 3. اختر **Run Security Audit**، ثم أكِّد نافذة "Confirm Security Audit".
-4. يظهر **Security Report** مضمَّنًا في الصفحة نفسها. ويحفظه **Export PDF**.
+4. يظهر **Security Report** مضمَّنًا في الصفحة نفسها. ويحفظه **Export PDF**. وينقلك **Continue to deploy** إلى خطوة **Deploy**.
 
 **مثال أدنى:** الصق عقد ERC-20، وأبقِ الكشف التلقائي، واختر **Run Security Audit**، ثم Confirm، ثم **Export PDF**.
 
@@ -53,7 +53,7 @@ sidebar_position: 7
 
 ## طريقة الوصول {#how-to-access}
 
-- **الرابط:** [dashboard.qorechain.io/audit](https://dashboard.qorechain.io/audit)، أو **New Audit** في الصفحة الرئيسية.
+- **الرابط:** [dashboard.qorechain.io/smart-contract-creator?step=audit](https://dashboard.qorechain.io/smart-contract-creator?step=audit)، أو **New Audit** في الصفحة الرئيسية. ويُعيد العنوان القديم `/audit` التوجيه إلى هناك.
 - **الحساب:** تسجيل الدخول مطلوب لإجراء تدقيق. أما قائمة `/audits` والتقارير العامة على `/audits/<id>` فتُفتح دون حساب.
 - **الشبكات:** تعمل على كلتيهما. قاعدة التدقيق المجاني اليومي واحدة؛ وعمليات التدقيق الإضافية المدفوعة موجودة على الشبكة التجريبية فقط.
 - **التكلفة:** أول تدقيق في كل يوم UTC مجاني؛ والإضافية على الشبكة التجريبية تكلّف QOR تجريبيًا؛ والإضافية على الشبكة الرئيسية تنتظر اليوم التالي.
@@ -62,7 +62,7 @@ sidebar_position: 7
 
 | الواجهة | العنوان | الحساب |
 | --- | --- | --- |
-| إجراء تدقيق | `dashboard.qorechain.io/audit` | تسجيل الدخول مطلوب |
+| إجراء تدقيق | `dashboard.qorechain.io/smart-contract-creator?step=audit` | تسجيل الدخول مطلوب |
 | All Security Audits | `dashboard.qorechain.io/audits` | لا يلزم |
 | تقرير | `dashboard.qorechain.io/audits/<id>` | لا يلزم إن كان عامًا؛ وإلا المالك |
 
@@ -73,5 +73,5 @@ sidebar_position: 7
 
 ## ذات صلة
 
-- [مُنشئ العقود الذكية](/dashboard/smart-contract-creator) - إنشاء العقود باستخدام QCAIA.
+- [Contract Studio](/dashboard/smart-contract-creator) - إنشاء العقود ونشرها باستخدام QCAIA.
 - [الأمان ما بعد الكمّي](/architecture/post-quantum-security) - كيف تؤمِّن QoreChain الحسابات والتواقيع.

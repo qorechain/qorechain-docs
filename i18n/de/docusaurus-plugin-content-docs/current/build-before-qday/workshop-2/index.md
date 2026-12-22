@@ -228,7 +228,7 @@ Zeigt, was vom Fenster übrig ist: 1 Transaktion, genau das Budget, das Sie ihm 
 
 ### Den Contract vor dem Deploy prüfen lassen {#vault-audit}
 
-Der Ordner `audit/` enthält den ersten Entwurf des Contracts mit echten Fehlern und die korrigierte Version. Er zeigt einen zweistufigen Ablauf mit dem [Contract Auditor](/dashboard/contract-auditor) des Dashboards: den Entwurf prüfen lassen, jeden Befund mit einem Test beheben, den endgültigen Contract prüfen lassen und beide Berichte aufbewahren. Ein automatisches Audit ersetzt vor dem Mainnet kein menschliches Audit. Bei Solidity zeigt die Bewertung der Quantenbereitschaft „Not scored“, was zu erwarten ist: Auf der EVM übernimmt die Chain die Post-Quanten-Prüfung über das Precompile. Siehe `audit/README.md` im Ordner und die Seite [EVM-Precompiles](/developer-guide/evm-precompiles) für die Precompile-Adressen und das Gas.
+Der Ordner `audit/` enthält den ersten Entwurf des Contracts mit echten Fehlern und die korrigierte Version. Er zeigt einen zweistufigen Ablauf mit dem [Audit-Schritt](/dashboard/contract-auditor) des Contract Studio im Dashboard: den Entwurf prüfen lassen, jeden Befund mit einem Test beheben, den endgültigen Contract prüfen lassen und beide Berichte aufbewahren. Ein automatisches Audit ersetzt vor dem Mainnet kein menschliches Audit. Bei Solidity zeigt die Bewertung der Quantenbereitschaft „Not scored“, was zu erwarten ist: Auf der EVM übernimmt die Chain die Post-Quanten-Prüfung über das Precompile. Siehe `audit/README.md` im Ordner und die Seite [EVM-Precompiles](/developer-guide/evm-precompiles) für die Precompile-Adressen und das Gas.
 
 ## Teil 2: Ein Rechnungen zahlender Agent mit Limits, die die Chain durchsetzt {#part-2}
 

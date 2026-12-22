@@ -228,7 +228,7 @@ Arată ce a mai rămas din fereastră: 1 tranzacție, exact bugetul pe care i l-
 
 ### Auditează contractul înainte să-l implementezi {#vault-audit}
 
-Folderul `audit/` conține prima ciornă a contractului, cu greșeli reale, și versiunea corectată. Arată un flux în două etape cu [Contract Auditor](/dashboard/contract-auditor) din dashboard: auditează ciorna, repară fiecare constatare cu un test, auditează contractul final și păstrează ambele rapoarte. Un audit automat nu înlocuiește un audit uman înainte de mainnet. Pentru Solidity, nota de pregătire cuantică arată „Not scored", ceea ce este de așteptat: pe EVM verificarea post-cuantică o face lanțul prin precompile. Vezi `audit/README.md` din folder și pagina [Precompile-uri EVM](/developer-guide/evm-precompiles) pentru adresele precompile-urilor și gaz.
+Folderul `audit/` conține prima ciornă a contractului, cu greșeli reale, și versiunea corectată. Arată un flux în două etape cu [pasul Audit](/dashboard/contract-auditor) din Contract Studio, în dashboard: auditează ciorna, repară fiecare constatare cu un test, auditează contractul final și păstrează ambele rapoarte. Un audit automat nu înlocuiește un audit uman înainte de mainnet. Pentru Solidity, nota de pregătire cuantică arată „Not scored", ceea ce este de așteptat: pe EVM verificarea post-cuantică o face lanțul prin precompile. Vezi `audit/README.md` din folder și pagina [Precompile-uri EVM](/developer-guide/evm-precompiles) pentru adresele precompile-urilor și gaz.
 
 ## Partea 2: un agent care plătește facturi, cu limite impuse de lanț {#part-2}
 

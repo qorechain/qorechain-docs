@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Nodes & Validators
 
-La page **Nodes & Validators** (groupe **Build** de la barre latérale, adresse `/tools` ; elle s'appelait Tools et Tools Hub avant le 27 octobre 2026) est la page d'exploitation du Dashboard. Elle comporte cinq onglets, dans cet ordre : **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** et **Rollups**. Elle s'adresse aux personnes qui veulent exploiter un validateur ou un nœud léger, ou demander un rollup applicatif. L'onglet SDK a été déplacé vers la page publique [Développeurs](/dashboard/developers), qui contient aussi les outils pour les développeurs (état des clés PQC, simulateur, signing playground, QoreX test wallet).
+La page **Nodes & Validators** (groupe **Network** de la barre latérale, entrée **Validators and nodes**, adresse `/tools` ; elle s'appelait Tools et Tools Hub avant le 27 octobre 2026) est la page d'exploitation du Dashboard. Elle comporte cinq onglets, dans cet ordre : **Validator Program**, **Validator Application**, **Light Node**, **Node Registration** et **Rollups**. Elle s'adresse aux personnes qui veulent exploiter un validateur ou un nœud léger, ou demander un rollup applicatif. L'onglet SDK a été déplacé vers la page publique [Développeurs](/dashboard/developers), qui contient aussi les outils pour les développeurs (état des clés PQC, simulateur, signing playground, QoreX test wallet).
 
 ## Innovations {#innovations}
 
@@ -75,7 +75,7 @@ L'onglet s'intitule **Request a Rollup**. Remplissez le formulaire : un nom, la 
 
 ## Comment y accéder {#how-to-access}
 
-- **URL :** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), ou **Nodes & Validators** dans le groupe **Build** de la barre latérale.
+- **URL :** [dashboard.qorechain.io/tools](https://dashboard.qorechain.io/tools), ou **Validators and nodes** dans le groupe **Network** de la barre latérale.
 - **Connexion :** requise pour toute la page, sur les deux réseaux.
 - **Réseau :** suit l'en-tête. L'achat de la licence à $50 n'est possible que sur le mainnet ; la licence gratuite n'existe que sur le testnet.
 - **Coûts :** candidater est gratuit ; les frais du programme validateur sont de $1,000 et ne sont payés qu'après la sélection ; une licence de nœud léger mainnet coûte $50 ; la licence testnet est gratuite.

@@ -1,16 +1,29 @@
 ---
 slug: /dashboard/smart-contract-creator
-title: スマートコントラクトクリエーター
-sidebar_label: スマートコントラクトクリエーター
+title: Contract Studio
+sidebar_label: Contract Studio
 sidebar_position: 6
 ---
 
-# スマートコントラクトクリエーター
+# Contract Studio
 
-**スマートコントラクトクリエーター**（サイドバーの **Build**、項目名は **SC Creator**）は、QoreChain の AI アシスタントである **QCAIA** を使い、自然な言葉による説明から、選択したブロックチェーン向けのコントラクトのソースコードを生成します。トークン、NFT コレクション、ボールト、マルチシグの最初のたたき台がほしい方や、普段書かない言語でコントラクトが必要な方向けで、その後のレビュー、テスト、デプロイはご自身で行います。
+**Contract Studio**（サイドバーの **Build**）は、**Describe**、**Audit**、**Deploy** の3つのステップからなる1つのフローです。やりたいことを自然な言葉で説明すると、QoreChain の AI アシスタントである **QCAIA** がコントラクトを書き、それを監査してから、デプロイするかソースコードをダウンロードします。これは、別々だった Smart Contract Creator と Contract Auditor の項目に代わるものです。トークン、NFT コレクション、ボールト、マルチシグの最初のたたき台がほしい方や、普段書かない言語でコントラクトが必要な方向けで、その後のレビュー、テスト、デプロイはご自身で行います。
+
+## 各コントラクトを実行できる場所 {#availability}
+
+スタジオ上部の **Where it can run** の表は、各ネットワークからリアルタイムで読み込まれます。2026年12月22日時点の内容は次のとおりです。
+
+| コントラクトの種類 | Mainnet | Testnet |
+| --- | --- | --- |
+| EVM (Solidity) | 稼働中 | 稼働中 |
+| QoreChain Native (CosmWasm) | ガバナンス投票後に開放 | テストネット、ガバナンス承認済みコードのみ |
+| SVM (Solana プログラム) | ガバナンス投票後に開放 | テストネット |
+| その他のチェーン | 生成と監査のみ | 生成と監査のみ |
+
+セルに **Opens after governance vote** と表示されている場合、そのネットワークはそのレーンをまだ開放していません。それでもコードの生成、監査、ダウンロードは可能です。
 
 :::tip 必ず確認してテストする
-生成されたコードは強力な出発点ですが、レビューの代わりにはなりません。コントラクトを読み、[テストネット](/getting-started/connecting-to-testnet)でテストし、価値のあるものをデプロイする前に[コントラクト監査ツール](/dashboard/contract-auditor)で確認してください。
+生成されたコードは強力な出発点ですが、レビューの代わりにはなりません。コントラクトを読み、[テストネット](/getting-started/connecting-to-testnet)でテストし、価値のあるものをデプロイする前に [Audit ステップ](/dashboard/contract-auditor)で確認してください。
 :::
 
 ## 革新ポイント {#innovations}
@@ -19,7 +32,7 @@ sidebar_position: 6
 - **サインインすると UTC の毎日 1 回は無料で生成できます。** UTC の各日の最初の生成は、両ネットワークで無料です。それ以降は、テストネットでは「Generation Cost」を表示する「Confirm Contract Generation」ダイアログの後、テストウォレットのテスト QOR で 1 回ごとに支払います。メインネットではダッシュボードが鍵を保持しないため、次の UTC の日までそれ以上の生成は拒否されます。
 - **すべてを入力するスターター。** **Token**、**NFT collection**、**Locked vault**、**2-of-3 multisig** のそれぞれが、完全なプロンプトを入力し、ターゲットを QoreChain に設定し、テンプレートを選択します。「PQC Token」と「PQC NFT」テンプレートは、ML-DSA-87 で署名するアカウント向けのコントラクトを記述します。
 - **17 のターゲットブロックチェーン。** それぞれに専用のテンプレートと「Custom (describe in prompt)」があります。QoreChain、Cosmos、Ethereum、Solana、Avalanche、NEAR、Polygon、BSC、TON、Cardano、Polkadot、Tezos、Arbitrum、Optimism、Sui、Aptos、Tron。
-- **メインネット EVM でのノンカストディアルデプロイ。** ダッシュボードはコントラクトをコンパイルし、**未署名**のデプロイデータを返します。注入型の EVM ウォレット（MetaMask、Rabby、Coinbase Wallet）がチェーン 9801 を追加または切り替え、署名してブロードキャストします。その後、ダッシュボードがアドレスを記録します。
+- **メインネット EVM でのノンカストディアルデプロイ。** ダッシュボードはコントラクトをコンパイルし、**未署名**のデプロイデータを返します。ご自身のウォレットが署名してブロードキャストし、その後、ダッシュボードがアドレスを記録します。ウォレットには登録済みのポスト量子鍵と開いている EVM ウィンドウが必要で、承認すると **QoreX ブラウザー拡張機能**がこれらを提供します（[下記](#deploy-mainnet)を参照）。
 - **テストネットで承認済みの QoreChain Native コントラクト。** テストネットのフェスト期間中、コントラクトのアップロードはガバナンスを通じて審査されるため、生成されたコードはアップロードされません。承認済みのコントラクトをインスタンス化します。一覧はチェーンからライブで読み取られます。CW20 token (cw20-base)、NFT collection (cw721-base)、Member group (cw4-group)、Multisig (cw3-fixed-multisig)、Counter example (qore-counter) です。インスタンス化メッセージはあらかじめ入力され、編集できます。
 - **ダイアログ内でのコンパイルフィードバック。** エラーはその場に表示され、ダイアログは推測できないコンストラクタ引数を尋ね、トークンのフィールドはコードまたはプロンプトから事前に読み取られます。
 - **デフォルトで非公開、公開するとフォーク可能。** 所有者は **Public** と **Private** を切り替えられ、公開コントラクトの所有者以外は **Fork** できます。
@@ -28,7 +41,7 @@ sidebar_position: 6
 
 ### コントラクトを生成する
 
-1. **SC Creator** を開きます。ページのタイトルは「What would you like to build?」です。
+1. **Contract Studio** を開きます。**Describe** ステップから始まります。
 2. **例から始めるか、自分で記述します。** 「Or start from an example:」の下でスターターを選ぶか、**Contract Description** に自分で記述します。具体的に書くほど、結果は良くなります。
 3. **Target Blockchain** を選択します。その下に言語とカテゴリーが表示されます（「Language: ... | Category: ...」）。チェーンを変更すると、そのチェーンの最初のテンプレートが自動的に選ばれます。説明だけに結果を任せたい場合は、**Contract Type** で自分で **Custom (describe in prompt)** を選んでください。
 4. サインインしている場合のみ：**Generation Tier**（Standard または Premium）を選びます。Premium はメインネットでは利用できません。
@@ -38,7 +51,8 @@ sidebar_position: 6
 
 コントラクトはシンタックスハイライト付きのビューで表示され、次の操作ができます。
 
-- **Deploy**、
+- **Audit this contract**（[Audit ステップ](/dashboard/contract-auditor)に移動します）、
+- **Deploy**（**Deploy** ステップ内）、
 - **Edit Now**、
 - **Download File**（選択したチェーンに適した形式）、
 - **Copy Code**。
@@ -53,19 +67,19 @@ sidebar_position: 6
 
 ### コントラクトをデプロイする {#deploy}
 
-Deploy は結果ページと編集ページにあります。ダイアログには「Target: TESTNET ... 9800」または「Target: MAINNET ... 9801」というバナーが表示されます。
+デプロイはスタジオの3番目のステップです。保存済みのコントラクトは、その編集ページからもデプロイできます。監査は推奨されますが、**Skip the audit** で省略できます。監査とデプロイにはサインインが必要です。ダイアログには「Target: TESTNET ... 9800」または「Target: MAINNET ... 9801」というバナーが表示されます。
 
 #### メインネット（EVM）、ノンカストディアル {#deploy-mainnet}
 
 ダッシュボードがあなたの鍵を保持することはなく、あなたに代わって署名することも決してありません。
 
-1. ターゲットが QoreChain EVM で動作するコントラクトで、ヘッダーを **Mainnet** にして **Deploy** を選択します。このブラウザーでウォレット、トレード、またはエクスプローラー概要のメインネットを初めて表示する場合は、そこで[一度限りの確認](/dashboard/overview#risk-acknowledgement)に同意します。クリエーター自体に追加のリスク画面はありません。
-2. **Deploy from your wallet** を選択します。注入型の EVM ウォレットであれば利用でき、ダイアログ自体がネットワーク（チェーン 9801）を追加または切り替えます。
-3. チェーン v3.2.0 以降、EVM レーンでは、デプロイするアカウントが登録済みの ML-DSA-87 鍵と、QoreX から開く**開いている EVM 認可ウィンドウ**を持っている必要があります（[MetaMask での送金](/dashboard/wallet#send-metamask)を参照）。ない場合、チェーンはデプロイを拒否します。
-4. ダッシュボードがコンパイルし、未署名のトランザクションをウォレットに渡します。「Confirm in your wallet...」と表示されるのを待ち、ネットワーク、ガス、データを確認します。
+1. ヘッダーを **Mainnet** にした状態で、QoreChain EVM で動作するコントラクトの **Deploy** ステップを開きます（または保存済みのコントラクトで **Deploy** を選択します）。
+2. **QoreX ブラウザー拡張機能**を使います。デプロイを承認すると、拡張機能があなたの ML-DSA-87 鍵を保持し、EVM 認可ウィンドウを自ら開きます。QoreX のスマートフォンアプリは、まだこのダイアログからのデプロイに対応していません。
+3. QoreChain のすべての EVM トランザクションには、送信者の登録済み ML-DSA-87 鍵と有効な EVM 認可ウィンドウが必要です。MetaMask などの別の注入型ウォレットはポスト量子署名を追加できないため、アカウントがすでに両方を持ち、そのウィンドウがコントラクトの作成を許可している場合にのみ機能します。それ以外の場合、ダッシュボードは何かが署名される前に拒否します（[MetaMask での送金](/dashboard/wallet#send-metamask)を参照）。
+4. 「Confirm in your wallet...」と表示されるのを待ち、ネットワーク、ガス、データを確認します。ガスリミットがチェーンの `tx_max_gas`（v3.3.0 以降は 16,777,216）を超えることはありません。それ以上を必要とするコントラクトは、1つのトランザクションではデプロイできません。
 5. 確定すると、ダッシュボードはコントラクトアドレスを保存済みのコントラクトとともに記録します。
 
-メインネットのその他のターゲットには「Direct deploy not available for this contract」と表示されます。メインネットでは QoreChain Native と SVM のデプロイは提供されておらず、ダッシュボードからの CosmWasm の公開もありません。
+メインネットでは、QoreChain Native と SVM のデプロイは開放されていません。スタジオには **Opens after governance vote** と表示され、ソースコードはダウンロードできます。
 
 #### テストネット、ワンクリック {#deploy-testnet}
 
@@ -75,10 +89,11 @@ Deploy は結果ページと編集ページにあります。ダイアログに�
   2. **Instantiate message (JSON)** を確認します。トークンのフィールドからあらかじめ入力されており、編集できます。ダッシュボードが認識しない承認済みコードは、空のメッセージで表示されます。
   3. **Label \*** を設定し、**Instantiate on Testnet** を選択します。テストネットのウォレットで署名され、結果にはコントラクトのアドレスとトランザクションが表示されます。
   
-  カスタムコントラクトは QoreChain EVM（Solidity）に送られます。
-- ダッシュボードからデプロイできるのは、EVM コントラクトと承認済みの QoreChain Native コードのみです。別の EVM チェーン（Polygon、BSC、Arbitrum など）向けに書かれたコントラクトは、そのチェーン自身のネットワークではなく QoreChain EVM にデプロイされます。EVM 以外のチェーン向けのコントラクトは、ここからはデプロイできません。
+  カスタムコントラクトは QoreChain EVM（Solidity）に送られます。コードのアップロードがガバナンスで決定される場合、スタジオには **Propose this code** も用意されており、コンパイル済みの `.wasm` ファイルをデポジット付きのガバナンス提案として提出します。
+- **SVM:** **Deploy** ステップで、Solana プログラムがクラウドでコンパイルされ（約1〜2分）、テストネットの SVM レーンにデプロイされます。
+- 別の EVM チェーン（Polygon、BSC、Arbitrum など）向けに書かれたコントラクトは、そのチェーン自身のネットワークではなく QoreChain EVM にデプロイされます。その他の EVM 以外のチェーン向けのコントラクトは、生成、監査、ダウンロードのみ可能です。
 
-**最小限の例（テストネット）：** **Token** を選択し、**Generate Smart Contract**、Confirm、**Deploy** の順に進み、「CW20 token (cw20-base)」を選び、Label を `my-token` にして、**Instantiate on Testnet** を選択します。
+**最小限の例（テストネット）：** **Token** を選択し、**Generate Smart Contract**、Confirm の順に進み、**Audit this contract** を選ぶか **Deploy** に直接進み、「CW20 token (cw20-base)」を選び、Label を `my-token` にして、**Instantiate on Testnet** を選択します。
 
 ### 共有と再利用
 
@@ -86,7 +101,7 @@ Deploy は結果ページと編集ページにあります。ダイアログに�
 
 ## アクセス方法 {#how-to-access}
 
-- **URL：** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator)（ホームページの **Create Smart Contract** からも開けます）。
+- **URL：** [dashboard.qorechain.io/smart-contract-creator](https://dashboard.qorechain.io/smart-contract-creator)（ホームページの **Create Smart Contract** からも開けます）。アドレス `/audit` は現在、Audit ステップ `/smart-contract-creator?step=audit` を開きます。
 - **アカウント：** ランディングページと 1 回の無料生成は、アカウントなしで利用できます。それ以外（追加の生成、保存済みコントラクト、コントラクトページと編集ページ、デプロイ）はサインインが必要です。[サインイン](/dashboard/overview#sign-in)をご覧ください。
 - **ネットワーク：** 生成は両方で動作します。テストネットのデプロイはダッシュボードのテストウォレットを使い、メインネット EVM のデプロイはご自身のウォレットを使います。
 - **費用：** UTC の各日の最初の生成は無料です。それ以降は、テストネットの生成はテスト QOR で支払い、メインネットの生成は次の UTC の日まで待ちます。デプロイにはネットワークのガスがかかります。
@@ -95,19 +110,20 @@ Deploy は結果ページと編集ページにあります。ダイアログに�
 
 | 提供面 | アドレス | ネットワーク |
 | --- | --- | --- |
-| クリエーターと保存済みコントラクト | `dashboard.qorechain.io/smart-contract-creator` | 両ネットワークで生成 |
-| EVM デプロイ | 結果ページと編集ページ | テストネットはワンクリック、メインネットはご自身のウォレットから |
-| QoreChain Native デプロイ | 結果ページと編集ページ | テストネット、承認済みコードのみ |
+| Contract Studio と保存済みコントラクト | `dashboard.qorechain.io/smart-contract-creator` | 両ネットワークで生成 |
+| EVM デプロイ | Deploy ステップと編集ページ | テストネットはワンクリック、メインネットはご自身のウォレットから |
+| QoreChain Native デプロイ | Deploy ステップと編集ページ | テストネット（承認済みコード）。メインネットはガバナンス投票後 |
+| SVM デプロイ | Deploy ステップと編集ページ | テストネット。メインネットはガバナンス投票後 |
 
 ## 制限と既知の問題 {#limits}
 
-- **提供されていないもの：** Solana のデプロイ（サーバーが拒否します）、メインネットでの Native または SVM のデプロイ、他のチェーンのパブリックネットワークへのデプロイ、メインネットでの Premium。
+- **提供されていないもの：** ガバナンスが開放するまでのメインネットでの QoreChain Native と SVM のデプロイ、他のチェーンのパブリックネットワークへのデプロイ、QoreX のスマートフォンアプリからのデプロイ、メインネットでの Premium。
 - **テストネットの Native デプロイ**は、ガバナンスで承認されたコードのみをインスタンス化します。生成されたソースはアップロードされません。
 - **無料お試しの結果**には Deploy も Edit もありません。
 - **デプロイの前にすべてを確認してください。** 生成されたコードに誤りが含まれている可能性があります。
 
 ## 関連項目
 
-- [コントラクト監査ツール](/dashboard/contract-auditor) - コントラクトのセキュリティ分析を実行します。
+- [Contract Studio: 監査](/dashboard/contract-auditor) - コントラクトのセキュリティ分析を実行します。
 - [EVM 開発](/developer-guide/evm-development) - QoreChain のランタイムへのコントラクトのデプロイ。
 - [CosmWasm 開発](/developer-guide/cosmwasm-development) - QoreChain Native ランタイム。

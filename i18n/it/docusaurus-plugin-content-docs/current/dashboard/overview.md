@@ -23,34 +23,29 @@ Questa sezione è una guida pratica per l'utente: cosa fa ogni pagina, come apri
 
 ### Il layout
 
-**Intestazione.** Il selettore di rete, poi **Sign In** oppure un menu del profilo (Profile, Edit Profile, Theme, Language, Rewards, Referral, Docs, Log out).
+**Intestazione.** Il selettore di rete, poi **Sign In** oppure un menu del profilo (Profile, Edit Profile, Theme, Language, Public sale, Rewards, Referral, Docs, Log out).
 
-**Barra laterale desktop, in ordine:**
+**Barra laterale, in ordine:**
 
-| Voce | Pagina | Cos'è |
+| Gruppo | Voci | Cosa sono |
 | --- | --- | --- |
-| **Discover** | `/` | Home: pulsanti principali **Create Smart Contract** ed **Explore Network**, contatori «Dashboard Overview», elenchi dei contratti creati, degli ultimi audit pubblici e dei migliori contributori, e un «Developer Toolkit» con **Start Generating**, **New Audit** e **Claim Tokens**. |
-| **Public Sale** | `/public-sale` | I partecipanti esistenti vedono la propria allocazione, la tempistica di vesting e il claim. |
-| **Wallet** | [Wallet](/dashboard/wallet) | Saldo, cronologia, ricezione e (su mainnet) invio e staking tramite QoreX. |
-| **Faucet** | [Faucet](/dashboard/faucet) | Token di testnet gratuiti. |
-| **Explorer** | [Explorer](/dashboard/explorer) | Blocchi, transazioni, indirizzi e validatori. |
-| **Trade** | [Trade](/dashboard/trade) | Schermata di swap con token di test. |
-| Gruppo **Earn** | [Quests](/dashboard/quests) | Quests, Leaderboard, Badges. |
-| **Games** | [Quests](/dashboard/quests#games) | La QoreChain Arcade. |
-| Gruppo **Build** | [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Nodes & Validators](/dashboard/tools-hub) (`/tools`), [Developers](/dashboard/developers) | Strumenti per i contratti, la pagina per gli operatori (cinque schede: Validator Program, Validator Application, Light Node, Node Registration, Rollups) e la pagina pubblica per gli sviluppatori (sette schede: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). La voce Nodes & Validators era etichettata «Tools»; la sua scheda SDK è passata a Developers. |
-| **FAQ** | `/faq` | Aiuto nell'app. Alcune parti sono obsolete; questo manuale è il riferimento. |
+| **Home** | `/` | Pulsanti principali **Create Smart Contract** ed **Explore Network**, contatori «Dashboard Overview», elenchi dei contratti creati, degli ultimi audit pubblici e dei migliori contributori, e un «Developer Toolkit» con **Start Generating**, **New Audit** e **Claim Tokens**. |
+| **Wallet** | [Wallet](/dashboard/wallet), [Faucet](/dashboard/faucet) (solo testnet), [Trade](/dashboard/trade) | Saldo, cronologia, ricezione, (su mainnet) invio e staking tramite QoreX, token di testnet gratuiti e la schermata di swap con token di test. |
+| **Build** | [Contract Studio](/dashboard/smart-contract-creator), My contracts (`/contracts`), [Developers](/dashboard/developers) | Descrivi, fai l'audit e distribuisci contratti; i tuoi contratti salvati; la pagina pubblica per gli sviluppatori (sette schede: SDKs, Transaction inspector, PQ key status, Simulator, Signing playground, QoreX test wallet, AI agents (MCP)). |
+| **Network** | [Validators and nodes](/dashboard/tools-hub) (`/tools`), Governance (`/governance`), NFT market (`/nft`), Cross-chain (solo testnet), [Explorer](/dashboard/explorer) | La pagina per gli operatori (cinque schede: Validator Program, Validator Application, Light Node, Node Registration, Rollups), le pagine di governance e NFT (le azioni su mainnet non sono ancora aperte) e l'explorer autonomo su `explore.qore.network`. |
+| **Earn** | [Quests](/dashboard/quests), Leaderboard, Badges, [Games](/dashboard/quests#games) | Quest e la QoreChain Arcade. |
+| **Ecosystem** | Build platform, Docs, Get QoreX, Directory, Build on QoreChain, Grants, Bug bounty, Submit a project | Link che si aprono fuori dalla Dashboard. |
+| (in fondo) | **FAQ** (`/faq`) | Aiuto nell'app. Alcune parti sono obsolete; questo manuale è il riferimento. |
 
 La pagina [Validators](/dashboard/validators) (`/validators`) non ha un link nella barra laterale; aprila tramite l'indirizzo.
-
-**Mobile.** Una barra inferiore (Discover, Wallet, Faucet, poi Explorer, Trade, Quests) più un menu a ventaglio centrale con il resto.
 
 ### Accedi {#sign-in}
 
 La Dashboard ha due livelli: un **account Dashboard** con cui accedi e il **wallet** che colleghi a esso. Navigare non richiede mai un wallet.
 
 - **Reindirizzamento alla pagina di accesso prima del caricamento della pagina:** Profile, [Wallet](/dashboard/wallet), Rewards, Referral, [Quests](/dashboard/quests), [Trade](/dashboard/trade), [Faucet](/dashboard/faucet), Connection, Contracts, Public Sale e ogni pagina di contratto salvato `/smart-contract-creator/<id>`.
-- **Mostra una schermata «Authentication Required» quando non hai effettuato l'accesso:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, [AI Audit](/dashboard/contract-auditor), Badges, Leaderboard e Games.
-- **Aperte senza account:** la home Discover, le pagine di dettaglio dell'[Explorer](/dashboard/explorer) (transazione, blocco, indirizzo, validatori) su entrambe le reti, la panoramica dell'Explorer su testnet, la pagina iniziale dello [Smart Contract Creator](/dashboard/smart-contract-creator) (una generazione gratuita), l'elenco degli audit in `/audits` e i report di audit pubblici, e la pagina [Developers](/dashboard/developers).
+- **Mostra una schermata «Authentication Required» quando non hai effettuato l'accesso:** [Nodes & Validators](/dashboard/tools-hub), [Validators](/dashboard/validators), FAQ, i [passi Audit e Deploy](/dashboard/contract-auditor) di Contract Studio, Badges, Leaderboard e Games.
+- **Aperte senza account:** la home Discover, le pagine di dettaglio dell'[Explorer](/dashboard/explorer) (transazione, blocco, indirizzo, validatori) su entrambe le reti, la panoramica dell'Explorer su testnet, il passo Describe di [Contract Studio](/dashboard/smart-contract-creator) (una generazione gratuita), l'elenco degli audit in `/audits` e i report di audit pubblici, e la pagina [Developers](/dashboard/developers).
 - **Mainnet senza aver effettuato l'accesso:** le pagine che mostrano dati di mainnet (contatori della home, Wallet, Trade, panoramica dell'Explorer) mostrano «Sign in to view mainnet» e un pulsante **Sign In**.
 
 ### Seleziona la tua rete {#select-network}
@@ -94,7 +89,7 @@ Una volta collegato, la pagina Wallet mostra il tuo indirizzo con il relativo sa
 
 ### Presa d'atto del rischio una tantum {#risk-acknowledgement}
 
-La card di presa d'atto compare prima della prima vista di mainnet di **Wallet**, **Trade**, **panoramica dell'Explorer** o **statistiche della home** in un browser. Non è richiesta per ogni pagina di mainnet: le pagine di dettaglio dell'Explorer, il Creator e le altre pagine si aprono senza di essa. Accettala una volta per browser; cancellando i dati del browser compare di nuovo.
+La card di presa d'atto compare prima della prima vista di mainnet di **Wallet**, **Trade**, **panoramica dell'Explorer** o **statistiche della home** in un browser. Non è richiesta per ogni pagina di mainnet: le pagine di dettaglio dell'Explorer, il Contract Studio e le altre pagine si aprono senza di essa. Accettala una volta per browser; cancellando i dati del browser compare di nuovo.
 
 ## Come accedere {#how-to-access}
 
@@ -113,7 +108,7 @@ La card di presa d'atto compare prima della prima vista di mainnet di **Wallet**
 | Explorer autonomo | [explore.qore.network](https://explore.qore.network) (un'app separata, vedi [Explorer](/dashboard/explorer#standalone-explorer)) | Mainnet e testnet | Nessuno |
 | Endpoint pubblici | `rpc.qore.host`, `api.qore.host`, `evm.qore.host`, `svm.qore.host`, con varianti `*-testnet` | Mainnet e testnet | Nessuno |
 
-Pagine di questa sezione: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Smart Contract Creator](/dashboard/smart-contract-creator), [Contract Auditor](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard e Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) e [Developers](/dashboard/developers).
+Pagine di questa sezione: [Explorer](/dashboard/explorer), [Wallet](/dashboard/wallet), [Trade](/dashboard/trade), [Bridge](/dashboard/bridge), [Contract Studio](/dashboard/smart-contract-creator), [Contract Studio: Audit](/dashboard/contract-auditor), [Staking & Validators](/dashboard/staking-and-validators), [Validators](/dashboard/validators), [Faucet](/dashboard/faucet), [Quests, Badges, Leaderboard e Games](/dashboard/quests), [Nodes & Validators](/dashboard/tools-hub) e [Developers](/dashboard/developers).
 
 ## Limiti e problemi noti {#limits}
 
