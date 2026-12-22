@@ -129,7 +129,7 @@ In der Praxis bedeutet das: Ein Node, der registriert ist und weiterläuft (und 
 
 QoreChain ist **standardmäßig PQC-erforderlich**, daher trägt jeder Heartbeat eine **hybride Signatur**: ML-DSA-87 (Dilithium-5) mit dem Post-Quantum-Schlüssel des Kontos und secp256k1 mit dem Schlüssel des Operator-Kontos. Der Node erstellt und signiert die Transaktion selbst unter Linux, macOS und Windows; `qorechaind` wird nicht benötigt. Welche Sign-Bytes-Version zu verwenden ist, liest er aus dem Netzwerk.
 
-On-Chain-Heartbeats sind standardmäßig aktiviert. Der Daemon sendet einen, sobald seit dem eigenen `last_heartbeat` der Chain für den Node 1.000 Blöcke (`[heartbeat] interval_blocks`, passend zum `heartbeat_interval` der Chain) vergangen sind, und prüft dies alle 60 Sekunden, sodass ein Neustart weder einen doppelten Heartbeat sendet noch ein ganzes Intervall wartet. Jeder Heartbeat wird erst gemeldet, wenn er in einem Block ist.
+On-Chain-Heartbeats sind standardmäßig aktiviert. Der Daemon sendet einen bei der Höhe, bei der die Chain den nächsten Heartbeat annimmt: dem eigenen `last_heartbeat` der Chain für den Node plus 1.000 Blöcke (das `heartbeat_interval` der Chain, das alle paar Minuten von der Chain gelesen wird; `[heartbeat] interval_blocks` gilt nur, bis die Chain geantwortet hat). Er sendet ihn innerhalb weniger Blöcke und nie zu früh, sodass ein Neustart weder einen doppelten Heartbeat sendet noch ein ganzes Intervall wartet. Jeder Heartbeat wird erst gemeldet, wenn er in einem Block ist.
 
 Der Daemon wählt seinen Signierer beim Start:
 

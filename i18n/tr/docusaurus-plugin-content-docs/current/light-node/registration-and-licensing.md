@@ -129,7 +129,7 @@ Pratikte bu, kayıtlı ve çalışır (ve senkronize) durumda tutulan bir düğ�
 
 QoreChain **varsayılan olarak PQC gerektirir**, bu yüzden her kalp atışı bir **hibrit imza** taşır: hesabın kuantum-sonrası anahtarıyla ML-DSA-87 (Dilithium-5) ve operatör hesabı anahtarıyla secp256k1. Düğüm işlemi Linux, macOS ve Windows üzerinde kendisi oluşturur ve imzalar; `qorechaind` gerekmez. Hangi sign-bytes sürümünün kullanılacağını ağdan okur.
 
-Zincir üzerinde kalp atışları varsayılan olarak açıktır. Daemon, zincirin düğüm için tuttuğu `last_heartbeat` değerinden bu yana 1.000 blok (`[heartbeat] interval_blocks`, zincirin `heartbeat_interval` değeriyle eşleşir) geçtiğinde bir kalp atışı gönderir ve bunu her 60 saniyede bir kontrol eder; bu yüzden yeniden başlatma ne yinelenen bir gönderim yapar ne de bir aralığın tamamını bekler. Her kalp atışı ancak bir bloğa girdikten sonra bildirilir.
+Zincir üzerinde kalp atışları varsayılan olarak açıktır. Daemon, zincirin bir sonraki kalp atışını kabul ettiği yükseklikte bir tane gönderir: zincirin düğüm için tuttuğu `last_heartbeat` değeri artı 1.000 blok (zincirin `heartbeat_interval` değeri, birkaç dakikada bir zincirden okunur; `[heartbeat] interval_blocks` yalnızca zincir yanıt verene kadar kullanılır). Onu birkaç blok içinde gönderir ve asla erken göndermez, bu yüzden yeniden başlatma ne yinelenen bir gönderim yapar ne de bir aralığın tamamını bekler. Her kalp atışı ancak bir bloğa girdikten sonra bildirilir.
 
 Daemon, imzalayıcısını başlangıçta seçer:
 

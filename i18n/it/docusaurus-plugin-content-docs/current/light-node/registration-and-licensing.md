@@ -129,7 +129,7 @@ In pratica, un nodo registrato e mantenuto in funzione (e sincronizzato) conserv
 
 QoreChain richiede la PQC **per impostazione predefinita**, quindi ogni heartbeat porta una **firma ibrida**: ML-DSA-87 (Dilithium-5) con la chiave post-quantistica dell'account, e secp256k1 con la chiave dell'account operatore. Il nodo costruisce e firma la transazione da solo su Linux, macOS e Windows; `qorechaind` non è necessario. Legge dalla rete quale versione dei sign-bytes usare.
 
-Gli heartbeat on-chain sono attivi per impostazione predefinita. Il daemon ne invia uno quando sono trascorsi 1.000 blocchi (`[heartbeat] interval_blocks`, corrispondente al `heartbeat_interval` della chain) dal `last_heartbeat` registrato dalla chain per il nodo, controllando ogni 60 secondi, quindi un riavvio non invia un duplicato né attende un intero intervallo. Ogni heartbeat viene segnalato solo quando è incluso in un blocco.
+Gli heartbeat on-chain sono attivi per impostazione predefinita. Il daemon ne invia uno all'altezza alla quale la chain accetta il prossimo heartbeat: l'`last_heartbeat` registrato dalla chain per il nodo più 1.000 blocchi (il `heartbeat_interval` della chain, letto dalla chain ogni pochi minuti; `[heartbeat] interval_blocks` è usato solo finché la chain non ha risposto). Lo invia entro pochi blocchi e mai in anticipo, quindi un riavvio non invia un duplicato né attende un intero intervallo. Ogni heartbeat viene segnalato solo quando è incluso in un blocco.
 
 Il daemon sceglie il proprio firmatario all'avvio:
 

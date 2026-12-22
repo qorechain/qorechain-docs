@@ -129,7 +129,7 @@ Doar înregistrarea nu este suficientă pentru a rămâne eligibil. Un nod light
 
 QoreChain este **PQC obligatoriu în mod implicit**, așa că fiecare heartbeat poartă o **semnătură hibridă**: ML-DSA-87 (Dilithium-5) cu cheia post-cuantică a contului și secp256k1 cu cheia contului de operator. Nodul construiește și semnează singur tranzacția pe Linux, macOS și Windows; `qorechaind` nu este necesar. Citește din rețea ce versiune de sign-bytes să folosească.
 
-Heartbeat-urile on-chain sunt activate implicit. Daemon-ul trimite unul când au trecut 1.000 de blocuri (`[heartbeat] interval_blocks`, corespunzând `heartbeat_interval` al chain-ului) de la `last_heartbeat` înregistrat de chain pentru nod, verificând la fiecare 60 de secunde, așa că o repornire nici nu trimite un duplicat, nici nu așteaptă un interval întreg. Fiecare heartbeat este raportat doar după ce a intrat într-un bloc.
+Heartbeat-urile on-chain sunt activate implicit. Daemon-ul trimite unul la înălțimea la care chain-ul acceptă următorul heartbeat: `last_heartbeat` înregistrat de chain pentru nod plus 1.000 de blocuri (`heartbeat_interval` al chain-ului, citit de la chain la fiecare câteva minute; `[heartbeat] interval_blocks` este folosit doar până când chain-ul a răspuns). Îl trimite în câteva blocuri și niciodată prea devreme, așa că o repornire nici nu trimite un duplicat, nici nu așteaptă un interval întreg. Fiecare heartbeat este raportat doar după ce a intrat într-un bloc.
 
 Daemon-ul își alege semnatarul la pornire:
 
