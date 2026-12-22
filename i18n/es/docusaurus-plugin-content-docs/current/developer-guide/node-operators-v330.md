@@ -9,13 +9,13 @@ sidebar_position: 10
 
 La versión **v3.3.0** cambia lo que hace un operador de nodo en cinco puntos: la propia actualización (un binario nuevo y una carpeta `lib/` nueva), un segundo archivo de clave de validador para el consenso poscuántico, un handshake p2p poscuántico híbrido, una raíz de confianza poscuántica para el state sync y un límite a las respuestas muy grandes de `tx_search` y `block_search`. Esta página enumera los pasos en orden y los errores que hay que evitar.
 
-**Dónde se ejecuta.** La testnet `qorechain-diana` ejecuta v3.3.0 desde el 8 de diciembre de 2026 (altura 11,529,500). En la mainnet `qorechain-vladi`, v3.3.0 se aplica en la altura **4,881,500** (aproximadamente el martes 22 de diciembre de 2026, 09:48 UTC, propuesta de gobernanza 22). No cambia ningún saldo, dirección, denom (`uqor`, 6 decimales) ni chain id, y no se migra nada. Para toda la versión consulta [Actualización a v3.3.0](/developer-guide/upgrade-v330). Para la lista de comprobación anterior de nodos consulta [Operadores de nodos v3.2.8](/developer-guide/node-operators-v328).
+**Dónde se ejecuta.** La testnet `qorechain-diana` ejecuta v3.3.0 desde el 8 de diciembre de 2026 (altura 11,529,500). En la mainnet `qorechain-vladi`, v3.3.0 se aplicó en la altura **4,881,500** (martes 22 de diciembre de 2026, 09:50 UTC, propuesta de gobernanza 22; v3.2.10 se ejecutó allí desde el 9 de diciembre en la altura 4,653,500, propuesta 21). No cambia ningún saldo, dirección, denom (`uqor`, 6 decimales) ni chain id, y no se migra nada. Para toda la versión consulta [Actualización a v3.3.0](/developer-guide/upgrade-v330). Para la lista de comprobación anterior de nodos consulta [Operadores de nodos v3.2.8](/developer-guide/node-operators-v328).
 
 ## Los pasos de un vistazo {#steps}
 
 | Cuándo | Quién | Paso |
 | --- | --- | --- |
-| Antes de la altura | todos los nodos | Permanece en v3.2.10. Descarga el paquete v3.3.0, comprueba su sha256, descomprímelo en una carpeta de preparación y ejecuta `check-libs` allí. |
+| Antes de la altura | todos los nodos | Permanece en la versión anterior (v3.2.10 en la mainnet). Descarga el paquete v3.3.0, comprueba su sha256, descomprímelo en una carpeta de preparación y ejecuta `check-libs` allí. |
 | Antes de la altura | validadores | Haz una copia de seguridad de `config/priv_validator_key.json` y, cuando exista, de `config/priv_validator_pq_key.json`. |
 | Antes de la altura | exchanges, Docker, nodos nuevos | Decide la opción de state sync (`trust_pq_hash` o `allow_classical_only`), consulta [state sync](#state-sync). |
 | En la altura | todos los nodos | El nodo se detiene con `UPGRADE "v3.3.0" NEEDED`. Sustituye `qorechaind` y toda la carpeta `lib/`, y reinicia. |
@@ -27,7 +27,7 @@ La versión **v3.3.0** cambia lo que hace un operador de nodo en cinco puntos: l
 
 ## 1. Actualizar el binario {#upgrade}
 
-**Permanece en v3.2.10 hasta la detención.** La versión es una actualización coordinada por gobernanza. La actualización la aplica en la altura del plan el binario que se ejecuta allí, así que mantén v3.2.10 en ejecución hasta entonces. En la altura 4,881,500 el nodo v3.2.10 se detiene con el mensaje `UPGRADE "v3.3.0" NEEDED`. Ese es el comportamiento previsto. Durante el cambio hay una breve pausa sin bloques, y los endpoints RPC, REST, EVM y SVM se detienen o responden con errores. Los servicios que leen de tu nodo deben aguantarlo.
+**Permanece en la versión anterior hasta la detención.** La versión es una actualización coordinada por gobernanza. La actualización la aplica en la altura del plan el binario que se ejecuta allí, así que un nodo mantiene su versión anterior en ejecución hasta entonces. En la mainnet, en la altura 4,881,500, un nodo que seguía en v3.2.10 se detuvo con el mensaje `UPGRADE "v3.3.0" NEEDED`. Ese es el comportamiento previsto. Durante el cambio hay una breve pausa sin bloques, y los endpoints RPC, REST, EVM y SVM se detienen o responden con errores. Los servicios que leen de tu nodo deben aguantarlo.
 
 ### Descargar y comprobar {#download}
 
@@ -36,7 +36,7 @@ La versión **v3.3.0** cambia lo que hace un operador de nodo en cinco puntos: l
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-El manifiesto [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nombra el paquete amd64 y su sha256 (`binary.url`, `binary.sha256`), la altura de la actualización (`upgradeHeight`) y `minCompatible`. Comprobado el 20 de diciembre de 2026: ambos paquetes y el manifiesto respondieron, y en el manifiesto `version` era `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 y `minCompatible` `3.2.10`. El manifiesto lista solo el paquete amd64; el sha256 de arm64 de arriba es el publicado con la versión.
+El manifiesto [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nombra el paquete amd64 y su sha256 (`binary.url`, `binary.sha256`), la altura de la actualización (`upgradeHeight`) y `minCompatible`. Leído el 22 de diciembre de 2026: en el manifiesto `version` es `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 y `minCompatible` `3.2.10`, y el paquete pesa 109,615,585 bytes. El manifiesto lista solo el paquete amd64; el sha256 de arm64 de arriba es el publicado con la versión.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ Ese día el bloque de la testnet en la altura 12,210,257 llevaba un `pq_last_com
 - **Cambiar una clave:** un validador en bonding puede cambiar su clave poscuántica como máximo una vez cada `key_change_min_blocks` (17,280 bloques, aproximadamente un día; la gobernanza puede reducirlo). **Una clave reemplazada nunca puede registrarse de nuevo.** Una rotación siempre va a una clave nueva, y una copia de seguridad anterior de la clave reemplazada no sirve después. Crea la siguiente clave con `gen-consensus-key --next` y regístrala con `register-consensus-key --next`; el nodo cambia por sí solo dos bloques después del registro.
 - Tras la activación se rechaza la evidencia de ataque a light clients, así que un ataque a light clients ya no puede reportarse en la cadena. La doble firma sigue castigándose mediante evidencia de voto duplicado, con ambos votos verificados de forma poscuántica.
 
-Nota sobre la mainnet: el consenso poscuántico está en vivo en la mainnet con la actualización, pero la cadena sigue firmando de forma clásica hasta que todos los validadores se hayan registrado. Nota sobre la testnet: está activo en la testnet (consulta el estado de arriba).
+Nota sobre la mainnet: el consenso poscuántico llegó a la mainnet con la actualización del 22 de diciembre de 2026, pero la cadena sigue firmando de forma clásica hasta que todos los validadores se hayan registrado. Nota sobre la testnet: está activo en la testnet (consulta el estado de arriba).
 
 ## 4. p2p híbrido {#hybrid-p2p}
 

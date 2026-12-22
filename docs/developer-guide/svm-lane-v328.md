@@ -12,7 +12,7 @@ The SVM lane is the Solana-compatible part of QoreChain: you deploy compiled pro
 This page explains how to read the lane state, how programs, accounts and rent work, how an SVM wallet registers a post-quantum key, what the custody limits mean, and which examples can run today.
 
 :::note Testnet first, and the lane is open there since proposal 37
-v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and the **`qorechain-vladi`** mainnet on 18 November 2026 (governance proposal 17, height 4,273,000). Today the testnet runs v3.3.0 and mainnet v3.2.10. **The lane is off on mainnet** (`GET /qorechain/svm/v1/params` there showed `enabled` `false`, checked on 29 November 2026). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. Always read the live state first (next section) and do not assume it.
+v3.2.8 reached the **`qorechain-diana`** testnet on 12 November 2026 and the **`qorechain-vladi`** mainnet on 18 November 2026 (governance proposal 17, height 4,273,000). Today both networks run v3.3.0 (the testnet since 8 December 2026, mainnet since 22 December 2026). **The lane is off on mainnet** (`GET /qorechain/svm/v1/params` there showed `enabled` `false`, checked on 29 November 2026). The upgrade closed the lane on the testnet (SVM writes failed, `MsgRegisterSVMPQCKey` was refused). **Governance proposal 37 passed and opened it on `qorechain-diana`**: it set `enabled: true`, kept the other parameters as they were and lifted the circuit-breaker pause on `MsgExecuteProgram` and on cross-VM calls. When checked on 12 November 2026 after the vote, `GET /qorechain/svm/v1/params` showed `enabled: true` and the circuit breaker list held only `/cosmwasm.wasm.v1.MsgStoreCode`. Always read the live state first (next section) and do not assume it.
 :::
 
 ## Why it matters {#why}
@@ -272,7 +272,7 @@ Not run (not yet tested against the live network): program deploy, program execu
 
 ## Mainnet {#mainnet}
 
-Mainnet runs v3.2.10 (since 9 December 2026) with the SVM lane off, and its public SVM endpoint is read-only. Do not build against the lane on mainnet; plan against the testnet only.
+Mainnet runs v3.3.0 (since 22 December 2026) with the SVM lane off, and its public SVM endpoint is read-only. Do not build against the lane on mainnet; plan against the testnet only.
 
 ## See also {#see-also}
 

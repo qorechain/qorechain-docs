@@ -31,7 +31,7 @@ Konten, Guthaben und Token werden über die Laufzeitumgebungen hinweg geteilt,
 und die Chain enthält das IBC-Modul für Cross-Chain-Interoperabilität (im
 Mainnet ist kein IBC-Channel geöffnet; das Testnet hat zehn geöffnete `transfer`-Channels zu Test-Chains, geprüft am 11. Dezember 2026).
 
-:::note Was heute auf den Live-Netzwerken funktioniert (das Mainnet läuft mit v3.2.10, das Testnet mit v3.3.0)
+:::note Was heute auf den Live-Netzwerken funktioniert (Mainnet und Testnet laufen beide mit v3.3.0)
 **Funktioniert:** Lesezugriffe auf jeder Lane, hybrid-signierte Native-Transaktionen,
 vereinheitlichte Konten, EVM-Transaktionen innerhalb eines
 [Autorisierungsfensters](/sdk/guides/evm#evm-window) und SVM-Lesezugriffe.
@@ -53,7 +53,7 @@ wo er zutrifft.
 Das veröffentlichte SDK (0.15.0; Go und Java 0.15.1) signiert in der Form, die beide
 Netzwerke verifizieren (v2-Hybrid-Sign-Bytes, aus dem Chain-Zustand aufgelöst),
 und das Signaturformat, die Adressen, Dezimalstellen, Memos und Gebühren haben
-sich in v3.2.3, v3.2.4, v3.2.5 oder v3.2.6 nicht geändert (das Mainnet lief ab dem 12. November 2026 mit v3.2.7, Höhe 4.164.600, Governance-Vorschlag 16, nach v3.2.6 am 4. November, lief ab dem 18. November 2026 mit v3.2.8, Höhe 4.273.000, Governance-Vorschlag 17, lief ab dem 26. November 2026 mit v3.2.9, Höhe 4.420.000, Governance-Vorschlag 18, und läuft seit dem 9. Dezember 2026 mit v3.2.10, Höhe 4.653.500, Governance-Vorschlag 21; das Testnet hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November und v3.2.9 am 20. November sowie v3.2.10 am 24. November angewendet und läuft seit dem 8. Dezember 2026 mit v3.3.0, Höhe 11.529.500, beschleunigter Testnet-Vorschlag 73; SDK 0.14.0 hat Builder für die Ergänzungen von v3.2.8, und die neuen Regeln von v3.2.8 gelten auf beiden Netzwerken; die Nachrichten von v3.2.7 sind seit dem 12. November 2026 im Mainnet). Es enthält die Client-Seite der
+sich in v3.2.3, v3.2.4, v3.2.5 oder v3.2.6 nicht geändert (das Mainnet lief ab dem 12. November 2026 mit v3.2.7, Höhe 4.164.600, Governance-Vorschlag 16, nach v3.2.6 am 4. November, lief ab dem 18. November 2026 mit v3.2.8, Höhe 4.273.000, Governance-Vorschlag 17, lief ab dem 26. November 2026 mit v3.2.9, Höhe 4.420.000, Governance-Vorschlag 18, lief ab dem 9. Dezember 2026 mit v3.2.10, Höhe 4.653.500, Governance-Vorschlag 21, und läuft seit dem 22. Dezember 2026 mit v3.3.0, Höhe 4.881.500, Governance-Vorschlag 22; das Testnet hat v3.2.6 am 27. Oktober, v3.2.7 am 6. November, v3.2.8 am 12. November und v3.2.9 am 20. November sowie v3.2.10 am 24. November angewendet und läuft seit dem 8. Dezember 2026 mit v3.3.0, Höhe 11.529.500, beschleunigter Testnet-Vorschlag 73; SDK 0.14.0 hat Builder für die Ergänzungen von v3.2.8, und die neuen Regeln von v3.2.8 gelten auf beiden Netzwerken; die Nachrichten von v3.2.7 sind seit dem 12. November 2026 im Mainnet). Es enthält die Client-Seite der
 späteren Post-Quanten-Regeln (den Besitznachweis bei der Schlüsselregistrierung,
 EVM-Fenster mit Gültigkeitsbereich, EIP-7702-Einwilligungsnachrichten) und von v3.2.4 (Staking-
 Stufen, die Authenticator-Nonce, Schalter für Protokollfunktionen) und v3.2.5 (exaktes Gas für

@@ -10,7 +10,7 @@ sidebar_position: 7
 O tranzacție Ethereum poartă o singură semnătură secp256k1 și nimic altceva, deci nu poate purta semnătura post-cuantică (ML-DSA-87) pe care QoreChain o cere oricărei alte tranzacții. **Fereastra de autorizare EVM** închide această lacună. Contul deschide mai întâi o fereastră limitată printr-un mesaj QoreChain Native care **este** semnat cu cheia lui post-cuantică, iar lane-ul EVM admite apoi tranzacțiile obișnuite ale contului (MetaMask, ethers.js, Hardhat sau Foundry) doar cât timp fereastra le acoperă. Această pagină este referința completă despre cum se comportă o fereastră în versiunea **v3.2.8**.
 
 :::note Unde rulează v3.2.8
-Mainnet-ul **`qorechain-vladi`** rulează **v3.2.10** din 9 decembrie 2026 (propunerea de guvernanță expedited 21, înălțimea 4.653.500); testnet-ul **`qorechain-diana`** rulează **v3.3.0** din 8 decembrie 2026. Opțiunile și regulile marcate „v3.2.8" mai jos se aplică pe ambele, la fel și listele din interogare marcate „v3.2.9". Un nod sub v3.2.8 refuză un mesaj de fereastră care setează listele noi. Verificările și rulările de test de pe această pagină au fost făcute pe testnet.
+Mainnet-ul **`qorechain-vladi`** rulează **v3.3.0** din 22 decembrie 2026 (propunerea de guvernanță 22, înălțimea 4.881.500; v3.2.10 din 9 decembrie 2026, propunerea de guvernanță expedited 21, înălțimea 4.653.500); testnet-ul **`qorechain-diana`** rulează **v3.3.0** din 8 decembrie 2026. Opțiunile și regulile marcate „v3.2.8" mai jos se aplică pe ambele, la fel și listele din interogare marcate „v3.2.9". Un nod sub v3.2.8 refuză un mesaj de fereastră care setează listele noi. Verificările și rulările de test de pe această pagină au fost făcute pe testnet.
 :::
 
 ## De ce contează {#why}
@@ -317,11 +317,11 @@ Consimțământul pentru o delegare se înregistrează cu `qorechaind tx pqc aut
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Înainte de v3.3.0, pe 12 noiembrie 2026, testnet-ul a răspuns cu `tx_max_gas` **30000000** și `precompile_input_max_bytes` **16384**. Începând cu v3.3.0 (8 decembrie 2026), testnet-ul răspunde cu `tx_max_gas` **16777216**; mainnet-ul rămâne la 30000000. Răspunsul din 12 noiembrie:
+Înainte de v3.3.0, pe 12 noiembrie 2026, testnet-ul a răspuns cu `tx_max_gas` **30000000** și `precompile_input_max_bytes` **16384**. Începând cu v3.3.0 (8 decembrie 2026), testnet-ul răspunde cu `tx_max_gas` **16777216**; mainnet-ul a răspuns 30000000 până când v3.3.0 a fost aplicată acolo pe 22 decembrie 2026 și răspunde 16777216 de atunci. Răspunsul din 12 noiembrie:
 
 | Limită | Valoare | Semnificație |
 | ------ | ------- | ------------ |
-| `tx_max_gas` | 30,000,000 pe mainnet; 16,777,216 pe testnet din v3.3.0 | Cel mai mult gaz pe care îl poate cere o tranzacție EVM; peste el tranzacția este refuzată înainte să ruleze. Execuțiile EVM pornite de un singur mesaj Native împart același buget |
+| `tx_max_gas` | 16,777,216 pe ambele rețele din v3.3.0 (mainnet-ul avea 30,000,000 înainte de 22 decembrie 2026) | Cel mai mult gaz pe care îl poate cere o tranzacție EVM; peste el tranzacția este refuzată înainte să ruleze. Execuțiile EVM pornite de un singur mesaj Native împart același buget |
 | `precompile_input_max_bytes` | 16,384 | Cea mai mare intrare pe care o acceptă un precompilat cu stare protejat |
 | `blocks` fereastră | 17,280 | Cea mai lungă fereastră |
 | `max_txs` fereastră | 1,000 | Cele mai multe tranzacții într-o fereastră |

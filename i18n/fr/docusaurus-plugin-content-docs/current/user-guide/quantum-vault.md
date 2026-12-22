@@ -11,7 +11,7 @@ Le Quantum Vault est un coffre-fort pour les actifs sur QoreChain. Votre compte 
 :::note Où c'est actif
 **Testnet (`qorechain-diana`) : actif dès maintenant.** La proposition de gouvernance 75 a été adoptée le 11 décembre 2026 et la création de coffres est ouverte. Le 20 décembre 2026 à 22:34 UTC, `GET /qorechain/qvault/v1/params` sur l'API publique du testnet a renvoyé `creation_enabled: true`.
 
-**Mainnet (`qorechain-vladi`) : intégré à la v3.3.0, ouverture sur le mainnet étape par étape par la gouvernance.** La création de coffres est fermée sur le mainnet lors de la mise à niveau et ne s'ouvre qu'après un vote de gouvernance distinct. Le 20 décembre 2026 à 22:34 UTC, avant la mise à niveau, la même route sur l'API du mainnet a répondu `501 Not Implemented`, car le module n'est pas encore dans la version en cours d'exécution. Après la mise à niveau, lisez `creation_enabled` sur la route des paramètres pour connaître l'état courant.
+**Mainnet (`qorechain-vladi`) : intégré à la v3.3.0, ouverture sur le mainnet étape par étape par la gouvernance.** La création de coffres est fermée sur le mainnet lors de la mise à niveau et ne s'ouvre qu'après un vote de gouvernance distinct. Le 20 décembre 2026 à 22:34 UTC, avant la mise à niveau, la même route sur l'API du mainnet a répondu `501 Not Implemented`, car le module n'était pas encore dans la version en cours d'exécution. Le mainnet exécute la v3.3.0 depuis le 22 décembre 2026 (hauteur 4,881,500, proposition de gouvernance 22) et la création de coffres y est fermée (`creation_enabled` vaut `false`, lu le 22 décembre 2026). Lisez `creation_enabled` sur la route des paramètres pour connaître l'état courant.
 :::
 
 ---

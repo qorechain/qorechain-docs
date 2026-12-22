@@ -8,7 +8,7 @@ sidebar_position: 11
 # Operatori di nodo: checklist v3.2.8
 
 :::note Le reti eseguono release più recenti
-La mainnet `qorechain-vladi` esegue la **v3.2.10** dal 9 dicembre 2026 (altezza 4.653.500, proposta di governance accelerata 21) e la testnet `qorechain-diana` esegue la **v3.3.0** dall'8 dicembre 2026 (altezza 11.529.500, proposta di testnet accelerata 73). Un nodo che si unisce ora installa la release indicata dal [manifest](#manifest): v3.2.10 sulla mainnet, v3.3.0 sulla testnet. Le impostazioni di questa pagina sono state introdotte dalla v3.2.8.
+La mainnet `qorechain-vladi` esegue la **v3.3.0** dal 22 dicembre 2026 (altezza 4.881.500, proposta di governance 22; la v3.2.10 dal 9 dicembre 2026, altezza 4.653.500, proposta di governance accelerata 21) e la testnet `qorechain-diana` esegue la **v3.3.0** dall'8 dicembre 2026 (altezza 11.529.500, proposta di testnet accelerata 73). Un nodo che si unisce ora installa la release indicata dal [manifest](#manifest): v3.3.0 su entrambe le reti. Le impostazioni di questa pagina sono state introdotte dalla v3.2.8.
 :::
 
 La release **v3.2.8** è arrivata sulla testnet `qorechain-diana` il 12 novembre 2026 (altezza 9,929,500) e sulla mainnet `qorechain-vladi` il 18 novembre 2026 (altezza 4,273,000, proposta di governance 17). La mainnet aveva eseguito la v3.2.7 dal 12 novembre 2026 (altezza 4,164,600, proposta di governance 16). Tutto ciò che è in questa pagina vale anche per un nodo mainnet; gli esempi usano gli endpoint della testnet, salvo diversa indicazione.
@@ -32,7 +32,7 @@ Copia l'**intera cartella**, non i singoli file. Una riga `COPY lib/ ...` in un 
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.3.0-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -116,22 +116,22 @@ Il manifest è la fonte di verità su quale binario installare:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-Letti l'11 dicembre 2026, i due manifest indicavano:
+Letti il 22 dicembre 2026 (valori della testnet invariati dall'11 dicembre 2026), i due manifest indicavano:
 
 | Campo | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` | `3.3.0` | `3.2.10` |
-| `minCompatible` | `3.3.0` | `3.2.9` |
-| `upgradeHeight` | `11529500` | `4653500` |
-| Bundle | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
-| Dimensione in byte | 109,289,458 | 111,889,348 |
-| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
+| `version` | `3.3.0` | `3.3.0` |
+| `minCompatible` | `3.3.0` | `3.2.10` |
+| `upgradeHeight` | `11529500` | `4881500` |
+| Bundle | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.3.0-linux-amd64.tar.gz` |
+| Dimensione in byte | 109,289,458 | 109,615,585 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 
 Il manifest live è la fonte di verità. Confronta `version` con `minCompatible` prima di fidarti di `binary.url`, e verifica l'archivio con lo `sha256` nello stesso file.
 
 ## 8. Aggiorna un nodo ancora sulla v3.2.7 {#upgrade-from-v327}
 
-L'altezza di upgrade della v3.2.8 è passata su entrambe le reti (testnet 9,929,500; mainnet 4,273,000), quindi un nodo ancora sulla v3.2.7 si ferma a quell'altezza con `UPGRADE "v3.2.8" NEEDED`. Il suo stato viene mantenuto. Il manifest ora indica una release più recente, quindi un nodo così indietro deve attraversare altre altezze di upgrade dopo la v3.2.8: sulla testnet la v3.2.9 a 10,424,000, la v3.2.10 a 10,654,800 e la v3.3.0 a 11,529,500; sulla mainnet la v3.2.9 a 4,420,000 e la v3.2.10 a 4,653,500 (vedi [Upgrade](/developer-guide/running-a-node#upgrades)). I passaggi per l'altezza della v3.2.8 sono:
+L'altezza di upgrade della v3.2.8 è passata su entrambe le reti (testnet 9,929,500; mainnet 4,273,000), quindi un nodo ancora sulla v3.2.7 si ferma a quell'altezza con `UPGRADE "v3.2.8" NEEDED`. Il suo stato viene mantenuto. Il manifest ora indica una release più recente, quindi un nodo così indietro deve attraversare altre altezze di upgrade dopo la v3.2.8: sulla testnet la v3.2.9 a 10,424,000, la v3.2.10 a 10,654,800 e la v3.3.0 a 11,529,500; sulla mainnet la v3.2.9 a 4,420,000, la v3.2.10 a 4,653,500 e la v3.3.0 a 4,881,500 (vedi [Upgrade](/developer-guide/running-a-node#upgrades)). I passaggi per l'altezza della v3.2.8 sono:
 
 1. Procurati l'archivio v3.2.8 e verifica il suo SHA-256 (il bundle della mainnet era `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599 byte, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Ferma il nodo.
@@ -145,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Un nuovo nodo non ha bisogno di questi passaggi: parte dalla release indicata dal manifest della sua rete (v3.2.10 sulla mainnet, v3.3.0 sulla testnet); vedi [Connessione alla testnet](/getting-started/connecting-to-testnet) per lo state sync e i peer, e [Esecuzione di un nodo](/developer-guide/running-a-node#upgrades) per la cronologia degli upgrade.
+Un nuovo nodo non ha bisogno di questi passaggi: parte dalla release indicata dal manifest della sua rete (v3.3.0 su entrambe le reti); vedi [Connessione alla testnet](/getting-started/connecting-to-testnet) per lo state sync e i peer, e [Esecuzione di un nodo](/developer-guide/running-a-node#upgrades) per la cronologia degli upgrade.
 
 ## Limiti ed errori
 

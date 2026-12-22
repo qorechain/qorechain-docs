@@ -30,7 +30,7 @@ cadena incluye el módulo IBC para la interoperabilidad entre cadenas (no hay ni
 canal IBC abierto en mainnet; la testnet tiene diez canales `transfer` abiertos hacia
 cadenas de prueba, comprobado el 11 de diciembre de 2026).
 
-:::note Qué funciona hoy en las redes en vivo (la mainnet ejecuta la v3.2.10, la testnet la v3.3.0)
+:::note Qué funciona hoy en las redes en vivo (la mainnet y la testnet ejecutan la v3.3.0)
 **Funciona:** lecturas en todos los carriles, transacciones Native con firma
 híbrida, cuentas unificadas, transacciones EVM dentro de una
 [ventana de autorización](/sdk/guides/evm#evm-window) y lecturas de SVM.
@@ -53,7 +53,7 @@ El SDK publicado (0.15.0; Go y Java 0.15.1) firma en la forma que verifican amba
 redes (sign-bytes híbridos v2, resueltos a partir del estado de la cadena), y el
 formato de firma, las direcciones, los decimales, los memos y las comisiones no
 cambiaron en la v3.2.3, la v3.2.4, la v3.2.5 ni la v3.2.6 (la mainnet ejecutó la v3.2.7 desde el 12 de noviembre de 2026,
-altura 4,164,600, propuesta de gobernanza 16, después de la v3.2.6 el 4 de noviembre, ejecutó la v3.2.8 desde el 18 de noviembre de 2026, altura 4,273,000, propuesta de gobernanza 17, ejecutó la v3.2.9 desde el 26 de noviembre de 2026, altura 4,420,000, propuesta de gobernanza 18, y ejecuta la v3.2.10 desde el 9 de diciembre de 2026, altura 4,653,500, propuesta de gobernanza 21; la testnet aplicó la v3.2.6 el 27 de octubre, la v3.2.7 el 6 de noviembre, la v3.2.8 el 12 de noviembre y la v3.2.9 el 20 de noviembre, la v3.2.10 el 24 de noviembre, y ejecuta la v3.3.0 desde el 8 de diciembre de 2026, altura 11,529,500, propuesta acelerada de testnet 73; el SDK 0.14.0 tiene constructores para las novedades de la v3.2.8, y las reglas nuevas de la v3.2.8 se aplican en ambas redes; los mensajes de la v3.2.7 están en la mainnet desde el 12 de noviembre de 2026). Incluye el lado cliente de las reglas
+altura 4,164,600, propuesta de gobernanza 16, después de la v3.2.6 el 4 de noviembre, ejecutó la v3.2.8 desde el 18 de noviembre de 2026, altura 4,273,000, propuesta de gobernanza 17, ejecutó la v3.2.9 desde el 26 de noviembre de 2026, altura 4,420,000, propuesta de gobernanza 18, ejecutó la v3.2.10 desde el 9 de diciembre de 2026, altura 4,653,500, propuesta de gobernanza 21, y ejecuta la v3.3.0 desde el 22 de diciembre de 2026, altura 4,881,500, propuesta de gobernanza 22; la testnet aplicó la v3.2.6 el 27 de octubre, la v3.2.7 el 6 de noviembre, la v3.2.8 el 12 de noviembre y la v3.2.9 el 20 de noviembre, la v3.2.10 el 24 de noviembre, y ejecuta la v3.3.0 desde el 8 de diciembre de 2026, altura 11,529,500, propuesta acelerada de testnet 73; el SDK 0.14.0 tiene constructores para las novedades de la v3.2.8, y las reglas nuevas de la v3.2.8 se aplican en ambas redes; los mensajes de la v3.2.7 están en la mainnet desde el 12 de noviembre de 2026). Incluye el lado cliente de las reglas
 poscuánticas posteriores (la prueba de posesión en el registro de claves, las ventanas
 EVM con alcance, los mensajes de consentimiento EIP-7702) y de la v3.2.4 (niveles
 de staking, el nonce del autenticador, interruptores de funciones del protocolo) y de la v3.2.5 (gas exacto para

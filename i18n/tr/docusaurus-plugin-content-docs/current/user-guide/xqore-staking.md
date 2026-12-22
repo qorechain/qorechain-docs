@@ -10,7 +10,7 @@ sidebar_position: 4
 Bu sayfa, QOR sahiplerinin tokenlarını gelişmiş yönetişim gücü için kilitleyeceği ve uzun vadeli katılımcıları ödüllendiren bir PvP rebase modeline sahip, **tasarlanmış** xQORE yönetişim stake etme mekanizmasını açıklar. **xQORE bugün hiçbir ağda kullanılamaz**; bu sayfadaki hiçbir şey henüz yapabileceğiniz bir şey değildir.
 
 :::warning Henüz canlı değil
-xQORE genesis'te etkindir ancak ana ağda (`qorechain-vladi`, düğüm sürümü **v3.2.10**, 9 Aralık 2026'dan beri) veya test ağında (`qorechain-diana`, düğüm sürümü **v3.3.0**, 8 Aralık 2026'dan beri) **kullanılamaz**. Kilitleme veya kilit açma işlemi yoktur; bu yüzden `tx xqore lock` / `unlock` yoktur, hiçbir QOR kilitlenemez ve kimse xQORE tutmaz. Salt okunur sorgular vardır ve sıfır toplamlar döndürür (11 Aralık 2026'da kontrol edildi): `GET /qorechain/xqore/v1/params`, `/position/{address}` ve `/totals`, `qorechaind query xqore position|totals|params` ve yalnızca test ağında `qor_getXQOREPosition` yöntemi.
+xQORE genesis'te etkindir ancak ana ağda (`qorechain-vladi`, düğüm sürümü **v3.3.0**, 22 Aralık 2026'dan beri) veya test ağında (`qorechain-diana`, düğüm sürümü **v3.3.0**, 8 Aralık 2026'dan beri) **kullanılamaz**. Kilitleme veya kilit açma işlemi yoktur; bu yüzden `tx xqore lock` / `unlock` yoktur, hiçbir QOR kilitlenemez ve kimse xQORE tutmaz. Salt okunur sorgular vardır ve sıfır toplamlar döndürür (11 Aralık 2026'da kontrol edildi): `GET /qorechain/xqore/v1/params`, `/position/{address}` ve `/totals`, `qorechaind query xqore position|totals|params` ve yalnızca test ağında `qor_getXQOREPosition` yöntemi.
 :::
 
 ---
@@ -54,7 +54,7 @@ Tasarıma göre cezalar **yakılmaz** (`penalty_burn_rate` değeri `0`'dır): ce
 
 ## Zamana kilitli stake etme farklı bir özelliktir (v3.2.4) {#staking-tiers}
 
-19 Ekim 2026'dan beri testnet'te, 23 Ekim 2026'dan beri mainnet'te (yükseklik 3.742.566, yönetişim önerisi 13; ana ağ 29 Ekim 2026'dan beri v3.2.5, 4 Kasım 2026'dan beri v3.2.6, 12 Kasım 2026'dan beri v3.2.7, 18 Kasım 2026'dan beri v3.2.8, 26 Kasım 2026'dan beri v3.2.9 ve 9 Aralık 2026'dan beri v3.2.10 çalıştırıyor) çalışan **v3.2.4** sürümü, **isteğe bağlı zamana kilitli stake etme** için ayrı bir modül olan `x/stakingtier`'ı ekler. Bu xQORE değildir: xQORE basmaz, oy gücünü değiştirmez ve yukarıdaki xQORE parametrelerine dokunmaz. Özetle:
+19 Ekim 2026'dan beri testnet'te, 23 Ekim 2026'dan beri mainnet'te (yükseklik 3.742.566, yönetişim önerisi 13; ana ağ 29 Ekim 2026'dan beri v3.2.5, 4 Kasım 2026'dan beri v3.2.6, 12 Kasım 2026'dan beri v3.2.7, 18 Kasım 2026'dan beri v3.2.8, 26 Kasım 2026'dan beri v3.2.9, 9 Aralık 2026'dan beri v3.2.10 ve 22 Aralık 2026'dan beri v3.3.0 çalıştırıyor) çalışan **v3.2.4** sürümü, **isteğe bağlı zamana kilitli stake etme** için ayrı bir modül olan `x/stakingtier`'ı ekler. Bu xQORE değildir: xQORE basmaz, oy gücünü değiştirmez ve yukarıdaki xQORE parametrelerine dokunmaz. Özetle:
 
 * Bir delegatör, bir validatöre yaptığı delegasyonu seçilen bir süre için kilitler (modül 3, 6 ve 12 ay sunar). Kilit sürerken, kilitli tutar hiçbir mesaj yolu üzerinden (bir işlem, authz, bir sözleşme veya yönetişim) delegasyondan çıkarılamaz veya yeniden delege edilemez.
 * Kilitlerin asgari bir boyutu ve bir delegatörün tutabileceği sayıya bir sınır vardır; bunları `GET /qorechain/stakingtier/v1/params` ile okuyun.

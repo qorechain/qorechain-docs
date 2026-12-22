@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Historique des versions
 
-Historique public des versions de QoreChain. Le mainnet **`qorechain-vladi`** (EVM chain ID **9801**, premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) exécute **v3.2.10** (appliquée par la proposition de gouvernance accélérée 21 à la hauteur 4 653 500 le 9 décembre 2026 ; voir [v3.2.10](#v3210)). La version précédente, v3.2.9, a été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18, v3.2.8 à la hauteur 4 273 000 le 18 novembre 2026 par la proposition 17, v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026 par la proposition 16, v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026. Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute **v3.3.0** depuis le 8 décembre 2026 (appliquée par la proposition de gouvernance accélérée 73 du testnet à la hauteur 11 529 500 ; voir [v3.3.0](#v330)). Auparavant, le testnet exécutait la v3.2.10 à partir du 24 novembre 2026 (hauteur 10 654 800), la v3.2.9 à partir du 20 novembre 2026 (hauteur 10 424 000 ; voir [v3.2.9](#v329)) et la v3.2.8 à partir du 12 novembre 2026 (hauteur 9 929 500 ; voir [v3.2.8](#v328)) ; v3.2.4 l'a atteint à la hauteur 8 337 253 (19 octobre 2026), v3.2.5 à la hauteur 8 890 800 (26 octobre 2026), v3.2.6 à la hauteur 8 970 638 (27 octobre 2026) et v3.2.7 à la hauteur 9 594 600 (6 novembre 2026, voir [v3.2.7](#v327)).
+Historique public des versions de QoreChain. Le mainnet **`qorechain-vladi`** (EVM chain ID **9801**, premier lancement le 7 juin 2026 ; premier bloc de la chaîne actuelle le 29 juin 2026) exécute **v3.3.0** (appliquée par la proposition de gouvernance accélérée 22 à la hauteur 4 881 500 le 22 décembre 2026 ; voir [v3.3.0](#v330)). La version précédente, v3.2.10, a été appliquée à la hauteur 4 653 500 le 9 décembre 2026 par la proposition 21, v3.2.9 a été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18, v3.2.8 à la hauteur 4 273 000 le 18 novembre 2026 par la proposition 17, v3.2.7 à la hauteur 4 164 600 le 12 novembre 2026 par la proposition 16, v3.2.6 à la hauteur 4 020 000 le 4 novembre 2026, v3.2.5 à la hauteur 3 906 833 le 29 octobre 2026, v3.2.4 à la hauteur 3 742 566 le 23 octobre 2026 et v3.2.3 à la hauteur 3 662 051 le 20 octobre 2026. Le testnet **`qorechain-diana`** (EVM chain ID **9800**) exécute **v3.3.0** depuis le 8 décembre 2026 (appliquée par la proposition de gouvernance accélérée 73 du testnet à la hauteur 11 529 500 ; voir [v3.3.0](#v330)). Auparavant, le testnet exécutait la v3.2.10 à partir du 24 novembre 2026 (hauteur 10 654 800), la v3.2.9 à partir du 20 novembre 2026 (hauteur 10 424 000 ; voir [v3.2.9](#v329)) et la v3.2.8 à partir du 12 novembre 2026 (hauteur 9 929 500 ; voir [v3.2.8](#v328)) ; v3.2.4 l'a atteint à la hauteur 8 337 253 (19 octobre 2026), v3.2.5 à la hauteur 8 890 800 (26 octobre 2026), v3.2.6 à la hauteur 8 970 638 (27 octobre 2026) et v3.2.7 à la hauteur 9 594 600 (6 novembre 2026, voir [v3.2.7](#v327)).
 
 :::note
 Les entrées ci-dessous sont des résumés de capacités de haut niveau. Les entrées `v1.x` antérieures sont conservées comme trace historique de la lignée de versions testnet qui a précédé le mainnet. Le manifeste de version ([Se connecter au mainnet](/getting-started/connecting-to-mainnet)) est promu séparément du tag et peut avoir un certain décalage par rapport à celui-ci — vérifiez-le directement pour savoir ce qu'une nouvelle installation télécharge réellement.
@@ -15,7 +15,7 @@ Les entrées ci-dessous sont des résumés de capacités de haut niveau. Les ent
 
 ## Chronologie de gouvernance du mainnet {#governance-timeline}
 
-Propositions de gouvernance du mainnet sur la chaîne en cours depuis le 14 octobre 2026. Les propositions 7 à 14, 16, 17, 19 et 21 étaient accélérées (période de vote d'un jour) ; les propositions 15, 18 et 20 ont utilisé la période de vote normale de deux jours. Quatorze ont été adoptées avec tout le stake bondé votant en faveur ; la proposition 20 a été rejetée. La liste complète se trouve à `GET /cosmos/gov/v1/proposals` sur `https://api.qore.host`.
+Propositions de gouvernance du mainnet sur la chaîne en cours depuis le 14 octobre 2026. Les propositions 7 à 14, 16, 17, 19, 21 et 22 étaient accélérées (période de vote d'un jour) ; les propositions 15, 18 et 20 ont utilisé la période de vote normale de deux jours. Quinze ont été adoptées avec tout le stake bondé votant en faveur ; la proposition 20 a été rejetée. La liste complète se trouve à `GET /cosmos/gov/v1/proposals` sur `https://api.qore.host`.
 
 | Proposition | Ce qu'elle fait | Vote | Résultat |
 | --- | --- | --- | --- |
@@ -34,16 +34,15 @@ Propositions de gouvernance du mainnet sur la chaîne en cours depuis le 14 octo
 | 19 | Fixe une limite de gas par bloc de 500,000,000 (auparavant, la limite était illimitée) | 5 décembre 2026 à 21:53 UTC jusqu'au 6 décembre 2026 à 21:53 UTC | Adoptée |
 | 20 | Mise à niveau coordonnée vers v3.2.10 à la hauteur 4 652 000 | 6 décembre 2026 à 01:20 UTC jusqu'au 8 décembre 2026 à 01:20 UTC | Rejetée (aucun vote n'a été exprimé) |
 | 21 | Mise à niveau coordonnée vers v3.2.10 à la hauteur 4 653 500. Le contenu est listé sous [v3.2.10](#v3210) | 8 décembre 2026 à 09:45 UTC jusqu'au 9 décembre 2026 à 09:45 UTC | Adoptée ; appliquée le 9 décembre 2026 à la hauteur 4 653 500 |
+| 22 | Mise à niveau coordonnée vers v3.3.0 à la hauteur 4 881 500. Le contenu est listé sous [v3.3.0](#v330) | 20 décembre 2026 à 21:47 UTC jusqu'au 21 décembre 2026 à 21:47 UTC | Adoptée ; appliquée le 22 décembre 2026 à la hauteur 4 881 500 |
 
 Voir [Tokenomics](/architecture/tokenomics#stranded-and-reserve) pour la signification de ces libérations et [Gouvernance](/user-guide/governance) pour savoir comment voter.
 
 ---
 
-## v3.3.0 : signatures post-quantiques des validateurs (testnet uniquement) {#v330}
+## v3.3.0 : signatures post-quantiques des validateurs (mainnet et testnet) {#v330}
 
-:::note Testnet uniquement
-La v3.3.0 s'exécute sur le testnet `qorechain-diana` depuis le 8 décembre 2026. Le mainnet `qorechain-vladi` exécute la v3.2.10.
-:::
+La v3.3.0 s'exécute sur le testnet `qorechain-diana` depuis le 8 décembre 2026 et sur le mainnet `qorechain-vladi` depuis le 22 décembre 2026.
 
 Testnet : appliquée par la proposition de gouvernance accélérée 73 du testnet à la hauteur 11 529 500 le 8 décembre 2026 (heure de bloc vers 22:33 UTC). Le manifeste du testnet (`https://download.qore.host/testnet/latest.json`, lu le 11 décembre 2026) fixe `version` et `minCompatible` à 3.3.0 et `upgradeHeight` à 11529500, avec le bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109 289 458 octets, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 

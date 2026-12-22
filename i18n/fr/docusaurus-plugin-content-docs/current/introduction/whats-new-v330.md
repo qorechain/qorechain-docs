@@ -6,12 +6,12 @@ sidebar_label: Nouveautés de la v3.3.0
 
 # Nouveautés de la v3.3.0
 
-La version v3.3.0 étend la protection post-quantique à tout ce qui entre dans le réseau : comptes, blocs, connexions entre nœuds, relais IBC et dépôts du bridge. Elle ajoute aussi le Quantum Vault, la voie compatible Solana, le QoreChain Bridge et la possibilité de payer le gas en USDT. Le mainnet `qorechain-vladi` passe de la v3.2.10 à la v3.3.0 à la hauteur 4,881,500 ; le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026.
+La version v3.3.0 étend la protection post-quantique à tout ce qui entre dans le réseau : comptes, blocs, connexions entre nœuds, relais IBC et dépôts du bridge. Elle ajoute aussi le Quantum Vault, la voie compatible Solana, le QoreChain Bridge et la possibilité de payer le gas en USDT. Le mainnet `qorechain-vladi` est passé de la v3.2.10 à la v3.3.0 à la hauteur 4,881,500 le 22 décembre 2026 (proposition de gouvernance 22) ; le testnet `qorechain-diana` l'exécute depuis le 8 décembre 2026.
 
 Aucun solde, aucune adresse, aucune dénomination (`uqor`, 6 décimales) ni aucun chain id ne change, et rien n'est migré.
 
 :::note Deux groupes de fonctionnalités
-**Actives sur le mainnet lors de la mise à niveau :** les éléments du [premier tableau](#live-on-mainnet). **Intégrées à la v3.3.0, ouvertes sur le mainnet pas à pas par la gouvernance :** les éléments du [second tableau](#governance-opens). Elles sont actives sur le testnet dès maintenant et sont fermées sur le mainnet lorsque la mise à niveau est appliquée. Chaque page liée ci-dessous indique sur quel réseau une fonctionnalité est active.
+**Actives sur le mainnet lors de la mise à niveau :** les éléments du [premier tableau](#live-on-mainnet). **Intégrées à la v3.3.0, ouvertes sur le mainnet pas à pas par la gouvernance :** les éléments du [second tableau](#governance-opens). Elles sont actives sur le testnet et sont fermées sur le mainnet depuis la mise à niveau. Chaque page liée ci-dessous indique sur quel réseau une fonctionnalité est active.
 :::
 
 ## Actif sur le mainnet lors de la mise à niveau {#live-on-mainnet}

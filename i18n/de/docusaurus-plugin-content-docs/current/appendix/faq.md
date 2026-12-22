@@ -11,7 +11,7 @@ Allgemeine Fragen zu QoreChain, beantwortet anhand der Dokumentation. Jede Antwo
 
 ### Ist das Mainnet live?
 
-Ja. Das QoreChain-Mainnet (Chain `qorechain-vladi`, EVM-Chain-ID 9801) ist live (erstmals öffentlich gestartet am 7. Juni 2026; die Chain wurde später neu gestartet, und Block 1 der aktuellen Chain ist auf den 29. Juni 2026 datiert). Es läuft mit Release v3.2.10 (angewendet auf Höhe 4.653.500 am 9. Dezember 2026 durch den beschleunigten Governance-Vorschlag 21; v3.2.9 war auf Höhe 4.420.000 am 26. November 2026 durch Vorschlag 18 angewendet worden). Das Testnet `qorechain-diana` läuft seit dem 8. Dezember 2026 mit v3.3.0 (Höhe 11.529.500; v3.2.10 ab dem 24. November auf Höhe 10.654.800). Siehe [Netzwerke](/appendix/networks) und [Verbindung mit dem Mainnet](/getting-started/connecting-to-mainnet).
+Ja. Das QoreChain-Mainnet (Chain `qorechain-vladi`, EVM-Chain-ID 9801) ist live (erstmals öffentlich gestartet am 7. Juni 2026; die Chain wurde später neu gestartet, und Block 1 der aktuellen Chain ist auf den 29. Juni 2026 datiert). Es läuft mit Release v3.3.0 (angewendet auf Höhe 4.881.500 am 22. Dezember 2026 durch den Governance-Vorschlag 22; v3.2.10 war auf Höhe 4.653.500 am 9. Dezember 2026 durch den beschleunigten Governance-Vorschlag 21 angewendet worden; v3.2.9 war auf Höhe 4.420.000 am 26. November 2026 durch Vorschlag 18 angewendet worden). Das Testnet `qorechain-diana` läuft seit dem 8. Dezember 2026 mit v3.3.0 (Höhe 11.529.500; v3.2.10 ab dem 24. November auf Höhe 10.654.800). Siehe [Netzwerke](/appendix/networks) und [Verbindung mit dem Mainnet](/getting-started/connecting-to-mainnet).
 
 ### Welche Chain-IDs und EVM-Chain-IDs gibt es?
 

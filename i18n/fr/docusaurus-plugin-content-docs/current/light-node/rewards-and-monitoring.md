@@ -55,7 +55,7 @@ flowchart LR
 
 - **En dessous de 80 %, un nœud ne gagne rien** (`min_uptime_for_rewards` vaut `0.80`) ; à partir de ce seuil, une disponibilité plus élevée donne une plus grande part des récompenses.
 - **Une panne est oubliée 14 jours plus tard.** Un nœud revenu d'une longue panne gagne de nouveau après environ **11 jours** de heartbeats réguliers. Il remonte progressivement ; il ne saute pas à la pleine disponibilité.
-- **Votre historique au moment de la mise à niveau est conservé.** Les compteurs d'un nœud au moment où la v3.3.0 s'applique restent dans sa fenêtre jusqu'à 14 jours après son prochain heartbeat. Rien n'est réinitialisé.
+- **Votre historique au moment de la mise à niveau est conservé.** Les compteurs d'un nœud au moment où la v3.3.0 a été appliquée restent dans sa fenêtre jusqu'à 14 jours après son prochain heartbeat. Rien n'est réinitialisé.
 - **Se réenregistrer ne réinitialise pas l'historique.** La fenêtre de 14 jours est suspendue tant qu'un nœud est désenregistré et reprend ensuite. L'intervalle de heartbeat s'applique toujours, et le nœud ne gagne rien tant que le nouvel enregistrement n'a pas envoyé son premier heartbeat. D'ici là, la chaîne affiche sa disponibilité à `0`.
 - **Les récompenses déjà gagnées** sont versées au compte de l'opérateur lorsqu'un nœud se désenregistre.
 - **La pause de la mise à niveau ne coûte rien.** Le délai est compté en blocs, donc la courte pause sans blocs pendant le basculement ne coûte pas de disponibilité.

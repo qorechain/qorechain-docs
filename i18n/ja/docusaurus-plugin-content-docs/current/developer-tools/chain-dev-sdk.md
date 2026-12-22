@@ -103,7 +103,7 @@ sidebar_position: 34
 - **フォーク。** ジェネシスから London まで。Shanghai、Cancun、Prague は有効で、Osaka は有効ではありません。
 - **PREVRANDAO（EIP-4399）は定数**（`0xff...ff`）で、ヘッダーの `mixHash` はゼロです。乱数として決して使わないでください。
 - **EIP-7702** は QoreChain のルールつきで受け付けられます。委任が有効になる各 authority には、登録済みの PQC 鍵と、`MsgAuthorizeEVMDelegation` で記録される 1 回限りの同意が必要です（1 トランザクションあたり最大 8 件の認可、authority の重複なし）。スポンサーのウィンドウは、authority の同意とは見なされません。`MsgClearEVMDelegation` は委任を削除します。[EIP-7702 の同意](/sdk/guides/evm#evm-delegation-consent)を参照してください。
-- **トランザクションあたりのガス上限（2026年12月11日に読み取り）。** テストネットでは 16,777,216 ガス、メインネットでは 30,000,000 ガスです。
+- **トランザクションあたりのガス上限（2026年12月22日に読み取り）。** 両ネットワークで 16,777,216 ガスです（メインネットは v3.3.0 まで 30,000,000 ガスでした）。
 - **ファイナリティ。** ブロックはコミットされた時点で確定します。`latest`、`safe`、`finalized` は同じブロックを返し、チェーンの再編成（reorg）もアンクルもありません。
 - **手数料（両方のネットワーク、2026年10月27日と2026年11月4日に読み取り）。** `eth_gasPrice` は 112.5 gwei、ベース手数料は 100 gwei（ガスあたり 0.1 uqor というチェーンの下限）、`eth_maxPriorityFeePerGas` は 12.5 gwei、ヘッダーの `gasLimit` は 4,294,967,295。手数料の上限をベース手数料の約 2 倍に設定するツール（Foundry がそうです）は、約 112.5 gwei を支払う一方で、ガスあたり最大約 200 gwei をウィンドウに対してコミットします。
 - **JSON-RPC 名前空間。** `eth`、`net`、`web3`、`txpool`。`debug_*`、`personal_*`、`admin_*`、`miner_*` のすべてのメソッドは利用できず（`-32601`）、`trace_*`、`eth_coinbase`、`eth_mining`、`eth_hashrate`、`eth_getWork`、`eth_submitWork`、`eth_blobBaseFee`、`eth_simulateV1`、`eth_callMany`、`eth_signTransaction`、`eth_pendingTransactions`、`eth_config` も同様です。トレースが必要なツールは、公開エンドポイントでは動作しません。

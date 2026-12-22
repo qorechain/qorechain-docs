@@ -11,7 +11,7 @@ Quantum Vault는 QoreChain에서 자산을 보관하는 금고입니다. 사용�
 :::note 어디에서 라이브인가
 <strong>테스트넷(`qorechain-diana`): 지금 라이브.</strong> 거버넌스 제안 75가 2026년 12월 11일에 통과되어 볼트 생성이 열려 있습니다. 2026년 12월 20일 22:34 UTC에 공개 테스트넷 API의 `GET /qorechain/qvault/v1/params`는 `creation_enabled: true`를 반환했습니다.
 
-<strong>메인넷(`qorechain-vladi`): v3.3.0에 내장되어 있으며, 거버넌스를 통해 메인넷에서 단계적으로 열립니다.</strong> 볼트 생성은 업그레이드 시점에 메인넷에서 닫혀 있으며 별도의 거버넌스 투표 뒤에만 열립니다. 2026년 12월 20일 22:34 UTC, 업그레이드 전에 메인넷 API의 같은 경로는 `501 Not Implemented`로 응답했는데, 실행 중인 버전에 아직 모듈이 없기 때문입니다. 업그레이드 후에는 params 경로의 `creation_enabled`를 읽어 현재 상태를 확인하세요.
+<strong>메인넷(`qorechain-vladi`): v3.3.0에 내장되어 있으며, 거버넌스를 통해 메인넷에서 단계적으로 열립니다.</strong> 볼트 생성은 업그레이드 시점에 메인넷에서 닫혀 있으며 별도의 거버넌스 투표 뒤에만 열립니다. 2026년 12월 20일 22:34 UTC, 업그레이드 전에 메인넷 API의 같은 경로는 `501 Not Implemented`로 응답했는데, 실행 중인 버전에 아직 모듈이 없기 때문입니다. 메인넷은 2026년 12월 22일부터 v3.3.0을 실행하며(높이 4,881,500, 거버넌스 제안 22) 볼트 생성은 그곳에서 닫혀 있습니다(`creation_enabled`는 `false`, 2026년 12월 22일 확인). params 경로의 `creation_enabled`를 읽어 현재 상태를 확인하세요.
 :::
 
 ---

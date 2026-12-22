@@ -10,7 +10,7 @@ sidebar_position: 4
 This page describes the **designed** xQORE governance-staking mechanism, in which QOR holders would lock tokens for enhanced governance power under a PvP rebase model that rewards long-term participants. **xQORE cannot be used on either network today**; nothing on this page is something you can do yet.
 
 :::warning Not live yet
-xQORE is enabled in genesis but **not usable** on mainnet (`qorechain-vladi`, node release **v3.2.10** since 9 December 2026) or testnet (`qorechain-diana`, node release **v3.3.0** since 8 December 2026). There is no lock or unlock transaction, so there is no `tx xqore lock` / `unlock`, no QOR can be locked and nobody holds xQORE. Read-only queries exist and return zero totals (checked 11 December 2026): `GET /qorechain/xqore/v1/params`, `/position/{address}` and `/totals`, `qorechaind query xqore position|totals|params`, and on the testnet only the `qor_getXQOREPosition` method.
+xQORE is enabled in genesis but **not usable** on mainnet (`qorechain-vladi`, node release **v3.3.0** since 22 December 2026) or testnet (`qorechain-diana`, node release **v3.3.0** since 8 December 2026). There is no lock or unlock transaction, so there is no `tx xqore lock` / `unlock`, no QOR can be locked and nobody holds xQORE. Read-only queries exist and return zero totals (checked 11 December 2026): `GET /qorechain/xqore/v1/params`, `/position/{address}` and `/totals`, `qorechaind query xqore position|totals|params`, and on the testnet only the `qor_getXQOREPosition` method.
 :::
 
 ---
@@ -54,7 +54,7 @@ If you want to take part in governance now, delegate QOR to a validator (see [St
 
 ## Time-locked staking is a different feature (v3.2.4) {#staking-tiers}
 
-Release **v3.2.4**, which has run on the testnet since 19 October 2026 and on mainnet since 23 October 2026 (height 3,742,566, governance proposal 13; mainnet has run v3.2.5 since 29 October 2026, v3.2.6 since 4 November 2026, v3.2.7 since 12 November 2026, v3.2.8 since 18 November 2026, v3.2.9 since 26 November 2026 and v3.2.10 since 9 December 2026), adds a separate module, `x/stakingtier`, for **optional time-locked staking**. It is not xQORE: it mints no xQORE, does not change voting power and does not touch the xQORE parameters above. In outline:
+Release **v3.2.4**, which has run on the testnet since 19 October 2026 and on mainnet since 23 October 2026 (height 3,742,566, governance proposal 13; mainnet has run v3.2.5 since 29 October 2026, v3.2.6 since 4 November 2026, v3.2.7 since 12 November 2026, v3.2.8 since 18 November 2026, v3.2.9 since 26 November 2026, v3.2.10 since 9 December 2026 and v3.3.0 since 22 December 2026), adds a separate module, `x/stakingtier`, for **optional time-locked staking**. It is not xQORE: it mints no xQORE, does not change voting power and does not touch the xQORE parameters above. In outline:
 
 * A delegator locks a delegation to a validator for a chosen term (the module offers 3, 6 and 12 months). While the lock runs, the locked amount cannot be undelegated or redelegated, through any message path (a transaction, authz, a contract or governance).
 * Locks have a minimum size and a limit on how many one delegator may hold; read them with `GET /qorechain/stakingtier/v1/params`.

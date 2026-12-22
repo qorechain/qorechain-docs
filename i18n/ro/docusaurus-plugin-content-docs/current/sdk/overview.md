@@ -30,7 +30,7 @@ Conturile, soldurile și token-urile sunt partajate între runtime-uri, iar lan�
 include modulul IBC pentru interoperabilitate cross-chain (niciun canal IBC nu este
 deschis pe mainnet; testnet-ul are zece canale `transfer` deschise către lanțuri de test, verificat la 11 decembrie 2026).
 
-:::note Ce funcționează astăzi pe rețelele live (mainnet-ul rulează v3.2.10, testnet-ul v3.3.0)
+:::note Ce funcționează astăzi pe rețelele live (mainnet-ul și testnet-ul rulează amândouă v3.3.0)
 **Funcționează:** citiri pe fiecare bandă, tranzacții Native semnate hibrid,
 conturi unificate, tranzacții EVM în interiorul unei
 [ferestre de autorizare](/sdk/guides/evm#evm-window) și citiri SVM.
@@ -53,7 +53,7 @@ SDK-ul publicat (0.15.0; Go și Java 0.15.1) semnează în forma pe care o verif
 ambele rețele (sign-bytes hibrid v2, stabilit din starea lanțului), iar formatul
 de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au schimbat în
 v3.2.3, v3.2.4, v3.2.5 sau v3.2.6 (mainnet-ul a rulat v3.2.7 din 12 noiembrie 2026,
-înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, a rulat v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17, a rulat v3.2.9 din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18, și rulează v3.2.10 din 9 decembrie 2026, înălțimea 4.653.500, propunerea de guvernanță 21; testnet-ul a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie și v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie, și rulează v3.3.0 din 8 decembrie 2026, înălțimea 11.529.500, propunerea accelerată 73 a testnet-ului; SDK 0.14.0 are constructori pentru adăugirile v3.2.8, iar regulile noi v3.2.8 se aplică pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
+înălțimea 4.164.600, propunerea de guvernanță 16, după v3.2.6 pe 4 noiembrie, a rulat v3.2.8 din 18 noiembrie 2026, înălțimea 4.273.000, propunerea de guvernanță 17, a rulat v3.2.9 din 26 noiembrie 2026, înălțimea 4.420.000, propunerea de guvernanță 18, a rulat v3.2.10 din 9 decembrie 2026, înălțimea 4.653.500, propunerea de guvernanță 21, și rulează v3.3.0 din 22 decembrie 2026, înălțimea 4.881.500, propunerea de guvernanță 22; testnet-ul a aplicat v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie și v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie, și rulează v3.3.0 din 8 decembrie 2026, înălțimea 11.529.500, propunerea accelerată 73 a testnet-ului; SDK 0.14.0 are constructori pentru adăugirile v3.2.8, iar regulile noi v3.2.8 se aplică pe ambele rețele; mesajele v3.2.7 sunt pe mainnet din 12 noiembrie 2026). Poartă partea de client a regulilor post-cuantice ulterioare
 (dovada de posesie la înregistrarea cheii, ferestre EVM cu domeniu restrâns,
 mesaje de consimțământ EIP-7702) și a lui v3.2.4 (niveluri de staking, nonce-ul
 autentificatorului, comutatoarele de funcționalități de protocol) și a lui v3.2.5 (gaz exact pentru

@@ -26,8 +26,8 @@ El binario actual, el génesis, los peers, las seeds y un punto de confianza par
 Los campos del manifiesto incluyen `binary` (url + sha256), `genesis` (url + sha256 + sizeBytes), `peers`, `seeds`, `p2pPort`, `stateSync` (un punto de confianza actualizado cada hora) y `minCompatible`. Los pasos de instalación y unión a la red que siguen obtienen este manifiesto y usan sus valores actuales.
 :::
 
-:::caution Usa el lanzamiento que indica el manifiesto: v3.2.10 en mainnet, v3.3.0 en la testnet
-Un nodo que sincroniza desde el génesis o reproduce desde un snapshot atraviesa varias actualizaciones de gobernanza (consulta [Actualizaciones](#upgrades) más abajo), así que instala siempre el binario al que apunta el manifiesto: incluye todos los manejadores de actualización. En **mainnet**, la `version` del manifiesto es `3.2.10` y `minCompatible` es `3.2.9` (v3.2.10 se aplicó en la altura 4,653,500 el 9 de diciembre de 2026, propuesta de gobernanza acelerada 21), por lo que un nodo que se une ahora necesita v3.2.10: un binario anterior se detiene en una altura de actualización que no conoce. El lanzamiento es el bundle `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` (111,889,348 bytes, SHA-256 `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3`, leído del manifiesto el 11 de diciembre de 2026; el manifiesto en vivo es la fuente de verdad). El bundle contiene `qorechaind` y una carpeta `lib/` de bibliotecas compartidas; copia la carpeta completa. Los nodos nuevos deben unirse mediante state sync (consulta [Arranque rápido](#fast-bootstrap)). Un nodo que siguiera en v3.2.9 se detuvo en la altura 4,653,500 con `UPGRADE "v3.2.10" NEEDED`: sustituye `qorechaind` y toda la carpeta `lib/` y reinicia, y su estado se conserva. Para comprobar una copia preparada antes de sustituirla, ejecuta `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` como el usuario del nodo. En la **testnet**, la `version` y el `minCompatible` del manifiesto son ambos `3.3.0` (aplicada en la altura 11,529,500 el 8 de diciembre de 2026 por la propuesta acelerada 73 de la testnet), por lo que un nodo que se une a la testnet necesita v3.3.0. El lanzamiento es el bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, leído el 11 de diciembre de 2026). Un nodo de la testnet que siga en v3.2.10 se detiene en la altura 11,529,500 con `UPGRADE "v3.3.0" NEEDED`: sustituye `qorechaind`, copia la carpeta `lib/` completa del bundle y vuelve a iniciarlo. Los [ajustes de nodo de v3.2.8](#v328-node) se aplican a las versiones posteriores en ambas redes. No ejecutes un binario de testnet contra mainnet ni al revés: cada directorio lleva su propio lanzamiento (consulta [Actualizaciones](#upgrades)). Comprueba la `version` del manifiesto frente a `minCompatible` antes de confiar en `binary.url`.
+:::caution Usa el lanzamiento que indica el manifiesto: v3.3.0 en ambas redes
+Un nodo que sincroniza desde el génesis o reproduce desde un snapshot atraviesa varias actualizaciones de gobernanza (consulta [Actualizaciones](#upgrades) más abajo), así que instala siempre el binario al que apunta el manifiesto: incluye todos los manejadores de actualización. En **mainnet**, la `version` del manifiesto es `3.3.0` y `minCompatible` es `3.2.10` (v3.3.0 se aplicó en la altura 4,881,500 el 22 de diciembre de 2026, propuesta de gobernanza 22; v3.2.10 en la altura 4,653,500 el 9 de diciembre de 2026, propuesta de gobernanza acelerada 21), por lo que un nodo que se une ahora necesita v3.3.0: un binario anterior se detiene en una altura de actualización que no conoce. El lanzamiento es el bundle `qorechaind-v3.3.0-linux-amd64.tar.gz` (109,615,585 bytes, SHA-256 `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd`, leído del manifiesto el 22 de diciembre de 2026; el manifiesto en vivo es la fuente de verdad). El bundle contiene `qorechaind` y una carpeta `lib/` de bibliotecas compartidas; copia la carpeta completa. Los nodos nuevos deben unirse mediante state sync (consulta [Arranque rápido](#fast-bootstrap)). Un nodo que siguiera en v3.2.10 se detuvo en la altura 4,881,500 con `UPGRADE "v3.3.0" NEEDED`: sustituye `qorechaind` y toda la carpeta `lib/` y reinicia, y su estado se conserva. Para comprobar una copia preparada antes de sustituirla, ejecuta `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs` como el usuario del nodo. En la **testnet**, la `version` y el `minCompatible` del manifiesto son ambos `3.3.0` (aplicada en la altura 11,529,500 el 8 de diciembre de 2026 por la propuesta acelerada 73 de la testnet), por lo que un nodo que se une a la testnet necesita v3.3.0. El lanzamiento es el bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, SHA-256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`, leído el 11 de diciembre de 2026). Un nodo de la testnet que siga en v3.2.10 se detiene en la altura 11,529,500 con `UPGRADE "v3.3.0" NEEDED`: sustituye `qorechaind`, copia la carpeta `lib/` completa del bundle y vuelve a iniciarlo. Los [ajustes de nodo de v3.2.8](#v328-node) se aplican a las versiones posteriores en ambas redes. No ejecutes un binario de testnet contra mainnet ni al revés: cada directorio lleva su propio lanzamiento (consulta [Actualizaciones](#upgrades)). Comprueba la `version` del manifiesto frente a `minCompatible` antes de confiar en `binary.url`.
 
 Un binario compilado a partir del código fuente público (la compilación community) se niega a arrancar en cualquiera de las dos redes públicas (v3.2.3 y posteriores): no puede verificar firmas poscuánticas y no puede reproducir fielmente los bloques de las redes. Usa solo el archivo de lanzamiento.
 
@@ -54,7 +54,7 @@ Los validadores de la mainnet firman solo con Ed25519. En la testnet, desde el b
 
 | Red      | Chain ID            | EVM chain ID          | Notas                              |
 | -------- | ------------------- | ---------------------- | ----------------------------------- |
-| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principal; lanzada por primera vez el 7 de junio de 2026; primer bloque de la cadena actual el 29 de junio de 2026; versión de nodo v3.2.10 (desde el 9 dic 2026) |
+| Mainnet  | `qorechain-vladi`   | `9801` (hex `0x2649`) | Principal; lanzada por primera vez el 7 de junio de 2026; primer bloque de la cadena actual el 29 de junio de 2026; versión de nodo v3.3.0 (desde el 22 dic 2026) |
 | Testnet  | `qorechain-diana`   | `9800`                 | Ensaya aquí primero tus integraciones; versión de nodo v3.3.0 (desde el 8 dic 2026) |
 
 Sustituye el `--chain-id` apropiado para tu red objetivo a lo largo de esta guía. Los ejemplos usan mainnet por defecto.
@@ -77,7 +77,7 @@ Se recomienda encarecidamente SSD NVMe: el estado de la cadena y los almacenes E
 
 ### Docker Compose
 
-Un despliegue de solo nodo con Docker Compose. No hay ninguna imagen `qorechaind` publicada públicamente para descargar (no se publica nada bajo la organización del proyecto en Docker Hub). El `Dockerfile` del repositorio público compila el binario **community** (sin biblioteca poscuántica, keepers stub): sirve para el desarrollo local, pero no puede seguir mainnet ni testnet, y desde v3.2.3 se niega a arrancar en ellas. Para un nodo de red, compila tu propia imagen a partir del **archivo de lanzamiento** indicado en `latest.json`, etiquétala con la versión del lanzamiento (**v3.2.10** en mainnet y **v3.3.0** en la testnet; el ejemplo siguiente es para mainnet) y luego monta un volumen persistente para los datos de la cadena:
+Un despliegue de solo nodo con Docker Compose. No hay ninguna imagen `qorechaind` publicada públicamente para descargar (no se publica nada bajo la organización del proyecto en Docker Hub). El `Dockerfile` del repositorio público compila el binario **community** (sin biblioteca poscuántica, keepers stub): sirve para el desarrollo local, pero no puede seguir mainnet ni testnet, y desde v3.2.3 se niega a arrancar en ellas. Para un nodo de red, compila tu propia imagen a partir del **archivo de lanzamiento** indicado en `latest.json`, etiquétala con la versión del lanzamiento (**v3.3.0** en ambas redes) y luego monta un volumen persistente para los datos de la cadena:
 
 ```bash
 # Fetch and verify the release archive (see "Joining the Network" below for the manifest steps)
@@ -94,7 +94,7 @@ COPY lib/ /opt/qorechain/lib/
 ENV LD_LIBRARY_PATH=/opt/qorechain/lib
 ENTRYPOINT ["qorechaind"]
 EOF
-docker build -t qorechain-node:v3.2.10 release/
+docker build -t qorechain-node:v3.3.0 release/
 ```
 
 El archivo contiene `qorechaind` y un directorio `lib/` con sus bibliotecas compartidas (`libqorepqc.so`, `libqoresvm.so`, `libwasmvm.x86_64.so` y, desde v3.2.8, `libwasmvmqore_v1.x86_64.so`). Copia el directorio `lib/` completo, no archivos sueltos; la imagen anterior es solo `linux/amd64`, igual que el archivo de lanzamiento.
@@ -103,7 +103,7 @@ El archivo contiene `qorechaind` y un directorio `lib/` con sus bibliotecas comp
 # docker-compose.yml
 services:
   qorechain-node:
-    image: qorechain-node:v3.2.10
+    image: qorechain-node:v3.3.0
     container_name: qorechain-node
     restart: unless-stopped
     command: ["start", "--home", "/root/.qorechaind"]
@@ -310,14 +310,14 @@ Los cambios de consenso llegan como **actualizaciones de gobernanza coordinadas*
 | v3.2.8 | altura 4,273,000 (18 nov 2026, propuesta de gobernanza 17) | altura 9,929,500 (12 nov 2026, propuesta de gobernanza 36) |
 | v3.2.9 | altura 4,420,000 (26 nov 2026, propuesta de gobernanza 18) | altura 10,424,000 (20 nov 2026, propuesta de gobernanza 39) |
 | v3.2.10 | altura 4,653,500 (9 dic 2026, propuesta de gobernanza acelerada 21) | altura 10,654,800 (24 nov 2026, propuesta de gobernanza acelerada 43) |
-| v3.3.0 | no aplicada | altura 11,529,500 (8 dic 2026, propuesta de gobernanza acelerada 73) |
+| v3.3.0 | altura 4,881,500 (22 dic 2026, propuesta de gobernanza 22) | altura 11,529,500 (8 dic 2026, propuesta de gobernanza acelerada 73) |
 
 **Qué hizo el operador de un nodo para v3.2.4 (altura 3,742,566 de mainnet).** La propuesta de gobernanza 13 nombró el plan `v3.2.4` en la altura 3,742,566 (aplicada el 23 de octubre de 2026): los nodos permanecieron en v3.2.3 hasta esa altura, se detuvieron allí y se reiniciaron con v3.2.4. Para la próxima actualización coordinada los pasos son los mismos:
 
 1. Vigila el manifiesto (`https://download.qore.host/mainnet/latest.json`): hasta que nombre el nuevo lanzamiento no hay nada que instalar, y un binario del directorio de testnet no es el lanzamiento de mainnet.
 2. Cuando el manifiesto nombre el lanzamiento, descarga el archivo desde su `binary.url`, verifica el `sha256` (el texto de la propuesta también publica el sha256 del binario) y déjalo preparado **antes** de la altura. Consulta el plan pendiente (`name` y `height`) con `GET /cosmos/upgrade/v1beta1/current_plan` y la altura actual con `GET /status` en el RPC.
 3. En la altura del plan, un nodo que siga con el binario antiguo **se detiene** (es el comportamiento previsto del módulo de actualización, no un fallo); un nodo que ya tenga el nuevo binario aplica el manejador de actualización y continúa. Si el tuyo se detuvo primero, cambia el binario y reinícialo. Tras la actualización, `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.4` devuelve la altura en lugar de `0` (3742566 en mainnet, 8337253 en la testnet).
-4. Un nodo que se une ahora a mainnet instala el lanzamiento que nombra el manifiesto (v3.2.10 el 11 de diciembre de 2026; comprueba `version` frente a `minCompatible`).
+4. Un nodo que se une ahora a mainnet instala el lanzamiento que nombra el manifiesto (v3.3.0 el 22 de diciembre de 2026; comprueba `version` frente a `minCompatible`).
 
 La firma de transacciones, las direcciones, los decimales, los memos y las comisiones no cambian con v3.2.4.
 
@@ -333,6 +333,7 @@ La firma de transacciones, las direcciones, los decimales, los memos y las comis
 
 **v3.2.10 en la mainnet (altura 4,653,500, 9 de diciembre de 2026, propuesta de gobernanza acelerada 21).** El manifiesto nombra `3.2.10` como `version` (con `minCompatible` `3.2.9`), y un nodo que siguiera en v3.2.9 se detuvo en la altura del plan con `UPGRADE "v3.2.10" NEEDED`. Sustituye `qorechaind` y toda la carpeta `lib/` y reinicia; el estado del nodo se conserva. Comprueba antes una copia preparada con `LD_LIBRARY_PATH=<staged>/lib <staged>/qorechaind check-libs`. `GET /cosmos/upgrade/v1beta1/applied_plan/v3.2.10` devuelve `{"height":"4653500"}` en la mainnet.
 
+**v3.3.0 en mainnet (altura 4,881,500, 22 de diciembre de 2026, propuesta de gobernanza 22).** El manifiesto nombra `3.3.0` como `version` (con `minCompatible` `3.2.10`), y un nodo que seguía en v3.2.10 se detuvo en la altura del plan con `UPGRADE "v3.3.0" NEEDED`. Sustituye `qorechaind` y toda la carpeta `lib/` y reinicia; el estado del nodo se conserva. La lista de comprobación completa es [Operar un nodo en v3.3.0](/developer-guide/node-operators-v330).
 Lee el registro en vivo con `GET /cosmos/upgrade/v1beta1/applied_plan/<name>` (`0` = no aplicada) y cualquier plan pendiente con `GET /cosmos/upgrade/v1beta1/current_plan`. v3.2.2 actualizó el motor de consenso, el Cosmos SDK (v0.53.8) y las dependencias de IBC, y las comprobaciones de transacciones más estrictas del SDK hacen que ese lanzamiento sustituya al binario anterior en la altura de actualización en lugar de nodo por nodo. La firma de transacciones, las direcciones, los decimales, los memos y las comisiones no cambiaron en v3.2.2 ni en v3.2.3.
 
 **State sync y el reloj.** State sync toma su punto de confianza del bloque `stateSync` del manifiesto (`trustHeight`, `trustHash`, actualizados cada hora); el servidor RPC que lista es el propio del proyecto, así que para un nodo de producción añade servidores RPC en los que confíes y comprueba el hash de confianza contra otra fuente. Mantén el reloj sincronizado con NTP: el nodo se detiene cuando se desvía más de 60 segundos de la red.
@@ -483,7 +484,7 @@ curl -s -X POST http://localhost:8545 \
 
 ## Buenas prácticas operativas
 
-1. **Fija la versión de la cadena.** Ejecuta el lanzamiento que recomienda el manifiesto (**v3.2.10** en mainnet y **v3.3.0** en la testnet el 11 de diciembre de 2026), sigue los lanzamientos oficiales para las actualizaciones coordinadas y mantén el reloj del sistema sincronizado con NTP.
+1. **Fija la versión de la cadena.** Ejecuta el lanzamiento que recomienda el manifiesto (**v3.3.0** en ambas redes el 22 de diciembre de 2026), sigue los lanzamientos oficiales para las actualizaciones coordinadas y mantén el reloj del sistema sincronizado con NTP.
 
 2. **Ejecuta nodos redundantes.** Opera al menos dos nodos detrás de un balanceador de carga para que un único reinicio o resincronización no interrumpa el tráfico de integración.
 

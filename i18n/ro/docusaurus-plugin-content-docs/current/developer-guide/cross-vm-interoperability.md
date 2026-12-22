@@ -11,7 +11,7 @@ QoreChain rulează trei mașini virtuale: EVM, QoreChain Native (runtime-ul Cosm
 
 ## Cine poate apela ce {#who-can-call-what}
 
-**Mainnet `qorechain-vladi` (versiunea v3.2.10):** nu se poate face niciun apel între VM-uri. `MsgCrossVMCall` este oprit de circuit breaker, precompile-ul punții CrossVM nu este activ, lista de permisiuni a punții este goală, iar lane-ul SVM este închis (verificat la 11 decembrie 2026).
+**Mainnet `qorechain-vladi` (versiunea v3.3.0):** nu se poate face niciun apel între VM-uri. Căile de apel sunt incluse în v3.3.0 și se deschid pe mainnet pas cu pas prin guvernanță; deocamdată niciuna nu este deschisă. `MsgCrossVMCall` este oprit de circuit breaker, precompile-ul punții CrossVM nu este activ, lista de permisiuni a punții este goală, iar lane-ul SVM este închis (verificat prima dată la 11 decembrie 2026 pe v3.2.10, încă închis după aplicarea v3.3.0 la 22 decembrie 2026).
 
 **Testnet `qorechain-diana` (versiunea v3.3.0, din 8 decembrie 2026):** direcțiile adăugate de v3.3.0 sunt marcate. Ele au fost citite din regulile versiunii și din comutatoarele de funcționalități live la 11 decembrie 2026, iar pentru această pagină nu a fost trimisă nicio tranzacție prin ele.
 
@@ -52,7 +52,7 @@ Endpoint-urile de mai jos folosesc implicit un nod local. Pe mainnet, folosește
 Calea sincronă folosește un **precompile** EVM la adresa `0x0000000000000000000000000000000000000901`. Este conceput pentru a permite contractelor Solidity să apeleze contracte QoreChain Native și să primească un răspuns în cadrul aceleiași tranzacții.
 
 :::warning Inactiv pe mainnet; activ pe testnet, cu listă de permisiuni
-Precompile-ul CrossVM bridge **nu este activ** pe `qorechain-vladi`: un apel către `0x…0901` reușește acolo și întoarce date goale. Pe `qorechain-diana` se află în lista `active_static_precompiles`. Precompile-ul refuză un `STATICCALL`, contorizează apelul imbricat din gazul cadrului apelant și îl jurnalizează, astfel încât un revert EVM anulează și cealaltă parte, ajunge numai la ținte aflate pe lista aprobată și respectă circuit breaker-ul cross-VM. Rulează numai acolo unde o propunere de guvernanță l-a adăugat în lista activă, adică doar pe testnet. Pe mainnet, care rulează v3.2.10, precompile-ul și apelurile cross-VM rămân oprite. Exemplul de mai jos este structura pe care o decodează nodul; pe testnet poate fi apelat în limitele listei aprobate (secțiunea următoare). Vezi [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+Precompile-ul CrossVM bridge **nu este activ** pe `qorechain-vladi`: un apel către `0x…0901` reușește acolo și întoarce date goale. Pe `qorechain-diana` se află în lista `active_static_precompiles`. Precompile-ul refuză un `STATICCALL`, contorizează apelul imbricat din gazul cadrului apelant și îl jurnalizează, astfel încât un revert EVM anulează și cealaltă parte, ajunge numai la ținte aflate pe lista aprobată și respectă circuit breaker-ul cross-VM. Rulează numai acolo unde o propunere de guvernanță l-a adăugat în lista activă, adică doar pe testnet. Pe mainnet, care rulează v3.3.0, precompile-ul și apelurile cross-VM rămân oprite până când guvernanța le deschide. Exemplul de mai jos este structura pe care o decodează nodul; pe testnet poate fi apelat în limitele listei aprobate (secțiunea următoare). Vezi [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Exemplu Solidity

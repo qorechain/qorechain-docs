@@ -12,7 +12,7 @@ El carril SVM es la parte de QoreChain compatible con Solana: despliegas program
 Esta página explica cómo leer el estado del carril, cómo funcionan los programas, las cuentas y la renta, cómo registra una clave poscuántica una cartera SVM, qué significan los límites de custodia y qué ejemplos pueden ejecutarse hoy.
 
 :::note Primero la testnet, y el carril está abierto allí desde la propuesta 37
-v3.2.8 llegó a la testnet **`qorechain-diana`** el 12 de noviembre de 2026 y a la mainnet **`qorechain-vladi`** el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000). Hoy la testnet ejecuta v3.3.0 y la mainnet v3.2.10. **El carril está desactivado en la mainnet** (`GET /qorechain/svm/v1/params` allí mostraba `enabled` `false`, comprobado el 29 de noviembre de 2026). La actualización cerró el carril en la testnet (las escrituras SVM fallaban, `MsgRegisterSVMPQCKey` se rechazaba). **La propuesta de gobernanza 37 se aprobó y lo abrió en `qorechain-diana`**: puso `enabled: true`, dejó los demás parámetros como estaban y levantó la pausa del disyuntor (circuit breaker) sobre `MsgExecuteProgram` y sobre las llamadas entre VM. Al comprobarlo el 12 de noviembre de 2026 tras la votación, `GET /qorechain/svm/v1/params` mostraba `enabled: true` y la lista del disyuntor contenía solo `/cosmwasm.wasm.v1.MsgStoreCode`. Lee siempre el estado en vivo primero (sección siguiente) y no lo des por supuesto.
+v3.2.8 llegó a la testnet **`qorechain-diana`** el 12 de noviembre de 2026 y a la mainnet **`qorechain-vladi`** el 18 de noviembre de 2026 (propuesta de gobernanza 17, altura 4,273,000). Hoy ambas redes ejecutan v3.3.0 (la testnet desde el 8 de diciembre de 2026, la mainnet desde el 22 de diciembre de 2026). **El carril está desactivado en la mainnet** (`GET /qorechain/svm/v1/params` allí mostraba `enabled` `false`, comprobado el 29 de noviembre de 2026). La actualización cerró el carril en la testnet (las escrituras SVM fallaban, `MsgRegisterSVMPQCKey` se rechazaba). **La propuesta de gobernanza 37 se aprobó y lo abrió en `qorechain-diana`**: puso `enabled: true`, dejó los demás parámetros como estaban y levantó la pausa del disyuntor (circuit breaker) sobre `MsgExecuteProgram` y sobre las llamadas entre VM. Al comprobarlo el 12 de noviembre de 2026 tras la votación, `GET /qorechain/svm/v1/params` mostraba `enabled: true` y la lista del disyuntor contenía solo `/cosmwasm.wasm.v1.MsgStoreCode`. Lee siempre el estado en vivo primero (sección siguiente) y no lo des por supuesto.
 :::
 
 ## Por qué importa {#why}
@@ -272,7 +272,7 @@ No ejecutado (UNTESTED): despliegue de programa, ejecución de programa y creaci
 
 ## Mainnet {#mainnet}
 
-La mainnet ejecuta v3.2.10 (desde el 9 de diciembre de 2026) con el carril SVM desactivado, y su endpoint SVM público es de solo lectura. No construyas contra el carril en la mainnet; planifica solo contra la testnet.
+La mainnet ejecuta v3.3.0 (desde el 22 de diciembre de 2026) con el carril SVM desactivado, y su endpoint SVM público es de solo lectura. No construyas contra el carril en la mainnet; planifica solo contra la testnet.
 
 ## Véase también {#see-also}
 

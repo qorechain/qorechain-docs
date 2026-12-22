@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Istoric versiuni
 
-Istoricul public al versiunilor QoreChain. Mainnet-ul **`qorechain-vladi`** (ID chain EVM **9801**; lansat prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026) rulează **v3.2.10** (aplicată prin propunerea de guvernanță expedited 21 la înălțimea 4.653.500, pe 9 decembrie 2026; vezi [v3.2.10](#v3210)). Versiunea anterioară, v3.2.9, a fost aplicată la înălțimea 4.420.000, pe 26 noiembrie 2026, prin propunerea 18, v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026, prin propunerea 17, v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026, prin propunerea 16, v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026. Testnetul **`qorechain-diana`** (ID chain EVM **9800**) rulează **v3.3.0** din 8 decembrie 2026 (aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500; vezi [v3.3.0](#v330)). Înainte, testnet-ul a rulat v3.2.10 din 24 noiembrie 2026 (înălțimea 10.654.800), v3.2.9 din 20 noiembrie 2026 (înălțimea 10.424.000; vezi [v3.2.9](#v329)) și v3.2.8 din 12 noiembrie 2026 (înălțimea 9.929.500; vezi [v3.2.8](#v328)); v3.2.4 a ajuns pe el la înălțimea 8.337.253 (19 octombrie 2026), v3.2.5 la înălțimea 8.890.800 (26 octombrie 2026), v3.2.6 la înălțimea 8.970.638 (27 octombrie 2026) și v3.2.7 la înălțimea 9.594.600 (6 noiembrie 2026, vezi [v3.2.7](#v327)).
+Istoricul public al versiunilor QoreChain. Mainnet-ul **`qorechain-vladi`** (ID chain EVM **9801**; lansat prima dată la 7 iunie 2026; primul bloc al lanțului actual la 29 iunie 2026) rulează **v3.3.0** (aplicată prin propunerea de guvernanță expedited 22 la înălțimea 4.881.500, pe 22 decembrie 2026; vezi [v3.3.0](#v330)). Versiunea anterioară, v3.2.10, a fost aplicată la înălțimea 4.653.500, pe 9 decembrie 2026, prin propunerea 21, v3.2.9 a fost aplicată la înălțimea 4.420.000, pe 26 noiembrie 2026, prin propunerea 18, v3.2.8 la înălțimea 4.273.000, pe 18 noiembrie 2026, prin propunerea 17, v3.2.7 la înălțimea 4.164.600, pe 12 noiembrie 2026, prin propunerea 16, v3.2.6 la înălțimea 4.020.000, pe 4 noiembrie 2026, v3.2.5 la înălțimea 3.906.833, pe 29 octombrie 2026, v3.2.4 la înălțimea 3.742.566, pe 23 octombrie 2026, iar v3.2.3 la înălțimea 3.662.051, pe 20 octombrie 2026. Testnetul **`qorechain-diana`** (ID chain EVM **9800**) rulează **v3.3.0** din 8 decembrie 2026 (aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500; vezi [v3.3.0](#v330)). Înainte, testnet-ul a rulat v3.2.10 din 24 noiembrie 2026 (înălțimea 10.654.800), v3.2.9 din 20 noiembrie 2026 (înălțimea 10.424.000; vezi [v3.2.9](#v329)) și v3.2.8 din 12 noiembrie 2026 (înălțimea 9.929.500; vezi [v3.2.8](#v328)); v3.2.4 a ajuns pe el la înălțimea 8.337.253 (19 octombrie 2026), v3.2.5 la înălțimea 8.890.800 (26 octombrie 2026), v3.2.6 la înălțimea 8.970.638 (27 octombrie 2026) și v3.2.7 la înălțimea 9.594.600 (6 noiembrie 2026, vezi [v3.2.7](#v327)).
 
 :::note
 Intrările de mai jos sunt rezumate de nivel înalt ale capabilităților. Intrările `v1.x` mai vechi sunt păstrate ca înregistrare istorică a liniei de lansări testnet care a precedat mainnet-ul. Manifestul de lansare ([Conectarea la Mainnet](/getting-started/connecting-to-mainnet)) este promovat separat de etichetare (tagging) și poate rămâne în urma unui tag pentru o perioadă — verificați-l direct pentru a afla ce descarcă efectiv o instalare nouă.
@@ -15,7 +15,7 @@ Intrările de mai jos sunt rezumate de nivel înalt ale capabilităților. Intr�
 
 ## Cronologia guvernanței mainnet {#governance-timeline}
 
-Propunerile de guvernanță de pe mainnet pentru lanțul aflat în funcțiune începând cu 14 octombrie 2026. Propunerile de la 7 la 14, 16, 17, 19 și 21 au fost expedited (perioadă de votare de o zi); propunerile 15, 18 și 20 au folosit perioada normală de votare de două zile. Paisprezece au trecut cu tot stake-ul bonded care a votat în favoare; propunerea 20 a fost respinsă. Lista completă se află la `GET /cosmos/gov/v1/proposals` pe `https://api.qore.host`.
+Propunerile de guvernanță de pe mainnet pentru lanțul aflat în funcțiune începând cu 14 octombrie 2026. Propunerile de la 7 la 14, 16, 17, 19, 21 și 22 au fost expedited (perioadă de votare de o zi); propunerile 15, 18 și 20 au folosit perioada normală de votare de două zile. Cincisprezece au trecut cu tot stake-ul bonded care a votat în favoare; propunerea 20 a fost respinsă. Lista completă se află la `GET /cosmos/gov/v1/proposals` pe `https://api.qore.host`.
 
 | Propunere | Ce face | Votare | Rezultat |
 | --- | --- | --- | --- |
@@ -34,16 +34,15 @@ Propunerile de guvernanță de pe mainnet pentru lanțul aflat în funcțiune î
 | 19 | Stabilește o limită de gas per bloc de 500.000.000 (înainte, limita era nelimitată) | 5 decembrie 2026 21:53 UTC până la 6 decembrie 2026 21:53 UTC | Trecută |
 | 20 | Upgrade coordonat la v3.2.10 la înălțimea 4.652.000 | 6 decembrie 2026 01:20 UTC până la 8 decembrie 2026 01:20 UTC | Respinsă (nu s-a exprimat niciun vot) |
 | 21 | Upgrade coordonat la v3.2.10 la înălțimea 4.653.500. Conținutul este enumerat la [v3.2.10](#v3210) | 8 decembrie 2026 09:45 UTC până la 9 decembrie 2026 09:45 UTC | Trecută; aplicată la 9 decembrie 2026 la înălțimea 4.653.500 |
+| 22 | Upgrade coordonat la v3.3.0 la înălțimea 4.881.500. Conținutul este enumerat la [v3.3.0](#v330) | 20 decembrie 2026 21:47 UTC până la 21 decembrie 2026 21:47 UTC | Trecută; aplicată la 22 decembrie 2026 la înălțimea 4.881.500 |
 
 Vezi [Tokenomics](/architecture/tokenomics#stranded-and-reserve) pentru ce înseamnă eliberările și [Guvernanță](/user-guide/governance) pentru cum se votează.
 
 ---
 
-## v3.3.0: Semnături post-cuantice ale validatorilor (doar testnet) {#v330}
+## v3.3.0: Semnături post-cuantice ale validatorilor (mainnet și testnet) {#v330}
 
-:::note Doar testnet
-v3.3.0 rulează pe testnet-ul `qorechain-diana` din 8 decembrie 2026. Mainnet-ul `qorechain-vladi` rulează v3.2.10.
-:::
+v3.3.0 rulează pe testnet-ul `qorechain-diana` din 8 decembrie 2026 și pe mainnet-ul `qorechain-vladi` din 22 decembrie 2026.
 
 Testnet: aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500, pe 8 decembrie 2026 (ora blocului în jurul 22:33 UTC). Manifestul testnet-ului (`https://download.qore.host/testnet/latest.json`, citit la 11 decembrie 2026) setează `version` și `minCompatible` la 3.3.0 și `upgradeHeight` la 11529500, cu pachetul `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 de octeți, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 

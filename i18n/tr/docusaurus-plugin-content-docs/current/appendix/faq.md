@@ -11,7 +11,7 @@ QoreChain hakkında dokümantasyondan yanıtlanan genel sorular. Her yanıt, ayr
 
 ### Ana ağ canlı mı?
 
-Evet. QoreChain ana ağı (zincir `qorechain-vladi`, EVM zincir kimliği 9801) canlıdır (ilk olarak 7 Haziran 2026'da herkese açık olarak başlatıldı; zincir daha sonra yeniden başlatıldı ve mevcut zincirin 1. bloğu 29 Haziran 2026 tarihlidir). v3.2.10 sürümünü çalıştırır (9 Aralık 2026'da 4.653.500 numaralı yükseklikte 21 numaralı hızlandırılmış yönetişim önerisiyle uygulandı; v3.2.9, 26 Kasım 2026'da 4.420.000 numaralı yükseklikte öneri 18 ile uygulanmıştı). Test ağı `qorechain-diana` 8 Aralık 2026'dan beri (11.529.500 numaralı yükseklik) v3.3.0 çalıştırır; 24 Kasım'dan itibaren 10.654.800 numaralı yükseklikte v3.2.10 çalışıyordu. Bkz. [Ağlar](/appendix/networks) ve [Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet).
+Evet. QoreChain ana ağı (zincir `qorechain-vladi`, EVM zincir kimliği 9801) canlıdır (ilk olarak 7 Haziran 2026'da herkese açık olarak başlatıldı; zincir daha sonra yeniden başlatıldı ve mevcut zincirin 1. bloğu 29 Haziran 2026 tarihlidir). v3.3.0 sürümünü çalıştırır (22 Aralık 2026'da 4.881.500 numaralı yükseklikte 22 numaralı yönetişim önerisiyle uygulandı; v3.2.10, 9 Aralık 2026'da 4.653.500 numaralı yükseklikte 21 numaralı hızlandırılmış yönetişim önerisiyle uygulanmıştı; v3.2.9, 26 Kasım 2026'da 4.420.000 numaralı yükseklikte öneri 18 ile uygulanmıştı). Test ağı `qorechain-diana` 8 Aralık 2026'dan beri (11.529.500 numaralı yükseklik) v3.3.0 çalıştırır; 24 Kasım'dan itibaren 10.654.800 numaralı yükseklikte v3.2.10 çalışıyordu. Bkz. [Ağlar](/appendix/networks) ve [Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet).
 
 ### Zincir kimlikleri ve EVM zincir kimlikleri nelerdir?
 

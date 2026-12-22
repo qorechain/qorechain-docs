@@ -12,7 +12,7 @@ SVM şeridi, QoreChain'in Solana uyumlu kısmıdır: derlenmiş programlar dağ�
 Bu sayfa, şerit durumunun nasıl okunacağını, programların, hesapların ve kiranın nasıl çalıştığını, bir SVM cüzdanının kuantum sonrası anahtarı nasıl kaydettiğini, saklama limitlerinin ne anlama geldiğini ve bugün hangi örneklerin çalışabileceğini açıklar.
 
 :::note Önce test ağı ve şerit orada öneri 37'den beri açık
-v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, **`qorechain-vladi`** ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı. Bugün test ağı v3.3.0, ana ağ ise v3.2.10 çalıştırır. **Şerit ana ağda kapalıdır** (oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi; 29 Kasım 2026'da kontrol edildi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
+v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, **`qorechain-vladi`** ana ağına ise 18 Kasım 2026'da (yönetişim önerisi 17, yükseklik 4.273.000) ulaştı. Bugün her iki ağ da v3.3.0 çalıştırır (test ağı 8 Aralık 2026'dan, ana ağ 22 Aralık 2026'dan beri). **Şerit ana ağda kapalıdır** (oradaki `GET /qorechain/svm/v1/params` `enabled` `false` gösterdi; 29 Kasım 2026'da kontrol edildi). Yükseltme şeridi test ağında kapattı (SVM yazmaları başarısız oldu, `MsgRegisterSVMPQCKey` reddedildi). **Yönetişim önerisi 37 geçti ve `qorechain-diana` üzerinde şeridi açtı**: `enabled: true` yaptı, diğer parametreleri olduğu gibi bıraktı ve `MsgExecuteProgram` ile VM'ler arası çağrılar üzerindeki devre kesici duraklatmasını kaldırdı. Oylamadan sonra 12 Kasım 2026'da kontrol edildiğinde `GET /qorechain/svm/v1/params` `enabled: true` gösterdi ve devre kesici listesinde yalnızca `/cosmwasm.wasm.v1.MsgStoreCode` vardı. Her zaman önce canlı durumu okuyun (sonraki bölüm) ve varsaymayın.
 :::
 
 ## Neden önemli {#why}
@@ -272,7 +272,7 @@ Her çerçevenin 32 KiB yığını (stack) ve 256 KiB öbeği (heap) vardır. Yu
 
 ## Ana ağ {#mainnet}
 
-Ana ağ, SVM şeridi kapalı olarak v3.2.10 çalıştırır (9 Aralık 2026'dan beri) ve genel SVM uç noktası salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
+Ana ağ, SVM şeridi kapalı olarak v3.3.0 çalıştırır (22 Aralık 2026'dan beri) ve genel SVM uç noktası salt okunurdur. Ana ağda şeride karşı geliştirme yapmayın; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 

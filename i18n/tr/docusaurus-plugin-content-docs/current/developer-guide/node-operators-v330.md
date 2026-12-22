@@ -9,13 +9,13 @@ sidebar_position: 10
 
 **v3.3.0** sürümü, bir düğüm operatörünün yaptığı şeyi beş yerde değiştirir: yükseltmenin kendisi (yeni bir ikili ve yeni bir `lib/` klasörü), kuantum sonrası konsensüs için ikinci bir doğrulayıcı anahtar dosyası, hibrit bir kuantum sonrası p2p el sıkışması, durum eşitleme (state sync) için kuantum sonrası bir güven kökü ve çok büyük `tx_search` ve `block_search` yanıtlarına bir sınır. Bu sayfa adımları sırayla ve kaçınılacak hataları listeler.
 
-**Nerede çalışır.** Test ağı `qorechain-diana` v3.3.0'ı 8 Aralık 2026'dan beri çalıştırır (yükseklik 11.529.500). Ana ağ `qorechain-vladi` üzerinde v3.3.0, **4.881.500** yüksekliğinde uygulanır (yaklaşık Sal 22 Aralık 2026, 09:48 UTC, yönetişim önerisi 22). Bakiye, adres, birim (`uqor`, 6 ondalık) veya zincir kimliği değişmez ve hiçbir şey taşınmaz. Tüm sürüm için bkz. [v3.3.0'a yükseltme](/developer-guide/upgrade-v330). Önceki düğüm kontrol listesi için bkz. [Düğüm Operatörleri v3.2.8](/developer-guide/node-operators-v328).
+**Nerede çalışır.** Test ağı `qorechain-diana` v3.3.0'ı 8 Aralık 2026'dan beri çalıştırır (yükseklik 11.529.500). Ana ağ `qorechain-vladi` üzerinde v3.3.0, **4.881.500** yüksekliğinde uygulandı (Sal 22 Aralık 2026, 09:50 UTC, yönetişim önerisi 22; v3.2.10 orada 9 Aralık'tan itibaren 4.653.500 yüksekliğinde çalıştı, öneri 21). Bakiye, adres, birim (`uqor`, 6 ondalık) veya zincir kimliği değişmez ve hiçbir şey taşınmaz. Tüm sürüm için bkz. [v3.3.0'a yükseltme](/developer-guide/upgrade-v330). Önceki düğüm kontrol listesi için bkz. [Düğüm Operatörleri v3.2.8](/developer-guide/node-operators-v328).
 
 ## Adımlara genel bakış {#steps}
 
 | Ne zaman | Kim | Adım |
 | --- | --- | --- |
-| Yükseklikten önce | her düğüm | v3.2.10'da kalın. v3.3.0 paketini indirin, sha256 değerini kontrol edin, bir hazırlık klasörüne açın, orada `check-libs` çalıştırın. |
+| Yükseklikten önce | her düğüm | Önceki sürümde kalın (ana ağda v3.2.10). v3.3.0 paketini indirin, sha256 değerini kontrol edin, bir hazırlık klasörüne açın, orada `check-libs` çalıştırın. |
 | Yükseklikten önce | doğrulayıcılar | `config/priv_validator_key.json` dosyasını ve oluştuktan sonra `config/priv_validator_pq_key.json` dosyasını yedekleyin. |
 | Yükseklikten önce | borsalar, Docker, yeni düğümler | State sync ayarına karar verin (`trust_pq_hash` veya `allow_classical_only`), bkz. [state sync](#state-sync). |
 | Yükseklikte | her düğüm | Düğüm `UPGRADE "v3.3.0" NEEDED` ile durur. `qorechaind` dosyasını ve tüm `lib/` klasörünü değiştirin, yeniden başlatın. |
@@ -27,7 +27,7 @@ sidebar_position: 10
 
 ## 1. İkiliyi yükseltin {#upgrade}
 
-**Durdurmaya kadar v3.2.10'da kalın.** Sürüm, koordine bir yönetişim yükseltmesidir. Yükseltme, plan yüksekliğinde orada çalışan ikili tarafından uygulanır, bu yüzden o ana kadar v3.2.10'u çalışır tutun. 4.881.500 yüksekliğinde v3.2.10 düğümü `UPGRADE "v3.3.0" NEEDED` mesajıyla durur. Bu amaçlanan davranıştır. Geçiş sırasında blok üretilmeyen kısa bir duraklama olur ve RPC, REST, EVM ve SVM uç noktaları takılır veya hata yanıtı verir. Düğümünüzden okuyan servisler bunu atlatabilmelidir.
+**Durdurmaya kadar önceki sürümde kalın.** Sürüm, koordine bir yönetişim yükseltmesidir. Yükseltme, plan yüksekliğinde orada çalışan ikili tarafından uygulanır, bu yüzden bir düğüm o ana kadar eski sürümünü çalışır tutar. Ana ağda, 4.881.500 yüksekliğinde hâlâ v3.2.10'da olan bir düğüm `UPGRADE "v3.3.0" NEEDED` mesajıyla durdu. Bu amaçlanan davranıştır. Geçiş sırasında blok üretilmeyen kısa bir duraklama olur ve RPC, REST, EVM ve SVM uç noktaları takılır veya hata yanıtı verir. Düğümünüzden okuyan servisler bunu atlatabilmelidir.
 
 ### İndirin ve kontrol edin {#download}
 
@@ -36,7 +36,7 @@ sidebar_position: 10
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-[`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) manifesti amd64 paketini ve sha256 değerini (`binary.url`, `binary.sha256`), yükseltme yüksekliğini (`upgradeHeight`) ve `minCompatible` değerini belirtir. 20 Aralık 2026'da kontrol edildi: iki paket ve manifest yanıt verdi, manifestin `version` değeri `3.3.0`, `upgradeType` değeri `height`, `upgradeHeight` değeri 4.881.500 ve `minCompatible` değeri `3.2.10` idi. Manifest yalnızca amd64 paketini listeler; yukarıdaki arm64 sha256 değeri sürümle birlikte yayımlanandır.
+[`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) manifesti amd64 paketini ve sha256 değerini (`binary.url`, `binary.sha256`), yükseltme yüksekliğini (`upgradeHeight`) ve `minCompatible` değerini belirtir. 22 Aralık 2026'da okundu: manifestin `version` değeri `3.3.0`, `upgradeType` değeri `height`, `upgradeHeight` değeri 4.881.500 ve `minCompatible` değeri `3.2.10`'dur, paket ise 109.615.585 bayttır. Manifest yalnızca amd64 paketini listeler; yukarıdaki arm64 sha256 değeri sürümle birlikte yayımlanandır.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ O gün test ağının 12.210.257 yüksekliğindeki bloğu, klasik `last_commit` 
 - **Anahtar değiştirmek:** stake edilmiş bir doğrulayıcı kuantum sonrası anahtarını `key_change_min_blocks` başına en fazla bir kez değiştirebilir (17.280 blok, yaklaşık bir gün; yönetişim bunu düşürebilir). **Değiştirilmiş bir anahtar bir daha asla kaydedilemez.** Bir rotasyon her zaman yeni bir anahtara gider ve değiştirilen anahtarın eski bir yedeği sonradan işe yaramaz. Sonraki anahtarı `gen-consensus-key --next` ile oluşturun ve `register-consensus-key --next` ile kaydedin; düğüm kayıttan iki blok sonra kendiliğinden geçer.
 - Etkinleşmeden sonra hafif istemci saldırısı kanıtı reddedilir, bu yüzden bir hafif istemci saldırısı artık zincir üzerinde bildirilemez. Çift imza yine çift oy kanıtıyla cezalandırılır ve iki oy da kuantum sonrası doğrulanır.
 
-Ana ağ notu: kuantum sonrası konsensüs ana ağda yükseltmede canlıdır, ama her doğrulayıcı kaydolana kadar zincir klasik imzalamaya devam eder. Test ağı notu: test ağında etkindir (yukarıdaki duruma bakın).
+Ana ağ notu: kuantum sonrası konsensüs ana ağa 22 Aralık 2026 yükseltmesiyle geldi, ama her doğrulayıcı kaydolana kadar zincir klasik imzalamaya devam eder. Test ağı notu: test ağında etkindir (yukarıdaki duruma bakın).
 
 ## 4. Hibrit p2p {#hybrid-p2p}
 

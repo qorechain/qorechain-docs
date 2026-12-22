@@ -22,7 +22,7 @@ QCAIA, yeni gelenlerin ve topluluk üyelerinin hızlıca yön bulmasına yardım
 
 Bir soru QCAIA'nın bildiklerinin dışında kalırsa, tahmin yürütmek yerine bunu belirtir. QCAIA bir topluluk yardımcısıdır; finansal veya yatırım tavsiyesi değildir.
 
-QCAIA'nın yanıtları QoreChain'in herkese açık belgelerini izler, bu nedenle bir sürümün gerisinde kalabilirler. Her ağda şu anda nelerin canlı olduğu için (mainnet `qorechain-vladi` 9 Aralık 2026'dan beri v3.2.10'u, testnet `qorechain-diana` ise 8 Aralık 2026'dan beri v3.3.0'ı çalıştırıyor) [Ağlar](/appendix/networks) ve [Sürüm Geçmişi](/appendix/version-history) sayfalarına bakın veya doğrudan bir düğümü sorgulayın. QCAIA'ya sorulan platformun köprü ve xQORE gibi birkaç bölümü belgelerde tasarlandığı şekliyle anlatılır ancak henüz canlı değildir ve mainnet'te hiçbir AMM havuzu veya rollup yoktur; QCAIA farklı bir yanıt verirse belgelere ve canlı ağa güvenin.
+QCAIA'nın yanıtları QoreChain'in herkese açık belgelerini izler, bu nedenle bir sürümün gerisinde kalabilirler. Her ağda şu anda nelerin canlı olduğu için (mainnet `qorechain-vladi` 22 Aralık 2026'dan beri v3.3.0'ı çalıştırıyor, 9 Aralık'tan itibaren çalışan v3.2.10'un ardından; testnet `qorechain-diana` ise 8 Aralık 2026'dan beri v3.3.0'ı çalıştırıyor) [Ağlar](/appendix/networks) ve [Sürüm Geçmişi](/appendix/version-history) sayfalarına bakın veya doğrudan bir düğümü sorgulayın. QCAIA'ya sorulan platformun köprü ve xQORE gibi birkaç bölümü belgelerde tasarlandığı şekliyle anlatılır ancak henüz canlı değildir ve mainnet'te hiçbir AMM havuzu veya rollup yoktur; QCAIA farklı bir yanıt verirse belgelere ve canlı ağa güvenin.
 
 ## Çok dilli destek
 

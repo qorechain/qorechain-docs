@@ -55,7 +55,7 @@ Ab v3.3.0 wird Ihre Uptime über die **letzten 14 Tage** Blockzeit gezählt: die
 
 - **Unter 80% verdient ein Node nichts** (`min_uptime_for_rewards` ist `0.80`); ab diesem Wert bedeutet eine höhere Uptime einen größeren Anteil an den Belohnungen.
 - **Ein Ausfall wird nach 14 Tagen vergessen.** Ein Node, der nach einem langen Ausfall zurückkehrt, verdient nach etwa **11 Tagen** regelmäßiger Heartbeats wieder. Er klettert allmählich zurück; er springt nicht auf volle Uptime.
-- **Ihr Stand beim Upgrade bleibt erhalten.** Die Zählwerte, die ein Node beim Anwenden von v3.3.0 hat, bleiben in seinem Fenster, bis 14 Tage nach seinem nächsten Heartbeat vergangen sind. Nichts wird zurückgesetzt.
+- **Ihr Stand beim Upgrade bleibt erhalten.** Die Zählwerte, die ein Node beim Anwenden von v3.3.0 hatte, bleiben in seinem Fenster, bis 14 Tage nach seinem nächsten Heartbeat vergangen sind. Nichts wird zurückgesetzt.
 - **Eine erneute Registrierung setzt den Stand nicht zurück.** Das 14-Tage-Fenster pausiert, solange ein Node abgemeldet ist, und läuft danach weiter. Das Heartbeat-Intervall gilt weiterhin, und der Node verdient nichts, bis die neue Registrierung ihren ersten Heartbeat gesendet hat. Bis dahin zeigt die Chain seine Uptime als `0`.
 - **Bereits verdiente Belohnungen** werden an das Operator-Konto gezahlt, wenn ein Node sich abmeldet.
 - **Die Upgrade-Pause kostet nichts.** Die Frist wird in Blöcken gezählt, sodass die kurze Pause ohne Blöcke beim Wechsel keine Uptime kostet.

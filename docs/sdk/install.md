@@ -45,7 +45,7 @@ Hybrid builders take a `signBytesVersion` option (`"auto"` | `"v1"` | `"v2"`); `
 asks the network and therefore needs the REST endpoint (`rest`) on
 `qorechain-vladi` / `qorechain-diana`: it throws instead of guessing. See
 [Which sign-bytes form?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-The form did not change in chain v3.2.3 or v3.2.4 (v3.2.4 runs on the testnet since 19 October 2026 and on mainnet since 23 October 2026; v3.2.5 and v3.2.6 changed nothing here; mainnet ran v3.2.7 from 12 November 2026, v3.2.8 from 18 November, v3.2.9 from 26 November and runs v3.2.10 since 9 December 2026): `"auto"`
+The form did not change in chain v3.2.3 or v3.2.4 (v3.2.4 runs on the testnet since 19 October 2026 and on mainnet since 23 October 2026; v3.2.5 and v3.2.6 changed nothing here; mainnet ran v3.2.7 from 12 November 2026, v3.2.8 from 18 November, v3.2.9 from 26 November, v3.2.10 from 9 December and runs v3.3.0 since 22 December 2026): `"auto"`
 resolves to v2 on both networks, because both applied the upgrade that switched to it.
 :::
 
@@ -83,7 +83,7 @@ the testnet `qorechain-diana` has run it since 12 November 2026 and mainnet sinc
 | Execution results | `MsgExecuteEVM` and `MsgExecuteCosmos` can fail with `success=false` inside a code 0 transaction (the nonce is consumed). New helpers decode the responses and the failure reason, and raise on a failed execution |
 | Cross-VM async calls | Take `async_gas_limit` and `async_max_factor` |
 | EVM window scope | New fields `validators`, `staking_validators` and `ibc_receivers` |
-| Gas | EVM transactions above the network's `tx_max_gas` (read from `evm_limits`: 30,000,000 on mainnet, 16,777,216 on the testnet) and Cosmos transactions above 50,000,000 are refused before signing. CosmWasm and cross-VM transactions get at least 1.3 times the simulated gas and never a fixed fallback |
+| Gas | EVM transactions above the network's `tx_max_gas` (read from `evm_limits`: 16,777,216 on both networks; mainnet had 30,000,000 until v3.3.0 on 22 December 2026) and Cosmos transactions above 50,000,000 are refused before signing. CosmWasm and cross-VM transactions get at least 1.3 times the simulated gas and never a fixed fallback |
 | Minimum gas price | Opt-in helpers read the network's minimum gas price; the default gas price is unchanged |
 | Protos | Generated code in all five languages follows v3.2.8 |
 
@@ -158,7 +158,7 @@ Keep the recovery code: a different code gives a different key.
 
 SDK 0.12.0 is the client release for chain **v3.2.5**, which mainnet applied at
 height 3,906,833 on 29 October 2026 (the testnet applied it on 26 October). Mainnet
-ran v3.2.6 from 4 November, v3.2.7 from 12 November, v3.2.8 from 18 November, v3.2.9 from 26 November and runs v3.2.10 since 9 December; the testnet ran v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November, v3.2.9 from 20 November, v3.2.10 from 24 November and runs v3.3.0 since 8 December; the
+ran v3.2.6 from 4 November, v3.2.7 from 12 November, v3.2.8 from 18 November, v3.2.9 from 26 November, v3.2.10 from 9 December and runs v3.3.0 since 22 December; the testnet ran v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November, v3.2.9 from 20 November, v3.2.10 from 24 November and runs v3.3.0 since 8 December; the
 hybrid signing format, addresses, decimals and memos did not change, so a
 transaction built with 0.10.0 stays valid. TypeScript, Python, Go, Rust and Java
 all move to 0.12.0, with `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -201,7 +201,7 @@ every language with real transactions on the testnet. It had no builders for
 anything introduced after v3.2.4; the v3.2.5 additions came with
 [0.12.0](#whats-new-0120). Mainnet ran v3.2.7 from 12 November 2026 (height
 4,164,600, governance proposal 16; v3.2.6 from 4 November at height 4,020,000; v3.2.5 before it, from 29 October at height
-3,906,833), ran v3.2.8 from 18 November 2026 (height 4,273,000, proposal 17), v3.2.9 from 26 November 2026 (height 4,420,000, proposal 18) and runs v3.2.10 since 9 December 2026 (height 4,653,500, proposal 21); 0.10.0 was built for v3.2.4 and the signing format did not
+3,906,833), ran v3.2.8 from 18 November 2026 (height 4,273,000, proposal 17), v3.2.9 from 26 November 2026 (height 4,420,000, proposal 18) ran v3.2.10 from 9 December 2026 (height 4,653,500, proposal 21) and runs v3.3.0 since 22 December 2026 (height 4,881,500, proposal 22); 0.10.0 was built for v3.2.4 and the signing format did not
 change up to v3.2.7. The testnet applied v3.2.5 and v3.2.6 on 26 and 27 October 2026, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November, v3.2.10 on 24 November and v3.3.0 on 8 December (no SDK release has builders for the v3.2.7 messages, which are on mainnet since 12 November 2026). What 0.10.0
 brought (all of it is still in 0.15.0):
 
@@ -222,7 +222,7 @@ at 0.15.0 now.
 ## What 0.9.0 added {#whats-new-090}
 
 SDK 0.9.0 was the client release for chain **v3.2.2** and **v3.2.3** (mainnet
-applied them at heights 3,556,788 and 3,662,051; mainnet ran v3.2.4 from 23 October 2026 (height 3,742,566) ran v3.2.5 from 29 October and v3.2.6 from 4 November, ran v3.2.7 from 12 November 2026, ran v3.2.8 from 18 November, v3.2.9 from 26 November and runs v3.2.10 since 9 December 2026; the testnet has run v3.2.4 or later since 19 October 2026). The
+applied them at heights 3,556,788 and 3,662,051; mainnet ran v3.2.4 from 23 October 2026 (height 3,742,566) ran v3.2.5 from 29 October and v3.2.6 from 4 November, ran v3.2.7 from 12 November 2026, ran v3.2.8 from 18 November, v3.2.9 from 26 November, v3.2.10 from 9 December and runs v3.3.0 since 22 December 2026; the testnet has run v3.2.4 or later since 19 October 2026). The
 signing format, addresses, decimals, memos and fees did not change, so the
 v2 hybrid sign-bytes form that 0.8.1 and later sign is still the right one.
 What is new:

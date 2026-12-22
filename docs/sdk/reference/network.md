@@ -13,7 +13,7 @@ sidebar_position: 1
 | --- | --- |
 | Network preset | `mainnet` |
 | Chain id | `qorechain-vladi` (first launched 7 June 2026; first block of the current chain 29 June 2026) |
-| Chain version | v3.2.10 (since height 4,653,500, 9 December 2026, governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November, v3.2.5 at height 3,906,833 on 29 October and v3.2.4 at height 3,742,566 on 23 October). SDK 0.14.0 added client support for v3.2.8 (the current release is 0.15.0, Go and Java 0.15.1); SDK 0.12.0 is the client for v3.2.5 and works on v3.2.6 and v3.2.7 (the signing format did not change); 0.10.0 was the client for v3.2.4 |
+| Chain version | v3.3.0 (since height 4,881,500, 22 December 2026, governance proposal 22; v3.2.10 was applied at height 4,653,500 on 9 December 2026, proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November, v3.2.5 at height 3,906,833 on 29 October and v3.2.4 at height 3,742,566 on 23 October). SDK 0.14.0 added client support for v3.2.8 (the current release is 0.15.0, Go and Java 0.15.1); SDK 0.12.0 is the client for v3.2.5 and works on v3.2.6 and v3.2.7 (the signing format did not change); 0.10.0 was the client for v3.2.4 |
 | EVM chain ID | `9801` |
 | Display token | `QOR` |
 | Base denomination | `uqor` |
@@ -27,7 +27,7 @@ sidebar_position: 1
 | --- | --- |
 | Network preset | `testnet` |
 | Chain id | `qorechain-diana` (live) |
-| Chain version | v3.3.0 (since height 11,529,500, 8 December 2026, expedited testnet proposal 73; testnet only, mainnet runs v3.2.10). v3.2.10 was applied at height 10,654,800 on 24 November 2026 (proposal 43; mainnet applied v3.2.10 on 9 December 2026). v3.2.9 was applied at height 10,424,000 on 20 November 2026 (proposal 39; mainnet applied v3.2.9 on 26 November 2026). v3.2.8 was applied at height 9,929,500 on 12 November 2026 (mainnet applied v3.2.8 on 18 November 2026). v3.2.7 was applied at height 9,594,600 on 6 November; v3.2.6 was applied at height 8,970,638 on 27 October; v3.2.5 was applied at height 8,890,800 on 26 October and v3.2.4 at height 8,337,253 on 19 October) |
+| Chain version | v3.3.0 (since height 11,529,500, 8 December 2026, expedited testnet proposal 73; mainnet applied v3.3.0 on 22 December 2026). v3.2.10 was applied at height 10,654,800 on 24 November 2026 (proposal 43; mainnet applied v3.2.10 on 9 December 2026). v3.2.9 was applied at height 10,424,000 on 20 November 2026 (proposal 39; mainnet applied v3.2.9 on 26 November 2026). v3.2.8 was applied at height 9,929,500 on 12 November 2026 (mainnet applied v3.2.8 on 18 November 2026). v3.2.7 was applied at height 9,594,600 on 6 November; v3.2.6 was applied at height 8,970,638 on 27 October; v3.2.5 was applied at height 8,890,800 on 26 October and v3.2.4 at height 8,337,253 on 19 October) |
 | EVM chain ID | `9800` |
 | Display token | `QOR` |
 | Base denomination | `uqor` |

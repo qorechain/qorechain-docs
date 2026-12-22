@@ -11,9 +11,9 @@ El **nodo ligero de QoreChain** es un cliente pequeño que sigue una red QoreCha
 
 Ejecutar y sincronizar un nodo no requiere licencia. Participar en la parte de recompensas es un paso aparte: requiere una licencia `lightnode_operator`, stake delegado a validadores bonded y un registro on-chain (consulta [Cómo acceder](#how-to-access)).
 
-El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.2.10` desde el 9 de diciembre de 2026 y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0, y no se ha vuelto a comprobar en versiones posteriores ni en la mainnet). Trata los dos números como no relacionados.
+El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.3.0` desde el 22 de diciembre de 2026, antes `v3.2.10` desde el 9 de diciembre, y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0, y no se ha vuelto a comprobar en versiones posteriores ni en la mainnet). Trata los dos números como no relacionados.
 
-:::note v3.3.0 (actualización de la mainnet en el bloque 4,881,500)
+:::note v3.3.0 (actualización de la mainnet aplicada en el bloque 4,881,500)
 La actualización a v3.3.0 **no requiere ninguna acción de los operadores de nodos ligeros**: mantén el nodo en marcha. Durante el cambio la red no produce bloques durante un breve tiempo, y la cadena cuenta el plazo del heartbeat en bloques, así que esa pausa no cuenta en contra de tu tiempo de actividad ni de tus recompensas. Todas las versiones del nodo ligero desde la 3.1.8 siguen funcionando en v3.3.0. La testnet funciona con v3.3.0 desde el 8 de diciembre de 2026. Detalles: [qué cambia con la actualización](#v330-upgrade), la nueva [regla de tiempo de actividad de 14 días](/light-node/rewards-and-monitoring#uptime-14-days) y la [próxima versión](#next-release).
 :::
 
@@ -100,7 +100,7 @@ El RPC de la cadena para `onboard` es `https://rpc.qore.host` (mainnet) o `https
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Cadena | `qorechain-vladi` (cadena `v3.2.10`) | `qorechain-diana` (cadena `v3.3.0`) |
+| Cadena | `qorechain-vladi` (cadena `v3.3.0`) | `qorechain-diana` (cadena `v3.3.0`) |
 | RPC para el nodo | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST para consultas | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Versión del nodo ligero | 3.1.14 | 3.1.14 |
@@ -124,7 +124,7 @@ También puedes comprobar una licencia directamente: `GET /qorechain/license/v1/
 ### Estado del programa de recompensas {#reward-program-status}
 
 :::note El registro está abierto
-El registro está abierto en mainnet (`qorechain-vladi`, cadena v3.2.10) y en testnet (`qorechain-diana`, cadena v3.3.0). El 4 de noviembre de 2026 se habían concedido siete licencias `lightnode_operator` en mainnet, había un nodo ligero registrado en mainnet y dos en la testnet (`total_registered` en `GET /qorechain/lightnode/v1/stats`: `1` y `2`). El 11 de diciembre de 2026 había cuatro nodos ligeros registrados en cada red. La contabilidad de recompensas está activa en ambas redes desde la actualización v3.2.0. El tiempo de actividad se cuenta **desde el bloque en que tu nodo se registra**, así que ejecutar un nodo antes no genera crédito. Desde la cadena v3.2.4 el límite por nodo también comienza en el propio registro del nodo: la primera liquidación tras registrarse acredita solo lo acumulado desde entonces.
+El registro está abierto en mainnet (`qorechain-vladi`, cadena v3.3.0) y en testnet (`qorechain-diana`, cadena v3.3.0). El 4 de noviembre de 2026 se habían concedido siete licencias `lightnode_operator` en mainnet, había un nodo ligero registrado en mainnet y dos en la testnet (`total_registered` en `GET /qorechain/lightnode/v1/stats`: `1` y `2`). El 11 de diciembre de 2026 había cuatro nodos ligeros registrados en cada red. La contabilidad de recompensas está activa en ambas redes desde la actualización v3.2.0. El tiempo de actividad se cuenta **desde el bloque en que tu nodo se registra**, así que ejecutar un nodo antes no genera crédito. Desde la cadena v3.2.4 el límite por nodo también comienza en el propio registro del nodo: la primera liquidación tras registrarse acredita solo lo acumulado desde entonces.
 
 El manifiesto de versión (`https://download.qore.host/<net>/lightnode/latest.json`) lleva la señal oficial en su campo `registration.open`. Para el estado en vivo, consulta `GET /qorechain/license/v1/holders/lightnode_operator` y `GET /qorechain/lightnode/v1/stats` en `https://api.qore.host` (mainnet) o `https://api-testnet.qore.host` (testnet).
 :::

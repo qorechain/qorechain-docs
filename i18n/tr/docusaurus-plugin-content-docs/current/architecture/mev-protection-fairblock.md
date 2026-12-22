@@ -9,7 +9,7 @@ sidebar_position: 10
 
 `x/fairblock` modülü, QoreChain'in Azami Çıkarılabilir Değer (Maximal Extractable Value, MEV) saldırılarına karşı eşik kimlik tabanlı şifreleme kullanan savunma tasarımıdır. 5 şeritli bir işlem önceliklendirme sistemiyle birleştiğinde, kullanıcıları öne geçme (front-running), sandviç saldırıları ve diğer mempool tabanlı değer çıkarma biçimlerinden koruyan bir MEV karşıtı mimari oluşturması amaçlanmaktadır.
 
-:::note Mevcut durum (ayarlar v3.2.4 üzerinde 20 Ekim 2026'da kontrol edildi; mainnet 9 Aralık 2026'dan beri v3.2.10, testnet ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
+:::note Mevcut durum (ayarlar v3.2.4 üzerinde 20 Ekim 2026'da kontrol edildi; mainnet 22 Aralık 2026'dan beri v3.3.0 (9 Aralık'tan itibaren v3.2.10), testnet ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
 FairBlock hem mainnet'te hem de testnet'te **devre dışıdır** (`enabled = false`) ve 5 şerit tanımı yalnızca yapılandırmadır: blok alanı şeritleri canlı mempool veya öneri işleyicisi tarafından uygulanmaz. FairBlock işlemi yoktur; tek sorgu yapılandırma rotasıdır (`GET /qorechain/fairblock/v1/config`, her iki ağda `enabled: false`, 11 Aralık 2026'da kontrol edildi). Bu sayfa amaçlanan tasarımı açıklar.
 
 Canlı ağların AMM takasları için bunun yerine ne yaptığı [AMM ve Zincir Üstü Likidite](/architecture/amm#swap-rules) sayfasında açıklanmıştır: kayma sınırı belirlemeyen takaslar için bir fiyat etkisi üst sınırı ve blok açılışında bir fiyat kontrolü. Bunlar takas üzerindeki protokol kurallarıdır, işlem şifrelemesi değildir.

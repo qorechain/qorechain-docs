@@ -46,7 +46,7 @@ seçeneği alır (`"auto"` | `"v1"` | `"v2"`); `"auto"` ağa sorar ve bu nedenle
 `qorechain-vladi` / `qorechain-diana` üzerinde REST uç noktasına (`rest`) ihtiyaç
 duyar: tahmin etmek yerine hata fırlatır. Bkz.
 [Hangi sign-bytes biçimi?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Biçim, zincir v3.2.3 veya v3.2.4 ile değişmedi (v3.2.4 test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri çalışır; v3.2.5 ve v3.2.6 burada hiçbir şeyi değiştirmedi; mainnet 12 Kasım 2026'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i, 26 Kasım'dan itibaren v3.2.9'u çalıştırdı ve 9 Aralık 2026'dan beri v3.2.10 çalıştırır): `"auto"` her
+Biçim, zincir v3.2.3 veya v3.2.4 ile değişmedi (v3.2.4 test ağında 19 Ekim 2026'dan beri, mainnet'te 23 Ekim 2026'dan beri çalışır; v3.2.5 ve v3.2.6 burada hiçbir şeyi değiştirmedi; mainnet 12 Kasım 2026'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i, 26 Kasım'dan itibaren v3.2.9'u, 9 Aralık'tan itibaren v3.2.10'u çalıştırdı ve 22 Aralık 2026'dan beri v3.3.0 çalıştırır): `"auto"` her
 iki ağda da v2'ye çözümlenir, çünkü ikisi de v2'ye geçiren yükseltmeyi uyguladı.
 :::
 
@@ -84,7 +84,7 @@ geçerli olur: test ağı `qorechain-diana` 12 Kasım 2026'dan beri, ana ağ ise
 | Yürütme sonuçları | `MsgExecuteEVM` ve `MsgExecuteCosmos`, kod 0 bir işlemin içinde `success=false` ile başarısız olabilir (nonce tüketilir). Yeni yardımcılar yanıtları ve başarısızlık nedenini çözer ve başarısız bir yürütmede hata fırlatır |
 | VM'ler arası eşzamansız çağrılar | `async_gas_limit` ve `async_max_factor` alanlarını alır |
 | EVM pencere kapsamı | Yeni alanlar: `validators`, `staking_validators` ve `ibc_receivers` |
-| Gas | Ağın `tx_max_gas` değerinin (`evm_limits` içinden okunur: mainnet'te 30.000.000, testnet'te 16.777.216) üzerindeki EVM işlemleri ve 50.000.000'un üzerindeki Cosmos işlemleri imzalamadan önce reddedilir. CosmWasm ve VM'ler arası işlemler simüle edilen gazın en az 1,3 katını alır ve asla sabit bir yedek değer almaz |
+| Gas | Ağın `tx_max_gas` değerinin (`evm_limits` içinden okunur: her iki ağda 16.777.216; mainnet'te 22 Aralık 2026'da v3.3.0'a kadar 30.000.000 idi) üzerindeki EVM işlemleri ve 50.000.000'un üzerindeki Cosmos işlemleri imzalamadan önce reddedilir. CosmWasm ve VM'ler arası işlemler simüle edilen gazın en az 1,3 katını alır ve asla sabit bir yedek değer almaz |
 | Asgari gas fiyatı | İsteğe bağlı yardımcılar ağın asgari gas fiyatını okur; varsayılan gas fiyatı değişmemiştir |
 | Protolar | Beş dilin hepsinde üretilen kod v3.2.8'i izler |
 
@@ -158,7 +158,7 @@ Kurtarma kodunu saklayın: farklı bir kod farklı bir anahtar verir.
 
 SDK 0.12.0, mainnet'in 29 Ekim 2026'da 3.906.833 yüksekliğinde uyguladığı (testnet
 bunu 26 Ekim'de uyguladı) zincir **v3.2.5** için istemci sürümüdür. Mainnet
-4 Kasım'dan itibaren v3.2.6'yı, 12 Kasım'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i, 26 Kasım'dan itibaren v3.2.9'u çalıştırdı ve 9 Aralık'tan beri v3.2.10 çalıştırır; testnet 27 Ekim'den itibaren v3.2.6'yı, 6 Kasım'dan itibaren v3.2.7'yi, 12 Kasım'dan itibaren v3.2.8'i, 20 Kasım'dan itibaren v3.2.9'u, 24 Kasım'dan itibaren v3.2.10'u çalıştırdı ve 8 Aralık'tan beri v3.3.0 çalıştırır;
+4 Kasım'dan itibaren v3.2.6'yı, 12 Kasım'dan itibaren v3.2.7'yi, 18 Kasım'dan itibaren v3.2.8'i, 26 Kasım'dan itibaren v3.2.9'u, 9 Aralık'tan itibaren v3.2.10'u çalıştırdı ve 22 Aralık'tan beri v3.3.0 çalıştırır; testnet 27 Ekim'den itibaren v3.2.6'yı, 6 Kasım'dan itibaren v3.2.7'yi, 12 Kasım'dan itibaren v3.2.8'i, 20 Kasım'dan itibaren v3.2.9'u, 24 Kasım'dan itibaren v3.2.10'u çalıştırdı ve 8 Aralık'tan beri v3.3.0 çalıştırır;
 hibrit imzalama biçimi, adresler, ondalık basamaklar ve memo'lar değişmedi, dolayısıyla
 0.10.0 ile oluşturulmuş bir işlem geçerli kalır. TypeScript, Python, Go, Rust ve Java
 tümü `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -198,7 +198,7 @@ bunu 19 Ekim'de 8.337.253 yüksekliğinde uyguladı) zincir **v3.2.4** için ist
 sürümüdür. İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
 değişmedi ve 0.9.0 ile oluşturulmuş bir işlem geçerli kalır. Sürüm, her dilde testnet
 üzerinde gerçek işlemlerle kontrol edildi. v3.2.4'ten sonra getirilen hiçbir şey için
-oluşturucuları yoktu; v3.2.5 ekleri [0.12.0](#whats-new-0120) ile geldi. Mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı (yükseklik 4.164.600, yönetişim önerisi 16; v3.2.6, 4 Kasım'dan beri, yükseklik 4.020.000; öncesinde v3.2.5, 29 Ekim'den beri, yükseklik 3.906.833) 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı (yükseklik 4.273.000, öneri 17), 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı (yükseklik 4.420.000, öneri 18) ve 9 Aralık 2026'dan beri v3.2.10 çalıştırır (yükseklik 4.653.500, öneri 21); 0.10.0 v3.2.4 için oluşturuldu ve imzalama biçimi v3.2.7'ye kadar değişmedi. Testnet v3.2.5 ve
+oluşturucuları yoktu; v3.2.5 ekleri [0.12.0](#whats-new-0120) ile geldi. Mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı (yükseklik 4.164.600, yönetişim önerisi 16; v3.2.6, 4 Kasım'dan beri, yükseklik 4.020.000; öncesinde v3.2.5, 29 Ekim'den beri, yükseklik 3.906.833) 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı (yükseklik 4.273.000, öneri 17), 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı (yükseklik 4.420.000, öneri 18) 9 Aralık 2026'dan itibaren v3.2.10 çalıştırdı (yükseklik 4.653.500, öneri 21) ve 22 Aralık 2026'dan beri v3.3.0 çalıştırır (yükseklik 4.881.500, öneri 22); 0.10.0 v3.2.4 için oluşturuldu ve imzalama biçimi v3.2.7'ye kadar değişmedi. Testnet v3.2.5 ve
 v3.2.6'yı 26 ve 27 Ekim 2026'da, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da ve v3.3.0'ı 8 Aralık'ta uyguladı (hiçbir SDK sürümünde v3.2.7 mesajları için oluşturucu yoktur; bunlar mainnet'te 12 Kasım 2026'dan beri vardır). 0.10.0'ın getirdikleri (hepsi hâlâ 0.15.0'da):
 
 | Alan | 0.10.0'da |
@@ -218,7 +218,7 @@ artık 0.15.0'dadır.
 ## 0.9.0 neler ekledi {#whats-new-090}
 
 SDK 0.9.0, zincir **v3.2.2** ve **v3.2.3** için istemci sürümüydü (mainnet
-bunları 3.556.788 ve 3.662.051 yüksekliklerinde uyguladı; mainnet v3.2.4'ü 23 Ekim 2026'dan itibaren (yükseklik 3.742.566) çalıştırdı, 29 Ekim'den itibaren v3.2.5'i çalıştırdı, 4 Kasım'dan beri v3.2.6 çalıştırdı, 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı, 18 Kasım'dan itibaren v3.2.8 çalıştırdı, 26 Kasım'dan itibaren v3.2.9 çalıştırdı ve 9 Aralık 2026'dan beri v3.2.10 çalıştırır, testnet ise 19 Ekim 2026'dan beri v3.2.4 veya üstünü çalıştırır). İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
+bunları 3.556.788 ve 3.662.051 yüksekliklerinde uyguladı; mainnet v3.2.4'ü 23 Ekim 2026'dan itibaren (yükseklik 3.742.566) çalıştırdı, 29 Ekim'den itibaren v3.2.5'i çalıştırdı, 4 Kasım'dan beri v3.2.6 çalıştırdı, 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı, 18 Kasım'dan itibaren v3.2.8 çalıştırdı, 26 Kasım'dan itibaren v3.2.9 çalıştırdı, 9 Aralık'tan itibaren v3.2.10 çalıştırdı ve 22 Aralık 2026'dan beri v3.3.0 çalıştırır, testnet ise 19 Ekim 2026'dan beri v3.2.4 veya üstünü çalıştırır). İmzalama biçimi, adresler, ondalık basamaklar, memo'lar ve ücretler
 değişmedi; dolayısıyla 0.8.1 ve sonrasının imzaladığı v2 hibrit sign-bytes biçimi
 hâlâ doğru olandır. Yenilikler:
 

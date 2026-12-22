@@ -45,7 +45,7 @@ hybrides acceptent une option `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`) ; 
 interroge le réseau et nécessite donc le point d'accès REST (`rest`) sur
 `qorechain-vladi` / `qorechain-diana` : il lève une erreur au lieu de deviner. Voir
 [Quelle forme de sign-bytes ?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-La forme n'a pas changé dans la chaîne v3.2.3 ni v3.2.4 (la v3.2.4 s'exécute sur le testnet depuis le 19 octobre 2026 et sur le mainnet depuis le 23 octobre 2026 ; les v3.2.5 et v3.2.6 n'ont rien changé ici ; le mainnet a exécuté la v3.2.7 à partir du 12 novembre 2026, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre et exécute la v3.2.10 depuis le 9 décembre 2026) : `"auto"`
+La forme n'a pas changé dans la chaîne v3.2.3 ni v3.2.4 (la v3.2.4 s'exécute sur le testnet depuis le 19 octobre 2026 et sur le mainnet depuis le 23 octobre 2026 ; les v3.2.5 et v3.2.6 n'ont rien changé ici ; le mainnet a exécuté la v3.2.7 à partir du 12 novembre 2026, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre, la v3.2.10 à partir du 9 décembre et exécute la v3.3.0 depuis le 22 décembre 2026) : `"auto"`
 se résout en v2 sur les deux réseaux, car les deux ont appliqué la mise à niveau qui y a basculé.
 :::
 
@@ -83,7 +83,7 @@ le testnet `qorechain-diana` l'exécute depuis le 12 novembre 2026 et le mainnet
 | Résultats d'exécution | `MsgExecuteEVM` et `MsgExecuteCosmos` peuvent échouer avec `success=false` dans une transaction de code 0 (le nonce est consommé). De nouveaux assistants décodent les réponses et la raison de l'échec, et lèvent une erreur sur une exécution échouée |
 | Appels asynchrones cross-VM | Prennent `async_gas_limit` et `async_max_factor` |
 | Périmètre de la fenêtre EVM | Nouveaux champs `validators`, `staking_validators` et `ibc_receivers` |
-| Gas | Les transactions EVM au-delà du `tx_max_gas` du réseau (lu depuis `evm_limits` : 30,000,000 sur le mainnet, 16,777,216 sur le testnet) et les transactions Cosmos au-delà de 50,000,000 sont refusées avant la signature. Les transactions CosmWasm et cross-VM reçoivent au moins 1.3 fois le gas simulé et jamais de valeur de repli fixe |
+| Gas | Les transactions EVM au-delà du `tx_max_gas` du réseau (lu depuis `evm_limits` : 16,777,216 sur les deux réseaux ; le mainnet avait 30,000,000 jusqu'à la v3.3.0 le 22 décembre 2026) et les transactions Cosmos au-delà de 50,000,000 sont refusées avant la signature. Les transactions CosmWasm et cross-VM reçoivent au moins 1.3 fois le gas simulé et jamais de valeur de repli fixe |
 | Prix minimal du gas | Des assistants facultatifs lisent le prix minimal du gas du réseau ; le prix du gas par défaut est inchangé |
 | Protos | Le code généré dans les cinq langages suit la v3.2.8 |
 
@@ -158,7 +158,7 @@ Conservez le code de récupération : un autre code donne une autre clé.
 
 Le SDK 0.12.0 est la version cliente pour la chaîne **v3.2.5**, que le mainnet a appliquée à la
 hauteur 3,906,833 le 29 octobre 2026 (le testnet l'a appliquée le 26 octobre). Le mainnet
-a exécuté la v3.2.6 à partir du 4 novembre, la v3.2.7 à partir du 12 novembre, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre et exécute la v3.2.10 depuis le 9 décembre ; le testnet a exécuté la v3.2.6 à partir du 27 octobre, la v3.2.7 à partir du 6 novembre, la v3.2.8 à partir du 12 novembre, la v3.2.9 à partir du 20 novembre, la v3.2.10 à partir du 24 novembre et exécute la v3.3.0 depuis le 8 décembre ; le
+a exécuté la v3.2.6 à partir du 4 novembre, la v3.2.7 à partir du 12 novembre, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre, la v3.2.10 à partir du 9 décembre et exécute la v3.3.0 depuis le 22 décembre ; le testnet a exécuté la v3.2.6 à partir du 27 octobre, la v3.2.7 à partir du 6 novembre, la v3.2.8 à partir du 12 novembre, la v3.2.9 à partir du 20 novembre, la v3.2.10 à partir du 24 novembre et exécute la v3.3.0 depuis le 8 décembre ; le
 format de signature hybride, les adresses, les décimales et les memos n'ont pas changé, de sorte qu'une
 transaction construite avec la 0.10.0 reste valide. TypeScript, Python, Go, Rust et Java
 passent tous à la 0.12.0, avec `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -201,7 +201,7 @@ chaque langage avec de vraies transactions sur le testnet. Elle n'avait pas de c
 quoi que ce soit introduit après la v3.2.4 ; les ajouts de la v3.2.5 sont arrivés avec la
 [0.12.0](#whats-new-0120). Le mainnet a exécuté la v3.2.7 à partir du 12 novembre 2026 (hauteur
 4,164,600, proposition de gouvernance 16 ; la v3.2.6 depuis le 4 novembre à la hauteur 4,020,000 ; la v3.2.5 avant elle, depuis le 29 octobre à la hauteur
-3,906,833), a exécuté la v3.2.8 à partir du 18 novembre 2026 (hauteur 4,273,000, proposition 17), la v3.2.9 à partir du 26 novembre 2026 (hauteur 4,420,000, proposition 18) et exécute la v3.2.10 depuis le 9 décembre 2026 (hauteur 4,653,500, proposition 21) ; la 0.10.0 a été conçue pour la v3.2.4 et le format de signature n'a pas
+3,906,833), a exécuté la v3.2.8 à partir du 18 novembre 2026 (hauteur 4,273,000, proposition 17), la v3.2.9 à partir du 26 novembre 2026 (hauteur 4,420,000, proposition 18), a exécuté la v3.2.10 à partir du 9 décembre 2026 (hauteur 4,653,500, proposition 21) et exécute la v3.3.0 depuis le 22 décembre 2026 (hauteur 4,881,500, proposition 22) ; la 0.10.0 a été conçue pour la v3.2.4 et le format de signature n'a pas
 changé jusqu'à la v3.2.7. Le testnet a appliqué la v3.2.5 et la v3.2.6 les 26 et 27 octobre 2026, la v3.2.7 le 6 novembre, la v3.2.8 le 12 novembre, la v3.2.9 le 20 novembre, la v3.2.10 le 24 novembre et la v3.3.0 le 8 décembre (aucune version du SDK n'a de constructeurs pour les messages de la v3.2.7, qui sont sur le mainnet depuis le 12 novembre 2026). Ce qu'a apporté la 0.10.0
 (tout cela est toujours dans la 0.15.0) :
 
@@ -222,7 +222,7 @@ changé jusqu'à la v3.2.7. Le testnet a appliqué la v3.2.5 et la v3.2.6 les 26
 ## Ce qu'a ajouté la 0.9.0 {#whats-new-090}
 
 Le SDK 0.9.0 était la version cliente pour les chaînes **v3.2.2** et **v3.2.3** (le mainnet
-les a appliquées aux hauteurs 3,556,788 et 3,662,051 ; le mainnet a exécuté la v3.2.4 à partir du 23 octobre 2026 (hauteur 3,742,566) et a exécuté la v3.2.5 à partir du 29 octobre, a exécuté la v3.2.6 à partir du 4 novembre, la v3.2.7 à partir du 12 novembre 2026, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre et exécute la v3.2.10 depuis le 9 décembre 2026, et le testnet exécute la v3.2.4 ou une version ultérieure depuis le 19 octobre 2026). Le
+les a appliquées aux hauteurs 3,556,788 et 3,662,051 ; le mainnet a exécuté la v3.2.4 à partir du 23 octobre 2026 (hauteur 3,742,566) et a exécuté la v3.2.5 à partir du 29 octobre, a exécuté la v3.2.6 à partir du 4 novembre, la v3.2.7 à partir du 12 novembre 2026, la v3.2.8 à partir du 18 novembre, la v3.2.9 à partir du 26 novembre, la v3.2.10 à partir du 9 décembre et exécute la v3.3.0 depuis le 22 décembre 2026, et le testnet exécute la v3.2.4 ou une version ultérieure depuis le 19 octobre 2026). Le
 format de signature, les adresses, les décimales, les memos et les frais n'ont pas changé,
 si bien que la forme sign-bytes hybride v2 que signent la 0.8.1 et les versions suivantes
 reste la bonne.

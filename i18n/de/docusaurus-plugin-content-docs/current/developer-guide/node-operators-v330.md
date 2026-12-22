@@ -9,13 +9,13 @@ sidebar_position: 10
 
 Das Release **v3.3.0** ändert für Node-Betreiber fünf Dinge: das Upgrade selbst (eine neue Binärdatei und ein neuer Ordner `lib/`), eine zweite Validator-Schlüsseldatei für den Post-Quanten-Konsens, einen hybriden Post-Quanten-p2p-Handshake, eine Post-Quanten-Vertrauenswurzel für State Sync und ein Limit für sehr große Antworten von `tx_search` und `block_search`. Diese Seite listet die Schritte der Reihe nach und die Fehler, die Sie vermeiden sollten.
 
-**Wo es läuft.** Das Testnet `qorechain-diana` führt v3.3.0 seit dem 8. Dezember 2026 aus (Höhe 11,529,500). Im Mainnet `qorechain-vladi` wird v3.3.0 bei Höhe **4,881,500** angewendet (etwa Di. 22. Dezember 2026, 09:48 UTC, Governance-Vorschlag 22). Es ändern sich keine Guthaben, Adressen, Denom (`uqor`, 6 Dezimalstellen) oder Chain-ID, und es wird nichts migriert. Für das gesamte Release siehe [Upgrade auf v3.3.0](/developer-guide/upgrade-v330). Für die frühere Node-Checkliste siehe [Node-Betreiber v3.2.8](/developer-guide/node-operators-v328).
+**Wo es läuft.** Das Testnet `qorechain-diana` führt v3.3.0 seit dem 8. Dezember 2026 aus (Höhe 11,529,500). Im Mainnet `qorechain-vladi` wurde v3.3.0 bei Höhe **4,881,500** angewendet (Di. 22. Dezember 2026, 09:50 UTC, Governance-Vorschlag 22; v3.2.10 lief dort ab dem 9. Dezember bei Höhe 4,653,500, Vorschlag 21). Es ändern sich keine Guthaben, Adressen, Denom (`uqor`, 6 Dezimalstellen) oder Chain-ID, und es wird nichts migriert. Für das gesamte Release siehe [Upgrade auf v3.3.0](/developer-guide/upgrade-v330). Für die frühere Node-Checkliste siehe [Node-Betreiber v3.2.8](/developer-guide/node-operators-v328).
 
 ## Die Schritte im Überblick {#steps}
 
 | Wann | Wer | Schritt |
 | --- | --- | --- |
-| Vor der Höhe | jeder Node | Bleiben Sie auf v3.2.10. Laden Sie das Paket v3.3.0 herunter, prüfen Sie seinen sha256, entpacken Sie es in einen Staging-Ordner und führen Sie dort `check-libs` aus. |
+| Vor der Höhe | jeder Node | Bleiben Sie auf dem vorherigen Release (im Mainnet v3.2.10). Laden Sie das Paket v3.3.0 herunter, prüfen Sie seinen sha256, entpacken Sie es in einen Staging-Ordner und führen Sie dort `check-libs` aus. |
 | Vor der Höhe | Validatoren | Sichern Sie `config/priv_validator_key.json` und, sobald sie existiert, `config/priv_validator_pq_key.json`. |
 | Vor der Höhe | Börsen, Docker, neue Nodes | Entscheiden Sie die State-Sync-Einstellung (`trust_pq_hash` oder `allow_classical_only`), siehe [State Sync](#state-sync). |
 | Bei der Höhe | jeder Node | Der Node hält mit `UPGRADE "v3.3.0" NEEDED` an. Ersetzen Sie `qorechaind` und den gesamten Ordner `lib/`, starten Sie neu. |
@@ -27,7 +27,7 @@ Das Release **v3.3.0** ändert für Node-Betreiber fünf Dinge: das Upgrade selb
 
 ## 1. Die Binärdatei aktualisieren {#upgrade}
 
-**Bleiben Sie bis zum Halt auf v3.2.10.** Das Release ist ein koordiniertes Governance-Upgrade. Das Upgrade wird bei der Plan-Höhe von der Binärdatei angewendet, die dort läuft, lassen Sie also v3.2.10 bis dahin laufen. Bei Höhe 4,881,500 hält der Node v3.2.10 mit der Meldung `UPGRADE "v3.3.0" NEEDED` an. Das ist das beabsichtigte Verhalten. Beim Wechsel gibt es eine kurze Pause ohne Blöcke, und RPC-, REST-, EVM- und SVM-Endpunkte hängen oder antworten mit Fehlern. Dienste, die von Ihrem Node lesen, müssen das überstehen.
+**Bleiben Sie bis zum Halt auf dem vorherigen Release.** Das Release ist ein koordiniertes Governance-Upgrade. Das Upgrade wird bei der Plan-Höhe von der Binärdatei angewendet, die dort läuft, ein Node behält also bis dahin sein altes Release. Im Mainnet hielt ein Node, der noch auf v3.2.10 war, bei Höhe 4,881,500 mit der Meldung `UPGRADE "v3.3.0" NEEDED` an. Das ist das beabsichtigte Verhalten. Beim Wechsel gibt es eine kurze Pause ohne Blöcke, und RPC-, REST-, EVM- und SVM-Endpunkte hängen oder antworten mit Fehlern. Dienste, die von Ihrem Node lesen, müssen das überstehen.
 
 ### Herunterladen und prüfen {#download}
 
@@ -36,7 +36,7 @@ Das Release **v3.3.0** ändert für Node-Betreiber fünf Dinge: das Upgrade selb
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-Das Manifest [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nennt das amd64-Paket und seinen sha256 (`binary.url`, `binary.sha256`), die Upgrade-Höhe (`upgradeHeight`) und `minCompatible`. Geprüft am 20. Dezember 2026: Beide Pakete und das Manifest antworteten, und im Manifest war `version` gleich `3.3.0`, `upgradeType` gleich `height`, `upgradeHeight` gleich 4,881,500 und `minCompatible` gleich `3.2.10`. Das Manifest listet nur das amd64-Paket; der arm64-sha256 oben ist der, der mit dem Release veröffentlicht wurde.
+Das Manifest [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nennt das amd64-Paket und seinen sha256 (`binary.url`, `binary.sha256`), die Upgrade-Höhe (`upgradeHeight`) und `minCompatible`. Gelesen am 22. Dezember 2026: Im Manifest ist `version` gleich `3.3.0`, `upgradeType` gleich `height`, `upgradeHeight` gleich 4,881,500 und `minCompatible` gleich `3.2.10`, und das Bundle hat 109,615,585 Bytes. Das Manifest listet nur das amd64-Paket; der arm64-sha256 oben ist der, der mit dem Release veröffentlicht wurde.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ An jenem Tag trug der Testnet-Block bei Höhe 12,210,257 ein `pq_last_commit` mi
 - **Einen Schlüssel ändern:** Ein gebondeter Validator kann seinen Post-Quanten-Schlüssel höchstens einmal pro `key_change_min_blocks` ändern (17,280 Blöcke, etwa ein Tag; die Governance kann es senken). **Ein ersetzter Schlüssel kann nie wieder registriert werden.** Eine Rotation geht immer auf einen neuen Schlüssel, und eine ältere Sicherung des ersetzten Schlüssels ist danach nutzlos. Erstellen Sie den nächsten Schlüssel mit `gen-consensus-key --next` und registrieren Sie ihn mit `register-consensus-key --next`; der Node wechselt zwei Blöcke nach der Registrierung selbstständig.
 - Nach der Aktivierung werden Beweise für Light-Client-Angriffe abgelehnt, sodass ein Light-Client-Angriff nicht mehr on-chain gemeldet werden kann. Doppeltes Signieren wird weiterhin über Beweise für doppelte Stimmen bestraft, wobei beide Stimmen Post-Quanten-verifiziert werden.
 
-Hinweis zum Mainnet: Der Post-Quanten-Konsens ist im Mainnet beim Upgrade live, aber die Chain signiert weiter klassisch, bis jeder Validator sich registriert hat. Hinweis zum Testnet: Er ist im Testnet aktiv (siehe den Status oben).
+Hinweis zum Mainnet: Der Post-Quanten-Konsens ist im Mainnet mit dem Upgrade vom 22. Dezember 2026 gekommen, aber die Chain signiert weiter klassisch, bis jeder Validator sich registriert hat. Hinweis zum Testnet: Er ist im Testnet aktiv (siehe den Status oben).
 
 ## 4. Hybrides p2p {#hybrid-p2p}
 

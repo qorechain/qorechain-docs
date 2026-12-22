@@ -11,9 +11,9 @@ Le **nœud léger QoreChain** est un petit client qui suit un réseau QoreChain 
 
 Exécuter et synchroniser un nœud ne nécessite aucune licence. Participer à la part de récompense est une étape distincte : elle nécessite une licence `lightnode_operator`, du stake délégué à des validateurs bondés, et un enregistrement on-chain (voir [Comment y accéder](#how-to-access)).
 
-Le nœud léger a sa **propre ligne de version**, distincte de la version de publication de la chaîne. Au 12 novembre 2026, les canaux de publication des deux réseaux fournissent le nœud léger **3.1.14** (le mainnet exécute la chaîne `v3.2.10` depuis le 9 décembre 2026 et le testnet la `v3.3.0` depuis le 8 décembre 2026 ; la 3.1.14 a fonctionné sur la `v3.2.8` du testnet, où le heartbeat a renvoyé le code 0, et n'a pas été revérifiée sur des versions ultérieures ni sur le mainnet). Considérez ces deux numéros comme sans rapport.
+Le nœud léger a sa **propre ligne de version**, distincte de la version de publication de la chaîne. Au 12 novembre 2026, les canaux de publication des deux réseaux fournissent le nœud léger **3.1.14** (le mainnet exécute la chaîne `v3.3.0` depuis le 22 décembre 2026, la `v3.2.10` auparavant à partir du 9 décembre, et le testnet la `v3.3.0` depuis le 8 décembre 2026 ; la 3.1.14 a fonctionné sur la `v3.2.8` du testnet, où le heartbeat a renvoyé le code 0, et n'a pas été revérifiée sur des versions ultérieures ni sur le mainnet). Considérez ces deux numéros comme sans rapport.
 
-:::note v3.3.0 (mise à niveau du mainnet au bloc 4 881 500)
+:::note v3.3.0 (mise à niveau du mainnet appliquée au bloc 4 881 500)
 La mise à niveau v3.3.0 **ne demande aucune action aux opérateurs de nœuds légers** : laissez le nœud tourner. Pendant le basculement, le réseau ne produit pas de blocs pendant un court moment, et la chaîne compte le délai du heartbeat en blocs, donc cette pause ne compte pas contre votre disponibilité ni vos récompenses. Toutes les versions du nœud léger à partir de la 3.1.8 continuent de fonctionner sur la v3.3.0. Le testnet exécute la v3.3.0 depuis le 8 décembre 2026. Détails : [ce qui change lors de la mise à niveau](#v330-upgrade), la nouvelle [règle de disponibilité sur 14 jours](/light-node/rewards-and-monitoring#uptime-14-days) et la [prochaine version](#next-release).
 :::
 
@@ -100,7 +100,7 @@ Le RPC de la chaîne pour `onboard` est `https://rpc.qore.host` (mainnet) ou `ht
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Chaîne | `qorechain-vladi` (chaîne `v3.2.10`) | `qorechain-diana` (chaîne `v3.3.0`) |
+| Chaîne | `qorechain-vladi` (chaîne `v3.3.0`) | `qorechain-diana` (chaîne `v3.3.0`) |
 | RPC pour le nœud | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pour les requêtes | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Version du nœud léger | 3.1.14 | 3.1.14 |
@@ -124,7 +124,7 @@ Vous pouvez aussi vérifier une licence directement : `GET /qorechain/license/v1
 ### Statut du programme de récompenses {#reward-program-status}
 
 :::note L'enregistrement est ouvert
-L'enregistrement est ouvert sur le mainnet (`qorechain-vladi`, chaîne v3.2.10) et sur le testnet (`qorechain-diana`, chaîne v3.3.0). Le 4 novembre 2026, sept licences `lightnode_operator` avaient été accordées sur le mainnet, un nœud léger était enregistré sur le mainnet et deux sur le testnet (`total_registered` dans `GET /qorechain/lightnode/v1/stats` : `1` et `2`). Le 11 décembre 2026, quatre nœuds légers étaient enregistrés sur chaque réseau. La comptabilité des récompenses est en service sur les deux réseaux depuis la mise à niveau v3.2.0. La disponibilité est comptée **à partir du bloc où votre nœud est enregistré** ; faire tourner un nœud auparavant ne rapporte donc aucun crédit. Depuis la chaîne v3.2.4, le plafond par nœud démarre aussi à l'enregistrement propre du nœud : le premier règlement après l'enregistrement ne crédite que ce qui s'est accumulé depuis.
+L'enregistrement est ouvert sur le mainnet (`qorechain-vladi`, chaîne v3.3.0) et sur le testnet (`qorechain-diana`, chaîne v3.3.0). Le 4 novembre 2026, sept licences `lightnode_operator` avaient été accordées sur le mainnet, un nœud léger était enregistré sur le mainnet et deux sur le testnet (`total_registered` dans `GET /qorechain/lightnode/v1/stats` : `1` et `2`). Le 11 décembre 2026, quatre nœuds légers étaient enregistrés sur chaque réseau. La comptabilité des récompenses est en service sur les deux réseaux depuis la mise à niveau v3.2.0. La disponibilité est comptée **à partir du bloc où votre nœud est enregistré** ; faire tourner un nœud auparavant ne rapporte donc aucun crédit. Depuis la chaîne v3.2.4, le plafond par nœud démarre aussi à l'enregistrement propre du nœud : le premier règlement après l'enregistrement ne crédite que ce qui s'est accumulé depuis.
 
 Le manifeste de publication (`https://download.qore.host/<net>/lightnode/latest.json`) porte le signal officiel dans son champ `registration.open`. Pour l'état en direct, interrogez `GET /qorechain/license/v1/holders/lightnode_operator` et `GET /qorechain/lightnode/v1/stats` sur `https://api.qore.host` (mainnet) ou `https://api-testnet.qore.host` (testnet).
 :::

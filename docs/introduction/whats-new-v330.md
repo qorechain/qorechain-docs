@@ -6,12 +6,12 @@ sidebar_label: What Is New in v3.3.0
 
 # What Is New in v3.3.0
 
-Release v3.3.0 makes post-quantum protection cover everything that enters the network: accounts, blocks, node connections, IBC relays and bridge deposits. It also adds the Quantum Vault, the Solana-compatible lane, the QoreChain Bridge and the ability to pay gas in USDT. Mainnet `qorechain-vladi` moves from v3.2.10 to v3.3.0 at height 4,881,500; the testnet `qorechain-diana` has run it since 8 December 2026.
+Release v3.3.0 makes post-quantum protection cover everything that enters the network: accounts, blocks, node connections, IBC relays and bridge deposits. It also adds the Quantum Vault, the Solana-compatible lane, the QoreChain Bridge and the ability to pay gas in USDT. Mainnet `qorechain-vladi` moved from v3.2.10 to v3.3.0 at height 4,881,500 on 22 December 2026 (governance proposal 22); the testnet `qorechain-diana` has run it since 8 December 2026.
 
 No balance, address, denomination (`uqor`, 6 decimals) or chain id changes, and nothing is migrated.
 
 :::note Two groups of features
-**Live on mainnet at the upgrade:** the items in [the first table](#live-on-mainnet). **Built into v3.3.0, opening on mainnet step by step through governance:** the items in [the second table](#governance-opens). Those are live on the testnet now and are closed on mainnet when the upgrade is applied. Each page linked below says which network a feature is live on.
+**Live on mainnet at the upgrade:** the items in [the first table](#live-on-mainnet). **Built into v3.3.0, opening on mainnet step by step through governance:** the items in [the second table](#governance-opens). Those are live on the testnet and are closed on mainnet since the upgrade. Each page linked below says which network a feature is live on.
 :::
 
 ## Live on mainnet at the upgrade {#live-on-mainnet}

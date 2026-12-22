@@ -12,7 +12,7 @@ Release **v3.2.9** lets the standard Solana command line talk to QoreChain. You 
 This page takes a developer from an empty machine to a deployed and called program on the testnet: what is new, the tools, building the key proof by hand, opening and closing the window, funding a deployer key, deploying with `solana` or `anchor`, calling the program, reading the result, and a table of the real error texts.
 
 :::note Testnet only, checked on 22 November 2026
-Everything here runs on the **`qorechain-diana`** testnet. It received v3.2.9 on 20 November 2026 (governance proposal 39, height 10,424,000) and runs v3.3.0 since 8 December 2026. The Solana-compatible (SVM) lane is open there since governance proposal 37. **None of this works on mainnet:** mainnet runs v3.2.10 since 9 December 2026, but the SVM lane is off on `qorechain-vladi`, cross-VM calls stay paused and CosmWasm contract upload stays governance only. Build against the testnet only. Test QOR has no value. Use throwaway keys.
+Everything here runs on the **`qorechain-diana`** testnet. It received v3.2.9 on 20 November 2026 (governance proposal 39, height 10,424,000) and runs v3.3.0 since 8 December 2026. The Solana-compatible (SVM) lane is open there since governance proposal 37. **None of this works on mainnet:** mainnet runs v3.3.0 since 22 December 2026, but the SVM lane is off on `qorechain-vladi`, cross-VM calls stay paused and CosmWasm contract upload stays governance only. Build against the testnet only. Test QOR has no value. Use throwaway keys.
 
 The read calls, the fee quote, the nonce route and the key-proof example on this page were run against the live testnet on 22 November 2026. The full flow (window, funding, deploy, call, upgrade, close) was run before the release on a local test network with unmodified `solana-cli` 4.0.2 and `anchor-cli` 1.2.2. See [What was checked](#tested) for the exact split.
 :::
@@ -618,7 +618,7 @@ Texts marked "live" were seen on the live testnet on 22 November 2026. The other
 
 ## Mainnet {#mainnet}
 
-Mainnet runs v3.2.10 since 9 December 2026, but none of this can be used there: the SVM lane is off, its public SVM endpoints are read-only, cross-VM calls stay paused and contract upload stays governance only. Do not open windows, deploy or send Solana transactions against mainnet; plan against the testnet only.
+Mainnet runs v3.3.0 since 22 December 2026, but none of this can be used there: the SVM lane is off, its public SVM endpoints are read-only, cross-VM calls stay paused and contract upload stays governance only. Do not open windows, deploy or send Solana transactions against mainnet; plan against the testnet only.
 
 ## See also {#see-also}
 

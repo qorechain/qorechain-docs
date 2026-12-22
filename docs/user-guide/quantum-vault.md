@@ -11,7 +11,7 @@ The Quantum Vault is a safe for assets on QoreChain. Your account is already pro
 :::note Where it is live
 **Testnet (`qorechain-diana`): live now.** Governance proposal 75 passed on 11 December 2026 and vault creation is open. On 20 December 2026 at 22:34 UTC, `GET /qorechain/qvault/v1/params` on the public testnet API returned `creation_enabled: true`.
 
-**Mainnet (`qorechain-vladi`): built into v3.3.0, opening on mainnet step by step through governance.** Vault creation is closed on mainnet at the upgrade and opens only after a separate governance vote. On 20 December 2026 at 22:34 UTC, before the upgrade, the same route on the mainnet API answered `501 Not Implemented`, because the module is not in the running version yet. After the upgrade, read `creation_enabled` on the params route to see the current state.
+**Mainnet (`qorechain-vladi`): built into v3.3.0, opening on mainnet step by step through governance.** Vault creation is closed on mainnet at the upgrade and opens only after a separate governance vote. On 20 December 2026 at 22:34 UTC, before the upgrade, the same route on the mainnet API answered `501 Not Implemented`, because the module was not in the running version yet. Mainnet has run v3.3.0 since 22 December 2026 (height 4,881,500, governance proposal 22) and vault creation is closed there (`creation_enabled` is `false`, read 22 December 2026). Read `creation_enabled` on the params route to see the current state.
 :::
 
 ---

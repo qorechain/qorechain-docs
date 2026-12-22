@@ -9,7 +9,7 @@ sidebar_position: 10
 
 The `x/fairblock` module is QoreChain's design for defending against Maximal Extractable Value (MEV) attacks using threshold identity-based encryption. Combined with a 5-lane transaction prioritization system, it is intended to form an anti-MEV architecture that protects users from front-running, sandwich attacks, and other forms of mempool-based value extraction.
 
-:::note Current status (settings checked 20 October 2026 on v3.2.4; mainnet runs v3.2.10 since 9 December 2026 and the testnet runs v3.3.0 since 8 December 2026)
+:::note Current status (settings checked 20 October 2026 on v3.2.4; mainnet runs v3.3.0 since 22 December 2026 (v3.2.10 from 9 December) and the testnet runs v3.3.0 since 8 December 2026)
 FairBlock is **disabled on both mainnet and testnet** (`enabled = false`), and the 5-lane definitions are configuration only: block-space lanes are not enforced by the live mempool or proposal handler. There is no FairBlock transaction; the only query is the config route (`GET /qorechain/fairblock/v1/config`, `enabled: false` on both networks, checked 11 December 2026). This page describes the intended design.
 
 What the live networks do instead for AMM swaps is described in [AMM & On-Chain Liquidity](/architecture/amm#swap-rules): a price-impact cap and a block-open price check for swaps that set no slippage bound. These are protocol rules on the swap, not transaction encryption.

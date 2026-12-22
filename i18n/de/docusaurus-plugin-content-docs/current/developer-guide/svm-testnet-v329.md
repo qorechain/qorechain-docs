@@ -12,7 +12,7 @@ Release **v3.2.9** lässt die Standard-Solana-Kommandozeile mit QoreChain sprech
 Diese Seite führt Entwickler von einer leeren Maschine bis zu einem deployten und aufgerufenen Programm im Testnet: was neu ist, die Werkzeuge, den Schlüsselnachweis von Hand bauen, das Fenster öffnen und schließen, einen Deployer-Schlüssel mit Mitteln ausstatten, mit `solana` oder `anchor` deployen, das Programm aufrufen, das Ergebnis lesen, dazu eine Tabelle der echten Fehlertexte.
 
 :::note Nur Testnet, geprüft am 22. November 2026
-Alles hier läuft im Testnet **`qorechain-diana`**. Es erhielt v3.2.9 am 20. November 2026 (Governance-Vorschlag 39, Höhe 10,424,000) und führt seit dem 8. Dezember 2026 v3.3.0 aus. Die Solana-kompatible (SVM-)Lane ist dort seit Governance-Vorschlag 37 offen. **Nichts davon funktioniert im Mainnet:** Das Mainnet führt seit dem 9. Dezember 2026 v3.2.10 aus, aber die SVM-Lane ist auf `qorechain-vladi` aus, Cross-VM-Aufrufe bleiben pausiert und der Upload von CosmWasm-Verträgen bleibt der Governance vorbehalten. Bauen Sie nur gegen das Testnet. Test-QOR hat keinen Wert. Verwenden Sie Wegwerf-Schlüssel.
+Alles hier läuft im Testnet **`qorechain-diana`**. Es erhielt v3.2.9 am 20. November 2026 (Governance-Vorschlag 39, Höhe 10,424,000) und führt seit dem 8. Dezember 2026 v3.3.0 aus. Die Solana-kompatible (SVM-)Lane ist dort seit Governance-Vorschlag 37 offen. **Nichts davon funktioniert im Mainnet:** Das Mainnet führt seit dem 22. Dezember 2026 v3.3.0 aus, aber die SVM-Lane ist auf `qorechain-vladi` aus, Cross-VM-Aufrufe bleiben pausiert und der Upload von CosmWasm-Verträgen bleibt der Governance vorbehalten. Bauen Sie nur gegen das Testnet. Test-QOR hat keinen Wert. Verwenden Sie Wegwerf-Schlüssel.
 
 Die Lesezugriffe, das Gebührenangebot, die Nonce-Route und das Beispiel für den Schlüsselnachweis auf dieser Seite wurden am 22. November 2026 gegen das Live-Testnet ausgeführt. Der vollständige Ablauf (Fenster, Mittel, Deploy, Aufruf, Upgrade, Schließen) lief vor dem Release in einem lokalen Testnetz mit unverändertem `solana-cli` 4.0.2 und `anchor-cli` 1.2.2. Die genaue Aufteilung steht unter [Was geprüft wurde](#tested).
 :::
@@ -618,7 +618,7 @@ Mit „live“ markierte Texte wurden am 22. November 2026 im Live-Testnet geseh
 
 ## Mainnet {#mainnet}
 
-Das Mainnet führt seit dem 9. Dezember 2026 v3.2.10 aus, aber nichts davon kann dort genutzt werden: Die SVM-Lane ist aus, ihre öffentlichen SVM-Endpunkte sind schreibgeschützt, Cross-VM-Aufrufe bleiben pausiert und der Vertrags-Upload bleibt der Governance vorbehalten. Öffnen Sie keine Fenster, deployen Sie nicht und senden Sie keine Solana-Transaktionen gegen das Mainnet; planen Sie nur gegen das Testnet.
+Das Mainnet führt seit dem 22. Dezember 2026 v3.3.0 aus, aber nichts davon kann dort genutzt werden: Die SVM-Lane ist aus, ihre öffentlichen SVM-Endpunkte sind schreibgeschützt, Cross-VM-Aufrufe bleiben pausiert und der Vertrags-Upload bleibt der Governance vorbehalten. Öffnen Sie keine Fenster, deployen Sie nicht und senden Sie keine Solana-Transaktionen gegen das Mainnet; planen Sie nur gegen das Testnet.
 
 ## Siehe auch {#see-also}
 

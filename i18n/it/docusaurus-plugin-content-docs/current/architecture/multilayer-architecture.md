@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implementa un'**architettura gerarchica a 4 livelli** tramite il modulo `x/multilayer`. La main chain funge da radice di regolamento e di fiducia, mentre i livelli sussidiari (sidechain, paychain e rollup) gestiscono carichi di lavoro specializzati con diversi compromessi tra prestazioni e sicurezza.
 
 :::caution Funzionalità in fase iniziale
-Il modulo è distribuito sulla mainnet (versione di chain **v3.2.10** dal 9 dicembre 2026) e sulla testnet (**v3.3.0** dall'8 dicembre 2026). **Sulla mainnet non esiste alcun livello né alcun anchor** (verificato l'11 dicembre 2026: `GET /qorechain/multilayer/v1/layers` vi restituisce un elenco vuoto). La testnet ha livelli e anchor; interroga la stessa route per l'elenco attuale. Tutto ciò che segue descrive il modulo così come è stato realizzato; i parametri sono i valori attivi. Sulla mainnet il messaggio `MsgUpdateLayerStatus` è attualmente disattivato dal circuit breaker (vedi [Parametri della chain](/appendix/chain-parameters#circuit-breaker)); sulla testnet no.
+Il modulo è distribuito sulla mainnet (versione di chain **v3.3.0** dal 22 dicembre 2026, dopo la v3.2.10 dal 9 dicembre 2026) e sulla testnet (**v3.3.0** dall'8 dicembre 2026). **Sulla mainnet non esiste alcun livello né alcun anchor** (verificato l'11 dicembre 2026: `GET /qorechain/multilayer/v1/layers` vi restituisce un elenco vuoto). La testnet ha livelli e anchor; interroga la stessa route per l'elenco attuale. Tutto ciò che segue descrive il modulo così come è stato realizzato; i parametri sono i valori attivi. Sulla mainnet il messaggio `MsgUpdateLayerStatus` è attualmente disattivato dal circuit breaker (vedi [Parametri della chain](/appendix/chain-parameters#circuit-breaker)); sulla testnet no.
 :::
 
 ---

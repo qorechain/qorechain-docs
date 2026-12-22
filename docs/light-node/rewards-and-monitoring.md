@@ -55,7 +55,7 @@ From v3.3.0 your uptime is counted over the **last 14 days** of block time: the 
 
 - **Below 80% a node earns nothing** (`min_uptime_for_rewards` is `0.80`); at or above it, a higher uptime is a larger share of the rewards.
 - **An outage is forgotten 14 days later.** A node back from a long outage earns again after about **11 days** of regular heartbeats. It climbs back gradually; it does not jump to full uptime.
-- **Your record at the upgrade is kept.** The counts a node has when v3.3.0 applies stay in its window until 14 days after its next heartbeat. Nothing is reset.
+- **Your record at the upgrade is kept.** The counts a node has when v3.3.0 was applied stay in its window until 14 days after its next heartbeat. Nothing is reset.
 - **Registering again does not reset the record.** The 14-day window pauses while a node is deregistered and continues afterwards. The heartbeat interval still applies, and the node earns nothing until the new registration has sent its first heartbeat. Until then the chain shows its uptime as `0`.
 - **Rewards already earned** are paid to the operator account when a node deregisters.
 - **The upgrade pause costs nothing.** The deadline is counted in blocks, so the short pause with no blocks during the switch does not cost uptime.

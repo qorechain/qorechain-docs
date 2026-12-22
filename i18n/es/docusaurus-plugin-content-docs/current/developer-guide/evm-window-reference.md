@@ -10,7 +10,7 @@ sidebar_position: 7
 Una transacción de Ethereum lleva una firma secp256k1 y nada más, así que no puede llevar la firma post-cuántica (ML-DSA-87) que QoreChain exige a todas las demás transacciones. La **ventana de autorización EVM** cierra esa brecha. La cuenta abre primero una ventana acotada con un mensaje QoreChain Native que **sí** está firmado con su clave post-cuántica, y el carril EVM admite entonces las transacciones normales de la cuenta hechas con MetaMask, ethers.js, Hardhat o Foundry solo mientras la ventana las cubra. Esta página es la referencia completa de cómo se comporta una ventana en la versión **v3.2.8**.
 
 :::note Dónde se ejecuta v3.2.8
-La mainnet **`qorechain-vladi`** ejecuta **v3.2.10** desde el 9 de diciembre de 2026 (propuesta de gobernanza acelerada 21, altura 4,653,500); la testnet **`qorechain-diana`** ejecuta **v3.3.0** desde el 8 de diciembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas, al igual que las listas de la consulta marcadas como "v3.2.9". Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
+La mainnet **`qorechain-vladi`** ejecuta **v3.3.0** desde el 22 de diciembre de 2026 (propuesta de gobernanza 22, altura 4,881,500; v3.2.10 desde el 9 de diciembre de 2026, propuesta de gobernanza acelerada 21, altura 4,653,500); la testnet **`qorechain-diana`** ejecuta **v3.3.0** desde el 8 de diciembre de 2026. Las opciones y reglas marcadas como "v3.2.8" más abajo se aplican en ambas, al igual que las listas de la consulta marcadas como "v3.2.9". Un nodo anterior a v3.2.8 rechaza un mensaje de ventana que fije las nuevas listas. Las comprobaciones y pruebas de esta página se hicieron en la testnet.
 :::
 
 ## Por qué importa {#why}
@@ -317,11 +317,11 @@ El consentimiento para una delegación se registra con `qorechaind tx pqc author
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Antes de v3.3.0, el 12 de noviembre de 2026, la testnet respondió con `tx_max_gas` **30000000** y `precompile_input_max_bytes` **16384**. Desde v3.3.0 (8 de diciembre de 2026) la testnet responde con `tx_max_gas` **16777216**; la mainnet se mantiene en 30000000. La respuesta del 12 de noviembre:
+Antes de v3.3.0, el 12 de noviembre de 2026, la testnet respondió con `tx_max_gas` **30000000** y `precompile_input_max_bytes` **16384**. Desde v3.3.0 (8 de diciembre de 2026) la testnet responde con `tx_max_gas` **16777216**; la mainnet respondió 30000000 hasta que se aplicó allí v3.3.0 el 22 de diciembre de 2026 y responde 16777216 desde entonces. La respuesta del 12 de noviembre:
 
 | Límite | Valor | Significado |
 | ----- | ----- | ------- |
-| `tx_max_gas` | 30,000,000 en la mainnet; 16,777,216 en la testnet desde v3.3.0 | El máximo de gas que una transacción EVM puede pedir; por encima, la transacción se rechaza antes de ejecutarse. Las ejecuciones EVM iniciadas por un mismo mensaje Native comparten el mismo presupuesto |
+| `tx_max_gas` | 16,777,216 en ambas redes desde v3.3.0 (la mainnet tenía 30,000,000 antes del 22 de diciembre de 2026) | El máximo de gas que una transacción EVM puede pedir; por encima, la transacción se rechaza antes de ejecutarse. Las ejecuciones EVM iniciadas por un mismo mensaje Native comparten el mismo presupuesto |
 | `precompile_input_max_bytes` | 16,384 | La mayor entrada que acepta un precompilado con estado protegido |
 | Ventana `blocks` | 17,280 | Ventana más larga |
 | Ventana `max_txs` | 1,000 | Máximo de transacciones en una ventana |

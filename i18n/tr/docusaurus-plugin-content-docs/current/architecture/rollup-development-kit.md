@@ -10,7 +10,7 @@ sidebar_position: 12
 `x/rdk` modülü, geliştiricilerin QoreChain üzerinde uygulamaya özel rollup'lar dağıtmasına olanak tanıyan kapsamlı bir Rollup Geliştirme Kiti (RDK) sağlar. Dört uzlaşma (settlement) paradigmasını, birden fazla sıralayıcı (sequencer) modunu, takılabilir veri erişilebilirliği (data availability) arka uçlarını ve yapay zeka destekli yapılandırma optimizasyonunu destekler.
 
 :::caution Erken aşama yetenek
-Modül mainnet üzerinde (zincir sürümü 9 Aralık 2026'dan beri **v3.2.10**) ve testnet üzerinde (8 Aralık 2026'dan beri **v3.3.0**) dağıtılmıştır. **Mainnet'te hiçbir rollup yoktur** (11 Aralık 2026'da kontrol edildi). Testnet'te rollup'lar vardır; `GET /qorechain/rdk/v1/rollups` bunları listeler. Aşağıda açıklanan çeşitli yetenekler bugün uçtan uca kullanılabilir değildir; durum, her biri anlatıldığı yerde belirtilmiştir. Geliştiricilere yönelik nasıl yapılır kılavuzu için [Rollup'lara Genel Bakış](/rollups/overview) bölümüne bakın.
+Modül mainnet üzerinde (zincir sürümü 9 Aralık 2026'dan itibaren v3.2.10'un ardından 22 Aralık 2026'dan beri **v3.3.0**) ve testnet üzerinde (8 Aralık 2026'dan beri **v3.3.0**) dağıtılmıştır. **Mainnet'te hiçbir rollup yoktur** (11 Aralık 2026'da kontrol edildi). Testnet'te rollup'lar vardır; `GET /qorechain/rdk/v1/rollups` bunları listeler. Aşağıda açıklanan çeşitli yetenekler bugün uçtan uca kullanılabilir değildir; durum, her biri anlatıldığı yerde belirtilmiştir. Geliştiricilere yönelik nasıl yapılır kılavuzu için [Rollup'lara Genel Bakış](/rollups/overview) bölümüne bakın.
 :::
 
 ---

@@ -11,7 +11,7 @@ Der Quantum Vault ist ein Tresor für Assets auf QoreChain. Ihr Konto ist bereit
 :::note Wo er live ist
 **Testnet (`qorechain-diana`): jetzt live.** Der Governance-Vorschlag 75 wurde am 11. Dezember 2026 angenommen, und die Vault-Erstellung ist offen. Am 20. Dezember 2026 um 22:34 UTC lieferte `GET /qorechain/qvault/v1/params` auf der öffentlichen Testnet-API `creation_enabled: true`.
 
-**Mainnet (`qorechain-vladi`): in v3.3.0 eingebaut, öffnet im Mainnet Schritt für Schritt per Governance.** Die Vault-Erstellung ist im Mainnet mit dem Upgrade geschlossen und öffnet erst nach einer getrennten Governance-Abstimmung. Am 20. Dezember 2026 um 22:34 UTC, vor dem Upgrade, antwortete dieselbe Route auf der Mainnet-API mit `501 Not Implemented`, weil das Modul noch nicht in der laufenden Version ist. Lesen Sie nach dem Upgrade `creation_enabled` auf der Params-Route, um den aktuellen Zustand zu sehen.
+**Mainnet (`qorechain-vladi`): in v3.3.0 eingebaut, öffnet im Mainnet Schritt für Schritt per Governance.** Die Vault-Erstellung ist im Mainnet mit dem Upgrade geschlossen und öffnet erst nach einer getrennten Governance-Abstimmung. Am 20. Dezember 2026 um 22:34 UTC, vor dem Upgrade, antwortete dieselbe Route auf der Mainnet-API mit `501 Not Implemented`, weil das Modul noch nicht in der laufenden Version war. Das Mainnet führt seit dem 22. Dezember 2026 v3.3.0 aus (Höhe 4,881,500, Governance-Vorschlag 22), und die Vault-Erstellung ist dort geschlossen (`creation_enabled` ist `false`, gelesen am 22. Dezember 2026). Lesen Sie `creation_enabled` auf der Params-Route, um den aktuellen Zustand zu sehen.
 :::
 
 ---

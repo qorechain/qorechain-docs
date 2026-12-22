@@ -6,12 +6,12 @@ sidebar_label: v3.3.0'da Yenilikler
 
 # v3.3.0'da Yenilikler
 
-v3.3.0 sürümü, kuantum sonrası korumayı ağa giren her şeye yayar: hesaplar, bloklar, düğüm bağlantıları, IBC aktarımları ve köprü yatırmaları. Ayrıca Quantum Vault'u, Solana uyumlu hattı, QoreChain Bridge'i ve gaz ücretini USDT ile ödeme imkanını getirir. Ana ağ `qorechain-vladi`, 4.881.500 yüksekliğinde v3.2.10'dan v3.3.0'a geçer; test ağı `qorechain-diana` bu sürümü 8 Aralık 2026'dan beri çalıştırır.
+v3.3.0 sürümü, kuantum sonrası korumayı ağa giren her şeye yayar: hesaplar, bloklar, düğüm bağlantıları, IBC aktarımları ve köprü yatırmaları. Ayrıca Quantum Vault'u, Solana uyumlu hattı, QoreChain Bridge'i ve gaz ücretini USDT ile ödeme imkanını getirir. Ana ağ `qorechain-vladi`, 22 Aralık 2026'da 4.881.500 yüksekliğinde (yönetişim önerisi 22) v3.2.10'dan v3.3.0'a geçti; test ağı `qorechain-diana` bu sürümü 8 Aralık 2026'dan beri çalıştırır.
 
 Bakiye, adres, birim (`uqor`, 6 ondalık) veya zincir kimliği değişmez ve hiçbir şey taşınmaz.
 
 :::note İki özellik grubu
-**Yükseltmede ana ağda canlı olanlar:** [ilk tablodaki](#live-on-mainnet) maddeler. **v3.3.0'a yerleşik, ana ağda yönetişimle adım adım açılanlar:** [ikinci tablodaki](#governance-opens) maddeler. Bunlar şu anda test ağında canlıdır ve yükseltme uygulandığında ana ağda kapalıdır. Aşağıda bağlantısı verilen her sayfa, bir özelliğin hangi ağda canlı olduğunu belirtir.
+**Yükseltmede ana ağda canlı olanlar:** [ilk tablodaki](#live-on-mainnet) maddeler. **v3.3.0'a yerleşik, ana ağda yönetişimle adım adım açılanlar:** [ikinci tablodaki](#governance-opens) maddeler. Bunlar test ağında canlıdır ve yükseltmeden beri ana ağda kapalıdır. Aşağıda bağlantısı verilen her sayfa, bir özelliğin hangi ağda canlı olduğunu belirtir.
 :::
 
 ## Yükseltmede ana ağda canlı olanlar {#live-on-mainnet}

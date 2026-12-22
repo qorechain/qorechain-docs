@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Sürüm Geçmişi
 
-QoreChain için genel sürüm geçmişi. Ana ağ **`qorechain-vladi`** (EVM zincir kimliği **9801**; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) **v3.2.10** sürümünü çalıştırır (21 numaralı hızlandırılmış yönetişim önerisiyle 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı; bkz. [v3.2.10](#v3210)). Önceki sürüm v3.2.9, yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde, v3.2.8, yönetişim önerisi 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, yönetişim önerisi 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3 ise 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı. Test ağı **`qorechain-diana`** (EVM zincir kimliği **9800**) 8 Aralık 2026'dan beri **v3.3.0** çalıştırır (73 numaralı hızlandırılmış test ağı yönetişim önerisi ile 11.529.500 yüksekliğinde uygulandı; bkz. [v3.3.0](#v330)). Ondan önce test ağı 24 Kasım 2026'dan itibaren v3.2.10'u (10.654.800 yüksekliği), 20 Kasım 2026'dan itibaren v3.2.9'u (10.424.000 yüksekliği; bkz. [v3.2.9](#v329)) ve 12 Kasım 2026'dan itibaren v3.2.8'i (9.929.500 yüksekliği; bkz. [v3.2.8](#v328)) çalıştırıyordu; v3.2.4 ona 8.337.253 yüksekliğinde (19 Ekim 2026), v3.2.5 8.890.800 yüksekliğinde (26 Ekim 2026), v3.2.6 8.970.638 yüksekliğinde (27 Ekim 2026) ve v3.2.7 9.594.600 yüksekliğinde (6 Kasım 2026, bkz. [v3.2.7](#v327)) ulaştı.
+QoreChain için genel sürüm geçmişi. Ana ağ **`qorechain-vladi`** (EVM zincir kimliği **9801**; ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) **v3.3.0** sürümünü çalıştırır (22 numaralı hızlandırılmış yönetişim önerisiyle 22 Aralık 2026'da 4.881.500 yüksekliğinde uygulandı; bkz. [v3.3.0](#v330)). Önceki sürüm v3.2.10, yönetişim önerisi 21 ile 9 Aralık 2026'da 4.653.500 yüksekliğinde, v3.2.9, yönetişim önerisi 18 ile 26 Kasım 2026'da 4.420.000 yüksekliğinde, v3.2.8, yönetişim önerisi 17 ile 18 Kasım 2026'da 4.273.000 yüksekliğinde, v3.2.7, yönetişim önerisi 16 ile 12 Kasım 2026'da 4.164.600 yüksekliğinde, v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde, v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde, v3.2.4, 23 Ekim 2026'da 3.742.566 yüksekliğinde ve v3.2.3 ise 20 Ekim 2026'da 3.662.051 yüksekliğinde uygulanmıştı. Test ağı **`qorechain-diana`** (EVM zincir kimliği **9800**) 8 Aralık 2026'dan beri **v3.3.0** çalıştırır (73 numaralı hızlandırılmış test ağı yönetişim önerisi ile 11.529.500 yüksekliğinde uygulandı; bkz. [v3.3.0](#v330)). Ondan önce test ağı 24 Kasım 2026'dan itibaren v3.2.10'u (10.654.800 yüksekliği), 20 Kasım 2026'dan itibaren v3.2.9'u (10.424.000 yüksekliği; bkz. [v3.2.9](#v329)) ve 12 Kasım 2026'dan itibaren v3.2.8'i (9.929.500 yüksekliği; bkz. [v3.2.8](#v328)) çalıştırıyordu; v3.2.4 ona 8.337.253 yüksekliğinde (19 Ekim 2026), v3.2.5 8.890.800 yüksekliğinde (26 Ekim 2026), v3.2.6 8.970.638 yüksekliğinde (27 Ekim 2026) ve v3.2.7 9.594.600 yüksekliğinde (6 Kasım 2026, bkz. [v3.2.7](#v327)) ulaştı.
 
 :::note
 Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıtları, ana ağdan önce gelen test ağı yayın hattının tarihsel kaydı olarak saklanmaktadır. Yayın manifesti ([Ana Ağa Bağlanma](/getting-started/connecting-to-mainnet)) etiketlemeden ayrı olarak yükseltilir ve bir etiketin gerisinde bir süre kalabilir — taze bir kurulumun gerçekte ne indirdiğini görmek için doğrudan kontrol edin.
@@ -15,7 +15,7 @@ Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıt
 
 ## Ana ağ yönetişim zaman çizelgesi {#governance-timeline}
 
-14 Ekim 2026'dan bu yana çalışan zincirdeki ana ağ yönetişim önerileri. 7'den 14'e kadar, 16, 17, 19 ve 21 numaralı öneriler hızlandırılmıştı (bir günlük oylama süresi); 15, 18 ve 20 numaralı öneriler normal iki günlük oylama süresini kullandı. On dördü, oy kullanan tüm bonded stake'in lehte oyuyla kabul edildi; 20 numaralı öneri reddedildi. Tam liste `https://api.qore.host` üzerinde `GET /cosmos/gov/v1/proposals` adresindedir.
+14 Ekim 2026'dan bu yana çalışan zincirdeki ana ağ yönetişim önerileri. 7'den 14'e kadar, 16, 17, 19, 21 ve 22 numaralı öneriler hızlandırılmıştı (bir günlük oylama süresi); 15, 18 ve 20 numaralı öneriler normal iki günlük oylama süresini kullandı. On beşi, oy kullanan tüm bonded stake'in lehte oyuyla kabul edildi; 20 numaralı öneri reddedildi. Tam liste `https://api.qore.host` üzerinde `GET /cosmos/gov/v1/proposals` adresindedir.
 
 | Öneri | Ne yapar | Oylama | Sonuç |
 | --- | --- | --- | --- |
@@ -34,16 +34,15 @@ Aşağıdaki kayıtlar üst düzey yetenek özetleridir. Daha eski `v1.x` kayıt
 | 19 | 500.000.000'luk bir blok gas sınırı belirler (öncesinde sınır sınırsızdı) | 5 Aralık 2026 21:53 UTC ile 6 Aralık 2026 21:53 UTC arası | Kabul edildi |
 | 20 | v3.2.10'a 4.652.000 yüksekliğinde koordineli yükseltme | 6 Aralık 2026 01:20 UTC ile 8 Aralık 2026 01:20 UTC arası | Reddedildi (hiç oy kullanılmadı) |
 | 21 | v3.2.10'a 4.653.500 yüksekliğinde koordineli yükseltme. İçeriği [v3.2.10](#v3210) altında listelenir | 8 Aralık 2026 09:45 UTC ile 9 Aralık 2026 09:45 UTC arası | Kabul edildi; 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı |
+| 22 | v3.3.0'a 4.881.500 yüksekliğinde koordineli yükseltme. İçeriği [v3.3.0](#v330) altında listelenir | 20 Aralık 2026 21:47 UTC ile 21 Aralık 2026 21:47 UTC arası | Kabul edildi; 22 Aralık 2026'da 4.881.500 yüksekliğinde uygulandı |
 
 Sürümlerin ne anlama geldiği için bkz. [Tokenomics](/architecture/tokenomics#stranded-and-reserve); nasıl oy verileceği için bkz. [Yönetişim](/user-guide/governance).
 
 ---
 
-## v3.3.0: Kuantum Sonrası Doğrulayıcı İmzaları (yalnızca test ağı) {#v330}
+## v3.3.0: Kuantum Sonrası Doğrulayıcı İmzaları (ana ağ ve test ağı) {#v330}
 
-:::note Yalnızca test ağı
-v3.3.0, `qorechain-diana` test ağında 8 Aralık 2026'dan beri çalışır. `qorechain-vladi` ana ağı v3.2.10 çalıştırır.
-:::
+v3.3.0, `qorechain-diana` test ağında 8 Aralık 2026'dan beri ve `qorechain-vladi` ana ağında 22 Aralık 2026'dan beri çalışır.
 
 Test ağı: 8 Aralık 2026'da 11.529.500 yüksekliğinde 73 numaralı hızlandırılmış test ağı yönetişim önerisi ile uygulandı (blok zamanı yaklaşık 22:33 UTC). Test ağı manifestosu (`https://download.qore.host/testnet/latest.json`, 11 Aralık 2026'da okundu) `version` ve `minCompatible` değerlerini 3.3.0, `upgradeHeight` değerini 11529500 olarak ayarlar; paket `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` dosyasıdır (109.289.458 bayt, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 

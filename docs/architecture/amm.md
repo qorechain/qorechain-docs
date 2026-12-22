@@ -21,7 +21,7 @@ Commands below use `qorechaind`. Append the usual transaction flags (`--from`, `
 :::
 
 :::caution No pools exist on mainnet yet
-The AMM module is live on mainnet and the testnet (mainnet on v3.2.10 since 9 December 2026; the testnet on v3.3.0 since 8 December 2026). **No pool has been created on mainnet yet** (checked 30 October 2026 and again on 4 November 2026: `GET /qorechain/amm/v1/pools` returns an empty list there). Mainnet still had none on 11 December 2026. The testnet has pools, including pools against the Fest test tokens (testnet only, no value); query `GET /qorechain/amm/v1/pools` for the current list. The denoms in the examples below (`uusdc`, `uusdt`) are illustrative: no such assets exist on the networks today. Until a pool exists, every swap or add-liquidity command fails with a pool-not-found error.
+The AMM module is live on mainnet and the testnet (mainnet on v3.3.0 since 22 December 2026; the testnet on v3.3.0 since 8 December 2026). **No pool has been created on mainnet yet** (checked 30 October 2026 and again on 4 November 2026: `GET /qorechain/amm/v1/pools` returns an empty list there). Mainnet still had none on 11 December 2026. The testnet has pools, including pools against the Fest test tokens (testnet only, no value); query `GET /qorechain/amm/v1/pools` for the current list. The denoms in the examples below (`uusdc`, `uusdt`) are illustrative: no such assets exist on the networks today. Until a pool exists, every swap or add-liquidity command fails with a pool-not-found error.
 :::
 
 ## Module parameters {#parameters}

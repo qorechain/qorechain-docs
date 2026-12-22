@@ -11,9 +11,9 @@ sidebar_position: 1
 
 Bir düğümü çalıştırmak ve senkronize etmek lisans gerektirmez. Ödül payına katılmak ayrı bir adımdır: bir `lightnode_operator` lisansı, bağlı doğrulayıcılara delege edilmiş stake ve bir zincir üzeri kayıt gerekir ([Nasıl erişilir](#how-to-access) bölümüne bakın).
 
-Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ 9 Aralık 2026'dan beri zincir `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü ve sonraki sürümlerde veya ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
+Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ 22 Aralık 2026'dan beri zincir `v3.3.0`, ondan önce 9 Aralık'tan itibaren `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü ve sonraki sürümlerde veya ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
 
-:::note v3.3.0 (ana ağ yükseltmesi, blok 4,881,500)
+:::note v3.3.0 (ana ağ yükseltmesi uygulandı, blok 4,881,500)
 v3.3.0 yükseltmesi **hafif düğüm operatörlerinden hiçbir işlem gerektirmez**: düğümü çalışır halde tutun. Geçiş sırasında ağ kısa bir süre blok üretmez ve zincir heartbeat son tarihini blok olarak saydığı için bu duraklama çalışma sürenize veya ödüllerinize aleyhte sayılmaz. 3.1.8'den itibaren her hafif düğüm sürümü v3.3.0'da çalışmaya devam eder. Testnet, v3.3.0'ı 8 Aralık 2026'dan beri çalıştırıyor. Ayrıntılar: [yükseltmede neler değişiyor](#v330-upgrade), yeni [14 günlük çalışma süresi kuralı](/light-node/rewards-and-monitoring#uptime-14-days) ve [sonraki sürüm](#next-release).
 :::
 
@@ -100,7 +100,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 | | Ana ağ | Test ağı |
 | --- | --- | --- |
-| Zincir | `qorechain-vladi` (zincir `v3.2.10`) | `qorechain-diana` (zincir `v3.3.0`) |
+| Zincir | `qorechain-vladi` (zincir `v3.3.0`) | `qorechain-diana` (zincir `v3.3.0`) |
 | Düğüm için RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | Sorgular için REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Hafif düğüm sürümü | 3.1.14 | 3.1.14 |
@@ -124,7 +124,7 @@ Bir lisansı doğrudan da kontrol edebilirsiniz: `GET /qorechain/license/v1/chec
 ### Ödül programının durumu {#reward-program-status}
 
 :::note Kayıt açık
-Kayıt ana ağda (`qorechain-vladi`, zincir v3.2.10) ve test ağında (`qorechain-diana`, zincir v3.3.0) açıktır. 4 Kasım 2026'da ana ağda yedi `lightnode_operator` lisansı verilmişti, ana ağda bir ve test ağında iki hafif düğüm kayıtlıydı (`GET /qorechain/lightnode/v1/stats` içinde `total_registered`: `1` ve `2`). 11 Aralık 2026'da her iki ağda da dört hafif düğüm kayıtlıydı. Ödül muhasebesi, v3.2.0 yükseltmesinden beri her iki ağda canlıdır. Çalışma süresi **düğümünüzün kaydedildiği bloktan itibaren** sayılır; bu nedenle öncesinde bir düğüm çalıştırmak kredi kazandırmaz. Zincir v3.2.4'ten beri düğüm başına sınır da düğümün kendi kaydıyla başlar: kayıttan sonraki ilk uzlaşma yalnızca o andan bu yana biriken tutarı kredilendirir.
+Kayıt ana ağda (`qorechain-vladi`, zincir v3.3.0) ve test ağında (`qorechain-diana`, zincir v3.3.0) açıktır. 4 Kasım 2026'da ana ağda yedi `lightnode_operator` lisansı verilmişti, ana ağda bir ve test ağında iki hafif düğüm kayıtlıydı (`GET /qorechain/lightnode/v1/stats` içinde `total_registered`: `1` ve `2`). 11 Aralık 2026'da her iki ağda da dört hafif düğüm kayıtlıydı. Ödül muhasebesi, v3.2.0 yükseltmesinden beri her iki ağda canlıdır. Çalışma süresi **düğümünüzün kaydedildiği bloktan itibaren** sayılır; bu nedenle öncesinde bir düğüm çalıştırmak kredi kazandırmaz. Zincir v3.2.4'ten beri düğüm başına sınır da düğümün kendi kaydıyla başlar: kayıttan sonraki ilk uzlaşma yalnızca o andan bu yana biriken tutarı kredilendirir.
 
 Sürüm manifesti (`https://download.qore.host/<net>/lightnode/latest.json`) resmi sinyali `registration.open` alanında taşır. Canlı durum için `https://api.qore.host` (ana ağ) veya `https://api-testnet.qore.host` (test ağı) üzerinde `GET /qorechain/license/v1/holders/lightnode_operator` ve `GET /qorechain/lightnode/v1/stats` adreslerini sorgulayın.
 :::

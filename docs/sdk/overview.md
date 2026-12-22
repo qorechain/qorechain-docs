@@ -29,7 +29,7 @@ Accounts, balances, and tokens are shared across the runtimes, and the chain
 includes the IBC module for cross-chain interoperability (no IBC channel is
 open on mainnet; the testnet has ten open `transfer` channels to test chains, checked 11 December 2026).
 
-:::note What works on the live networks today (mainnet runs v3.2.10, the testnet v3.3.0)
+:::note What works on the live networks today (mainnet and the testnet both run v3.3.0)
 **Works:** reads on every lane, hybrid-signed Native transactions, unified
 accounts, EVM transactions inside an
 [authorization window](/sdk/guides/evm#evm-window), and SVM reads.
@@ -51,7 +51,7 @@ applies.
 The published SDK (0.15.0; Go and Java 0.15.1) signs in the form both networks verify
 (v2 hybrid sign-bytes, resolved from chain state), and the signing format,
 addresses, decimals, memos and fees did not change in v3.2.3, v3.2.4, v3.2.5 or v3.2.6 (mainnet ran v3.2.7 from 12 November 2026,
-height 4,164,600, governance proposal 16, after v3.2.6 on 4 November, ran v3.2.8 from 18 November 2026, height 4,273,000, governance proposal 17, ran v3.2.9 from 26 November 2026, height 4,420,000, governance proposal 18, and runs v3.2.10 since 9 December 2026, height 4,653,500, governance proposal 21; the testnet applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November and v3.2.9 on 20 November, v3.2.10 on 24 November, and runs v3.3.0 since 8 December 2026, height 11,529,500, expedited testnet proposal 73; SDK 0.14.0 has builders for the v3.2.8 additions, and the new v3.2.8 rules apply on both networks; the v3.2.7 messages are on mainnet from 12 November 2026). It carries
+height 4,164,600, governance proposal 16, after v3.2.6 on 4 November, ran v3.2.8 from 18 November 2026, height 4,273,000, governance proposal 17, ran v3.2.9 from 26 November 2026, height 4,420,000, governance proposal 18, ran v3.2.10 from 9 December 2026, height 4,653,500, governance proposal 21, and runs v3.3.0 since 22 December 2026, height 4,881,500, governance proposal 22; the testnet applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November and v3.2.9 on 20 November, v3.2.10 on 24 November, and runs v3.3.0 since 8 December 2026, height 11,529,500, expedited testnet proposal 73; SDK 0.14.0 has builders for the v3.2.8 additions, and the new v3.2.8 rules apply on both networks; the v3.2.7 messages are on mainnet from 12 November 2026). It carries
 the client side of the later post-quantum rules (the proof of possession on key
 registration, scoped EVM windows, EIP-7702 consent messages) and of v3.2.4 (staking
 tiers, the authenticator nonce, protocol feature switches) and v3.2.5 (exact gas for

@@ -8,7 +8,7 @@ sidebar_position: 11
 # Operatori de noduri: lista de verificare v3.2.8
 
 :::note Rețelele rulează versiuni mai noi
-Mainnet-ul `qorechain-vladi` rulează **v3.2.10** din 9 decembrie 2026 (înălțimea 4,653,500, propunerea de guvernanță expedited 21), iar testnet-ul `qorechain-diana` rulează **v3.3.0** din 8 decembrie 2026 (înălțimea 11,529,500, propunerea expedited de testnet 73). Un nod care se alătură acum instalează versiunea pe care o numește [manifestul](#manifest): v3.2.10 pe mainnet, v3.3.0 pe testnet. Setările de pe această pagină au fost introduse de v3.2.8.
+Mainnet-ul `qorechain-vladi` rulează **v3.3.0** din 22 decembrie 2026 (înălțimea 4,881,500, propunerea de guvernanță 22; v3.2.10 din 9 decembrie 2026, înălțimea 4,653,500, propunerea de guvernanță expedited 21), iar testnet-ul `qorechain-diana` rulează **v3.3.0** din 8 decembrie 2026 (înălțimea 11,529,500, propunerea expedited de testnet 73). Un nod care se alătură acum instalează versiunea pe care o numește [manifestul](#manifest): v3.3.0 pe ambele rețele. Setările de pe această pagină au fost introduse de v3.2.8.
 :::
 
 Versiunea **v3.2.8** a ajuns pe testnet-ul `qorechain-diana` la 12 noiembrie 2026 (înălțimea 9,929,500) și pe mainnet-ul `qorechain-vladi` la 18 noiembrie 2026 (înălțimea 4,273,000, propunerea de guvernanță 17). Mainnet-ul rulase v3.2.7 din 12 noiembrie 2026 (înălțimea 4,164,600, propunerea de guvernanță 16). Tot ce este pe această pagină se aplică și unui nod de mainnet; exemplele folosesc endpoint-urile de testnet, dacă nu se spune altfel.
@@ -32,7 +32,7 @@ Copiați **tot folderul**, nu fișiere individuale. O linie `COPY lib/ ...` înt
 
 ```bash
 # pachetul de mainnet; pe testnet folosiți pachetul pe care îl numește manifestul său
-tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.3.0-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -116,22 +116,22 @@ Manifestul este sursa de adevăr pentru ce binar se instalează:
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-Citite la 11 decembrie 2026, cele două manifeste indicau:
+Citite la 22 decembrie 2026 (valorile testnet-ului neschimbate din 11 decembrie 2026), cele două manifeste indicau:
 
 | Câmp | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` | `3.3.0` | `3.2.10` |
-| `minCompatible` | `3.3.0` | `3.2.9` |
-| `upgradeHeight` | `11529500` | `4653500` |
-| Pachet | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
-| Dimensiune în octeți | 109.289.458 | 111.889.348 |
-| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
+| `version` | `3.3.0` | `3.3.0` |
+| `minCompatible` | `3.3.0` | `3.2.10` |
+| `upgradeHeight` | `11529500` | `4881500` |
+| Pachet | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.3.0-linux-amd64.tar.gz` |
+| Dimensiune în octeți | 109.289.458 | 109.615.585 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 
 Manifestul live este sursa de adevăr. Verificați `version` față de `minCompatible` înainte de a vă baza pe `binary.url` și verificați arhiva față de `sha256` din același fișier.
 
 ## 8. Actualizați un nod aflat încă pe v3.2.7 {#upgrade-from-v327}
 
-Înălțimea upgrade-ului v3.2.8 a trecut pe ambele rețele (testnet 9,929,500; mainnet 4,273,000), deci un nod aflat încă pe v3.2.7 se oprește la acea înălțime cu `UPGRADE "v3.2.8" NEEDED`. Starea lui este păstrată. Manifestul numește acum o versiune mai nouă, așa că un nod atât de rămas în urmă mai are de trecut alte înălțimi de upgrade după v3.2.8: pe testnet v3.2.9 la 10,424,000, v3.2.10 la 10,654,800 și v3.3.0 la 11,529,500; pe mainnet v3.2.9 la 4,420,000 și v3.2.10 la 4,653,500 (vezi [Upgrade-uri](/developer-guide/running-a-node#upgrades)). Pașii pentru înălțimea v3.2.8 sunt:
+Înălțimea upgrade-ului v3.2.8 a trecut pe ambele rețele (testnet 9,929,500; mainnet 4,273,000), deci un nod aflat încă pe v3.2.7 se oprește la acea înălțime cu `UPGRADE "v3.2.8" NEEDED`. Starea lui este păstrată. Manifestul numește acum o versiune mai nouă, așa că un nod atât de rămas în urmă mai are de trecut alte înălțimi de upgrade după v3.2.8: pe testnet v3.2.9 la 10,424,000, v3.2.10 la 10,654,800 și v3.3.0 la 11,529,500; pe mainnet v3.2.9 la 4,420,000, v3.2.10 la 4,653,500 și v3.3.0 la 4,881,500 (vezi [Upgrade-uri](/developer-guide/running-a-node#upgrades)). Pașii pentru înălțimea v3.2.8 sunt:
 
 1. Obțineți arhiva v3.2.8 și verificați SHA-256 (pachetul de mainnet a fost `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107.091.599 de octeți, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Opriți nodul.
@@ -145,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Un nod nou nu are nevoie de acești pași: pornește de la versiunea pe care o numește manifestul rețelei sale (v3.2.10 pe mainnet, v3.3.0 pe testnet); vedeți [Conectarea la Testnet](/getting-started/connecting-to-testnet) pentru state sync și peer-uri și [Rularea unui nod](/developer-guide/running-a-node#upgrades) pentru istoricul upgrade-urilor.
+Un nod nou nu are nevoie de acești pași: pornește de la versiunea pe care o numește manifestul rețelei sale (v3.3.0 pe ambele rețele); vedeți [Conectarea la Testnet](/getting-started/connecting-to-testnet) pentru state sync și peer-uri și [Rularea unui nod](/developer-guide/running-a-node#upgrades) pentru istoricul upgrade-urilor.
 
 ## Limite și erori
 

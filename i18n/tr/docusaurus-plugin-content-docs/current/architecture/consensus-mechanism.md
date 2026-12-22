@@ -11,7 +11,7 @@ sidebar_position: 1
 
 **Blok imzalama:** ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar; bu kuantum sonrası değildir. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren her doğrulayıcı imzası Ed25519'un yanında bir ML-DSA-65 imzası taşımalıdır.
 
-:::note Güncel durum (ana ağ 23 Ekim 2026'da v3.2.4 üzerinde kontrol edildi; ana ağ 9 Aralık 2026'dan beri v3.2.10, test ağı ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
+:::note Güncel durum (ana ağ 23 Ekim 2026'da v3.2.4 üzerinde kontrol edildi; ana ağ 22 Aralık 2026'dan beri v3.3.0, test ağı ise 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor)
 Bu sayfada açıklanan Üçlü Havuz CPoS mantığı — havuz sınıflandırması, havuz ağırlıklı öneren seçimi, ödül bağlanma eğrisi, aşamalı kesme ve QDRW sayımı — `x/qca` modülünde uygulanmıştır ve parametreleri zincir üzerindedir, ancak **henüz blok üretimine, ödüllere, kesmeye veya yönetişim sayımına bağlanmamıştır**. Bugün öneren rotasyonu standart hisse ağırlıklı doğrulayıcı rotasyonudur, kesme standart `x/slashing` parametrelerini izler (kesinti penceresi 10,000 blok, imzalanan oran %5'in altına düştüğünde hapis, %1 kesinti kesmesi ve %5 çift imza kesmesi, 10 dakikalık hapis) ve öneriler bağlanmış hisse üzerinden sayılır (yeter sayı %33.4, eşik %50, veto %33.4). Aşağıdaki tasarım, modülün nereye doğru ilerlediğini açıklar. Ana ağda v3.2.10'a kadar hiçbir sürüm bunu değiştirmemiştir ve test ağının staking, kesme ve yönetişim parametreleri ana ağınkilerle aynıdır (27 Ekim 2026'da kontrol edildi, daha kısa yönetişim oylama süreleri hariç); bugün uygulanan **kurallar** [Yürürlükteki doğrulayıcı kabul ve staking kuralları](#admission) bölümünde listelenmiştir.
 :::
 

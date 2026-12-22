@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain, `x/multilayer` modülü aracılığıyla **4 katmanlı hiyerarşik zincir mimarisi** uygular. Ana zincir, uzlaştırma ve güven kökü olarak hizmet ederken, alt katmanlar (yan zincirler, ödeme zincirleri ve rollup'lar) farklı performans ve güvenlik dengeleriyle özelleşmiş iş yüklerini ele alır.
 
 :::caution Erken aşama yeteneği
-Modül ana ağda (zincir sürümü 9 Aralık 2026'dan beri **v3.2.10**) ve test ağında (8 Aralık 2026'dan beri **v3.3.0**) dağıtılmıştır. **Ana ağda hiçbir katman ve hiçbir bağlantı (anchor) yoktur** (11 Aralık 2026'da kontrol edildi: `GET /qorechain/multilayer/v1/layers` orada boş bir liste döndürür). Test ağında katmanlar ve bağlantılar vardır; güncel liste için aynı rotayı sorgulayın. Aşağıdakilerin tamamı modülü inşa edildiği şekliyle anlatır; parametreler canlı değerlerdir. Ana ağda `MsgUpdateLayerStatus` mesajı şu anda devre kesici tarafından kapatılmıştır (bkz. [Zincir Parametreleri](/appendix/chain-parameters#circuit-breaker)); test ağında kapatılmamıştır.
+Modül ana ağda (zincir sürümü 9 Aralık 2026'dan itibaren v3.2.10'un ardından 22 Aralık 2026'dan beri **v3.3.0**) ve test ağında (8 Aralık 2026'dan beri **v3.3.0**) dağıtılmıştır. **Ana ağda hiçbir katman ve hiçbir bağlantı (anchor) yoktur** (11 Aralık 2026'da kontrol edildi: `GET /qorechain/multilayer/v1/layers` orada boş bir liste döndürür). Test ağında katmanlar ve bağlantılar vardır; güncel liste için aynı rotayı sorgulayın. Aşağıdakilerin tamamı modülü inşa edildiği şekliyle anlatır; parametreler canlı değerlerdir. Ana ağda `MsgUpdateLayerStatus` mesajı şu anda devre kesici tarafından kapatılmıştır (bkz. [Zincir Parametreleri](/appendix/chain-parameters#circuit-breaker)); test ağında kapatılmamıştır.
 :::
 
 ---

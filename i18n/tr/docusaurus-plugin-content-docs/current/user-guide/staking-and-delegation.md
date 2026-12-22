@@ -10,7 +10,7 @@ sidebar_position: 2
 Bu kılavuz, QOR token'larını doğrulayıcılara (validator) delege etme, doğrulayıcılar arasında yeniden delege etme (redelegate), stake'inizi çözme (unbond), ödülleri talep etme ve QoreChain'in stake tasarımının hangi bölümlerinin bugün canlı olduğunu anlama konularını kapsar.
 
 :::note
-Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM zincir kimliği **9800**) kullanır. Mainnet (**`qorechain-vladi`**, EVM zincir kimliği **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve **v3.2.10** sürümünü çalıştırır (9 Aralık 2026'da uygulandı; v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de ve v3.2.4, 23 Ekim'de); testnet 8 Aralık 2026'dan beri v3.3.0 çalıştırır, 24 Kasım'dan itibaren çalışan v3.2.10'un ve 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6). Mainnet üzerinde stake yaparken zincir kimliğini ve uç noktaları **Mainnet'e Bağlanma** sayfasından alarak değiştirin.
+Aşağıdaki komutlar **`qorechain-diana`** testnet'ini (EVM zincir kimliği **9800**) kullanır. Mainnet (**`qorechain-vladi`**, EVM zincir kimliği **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve **v3.3.0** sürümünü çalıştırır (22 Aralık 2026'da 4.881.500 yüksekliğinde uygulandı, öneri 22; v3.2.10, 9 Aralık'ta, v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de ve v3.2.4, 23 Ekim'de); testnet 8 Aralık 2026'dan beri v3.3.0 çalıştırır, 24 Kasım'dan itibaren çalışan v3.2.10'un ve 20 Kasım'dan itibaren çalışan v3.2.9'un ardından (12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6). Mainnet üzerinde stake yaparken zincir kimliğini ve uç noktaları **Mainnet'e Bağlanma** sayfasından alarak değiştirin.
 :::
 
 :::caution `tx pqc cosign` ile imzalayın
@@ -126,7 +126,7 @@ Stake ödülleri iki kaynaktan finanse edilir: protokolün sınırlandırılmı�
 ## Zamana kilitli stake (v3.2.4) {#time-locked-staking}
 
 :::note Bu ne zaman geçerli olur
-v3.2.4 sürümü, isteğe bağlı bir zamana kilitli stake modülü olan `x/stakingtier`'ı ekler. **`qorechain-diana` testnet'inde** 19 Ekim 2026'dan beri, **mainnet'te** ise 23 Ekim 2026'dan beri canlıdır (yönetişim önerisi 13 ile 3,742,566 yüksekliğinde uygulandı); mainnet 29 Ekim 2026'dan beri v3.2.5, 4 Kasım 2026'dan beri v3.2.6, 12 Kasım 2026'dan beri v3.2.7 ve 18 Kasım 2026'dan beri v3.2.8 çalıştırıyor ve bu sürümler aşağıda anlatılan undelegate denetimi ile v3.2.7'de eklenen APR rotaları dışında onu değiştirmeden bırakır. Mainnet 26 Kasım 2026'dan beri v3.2.9 ve 9 Aralık 2026'dan beri v3.2.10 çalıştırıyor. Kilitleme bir seçenek olarak sunulur ve olağan delegasyon kilitsiz kalır (bkz. [yukarıda](#lock-in-period)). Aşağıdaki mekanizma, 23 Ekim 2026'da canlı mainnet ve testnet parametrelerine karşı kontrol edilmiştir.
+v3.2.4 sürümü, isteğe bağlı bir zamana kilitli stake modülü olan `x/stakingtier`'ı ekler. **`qorechain-diana` testnet'inde** 19 Ekim 2026'dan beri, **mainnet'te** ise 23 Ekim 2026'dan beri canlıdır (yönetişim önerisi 13 ile 3,742,566 yüksekliğinde uygulandı); mainnet 29 Ekim 2026'dan beri v3.2.5, 4 Kasım 2026'dan beri v3.2.6, 12 Kasım 2026'dan beri v3.2.7 ve 18 Kasım 2026'dan beri v3.2.8 çalıştırıyor ve bu sürümler aşağıda anlatılan undelegate denetimi ile v3.2.7'de eklenen APR rotaları dışında onu değiştirmeden bırakır. Mainnet 26 Kasım 2026'dan itibaren v3.2.9'u, 9 Aralık 2026'dan itibaren v3.2.10'u çalıştırdı ve 22 Aralık 2026'dan beri v3.3.0 çalıştırıyor. Kilitleme bir seçenek olarak sunulur ve olağan delegasyon kilitsiz kalır (bkz. [yukarıda](#lock-in-period)). Aşağıdaki mekanizma, 23 Ekim 2026'da canlı mainnet ve testnet parametrelerine karşı kontrol edilmiştir.
 :::
 
 Bir delegatör, bir doğrulayıcıya yaptığı mevcut bir delegasyonun bir kısmını 3, 6 veya 12 aylık sabit bir vade için taahhüt edebilir. Vadeler ve tutarlar zincir parametreleridir; güncel olanları bu sayfadan değil `GET /qorechain/stakingtier/v1/params` adresinden okuyun.
@@ -158,7 +158,7 @@ Yukarıdaki zincir kimliği testnet'e aittir; mainnet'te `qorechain-vladi` kulla
 
 **Nerede çalışır, 27 Ekim 2026'da kontrol edildi (mainnet için v3.2.6 satırı sürüm notlarından ve 4 Kasım 2026 yükseltmesinden gelir; aşağıdaki parametreler mainnet'te 4 Kasım 2026'da yeniden okundu).** v3.2.6'dan önce mainnet, undelegate işlemini yalnızca işlem çalıştığında, staking mesaj geçidi aracılığıyla reddediyordu.
 
-| | Mainnet `qorechain-vladi` (şu an v3.2.10) | Testnet `qorechain-diana` (şu an v3.3.0) |
+| | Mainnet `qorechain-vladi` (şu an v3.3.0) | Testnet `qorechain-diana` (şu an v3.3.0) |
 |---|---|---|
 | Modül canlı | Evet, 3,742,566 yüksekliğinden beri | Evet, v3.2.4'ten beri (yükseklik 8,337,253) |
 | Açık kilitler (`/qorechain/stakingtier/v1/pool` altındaki `lock_count`, 11 Aralık 2026) | 26 | 24 |

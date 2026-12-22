@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Architektur-Überblick
 
-QoreChain ist ein modularer Blockchain-Node, der aus drei primären Prozessen besteht — dem Chain-Node, dem AI-Sidecar und dem Block-Indexer — abgesichert durch eine Postgres-Datenbank und überwacht mittels Prometheus und Grafana. Das Mainnet (`qorechain-vladi`, EVM-Chain-ID **9801**) wurde erstmals am 7. Juni 2026 gestartet (erster Block der aktuellen Chain am 29. Juni 2026) und läuft auf Release **v3.2.10** (angewendet bei Höhe 4.653.500 am 9. Dezember 2026), mit einem parallelen Testnet (`qorechain-diana`, EVM-Chain-ID **9800**, auf v3.3.0 seit dem 8. Dezember 2026). Die Chain basiert auf dem Cosmos SDK v0.53. Das folgende Diagramm zeigt den Aufbau der Komponenten auf hoher Ebene.
+QoreChain ist ein modularer Blockchain-Node, der aus drei primären Prozessen besteht — dem Chain-Node, dem AI-Sidecar und dem Block-Indexer — abgesichert durch eine Postgres-Datenbank und überwacht mittels Prometheus und Grafana. Das Mainnet (`qorechain-vladi`, EVM-Chain-ID **9801**) wurde erstmals am 7. Juni 2026 gestartet (erster Block der aktuellen Chain am 29. Juni 2026) und läuft seit dem 22. Dezember 2026 auf Release **v3.3.0** (angewendet bei Höhe 4.881.500 durch Governance-Vorschlag 22; v3.2.10 ab dem 9. Dezember bei Höhe 4.653.500, Vorschlag 21), mit einem parallelen Testnet (`qorechain-diana`, EVM-Chain-ID **9800**, auf v3.3.0 seit dem 8. Dezember 2026). Die Chain basiert auf dem Cosmos SDK v0.53. Das folgende Diagramm zeigt den Aufbau der Komponenten auf hoher Ebene.
 
 Der nachfolgende Transaktions-Lebenszyklus fasst zusammen, wie eine übermittelte Transaktion durch den Node läuft — von der AnteHandler-Decorator-Kette (Sicherheits- und Gebührenprüfungen) über die VM-Ausführung bis zur On-Chain-Abwicklung:
 

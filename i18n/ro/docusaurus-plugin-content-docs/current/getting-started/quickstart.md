@@ -76,7 +76,7 @@ Aceasta creează configurația implicită și directoarele de date sub `~/.qorec
 Nodul pornește cu setările implicite. Vezi [Conectarea la rețeaua de test](/getting-started/connecting-to-testnet) pentru alăturarea la rețeaua activă cu configurarea corectă a fișierului genesis și a partenerilor.
 
 :::note
-Exemplele de pe această pagină vizează rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) a fost lansată prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026), rulează versiunea v3.2.10 din 9 decembrie 2026 (testnet-ul rulează v3.3.0 din 8 decembrie 2026) și are propria pagină dedicată **Conectarea la rețeaua principală**.
+Exemplele de pe această pagină vizează rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) a fost lansată prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026), rulează versiunea v3.3.0 din 22 decembrie 2026 (testnet-ul rulează v3.3.0 din 8 decembrie 2026) și are propria pagină dedicată **Conectarea la rețeaua principală**.
 :::
 
 ---

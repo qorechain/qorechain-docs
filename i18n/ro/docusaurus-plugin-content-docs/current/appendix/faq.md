@@ -11,7 +11,7 @@ sidebar_position: 5
 
 ### Este mainnet-ul live?
 
-Da. Mainnet-ul QoreChain (lanțul `qorechain-vladi`, EVM chain ID 9801) este live (lansat public prima dată la 7 iunie 2026; lanțul a fost ulterior repornit, iar blocul 1 al lanțului actual este datat 29 iunie 2026). Rulează versiunea v3.2.10 (aplicată la înălțimea 4.653.500 pe 9 decembrie 2026 prin propunerea de guvernanță expedited 21; v3.2.9 fusese aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, prin propunerea 18). Testnet-ul, `qorechain-diana`, rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11.529.500; v3.2.10 din 24 noiembrie, la înălțimea 10.654.800). Vezi [Rețele](/appendix/networks) și [Conectarea la mainnet](/getting-started/connecting-to-mainnet).
+Da. Mainnet-ul QoreChain (lanțul `qorechain-vladi`, EVM chain ID 9801) este live (lansat public prima dată la 7 iunie 2026; lanțul a fost ulterior repornit, iar blocul 1 al lanțului actual este datat 29 iunie 2026). Rulează versiunea v3.3.0 (aplicată la înălțimea 4.881.500 pe 22 decembrie 2026 prin propunerea de guvernanță 22; v3.2.10 fusese aplicată la înălțimea 4.653.500 pe 9 decembrie 2026 prin propunerea de guvernanță expedited 21; v3.2.9 fusese aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, prin propunerea 18). Testnet-ul, `qorechain-diana`, rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11.529.500; v3.2.10 din 24 noiembrie, la înălțimea 10.654.800). Vezi [Rețele](/appendix/networks) și [Conectarea la mainnet](/getting-started/connecting-to-mainnet).
 
 ### Care sunt chain ID-urile și EVM chain ID-urile?
 

@@ -11,7 +11,7 @@ Questions générales sur QoreChain, répondues à partir de la documentation. C
 
 ### Le mainnet est-il en ligne ?
 
-Oui. Le mainnet de QoreChain (chaîne `qorechain-vladi`, EVM chain ID 9801) est en ligne (premier lancement public le 7 juin 2026 ; la chaîne a ensuite été redémarrée et le bloc 1 de la chaîne actuelle est daté du 29 juin 2026). Il exécute la version v3.2.10 (appliquée à la hauteur 4 653 500 le 9 décembre 2026 par la proposition de gouvernance accélérée 21 ; la v3.2.9 avait été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18). Le testnet, `qorechain-diana`, exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11 529 500 ; la v3.2.10 à partir du 24 novembre à la hauteur 10 654 800). Voir [Réseaux](/appendix/networks) et [Se connecter au mainnet](/getting-started/connecting-to-mainnet).
+Oui. Le mainnet de QoreChain (chaîne `qorechain-vladi`, EVM chain ID 9801) est en ligne (premier lancement public le 7 juin 2026 ; la chaîne a ensuite été redémarrée et le bloc 1 de la chaîne actuelle est daté du 29 juin 2026). Il exécute la version v3.3.0 (appliquée à la hauteur 4 881 500 le 22 décembre 2026 par la proposition de gouvernance 22 ; la v3.2.10 avait été appliquée à la hauteur 4 653 500 le 9 décembre 2026 par la proposition de gouvernance accélérée 21 ; la v3.2.9 avait été appliquée à la hauteur 4 420 000 le 26 novembre 2026 par la proposition 18). Le testnet, `qorechain-diana`, exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11 529 500 ; la v3.2.10 à partir du 24 novembre à la hauteur 10 654 800). Voir [Réseaux](/appendix/networks) et [Se connecter au mainnet](/getting-started/connecting-to-mainnet).
 
 ### Quels sont les chain IDs et les EVM chain IDs ?
 

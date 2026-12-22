@@ -11,7 +11,7 @@ QoreChain üç sanal makine çalıştırır: EVM, QoreChain Native (CosmWasm ça
 
 ## Kim neyi çağırabilir {#who-can-call-what}
 
-**Ana ağ `qorechain-vladi` (sürüm v3.2.10):** hiçbir VM'ler arası çağrı yapılamaz. `MsgCrossVMCall` devre kesici tarafından kapatılmıştır, CrossVM köprüsü precompile'ı etkin değildir, köprü izin listesi boştur ve SVM şeridi kapalıdır (11 Aralık 2026'da kontrol edildi).
+**Ana ağ `qorechain-vladi` (sürüm v3.3.0):** hiçbir VM'ler arası çağrı yapılamaz. Çağrı yolları v3.3.0'a yerleşiktir ve ana ağda yönetişim aracılığıyla adım adım açılır; henüz hiçbiri açık değildir. `MsgCrossVMCall` devre kesici tarafından kapatılmıştır, CrossVM köprüsü precompile'ı etkin değildir, köprü izin listesi boştur ve SVM şeridi kapalıdır (ilk olarak 11 Aralık 2026'da v3.2.10 üzerinde kontrol edildi; v3.3.0 22 Aralık 2026'da uygulandıktan sonra da hâlâ kapalı).
 
 **Test ağı `qorechain-diana` (sürüm v3.3.0, 8 Aralık 2026'dan beri):** v3.3.0'ın eklediği yönler işaretlenmiştir. Bunlar 11 Aralık 2026'da sürüm kurallarından ve canlı özellik anahtarlarından okundu; bu sayfa için bu yönler üzerinden hiçbir işlem gönderilmedi.
 
@@ -52,7 +52,7 @@ Aşağıdaki uç noktalar varsayılan olarak yerel bir düğüme yöneliktir. An
 Senkron yol, `0x0000000000000000000000000000000000000901` adresinde bir EVM **önderlenmiş işlevi** kullanır. Solidity sözleşmelerinin QoreChain Native sözleşmelerini çağırmasına ve aynı işlem içinde bir yanıt almasına olanak tanımak üzere tasarlanmıştır.
 
 :::warning Ana ağda etkin değil; test ağında izin listesiyle etkin
-CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde ise `active_static_precompiles` listesinde yer alır. Ön derleme bir `STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazından düşer ve bir EVM revert işlemi karşı tarafı da geri alsın diye bunu journal'a kaydeder, yalnızca izin listesindeki hedeflere ulaşır ve cross-VM circuit breaker kuralına uyar. Yalnızca bir yönetişim teklifinin onu etkin listeye eklediği yerde çalışır; bu da yalnızca testnet için geçerlidir. v3.2.10 çalıştıran mainnet'te ön derleme ve cross-VM çağrıları kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü yapıdır; testnet'te izin listesi sınırları içinde çağrılabilir (sonraki bölüm). Bkz. [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+CrossVM bridge ön derlemesi `qorechain-vladi` üzerinde **etkin değildir**: orada `0x…0901` adresine yapılan bir çağrı başarılı olur ve boş veri döndürür. `qorechain-diana` üzerinde ise `active_static_precompiles` listesinde yer alır. Ön derleme bir `STATICCALL` çağrısını reddeder, iç içe çağrısını çağıran çerçevenin gazından düşer ve bir EVM revert işlemi karşı tarafı da geri alsın diye bunu journal'a kaydeder, yalnızca izin listesindeki hedeflere ulaşır ve cross-VM circuit breaker kuralına uyar. Yalnızca bir yönetişim teklifinin onu etkin listeye eklediği yerde çalışır; bu da yalnızca testnet için geçerlidir. v3.3.0 çalıştıran mainnet'te ön derleme ve cross-VM çağrıları, yönetişim onları açana kadar kapalı kalır. Aşağıdaki örnek, düğümün çözdüğü yapıdır; testnet'te izin listesi sınırları içinde çağrılabilir (sonraki bölüm). Bkz. [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Solidity Örneği

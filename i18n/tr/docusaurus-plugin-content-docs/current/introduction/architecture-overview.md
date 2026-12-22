@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Mimari Genel Bakış
 
-QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. İlk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu 29 Haziran 2026) ana ağ (`qorechain-vladi`, EVM chain ID **9801**) **v3.2.10** sürümünü çalıştırır (4,653,500 yüksekliğinde, 9 Aralık 2026'da uygulandı); paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 8 Aralık 2026'dan beri v3.3.0 üzerinde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
+QoreChain; üç ana süreçten — zincir düğümü, AI sidecar ve blok dizinleyici (indexer) — oluşan, bir Postgres veritabanıyla desteklenen ve Prometheus ile Grafana aracılığıyla izlenen modüler bir blok zinciri düğümüdür. İlk olarak 7 Haziran 2026'da başlatılan (mevcut zincirin ilk bloğu 29 Haziran 2026) ana ağ (`qorechain-vladi`, EVM chain ID **9801**) **v3.3.0** sürümünü 22 Aralık 2026'dan beri çalıştırır (4,881,500 yüksekliğinde, yönetişim önerisi 22 ile uygulandı; v3.2.10, 9 Aralık'tan itibaren 4,653,500 yüksekliğinde, öneri 21); paralel bir test ağı (`qorechain-diana`, EVM chain ID **9800**, 8 Aralık 2026'dan beri v3.3.0 üzerinde) da çalışmaktadır. Zincir, Cosmos SDK v0.53 üzerine kuruludur. Aşağıdaki şema, üst düzey bileşen yerleşimini göstermektedir.
 
 Aşağıdaki işlem yaşam döngüsü, gönderilen bir işlemin düğüm boyunca nasıl aktığını özetler — AnteHandler dekoratör zincirinden (güvenlik ve ücret kontrolleri) VM yürütmesine ve zincir üzerinde nihai uzlaşıya kadar:
 

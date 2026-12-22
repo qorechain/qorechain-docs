@@ -11,9 +11,9 @@ The **QoreChain Light Node** is a small client that follows a QoreChain network 
 
 Running and syncing a node needs no licence. Taking part in the reward share is a separate step: it needs a `lightnode_operator` licence, stake delegated to bonded validators, and an on-chain registration (see [How to access](#how-to-access)).
 
-The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.2.10` since 9 December 2026 and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0, and was not re-checked on later releases or on mainnet). Treat the two numbers as unrelated.
+The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.3.0` since 22 December 2026, `v3.2.10` before that from 9 December, and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0, and was not re-checked on later releases or on mainnet). Treat the two numbers as unrelated.
 
-:::note v3.3.0 (mainnet upgrade at block 4,881,500)
+:::note v3.3.0 (mainnet upgrade applied at block 4,881,500)
 The v3.3.0 upgrade needs **no action from light node operators**: keep the node running. During the switch the network makes no blocks for a short while, and the chain counts the heartbeat deadline in blocks, so that pause does not count against your uptime or rewards. Every light node release from 3.1.8 keeps working on v3.3.0. The testnet has run v3.3.0 since 8 December 2026. Details: [what changes at the upgrade](#v330-upgrade), the new [14-day uptime rule](/light-node/rewards-and-monitoring#uptime-14-days), and the [next release](#next-release).
 :::
 
@@ -100,7 +100,7 @@ The chain RPC for `onboard` is `https://rpc.qore.host` (mainnet) or `https://rpc
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Chain | `qorechain-vladi` (chain `v3.2.10`) | `qorechain-diana` (chain `v3.3.0`) |
+| Chain | `qorechain-vladi` (chain `v3.3.0`) | `qorechain-diana` (chain `v3.3.0`) |
 | RPC for the node | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST for queries | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Light node release | 3.1.14 | 3.1.14 |
@@ -124,7 +124,7 @@ You can also check a licence directly: `GET /qorechain/license/v1/check/<address
 ### Status of the reward program {#reward-program-status}
 
 :::note Registration is open
-Registration is open on mainnet (`qorechain-vladi`, chain v3.2.10) and on testnet (`qorechain-diana`, chain v3.3.0). On 4 November 2026 seven `lightnode_operator` licences had been granted on mainnet, one light node was registered on mainnet and two on the testnet (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` and `2`). On 11 December 2026 four light nodes were registered on each network. Reward accounting has been live on both networks since the v3.2.0 upgrade. Uptime is counted **from the block your node is registered**, so running a node beforehand does not earn credit. Since chain v3.2.4 the per-node bound also starts at the node's own registration: the first settlement after registering credits only what accrued since then.
+Registration is open on mainnet (`qorechain-vladi`, chain v3.3.0) and on testnet (`qorechain-diana`, chain v3.3.0). On 4 November 2026 seven `lightnode_operator` licences had been granted on mainnet, one light node was registered on mainnet and two on the testnet (`total_registered` in `GET /qorechain/lightnode/v1/stats`: `1` and `2`). On 11 December 2026 four light nodes were registered on each network. Reward accounting has been live on both networks since the v3.2.0 upgrade. Uptime is counted **from the block your node is registered**, so running a node beforehand does not earn credit. Since chain v3.2.4 the per-node bound also starts at the node's own registration: the first settlement after registering credits only what accrued since then.
 
 The release manifest (`https://download.qore.host/<net>/lightnode/latest.json`) carries the official signal in its `registration.open` field. For the live state query `GET /qorechain/license/v1/holders/lightnode_operator` and `GET /qorechain/lightnode/v1/stats` on `https://api.qore.host` (mainnet) or `https://api-testnet.qore.host` (testnet).
 :::

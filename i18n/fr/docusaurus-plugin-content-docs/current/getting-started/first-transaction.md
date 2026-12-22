@@ -10,7 +10,7 @@ sidebar_position: 5
 Ce guide explique comment envoyer des tokens QOR, interroger des transactions et interagir avec QoreChain via ses interfaces native, EVM et SVM.
 
 :::note
-Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) a été lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle le 29 juin 2026) et exécute la version v3.2.10 depuis le 9 décembre 2026 (le testnet exécute la v3.3.0 depuis le 8 décembre 2026). Remplacez le chain ID et les endpoints par ceux du mainnet indiqués sur la page **Connecting to Mainnet** lorsque vous transactez sur le mainnet.
+Les commandes ci-dessous utilisent le testnet **`qorechain-diana`** (chain ID EVM **9800**). Le mainnet (**`qorechain-vladi`**, chain ID EVM **9801**) a été lancé pour la première fois le 7 juin 2026 (premier bloc de la chaîne actuelle le 29 juin 2026) et exécute la version v3.3.0 depuis le 22 décembre 2026 (le testnet exécute la v3.3.0 depuis le 8 décembre 2026). Remplacez le chain ID et les endpoints par ceux du mainnet indiqués sur la page **Connecting to Mainnet** lorsque vous transactez sur le mainnet.
 :::
 
 ## Vérifier votre solde

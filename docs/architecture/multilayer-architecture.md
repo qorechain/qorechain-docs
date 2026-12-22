@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implements a **4-tier hierarchical chain architecture** through the `x/multilayer` module. The main chain serves as the settlement and trust root, while subsidiary layers (sidechains, paychains, and rollups) handle specialized workloads with different performance and security trade-offs.
 
 :::caution Early-stage capability
-The module is deployed on mainnet (chain version **v3.2.10** since 9 December 2026) and testnet (**v3.3.0** since 8 December 2026). **No layer and no anchor exists on mainnet** (checked 11 December 2026: `GET /qorechain/multilayer/v1/layers` returns an empty list there). The testnet has layers and anchors; query the same route for the current list. Everything below describes the module as built; the parameters are the live values. On mainnet the `MsgUpdateLayerStatus` message is currently switched off by the circuit breaker (see [Chain Parameters](/appendix/chain-parameters#circuit-breaker)); on the testnet it is not.
+The module is deployed on mainnet (chain version **v3.3.0** since 22 December 2026, after v3.2.10 from 9 December 2026) and testnet (**v3.3.0** since 8 December 2026). **No layer and no anchor exists on mainnet** (checked 11 December 2026: `GET /qorechain/multilayer/v1/layers` returns an empty list there). The testnet has layers and anchors; query the same route for the current list. Everything below describes the module as built; the parameters are the live values. On mainnet the `MsgUpdateLayerStatus` message is currently switched off by the circuit breaker (see [Chain Parameters](/appendix/chain-parameters#circuit-breaker)); on the testnet it is not.
 :::
 
 ---

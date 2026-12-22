@@ -21,7 +21,7 @@ Die folgenden Befehle verwenden `qorechaind`. Hängen Sie die üblichen Transakt
 :::
 
 :::caution Im Mainnet noch keine Pools vorhanden
-Das AMM-Modul ist im Mainnet und im Testnet live (das Mainnet auf v3.2.10 seit dem 9. Dezember 2026; das Testnet auf v3.3.0 seit dem 8. Dezember 2026). **Im Mainnet wurde noch kein Pool erstellt** (geprüft am 30. Oktober 2026 und erneut am 4. November 2026: `GET /qorechain/amm/v1/pools` liefert dort eine leere Liste). Am 11. Dezember 2026 hatte das Mainnet immer noch keinen. Das Testnet hat Pools, darunter Pools gegen die Fest-Testtoken (nur Testnet, ohne Wert); die aktuelle Liste fragen Sie mit `GET /qorechain/amm/v1/pools` ab. Die Denoms in den folgenden Beispielen (`uusdc`, `uusdt`) sind illustrativ: Solche Assets existieren heute auf den Netzwerken nicht. Solange kein Pool existiert, schlägt jeder Swap- oder Add-Liquidity-Befehl mit einem Pool-nicht-gefunden-Fehler fehl.
+Das AMM-Modul ist im Mainnet und im Testnet live (das Mainnet auf v3.3.0 seit dem 22. Dezember 2026; das Testnet auf v3.3.0 seit dem 8. Dezember 2026). **Im Mainnet wurde noch kein Pool erstellt** (geprüft am 30. Oktober 2026 und erneut am 4. November 2026: `GET /qorechain/amm/v1/pools` liefert dort eine leere Liste). Am 11. Dezember 2026 hatte das Mainnet immer noch keinen. Das Testnet hat Pools, darunter Pools gegen die Fest-Testtoken (nur Testnet, ohne Wert); die aktuelle Liste fragen Sie mit `GET /qorechain/amm/v1/pools` ab. Die Denoms in den folgenden Beispielen (`uusdc`, `uusdt`) sind illustrativ: Solche Assets existieren heute auf den Netzwerken nicht. Solange kein Pool existiert, schlägt jeder Swap- oder Add-Liquidity-Befehl mit einem Pool-nicht-gefunden-Fehler fehl.
 :::
 
 ## Modulparameter {#parameters}

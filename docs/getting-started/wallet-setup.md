@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChain supports multiple wallet types across its native, EVM, and SVM execution environments. Choose the wallet that matches your use case.
 
 :::note
-The values below cover both the **`qorechain-vladi`** mainnet (EVM chain ID **9801**, first launched 7 June 2026; first block of the current chain 29 June 2026; release v3.2.10 since 9 December 2026) and the **`qorechain-diana`** testnet (EVM chain ID **9800**, release v3.3.0 since 8 December 2026). Public endpoints for both networks are listed in [Networks](/appendix/networks#public-endpoints).
+The values below cover both the **`qorechain-vladi`** mainnet (EVM chain ID **9801**, first launched 7 June 2026; first block of the current chain 29 June 2026; release v3.3.0 since 22 December 2026) and the **`qorechain-diana`** testnet (EVM chain ID **9800**, release v3.3.0 since 8 December 2026). Public endpoints for both networks are listed in [Networks](/appendix/networks#public-endpoints).
 :::
 
 ## QoreX (recommended) {#qorex}

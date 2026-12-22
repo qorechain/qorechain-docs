@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Este mainnet-ul activ?
 
 Da. Mainnet-ul este **activ** (chain id `qorechain-vladi`, lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026)
-și rulează versiunea de chain v3.2.10 (aplicată la înălțimea 4.653.500 pe 9 decembrie 2026, propunerea de guvernanță 21; v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, propunerea 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026 și v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11.529.500, propunerea accelerată 73 a testnet-ului; v3.2.10 din 24 noiembrie la înălțimea 10.654.800, v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie și v3.2.9 din 20 noiembrie). Presetul de testnet
+și rulează versiunea de chain v3.3.0 (aplicată la înălțimea 4.881.500 pe 22 decembrie 2026, propunerea de guvernanță 22; v3.2.10 a fost aplicată la înălțimea 4.653.500 pe 9 decembrie 2026, propunerea 21; v3.2.9 a fost aplicată la înălțimea 4.420.000 pe 26 noiembrie 2026, propunerea 18; v3.2.8 a fost aplicată la înălțimea 4.273.000 pe 18 noiembrie 2026, propunerea 17; v3.2.7 a fost aplicată la înălțimea 4.164.600 pe 12 noiembrie 2026, propunerea 16; v3.2.6 a fost aplicată la înălțimea 4.020.000 pe 4 noiembrie 2026, propunerea 15; v3.2.5 a fost aplicată la înălțimea 3.906.833 pe 29 octombrie 2026 și v3.2.4 la înălțimea 3.742.566 pe 23 octombrie 2026); testnet-ul rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11.529.500, propunerea accelerată 73 a testnet-ului; v3.2.10 din 24 noiembrie la înălțimea 10.654.800, v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie și v3.2.9 din 20 noiembrie). Presetul de testnet
 (`qorechain-diana`) rămâne de asemenea disponibil. Începând cu SDK 0.12.0, ambele preseturi folosesc implicit
 endpoint-urile publice; selectați rețeaua cu
 `createClient({ network: "mainnet" })` și suprascrieți `endpoints` doar pentru
@@ -157,8 +157,8 @@ vechi sunt respinse on-chain, pe fiecare cale (inclusiv eth-native).
 ## Cu ce versiuni de chain funcționează SDK-ul?
 
 SDK **0.12.0** este versiunea de client pentru chain **v3.2.5** (mainnet din 29 octombrie
-2026, la înălțimea 3.906.833; testnet din 26 octombrie). Mainnet-ul rulează v3.2.10
-(din 9 decembrie; v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie), iar testnet-ul v3.3.0 (din 8 decembrie; v3.2.10 din 24 noiembrie, v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie); formatul de semnare nu s-a
+2026, la înălțimea 3.906.833; testnet din 26 octombrie). Mainnet-ul rulează v3.3.0
+(din 22 decembrie; v3.2.10 din 9 decembrie, v3.2.9 din 26 noiembrie, v3.2.8 din 18 noiembrie), iar testnet-ul v3.3.0 (din 8 decembrie; v3.2.10 din 24 noiembrie, v3.2.9 din 20 noiembrie, v3.2.8 din 12 noiembrie, v3.2.7 din 6 noiembrie, v3.2.6 din 27 octombrie); formatul de semnare nu s-a
 schimbat până la v3.2.7, iar 0.12.0 nu a fost reverificat față de v3.2.8 (0.14.0 este clientul pentru v3.2.8). 0.12.0 nu are constructori pentru adăugirile v3.2.7 (înregistrarea multisig PQC, modul de semnare textual, APR, identitatea clusterului și mesajele de cheie de verificare), care sunt pe mainnet din 12 noiembrie 2026, iar calea sa de semnare nu a fost reverificată față de v3.2.7; folosiți CLI-ul pentru ele. Adaugă regula exactă de gaz pentru
 tranzacțiile hibride, constructorii și citirea registrului de chei ML-KEM, citirile
 de cont abstract și constructorii verificați pentru parametrii de guvernanță (vedeți
@@ -174,8 +174,8 @@ sign-bytes hibride, înregistrarea, trimiterile hibride și fereastra EVM funcț
 neschimbat; înregistrarea sa nu poartă o dovadă de posesie, așa că de la v3.3.0 ambele rețele refuză o primă înregistrare făcută cu el), dar nu are niciunul dintre acei constructori: folosiți CLI-ul pentru ei
 (vedeți
 [Versiuni anterioare lui 0.9.0](/sdk/install#before-090)). Formatul de semnare nu s-a schimbat
-în v3.2.4, v3.2.5 sau v3.2.6. Mainnet-ul rulează v3.2.10, iar testnet-ul v3.3.0 (testnet-ul a aplicat v3.2.5 pe 26 octombrie 2026,
-v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie și v3.3.0 pe 8 decembrie; mainnet-ul a aplicat v3.2.5 pe 29 octombrie, v3.2.6 pe 4 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.8 pe 18 noiembrie, v3.2.9 pe 26 noiembrie și v3.2.10 pe 9 decembrie). SDK 0.10.0 și 0.9.0 au continuat să funcționeze prin upgrade-urile până la v3.2.8, dar nu au constructori pentru
+în v3.2.4, v3.2.5 sau v3.2.6. Ambele rețele rulează v3.3.0 (testnet-ul a aplicat v3.2.5 pe 26 octombrie 2026,
+v3.2.6 pe 27 octombrie, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie și v3.3.0 pe 8 decembrie; mainnet-ul a aplicat v3.2.5 pe 29 octombrie, v3.2.6 pe 4 noiembrie, v3.2.7 pe 12 noiembrie, v3.2.8 pe 18 noiembrie, v3.2.9 pe 26 noiembrie, v3.2.10 pe 9 decembrie și v3.3.0 pe 22 decembrie). SDK 0.10.0 și 0.9.0 au continuat să funcționeze prin upgrade-urile până la v3.2.8, dar nu au constructori pentru
 adăugirile v3.2.5 (registrul de chei ML-KEM, regula exactă de gaz); cu acele versiuni folosiți CLI-ul sau actualizați la versiunea curentă. 0.12.0 a fost construit și verificat împotriva v3.2.5.
 
 ## Înregistrarea cheii mele PQC a fost refuzată, dar taxa a fost luată

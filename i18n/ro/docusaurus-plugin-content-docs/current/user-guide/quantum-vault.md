@@ -11,7 +11,7 @@ Quantum Vault este un seif pentru active pe QoreChain. Contul tău este deja pro
 :::note Unde este activ
 **Testnet (`qorechain-diana`): activ acum.** Propunerea de guvernanță 75 a trecut la 11 decembrie 2026, iar crearea de vault-uri este deschisă. La 20 decembrie 2026, ora 22:34 UTC, `GET /qorechain/qvault/v1/params` pe API-ul public al testnet-ului a returnat `creation_enabled: true`.
 
-**Mainnet (`qorechain-vladi`): inclus în v3.3.0, se deschide pe mainnet pas cu pas prin guvernanță.** Crearea de vault-uri este închisă pe mainnet la upgrade și se deschide doar după un vot de guvernanță separat. La 20 decembrie 2026, ora 22:34 UTC, înainte de upgrade, aceeași rută pe API-ul mainnet a răspuns `501 Not Implemented`, deoarece modulul nu este încă în versiunea care rulează. După upgrade, citește `creation_enabled` pe ruta de parametri pentru a vedea starea curentă.
+**Mainnet (`qorechain-vladi`): inclus în v3.3.0, se deschide pe mainnet pas cu pas prin guvernanță.** Crearea de vault-uri este închisă pe mainnet la upgrade și se deschide doar după un vot de guvernanță separat. La 20 decembrie 2026, ora 22:34 UTC, înainte de upgrade, aceeași rută pe API-ul mainnet a răspuns `501 Not Implemented`, deoarece modulul nu era încă în versiunea care rula. Mainnet-ul rulează v3.3.0 din 22 decembrie 2026 (înălțimea 4,881,500, propunerea de guvernanță 22), iar crearea de vault-uri este închisă acolo (`creation_enabled` este `false`, citit la 22 decembrie 2026). Citește `creation_enabled` pe ruta de parametri pentru a vedea starea curentă.
 :::
 
 ---

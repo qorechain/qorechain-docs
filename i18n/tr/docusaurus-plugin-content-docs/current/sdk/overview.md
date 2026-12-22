@@ -30,7 +30,7 @@ Hesaplar, bakiyeler ve token'lar çalışma ortamları arasında paylaşılır v
 zincir, zincirler arası birlikte çalışabilirlik için IBC modülünü içerir
 (mainnet üzerinde açık bir IBC kanalı yoktur; testnet'te test zincirlerine giden on açık `transfer` kanalı vardır, 11 Aralık 2026'da kontrol edildi).
 
-:::note Canlı ağlarda bugün çalışanlar (mainnet v3.2.10, testnet v3.3.0 çalıştırır)
+:::note Canlı ağlarda bugün çalışanlar (mainnet ve testnet ikisi de v3.3.0 çalıştırır)
 **Çalışır:** her şeritte okumalar, hibrit imzalı Native işlemler, birleşik
 hesaplar, bir [yetkilendirme penceresi](/sdk/guides/evm#evm-window) içindeki EVM
 işlemleri ve SVM okumaları.
@@ -52,7 +52,7 @@ yineler.
 Yayımlanan SDK (0.15.0; Go ve Java 0.15.1), her iki ağın doğruladığı biçimde imzalar
 (v2 hibrit sign-bytes, zincir durumundan çözümlenir); imzalama biçimi, adresler,
 ondalık basamaklar, memo'lar ve ücretler v3.2.3, v3.2.4, v3.2.5 veya v3.2.6'da değişmedi (mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı,
-yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı, yükseklik 4.420.000, yönetişim önerisi 18, ve 9 Aralık 2026'dan beri v3.2.10 çalıştırır, yükseklik 4.653.500, yönetişim önerisi 21; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da uyguladı ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 11.529.500, hızlandırılmış testnet önerisi 73; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
+yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı, yükseklik 4.420.000, yönetişim önerisi 18, 9 Aralık 2026'dan itibaren v3.2.10 çalıştırdı, yükseklik 4.653.500, yönetişim önerisi 21, ve 22 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 4.881.500, yönetişim önerisi 22; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da uyguladı ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 11.529.500, hızlandırılmış testnet önerisi 73; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
 kuantum sonrası kuralların istemci tarafını (anahtar kaydında sahiplik
 kanıtı, kapsamlı EVM pencereleri, EIP-7702 onay mesajları) ve v3.2.4'ün istemci tarafını (staking
 katmanları, authenticator nonce'u, protokol özelliği anahtarları) ve v3.2.5'in (hibrit işlemler için kesin gas,

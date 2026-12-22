@@ -12,7 +12,7 @@ sidebar_position: 11
 Bu sayfa bir geliştiriciyi boş bir makineden test ağında dağıtılmış ve çağrılmış bir programa götürür: yeni olanlar, araçlar, anahtar kanıtını elle oluşturma, pencereyi açma ve kapatma, bir dağıtıcı anahtarı fonlama, `solana` veya `anchor` ile dağıtma, programı çağırma, sonucu okuma ve gerçek hata metinlerinin bir tablosu.
 
 :::note Yalnızca test ağı, 22 Kasım 2026'da kontrol edildi
-Buradaki her şey **`qorechain-diana`** test ağında çalışır. Test ağı v3.2.9'u 20 Kasım 2026'da aldı (yönetişim önerisi 39, yükseklik 10.424.000) ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır. Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** ana ağ 9 Aralık 2026'dan beri v3.2.10 çalıştırır, ancak SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
+Buradaki her şey **`qorechain-diana`** test ağında çalışır. Test ağı v3.2.9'u 20 Kasım 2026'da aldı (yönetişim önerisi 39, yükseklik 10.424.000) ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır. Solana uyumlu (SVM) şerit orada yönetişim önerisi 37'den beri açıktır. **Bunların hiçbiri ana ağda çalışmaz:** ana ağ 22 Aralık 2026'dan beri v3.3.0 çalıştırır, ancak SVM şeridi `qorechain-vladi` üzerinde kapalıdır, VM'ler arası çağrılar duraklatılmış kalır ve CosmWasm sözleşme yüklemesi yalnızca yönetişimle yapılır. Yalnızca test ağına karşı geliştirin. Test QOR'un değeri yoktur. Atılabilir anahtarlar kullanın.
 
 Bu sayfadaki okuma çağrıları, ücret teklifi, nonce rotası ve anahtar kanıtı örneği 22 Kasım 2026'da canlı test ağına karşı çalıştırıldı. Tam akış (pencere, fonlama, dağıtım, çağrı, yükseltme, kapatma) yayından önce, değiştirilmemiş `solana-cli` 4.0.2 ve `anchor-cli` 1.2.2 ile yerel bir test ağında çalıştırıldı. Kesin ayrım için bkz. [Neler kontrol edildi](#tested).
 :::
@@ -618,7 +618,7 @@ Test ağında 21 Aralık 2026'da ölçüldü (v3.3.0): bu şekilde aktarılan te
 
 ## Ana ağ {#mainnet}
 
-Ana ağ 9 Aralık 2026'dan beri v3.2.10 çalıştırır, ancak bunların hiçbiri orada kullanılamaz: SVM şeridi kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
+Ana ağ 22 Aralık 2026'dan beri v3.3.0 çalıştırır, ancak bunların hiçbiri orada kullanılamaz: SVM şeridi kapalıdır, herkese açık SVM uç noktaları salt okunurdur, VM'ler arası çağrılar duraklatılmış kalır ve sözleşme yüklemesi yalnızca yönetişimle yapılır. Ana ağa karşı pencere açmayın, dağıtım yapmayın veya Solana işlemleri göndermeyin; yalnızca test ağına göre plan yapın.
 
 ## Ayrıca bakın {#see-also}
 

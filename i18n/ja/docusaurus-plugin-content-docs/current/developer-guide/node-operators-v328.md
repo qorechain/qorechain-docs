@@ -8,7 +8,7 @@ sidebar_position: 11
 # ノード運用者向け: v3.2.8チェックリスト
 
 :::note ネットワークはより新しいリリースを実行しています
-メインネット`qorechain-vladi`は2026年12月9日から**v3.2.10**を実行し(高さ4,653,500、緊急ガバナンス提案21)、テストネット`qorechain-diana`は2026年12月8日から**v3.3.0**を実行しています(高さ11,529,500、緊急テストネット提案73)。今から参加するノードは、[マニフェスト](#manifest)が指定するリリース(メインネットは v3.2.10、テストネットは v3.3.0)をインストールします。このページの設定は v3.2.8 で導入されたものです。
+メインネット`qorechain-vladi`は2026年12月22日から**v3.3.0**を実行し(高さ4,881,500、ガバナンス提案22。v3.2.10は2026年12月9日から、高さ4,653,500、緊急ガバナンス提案21)、テストネット`qorechain-diana`は2026年12月8日から**v3.3.0**を実行しています(高さ11,529,500、緊急テストネット提案73)。今から参加するノードは、[マニフェスト](#manifest)が指定するリリース(両ネットワークで v3.3.0)をインストールします。このページの設定は v3.2.8 で導入されたものです。
 :::
 
 リリース**v3.2.8**は、テストネット`qorechain-diana`に2026年11月12日(高さ9,929,500)、メインネット`qorechain-vladi`に2026年11月18日(高さ4,273,000、ガバナンス提案17)に適用されました。メインネットは2026年11月12日(高さ4,164,600、ガバナンス提案16)からv3.2.7を実行していました。このページの内容はメインネットのノードにも適用されます。例は、特に記載がない限りテストネットのエンドポイントを使用します。
@@ -32,7 +32,7 @@ v3.2.8以降、リリースバンドルには`qorechaind`と`lib/`フォルダ�
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.3.0-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -116,22 +116,22 @@ SVMの送信ボタンを表示する前に`enabled`を読み取ってくださ�
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-2026年12月11日の読み取りでは、2つのマニフェストは次の内容を指定していました。
+2026年12月22日の読み取り(テストネットの値は2026年12月11日から変更なし)では、2つのマニフェストは次の内容を指定していました。
 
 | 項目 | テストネット(`/testnet/latest.json`) | メインネット(`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` | `3.3.0` | `3.2.10` |
-| `minCompatible` | `3.3.0` | `3.2.9` |
-| `upgradeHeight` | `11529500` | `4653500` |
-| バンドル | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
-| サイズ(バイト) | 109,289,458 | 111,889,348 |
-| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
+| `version` | `3.3.0` | `3.3.0` |
+| `minCompatible` | `3.3.0` | `3.2.10` |
+| `upgradeHeight` | `11529500` | `4881500` |
+| バンドル | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.3.0-linux-amd64.tar.gz` |
+| サイズ(バイト) | 109,289,458 | 109,615,585 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 
 正式な情報源はライブのマニフェストです。`binary.url`を信頼する前に`version`を`minCompatible`と照らし合わせ、同じファイル内の`sha256`でアーカイブを検証してください。
 
 ## 8. まだv3.2.7のノードをアップグレードする {#upgrade-from-v327}
 
-v3.2.8のアップグレード高さは両ネットワークですでに過ぎている(テストネットは9,929,500、メインネットは4,273,000)ため、まだv3.2.7のノードは、その高さで`UPGRADE "v3.2.8" NEEDED`と表示して停止します。状態は保持されます。マニフェストは現在より新しいリリースを指定しているため、ここまで遅れたノードには、v3.2.8の後にも越えるべきアップグレード高さがあります。テストネットは v3.2.9 が10,424,000、v3.2.10 が10,654,800、v3.3.0 が11,529,500、メインネットは v3.2.9 が4,420,000、v3.2.10 が4,653,500です([アップグレード](/developer-guide/running-a-node#upgrades)を参照)。v3.2.8の高さでの手順は次のとおりです。
+v3.2.8のアップグレード高さは両ネットワークですでに過ぎている(テストネットは9,929,500、メインネットは4,273,000)ため、まだv3.2.7のノードは、その高さで`UPGRADE "v3.2.8" NEEDED`と表示して停止します。状態は保持されます。マニフェストは現在より新しいリリースを指定しているため、ここまで遅れたノードには、v3.2.8の後にも越えるべきアップグレード高さがあります。テストネットは v3.2.9 が10,424,000、v3.2.10 が10,654,800、v3.3.0 が11,529,500、メインネットは v3.2.9 が4,420,000、v3.2.10 が4,653,500、v3.3.0 が4,881,500です([アップグレード](/developer-guide/running-a-node#upgrades)を参照)。v3.2.8の高さでの手順は次のとおりです。
 
 1. v3.2.8のアーカイブを入手し、SHA-256を検証します(メインネットのバンドルは`qorechaind-v3.2.8-b3-linux-amd64.tar.gz`、107,091,599バイト、SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`でした)。
 2. ノードを停止します。
@@ -145,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-新しいノードにはこれらの手順は必要ありません。そのネットワークのマニフェストが指定するリリース(メインネットは v3.2.10、テストネットは v3.3.0)から開始します。ステートシンクとピアについては[テストネットへの接続](/getting-started/connecting-to-testnet)を、アップグレードの履歴については[ノードの運用](/developer-guide/running-a-node#upgrades)を参照してください。
+新しいノードにはこれらの手順は必要ありません。そのネットワークのマニフェストが指定するリリース(両ネットワークで v3.3.0)から開始します。ステートシンクとピアについては[テストネットへの接続](/getting-started/connecting-to-testnet)を、アップグレードの履歴については[ノードの運用](/developer-guide/running-a-node#upgrades)を参照してください。
 
 ## 制限とエラー
 

@@ -76,7 +76,7 @@ Bu, `~/.qorechaind/` altında varsayılan yapılandırma ve veri dizinlerini olu
 Düğüm varsayılan ayarlarla başlar. Uygun genesis ve eş yapılandırmasıyla canlı ağa katılmak için [Test Ağına Bağlanma](/getting-started/connecting-to-testnet) bölümüne bakın.
 
 :::note
-Bu sayfadaki örnekler **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) hedefler. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve 9 Aralık 2026'dan beri v3.2.10 sürümünü çalıştırır (test ağı 8 Aralık 2026'dan beri v3.3.0 çalıştırmaktadır); kendine ait özel bir **Ana Ağa Bağlanma** sayfasına sahiptir.
+Bu sayfadaki örnekler **`qorechain-diana`** test ağını (EVM zincir kimliği **9800**) hedefler. Ana ağ (**`qorechain-vladi`**, EVM zincir kimliği **9801**) ilk olarak 7 Haziran 2026'da başlatıldı (mevcut zincirin ilk bloğu 29 Haziran 2026) ve 22 Aralık 2026'dan beri v3.3.0 sürümünü çalıştırır (test ağı 8 Aralık 2026'dan beri v3.3.0 çalıştırmaktadır); kendine ait özel bir **Ana Ağa Bağlanma** sayfasına sahiptir.
 :::
 
 ---

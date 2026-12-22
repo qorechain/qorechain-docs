@@ -12,7 +12,7 @@ Lane-ul SVM este partea QoreChain compatibilă cu Solana: implementezi programe 
 Această pagină explică cum citești starea lane-ului, cum funcționează programele, conturile și chiria, cum înregistrează un portofel SVM o cheie post-cuantică, ce înseamnă limitele de custodie și care exemple pot rula astăzi.
 
 :::note Mai întâi testnet-ul, iar lane-ul este deschis acolo din propunerea 37
-v3.2.8 a ajuns pe testnet-ul **`qorechain-diana`** la 12 noiembrie 2026 și pe mainnet-ul **`qorechain-vladi`** la 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000). Astăzi testnet-ul rulează v3.3.0, iar mainnet-ul v3.2.10. **Lane-ul este oprit pe mainnet** (`GET /qorechain/svm/v1/params` de acolo arăta `enabled` `false`, verificat la 29 noiembrie 2026). Upgrade-ul a închis lane-ul pe testnet (scrierile SVM au eșuat, `MsgRegisterSVMPQCKey` a fost refuzat). **Propunerea de guvernanță 37 a trecut și l-a deschis pe `qorechain-diana`**: a setat `enabled: true`, a păstrat ceilalți parametri așa cum erau și a ridicat pauza circuit breaker-ului pe `MsgExecuteProgram` și pe apelurile între VM-uri. La verificarea din 12 noiembrie 2026, după vot, `GET /qorechain/svm/v1/params` arăta `enabled: true`, iar lista circuit breaker-ului conținea doar `/cosmwasm.wasm.v1.MsgStoreCode`. Citește întotdeauna starea live mai întâi (secțiunea următoare) și nu o presupune.
+v3.2.8 a ajuns pe testnet-ul **`qorechain-diana`** la 12 noiembrie 2026 și pe mainnet-ul **`qorechain-vladi`** la 18 noiembrie 2026 (propunerea de guvernanță 17, înălțimea 4.273.000). Astăzi ambele rețele rulează v3.3.0 (testnet-ul din 8 decembrie 2026, mainnet-ul din 22 decembrie 2026). **Lane-ul este oprit pe mainnet** (`GET /qorechain/svm/v1/params` de acolo arăta `enabled` `false`, verificat la 29 noiembrie 2026). Upgrade-ul a închis lane-ul pe testnet (scrierile SVM au eșuat, `MsgRegisterSVMPQCKey` a fost refuzat). **Propunerea de guvernanță 37 a trecut și l-a deschis pe `qorechain-diana`**: a setat `enabled: true`, a păstrat ceilalți parametri așa cum erau și a ridicat pauza circuit breaker-ului pe `MsgExecuteProgram` și pe apelurile între VM-uri. La verificarea din 12 noiembrie 2026, după vot, `GET /qorechain/svm/v1/params` arăta `enabled: true`, iar lista circuit breaker-ului conținea doar `/cosmwasm.wasm.v1.MsgStoreCode`. Citește întotdeauna starea live mai întâi (secțiunea următoare) și nu o presupune.
 :::
 
 ## De ce contează {#why}
@@ -272,7 +272,7 @@ Nerulate (netestat încă pe rețeaua live): implementarea unui program, execuț
 
 ## Mainnet {#mainnet}
 
-Mainnet-ul rulează v3.2.10 (din 9 decembrie 2026) cu lane-ul SVM oprit, iar endpoint-ul său SVM public este doar pentru citire. Nu construi pe lane-ul de pe mainnet; planifică doar în funcție de testnet.
+Mainnet-ul rulează v3.3.0 (din 22 decembrie 2026) cu lane-ul SVM oprit, iar endpoint-ul său SVM public este doar pentru citire. Nu construi pe lane-ul de pe mainnet; planifică doar în funcție de testnet.
 
 ## Vezi și {#see-also}
 

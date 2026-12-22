@@ -8,7 +8,7 @@ sidebar_position: 11
 # 노드 운영자: v3.2.8 체크리스트
 
 :::note 네트워크는 더 새로운 릴리스를 실행합니다
-메인넷 `qorechain-vladi`는 2026년 12월 9일(높이 4,653,500, 긴급 거버넌스 제안 21)부터 **v3.2.10**을, 테스트넷 `qorechain-diana`는 2026년 12월 8일(높이 11,529,500, 긴급 테스트넷 제안 73)부터 **v3.3.0**을 실행합니다. 지금 합류하는 노드는 [매니페스트](#manifest)에 명시된 릴리스, 즉 메인넷에서는 v3.2.10, 테스트넷에서는 v3.3.0을 설치합니다. 이 페이지의 설정은 v3.2.8에서 도입되었습니다.
+메인넷 `qorechain-vladi`는 2026년 12월 22일(높이 4,881,500, 거버넌스 제안 22)부터 **v3.3.0**을(v3.2.10은 2026년 12월 9일부터, 높이 4,653,500, 긴급 거버넌스 제안 21), 테스트넷 `qorechain-diana`는 2026년 12월 8일(높이 11,529,500, 긴급 테스트넷 제안 73)부터 **v3.3.0**을 실행합니다. 지금 합류하는 노드는 [매니페스트](#manifest)에 명시된 릴리스, 즉 두 네트워크 모두 v3.3.0을 설치합니다. 이 페이지의 설정은 v3.2.8에서 도입되었습니다.
 :::
 
 릴리스 **v3.2.8**은 2026년 11월 12일(높이 9,929,500)에 테스트넷 `qorechain-diana`에, 2026년 11월 18일(높이 4,273,000, 거버넌스 제안 17)에 메인넷 `qorechain-vladi`에 적용되었습니다. 메인넷은 2026년 11월 12일(높이 4,164,600, 거버넌스 제안 16)부터 v3.2.7을 실행했습니다. 이 페이지의 모든 내용은 메인넷 노드에도 적용되며, 별도 표시가 없으면 예제는 테스트넷 엔드포인트를 사용합니다.
@@ -32,7 +32,7 @@ v3.2.8부터 릴리스 번들에는 `qorechaind`와 `lib/` 폴더가 들어 있�
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.3.0-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -116,22 +116,22 @@ SVM 전송 버튼을 보여 주기 전에 `enabled`를 읽으세요. [SVM 개발
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-2026년 12월 11일에 읽었을 때 두 매니페스트에는 다음 값이 명시되어 있었습니다.
+2026년 12월 22일에 읽었을 때(테스트넷 값은 2026년 12월 11일 이후 변동 없음) 두 매니페스트에는 다음 값이 명시되어 있었습니다.
 
 | 필드 | 테스트넷(`/testnet/latest.json`) | 메인넷(`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` | `3.3.0` | `3.2.10` |
-| `minCompatible` | `3.3.0` | `3.2.9` |
-| `upgradeHeight` | `11529500` | `4653500` |
-| 번들 | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
-| 크기(바이트) | 109,289,458 | 111,889,348 |
-| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
+| `version` | `3.3.0` | `3.3.0` |
+| `minCompatible` | `3.3.0` | `3.2.10` |
+| `upgradeHeight` | `11529500` | `4881500` |
+| 번들 | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.3.0-linux-amd64.tar.gz` |
+| 크기(바이트) | 109,289,458 | 109,615,585 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 
 실시간 매니페스트가 기준 정보입니다. `binary.url`을 신뢰하기 전에 `version`을 `minCompatible`과 대조하고, 같은 파일의 `sha256`으로 아카이브를 검증하세요.
 
 ## 8. 아직 v3.2.7인 노드 업그레이드 {#upgrade-from-v327}
 
-v3.2.8 업그레이드 높이는 두 네트워크 모두에서 지났으므로(테스트넷 9,929,500, 메인넷 4,273,000), 아직 v3.2.7인 노드는 해당 높이에서 `UPGRADE "v3.2.8" NEEDED`와 함께 정지합니다. 상태는 유지됩니다. 매니페스트는 이제 더 새로운 릴리스를 명시하므로, 이만큼 뒤처진 노드는 v3.2.8 이후에도 업그레이드 높이를 더 통과해야 합니다. 테스트넷은 v3.2.9가 10,424,000, v3.2.10이 10,654,800, v3.3.0이 11,529,500이고, 메인넷은 v3.2.9가 4,420,000, v3.2.10이 4,653,500입니다([업그레이드](/developer-guide/running-a-node#upgrades) 참조). v3.2.8 높이에서의 단계는 다음과 같습니다.
+v3.2.8 업그레이드 높이는 두 네트워크 모두에서 지났으므로(테스트넷 9,929,500, 메인넷 4,273,000), 아직 v3.2.7인 노드는 해당 높이에서 `UPGRADE "v3.2.8" NEEDED`와 함께 정지합니다. 상태는 유지됩니다. 매니페스트는 이제 더 새로운 릴리스를 명시하므로, 이만큼 뒤처진 노드는 v3.2.8 이후에도 업그레이드 높이를 더 통과해야 합니다. 테스트넷은 v3.2.9가 10,424,000, v3.2.10이 10,654,800, v3.3.0이 11,529,500이고, 메인넷은 v3.2.9가 4,420,000, v3.2.10이 4,653,500, v3.3.0이 4,881,500입니다([업그레이드](/developer-guide/running-a-node#upgrades) 참조). v3.2.8 높이에서의 단계는 다음과 같습니다.
 
 1. v3.2.8 아카이브를 받아 SHA-256을 검증합니다(메인넷 번들은 `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599바이트, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`였습니다).
 2. 노드를 중지합니다.
@@ -145,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-새 노드에는 이 단계가 필요하지 않습니다. 해당 네트워크의 매니페스트에 명시된 릴리스(메인넷은 v3.2.10, 테스트넷은 v3.3.0)로 바로 시작합니다. 스테이트 싱크와 피어는 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를, 업그레이드 이력은 [노드 실행](/developer-guide/running-a-node#upgrades)을 참고하세요.
+새 노드에는 이 단계가 필요하지 않습니다. 해당 네트워크의 매니페스트에 명시된 릴리스(두 네트워크 모두 v3.3.0)로 바로 시작합니다. 스테이트 싱크와 피어는 [테스트넷 연결하기](/getting-started/connecting-to-testnet)를, 업그레이드 이력은 [노드 실행](/developer-guide/running-a-node#upgrades)을 참고하세요.
 
 ## 제한과 오류
 

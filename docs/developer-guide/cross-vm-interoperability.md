@@ -11,7 +11,7 @@ QoreChain runs three virtual machines: EVM, QoreChain Native (the CosmWasm runti
 
 ## Who can call what {#who-can-call-what}
 
-**Mainnet `qorechain-vladi` (release v3.2.10):** no cross-VM call can be made. `MsgCrossVMCall` is switched off by the circuit breaker, the CrossVM bridge precompile is not active, the bridge allowlist is empty and the SVM lane is closed (checked 11 December 2026).
+**Mainnet `qorechain-vladi` (release v3.3.0):** no cross-VM call can be made. The call paths are built into v3.3.0 and open on mainnet step by step through governance; none is open yet. `MsgCrossVMCall` is switched off by the circuit breaker, the CrossVM bridge precompile is not active, the bridge allowlist is empty and the SVM lane is closed (first checked 11 December 2026 on v3.2.10, still closed after v3.3.0 was applied on 22 December 2026).
 
 **Testnet `qorechain-diana` (release v3.3.0, since 8 December 2026):** the directions added by v3.3.0 are marked. They were read from the release rules and the live feature switches on 11 December 2026, and no transaction was sent through them for this page.
 
@@ -52,7 +52,7 @@ The endpoints below default to a local node. On mainnet, use the **`qorechain-vl
 The synchronous path uses an EVM **precompile** at address `0x0000000000000000000000000000000000000901`. It is designed to let Solidity contracts call QoreChain Native contracts and receive a response within the same transaction.
 
 :::warning Not active on mainnet; active on the testnet with an allowlist
-The CrossVM bridge precompile is **not active** on `qorechain-vladi`: a call to `0x…0901` there succeeds and returns empty data. On `qorechain-diana` it is in the `active_static_precompiles` list. The precompile refuses a `STATICCALL`, meters its nested call against the calling frame's gas and journals it so an EVM revert also undoes the other side, reaches only allowlisted targets, and honours the cross-VM circuit breaker. It only runs where a governance proposal has added it to the active list, which is the case on the testnet only. On mainnet, which runs v3.2.10, the precompile and cross-VM calls stay off. The example below is the layout the node decodes; on the testnet it can be called within the allowlist (next section). See [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
+The CrossVM bridge precompile is **not active** on `qorechain-vladi`: a call to `0x…0901` there succeeds and returns empty data. On `qorechain-diana` it is in the `active_static_precompiles` list. The precompile refuses a `STATICCALL`, meters its nested call against the calling frame's gas and journals it so an EVM revert also undoes the other side, reaches only allowlisted targets, and honours the cross-VM circuit breaker. It only runs where a governance proposal has added it to the active list, which is the case on the testnet only. On mainnet, which runs v3.3.0, the precompile and cross-VM calls stay off until governance opens them. The example below is the layout the node decodes; on the testnet it can be called within the allowlist (next section). See [EVM Precompiles: Network status](/developer-guide/evm-precompiles#network-status).
 :::
 
 ### Solidity Example

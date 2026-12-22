@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Is mainnet live?
 
 Yes. Mainnet is **live** (chain id `qorechain-vladi`, first launched 7 June 2026; first block of the current chain 29 June 2026) and
-runs chain version v3.2.10 (applied at height 4,653,500 on 9 December 2026, governance proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet runs v3.3.0 since 8 December 2026 (height 11,529,500, expedited testnet proposal 73; v3.2.10 from 24 November at height 10,654,800, v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November and v3.2.9 from 20 November). The testnet preset
+runs chain version v3.3.0 (applied at height 4,881,500 on 22 December 2026, governance proposal 22; v3.2.10 was applied at height 4,653,500 on 9 December 2026, proposal 21; v3.2.9 was applied at height 4,420,000 on 26 November 2026, proposal 18; v3.2.8 was applied at height 4,273,000 on 18 November 2026, proposal 17; v3.2.7 was applied at height 4,164,600 on 12 November 2026, proposal 16; v3.2.6 was applied at height 4,020,000 on 4 November 2026, proposal 15; v3.2.5 was applied at height 3,906,833 on 29 October 2026 and v3.2.4 at height 3,742,566 on 23 October 2026); the testnet runs v3.3.0 since 8 December 2026 (height 11,529,500, expedited testnet proposal 73; v3.2.10 from 24 November at height 10,654,800, v3.2.6 from 27 October, v3.2.7 from 6 November, v3.2.8 from 12 November and v3.2.9 from 20 November). The testnet preset
 (`qorechain-diana`) also remains available. From SDK 0.12.0 both presets default to
 the public endpoints; select the network with `createClient({ network: "mainnet" })`
 and override `endpoints` only for your own node. See
@@ -150,8 +150,8 @@ eth-native).
 ## Which chain versions does the SDK work with?
 
 SDK **0.12.0** is the client release for chain **v3.2.5** (mainnet since 29 October
-2026 at height 3,906,833; the testnet since 26 October). Mainnet runs v3.2.10
-(since 9 December; v3.2.9 from 26 November, v3.2.8 from 18 November) and the testnet v3.3.0 (since 8 December; v3.2.10 from 24 November, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October); the signing format did not
+2026 at height 3,906,833; the testnet since 26 October). Mainnet runs v3.3.0
+(since 22 December; v3.2.10 from 9 December, v3.2.9 from 26 November, v3.2.8 from 18 November) and the testnet v3.3.0 (since 8 December; v3.2.10 from 24 November, v3.2.9 from 20 November, v3.2.8 from 12 November, v3.2.7 from 6 November, v3.2.6 from 27 October); the signing format did not
 change up to v3.2.7, and 0.12.0 was not re-checked against v3.2.8 (0.14.0 is the client for v3.2.8). 0.12.0 has no builders for the v3.2.7 additions (PQC multisig registration, the textual sign mode, the APR, cluster identity and verification key messages), which are on mainnet since 12 November 2026, and its signing path was not re-checked against v3.2.7; use the CLI for those. It adds the exact gas rule for hybrid transactions,
 the ML-KEM key registry builders and read, the abstract-account reads and the checked
 governance parameter builders (see [What 0.12.0 adds](/sdk/install#whats-new-0120)),
@@ -165,8 +165,8 @@ form, hybrid sends and the EVM window work unchanged; its registration carries n
 of possession, so from v3.3.0 both networks refuse a first registration from it), but it has none
 of those builders: use the CLI for them (see
 [Versions before 0.9.0](/sdk/install#before-090)). The signing format did not change
-in v3.2.4, v3.2.5 or v3.2.6. Mainnet runs v3.2.10 and the testnet v3.3.0 (the testnet applied v3.2.5 on 26 October 2026,
-v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November, v3.2.10 on 24 November and v3.3.0 on 8 December; mainnet applied v3.2.5 on 29 October, v3.2.6 on 4 November, v3.2.7 on 12 November, v3.2.8 on 18 November, v3.2.9 on 26 November and v3.2.10 on 9 December). SDK 0.10.0 and 0.9.0 kept working through the upgrades up to v3.2.8 but have no builders for the
+in v3.2.4, v3.2.5 or v3.2.6. Both networks run v3.3.0 (the testnet applied v3.2.5 on 26 October 2026,
+v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November, v3.2.10 on 24 November and v3.3.0 on 8 December; mainnet applied v3.2.5 on 29 October, v3.2.6 on 4 November, v3.2.7 on 12 November, v3.2.8 on 18 November, v3.2.9 on 26 November, v3.2.10 on 9 December and v3.3.0 on 22 December). SDK 0.10.0 and 0.9.0 kept working through the upgrades up to v3.2.8 but have no builders for the
 v3.2.5 additions (the ML-KEM key registry, the exact gas rule); with those releases use the CLI, or upgrade to the current release. 0.12.0 was built and checked against v3.2.5.
 
 ## My PQC key registration was refused but the fee was taken

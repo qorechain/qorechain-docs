@@ -272,12 +272,12 @@ Codespace ve kod üzerinden birlikte dallanın ve ham günlüğü saklayın.
 | REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | EVM JSON-RPC | `https://evm.qore.host` | `https://evm-testnet.qore.host` |
-| Düğüm sürümü | v3.2.10 (9 Aralık 2026'da uygulandı; v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.3.0 (8 Aralık 2026'da uygulandı; v3.2.10, 24 Kasım'da, v3.2.9, 20 Kasım'da, v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
+| Düğüm sürümü | v3.3.0 (22 Aralık 2026'da uygulandı; v3.2.10, 9 Aralık'ta, v3.2.9, 26 Kasım'da, v3.2.8, 18 Kasım'da, v3.2.7, 12 Kasım'da, v3.2.6, 4 Kasım'da, v3.2.5, 29 Ekim'de) | v3.3.0 (8 Aralık 2026'da uygulandı; v3.2.10, 24 Kasım'da, v3.2.9, 20 Kasım'da, v3.2.8, 12 Kasım'da, v3.2.7, 6 Kasım'da, v3.2.6, 27 Ekim'de, v3.2.5, 26 Ekim'de) |
 
 - Birim `uqor`'dur (1 QOR = 10^6 uqor; EVM rayında 1 uqor = 10^12 wei). Asgari gaz fiyatı 0,1 uqor, unbonding süresi 21 gün ve memo sınırı 256 karakterdir. Bu değerler 27 Ekim 2026'da her iki ağdan okundu (mainnet 4 Kasım 2026'da yeniden okundu: unbonding 1.814.400 saniye, asgari gaz fiyatı 0,1 uqor, memo sınırı 256 karakter) ve yönetişimle değişebilir; bu yüzden üretimde bunları zincirden okuyun.
 - Para yatırmalar anahtar veya kayıt gerektirmez. Göndermek, sıcak adres başına kayıtlı bir ML-DSA-87 anahtarı gerektirir.
 - Üretim için kendi tam düğümlerinizi çalıştırın. Genel uç noktalar hız sınırlıdır ve geliştirme içindir. Bir betik `403 Forbidden` alırsa açık bir `User-Agent` başlığı ayarlayın. Bkz. [düğüm çalıştırma](/developer-guide/running-a-node) ve [mainnet'e bağlanma](/getting-started/connecting-to-mainnet).
-- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.2.10'a kadar olanları uyguladı; testnet ayrıca v3.3.0'ı).
+- Testnet her düğüm sürümünü mainnet'ten önce alır. Gaz kurallarını tarihe göre değil, uygulanmış yükseltmeyi kontrol ederek değiştirin (her iki ağ da v3.2.5'ten v3.3.0'a kadar olanları uyguladı).
 - Testnet üzerindeki test token'ları (`erc20:0x...` biçimindeki bank denom'ları, bir IBC token'ı) mainnet'te yoktur. Her iki ağda da `uqor` kaydedin.
 - Testnet QOR'u QoreChain dashboard faucet'inden gelir ve değeri yoktur. Bkz. [testnet'e bağlanma](/getting-started/connecting-to-testnet).
 

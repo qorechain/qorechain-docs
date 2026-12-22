@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Prezentare generală a arhitecturii
 
-QoreChain este un nod blockchain modular compus din trei procese principale — nodul de chain, sidecar-ul AI și indexerul de blocuri — susținute de o bază de date Postgres și monitorizate prin Prometheus și Grafana. Mainnet-ul (`qorechain-vladi`, EVM chain ID **9801**) lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026, rulează versiunea **v3.2.10** (aplicată la înălțimea 4.653.500, pe 9 decembrie 2026), alături de un testnet paralel (`qorechain-diana`, EVM chain ID **9800**, pe v3.3.0 din 8 decembrie 2026). Chain-ul este construit pe Cosmos SDK v0.53. Diagrama de mai jos arată dispunerea componentelor la nivel înalt.
+QoreChain este un nod blockchain modular compus din trei procese principale — nodul de chain, sidecar-ul AI și indexerul de blocuri — susținute de o bază de date Postgres și monitorizate prin Prometheus și Grafana. Mainnet-ul (`qorechain-vladi`, EVM chain ID **9801**) lansat prima dată pe 7 iunie 2026; primul bloc al lanțului curent pe 29 iunie 2026, rulează versiunea **v3.3.0** din 22 decembrie 2026 (aplicată la înălțimea 4.881.500 prin propunerea de guvernanță 22; v3.2.10 din 9 decembrie la înălțimea 4.653.500, propunerea 21), alături de un testnet paralel (`qorechain-diana`, EVM chain ID **9800**, pe v3.3.0 din 8 decembrie 2026). Chain-ul este construit pe Cosmos SDK v0.53. Diagrama de mai jos arată dispunerea componentelor la nivel înalt.
 
 Ciclul de viață al tranzacției de mai jos rezumă modul în care o tranzacție trimisă traversează nodul — de la lanțul de decoratori AnteHandler (verificări de securitate și taxe) până la execuția în VM și decontarea on-chain:
 

@@ -203,7 +203,7 @@ el gas de CosmWasm se reajusta:
   puede fijar un límite de gas superior a 50,000,000 y se rechaza antes de
   cobrar su comisión. El SDK 0.14.0 rechaza ese límite antes de firmar (y una
   transacción EVM por encima del `tx_max_gas` de la red,
-  30,000,000 en la mainnet y 16,777,216 en la testnet), da a las transacciones de CosmWasm y
+  16,777,216 en ambas redes desde v3.3.0; la mainnet tenía 30,000,000 antes), da a las transacciones de CosmWasm y
   cross-VM al menos 1.3 veces el gas simulado y nunca recurre a un límite de gas
   fijo para ellas. También tiene ayudantes opcionales que leen el precio mínimo
   del gas de la red; el precio de gas por defecto no cambia.

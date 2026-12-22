@@ -10,7 +10,7 @@ sidebar_position: 2
 QoreChainは、ネイティブ、EVM、SVMの各実行環境にわたって複数のウォレットタイプをサポートしています。ご自身のユースケースに合ったウォレットを選択してください。
 
 :::note
-以下の値は、<strong>`qorechain-vladi`</strong>メインネット（EVMチェーンID **9801**、2026年6月7日に初回ローンチ。現行チェーンの最初のブロックは2026年6月29日。2026年12月9日からリリースv3.2.10）と<strong>`qorechain-diana`</strong>テストネット（EVMチェーンID **9800**、2026年12月8日からリリースv3.3.0）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
+以下の値は、<strong>`qorechain-vladi`</strong>メインネット（EVMチェーンID **9801**、2026年6月7日に初回ローンチ。現行チェーンの最初のブロックは2026年6月29日。2026年12月22日からリリースv3.3.0）と<strong>`qorechain-diana`</strong>テストネット（EVMチェーンID **9800**、2026年12月8日からリリースv3.3.0）の両方をカバーしています。両ネットワークの公開エンドポイントは[ネットワーク](/appendix/networks#public-endpoints)に記載されています。
 :::
 
 ## QoreX（推奨） {#qorex}

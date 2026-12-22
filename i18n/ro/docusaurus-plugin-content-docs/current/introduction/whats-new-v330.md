@@ -6,12 +6,12 @@ sidebar_label: Noutăți în v3.3.0
 
 # Noutăți în v3.3.0
 
-Versiunea v3.3.0 face ca protecția post-cuantică să acopere tot ce intră în rețea: conturi, blocuri, conexiuni între noduri, relay-uri IBC și depuneri prin bridge. Adaugă și Quantum Vault, lane-ul compatibil Solana, QoreChain Bridge și posibilitatea de a plăti gazul în USDT. Mainnet-ul `qorechain-vladi` trece de la v3.2.10 la v3.3.0 la înălțimea 4,881,500; testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026.
+Versiunea v3.3.0 face ca protecția post-cuantică să acopere tot ce intră în rețea: conturi, blocuri, conexiuni între noduri, relay-uri IBC și depuneri prin bridge. Adaugă și Quantum Vault, lane-ul compatibil Solana, QoreChain Bridge și posibilitatea de a plăti gazul în USDT. Mainnet-ul `qorechain-vladi` a trecut de la v3.2.10 la v3.3.0 la înălțimea 4,881,500, pe 22 decembrie 2026 (propunerea de guvernanță 22); testnet-ul `qorechain-diana` o rulează din 8 decembrie 2026.
 
 Nu se schimbă niciun sold, nicio adresă, nicio denominație (`uqor`, 6 zecimale) și niciun chain id, iar nimic nu este migrat.
 
 :::note Două grupuri de funcționalități
-**Active pe mainnet la upgrade:** elementele din [primul tabel](#live-on-mainnet). **Incluse în v3.3.0, deschise pe mainnet pas cu pas prin guvernanță:** elementele din [al doilea tabel](#governance-opens). Acestea sunt active acum pe testnet și rămân închise pe mainnet când upgrade-ul este aplicat. Fiecare pagină legată mai jos precizează pe ce rețea este activă o funcționalitate.
+**Active pe mainnet la upgrade:** elementele din [primul tabel](#live-on-mainnet). **Incluse în v3.3.0, deschise pe mainnet pas cu pas prin guvernanță:** elementele din [al doilea tabel](#governance-opens). Acestea sunt active pe testnet și sunt închise pe mainnet de la upgrade. Fiecare pagină legată mai jos precizează pe ce rețea este activă o funcționalitate.
 :::
 
 ## Active pe mainnet la upgrade {#live-on-mainnet}

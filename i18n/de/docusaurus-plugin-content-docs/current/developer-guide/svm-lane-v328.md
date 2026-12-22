@@ -12,7 +12,7 @@ Die SVM-Lane ist der Solana-kompatible Teil von QoreChain: Sie deployen kompilie
 Diese Seite erklärt, wie man den Zustand der Lane liest, wie Programme, Accounts und Rent funktionieren, wie ein SVM-Wallet einen Post-Quanten-Schlüssel registriert, was die Verwahrungslimits bedeuten und welche Beispiele heute laufen können.
 
 :::note Zuerst das Testnet, und die Lane ist dort seit Vorschlag 37 offen
-v3.2.8 erreichte das Testnet **`qorechain-diana`** am 12. November 2026 und das Mainnet **`qorechain-vladi`** am 18. November 2026 (Governance-Vorschlag 17, Höhe 4,273,000). Heute führt das Testnet v3.3.0 und das Mainnet v3.2.10 aus. **Die Lane ist im Mainnet aus** (`GET /qorechain/svm/v1/params` zeigte dort `enabled` `false`, geprüft am 29. November 2026). Das Upgrade hat die Lane im Testnet geschlossen (SVM-Schreibzugriffe schlugen fehl, `MsgRegisterSVMPQCKey` wurde abgelehnt). **Der Governance-Vorschlag 37 wurde angenommen und hat sie auf `qorechain-diana` geöffnet**: Er setzte `enabled: true`, ließ die übrigen Parameter unverändert und hob die Circuit-Breaker-Pause für `MsgExecuteProgram` und für Cross-VM-Aufrufe auf. Bei der Prüfung am 12. November 2026 nach der Abstimmung zeigte `GET /qorechain/svm/v1/params` `enabled: true`, und die Circuit-Breaker-Liste enthielt nur `/cosmwasm.wasm.v1.MsgStoreCode`. Lesen Sie immer zuerst den aktuellen Zustand (nächster Abschnitt) und nehmen Sie ihn nicht als gegeben an.
+v3.2.8 erreichte das Testnet **`qorechain-diana`** am 12. November 2026 und das Mainnet **`qorechain-vladi`** am 18. November 2026 (Governance-Vorschlag 17, Höhe 4,273,000). Heute führen beide Netzwerke v3.3.0 aus (das Testnet seit dem 8. Dezember 2026, das Mainnet seit dem 22. Dezember 2026). **Die Lane ist im Mainnet aus** (`GET /qorechain/svm/v1/params` zeigte dort `enabled` `false`, geprüft am 29. November 2026). Das Upgrade hat die Lane im Testnet geschlossen (SVM-Schreibzugriffe schlugen fehl, `MsgRegisterSVMPQCKey` wurde abgelehnt). **Der Governance-Vorschlag 37 wurde angenommen und hat sie auf `qorechain-diana` geöffnet**: Er setzte `enabled: true`, ließ die übrigen Parameter unverändert und hob die Circuit-Breaker-Pause für `MsgExecuteProgram` und für Cross-VM-Aufrufe auf. Bei der Prüfung am 12. November 2026 nach der Abstimmung zeigte `GET /qorechain/svm/v1/params` `enabled: true`, und die Circuit-Breaker-Liste enthielt nur `/cosmwasm.wasm.v1.MsgStoreCode`. Lesen Sie immer zuerst den aktuellen Zustand (nächster Abschnitt) und nehmen Sie ihn nicht als gegeben an.
 :::
 
 ## Warum das wichtig ist {#why}
@@ -272,7 +272,7 @@ Nicht ausgeführt (noch nicht gegen das Live-Netzwerk getestet): Programm-Deploy
 
 ## Mainnet {#mainnet}
 
-Das Mainnet führt v3.2.10 aus (seit dem 9. Dezember 2026), mit ausgeschalteter SVM-Lane, und sein öffentlicher SVM-Endpunkt ist schreibgeschützt. Bauen Sie im Mainnet nicht gegen die Lane; planen Sie nur gegen das Testnet.
+Das Mainnet führt v3.3.0 aus (seit dem 22. Dezember 2026), mit ausgeschalteter SVM-Lane, und sein öffentlicher SVM-Endpunkt ist schreibgeschützt. Bauen Sie im Mainnet nicht gegen die Lane; planen Sie nur gegen das Testnet.
 
 ## Siehe auch {#see-also}
 

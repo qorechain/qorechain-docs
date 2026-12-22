@@ -103,7 +103,7 @@ sidebar_position: 34
 - **포크.** 제네시스부터 London까지 적용되며, Shanghai, Cancun, Prague가 활성화되어 있고, Osaka는 활성화되어 있지 않습니다.
 - **PREVRANDAO(EIP-4399)는 상수**(`0xff...ff`)이며 헤더의 `mixHash`는 0입니다. 절대 난수로 사용하지 마세요.
 - **EIP-7702**는 QoreChain 규칙과 함께 허용됩니다: 위임이 효력을 가지게 되는 각 authority는 등록된 PQC 키와 `MsgAuthorizeEVMDelegation`으로 기록된 일회용 동의가 필요합니다(트랜잭션당 최대 8개 인가, authority 중복 불가). 스폰서의 윈도우는 authority의 동의로 간주되지 않습니다. `MsgClearEVMDelegation`은 위임을 제거합니다. [EIP-7702 동의](/sdk/guides/evm#evm-delegation-consent)를 참조하세요.
-- **트랜잭션당 가스 상한(2026년 12월 11일 확인).** 테스트넷은 16,777,216 가스, 메인넷은 30,000,000 가스입니다.
+- **트랜잭션당 가스 상한(2026년 12월 22일 확인).** 두 네트워크 모두 16,777,216 가스입니다(메인넷은 v3.3.0 이전까지 30,000,000 가스였습니다).
 - **파이널리티.** 블록은 커밋되면 최종 확정됩니다: `latest`, `safe`, `finalized`는 같은 블록을 반환하며, 리오그와 엉클 블록이 없습니다.
 - **수수료(두 네트워크, 2026년 10월 27일에 읽고 11월 4일에 다시 읽음).** `eth_gasPrice` 112.5 gwei; 베이스 수수료 100 gwei(가스당 0.1 uqor라는 체인 하한); `eth_maxPriorityFeePerGas` 12.5 gwei; 헤더 `gasLimit` 4,294,967,295. 수수료 상한을 베이스 수수료의 약 두 배로 설정하는 도구(Foundry가 그렇게 합니다)는 약 112.5 gwei를 지불하면서 윈도우에는 가스당 최대 약 200 gwei를 약정합니다.
 - **JSON-RPC 네임스페이스.** `eth`, `net`, `web3`, `txpool`. 모든 `debug_*`, `personal_*`, `admin_*`, `miner_*` 메서드는 사용할 수 없으며(`-32601`), `trace_*`, `eth_coinbase`, `eth_mining`, `eth_hashrate`, `eth_getWork`, `eth_submitWork`, `eth_blobBaseFee`, `eth_simulateV1`, `eth_callMany`, `eth_signTransaction`, `eth_pendingTransactions`, `eth_config`도 마찬가지입니다. 트레이스가 필요한 도구는 공개 엔드포인트에서 동작하지 않습니다.

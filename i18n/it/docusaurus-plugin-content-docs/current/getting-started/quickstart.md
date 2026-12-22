@@ -76,7 +76,7 @@ Questo crea le directory di configurazione e dati predefinite in `~/.qorechaind/
 Il nodo si avvia con le impostazioni predefinite. Vedi [Connessione alla testnet](/getting-started/connecting-to-testnet) per unirti alla rete attiva con una corretta configurazione di genesis e peer.
 
 :::note
-Gli esempi in questa pagina sono rivolti alla testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è stata lanciata per la prima volta il 7 giugno 2026 (primo blocco della chain attuale il 29 giugno 2026) ed esegue la release v3.2.10 dal 9 dicembre 2026 (la testnet esegue la v3.3.0 dall'8 dicembre 2026) e ha una propria pagina dedicata **Connessione alla mainnet**.
+Gli esempi in questa pagina sono rivolti alla testnet **`qorechain-diana`** (EVM chain ID **9800**). La mainnet (**`qorechain-vladi`**, EVM chain ID **9801**) è stata lanciata per la prima volta il 7 giugno 2026 (primo blocco della chain attuale il 29 giugno 2026) ed esegue la release v3.3.0 dal 22 dicembre 2026 (la testnet esegue la v3.3.0 dall'8 dicembre 2026) e ha una propria pagina dedicata **Connessione alla mainnet**.
 :::
 
 ---

@@ -9,13 +9,13 @@ sidebar_position: 10
 
 Versiunea **v3.3.0** schimbă ce face un operator de nod în cinci locuri: upgrade-ul în sine (un binar nou și un folder `lib/` nou), un al doilea fișier de chei de validator pentru consensul post-cuantic, un handshake p2p hibrid post-cuantic, o rădăcină de încredere post-cuantică pentru state sync și o limită pentru răspunsurile foarte mari la `tx_search` și `block_search`. Această pagină listează pașii în ordine și greșelile de evitat.
 
-**Unde rulează.** Testnet-ul `qorechain-diana` rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11,529,500). Pe mainnet `qorechain-vladi`, v3.3.0 se aplică la înălțimea **4,881,500** (aproximativ marți 22 decembrie 2026, 09:48 UTC, propunerea de guvernanță 22). Nu se schimbă niciun sold, nicio adresă, niciun denom (`uqor`, 6 zecimale) și niciun chain id, iar nimic nu este migrat. Pentru întreaga versiune vezi [Upgrade la v3.3.0](/developer-guide/upgrade-v330). Pentru lista de verificare anterioară a nodurilor vezi [Operatori de noduri v3.2.8](/developer-guide/node-operators-v328).
+**Unde rulează.** Testnet-ul `qorechain-diana` rulează v3.3.0 din 8 decembrie 2026 (înălțimea 11,529,500). Pe mainnet `qorechain-vladi`, v3.3.0 a fost aplicată la înălțimea **4,881,500** (marți 22 decembrie 2026, 09:50 UTC, propunerea de guvernanță 22; v3.2.10 a rulat acolo din 9 decembrie la înălțimea 4,653,500, propunerea 21). Nu se schimbă niciun sold, nicio adresă, niciun denom (`uqor`, 6 zecimale) și niciun chain id, iar nimic nu este migrat. Pentru întreaga versiune vezi [Upgrade la v3.3.0](/developer-guide/upgrade-v330). Pentru lista de verificare anterioară a nodurilor vezi [Operatori de noduri v3.2.8](/developer-guide/node-operators-v328).
 
 ## Pașii pe scurt {#steps}
 
 | Când | Cine | Pas |
 | --- | --- | --- |
-| Înainte de înălțime | fiecare nod | Rămâneți pe v3.2.10. Descărcați pachetul v3.3.0, verificați sha256, despachetați-l într-un folder de staging, rulați acolo `check-libs`. |
+| Înainte de înălțime | fiecare nod | Rămâneți pe versiunea anterioară (v3.2.10 pe mainnet). Descărcați pachetul v3.3.0, verificați sha256, despachetați-l într-un folder de staging, rulați acolo `check-libs`. |
 | Înainte de înălțime | validatori | Faceți o copie de rezervă a `config/priv_validator_key.json` și, după ce există, a `config/priv_validator_pq_key.json`. |
 | Înainte de înălțime | exchange-uri, Docker, noduri noi | Decideți setarea state sync (`trust_pq_hash` sau `allow_classical_only`), vezi [state sync](#state-sync). |
 | La înălțime | fiecare nod | Nodul se oprește cu `UPGRADE "v3.3.0" NEEDED`. Înlocuiți `qorechaind` și tot folderul `lib/`, reporniți. |
@@ -27,7 +27,7 @@ Versiunea **v3.3.0** schimbă ce face un operator de nod în cinci locuri: upgra
 
 ## 1. Actualizați binarul {#upgrade}
 
-**Rămâneți pe v3.2.10 până la oprire.** Versiunea este un upgrade coordonat prin guvernanță. Upgrade-ul este aplicat la înălțimea planului de binarul care rulează acolo, așa că păstrați v3.2.10 în funcțiune până atunci. La înălțimea 4,881,500 nodul v3.2.10 se oprește cu mesajul `UPGRADE "v3.3.0" NEEDED`. Acesta este comportamentul intenționat. În timpul trecerii există o scurtă pauză fără blocuri, iar endpoint-urile RPC, REST, EVM și SVM se blochează sau răspund cu erori. Serviciile care citesc de la nodul dumneavoastră trebuie să treacă peste.
+**Rămâneți pe versiunea anterioară până la oprire.** Versiunea este un upgrade coordonat prin guvernanță. Upgrade-ul este aplicat la înălțimea planului de binarul care rulează acolo, așa că un nod păstrează în funcțiune vechea versiune până atunci. Pe mainnet, la înălțimea 4,881,500, un nod rămas pe v3.2.10 s-a oprit cu mesajul `UPGRADE "v3.3.0" NEEDED`. Acesta este comportamentul intenționat. În timpul trecerii există o scurtă pauză fără blocuri, iar endpoint-urile RPC, REST, EVM și SVM se blochează sau răspund cu erori. Serviciile care citesc de la nodul dumneavoastră trebuie să treacă peste.
 
 ### Descărcați și verificați {#download}
 
@@ -36,7 +36,7 @@ Versiunea **v3.3.0** schimbă ce face un operator de nod în cinci locuri: upgra
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-Manifestul [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) numește pachetul amd64 și sha256 al lui (`binary.url`, `binary.sha256`), înălțimea upgrade-ului (`upgradeHeight`) și `minCompatible`. Verificat la 20 decembrie 2026: ambele pachete și manifestul au răspuns, iar `version` din manifest era `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 și `minCompatible` `3.2.10`. Manifestul listează doar pachetul amd64; sha256 arm64 de mai sus este cel publicat odată cu versiunea.
+Manifestul [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) numește pachetul amd64 și sha256 al lui (`binary.url`, `binary.sha256`), înălțimea upgrade-ului (`upgradeHeight`) și `minCompatible`. Citit la 22 decembrie 2026: `version` din manifest este `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 și `minCompatible` `3.2.10`, iar pachetul are 109,615,585 de octeți. Manifestul listează doar pachetul amd64; sha256 arm64 de mai sus este cel publicat odată cu versiunea.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ Exemplu real, testnet, citit la 20 decembrie 2026:
 - **Schimbarea unei chei:** un validator bonded își poate schimba cheia post-cuantică cel mult o dată la `key_change_min_blocks` (17,280 de blocuri, aproximativ o zi; guvernanța o poate reduce). **O cheie înlocuită nu mai poate fi niciodată înregistrată.** O rotație merge întotdeauna la o cheie nouă, iar o copie de rezervă mai veche a cheii înlocuite este inutilă după aceea. Creați următoarea cheie cu `gen-consensus-key --next` și înregistrați-o cu `register-consensus-key --next`; nodul trece singur la ea la două blocuri după înregistrare.
 - După activare, dovezile de atac asupra light client-ului sunt refuzate, deci un atac asupra light client-ului nu mai poate fi raportat on-chain. Semnarea dublă este pedepsită în continuare prin dovada de vot duplicat, cu ambele voturi verificate post-cuantic.
 
-Notă mainnet: consensul post-cuantic este activ pe mainnet la upgrade, dar lanțul continuă să semneze clasic până când fiecare validator s-a înregistrat. Notă testnet: este activ pe testnet (vezi starea de mai sus).
+Notă mainnet: consensul post-cuantic a ajuns pe mainnet odată cu upgrade-ul din 22 decembrie 2026, dar lanțul continuă să semneze clasic până când fiecare validator s-a înregistrat. Notă testnet: este activ pe testnet (vezi starea de mai sus).
 
 ## 4. P2P hibrid {#hybrid-p2p}
 

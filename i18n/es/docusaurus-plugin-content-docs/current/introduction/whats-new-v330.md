@@ -6,12 +6,12 @@ sidebar_label: Novedades de v3.3.0
 
 # Novedades de v3.3.0
 
-La versión v3.3.0 hace que la protección poscuántica cubra todo lo que entra en la red: cuentas, bloques, conexiones entre nodos, relés IBC y depósitos del puente. También añade el Quantum Vault, el carril compatible con Solana, el puente QoreChain Bridge y la posibilidad de pagar el gas en USDT. La mainnet `qorechain-vladi` pasa de v3.2.10 a v3.3.0 en la altura 4,881,500; la testnet `qorechain-diana` la ejecuta desde el 8 de diciembre de 2026.
+La versión v3.3.0 hace que la protección poscuántica cubra todo lo que entra en la red: cuentas, bloques, conexiones entre nodos, relés IBC y depósitos del puente. También añade el Quantum Vault, el carril compatible con Solana, el puente QoreChain Bridge y la posibilidad de pagar el gas en USDT. La mainnet `qorechain-vladi` pasó de v3.2.10 a v3.3.0 en la altura 4,881,500 el 22 de diciembre de 2026 (propuesta de gobernanza 22); la testnet `qorechain-diana` la ejecuta desde el 8 de diciembre de 2026.
 
 No cambia ningún saldo, dirección, denominación (`uqor`, 6 decimales) ni chain id, y no se migra nada.
 
 :::note Dos grupos de funciones
-**En vivo en la mainnet con la actualización:** los elementos de [la primera tabla](#live-on-mainnet). **Integradas en v3.3.0 y que se abren en la mainnet paso a paso mediante gobernanza:** los elementos de [la segunda tabla](#governance-opens). Están en vivo en la testnet ahora y permanecen cerradas en la mainnet cuando se aplica la actualización. Cada página enlazada abajo indica en qué red está en vivo una función.
+**En vivo en la mainnet con la actualización:** los elementos de [la primera tabla](#live-on-mainnet). **Integradas en v3.3.0 y que se abren en la mainnet paso a paso mediante gobernanza:** los elementos de [la segunda tabla](#governance-opens). Están en vivo en la testnet y permanecen cerradas en la mainnet desde la actualización. Cada página enlazada abajo indica en qué red está en vivo una función.
 :::
 
 ## En vivo en la mainnet con la actualización {#live-on-mainnet}

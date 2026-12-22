@@ -10,7 +10,7 @@ sidebar_position: 7
 An Ethereum transaction carries one secp256k1 signature and nothing else, so it cannot carry the post-quantum (ML-DSA-87) signature that QoreChain asks of every other transaction. The **EVM authorisation window** closes that gap. The account first opens a bounded window with a QoreChain Native message that **is** signed with its post-quantum key, and the EVM lane then admits the account's ordinary MetaMask, ethers.js, Hardhat or Foundry transactions only while the window covers them. This page is the complete reference for how a window behaves in release **v3.2.8**.
 
 :::note Where v3.2.8 runs
-The **`qorechain-vladi`** mainnet runs **v3.2.10** since 9 December 2026 (expedited governance proposal 21, height 4,653,500); the **`qorechain-diana`** testnet runs **v3.3.0** since 8 December 2026. The options and rules marked "v3.2.8" below apply on both, and so do the query lists marked "v3.2.9". A node below v3.2.8 refuses a window message that sets the new lists. The checks and test runs on this page were made on the testnet.
+The **`qorechain-vladi`** mainnet runs **v3.3.0** since 22 December 2026 (governance proposal 22, height 4,881,500; v3.2.10 from 9 December 2026, expedited governance proposal 21, height 4,653,500); the **`qorechain-diana`** testnet runs **v3.3.0** since 8 December 2026. The options and rules marked "v3.2.8" below apply on both, and so do the query lists marked "v3.2.9". A node below v3.2.8 refuses a window message that sets the new lists. The checks and test runs on this page were made on the testnet.
 :::
 
 ## Why it matters {#why}
@@ -317,11 +317,11 @@ Consent for a delegation is recorded with `qorechaind tx pqc authorize-evm-deleg
 curl -s https://api-testnet.qore.host/qorechain/pqc/v1/evm_limits
 ```
 
-Before v3.3.0, on 12 November 2026, the testnet answered with `tx_max_gas` **30000000** and `precompile_input_max_bytes` **16384**. Since v3.3.0 (8 December 2026) the testnet answers `tx_max_gas` **16777216**; mainnet stays at 30000000. The answer of 12 November:
+Before v3.3.0, on 12 November 2026, the testnet answered with `tx_max_gas` **30000000** and `precompile_input_max_bytes` **16384**. Since v3.3.0 (8 December 2026) the testnet answers `tx_max_gas` **16777216**; mainnet answered 30000000 until v3.3.0 was applied there on 22 December 2026 and answers 16777216 since. The answer of 12 November:
 
 | Limit | Value | Meaning |
 | ----- | ----- | ------- |
-| `tx_max_gas` | 30,000,000 on mainnet; 16,777,216 on the testnet from v3.3.0 | The most gas one EVM transaction may ask for; above it the transaction is refused before it runs. The EVM runs started by one Native message share the same budget |
+| `tx_max_gas` | 16,777,216 on both networks from v3.3.0 (mainnet had 30,000,000 before 22 December 2026) | The most gas one EVM transaction may ask for; above it the transaction is refused before it runs. The EVM runs started by one Native message share the same budget |
 | `precompile_input_max_bytes` | 16,384 | The largest input a guarded stateful precompile accepts |
 | Window `blocks` | 17,280 | Longest window |
 | Window `max_txs` | 1,000 | Most transactions in one window |

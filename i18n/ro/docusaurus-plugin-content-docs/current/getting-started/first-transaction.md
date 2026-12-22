@@ -10,7 +10,7 @@ sidebar_position: 5
 Acest ghid parcurge trimiterea de token-uri QOR, interogarea tranzacțiilor și interacțiunea cu QoreChain prin interfețele sale native, EVM și SVM.
 
 :::note
-Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) a fost lansată prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026) și rulează versiunea v3.2.10 din 9 decembrie 2026 (testnet-ul rulează v3.3.0 din 8 decembrie 2026). Înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
+Comenzile de mai jos folosesc rețeaua de test **`qorechain-diana`** (ID-ul EVM al chain-ului **9800**). Rețeaua principală (**`qorechain-vladi`**, ID-ul EVM al chain-ului **9801**) a fost lansată prima dată pe 7 iunie 2026 (primul bloc al lanțului curent pe 29 iunie 2026) și rulează versiunea v3.3.0 din 22 decembrie 2026 (testnet-ul rulează v3.3.0 din 8 decembrie 2026). Înlocuiți ID-ul chain-ului și punctele finale ale rețelei principale de pe pagina **Conectarea la rețeaua principală** atunci când efectuați tranzacții pe rețeaua principală.
 :::
 
 ## Verificarea soldului

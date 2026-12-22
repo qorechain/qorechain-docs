@@ -55,7 +55,7 @@ Desde v3.3.0 tu tiempo de actividad se cuenta sobre los **últimos 14 días** de
 
 - **Por debajo del 80% un nodo no gana nada** (`min_uptime_for_rewards` es `0.80`); en ese valor o por encima, un mayor tiempo de actividad es una parte mayor de las recompensas.
 - **Un corte se olvida 14 días después.** Un nodo que vuelve de un corte largo vuelve a ganar tras unos **11 días** de heartbeats regulares. Sube de forma gradual; no salta al tiempo de actividad completo.
-- **Tu registro en la actualización se conserva.** Los recuentos que tiene un nodo cuando se aplica v3.3.0 permanecen en su ventana hasta 14 días después de su siguiente heartbeat. No se restablece nada.
+- **Tu registro en la actualización se conserva.** Los recuentos que tiene un nodo cuando se aplicó v3.3.0 permanecen en su ventana hasta 14 días después de su siguiente heartbeat. No se restablece nada.
 - **Registrarse de nuevo no restablece el registro.** La ventana de 14 días se pausa mientras un nodo está dado de baja y continúa después. El intervalo del heartbeat sigue aplicándose, y el nodo no gana nada hasta que el nuevo registro haya enviado su primer heartbeat. Hasta entonces la cadena muestra su tiempo de actividad como `0`.
 - **Las recompensas ya ganadas** se pagan a la cuenta del operador cuando un nodo se da de baja.
 - **La pausa de la actualización no cuesta nada.** El plazo se cuenta en bloques, así que la breve pausa sin bloques durante el cambio no cuesta tiempo de actividad.

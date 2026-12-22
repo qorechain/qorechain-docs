@@ -12,7 +12,7 @@ La lane SVM est la partie de QoreChain compatible avec Solana : vous déployez d
 Cette page explique comment lire l'état de la lane, comment fonctionnent les programmes, les comptes et le loyer, comment un portefeuille SVM enregistre une clé post-quantique, ce que signifient les limites de garde, et quels exemples peuvent être exécutés aujourd'hui.
 
 :::note Testnet d'abord, et la lane y est ouverte depuis la proposition 37
-La v3.2.8 a atteint le testnet **`qorechain-diana`** le 12 novembre 2026 et le mainnet **`qorechain-vladi`** le 18 novembre 2026 (proposition de gouvernance 17, hauteur 4,273,000). Aujourd'hui, le testnet exécute la v3.3.0 et le mainnet la v3.2.10. **La lane est désactivée sur le mainnet** (`GET /qorechain/svm/v1/params` y indiquait `enabled` `false`, vérifié le 29 novembre 2026). La mise à niveau a fermé la lane sur le testnet (les écritures SVM échouaient, `MsgRegisterSVMPQCKey` était refusé). **La proposition de gouvernance 37 a été adoptée et l'a ouverte sur `qorechain-diana`** : elle a mis `enabled: true`, laissé les autres paramètres tels quels et levé la pause du coupe-circuit sur `MsgExecuteProgram` et sur les appels inter-VM. Lors de la vérification du 12 novembre 2026 après le vote, `GET /qorechain/svm/v1/params` montrait `enabled: true` et la liste du coupe-circuit ne contenait que `/cosmwasm.wasm.v1.MsgStoreCode`. Lisez toujours l'état en direct d'abord (section suivante) et ne le supposez pas.
+La v3.2.8 a atteint le testnet **`qorechain-diana`** le 12 novembre 2026 et le mainnet **`qorechain-vladi`** le 18 novembre 2026 (proposition de gouvernance 17, hauteur 4,273,000). Aujourd'hui, les deux réseaux exécutent la v3.3.0 (le testnet depuis le 8 décembre 2026, le mainnet depuis le 22 décembre 2026). **La lane est désactivée sur le mainnet** (`GET /qorechain/svm/v1/params` y indiquait `enabled` `false`, vérifié le 29 novembre 2026). La mise à niveau a fermé la lane sur le testnet (les écritures SVM échouaient, `MsgRegisterSVMPQCKey` était refusé). **La proposition de gouvernance 37 a été adoptée et l'a ouverte sur `qorechain-diana`** : elle a mis `enabled: true`, laissé les autres paramètres tels quels et levé la pause du coupe-circuit sur `MsgExecuteProgram` et sur les appels inter-VM. Lors de la vérification du 12 novembre 2026 après le vote, `GET /qorechain/svm/v1/params` montrait `enabled: true` et la liste du coupe-circuit ne contenait que `/cosmwasm.wasm.v1.MsgStoreCode`. Lisez toujours l'état en direct d'abord (section suivante) et ne le supposez pas.
 :::
 
 ## Pourquoi c'est important {#why}
@@ -272,7 +272,7 @@ Non exécutés (pas encore testé sur le réseau réel) : déploiement de progra
 
 ## Mainnet {#mainnet}
 
-Le mainnet exécute la v3.2.10 (depuis le 9 décembre 2026) avec la lane SVM désactivée, et son point de terminaison SVM public est en lecture seule. Ne construisez rien sur la lane pour le mainnet ; planifiez uniquement par rapport au testnet.
+Le mainnet exécute la v3.3.0 (depuis le 22 décembre 2026) avec la lane SVM désactivée, et son point de terminaison SVM public est en lecture seule. Ne construisez rien sur la lane pour le mainnet ; planifiez uniquement par rapport au testnet.
 
 ## Voir aussi {#see-also}
 

@@ -12,7 +12,7 @@ La release **v3.2.9** permette alla riga di comando standard di Solana di parlar
 Questa pagina accompagna uno sviluppatore da una macchina vuota a un programma distribuito e chiamato sulla testnet: cosa c'è di nuovo, gli strumenti, come costruire a mano la prova della chiave, come aprire e chiudere la finestra, come finanziare una chiave di deploy, come distribuire con `solana` o `anchor`, come chiamare il programma, come leggere il risultato, e una tabella dei testi di errore reali.
 
 :::note Solo testnet, verificato il 22 novembre 2026
-Tutto qui gira sulla testnet **`qorechain-diana`**. Ha ricevuto la v3.2.9 il 20 novembre 2026 (proposta di governance 39, altezza 10.424.000) ed esegue la v3.3.0 dall'8 dicembre 2026. La lane compatibile con Solana (SVM) è aperta lì dalla proposta di governance 37. **Niente di tutto questo funziona sulla mainnet:** la mainnet esegue la v3.2.10 dal 9 dicembre 2026, ma la lane SVM è spenta su `qorechain-vladi`, le chiamate cross-VM restano in pausa e il caricamento di contratti CosmWasm resta solo tramite governance. Sviluppa solo sulla testnet. I QOR di test non hanno valore. Usa chiavi usa e getta.
+Tutto qui gira sulla testnet **`qorechain-diana`**. Ha ricevuto la v3.2.9 il 20 novembre 2026 (proposta di governance 39, altezza 10.424.000) ed esegue la v3.3.0 dall'8 dicembre 2026. La lane compatibile con Solana (SVM) è aperta lì dalla proposta di governance 37. **Niente di tutto questo funziona sulla mainnet:** la mainnet esegue la v3.3.0 dal 22 dicembre 2026, ma la lane SVM è spenta su `qorechain-vladi`, le chiamate cross-VM restano in pausa e il caricamento di contratti CosmWasm resta solo tramite governance. Sviluppa solo sulla testnet. I QOR di test non hanno valore. Usa chiavi usa e getta.
 
 Le chiamate di lettura, il preventivo della commissione, la route del nonce e l'esempio della prova della chiave in questa pagina sono stati eseguiti sulla testnet live il 22 novembre 2026. Il flusso completo (finestra, finanziamento, deploy, chiamata, upgrade, chiusura) è stato eseguito prima della release su una rete di test locale con `solana-cli` 4.0.2 e `anchor-cli` 1.2.2 non modificati. Vedi [Cosa è stato verificato](#tested) per la suddivisione esatta.
 :::
@@ -618,7 +618,7 @@ I testi contrassegnati "live" sono stati visti sulla testnet live il 22 novembre
 
 ## Mainnet {#mainnet}
 
-La mainnet esegue la v3.2.10 dal 9 dicembre 2026, ma lì nulla di tutto questo è utilizzabile: la lane SVM è spenta, i suoi endpoint SVM pubblici sono in sola lettura, le chiamate cross-VM restano in pausa e il caricamento dei contratti resta solo tramite governance. Non aprire finestre, non distribuire e non inviare transazioni Solana sulla mainnet; pianifica solo sulla testnet.
+La mainnet esegue la v3.3.0 dal 22 dicembre 2026, ma lì nulla di tutto questo è utilizzabile: la lane SVM è spenta, i suoi endpoint SVM pubblici sono in sola lettura, le chiamate cross-VM restano in pausa e il caricamento dei contratti resta solo tramite governance. Non aprire finestre, non distribuire e non inviare transazioni Solana sulla mainnet; pianifica solo sulla testnet.
 
 ## Vedi anche {#see-also}
 

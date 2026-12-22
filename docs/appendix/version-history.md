@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Version History
 
-Public version history for QoreChain. Mainnet **`qorechain-vladi`** (EVM chain ID **9801**; first launched 7 June 2026; first block of the current chain 29 June 2026) runs **v3.2.10** (applied by expedited governance proposal 21 at height 4,653,500 on 9 December 2026; see [v3.2.10](#v3210)). The previous release, v3.2.9, was applied at height 4,420,000 on 26 November 2026 by proposal 18, v3.2.8 at height 4,273,000 on 18 November 2026 by proposal 17, v3.2.7 at height 4,164,600 on 12 November 2026 by proposal 16, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026. The testnet **`qorechain-diana`** (EVM chain ID **9800**) runs **v3.3.0** since 8 December 2026 (applied by expedited testnet governance proposal 73 at height 11,529,500; see [v3.3.0](#v330)). Before that the testnet ran v3.2.10 from 24 November 2026 (height 10,654,800), v3.2.9 from 20 November 2026 (height 10,424,000; see [v3.2.9](#v329)) and v3.2.8 from 12 November 2026 (height 9,929,500; see [v3.2.8](#v328)); v3.2.4 reached it at height 8,337,253 (19 October 2026), v3.2.5 at height 8,890,800 (26 October 2026), v3.2.6 at height 8,970,638 (27 October 2026) and v3.2.7 at height 9,594,600 (6 November 2026, see [v3.2.7](#v327)).
+Public version history for QoreChain. Mainnet **`qorechain-vladi`** (EVM chain ID **9801**; first launched 7 June 2026; first block of the current chain 29 June 2026) runs **v3.3.0** (applied by expedited governance proposal 22 at height 4,881,500 on 22 December 2026; see [v3.3.0](#v330)). The previous release, v3.2.10, was applied at height 4,653,500 on 9 December 2026 by proposal 21, v3.2.9 was applied at height 4,420,000 on 26 November 2026 by proposal 18, v3.2.8 at height 4,273,000 on 18 November 2026 by proposal 17, v3.2.7 at height 4,164,600 on 12 November 2026 by proposal 16, v3.2.6 at height 4,020,000 on 4 November 2026, v3.2.5 at height 3,906,833 on 29 October 2026, v3.2.4 at height 3,742,566 on 23 October 2026 and v3.2.3 at height 3,662,051 on 20 October 2026. The testnet **`qorechain-diana`** (EVM chain ID **9800**) runs **v3.3.0** since 8 December 2026 (applied by expedited testnet governance proposal 73 at height 11,529,500; see [v3.3.0](#v330)). Before that the testnet ran v3.2.10 from 24 November 2026 (height 10,654,800), v3.2.9 from 20 November 2026 (height 10,424,000; see [v3.2.9](#v329)) and v3.2.8 from 12 November 2026 (height 9,929,500; see [v3.2.8](#v328)); v3.2.4 reached it at height 8,337,253 (19 October 2026), v3.2.5 at height 8,890,800 (26 October 2026), v3.2.6 at height 8,970,638 (27 October 2026) and v3.2.7 at height 9,594,600 (6 November 2026, see [v3.2.7](#v327)).
 
 :::note
 Entries below are high-level capability summaries. Earlier `v1.x` entries are retained as historical record of the testnet release line that preceded mainnet. The release manifest ([Connecting to Mainnet](/getting-started/connecting-to-mainnet)) is promoted separately from tagging and can lag a tag by some time — check it directly for what a fresh install actually downloads.
@@ -15,7 +15,7 @@ Entries below are high-level capability summaries. Earlier `v1.x` entries are re
 
 ## Mainnet governance timeline {#governance-timeline}
 
-Mainnet governance proposals on the running chain since 14 October 2026. Proposals 7 to 14, 16, 17, 19 and 21 were expedited (one-day voting period); proposals 15, 18 and 20 used the normal two-day voting period. Fourteen passed with all voting bonded stake in favour; proposal 20 was rejected. The full list is at `GET /cosmos/gov/v1/proposals` on `https://api.qore.host`.
+Mainnet governance proposals on the running chain since 14 October 2026. Proposals 7 to 14, 16, 17, 19, 21 and 22 were expedited (one-day voting period); proposals 15, 18 and 20 used the normal two-day voting period. Fifteen passed with all voting bonded stake in favour; proposal 20 was rejected. The full list is at `GET /cosmos/gov/v1/proposals` on `https://api.qore.host`.
 
 | Proposal | What it does | Voting | Outcome |
 | --- | --- | --- | --- |
@@ -34,16 +34,15 @@ Mainnet governance proposals on the running chain since 14 October 2026. Proposa
 | 19 | Sets a block gas limit of 500,000,000 (before it the limit was unlimited) | 5 December 2026 21:53 UTC to 6 December 2026 21:53 UTC | Passed |
 | 20 | Coordinated upgrade to v3.2.10 at height 4,652,000 | 6 December 2026 01:20 UTC to 8 December 2026 01:20 UTC | Rejected (no votes were cast) |
 | 21 | Coordinated upgrade to v3.2.10 at height 4,653,500. The content is listed under [v3.2.10](#v3210) | 8 December 2026 09:45 UTC to 9 December 2026 09:45 UTC | Passed; applied 9 December 2026 at height 4,653,500 |
+| 22 | Coordinated upgrade to v3.3.0 at height 4,881,500. The content is listed under [v3.3.0](#v330) | 20 December 2026 21:47 UTC to 21 December 2026 21:47 UTC | Passed; applied 22 December 2026 at height 4,881,500 |
 
 See [Tokenomics](/architecture/tokenomics#stranded-and-reserve) for what the releases mean and [Governance](/user-guide/governance) for how to vote.
 
 ---
 
-## v3.3.0: Post-Quantum Validator Signatures (testnet only) {#v330}
+## v3.3.0: Post-Quantum Validator Signatures (mainnet and testnet) {#v330}
 
-:::note Testnet only
-v3.3.0 runs on the `qorechain-diana` testnet since 8 December 2026. Mainnet `qorechain-vladi` runs v3.2.10.
-:::
+v3.3.0 runs on the `qorechain-diana` testnet since 8 December 2026 and on mainnet `qorechain-vladi` since 22 December 2026.
 
 Testnet: applied by expedited testnet governance proposal 73 at height 11,529,500 on 8 December 2026 (block time about 22:33 UTC). The testnet manifest (`https://download.qore.host/testnet/latest.json`, read 11 December 2026) sets `version` and `minCompatible` to 3.3.0 and `upgradeHeight` to 11529500, with the bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 

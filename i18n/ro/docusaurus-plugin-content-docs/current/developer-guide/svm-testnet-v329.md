@@ -12,7 +12,7 @@ Versiunea **v3.2.9** permite liniei de comandă Solana standard să comunice cu 
 Această pagină duce un dezvoltator de la o mașină goală până la un program implementat și apelat pe testnet: ce este nou, uneltele, construirea manuală a dovezii cheii, deschiderea și închiderea ferestrei, alimentarea unei chei de implementare, implementarea cu `solana` sau `anchor`, apelarea programului, citirea rezultatului și un tabel cu textele reale ale erorilor.
 
 :::note Doar testnet, verificat la 22 noiembrie 2026
-Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**. Acesta a primit v3.2.9 la 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000) și rulează v3.3.0 din 8 decembrie 2026. Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** mainnet-ul rulează v3.2.10 din 9 decembrie 2026, dar lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
+Tot ce este aici rulează pe testnet-ul **`qorechain-diana`**. Acesta a primit v3.2.9 la 20 noiembrie 2026 (propunerea de guvernanță 39, înălțimea 10.424.000) și rulează v3.3.0 din 8 decembrie 2026. Lane-ul compatibil Solana (SVM) este deschis acolo din propunerea de guvernanță 37. **Nimic din toate acestea nu funcționează pe mainnet:** mainnet-ul rulează v3.3.0 din 22 decembrie 2026, dar lane-ul SVM este oprit pe `qorechain-vladi`, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor CosmWasm rămâne doar prin guvernanță. Construiește doar pe testnet. QOR de test nu are valoare. Folosește chei de unică folosință.
 
 Apelurile de citire, oferta de comision, ruta nonce-ului și exemplul de dovadă a cheii de pe această pagină au fost rulate pe testnet-ul live la 22 noiembrie 2026. Fluxul complet (fereastră, alimentare, implementare, apel, upgrade, închidere) a fost rulat înainte de lansare pe o rețea locală de test, cu `solana-cli` 4.0.2 și `anchor-cli` 1.2.2 nemodificate. Vezi [Ce a fost verificat](#tested) pentru împărțirea exactă.
 :::
@@ -618,7 +618,7 @@ Textele marcate „live” au fost văzute pe testnet-ul live la 22 noiembrie 20
 
 ## Mainnet {#mainnet}
 
-Mainnet-ul rulează v3.2.10 din 9 decembrie 2026, dar nimic din toate acestea nu poate fi folosit acolo: lane-ul SVM este oprit, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
+Mainnet-ul rulează v3.3.0 din 22 decembrie 2026, dar nimic din toate acestea nu poate fi folosit acolo: lane-ul SVM este oprit, endpoint-urile lui SVM publice sunt doar pentru citire, apelurile între VM-uri rămân în pauză, iar încărcarea contractelor rămâne doar prin guvernanță. Nu deschide ferestre, nu implementa și nu trimite tranzacții Solana pe mainnet; planifică doar pe testnet.
 
 ## Vezi și {#see-also}
 

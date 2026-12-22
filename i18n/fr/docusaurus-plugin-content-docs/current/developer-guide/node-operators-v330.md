@@ -9,13 +9,13 @@ sidebar_position: 10
 
 La version **v3.3.0** change ce que fait un opérateur de nœud à cinq endroits : la mise à niveau elle-même (un nouveau binaire et un nouveau dossier `lib/`), un second fichier de clé de validateur pour le consensus post-quantique, une poignée de main p2p post-quantique hybride, une racine de confiance post-quantique pour le state sync, et une limite sur les très grosses réponses de `tx_search` et `block_search`. Cette page liste les étapes dans l'ordre et les erreurs à éviter.
 
-**Où elle tourne.** Le testnet `qorechain-diana` exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11,529,500). Sur le mainnet `qorechain-vladi`, la v3.3.0 est appliquée à la hauteur **4,881,500** (environ le mardi 22 décembre 2026, 09:48 UTC, proposition de gouvernance 22). Aucun solde, aucune adresse, aucun denom (`uqor`, 6 décimales) ni aucun chain id ne change, et rien n'est migré. Pour toute la version, voir [Mise à niveau vers la v3.3.0](/developer-guide/upgrade-v330). Pour la liste de contrôle précédente des nœuds, voir [Opérateurs de nœuds v3.2.8](/developer-guide/node-operators-v328).
+**Où elle tourne.** Le testnet `qorechain-diana` exécute la v3.3.0 depuis le 8 décembre 2026 (hauteur 11,529,500). Sur le mainnet `qorechain-vladi`, la v3.3.0 a été appliquée à la hauteur **4,881,500** (le mardi 22 décembre 2026, 09:50 UTC, proposition de gouvernance 22 ; la v3.2.10 y tournait depuis le 9 décembre à la hauteur 4,653,500, proposition 21). Aucun solde, aucune adresse, aucun denom (`uqor`, 6 décimales) ni aucun chain id ne change, et rien n'est migré. Pour toute la version, voir [Mise à niveau vers la v3.3.0](/developer-guide/upgrade-v330). Pour la liste de contrôle précédente des nœuds, voir [Opérateurs de nœuds v3.2.8](/developer-guide/node-operators-v328).
 
 ## Les étapes en un coup d'œil {#steps}
 
 | Quand | Qui | Étape |
 | --- | --- | --- |
-| Avant la hauteur | chaque nœud | Rester en v3.2.10. Télécharger le paquet v3.3.0, vérifier son sha256, le décompresser dans un dossier temporaire, y lancer `check-libs`. |
+| Avant la hauteur | chaque nœud | Rester sur la version précédente (v3.2.10 sur le mainnet). Télécharger le paquet v3.3.0, vérifier son sha256, le décompresser dans un dossier temporaire, y lancer `check-libs`. |
 | Avant la hauteur | validateurs | Sauvegarder `config/priv_validator_key.json` et, une fois qu'il existe, `config/priv_validator_pq_key.json`. |
 | Avant la hauteur | plateformes d'échange, Docker, nouveaux nœuds | Décider du réglage du state sync (`trust_pq_hash` ou `allow_classical_only`), voir [state sync](#state-sync). |
 | À la hauteur | chaque nœud | Le nœud s'arrête avec `UPGRADE "v3.3.0" NEEDED`. Remplacer `qorechaind` et tout le dossier `lib/`, redémarrer. |
@@ -27,7 +27,7 @@ La version **v3.3.0** change ce que fait un opérateur de nœud à cinq endroits
 
 ## 1. Mettre à niveau le binaire {#upgrade}
 
-**Restez en v3.2.10 jusqu'à l'arrêt.** La version est une mise à niveau de gouvernance coordonnée. La mise à niveau est appliquée à la hauteur du plan par le binaire qui tourne à ce moment, gardez donc la v3.2.10 en marche jusque-là. À la hauteur 4,881,500, le nœud v3.2.10 s'arrête avec le message `UPGRADE "v3.3.0" NEEDED`. C'est le comportement voulu. Pendant le basculement, il y a une courte pause sans blocs, et les endpoints RPC, REST, EVM et SVM se figent ou répondent avec des erreurs. Les services qui lisent depuis votre nœud doivent tenir le coup.
+**Restez sur la version précédente jusqu'à l'arrêt.** La version est une mise à niveau de gouvernance coordonnée. La mise à niveau est appliquée à la hauteur du plan par le binaire qui tourne à ce moment ; un nœud garde donc son ancienne version en marche jusque-là. Sur le mainnet, à la hauteur 4,881,500, un nœud encore sur la v3.2.10 s'est arrêté avec le message `UPGRADE "v3.3.0" NEEDED`. C'est le comportement voulu. Pendant le basculement, il y a une courte pause sans blocs, et les endpoints RPC, REST, EVM et SVM se figent ou répondent avec des erreurs. Les services qui lisent depuis votre nœud doivent tenir le coup.
 
 ### Télécharger et vérifier {#download}
 
@@ -36,7 +36,7 @@ La version **v3.3.0** change ce que fait un opérateur de nœud à cinq endroits
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-Le manifeste [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nomme le paquet amd64 et son sha256 (`binary.url`, `binary.sha256`), la hauteur de mise à niveau (`upgradeHeight`) et `minCompatible`. Vérifié le 20 décembre 2026 : les deux paquets et le manifeste ont répondu, et dans le manifeste `version` valait `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 et `minCompatible` `3.2.10`. Le manifeste ne liste que le paquet amd64 ; le sha256 arm64 ci-dessus est celui publié avec la version.
+Le manifeste [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) nomme le paquet amd64 et son sha256 (`binary.url`, `binary.sha256`), la hauteur de mise à niveau (`upgradeHeight`) et `minCompatible`. Lu le 22 décembre 2026 : dans le manifeste, `version` est `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4,881,500 et `minCompatible` `3.2.10`, et le bundle fait 109,615,585 octets. Le manifeste ne liste que le paquet amd64 ; le sha256 arm64 ci-dessus est celui publié avec la version.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ Ce jour-là, le bloc du testnet à la hauteur 12,210,257 portait un `pq_last_com
 - **Changer une clé :** un validateur bonded peut changer sa clé post-quantique au plus une fois par `key_change_min_blocks` (17,280 blocs, environ un jour ; la gouvernance peut l'abaisser). **Une clé remplacée ne peut jamais être enregistrée de nouveau.** Une rotation va toujours vers une nouvelle clé, et une sauvegarde plus ancienne de la clé remplacée devient inutile. Créez la clé suivante avec `gen-consensus-key --next` et enregistrez-la avec `register-consensus-key --next` ; le nœud bascule de lui-même deux blocs après l'enregistrement.
 - Après l'activation, les preuves d'attaque sur client léger sont refusées, une attaque sur client léger ne peut donc plus être signalée on-chain. La double signature reste punie par les preuves de vote en double, les deux votes étant vérifiés de façon post-quantique.
 
-Note mainnet : le consensus post-quantique est actif sur le mainnet lors de la mise à niveau, mais la chaîne continue de signer de façon classique tant que tous les validateurs ne se sont pas enregistrés. Note testnet : il est actif sur le testnet (voir le statut ci-dessus).
+Note mainnet : le consensus post-quantique est arrivé sur le mainnet avec la mise à niveau du 22 décembre 2026, mais la chaîne continue de signer de façon classique tant que tous les validateurs ne se sont pas enregistrés. Note testnet : il est actif sur le testnet (voir le statut ci-dessus).
 
 ## 4. p2p hybride {#hybrid-p2p}
 

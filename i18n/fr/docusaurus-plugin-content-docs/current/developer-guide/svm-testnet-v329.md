@@ -12,7 +12,7 @@ La version **v3.2.9** permet à la ligne de commande Solana standard de dialogue
 Cette page conduit un développeur d'une machine vide jusqu'à un programme déployé et appelé sur le testnet : les nouveautés, les outils, la construction à la main de la preuve de clé, l'ouverture et la fermeture de la fenêtre, le financement d'une clé de déploiement, le déploiement avec `solana` ou `anchor`, l'appel du programme, la lecture du résultat, et un tableau des textes d'erreur réels.
 
 :::note Testnet uniquement, vérifié le 22 novembre 2026
-Tout ce qui suit s'exécute sur le testnet **`qorechain-diana`**. Il a reçu la v3.2.9 le 20 novembre 2026 (proposition de gouvernance 39, hauteur 10,424,000) et exécute la v3.3.0 depuis le 8 décembre 2026. La lane compatible Solana (SVM) y est ouverte depuis la proposition de gouvernance 37. **Rien de tout cela ne fonctionne sur le mainnet :** le mainnet exécute la v3.2.10 depuis le 9 décembre 2026, mais la lane SVM est désactivée sur `qorechain-vladi`, les appels inter-VM restent en pause et l'envoi de code de contrat CosmWasm reste réservé à la gouvernance. Construisez uniquement sur le testnet. Le QOR de test n'a aucune valeur. Utilisez des clés jetables.
+Tout ce qui suit s'exécute sur le testnet **`qorechain-diana`**. Il a reçu la v3.2.9 le 20 novembre 2026 (proposition de gouvernance 39, hauteur 10,424,000) et exécute la v3.3.0 depuis le 8 décembre 2026. La lane compatible Solana (SVM) y est ouverte depuis la proposition de gouvernance 37. **Rien de tout cela ne fonctionne sur le mainnet :** le mainnet exécute la v3.3.0 depuis le 22 décembre 2026, mais la lane SVM est désactivée sur `qorechain-vladi`, les appels inter-VM restent en pause et l'envoi de code de contrat CosmWasm reste réservé à la gouvernance. Construisez uniquement sur le testnet. Le QOR de test n'a aucune valeur. Utilisez des clés jetables.
 
 Les appels de lecture, le devis de frais, la route du nonce et l'exemple de preuve de clé de cette page ont été exécutés sur le testnet réel le 22 novembre 2026. Le flux complet (fenêtre, financement, déploiement, appel, mise à niveau, fermeture) a été exécuté avant la version sur un réseau de test local, avec `solana-cli` 4.0.2 et `anchor-cli` 1.2.2 non modifiés. Voir [Ce qui a été vérifié](#tested) pour la répartition exacte.
 :::
@@ -618,7 +618,7 @@ Les textes marqués « live » ont été vus sur le testnet réel le 22 novembre
 
 ## Mainnet {#mainnet}
 
-Le mainnet exécute la v3.2.10 depuis le 9 décembre 2026, mais rien de tout cela ne peut y être utilisé : la lane SVM est désactivée, ses points d'accès SVM publics sont en lecture seule, les appels inter-VM restent en pause et l'envoi de contrats reste réservé à la gouvernance. N'ouvrez pas de fenêtres, ne déployez pas et n'envoyez pas de transactions Solana sur le mainnet ; planifiez uniquement sur le testnet.
+Le mainnet exécute la v3.3.0 depuis le 22 décembre 2026, mais rien de tout cela ne peut y être utilisé : la lane SVM est désactivée, ses points d'accès SVM publics sont en lecture seule, les appels inter-VM restent en pause et l'envoi de contrats reste réservé à la gouvernance. N'ouvrez pas de fenêtres, ne déployez pas et n'envoyez pas de transactions Solana sur le mainnet ; planifiez uniquement sur le testnet.
 
 ## Voir aussi {#see-also}
 

@@ -10,7 +10,7 @@ sidebar_position: 6
 QoreChain Native sözleşmeleri (QoreChain'in CosmWasm çalışma zamanı için kullandığı ad), bir doğrulayıcıya çalıştırma maliyetlerine göre fiyatlandırılır. **v3.2.8** sürümünden itibaren bir sözleşme çağrısının fiyatı üç şeye bağlıdır: sözleşme kodunun geçerli blok için bellekte zaten yüklü olup olmadığı, bloğun sözleşme işiyle ne kadar meşgul olduğu ve çağrının ne kadar belleğe dokunduğu. Kod yüklemelerinin boyutu ve biçimi sınırlandırılmıştır.
 
 :::note Bu kurallar nerede geçerli
-v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, ana ağa (`qorechain-vladi`) ise 18 Kasım 2026'da ulaştı; ağların bugün çalıştırdığı sürümler (test ağında v3.3.0, ana ağda v3.2.10) ondan sonraki sürümlerdir. Aşağıdaki rakamlar test ağında ölçülmüştür. Her komut `--chain-id qorechain-diana` kullanır. Kod yükleme ve örnekleme ana ağda kapalı kalır.
+v3.2.8, **`qorechain-diana`** test ağına 12 Kasım 2026'da, ana ağa (`qorechain-vladi`) ise 18 Kasım 2026'da ulaştı; ağların bugün çalıştırdığı sürümler (her iki ağda v3.3.0) ondan sonraki sürümlerdir. Aşağıdaki rakamlar test ağında ölçülmüştür. Her komut `--chain-id qorechain-diana` kullanır. Kod yükleme ve örnekleme ana ağda kapalı kalır.
 :::
 
 ## Neden önemli {#why}

@@ -6,12 +6,12 @@ sidebar_label: Neu in v3.3.0
 
 # Neu in v3.3.0
 
-Mit dem Release v3.3.0 deckt der Post-Quanten-Schutz alles ab, was ins Netzwerk gelangt: Konten, Blöcke, Node-Verbindungen, IBC-Relays und Bridge-Einzahlungen. Es bringt außerdem den Quantum Vault, die Solana-kompatible Lane, die QoreChain Bridge und die Möglichkeit, Gas in USDT zu bezahlen. Das Mainnet `qorechain-vladi` wechselt bei Höhe 4,881,500 von v3.2.10 auf v3.3.0; das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus.
+Mit dem Release v3.3.0 deckt der Post-Quanten-Schutz alles ab, was ins Netzwerk gelangt: Konten, Blöcke, Node-Verbindungen, IBC-Relays und Bridge-Einzahlungen. Es bringt außerdem den Quantum Vault, die Solana-kompatible Lane, die QoreChain Bridge und die Möglichkeit, Gas in USDT zu bezahlen. Das Mainnet `qorechain-vladi` wechselte bei Höhe 4,881,500 am 22. Dezember 2026 von v3.2.10 auf v3.3.0 (Governance-Vorschlag 22); das Testnet `qorechain-diana` führt es seit dem 8. Dezember 2026 aus.
 
 Es ändern sich keine Guthaben, Adressen, Denomination (`uqor`, 6 Dezimalstellen) oder Chain-ID, und es wird nichts migriert.
 
 :::note Zwei Gruppen von Funktionen
-**Mit dem Upgrade im Mainnet live:** die Einträge in [der ersten Tabelle](#live-on-mainnet). **In v3.3.0 eingebaut und im Mainnet schrittweise per Governance geöffnet:** die Einträge in [der zweiten Tabelle](#governance-opens). Diese sind im Testnet jetzt live und sind im Mainnet bei der Anwendung des Upgrades geschlossen. Jede unten verlinkte Seite nennt, in welchem Netzwerk eine Funktion live ist.
+**Mit dem Upgrade im Mainnet live:** die Einträge in [der ersten Tabelle](#live-on-mainnet). **In v3.3.0 eingebaut und im Mainnet schrittweise per Governance geöffnet:** die Einträge in [der zweiten Tabelle](#governance-opens). Diese sind im Testnet live und sind im Mainnet seit dem Upgrade geschlossen. Jede unten verlinkte Seite nennt, in welchem Netzwerk eine Funktion live ist.
 :::
 
 ## Mit dem Upgrade im Mainnet live {#live-on-mainnet}

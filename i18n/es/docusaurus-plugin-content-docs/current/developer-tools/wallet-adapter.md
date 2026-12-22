@@ -167,7 +167,7 @@ El orden importa: abre la ventana, luego lee el nonce EVM y después firma la tr
 
 ## Qué cambia la 0.6.0 {#whats-new-060}
 
-La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan versiones posteriores, la mainnet v3.2.10 y la testnet v3.3.0, para las que no se escribió el wallet-adapter 0.6.x).
+La 0.6.0 (12 de noviembre de 2026) añade soporte para la cadena v3.2.8 (la testnet la ejecuta desde el 12 de noviembre de 2026, la mainnet desde el 18 de noviembre de 2026). Las reglas nuevas se aplican en una red cuando ejecuta la v3.2.8, lo que ya hacen ambas redes (hoy ambas ejecutan una versión posterior, la v3.3.0 (la mainnet desde el 22 de diciembre de 2026), para la que no se escribió el wallet-adapter 0.6.x).
 
 **Cambios incompatibles.**
 

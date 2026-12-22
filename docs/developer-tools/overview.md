@@ -9,7 +9,7 @@ sidebar_position: 1
 
 QoreChain publishes its developer tooling as small packages on the public registries (npm, PyPI, crates.io, the Go module proxy, Maven Central and Swift Package Manager). This page is the index: what each package is for, its exact registry name, language, current version, install command and status, and where to read how to use it. It is for developers who build dApps, wallets, backends and rollups on QoreChain and want to pick the right package before they read a guide.
 
-Versions in the tables were read from the registries on 11 December 2026. Mainnet `qorechain-vladi` runs v3.2.10 (applied 9 December 2026 at height 4,653,500, governance proposal 21; v3.2.9 on 26 November, v3.2.8 on 18 November, v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October). Testnet `qorechain-diana` applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November and v3.2.10 on 24 November 2026, and v3.3.0 on 8 December 2026 (height 11,529,500, testnet proposal 73), so the testnet is one release ahead of mainnet. No package in these tables has builders for the v3.2.7 messages unless its page says so. Every package listed as published is licensed Apache-2.0.
+Versions in the tables were read from the registries on 11 December 2026. Mainnet `qorechain-vladi` runs v3.3.0 (applied 22 December 2026 at height 4,881,500, governance proposal 22; v3.2.10 on 9 December at height 4,653,500, proposal 21; v3.2.9 on 26 November, v3.2.8 on 18 November, v3.2.7 on 12 November, v3.2.6 on 4 November, v3.2.5 on 29 October). Testnet `qorechain-diana` applied v3.2.6 on 27 October, v3.2.7 on 6 November, v3.2.8 on 12 November, v3.2.9 on 20 November and v3.2.10 on 24 November 2026, and v3.3.0 on 8 December 2026 (height 11,529,500, testnet proposal 73), so both networks now run v3.3.0. No package in these tables has builders for the v3.2.7 messages unless its page says so. Every package listed as published is licensed Apache-2.0.
 
 ## Innovations {#innovations}
 
@@ -300,7 +300,7 @@ For a scoped npm name keep the `@`, for example `https://registry.npmjs.org/@qor
 
 ## Limits and known issues {#limits}
 
-- **Two live networks, two chain versions.** Mainnet runs v3.2.10 (since 9 December 2026) and the testnet v3.3.0 (since 8 December 2026). A feature that exists only on testnet (the EVM PQC precompiles, for example) is marked on its own page.
+- **Two live networks, two chain versions.** Mainnet runs v3.3.0 (since 22 December 2026) and the testnet v3.3.0 (since 8 December 2026). A feature that exists only on testnet (the EVM PQC precompiles, for example) is marked on its own page.
 - **Not live yet:** the Asset Kit native modules (a proposal that is not scheduled), Windows wheels for the QoreSign and QoreSeal Python packages, SVM transactions on mainnet (the lane is open on the testnet), and the EVM precompiles on mainnet (they are active on testnet only; see the [SDK overview](/sdk/overview) for the lane-by-lane list).
 - **QoreSeal registry and the PQ light client.** Encrypting to an address read from the chain needs the KEM key registry, live on testnet, and its read route answers on mainnet since v3.2.5 (checked again on 4 November 2026: no key had been published on mainnet). The PQ light client does not connect to either network; no chain support for its checkpoints is scheduled.
 - **Kotlin 2.3 or later.** The QoreSign and QoreSeal Kotlin and Android artifacts need the Kotlin 2.3 or later compiler; Kotlin 2.1 fails to compile against them.

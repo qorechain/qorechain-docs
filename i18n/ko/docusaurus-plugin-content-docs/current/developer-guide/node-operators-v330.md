@@ -9,13 +9,13 @@ sidebar_position: 10
 
 <strong>v3.3.0</strong> 릴리스는 노드 운영자가 해야 할 일을 다섯 군데에서 바꿉니다. 업그레이드 자체(새 바이너리와 새 `lib/` 폴더), 양자내성 합의를 위한 두 번째 검증인 키 파일, 하이브리드 양자내성 p2p 핸드셰이크, 상태 동기화를 위한 양자내성 신뢰 루트, 매우 큰 `tx_search` 및 `block_search` 응답에 대한 제한입니다. 이 페이지는 단계를 순서대로 나열하고 피해야 할 실수를 알려 줍니다.
 
-<strong>실행 상황.</strong> 테스트넷 `qorechain-diana`는 2026년 12월 8일(높이 11,529,500)부터 v3.3.0을 실행하고 있습니다. 메인넷 `qorechain-vladi`에서는 v3.3.0이 높이 <strong>4,881,500</strong>에서 적용됩니다(2026년 12월 22일 화요일 09:48 UTC경, 거버넌스 제안 22). 잔액, 주소, denom(`uqor`, 소수 6자리), 체인 ID는 바뀌지 않으며 마이그레이션할 것도 없습니다. 릴리스 전체는 [v3.3.0으로 업그레이드](/developer-guide/upgrade-v330)를 참조하세요. 이전 노드 체크리스트는 [노드 운영자 v3.2.8](/developer-guide/node-operators-v328)을 참조하세요.
+<strong>실행 상황.</strong> 테스트넷 `qorechain-diana`는 2026년 12월 8일(높이 11,529,500)부터 v3.3.0을 실행하고 있습니다. 메인넷 `qorechain-vladi`에서는 v3.3.0이 높이 <strong>4,881,500</strong>에서 적용되었습니다(2026년 12월 22일 화요일 09:50 UTC, 거버넌스 제안 22. v3.2.10은 12월 9일 높이 4,653,500부터 그곳에서 실행되었으며 제안 21). 잔액, 주소, denom(`uqor`, 소수 6자리), 체인 ID는 바뀌지 않으며 마이그레이션할 것도 없습니다. 릴리스 전체는 [v3.3.0으로 업그레이드](/developer-guide/upgrade-v330)를 참조하세요. 이전 노드 체크리스트는 [노드 운영자 v3.2.8](/developer-guide/node-operators-v328)을 참조하세요.
 
 ## 단계 한눈에 보기 {#steps}
 
 | 시점 | 대상 | 단계 |
 | --- | --- | --- |
-| 높이 이전 | 모든 노드 | v3.2.10을 유지합니다. v3.3.0 패키지를 내려받아 sha256을 확인하고, 스테이징 폴더에 풀고, 거기서 `check-libs`를 실행합니다. |
+| 높이 이전 | 모든 노드 | 이전 릴리스(메인넷은 v3.2.10)를 유지합니다. v3.3.0 패키지를 내려받아 sha256을 확인하고, 스테이징 폴더에 풀고, 거기서 `check-libs`를 실행합니다. |
 | 높이 이전 | 검증인 | `config/priv_validator_key.json`을 백업하고, 생성되면 `config/priv_validator_pq_key.json`도 백업합니다. |
 | 높이 이전 | 거래소, Docker, 새 노드 | 상태 동기화 설정(`trust_pq_hash` 또는 `allow_classical_only`)을 정합니다. [상태 동기화](#state-sync)를 참조하세요. |
 | 높이에서 | 모든 노드 | 노드가 `UPGRADE "v3.3.0" NEEDED`와 함께 정지합니다. `qorechaind`와 `lib/` 폴더 전체를 교체하고 다시 시작합니다. |
@@ -27,7 +27,7 @@ sidebar_position: 10
 
 ## 1. 바이너리 업그레이드 {#upgrade}
 
-<strong>정지될 때까지 v3.2.10을 유지하세요.</strong> 이 릴리스는 조율된 거버넌스 업그레이드입니다. 업그레이드는 계획된 높이에서 그곳에서 실행 중인 바이너리가 적용하므로, 그때까지 v3.2.10을 계속 실행하세요. 높이 4,881,500에서 v3.2.10 노드는 `UPGRADE "v3.3.0" NEEDED` 메시지와 함께 멈춥니다. 이는 의도된 동작입니다. 전환 중에는 블록이 생성되지 않는 짧은 정지 구간이 있으며, RPC, REST, EVM, SVM 엔드포인트가 멈추거나 오류로 응답합니다. 내 노드에서 읽는 서비스는 이 구간을 견뎌야 합니다.
+<strong>정지될 때까지 이전 릴리스를 유지하세요.</strong> 이 릴리스는 조율된 거버넌스 업그레이드입니다. 업그레이드는 계획된 높이에서 그곳에서 실행 중인 바이너리가 적용하므로, 노드는 그때까지 이전 릴리스를 계속 실행합니다. 메인넷에서는 높이 4,881,500에서 아직 v3.2.10이던 노드가 `UPGRADE "v3.3.0" NEEDED` 메시지와 함께 멈췄습니다. 이는 의도된 동작입니다. 전환 중에는 블록이 생성되지 않는 짧은 정지 구간이 있으며, RPC, REST, EVM, SVM 엔드포인트가 멈추거나 오류로 응답합니다. 내 노드에서 읽는 서비스는 이 구간을 견뎌야 합니다.
 
 ### 내려받기와 확인 {#download}
 
@@ -36,7 +36,7 @@ sidebar_position: 10
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-매니페스트 [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json)에는 amd64 패키지와 그 sha256(`binary.url`, `binary.sha256`), 업그레이드 높이(`upgradeHeight`), `minCompatible`이 나와 있습니다. 2026년 12월 20일에 확인: 두 패키지와 매니페스트가 모두 응답했으며, 매니페스트의 `version`은 `3.3.0`, `upgradeType`은 `height`, `upgradeHeight`는 4,881,500, `minCompatible`은 `3.2.10`이었습니다. 매니페스트에는 amd64 패키지만 나열되어 있으며, 위의 arm64 sha256은 릴리스와 함께 게시된 값입니다.
+매니페스트 [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json)에는 amd64 패키지와 그 sha256(`binary.url`, `binary.sha256`), 업그레이드 높이(`upgradeHeight`), `minCompatible`이 나와 있습니다. 2026년 12월 22일에 확인: 매니페스트의 `version`은 `3.3.0`, `upgradeType`은 `height`, `upgradeHeight`는 4,881,500, `minCompatible`은 `3.2.10`이며, 번들은 109,615,585바이트입니다. 매니페스트에는 amd64 패키지만 나열되어 있으며, 위의 arm64 sha256은 릴리스와 함께 게시된 값입니다.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ qorechaind query pqc consensus-key <cons-address>      # hex or valcons address
 - <strong>키 변경:</strong> 본딩된 검증인은 `key_change_min_blocks`(17,280블록, 약 하루이며 거버넌스가 낮출 수 있음)마다 최대 한 번만 양자내성 키를 바꿀 수 있습니다. <strong>교체된 키는 다시 등록할 수 없습니다.</strong> 교체는 항상 새 키로 가며, 교체된 키의 오래된 백업은 이후 쓸모가 없습니다. 다음 키는 `gen-consensus-key --next`로 만들고 `register-consensus-key --next`로 등록하세요. 노드는 등록 후 두 블록 뒤에 스스로 전환합니다.
 - 활성화 이후에는 라이트 클라이언트 공격 증거가 거부되므로 라이트 클라이언트 공격을 더 이상 온체인에 보고할 수 없습니다. 이중 서명은 중복 투표 증거를 통해 여전히 처벌되며, 두 투표 모두 양자내성으로 검증됩니다.
 
-메인넷 참고: 양자내성 합의는 업그레이드와 함께 메인넷에서 활성화되지만, 모든 검증인이 등록할 때까지 체인은 클래식 방식으로 계속 서명합니다. 테스트넷 참고: 테스트넷에서는 활성화되어 있습니다(위의 상태 참조).
+메인넷 참고: 양자내성 합의는 2026년 12월 22일의 업그레이드와 함께 메인넷에 도입되었지만, 모든 검증인이 등록할 때까지 체인은 클래식 방식으로 계속 서명합니다. 테스트넷 참고: 테스트넷에서는 활성화되어 있습니다(위의 상태 참조).
 
 ## 4. 하이브리드 p2p {#hybrid-p2p}
 

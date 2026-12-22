@@ -11,9 +11,9 @@ sidebar_position: 1
 
 Rularea și sincronizarea unui nod nu necesită licență. Participarea la partea din recompense este un pas separat: necesită o licență `lightnode_operator`, stake delegat către validatori bonded și o înregistrare pe lanț (vezi [Cum accesați](#how-to-access)).
 
-Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.2.10` din 9 decembrie 2026, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0, și nu a fost reverificat pe versiuni ulterioare sau pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
+Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.3.0` din 22 decembrie 2026, înainte de aceea `v3.2.10` din 9 decembrie, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0, și nu a fost reverificat pe versiuni ulterioare sau pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
 
-:::note v3.3.0 (upgrade pe mainnet la blocul 4,881,500)
+:::note v3.3.0 (upgrade aplicat pe mainnet la blocul 4,881,500)
 Upgrade-ul v3.3.0 **nu cere nicio acțiune din partea operatorilor de noduri light**: lăsați nodul să ruleze. În timpul comutării rețeaua nu produce blocuri pentru scurt timp, iar lanțul numără termenul limită al heartbeat-ului în blocuri, așa că această pauză nu se socotește în defavoarea timpului vostru de funcționare sau a recompenselor. Fiecare release de nod light de la 3.1.8 continuă să funcționeze pe v3.3.0. Testnetul rulează v3.3.0 din 8 decembrie 2026. Detalii: [ce se schimbă la upgrade](#v330-upgrade), noua [regulă de 14 zile pentru timpul de funcționare](/light-node/rewards-and-monitoring#uptime-14-days) și [următorul release](#next-release).
 :::
 
@@ -100,7 +100,7 @@ RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `ht
 
 | | Mainnet | Testnet |
 | --- | --- | --- |
-| Lanț | `qorechain-vladi` (lanț `v3.2.10`) | `qorechain-diana` (lanț `v3.3.0`) |
+| Lanț | `qorechain-vladi` (lanț `v3.3.0`) | `qorechain-diana` (lanț `v3.3.0`) |
 | RPC pentru nod | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pentru interogări | `https://api.qore.host` | `https://api-testnet.qore.host` |
 | Versiunea nodului light | 3.1.14 | 3.1.14 |
@@ -124,7 +124,7 @@ Puteți verifica o licență și direct: `GET /qorechain/license/v1/check/<addre
 ### Starea programului de recompense {#reward-program-status}
 
 :::note Înregistrarea este deschisă
-Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.2.10) și pe testnet (`qorechain-diana`, lanțul v3.3.0). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). La 11 decembrie 2026 erau înregistrate patru noduri light pe fiecare rețea. Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
+Înregistrarea este deschisă pe mainnet (`qorechain-vladi`, lanțul v3.3.0) și pe testnet (`qorechain-diana`, lanțul v3.3.0). La 4 noiembrie 2026 fuseseră acordate șapte licențe `lightnode_operator` pe mainnet, un nod light era înregistrat pe mainnet și două pe testnet (`total_registered` în `GET /qorechain/lightnode/v1/stats`: `1` și `2`). La 11 decembrie 2026 erau înregistrate patru noduri light pe fiecare rețea. Contabilitatea recompenselor este activă în ambele rețele de la upgrade-ul v3.2.0. Timpul de funcționare este numărat **de la blocul în care nodul dvs. este înregistrat**, deci rularea unui nod înainte nu aduce credit. Începând cu lanțul v3.2.4, limita per nod începe și ea de la înregistrarea proprie a nodului: prima decontare după înregistrare creditează doar ce s-a acumulat de atunci.
 
 Manifestul de lansare (`https://download.qore.host/<net>/lightnode/latest.json`) conține semnalul oficial în câmpul `registration.open`. Pentru starea curentă interogați `GET /qorechain/license/v1/holders/lightnode_operator` și `GET /qorechain/lightnode/v1/stats` la `https://api.qore.host` (mainnet) sau `https://api-testnet.qore.host` (testnet).
 :::

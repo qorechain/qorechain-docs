@@ -21,7 +21,7 @@ Aşağıdaki komutlar `qorechaind` kullanır. Ortamınız için olağan işlem b
 :::
 
 :::caution Ana ağda henüz hiç havuz yok
-AMM modülü ana ağda ve test ağında canlıdır (ana ağ 9 Aralık 2026'dan beri v3.2.10'da; test ağı 8 Aralık 2026'dan beri v3.3.0'da). **Ana ağda henüz hiçbir havuz oluşturulmamıştır** (30 Ekim 2026'da ve tekrar 4 Kasım 2026'da kontrol edildi: `GET /qorechain/amm/v1/pools` orada boş bir liste döndürür). Ana ağda 11 Aralık 2026'da hâlâ hiç havuz yoktu. Test ağında, Fest test tokenlarına karşı havuzlar da dahil olmak üzere havuzlar vardır (yalnızca test ağı, değeri yoktur); güncel liste için `GET /qorechain/amm/v1/pools` sorgusunu kullanın. Aşağıdaki örneklerdeki birimler (`uusdc`, `uusdt`) açıklayıcıdır: bugün ağlarda böyle varlıklar bulunmaz. Bir havuz oluşana kadar her takas veya likidite ekleme komutu, havuz bulunamadı hatasıyla başarısız olur.
+AMM modülü ana ağda ve test ağında canlıdır (ana ağ 22 Aralık 2026'dan beri v3.3.0'da; test ağı 8 Aralık 2026'dan beri v3.3.0'da). **Ana ağda henüz hiçbir havuz oluşturulmamıştır** (30 Ekim 2026'da ve tekrar 4 Kasım 2026'da kontrol edildi: `GET /qorechain/amm/v1/pools` orada boş bir liste döndürür). Ana ağda 11 Aralık 2026'da hâlâ hiç havuz yoktu. Test ağında, Fest test tokenlarına karşı havuzlar da dahil olmak üzere havuzlar vardır (yalnızca test ağı, değeri yoktur); güncel liste için `GET /qorechain/amm/v1/pools` sorgusunu kullanın. Aşağıdaki örneklerdeki birimler (`uusdc`, `uusdt`) açıklayıcıdır: bugün ağlarda böyle varlıklar bulunmaz. Bir havuz oluşana kadar her takas veya likidite ekleme komutu, havuz bulunamadı hatasıyla başarısız olur.
 :::
 
 ## Modül parametreleri {#parameters}

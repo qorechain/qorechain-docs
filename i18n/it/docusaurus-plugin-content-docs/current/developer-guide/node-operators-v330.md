@@ -9,13 +9,13 @@ sidebar_position: 10
 
 La release **v3.3.0** cambia il lavoro di un operatore di nodo in cinque punti: l'aggiornamento stesso (un nuovo binario e una nuova cartella `lib/`), un secondo file di chiave del validatore per il consenso post-quantistico, un handshake p2p ibrido post-quantistico, una radice di fiducia post-quantistica per lo state sync e un limite alle risposte molto grandi di `tx_search` e `block_search`. Questa pagina elenca i passaggi in ordine e gli errori da evitare.
 
-**Dove gira.** La testnet `qorechain-diana` esegue la v3.3.0 dall'8 dicembre 2026 (altezza 11.529.500). Sulla mainnet `qorechain-vladi`, la v3.3.0 viene applicata all'altezza **4.881.500** (circa martedì 22 dicembre 2026, 09:48 UTC, proposta di governance 22). Nessun saldo, indirizzo, denom (`uqor`, 6 decimali) o chain id cambia e nulla viene migrato. Per l'intera release vedi [Aggiornamento alla v3.3.0](/developer-guide/upgrade-v330). Per la checklist precedente dei nodi vedi [Operatori di nodo v3.2.8](/developer-guide/node-operators-v328).
+**Dove gira.** La testnet `qorechain-diana` esegue la v3.3.0 dall'8 dicembre 2026 (altezza 11.529.500). Sulla mainnet `qorechain-vladi`, la v3.3.0 è stata applicata all'altezza **4.881.500** (martedì 22 dicembre 2026, 09:50 UTC, proposta di governance 22; la v3.2.10 vi girava dal 9 dicembre all'altezza 4.653.500, proposta 21). Nessun saldo, indirizzo, denom (`uqor`, 6 decimali) o chain id cambia e nulla viene migrato. Per l'intera release vedi [Aggiornamento alla v3.3.0](/developer-guide/upgrade-v330). Per la checklist precedente dei nodi vedi [Operatori di nodo v3.2.8](/developer-guide/node-operators-v328).
 
 ## I passaggi in sintesi {#steps}
 
 | Quando | Chi | Passaggio |
 | --- | --- | --- |
-| Prima dell'altezza | ogni nodo | Resta sulla v3.2.10. Scarica il pacchetto v3.3.0, controlla il suo sha256, decomprimilo in una cartella di staging, esegui lì `check-libs`. |
+| Prima dell'altezza | ogni nodo | Resta sulla release precedente (v3.2.10 sulla mainnet). Scarica il pacchetto v3.3.0, controlla il suo sha256, decomprimilo in una cartella di staging, esegui lì `check-libs`. |
 | Prima dell'altezza | validatori | Fai il backup di `config/priv_validator_key.json` e, appena esiste, di `config/priv_validator_pq_key.json`. |
 | Prima dell'altezza | exchange, Docker, nuovi nodi | Decidi l'impostazione dello state sync (`trust_pq_hash` oppure `allow_classical_only`), vedi [state sync](#state-sync). |
 | All'altezza | ogni nodo | Il nodo si ferma con `UPGRADE "v3.3.0" NEEDED`. Sostituisci `qorechaind` e l'intera cartella `lib/`, riavvia. |
@@ -27,7 +27,7 @@ La release **v3.3.0** cambia il lavoro di un operatore di nodo in cinque punti: 
 
 ## 1. Aggiorna il binario {#upgrade}
 
-**Resta sulla v3.2.10 fino all'arresto.** La release è un aggiornamento di governance coordinato. L'aggiornamento viene applicato all'altezza del piano dal binario che gira lì, quindi tieni in esecuzione la v3.2.10 fino ad allora. All'altezza 4.881.500 il nodo v3.2.10 si ferma con il messaggio `UPGRADE "v3.3.0" NEEDED`. È il comportamento previsto. Durante il passaggio c'è una breve pausa senza blocchi, e gli endpoint RPC, REST, EVM e SVM si bloccano o rispondono con errori. I servizi che leggono dal tuo nodo devono attraversarla.
+**Resta sulla release precedente fino all'arresto.** La release è un aggiornamento di governance coordinato. L'aggiornamento viene applicato all'altezza del piano dal binario che gira lì, quindi un nodo continua a eseguire la sua vecchia release fino ad allora. Sulla mainnet, all'altezza 4.881.500, un nodo ancora sulla v3.2.10 si è fermato con il messaggio `UPGRADE "v3.3.0" NEEDED`. È il comportamento previsto. Durante il passaggio c'è una breve pausa senza blocchi, e gli endpoint RPC, REST, EVM e SVM si bloccano o rispondono con errori. I servizi che leggono dal tuo nodo devono attraversarla.
 
 ### Scarica e controlla {#download}
 
@@ -36,7 +36,7 @@ La release **v3.3.0** cambia il lavoro di un operatore di nodo in cinque punti: 
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-Il manifest [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) indica il pacchetto amd64 e il suo sha256 (`binary.url`, `binary.sha256`), l'altezza dell'aggiornamento (`upgradeHeight`) e `minCompatible`. Controllato il 20 dicembre 2026: entrambi i pacchetti e il manifest hanno risposto, e nel manifest `version` era `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4.881.500 e `minCompatible` `3.2.10`. Il manifest elenca solo il pacchetto amd64; lo sha256 arm64 qui sopra è quello pubblicato con la release.
+Il manifest [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) indica il pacchetto amd64 e il suo sha256 (`binary.url`, `binary.sha256`), l'altezza dell'aggiornamento (`upgradeHeight`) e `minCompatible`. Letto il 22 dicembre 2026: nel manifest `version` è `3.3.0`, `upgradeType` `height`, `upgradeHeight` 4.881.500 e `minCompatible` `3.2.10`, e il bundle è di 109.615.585 byte. Il manifest elenca solo il pacchetto amd64; lo sha256 arm64 qui sopra è quello pubblicato con la release.
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ Quel giorno il blocco della testnet all'altezza 12.210.257 portava un `pq_last_c
 - **Cambiare una chiave:** un validatore bonded può cambiare la propria chiave post-quantistica al massimo una volta ogni `key_change_min_blocks` (17.280 blocchi, circa un giorno; la governance può abbassarlo). **Una chiave sostituita non può mai essere registrata di nuovo.** Una rotazione va sempre a una nuova chiave, e un backup più vecchio della chiave sostituita poi è inutile. Crea la chiave successiva con `gen-consensus-key --next` e registrala con `register-consensus-key --next`; il nodo passa da solo due blocchi dopo la registrazione.
 - Dopo l'attivazione, le prove di attacco al light client vengono rifiutate, quindi un attacco al light client non può più essere segnalato on-chain. Il doppio sign viene comunque punito tramite le prove di voto duplicato, con entrambi i voti verificati in modo post-quantistico.
 
-Nota sulla mainnet: il consenso post-quantistico è attivo sulla mainnet all'aggiornamento, ma la chain continua a firmare in modo classico finché ogni validatore non si è registrato. Nota sulla testnet: è attivo sulla testnet (vedi lo stato qui sopra).
+Nota sulla mainnet: il consenso post-quantistico è arrivato sulla mainnet con l'aggiornamento del 22 dicembre 2026, ma la chain continua a firmare in modo classico finché ogni validatore non si è registrato. Nota sulla testnet: è attivo sulla testnet (vedi lo stato qui sopra).
 
 ## 4. P2P ibrido {#hybrid-p2p}
 

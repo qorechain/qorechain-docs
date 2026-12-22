@@ -46,7 +46,7 @@ primesc o opțiune `signBytesVersion` (`"auto"` | `"v1"` | `"v2"`); `"auto"`
 interoghează rețeaua și are deci nevoie de endpoint-ul REST (`rest`) pe
 `qorechain-vladi` / `qorechain-diana`: aruncă o eroare în loc să ghicească. Vezi
 [Ce formă de sign-bytes?](/sdk/concepts/accounts-pqc#sign-bytes-versions).
-Forma nu s-a schimbat în chain v3.2.3 sau v3.2.4 (v3.2.4 rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; v3.2.5 și v3.2.6 nu au schimbat nimic aici; mainnet a rulat v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie și rulează v3.2.10 din 9 decembrie 2026): `"auto"`
+Forma nu s-a schimbat în chain v3.2.3 sau v3.2.4 (v3.2.4 rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026; v3.2.5 și v3.2.6 nu au schimbat nimic aici; mainnet a rulat v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie, v3.2.10 din 9 decembrie și rulează v3.3.0 din 22 decembrie 2026): `"auto"`
 se rezolvă la v2 pe ambele rețele, deoarece ambele au aplicat upgrade-ul care a comutat la ea.
 :::
 
@@ -85,7 +85,7 @@ rețelele anterioare, câmpurile noi rămân opționale.
 | Rezultatele execuției | `MsgExecuteEVM` și `MsgExecuteCosmos` pot eșua cu `success=false` în interiorul unei tranzacții cu cod 0 (nonce-ul este consumat). Helpere noi decodează răspunsurile și motivul eșecului și aruncă o eroare la o execuție eșuată |
 | Apeluri asincrone cross-VM | Primesc `async_gas_limit` și `async_max_factor` |
 | Domeniul ferestrei EVM | Câmpuri noi `validators`, `staking_validators` și `ibc_receivers` |
-| Gaz | Tranzacțiile EVM peste `tx_max_gas` al rețelei (citit din `evm_limits`: 30.000.000 pe mainnet, 16.777.216 pe testnet) și tranzacțiile Cosmos peste 50.000.000 sunt refuzate înainte de semnare. Tranzacțiile CosmWasm și cross-VM primesc cel puțin 1,3 ori gazul simulat și niciodată o valoare fixă de rezervă |
+| Gaz | Tranzacțiile EVM peste `tx_max_gas` al rețelei (citit din `evm_limits`: 16.777.216 pe ambele rețele; mainnet avea 30.000.000 până la v3.3.0 din 22 decembrie 2026) și tranzacțiile Cosmos peste 50.000.000 sunt refuzate înainte de semnare. Tranzacțiile CosmWasm și cross-VM primesc cel puțin 1,3 ori gazul simulat și niciodată o valoare fixă de rezervă |
 | Prețul minim al gazului | Helpere opt-in citesc prețul minim al gazului din rețea; prețul implicit al gazului este neschimbat |
 | Protos | Codul generat în cele cinci limbaje urmează v3.2.8 |
 
@@ -163,7 +163,7 @@ Păstrați codul de recuperare: un alt cod dă o altă cheie.
 
 SDK 0.12.0 este versiunea de client pentru chain **v3.2.5**, pe care mainnet a aplicat-o
 la înălțimea 3.906.833, pe 29 octombrie 2026 (testnet-ul a aplicat-o pe 26 octombrie). Mainnet-ul
-a rulat v3.2.6 din 4 noiembrie, v3.2.7 din 12 noiembrie, v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie și rulează v3.2.10 din 9 decembrie; testnet-ul a rulat v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie, v3.2.9 din 20 noiembrie, v3.2.10 din 24 noiembrie și rulează v3.3.0 din 8 decembrie; formatul de
+a rulat v3.2.6 din 4 noiembrie, v3.2.7 din 12 noiembrie, v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie, v3.2.10 din 9 decembrie și rulează v3.3.0 din 22 decembrie; testnet-ul a rulat v3.2.6 din 27 octombrie, v3.2.7 din 6 noiembrie, v3.2.8 din 12 noiembrie, v3.2.9 din 20 noiembrie, v3.2.10 din 24 noiembrie și rulează v3.3.0 din 8 decembrie; formatul de
 semnare hibridă, adresele, zecimalele și memo-urile nu s-au schimbat, deci o
 tranzacție construită cu 0.10.0 rămâne validă. TypeScript, Python, Go, Rust și Java
 trec toate la 0.12.0, împreună cu `@qorechain/react`, `@qorechain/evm`, `@qorechain/svm`
@@ -207,7 +207,7 @@ Versiunea a fost verificată în fiecare limbaj cu tranzacții reale pe testnet.
 constructori pentru nimic introdus după v3.2.4; adăugirile v3.2.5 au venit cu
 [0.12.0](#whats-new-0120). Mainnet a rulat v3.2.7 din 12 noiembrie 2026 (înălțimea
 4.164.600, propunerea de guvernanță 16; v3.2.6 din 4 noiembrie la înălțimea 4.020.000; v3.2.5 înainte de ea, din 29 octombrie la înălțimea
-3.906.833), a rulat v3.2.8 din 18 noiembrie 2026 (înălțimea 4.273.000, propunerea 17), v3.2.9 din 26 noiembrie 2026 (înălțimea 4.420.000, propunerea 18) și rulează v3.2.10 din 9 decembrie 2026 (înălțimea 4.653.500, propunerea 21); 0.10.0 a fost construit pentru v3.2.4, iar formatul de semnare nu s-a
+3.906.833), a rulat v3.2.8 din 18 noiembrie 2026 (înălțimea 4.273.000, propunerea 17), v3.2.9 din 26 noiembrie 2026 (înălțimea 4.420.000, propunerea 18), a rulat v3.2.10 din 9 decembrie 2026 (înălțimea 4.653.500, propunerea 21) și rulează v3.3.0 din 22 decembrie 2026 (înălțimea 4.881.500, propunerea 22); 0.10.0 a fost construit pentru v3.2.4, iar formatul de semnare nu s-a
 schimbat până la v3.2.7. Testnet-ul a aplicat v3.2.5 și v3.2.6 pe 26 și 27 octombrie 2026, v3.2.7 pe 6 noiembrie, v3.2.8 pe 12 noiembrie, v3.2.9 pe 20 noiembrie, v3.2.10 pe 24 noiembrie și v3.3.0 pe 8 decembrie (nicio versiune SDK nu are constructori pentru mesajele v3.2.7, care sunt pe mainnet din 12 noiembrie 2026). Ce a adus 0.10.0
 (totul este încă în 0.15.0):
 
@@ -228,7 +228,7 @@ sunt acum la 0.15.0.
 ## Ce a adăugat 0.9.0 {#whats-new-090}
 
 SDK 0.9.0 a fost versiunea de client pentru chain **v3.2.2** și **v3.2.3** (mainnet
-le-a aplicat la înălțimile 3.556.788 și 3.662.051; mainnet a rulat v3.2.4 din 23 octombrie 2026 (înălțimea 3.742.566) a rulat v3.2.5 din 29 octombrie, a rulat v3.2.6 din 4 noiembrie, a rulat v3.2.7 din 12 noiembrie 2026, a rulat v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie și rulează v3.2.10 din 9 decembrie 2026, iar testnet-ul rulează v3.2.4 sau mai nou din 19 octombrie 2026).
+le-a aplicat la înălțimile 3.556.788 și 3.662.051; mainnet a rulat v3.2.4 din 23 octombrie 2026 (înălțimea 3.742.566) a rulat v3.2.5 din 29 octombrie, a rulat v3.2.6 din 4 noiembrie, a rulat v3.2.7 din 12 noiembrie 2026, a rulat v3.2.8 din 18 noiembrie, v3.2.9 din 26 noiembrie, v3.2.10 din 9 decembrie și rulează v3.3.0 din 22 decembrie 2026, iar testnet-ul rulează v3.2.4 sau mai nou din 19 octombrie 2026).
 Formatul de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au
 schimbat, deci forma v2 a sign-bytes hibride pe care o semnează 0.8.1 și versiunile
 ulterioare este în continuare cea corectă. Ce este nou:

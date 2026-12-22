@@ -10,7 +10,7 @@ sidebar_position: 5
 QoreChain implementează o **arhitectură ierarhică de lanțuri pe 4 niveluri** prin modulul `x/multilayer`. Lanțul principal servește drept rădăcină de decontare și de încredere, în timp ce straturile subsidiare (sidechain-uri, paychain-uri și rollup-uri) gestionează sarcini de lucru specializate, cu compromisuri diferite de performanță și securitate.
 
 :::caution Capabilitate în stadiu incipient
-Modulul este implementat pe mainnet (versiunea de lanț **v3.2.10** din 9 decembrie 2026) și pe testnet (**v3.3.0** din 8 decembrie 2026). **Pe mainnet nu există niciun strat și nicio ancoră** (verificat la 11 decembrie 2026: `GET /qorechain/multilayer/v1/layers` returnează acolo o listă goală). Testnet-ul are straturi și ancore; interogați aceeași rută pentru lista curentă. Tot ce urmează descrie modulul așa cum a fost construit; parametrii sunt valorile live. Pe mainnet, mesajul `MsgUpdateLayerStatus` este în prezent oprit de circuit breaker (vezi [Parametrii lanțului](/appendix/chain-parameters#circuit-breaker)); pe testnet nu este.
+Modulul este implementat pe mainnet (versiunea de lanț **v3.3.0** din 22 decembrie 2026, după v3.2.10 din 9 decembrie 2026) și pe testnet (**v3.3.0** din 8 decembrie 2026). **Pe mainnet nu există niciun strat și nicio ancoră** (verificat la 11 decembrie 2026: `GET /qorechain/multilayer/v1/layers` returnează acolo o listă goală). Testnet-ul are straturi și ancore; interogați aceeași rută pentru lista curentă. Tot ce urmează descrie modulul așa cum a fost construit; parametrii sunt valorile live. Pe mainnet, mesajul `MsgUpdateLayerStatus` este în prezent oprit de circuit breaker (vezi [Parametrii lanțului](/appendix/chain-parameters#circuit-breaker)); pe testnet nu este.
 :::
 
 ---

@@ -10,7 +10,7 @@ sidebar_position: 8
 ## Mainnet yayında mı?
 
 Evet. Mainnet **yayında** (zincir kimliği `qorechain-vladi`, ilk olarak 7 Haziran 2026'da başlatıldı; mevcut zincirin ilk bloğu 29 Haziran 2026) ve
-zincir sürümü v3.2.10'u çalıştırıyor (9 Aralık 2026'da 4.653.500 yüksekliğinde uygulandı, yönetişim önerisi 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); testnet 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor (11.529.500 yüksekliği, hızlandırılmış testnet önerisi 73; v3.2.10 24 Kasım'dan itibaren 10.654.800 yüksekliğinde, v3.2.6 27 Ekim'den, v3.2.7 6 Kasım'dan, v3.2.8 12 Kasım'dan ve v3.2.9 20 Kasım'dan itibaren). Testnet hazır
+zincir sürümü v3.3.0'ı çalıştırıyor (22 Aralık 2026'da 4.881.500 yüksekliğinde uygulandı, yönetişim önerisi 22; v3.2.10, 9 Aralık 2026'da 4.653.500 yüksekliğinde uygulanmıştı, öneri 21; v3.2.9, 26 Kasım 2026'da 4.420.000 yüksekliğinde uygulanmıştı, öneri 18; v3.2.8, 18 Kasım 2026'da 4.273.000 yüksekliğinde uygulanmıştı, öneri 17; v3.2.7, 12 Kasım 2026'da 4.164.600 yüksekliğinde uygulanmıştı, öneri 16; v3.2.6, 4 Kasım 2026'da 4.020.000 yüksekliğinde uygulanmıştı, öneri 15; v3.2.5, 29 Ekim 2026'da 3.906.833 yüksekliğinde ve v3.2.4 23 Ekim 2026'da 3.742.566 yüksekliğinde uygulanmıştı); testnet 8 Aralık 2026'dan beri v3.3.0 çalıştırıyor (11.529.500 yüksekliği, hızlandırılmış testnet önerisi 73; v3.2.10 24 Kasım'dan itibaren 10.654.800 yüksekliğinde, v3.2.6 27 Ekim'den, v3.2.7 6 Kasım'dan, v3.2.8 12 Kasım'dan ve v3.2.9 20 Kasım'dan itibaren). Testnet hazır
 ayarı (`qorechain-diana`) da kullanılabilir durumda kalmaya devam eder. SDK 0.12.0'dan itibaren her iki hazır
 ayar da herkese açık uç noktaları varsayılan alır; ağı
 `createClient({ network: "mainnet" })` ile seçin ve `endpoints`'i yalnızca kendi düğümünüz için
@@ -155,8 +155,8 @@ serileştiriyordu ve zincirin tx kod çözücüsü bunu CheckTx aşamasında red
 ## SDK hangi zincir sürümleriyle çalışır?
 
 SDK **0.12.0**, zincir **v3.2.5** için istemci sürümüdür (mainnet'te 29 Ekim
-2026'dan beri, 3.906.833 yüksekliğinde; testnet'te 26 Ekim'den beri). Mainnet v3.2.10
-çalıştırır (9 Aralık'tan beri; 26 Kasım'dan itibaren v3.2.9, 18 Kasım'dan itibaren v3.2.8), testnet ise v3.3.0 (8 Aralık'tan beri; 24 Kasım'dan itibaren v3.2.10, 20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6); imzalama biçimi
+2026'dan beri, 3.906.833 yüksekliğinde; testnet'te 26 Ekim'den beri). Mainnet v3.3.0
+çalıştırır (22 Aralık'tan beri; 9 Aralık'tan itibaren v3.2.10, 26 Kasım'dan itibaren v3.2.9, 18 Kasım'dan itibaren v3.2.8), testnet ise v3.3.0 (8 Aralık'tan beri; 24 Kasım'dan itibaren v3.2.10, 20 Kasım'dan itibaren v3.2.9, 12 Kasım'dan itibaren v3.2.8, 6 Kasım'dan itibaren v3.2.7, 27 Ekim'den itibaren v3.2.6); imzalama biçimi
 v3.2.7'ye kadar değişmedi ve 0.12.0 v3.2.8'e karşı yeniden kontrol edilmedi (v3.2.8 için istemci 0.14.0'dır). 0.12.0'ın v3.2.7 eklemeleri (PQC çoklu imza kaydı, textual imza modu, APR, küme kimliği ve doğrulama anahtarı mesajları) için oluşturucuları yoktur (bunlar mainnet'te 12 Kasım 2026'dan beri vardır) ve imzalama yolu v3.2.7'ye karşı yeniden kontrol edilmedi; bunlar için CLI'yı kullanın. Hibrit işlemler için kesin gas kuralını,
 ML-KEM anahtar kayıt defteri oluşturucularını ve okumasını, soyut hesap okumalarını ve
 denetlenmiş yönetişim parametresi oluşturucularını ekler ([0.12.0'ın ekledikleri](/sdk/install#whats-new-0120) bölümüne bakın);
@@ -170,8 +170,8 @@ yapar (v2 hibrit sign-bytes biçimi, kayıt, hibrit gönderimler ve EVM penceres
 değişmeden çalışır; kaydı sahiplik kanıtı taşımaz, bu yüzden v3.3.0'dan itibaren her iki ağ ondan gelen
 ilk kaydı reddeder), ancak bu oluşturucuların hiçbirine sahip değildir: bunlar için
 CLI'yı kullanın (bkz. [0.9.0 öncesi sürümler](/sdk/install#before-090)). İmzalama biçimi
-v3.2.4, v3.2.5 veya v3.2.6'da değişmedi. Mainnet v3.2.10, testnet ise v3.3.0 çalıştırır (testnet v3.2.5'i 26 Ekim 2026'da, v3.2.6'yı
-27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da ve v3.3.0'ı 8 Aralık'ta uyguladı; mainnet v3.2.5'i 29 Ekim'de, v3.2.6'yı 4 Kasım'da, v3.2.7'yi 12 Kasım'da, v3.2.8'i 18 Kasım'da, v3.2.9'u 26 Kasım'da ve v3.2.10'u 9 Aralık'ta uyguladı); SDK 0.10.0 ve 0.9.0, v3.2.8'e kadarki yükseltmelerde çalışmaya devam etti ancak
+v3.2.4, v3.2.5 veya v3.2.6'da değişmedi. Her iki ağ da v3.3.0 çalıştırır (testnet v3.2.5'i 26 Ekim 2026'da, v3.2.6'yı
+27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da, v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da ve v3.3.0'ı 8 Aralık'ta uyguladı; mainnet v3.2.5'i 29 Ekim'de, v3.2.6'yı 4 Kasım'da, v3.2.7'yi 12 Kasım'da, v3.2.8'i 18 Kasım'da, v3.2.9'u 26 Kasım'da, v3.2.10'u 9 Aralık'ta ve v3.3.0'ı 22 Aralık'ta uyguladı); SDK 0.10.0 ve 0.9.0, v3.2.8'e kadarki yükseltmelerde çalışmaya devam etti ancak
 v3.2.5 eklerinin (ML-KEM anahtar kayıt defteri, kesin gas kuralı) oluşturucularına sahip değildir; bu sürümlerle CLI'yı kullanın veya güncel sürüme yükseltin. 0.12.0, v3.2.5'e karşı oluşturuldu ve denetlendi.
 
 ## PQC anahtar kaydım reddedildi ama ücret alındı

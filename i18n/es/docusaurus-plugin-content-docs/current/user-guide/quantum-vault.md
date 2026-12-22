@@ -11,7 +11,7 @@ La Quantum Vault es una caja fuerte para activos en QoreChain. Tu cuenta ya est�
 :::note Dónde está activa
 **Testnet (`qorechain-diana`): activa ahora.** La propuesta de gobernanza 75 se aprobó el 11 de diciembre de 2026 y la creación de bóvedas está abierta. El 20 de diciembre de 2026 a las 22:34 UTC, `GET /qorechain/qvault/v1/params` en la API pública de la testnet devolvió `creation_enabled: true`.
 
-**Mainnet (`qorechain-vladi`): integrada en la v3.3.0, se abre en mainnet paso a paso mediante gobernanza.** La creación de bóvedas está cerrada en mainnet en la actualización y se abre solo tras una votación de gobernanza separada. El 20 de diciembre de 2026 a las 22:34 UTC, antes de la actualización, la misma ruta en la API de mainnet respondió `501 Not Implemented`, porque el módulo aún no está en la versión en ejecución. Tras la actualización, lee `creation_enabled` en la ruta de parámetros para ver el estado actual.
+**Mainnet (`qorechain-vladi`): integrada en la v3.3.0, se abre en mainnet paso a paso mediante gobernanza.** La creación de bóvedas está cerrada en mainnet en la actualización y se abre solo tras una votación de gobernanza separada. El 20 de diciembre de 2026 a las 22:34 UTC, antes de la actualización, la misma ruta en la API de mainnet respondió `501 Not Implemented`, porque el módulo aún no estaba en la versión en ejecución. La mainnet ejecuta la v3.3.0 desde el 22 de diciembre de 2026 (altura 4,881,500, propuesta de gobernanza 22) y la creación de bóvedas está cerrada allí (`creation_enabled` es `false`, leído el 22 de diciembre de 2026). Lee `creation_enabled` en la ruta de parámetros para ver el estado actual.
 :::
 
 ---

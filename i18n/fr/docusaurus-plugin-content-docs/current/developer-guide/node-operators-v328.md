@@ -8,7 +8,7 @@ sidebar_position: 11
 # Opérateurs de nœuds : liste de contrôle v3.2.8
 
 :::note Les réseaux exécutent des versions plus récentes
-Le mainnet `qorechain-vladi` exécute la **v3.2.10** depuis le 9 décembre 2026 (hauteur 4,653,500, proposition de gouvernance accélérée 21) et le testnet `qorechain-diana` exécute la **v3.3.0** depuis le 8 décembre 2026 (hauteur 11,529,500, proposition accélérée du testnet 73). Un nœud qui rejoint le réseau maintenant installe la version que le [manifeste](#manifest) indique : v3.2.10 sur le mainnet, v3.3.0 sur le testnet. Les réglages de cette page ont été introduits par la v3.2.8.
+Le mainnet `qorechain-vladi` exécute la **v3.3.0** depuis le 22 décembre 2026 (hauteur 4,881,500, proposition de gouvernance 22 ; v3.2.10 à partir du 9 décembre 2026, hauteur 4,653,500, proposition de gouvernance accélérée 21) et le testnet `qorechain-diana` exécute la **v3.3.0** depuis le 8 décembre 2026 (hauteur 11,529,500, proposition accélérée du testnet 73). Un nœud qui rejoint le réseau maintenant installe la version que le [manifeste](#manifest) indique : v3.3.0 sur les deux réseaux. Les réglages de cette page ont été introduits par la v3.2.8.
 :::
 
 La version **v3.2.8** a atteint le testnet `qorechain-diana` le 12 novembre 2026 (hauteur 9,929,500) et le mainnet `qorechain-vladi` le 18 novembre 2026 (hauteur 4,273,000, proposition de gouvernance 17). Le mainnet exécutait la v3.2.7 depuis le 12 novembre 2026 (hauteur 4,164,600, proposition de gouvernance 16). Tout ce que dit cette page s'applique aussi à un nœud mainnet ; les exemples utilisent les points de terminaison du testnet sauf indication contraire.
@@ -32,7 +32,7 @@ Copiez le **dossier entier**, pas des fichiers isolés. Une ligne `COPY lib/ ...
 
 ```bash
 # mainnet bundle; on the testnet use the bundle its manifest names
-tar -xzf qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz
+tar -xzf qorechaind-v3.3.0-linux-amd64.tar.gz
 sudo cp qorechaind /usr/local/bin/qorechaind
 sudo cp -r lib/. /opt/qorechain/lib/
 ```
@@ -116,22 +116,22 @@ Le manifeste est la source de vérité pour savoir quel binaire installer :
 curl -s https://download.qore.host/testnet/latest.json | jq '{version, minCompatible, upgradeType, upgradeHeight, binary: .binary.url}'
 ```
 
-Lus le 11 décembre 2026, les deux manifestes indiquaient :
+Lus le 22 décembre 2026 (valeurs du testnet inchangées depuis le 11 décembre 2026), les deux manifestes indiquaient :
 
 | Champ | Testnet (`/testnet/latest.json`) | Mainnet (`/mainnet/latest.json`) |
 | --- | --- | --- |
-| `version` | `3.3.0` | `3.2.10` |
-| `minCompatible` | `3.3.0` | `3.2.9` |
-| `upgradeHeight` | `11529500` | `4653500` |
-| Paquet | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.2.10-final-r3-linux-amd64.tar.gz` |
-| Taille en octets | 109,289,458 | 111,889,348 |
-| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `0711d662af0ac28f065d51cd28926bf0ed77a8673fac7737ae6713d3c95986e3` |
+| `version` | `3.3.0` | `3.3.0` |
+| `minCompatible` | `3.3.0` | `3.2.10` |
+| `upgradeHeight` | `11529500` | `4881500` |
+| Paquet | `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` | `qorechaind-v3.3.0-linux-amd64.tar.gz` |
+| Taille en octets | 109,289,458 | 109,615,585 |
+| SHA-256 | `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7` | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 
 Le manifeste en direct fait foi. Comparez `version` avec `minCompatible` avant de vous fier à `binary.url`, et contrôlez l'archive avec le `sha256` du même fichier.
 
 ## 8. Mettre à niveau un nœud encore en v3.2.7 {#upgrade-from-v327}
 
-La hauteur de mise à niveau v3.2.8 est dépassée sur les deux réseaux (testnet 9,929,500 ; mainnet 4,273,000) : un nœud encore en v3.2.7 s'arrête donc à cette hauteur avec `UPGRADE "v3.2.8" NEEDED`. Son état est conservé. Le manifeste indique désormais une version plus récente : un nœud aussi en retard a donc d'autres hauteurs de mise à niveau à franchir après la v3.2.8 : sur le testnet, la v3.2.9 à 10,424,000, la v3.2.10 à 10,654,800 et la v3.3.0 à 11,529,500 ; sur le mainnet, la v3.2.9 à 4,420,000 et la v3.2.10 à 4,653,500 (voir [Mises à niveau](/developer-guide/running-a-node#upgrades)). Les étapes pour la hauteur v3.2.8 sont :
+La hauteur de mise à niveau v3.2.8 est dépassée sur les deux réseaux (testnet 9,929,500 ; mainnet 4,273,000) : un nœud encore en v3.2.7 s'arrête donc à cette hauteur avec `UPGRADE "v3.2.8" NEEDED`. Son état est conservé. Le manifeste indique désormais une version plus récente : un nœud aussi en retard a donc d'autres hauteurs de mise à niveau à franchir après la v3.2.8 : sur le testnet, la v3.2.9 à 10,424,000, la v3.2.10 à 10,654,800 et la v3.3.0 à 11,529,500 ; sur le mainnet, la v3.2.9 à 4,420,000, la v3.2.10 à 4,653,500 et la v3.3.0 à 4,881,500 (voir [Mises à niveau](/developer-guide/running-a-node#upgrades)). Les étapes pour la hauteur v3.2.8 sont :
 
 1. Procurez-vous l'archive v3.2.8 et vérifiez son SHA-256 (le paquet du mainnet était `qorechaind-v3.2.8-b3-linux-amd64.tar.gz`, 107,091,599 octets, SHA-256 `ead3f3e869d1fe52229b683d3d7c206fca7e56d6f984a2b721f3fb21cb0b9954`).
 2. Arrêtez le nœud.
@@ -145,7 +145,7 @@ curl -s localhost:26657/status | jq '.result.sync_info.catching_up'
 curl -s https://api-testnet.qore.host/qorechain/svm/v1/params | jq '.params.enabled'
 ```
 
-Un nouveau nœud n'a pas besoin de ces étapes : il démarre avec la version que le manifeste de son réseau indique (v3.2.10 sur le mainnet, v3.3.0 sur le testnet) ; voir [Connexion au testnet](/getting-started/connecting-to-testnet) pour la synchronisation d'état et les pairs, et [Exécution d'un nœud](/developer-guide/running-a-node#upgrades) pour l'historique des mises à niveau.
+Un nouveau nœud n'a pas besoin de ces étapes : il démarre avec la version que le manifeste de son réseau indique (v3.3.0 sur les deux réseaux) ; voir [Connexion au testnet](/getting-started/connecting-to-testnet) pour la synchronisation d'état et les pairs, et [Exécution d'un nœud](/developer-guide/running-a-node#upgrades) pour l'historique des mises à niveau.
 
 ## Limites et erreurs
 

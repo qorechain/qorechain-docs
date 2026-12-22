@@ -11,7 +11,7 @@ Quantum Vault, QoreChain üzerindeki varlıklar için bir kasadır. Hesabınız 
 :::note Nerede canlı
 **Test ağı (`qorechain-diana`): şu anda canlı.** Yönetişim önerisi 75, 11 Aralık 2026'da kabul edildi ve kasa oluşturma açıktır. 20 Aralık 2026'da 22:34 UTC'de, herkese açık test ağı API'sinde `GET /qorechain/qvault/v1/params`, `creation_enabled: true` döndürdü.
 
-**Ana ağ (`qorechain-vladi`): v3.3.0'a yerleşiktir ve ana ağda yönetişim yoluyla adım adım açılır.** Kasa oluşturma, ana ağda yükseltmede kapalıdır ve yalnızca ayrı bir yönetişim oylamasından sonra açılır. 20 Aralık 2026'da 22:34 UTC'de, yükseltmeden önce, ana ağ API'sindeki aynı rota `501 Not Implemented` yanıtı verdi, çünkü modül henüz çalışan sürümde yoktur. Yükseltmeden sonra, mevcut durumu görmek için params rotasında `creation_enabled` değerini okuyun.
+**Ana ağ (`qorechain-vladi`): v3.3.0'a yerleşiktir ve ana ağda yönetişim yoluyla adım adım açılır.** Kasa oluşturma, ana ağda yükseltmede kapalıdır ve yalnızca ayrı bir yönetişim oylamasından sonra açılır. 20 Aralık 2026'da 22:34 UTC'de, yükseltmeden önce, ana ağ API'sindeki aynı rota `501 Not Implemented` yanıtı verdi, çünkü modül henüz çalışan sürümde yoktu. Ana ağ 22 Aralık 2026'dan beri v3.3.0 çalıştırır (yükseklik 4.881.500, yönetişim önerisi 22) ve kasa oluşturma orada kapalıdır (`creation_enabled` değeri `false`, 22 Aralık 2026'da okundu). Mevcut durumu görmek için params rotasında `creation_enabled` değerini okuyun.
 :::
 
 ---

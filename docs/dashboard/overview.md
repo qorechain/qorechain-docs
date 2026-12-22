@@ -59,7 +59,7 @@ The header shows the network you are on and lets you switch. The choice is remem
 
 | Network | Chain ID | When to use it |
 | --- | --- | --- |
-| **Mainnet** | `qorechain-vladi` | Live network (first launched 7 June 2026; first block of the current chain 29 June 2026; running chain v3.2.10 since 9 December 2026) for real value. Non-custodial: you connect your own wallet. |
+| **Mainnet** | `qorechain-vladi` | Live network (first launched 7 June 2026; first block of the current chain 29 June 2026; running chain v3.3.0 since 22 December 2026) for real value. Non-custodial: you connect your own wallet. |
 | **Testnet** | `qorechain-diana` | Free environment (running chain v3.3.0 since 8 December 2026) with a Dashboard-managed test wallet and the [Faucet](/dashboard/faucet). |
 
 The native token is **QOR** (base denomination `uqor`, 1 QOR = 10^6 uqor). If you are new, start on testnet, claim tokens from the Faucet and try a first transfer before moving to mainnet.

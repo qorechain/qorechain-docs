@@ -6,12 +6,12 @@ sidebar_label: Novità della v3.3.0
 
 # Novità della v3.3.0
 
-La release v3.3.0 estende la protezione post-quantistica a tutto ciò che entra nella rete: account, blocchi, connessioni tra nodi, relay IBC e depositi del bridge. Aggiunge anche il Quantum Vault, la lane compatibile con Solana, il QoreChain Bridge e la possibilità di pagare il gas in USDT. La mainnet `qorechain-vladi` passa dalla v3.2.10 alla v3.3.0 all'altezza 4.881.500; la testnet `qorechain-diana` la esegue dall'8 dicembre 2026.
+La release v3.3.0 estende la protezione post-quantistica a tutto ciò che entra nella rete: account, blocchi, connessioni tra nodi, relay IBC e depositi del bridge. Aggiunge anche il Quantum Vault, la lane compatibile con Solana, il QoreChain Bridge e la possibilità di pagare il gas in USDT. La mainnet `qorechain-vladi` è passata dalla v3.2.10 alla v3.3.0 all'altezza 4.881.500 il 22 dicembre 2026 (proposta di governance 22); la testnet `qorechain-diana` la esegue dall'8 dicembre 2026.
 
 Nessun saldo, indirizzo, denominazione (`uqor`, 6 decimali) o chain id cambia e nulla viene migrato.
 
 :::note Due gruppi di funzionalità
-**Attive sulla mainnet all'aggiornamento:** le voci della [prima tabella](#live-on-mainnet). **Integrate nella v3.3.0, con apertura graduale sulla mainnet tramite governance:** le voci della [seconda tabella](#governance-opens). Sono attive oggi sulla testnet e restano chiuse sulla mainnet quando l'aggiornamento viene applicato. Ogni pagina collegata qui sotto indica su quale rete è attiva una funzionalità.
+**Attive sulla mainnet all'aggiornamento:** le voci della [prima tabella](#live-on-mainnet). **Integrate nella v3.3.0, con apertura graduale sulla mainnet tramite governance:** le voci della [seconda tabella](#governance-opens). Sono attive sulla testnet e restano chiuse sulla mainnet dall'aggiornamento. Ogni pagina collegata qui sotto indica su quale rete è attiva una funzionalità.
 :::
 
 ## Attive sulla mainnet all'aggiornamento {#live-on-mainnet}

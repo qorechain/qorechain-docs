@@ -10,7 +10,7 @@ sidebar_position: 12
 Das `x/rdk`-Modul stellt ein umfassendes Rollup Development Kit (RDK) bereit, mit dem Entwickler anwendungsspezifische Rollups auf QoreChain bereitstellen können. Es unterstützt vier Settlement-Paradigmen, mehrere Sequencer-Modi, austauschbare Datenverfügbarkeits-Backends und KI-gestützte Konfigurationsoptimierung.
 
 :::caution Frühphasige Funktion
-Das Modul ist auf Mainnet (Chain-Version **v3.2.10** seit dem 9. Dezember 2026) und Testnet (**v3.3.0** seit dem 8. Dezember 2026) bereitgestellt. **Im Mainnet existiert kein Rollup** (geprüft am 11. Dezember 2026). Das Testnet hat Rollups; `GET /qorechain/rdk/v1/rollups` listet sie auf. Mehrere der unten beschriebenen Funktionen sind heute nicht Ende-zu-Ende nutzbar; der jeweilige Status ist dort angegeben, wo die Funktion beschrieben wird. Die Anleitung für Entwickler finden Sie unter [Rollups Overview](/rollups/overview).
+Das Modul ist auf Mainnet (Chain-Version **v3.3.0** seit dem 22. Dezember 2026, nach v3.2.10 ab dem 9. Dezember 2026) und Testnet (**v3.3.0** seit dem 8. Dezember 2026) bereitgestellt. **Im Mainnet existiert kein Rollup** (geprüft am 11. Dezember 2026). Das Testnet hat Rollups; `GET /qorechain/rdk/v1/rollups` listet sie auf. Mehrere der unten beschriebenen Funktionen sind heute nicht Ende-zu-Ende nutzbar; der jeweilige Status ist dort angegeben, wo die Funktion beschrieben wird. Die Anleitung für Entwickler finden Sie unter [Rollups Overview](/rollups/overview).
 :::
 
 ---

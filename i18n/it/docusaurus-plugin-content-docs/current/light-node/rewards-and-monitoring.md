@@ -55,7 +55,7 @@ Dalla v3.3.0 il tuo uptime è conteggiato sugli **ultimi 14 giorni** di tempo di
 
 - **Sotto l'80% un nodo non guadagna nulla** (`min_uptime_for_rewards` è `0.80`); a quella soglia o sopra, un uptime più alto significa una quota maggiore delle ricompense.
 - **Un'interruzione viene dimenticata dopo 14 giorni.** Un nodo tornato da una lunga interruzione torna a guadagnare dopo circa **11 giorni** di heartbeat regolari. Risale gradualmente; non salta all'uptime pieno.
-- **Il tuo storico all'aggiornamento viene mantenuto.** I conteggi che un nodo ha quando la v3.3.0 viene applicata restano nella sua finestra fino a 14 giorni dopo il suo prossimo heartbeat. Nulla viene azzerato.
+- **Il tuo storico all'aggiornamento viene mantenuto.** I conteggi che un nodo ha quando la v3.3.0 è stata applicata restano nella sua finestra fino a 14 giorni dopo il suo prossimo heartbeat. Nulla viene azzerato.
 - **Registrarsi di nuovo non azzera lo storico.** La finestra di 14 giorni si ferma mentre un nodo è senza registrazione e continua dopo. L'intervallo dell'heartbeat vale ancora, e il nodo non guadagna nulla finché la nuova registrazione non ha inviato il suo primo heartbeat. Fino ad allora la chain mostra il suo uptime come `0`.
 - **Le ricompense già guadagnate** vengono pagate all'account dell'operatore quando un nodo annulla la registrazione.
 - **La pausa dell'aggiornamento non costa nulla.** La scadenza è conteggiata in blocchi, quindi la breve pausa senza blocchi durante il passaggio non costa uptime.

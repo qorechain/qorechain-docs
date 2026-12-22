@@ -9,13 +9,13 @@ sidebar_position: 10
 
 リリース <strong>v3.3.0</strong> では、ノード運用者の作業が 5 か所で変わります。アップグレード自体（新しいバイナリと新しい `lib/` フォルダ）、ポスト量子コンセンサス用の 2 つ目のバリデータ鍵ファイル、ハイブリッドのポスト量子 p2p ハンドシェイク、ステートシンクのためのポスト量子の信頼の起点、そして非常に大きな `tx_search` と `block_search` の応答の制限です。このページでは、手順を順番に、避けるべき間違いとともに示します。
 
-<strong>稼働状況。</strong>テストネット `qorechain-diana` は 2026年12月8日（ブロック高 11,529,500）から v3.3.0 を実行しています。メインネット `qorechain-vladi` では、v3.3.0 はブロック高 <strong>4,881,500</strong>（2026年12月22日火曜日 09:48 UTC 頃、ガバナンス提案 22）で適用されます。残高、アドレス、デノミネーション（`uqor`、小数点以下 6 桁）、チェーン ID は変わらず、移行されるものもありません。リリース全体については[v3.3.0 へのアップグレード](/developer-guide/upgrade-v330)を参照してください。以前のノードチェックリストについては[ノード運用者 v3.2.8](/developer-guide/node-operators-v328)を参照してください。
+<strong>稼働状況。</strong>テストネット `qorechain-diana` は 2026年12月8日（ブロック高 11,529,500）から v3.3.0 を実行しています。メインネット `qorechain-vladi` では、v3.3.0 はブロック高 <strong>4,881,500</strong>（2026年12月22日火曜日 09:50 UTC、ガバナンス提案 22。v3.2.10 は 12月9日からブロック高 4,653,500 で実行されていました。提案 21）で適用されました。残高、アドレス、デノミネーション（`uqor`、小数点以下 6 桁）、チェーン ID は変わらず、移行されるものもありません。リリース全体については[v3.3.0 へのアップグレード](/developer-guide/upgrade-v330)を参照してください。以前のノードチェックリストについては[ノード運用者 v3.2.8](/developer-guide/node-operators-v328)を参照してください。
 
 ## 手順の一覧 {#steps}
 
 | いつ | 誰が | 手順 |
 | --- | --- | --- |
-| ブロック高の前 | すべてのノード | v3.2.10 のままにします。v3.3.0 のパッケージをダウンロードし、sha256 を確認し、ステージング用フォルダに展開して、そこで `check-libs` を実行します。 |
+| ブロック高の前 | すべてのノード | 前のリリース（メインネットでは v3.2.10）のままにします。v3.3.0 のパッケージをダウンロードし、sha256 を確認し、ステージング用フォルダに展開して、そこで `check-libs` を実行します。 |
 | ブロック高の前 | バリデータ | `config/priv_validator_key.json` と、作成された後は `config/priv_validator_pq_key.json` をバックアップします。 |
 | ブロック高の前 | 取引所、Docker、新規ノード | ステートシンクの設定（`trust_pq_hash` または `allow_classical_only`）を決めます。[ステートシンク](#state-sync)を参照してください。 |
 | ブロック高で | すべてのノード | ノードは `UPGRADE "v3.3.0" NEEDED` で停止します。`qorechaind` と `lib/` フォルダ全体を置き換えて再起動します。 |
@@ -27,7 +27,7 @@ sidebar_position: 10
 
 ## 1. バイナリをアップグレードする {#upgrade}
 
-<strong>停止するまでは v3.2.10 のままにしてください。</strong>このリリースは調整されたガバナンスアップグレードです。アップグレードは、プランのブロック高でそこで動いているバイナリによって適用されるため、それまで v3.2.10 を動かし続けてください。ブロック高 4,881,500 で、v3.2.10 のノードは `UPGRADE "v3.3.0" NEEDED` というメッセージとともに停止します。これは意図された動作です。切り替え中は、ブロックが生成されない短い停止があり、RPC、REST、EVM、SVM のエンドポイントは停止するかエラーを返します。あなたのノードから読み取るサービスは、これをやり過ごせる必要があります。
+<strong>停止するまでは前のリリースのままにしてください。</strong>このリリースは調整されたガバナンスアップグレードです。アップグレードは、プランのブロック高でそこで動いているバイナリによって適用されるため、ノードはそれまで古いリリースを動かし続けます。メインネットでは、ブロック高 4,881,500 で、v3.2.10 のままのノードは `UPGRADE "v3.3.0" NEEDED` というメッセージとともに停止しました。これは意図された動作です。切り替え中は、ブロックが生成されない短い停止があり、RPC、REST、EVM、SVM のエンドポイントは停止するかエラーを返します。あなたのノードから読み取るサービスは、これをやり過ごせる必要があります。
 
 ### ダウンロードと確認 {#download}
 
@@ -36,7 +36,7 @@ sidebar_position: 10
 | [`qorechaind-v3.3.0-linux-amd64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz) | `ca3edad2f35056a1ab2c00614f19d8c8ddce2c3947e66360218ae68adaa059dd` |
 | [`qorechaind-v3.3.0-linux-arm64.tar.gz`](https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-arm64.tar.gz) | `3b2e275ae124c862de93488fef6d0ad4dd80823e583d4f65d07ffdec1e9ab99d` |
 
-マニフェスト [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) は、amd64 パッケージとその sha256（`binary.url`、`binary.sha256`）、アップグレードのブロック高（`upgradeHeight`）、`minCompatible` を示します。2026年12月20日に確認: 両方のパッケージとマニフェストが応答し、マニフェストの `version` は `3.3.0`、`upgradeType` は `height`、`upgradeHeight` は 4,881,500、`minCompatible` は `3.2.10` でした。マニフェストに載っているのは amd64 パッケージのみです。上の arm64 の sha256 は、リリースとともに公開されたものです。
+マニフェスト [`https://download.qore.host/mainnet/latest.json`](https://download.qore.host/mainnet/latest.json) は、amd64 パッケージとその sha256（`binary.url`、`binary.sha256`）、アップグレードのブロック高（`upgradeHeight`）、`minCompatible` を示します。2026年12月22日に読み取り: マニフェストの `version` は `3.3.0`、`upgradeType` は `height`、`upgradeHeight` は 4,881,500、`minCompatible` は `3.2.10` で、バンドルは 109,615,585 バイトです。マニフェストに載っているのは amd64 パッケージのみです。上の arm64 の sha256 は、リリースとともに公開されたものです。
 
 ```bash
 curl -fLO https://download.qore.host/mainnet/qorechaind-v3.3.0-linux-amd64.tar.gz
@@ -147,7 +147,7 @@ qorechaind query pqc consensus-key <cons-address>      # hex or valcons address
 - <strong>鍵の変更:</strong>ボンドされたバリデータがポスト量子鍵を変更できるのは、`key_change_min_blocks`（17,280 ブロック、約 1 日。ガバナンスで下げられます）あたり最大 1 回です。<strong>置き換えられた鍵は二度と登録できません。</strong>ローテーションは常に新しい鍵に対して行われ、置き換えられた鍵の古いバックアップはその後は役に立ちません。次の鍵は `gen-consensus-key --next` で作成し、`register-consensus-key --next` で登録します。ノードは登録の 2 ブロック後に自動で切り替わります。
 - 有効化後、ライトクライアント攻撃のエビデンスは拒否されるため、ライトクライアント攻撃をオンチェーンで報告することはできなくなります。二重署名は、重複投票のエビデンスを通じて引き続き処罰され、両方の投票がポスト量子で検証されます。
 
-メインネットについての注記: ポスト量子コンセンサスはアップグレード時にメインネットで稼働しますが、すべてのバリデータが登録するまで、チェーンは従来どおりの署名を続けます。テストネットについての注記: テストネットでは有効です（上のステータスを参照）。
+メインネットについての注記: ポスト量子コンセンサスは 2026年12月22日のアップグレードでメインネットに来ましたが、すべてのバリデータが登録するまで、チェーンは従来どおりの署名を続けます。テストネットについての注記: テストネットでは有効です（上のステータスを参照）。
 
 ## 4. ハイブリッド p2p {#hybrid-p2p}
 

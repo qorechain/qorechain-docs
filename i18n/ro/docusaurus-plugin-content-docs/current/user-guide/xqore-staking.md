@@ -10,7 +10,7 @@ sidebar_position: 4
 Această pagină descrie mecanismul de staking de guvernanță xQORE **așa cum a fost proiectat**, în care deținătorii de QOR și-ar bloca token-urile pentru o putere de guvernanță sporită, cu un model de rebase PvP care recompensează participanții pe termen lung. **xQORE nu poate fi folosit astăzi pe niciuna dintre rețele**; nimic din această pagină nu este încă ceva ce poți face.
 
 :::warning Încă nelansat
-xQORE este activat în geneză, dar **nu poate fi folosit** pe mainnet (`qorechain-vladi`, versiunea de nod **v3.2.10** din 9 decembrie 2026) sau pe testnet (`qorechain-diana`, versiunea de nod **v3.3.0** din 8 decembrie 2026). Nu există nicio tranzacție de blocare sau deblocare, deci nu există `tx xqore lock` / `unlock`, niciun QOR nu poate fi blocat, iar nimeni nu deține xQORE. Există query-uri doar pentru citire, care returnează totaluri zero (verificat la 11 decembrie 2026): `GET /qorechain/xqore/v1/params`, `/position/{address}` și `/totals`, `qorechaind query xqore position|totals|params`, iar doar pe testnet metoda `qor_getXQOREPosition`.
+xQORE este activat în geneză, dar **nu poate fi folosit** pe mainnet (`qorechain-vladi`, versiunea de nod **v3.3.0** din 22 decembrie 2026) sau pe testnet (`qorechain-diana`, versiunea de nod **v3.3.0** din 8 decembrie 2026). Nu există nicio tranzacție de blocare sau deblocare, deci nu există `tx xqore lock` / `unlock`, niciun QOR nu poate fi blocat, iar nimeni nu deține xQORE. Există query-uri doar pentru citire, care returnează totaluri zero (verificat la 11 decembrie 2026): `GET /qorechain/xqore/v1/params`, `/position/{address}` și `/totals`, `qorechaind query xqore position|totals|params`, iar doar pe testnet metoda `qor_getXQOREPosition`.
 :::
 
 ---
@@ -54,7 +54,7 @@ Dacă vrei să participi acum la guvernanță, deleagă QOR unui validator (vezi
 
 ## Stakingul cu blocare în timp este o funcționalitate diferită (v3.2.4) {#staking-tiers}
 
-Versiunea **v3.2.4**, care rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026 (înălțimea 3,742,566, propunerea de guvernanță 13; mainnet rulează v3.2.5 din 29 octombrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie 2026, v3.2.9 din 26 noiembrie 2026 și v3.2.10 din 9 decembrie 2026), adaugă un modul separat, `x/stakingtier`, pentru **staking opțional cu blocare în timp**. Nu este xQORE: nu emite xQORE, nu schimbă puterea de vot și nu atinge parametrii xQORE de mai sus. Pe scurt:
+Versiunea **v3.2.4**, care rulează pe testnet din 19 octombrie 2026 și pe mainnet din 23 octombrie 2026 (înălțimea 3,742,566, propunerea de guvernanță 13; mainnet rulează v3.2.5 din 29 octombrie 2026, v3.2.6 din 4 noiembrie 2026, v3.2.7 din 12 noiembrie 2026, v3.2.8 din 18 noiembrie 2026, v3.2.9 din 26 noiembrie 2026, v3.2.10 din 9 decembrie 2026 și v3.3.0 din 22 decembrie 2026), adaugă un modul separat, `x/stakingtier`, pentru **staking opțional cu blocare în timp**. Nu este xQORE: nu emite xQORE, nu schimbă puterea de vot și nu atinge parametrii xQORE de mai sus. Pe scurt:
 
 * Un delegator blochează o delegare către un validator pentru un termen ales (modulul oferă 3, 6 și 12 luni). Cât timp blocarea este în curs, suma blocată nu poate fi dedelegată sau redelegată, prin nicio cale de mesaj (o tranzacție, authz, un contract sau guvernanța).
 * Blocările au o dimensiune minimă și o limită privind câte poate deține un delegator; citiți-le de la `GET /qorechain/stakingtier/v1/params`.
