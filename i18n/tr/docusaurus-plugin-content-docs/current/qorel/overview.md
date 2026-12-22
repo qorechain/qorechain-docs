@@ -11,7 +11,7 @@ QORel, QoreChain'in IBC relayer'ıdır. Relayer, iki zincir arasında IBC paketl
 
 QoreChain, her yerel hat işleminde hibrit kuantum sonrası imza (secp256k1 artı ML-DSA-87, FIPS 204) ister; standart bir relayer bunu üretmez, bu yüzden QoreChain onun işlemlerini reddeder. QORel, QoreChain için bu imzayı ekler ve diğer tüm Cosmos SDK zincirlerini standart biçimde imzalar. Tek bir ikili dosyadır (`qorel`) ve Apache-2.0 lisansıyla yayımlanır. Informal Systems'in yazdığı IBC relayer'ı (Apache-2.0) [Hermes](https://github.com/informalsystems/hermes) 1.13.3'ün bir çatalıdır; relayer motorunun emeği onlara aittir ve QORel, ek imza gerektirmeyen her zincir için Hermes'in komutlarını ve yapılandırmasını korur.
 
-QORel 0.1.0 **yalnızca testnet içindir**. QoreChain testnet'i `qorechain-diana` ile Cosmos Hub genel testnet'i (zincir kimliği `provider`) arasında röle yapmıştır. Mainnet IBC henüz açık değildir; mainnet desteği, orada bir kanal açıldığında gelecektir.
+QORel 0.1.2 **yalnızca testnet içindir**. QoreChain testnet'i `qorechain-diana` ile Cosmos Hub genel testnet'i (zincir kimliği `provider`) arasında röle yapmıştır. Mainnet IBC henüz açık değildir; mainnet desteği, orada bir kanal açıldığında gelecektir.
 
 ## Yenilikler {#innovations}
 
@@ -101,9 +101,9 @@ Bu bölümdeki sayfalar:
 
 | Nerede | Ne | Sürüm |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Kaynak, sorunlar ve tarball'ların, `.deb`, `.rpm`, `SHA256SUMS` ve derleme doğrulamalarının bulunduğu sürüm sayfası | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | Container imajı (amd64 ve arm64, distroless, root olmayan, cosign imzalı) | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Kaynak, sorunlar ve tarball'ların, `.deb`, `.rpm`, `SHA256SUMS` ve derleme doğrulamalarının bulunduğu sürüm sayfası | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | Container imajı (amd64 ve arm64, distroless, root olmayan, cosign imzalı) | 0.1.2 |
 | `qorel-signer` crate'i | İmzalayıcı katmanı; `cargo add qorel-signer` veya depoda `crates/qorel-signer` altında git bağımlılığı olarak | crates.io (0.1.0, 11 Kasım 2026'da yayımlandı) |
 
 Lisans: Apache-2.0. QORel, telif hakkı Informal Systems Inc. ve Hermes yazarlarına ait olan, o da Apache-2.0 olan Hermes'ten türetilmiştir; deponun `NOTICE` dosyası atıfı içerir. Komutlar ve bir indirmenin nasıl doğrulanacağı için [Kurulum](/qorel/install) sayfasına bakın.

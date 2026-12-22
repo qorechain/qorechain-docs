@@ -148,7 +148,7 @@ curl -s https://api-testnet.qore.host/ibc/apps/transfer/v1/denoms
 - **ネットワーク。** テストネット `qorechain-diana` と Cosmos Hub 公開テストネットのみ。
 - **必要なもの。** QORel、ご自身が運用する QoreChain テストネットノード（RPC、gRPC、WebSocket）、Hub テストネットに到達できるエンドポイント、各チェーンの資金のあるリレイヤーアカウント 1 つ、およびそれぞれのニーモニックを入れたファイル。
 - **費用。** 手数料はテストトークンのみです。QoreChain では、ガス × 価格で、下限はガス 1 あたり 0.1 uqor、未使用のガスの返金はありません。
-- **コンテナを使う方。** 上記の各コマンドを `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>` として実行し、ニーモニックファイルはマウントしたディレクトリの中に置きます。`start` は常時稼働のコンテナとして実行します（[インストール](/qorel/install#container)）。
+- **コンテナを使う方。** 上記の各コマンドを `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>` として実行し、ニーモニックファイルはマウントしたディレクトリの中に置きます。`start` は常時稼働のコンテナとして実行します（[インストール](/qorel/install#container)）。
 
 ## 公開場所 {#where-published}
 

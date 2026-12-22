@@ -148,7 +148,7 @@ Un trasferimento che non viene consegnato prima del suo timeout viene rimborsato
 - **Rete.** Solo la testnet `qorechain-diana` e la testnet pubblica di Cosmos Hub.
 - **Ti serve.** QORel, un nodo testnet di QoreChain che gestisci tu (RPC, gRPC e WebSocket), endpoint raggiungibili per la testnet dell'Hub, un account relayer con fondi su ciascuna chain e la mnemonica di ciascuno in un file.
 - **Costi.** Solo commissioni in token di prova: su QoreChain, gas per un prezzo con un minimo di 0,1 uqor per gas, senza rimborso del gas non utilizzato.
-- **Utenti di container.** Esegui ciascun comando qui sopra come `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>`, con i file delle mnemoniche dentro la directory montata, e `start` come container di lunga durata ([Installazione](/qorel/install#container)).
+- **Utenti di container.** Esegui ciascun comando qui sopra come `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>`, con i file delle mnemoniche dentro la directory montata, e `start` come container di lunga durata ([Installazione](/qorel/install#container)).
 
 ## Dove è pubblicato {#where-published}
 

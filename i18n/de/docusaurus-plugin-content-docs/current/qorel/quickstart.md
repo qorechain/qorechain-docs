@@ -148,7 +148,7 @@ Ein Transfer, der nicht vor seinem Timeout zugestellt wird, wird vom Relayer dem
 - **Netzwerk.** Nur das Testnet `qorechain-diana` und das öffentliche Testnet des Cosmos Hub.
 - **Sie brauchen.** QORel, einen QoreChain-Testnet-Node, den Sie betreiben (RPC, gRPC und WebSocket), erreichbare Endpunkte für das Hub-Testnet, ein aufgeladenes Relayer-Konto auf jeder Chain und die Mnemonic für jedes in einer Datei.
 - **Kosten.** Nur Gebühren in Testtoken: auf QoreChain Gas mal ein Preis mit einer Untergrenze von 0,1 uqor pro Gas, ohne Rückerstattung von ungenutztem Gas.
-- **Container-Nutzer.** Führen Sie jeden obigen Befehl als `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>` aus, mit den Mnemonic-Dateien im eingebundenen Verzeichnis, und `start` als dauerhaft laufenden Container ([Installation](/qorel/install#container)).
+- **Container-Nutzer.** Führen Sie jeden obigen Befehl als `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>` aus, mit den Mnemonic-Dateien im eingebundenen Verzeichnis, und `start` als dauerhaft laufenden Container ([Installation](/qorel/install#container)).
 
 ## Wo es veröffentlicht ist {#where-published}
 

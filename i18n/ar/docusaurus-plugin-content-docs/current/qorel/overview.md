@@ -11,7 +11,7 @@ QORel هو مُرحِّل IBC الخاص بـ QoreChain. المُرحِّل هو
 
 تشترط QoreChain توقيعًا هجينًا ما بعد كمومي (secp256k1 مع ML-DSA-87، FIPS 204) على كل معاملة في المسار الأصلي، ولا ينتجه المُرحِّل الأصلي، فترفض QoreChain معاملاته. يضيف QORel هذا التوقيع لـ QoreChain ويوقّع كل سلسلة أخرى مبنية على Cosmos SDK بالطريقة القياسية. وهو ملف تنفيذي واحد هو `qorel`، صدر بترخيص Apache-2.0. وهو تفرّع (fork) عن [Hermes](https://github.com/informalsystems/hermes) 1.13.3، مُرحِّل IBC الذي كتبته Informal Systems (Apache-2.0)؛ والفضل في محرك الترحيل يعود إليهم، ويحتفظ QORel بأوامر Hermes وإعداداته لكل سلسلة لا تحتاج إلى التوقيع الإضافي.
 
-الإصدار QORel 0.1.0 **لشبكة الاختبار فقط**. وقد رحّل بين شبكة اختبار QoreChain `qorechain-diana` وشبكة اختبار Cosmos Hub العامة (معرّف السلسلة `provider`). IBC على الشبكة الرئيسية غير مفتوح بعد؛ وسيأتي دعم الشبكة الرئيسية لاحقًا، عند فتح قناة هناك.
+الإصدار QORel 0.1.2 **لشبكة الاختبار فقط**. وقد رحّل بين شبكة اختبار QoreChain `qorechain-diana` وشبكة اختبار Cosmos Hub العامة (معرّف السلسلة `provider`). IBC على الشبكة الرئيسية غير مفتوح بعد؛ وسيأتي دعم الشبكة الرئيسية لاحقًا، عند فتح قناة هناك.
 
 ## الابتكارات {#innovations}
 
@@ -101,9 +101,9 @@ qorel start
 
 | أين | ماذا | الإصدار |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | المصدر والمشكلات وصفحة الإصدارات التي فيها الأرشيفات و`.deb` و`.rpm` و`SHA256SUMS` وشهادات البناء | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | صورة الحاوية (amd64 وarm64، بلا توزيعة، بلا صلاحيات الجذر، موقّعة بـ cosign) | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | المصدر والمشكلات وصفحة الإصدارات التي فيها الأرشيفات و`.deb` و`.rpm` و`SHA256SUMS` وشهادات البناء | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | صورة الحاوية (amd64 وarm64، بلا توزيعة، بلا صلاحيات الجذر، موقّعة بـ cosign) | 0.1.2 |
 | الحزمة `qorel-signer` | طبقة الموقِّع؛ `cargo add qorel-signer`، أو المستودع عند `crates/qorel-signer` كاعتمادية git | crates.io (0.1.0، نُشرت في 11 نوفمبر 2026) |
 
 الترخيص: Apache-2.0. QORel مشتق من Hermes، حقوق النشر لـ Informal Systems Inc. ومؤلفي Hermes، وهو أيضًا Apache-2.0؛ ويحمل الملف `NOTICE` في المستودع الإسناد. راجع [التثبيت](/qorel/install) للأوامر ولكيفية التحقق من تنزيل.

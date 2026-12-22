@@ -148,7 +148,7 @@ Un transfer care nu este livrat înainte de expirare este rambursat expeditorulu
 - **Rețea.** Doar testnet-ul `qorechain-diana` și testnet-ul public Cosmos Hub.
 - **Aveți nevoie de.** QORel, un nod de testnet QoreChain pe care îl rulați (RPC, gRPC și WebSocket), endpoint-uri accesibile pentru testnet-ul Hub, un cont de relayer alimentat pe fiecare lanț și mnemonicul fiecăruia într-un fișier.
 - **Costuri.** Taxe doar în tokenuri de test: pe QoreChain, gas înmulțit cu un preț cu minim 0.1 uqor per gas, fără rambursarea gas-ului nefolosit.
-- **Utilizatori de containere.** Rulați fiecare comandă de mai sus ca `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>`, cu fișierele cu mnemonic în directorul montat, și `start` ca container de lungă durată ([Instalare](/qorel/install#container)).
+- **Utilizatori de containere.** Rulați fiecare comandă de mai sus ca `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>`, cu fișierele cu mnemonic în directorul montat, și `start` ca container de lungă durată ([Instalare](/qorel/install#container)).
 
 ## Unde este publicat {#where-published}
 

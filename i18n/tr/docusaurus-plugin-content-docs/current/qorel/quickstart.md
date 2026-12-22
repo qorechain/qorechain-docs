@@ -148,7 +148,7 @@ Zaman aşımından önce teslim edilmeyen bir transfer, relayer tarafından kayn
 - **Ağ.** Yalnızca testnet `qorechain-diana` ve Cosmos Hub genel testnet'i.
 - **Gerekenler.** QORel, çalıştırdığınız bir QoreChain testnet düğümü (RPC, gRPC ve WebSocket), Hub testnet'i için erişilebilir uç noktalar, her zincirde fonlanmış bir relayer hesabı ve her birinin mnemonic'i bir dosyada.
 - **Maliyetler.** Yalnızca test token'larıyla ücretler: QoreChain'de gas çarpı fiyat; taban gas başına 0,1 uqor'dur ve kullanılmayan gas iade edilmez.
-- **Container kullanıcıları.** Yukarıdaki her komutu `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>` olarak çalıştırın; mnemonic dosyaları bağlanan dizinin içinde olsun ve `start` uzun süre çalışan container olsun ([Kurulum](/qorel/install#container)).
+- **Container kullanıcıları.** Yukarıdaki her komutu `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>` olarak çalıştırın; mnemonic dosyaları bağlanan dizinin içinde olsun ve `start` uzun süre çalışan container olsun ([Kurulum](/qorel/install#container)).
 
 ## Nerede yayımlanır {#where-published}
 

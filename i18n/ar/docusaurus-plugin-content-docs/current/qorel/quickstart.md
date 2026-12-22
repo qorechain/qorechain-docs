@@ -148,7 +148,7 @@ curl -s https://api-testnet.qore.host/ibc/apps/transfer/v1/denoms
 - **الشبكة.** شبكة الاختبار `qorechain-diana` وشبكة اختبار Cosmos Hub العامة فقط.
 - **ما تحتاج إليه.** QORel، وعقدة شبكة اختبار QoreChain تشغّلها (RPC وgRPC وWebSocket)، ونقاط نهاية يمكن الوصول إليها لشبكة اختبار Hub، وحساب مُرحِّل ممول واحد على كل سلسلة، والعبارة السرية لكل منهما في ملف.
 - **التكاليف.** رسوم برموز الاختبار فقط: على QoreChain، الغاز مضروبًا في سعر بحد أدنى 0.1 uqor لكل وحدة غاز، دون استرداد للغاز غير المستخدم.
-- **مستخدمو الحاويات.** شغّل كل أمر أعلاه بالصيغة `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>`، مع ملفات العبارات السرية داخل المجلد المركَّب، وشغّل `start` بوصفه الحاوية طويلة الأمد ([التثبيت](/qorel/install#container)).
+- **مستخدمو الحاويات.** شغّل كل أمر أعلاه بالصيغة `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>`، مع ملفات العبارات السرية داخل المجلد المركَّب، وشغّل `start` بوصفه الحاوية طويلة الأمد ([التثبيت](/qorel/install#container)).
 
 ## أين يُنشر {#where-published}
 

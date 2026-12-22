@@ -11,7 +11,7 @@ QORel は QoreChain の IBC リレイヤーです。リレイヤーとは、2 �
 
 QoreChain は、すべてのネイティブレーンのトランザクションにハイブリッドのポスト量子署名（secp256k1 と ML-DSA-87、FIPS 204）を要求しますが、標準のリレイヤーはこれを生成しないため、QoreChain はそのトランザクションを拒否します。QORel は QoreChain 向けにこの署名を追加し、それ以外のすべての Cosmos SDK チェーンには標準の方法で署名します。`qorel` という 1 つのバイナリで、Apache-2.0 でリリースされています。これは、Informal Systems が開発した IBC リレイヤー（Apache-2.0）である [Hermes](https://github.com/informalsystems/hermes) 1.13.3 のフォークです。リレイヤーエンジンの功績は彼らのものであり、QORel は、追加の署名を必要としないチェーンについては、Hermes のコマンドと設定をそのまま維持します。
 
-QORel 0.1.0 は**テストネット専用**です。QoreChain テストネット `qorechain-diana` と Cosmos Hub 公開テストネット（チェーン ID `provider`）の間でリレーした実績があります。メインネットの IBC はまだ開かれていません。メインネットでチャネルが開かれた時点で、メインネットへの対応を行います。
+QORel 0.1.2 は**テストネット専用**です。QoreChain テストネット `qorechain-diana` と Cosmos Hub 公開テストネット（チェーン ID `provider`）の間でリレーした実績があります。メインネットの IBC はまだ開かれていません。メインネットでチャネルが開かれた時点で、メインネットへの対応を行います。
 
 ## 特長 {#innovations}
 
@@ -101,9 +101,9 @@ qorel start
 
 | 場所 | 内容 | バージョン |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | ソース、イシュー、および tarball、`.deb`、`.rpm`、`SHA256SUMS`、ビルド attestation を含むリリースページ | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | コンテナイメージ（amd64 と arm64、distroless、非 root、cosign 署名付き） | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | ソース、イシュー、および tarball、`.deb`、`.rpm`、`SHA256SUMS`、ビルド attestation を含むリリースページ | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | コンテナイメージ（amd64 と arm64、distroless、非 root、cosign 署名付き） | 0.1.2 |
 | `qorel-signer` クレート | シグナーレイヤー。`cargo add qorel-signer`、またはリポジトリの `crates/qorel-signer` を git 依存として指定 | crates.io（0.1.0、2026 年 11 月 11 日公開） |
 
 ライセンス: Apache-2.0。QORel は Hermes（著作権: Informal Systems Inc. および Hermes の作者）から派生しており、こちらも Apache-2.0 です。帰属表示はリポジトリの `NOTICE` ファイルに記載されています。コマンドとダウンロードの検証方法は[インストール](/qorel/install)を参照してください。

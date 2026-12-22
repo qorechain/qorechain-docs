@@ -96,7 +96,7 @@ cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Die Docker-Hub-Kopie trägt dieselbe Signatur, sodass derselbe Befehl sie mit `liviuepure/qorel:0.1.0` anstelle des Namens `ghcr.io` prüft. Die Docker-Hub-Kopie ist noch Version 0.1.0 (siehe [Wo es veröffentlicht ist](#where-published)).
+Die Docker-Hub-Kopie trägt dieselbe Signatur, sodass derselbe Befehl sie mit `liviuepure/qorel:0.1.2` anstelle des Namens `ghcr.io` prüft.
 
 ### Aus dem Quellcode {#from-source}
 
@@ -127,18 +127,16 @@ qorel --help
 | Kanal | Name | Version | Link |
 |---|---|---|---|
 | GitHub Releases | `qorel-v0.1.2-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.2 | [qorechain/QORel releases](https://github.com/qorechain/QORel/releases) |
-| Download-Spiegel | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
+| Download-Spiegel | `download.qore.host/qorel/v0.1.2/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.2 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
 | Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
 | Container-Registry | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
-| Container-Registry (Docker Hub) | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
+| Container-Registry (Docker Hub) | `liviuepure/qorel` | 0.1.2 | `docker pull liviuepure/qorel:0.1.2` |
 | Quellcode | `ibc-relayer-cli`, Binärdatei `qorel` | Tag `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
-
-Die Docker-Hub-Kopie und der Download-Mirror tragen noch 0.1.0. Sie wurden noch nicht auf 0.1.2 aktualisiert. Verwenden Sie für 0.1.2 GitHub Releases, `ghcr.io` oder Homebrew.
 
 ## Grenzen und bekannte Probleme {#limits}
 
 - **Kein Windows-Build.** Verwenden Sie den Container unter WSL2.
-- **Pre-Release, große Dateien.** Version 0.1.2 wird als GitHub-Pre-Release veröffentlicht. Jede Release-Datei ist etwa 110 MB groß, weil die Binärdateien noch nicht gestrippt sind. Das Image liegt auch auf Docker Hub als `liviuepure/qorel:0.1.0` (und `:latest`), das noch Version 0.1.0 ist, unter dem eigenen Namespace des Maintainers statt unter einem `qorechain`-Namespace.
+- **Pre-Release, große Dateien.** Version 0.1.2 wird als GitHub-Pre-Release veröffentlicht. Jede Release-Datei ist etwa 110 MB groß, weil die Binärdateien noch nicht gestrippt sind. Das Image liegt auch auf Docker Hub als `liviuepure/qorel:0.1.2` (und `:latest`) unter dem eigenen Namespace des Maintainers statt unter einem `qorechain`-Namespace.
 - **Version festlegen.** Die Befehle oben verwenden `0.1.2`. Verwenden Sie die Version, die Sie betreiben wollen, statt `latest`, und lesen Sie die [Release-Seite](https://github.com/qorechain/QORel/releases) für neuere.
 - **Ein Prozess pro Schlüssel.** Betreiben Sie den Paketdienst und einen Container nicht mit demselben Relayer-Schlüssel; zwei Prozesse, die mit demselben Schlüssel signieren, kämpfen um die Account-Sequenzen.
 - **Ort des Schlüsselspeichers.** Die Pakete legen Schlüssel unter `/var/lib/qorel` ab; der Container liest sie aus dem eingebundenen Verzeichnis; eine Tarball-Installation verwendet `~/.hermes/keys`, sofern die Konfiguration nicht `key_store_folder` setzt.

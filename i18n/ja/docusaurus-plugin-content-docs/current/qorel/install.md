@@ -96,7 +96,7 @@ cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Docker Hub のコピーにも同じ署名が付いているため、`ghcr.io` の名前の代わりに `liviuepure/qorel:0.1.0` を指定すれば、同じコマンドで検証できます。Docker Hub のコピーは今もバージョン 0.1.0 です（[公開場所](#where-published)を参照）。
+Docker Hub のコピーにも同じ署名が付いているため、`ghcr.io` の名前の代わりに `liviuepure/qorel:0.1.2` を指定すれば、同じコマンドで検証できます。
 
 ### ソースから {#from-source}
 
@@ -127,18 +127,16 @@ qorel --help
 | チャネル | 名前 | バージョン | リンク |
 |---|---|---|---|
 | GitHub Releases | `qorel-v0.1.2-<target>.tar.gz`、`.deb`、`.rpm`、`SHA256SUMS` | 0.1.2 | [qorechain/QORel releases](https://github.com/qorechain/QORel/releases) |
-| ダウンロードミラー | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
+| ダウンロードミラー | `download.qore.host/qorel/v0.1.2/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.2 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
 | Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
 | コンテナレジストリ | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
-| コンテナレジストリ（Docker Hub） | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
+| コンテナレジストリ（Docker Hub） | `liviuepure/qorel` | 0.1.2 | `docker pull liviuepure/qorel:0.1.2` |
 | ソース | `ibc-relayer-cli`、バイナリ `qorel` | タグ `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
-
-Docker Hub のコピーとダウンロードミラーは、まだ 0.1.0 のままです。0.1.2 にはまだ更新されていません。0.1.2 には GitHub Releases、`ghcr.io`、または Homebrew を使用してください。
 
 ## 制限と既知の問題 {#limits}
 
 - **Windows 向けビルドはありません。** WSL2 でコンテナを使用してください。
-- **プレリリース版で、ファイルが大きいです。** バージョン 0.1.2 は GitHub のプレリリースとして公開されています。バイナリがまだ strip されていないため、リリースの各ファイルは約 110 MB あります。イメージは Docker Hub にも `liviuepure/qorel:0.1.0`（および `:latest`）として公開されていますが、こちらは今もバージョン 0.1.0 です。`qorechain` ではなく、メンテナー自身のネームスペースの下にあります。
+- **プレリリース版で、ファイルが大きいです。** バージョン 0.1.2 は GitHub のプレリリースとして公開されています。バイナリがまだ strip されていないため、リリースの各ファイルは約 110 MB あります。イメージは Docker Hub にも `liviuepure/qorel:0.1.2`（および `:latest`）として、`qorechain` ではなく、メンテナー自身のネームスペースの下に公開されています。
 - **バージョンを固定してください。** 上記のコマンドは `0.1.2` を使っています。`latest` ではなく、実行するつもりのバージョンを使用し、新しいバージョンについては[リリースページ](https://github.com/qorechain/QORel/releases)を確認してください。
 - **鍵ごとに 1 プロセス。** パッケージのサービスと、同じリレイヤー鍵を使うコンテナを同時に実行しないでください。同じ鍵で署名する 2 つのプロセスは、アカウントシーケンスを取り合います。
 - **鍵ストアの場所。** パッケージは鍵を `/var/lib/qorel` に保存します。コンテナはマウントしたディレクトリから読み込みます。tarball のインストールでは、設定で `key_store_folder` を指定しない限り `~/.hermes/keys` を使用します。

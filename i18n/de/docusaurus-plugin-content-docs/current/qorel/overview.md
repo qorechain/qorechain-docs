@@ -11,7 +11,7 @@ QORel ist der IBC-Relayer von QoreChain. Ein Relayer ist das Programm, das IBC-P
 
 QoreChain verlangt für jede Transaktion der nativen Lane eine hybride Post-Quanten-Signatur (secp256k1 plus ML-DSA-87, FIPS 204), und ein Standard-Relayer erzeugt sie nicht, sodass QoreChain dessen Transaktionen ablehnt. QORel fügt diese Signatur für QoreChain hinzu und signiert jede andere Cosmos-SDK-Chain auf die übliche Weise. Es ist eine einzige Binärdatei, `qorel`, veröffentlicht unter Apache-2.0. Sie ist ein Fork von [Hermes](https://github.com/informalsystems/hermes) 1.13.3, dem von Informal Systems geschriebenen IBC-Relayer (Apache-2.0); die Anerkennung für die Relayer-Engine gebührt ihnen, und QORel behält die Befehle und die Konfiguration von Hermes für jede Chain bei, die keine zusätzliche Signatur braucht.
 
-QORel 0.1.0 läuft **nur im Testnet**. Es hat zwischen dem QoreChain-Testnet `qorechain-diana` und dem öffentlichen Testnet des Cosmos Hub (Chain-ID `provider`) relayt. Mainnet-IBC ist noch nicht geöffnet; die Mainnet-Unterstützung folgt später, sobald dort ein Kanal geöffnet wird.
+QORel 0.1.2 läuft **nur im Testnet**. Es hat zwischen dem QoreChain-Testnet `qorechain-diana` und dem öffentlichen Testnet des Cosmos Hub (Chain-ID `provider`) relayt. Mainnet-IBC ist noch nicht geöffnet; die Mainnet-Unterstützung folgt später, sobald dort ein Kanal geöffnet wird.
 
 ## Innovationen {#innovations}
 
@@ -101,9 +101,9 @@ Die Seiten in diesem Abschnitt:
 
 | Wo | Was | Version |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Quellcode, Issues und die Release-Seite mit Tarballs, `.deb`, `.rpm`, `SHA256SUMS` und Build-Attestierungen | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | Container-Image (amd64 und arm64, distroless, non-root, mit cosign signiert) | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Quellcode, Issues und die Release-Seite mit Tarballs, `.deb`, `.rpm`, `SHA256SUMS` und Build-Attestierungen | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | Container-Image (amd64 und arm64, distroless, non-root, mit cosign signiert) | 0.1.2 |
 | Crate `qorel-signer` | Die Signierschicht; `cargo add qorel-signer`, oder das Repository unter `crates/qorel-signer` als Git-Abhängigkeit | crates.io (0.1.0, veröffentlicht am 11. November 2026) |
 
 Lizenz: Apache-2.0. QORel ist von Hermes abgeleitet, Copyright Informal Systems Inc. und die Hermes-Autoren, ebenfalls Apache-2.0; die Datei `NOTICE` im Repository enthält die Zuschreibung. Die Befehle und die Prüfung eines Downloads stehen unter [Installation](/qorel/install).

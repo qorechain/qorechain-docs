@@ -96,7 +96,7 @@ cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-تحمل نسخة Docker Hub التوقيع نفسه، فيتحقق الأمر نفسه منها إذا وضعت `liviuepure/qorel:0.1.0` بدل الاسم `ghcr.io`. نسخة Docker Hub ما زالت الإصدار 0.1.0 (راجع [أين يُنشر](#where-published)).
+تحمل نسخة Docker Hub التوقيع نفسه، فيتحقق الأمر نفسه منها إذا وضعت `liviuepure/qorel:0.1.2` بدل الاسم `ghcr.io`.
 
 ### من المصدر {#from-source}
 
@@ -127,18 +127,16 @@ qorel --help
 | القناة | الاسم | الإصدار | الرابط |
 |---|---|---|---|
 | GitHub Releases | `qorel-v0.1.2-<target>.tar.gz` و`.deb` و`.rpm` و`SHA256SUMS` | 0.1.2 | [إصدارات qorechain/QORel](https://github.com/qorechain/QORel/releases) |
-| مرآة التنزيل | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
+| مرآة التنزيل | `download.qore.host/qorel/v0.1.2/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.2 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
 | Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
 | سجل الحاويات | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
-| سجل الحاويات (Docker Hub) | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
+| سجل الحاويات (Docker Hub) | `liviuepure/qorel` | 0.1.2 | `docker pull liviuepure/qorel:0.1.2` |
 | المصدر | `ibc-relayer-cli`، والملف التنفيذي `qorel` | الوسم `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
-
-ما زالت نسخة Docker Hub والمرآة المخصصة للتنزيل تحملان الإصدار 0.1.0. لم يتم تحديثهما إلى 0.1.2 بعد. استخدم GitHub Releases أو `ghcr.io` أو Homebrew للحصول على 0.1.2.
 
 ## الحدود والمشكلات المعروفة {#limits}
 
 - **لا يوجد إصدار لـ Windows.** استخدم الحاوية تحت WSL2.
-- **إصدار تجريبي مسبق وملفات كبيرة.** الإصدار 0.1.2 منشور كإصدار تجريبي مسبق (pre-release) على GitHub. حجم كل ملف في الإصدار نحو 110 MB لأن الملفات التنفيذية لم تُجرَّد بعد. توجد الصورة أيضًا على Docker Hub باسم `liviuepure/qorel:0.1.0` (و`:latest`)، وهي ما زالت الإصدار 0.1.0، تحت مساحة الاسم الخاصة بالمشرف على المشروع لا تحت مساحة `qorechain`.
+- **إصدار تجريبي مسبق وملفات كبيرة.** الإصدار 0.1.2 منشور كإصدار تجريبي مسبق (pre-release) على GitHub. حجم كل ملف في الإصدار نحو 110 MB لأن الملفات التنفيذية لم تُجرَّد بعد. توجد الصورة أيضًا على Docker Hub باسم `liviuepure/qorel:0.1.2` (و`:latest`)، تحت مساحة الاسم الخاصة بالمشرف على المشروع لا تحت مساحة `qorechain`.
 - **ثبّت الإصدار.** تستخدم الأوامر أعلاه الإصدار `0.1.2`. استخدم الإصدار الذي تنوي تشغيله بدلًا من `latest`، واقرأ [صفحة الإصدارات](https://github.com/qorechain/QORel/releases) لمعرفة الأحدث.
 - **عملية واحدة لكل مفتاح.** لا تشغّل خدمة الحزمة وحاوية بمفتاح المُرحِّل نفسه؛ فعمليتان توقّعان بالمفتاح نفسه تتنازعان على تسلسلات الحساب.
 - **مكان مخزن المفاتيح.** تحفظ الحزم المفاتيح تحت `/var/lib/qorel`؛ وتقرؤها الحاوية من المجلد المركَّب؛ ويستخدم التثبيت بالأرشيف `~/.hermes/keys` ما لم يضبط ملف الإعدادات `key_store_folder`.

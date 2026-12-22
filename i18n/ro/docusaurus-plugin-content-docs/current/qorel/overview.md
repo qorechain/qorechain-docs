@@ -11,7 +11,7 @@ QORel este relayer-ul IBC al QoreChain. Un relayer este programul care transport
 
 QoreChain cere o semnătură hibridă post-cuantică (secp256k1 plus ML-DSA-87, FIPS 204) la fiecare tranzacție de pe lane-ul nativ, iar un relayer standard nu o produce, deci QoreChain îi refuză tranzacțiile. QORel adaugă această semnătură pentru QoreChain și semnează în modul standard orice alt lanț Cosmos SDK. Este un singur binar, `qorel`, publicat sub Apache-2.0. Este un fork al [Hermes](https://github.com/informalsystems/hermes) 1.13.3, relayer-ul IBC scris de Informal Systems (Apache-2.0); meritul pentru motorul relayer-ului le aparține lor, iar QORel păstrează comenzile și configurația Hermes pentru fiecare lanț care nu are nevoie de semnătura suplimentară.
 
-QORel 0.1.0 este **doar pentru testnet**. A făcut relay între testnet-ul QoreChain `qorechain-diana` și testnet-ul public Cosmos Hub (chain ID `provider`). IBC pe mainnet nu este încă deschis; suportul pentru mainnet vine mai târziu, când se deschide acolo un canal.
+QORel 0.1.2 este **doar pentru testnet**. A făcut relay între testnet-ul QoreChain `qorechain-diana` și testnet-ul public Cosmos Hub (chain ID `provider`). IBC pe mainnet nu este încă deschis; suportul pentru mainnet vine mai târziu, când se deschide acolo un canal.
 
 ## Inovații {#innovations}
 
@@ -101,9 +101,9 @@ Paginile din această secțiune:
 
 | Unde | Ce | Versiune |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Sursă, issue-uri și pagina de release cu tarball-uri, `.deb`, `.rpm`, `SHA256SUMS` și atestări de build | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | Imagine de container (amd64 și arm64, distroless, non-root, semnată cu cosign) | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | Sursă, issue-uri și pagina de release cu tarball-uri, `.deb`, `.rpm`, `SHA256SUMS` și atestări de build | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | Imagine de container (amd64 și arm64, distroless, non-root, semnată cu cosign) | 0.1.2 |
 | Crate-ul `qorel-signer` | Stratul de semnare; `cargo add qorel-signer`, sau depozitul la `crates/qorel-signer` ca dependență git | crates.io (0.1.0, publicat pe 11 noiembrie 2026) |
 
 Licență: Apache-2.0. QORel este derivat din Hermes, copyright Informal Systems Inc. și autorii Hermes, tot sub Apache-2.0; fișierul `NOTICE` al depozitului conține atribuirea. Vezi [Instalare](/qorel/install) pentru comenzi și pentru cum se verifică o descărcare.

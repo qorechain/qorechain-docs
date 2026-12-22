@@ -11,7 +11,7 @@ QORel은 QoreChain의 IBC 릴레이어입니다. 릴레이어는 두 체인 사�
 
 QoreChain은 모든 네이티브 레인 트랜잭션에 하이브리드 포스트 양자 서명(secp256k1과 ML-DSA-87, FIPS 204)을 요구하는데, 기본 릴레이어는 이 서명을 만들지 못하므로 QoreChain은 그 트랜잭션을 거부합니다. QORel은 QoreChain에 대해서는 이 서명을 추가하고, 그 밖의 모든 Cosmos SDK 체인에는 표준 방식으로 서명합니다. 바이너리는 `qorel` 하나이며 Apache-2.0으로 공개됩니다. QORel은 Informal Systems가 만든 IBC 릴레이어 [Hermes](https://github.com/informalsystems/hermes) 1.13.3(Apache-2.0)의 포크입니다. 릴레이어 엔진의 공은 그들에게 있으며, QORel은 추가 서명이 필요하지 않은 모든 체인에 대해 Hermes의 명령과 설정을 그대로 유지합니다.
 
-QORel 0.1.0은 **테스트넷 전용**입니다. QoreChain 테스트넷 `qorechain-diana`와 Cosmos Hub 공개 테스트넷(체인 ID `provider`) 사이에서 릴레이한 이력이 있습니다. 메인넷 IBC는 아직 열려 있지 않으며, 메인넷 지원은 그곳에 채널이 열릴 때 추가됩니다.
+QORel 0.1.2은 **테스트넷 전용**입니다. QoreChain 테스트넷 `qorechain-diana`와 Cosmos Hub 공개 테스트넷(체인 ID `provider`) 사이에서 릴레이한 이력이 있습니다. 메인넷 IBC는 아직 열려 있지 않으며, 메인넷 지원은 그곳에 채널이 열릴 때 추가됩니다.
 
 ## 혁신 {#innovations}
 
@@ -101,9 +101,9 @@ qorel start
 
 | 위치 | 내용 | 버전 |
 |---|---|---|
-| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | 소스, 이슈, 그리고 타르볼, `.deb`, `.rpm`, `SHA256SUMS`, 빌드 증명이 있는 릴리스 페이지 | 0.1.0 |
-| Homebrew | `brew install qorechain/tap/qorel` | 0.1.0 |
-| `ghcr.io/qorechain/qorel` | 컨테이너 이미지(amd64 및 arm64, distroless, non-root, cosign 서명) | 0.1.0 |
+| [GitHub: qorechain/QORel](https://github.com/qorechain/QORel) | 소스, 이슈, 그리고 타르볼, `.deb`, `.rpm`, `SHA256SUMS`, 빌드 증명이 있는 릴리스 페이지 | 0.1.2 |
+| Homebrew | `brew install qorechain/tap/qorel` | 0.1.2 |
+| `ghcr.io/qorechain/qorel` | 컨테이너 이미지(amd64 및 arm64, distroless, non-root, cosign 서명) | 0.1.2 |
 | `qorel-signer` 크레이트 | 서명 계층. `cargo add qorel-signer`, 또는 저장소의 `crates/qorel-signer`를 git 의존성으로 | crates.io(0.1.0, 2026년 11월 11일 게시) |
 
 라이선스: Apache-2.0. QORel은 Informal Systems Inc.와 Hermes 저작자들이 저작권을 가진 Hermes에서 파생되었으며 마찬가지로 Apache-2.0입니다. 저장소의 `NOTICE` 파일에 출처 표기가 있습니다. 명령과 다운로드 검증 방법은 [설치](/qorel/install)를 참고하세요.

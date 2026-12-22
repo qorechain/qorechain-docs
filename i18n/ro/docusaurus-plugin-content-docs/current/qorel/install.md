@@ -96,7 +96,7 @@ cosign verify ghcr.io/qorechain/qorel:0.1.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Copia de pe Docker Hub poartă aceeași semnătură, deci aceeași comandă o verifică, cu `liviuepure/qorel:0.1.0` în locul numelui `ghcr.io`. Copia de pe Docker Hub este încă versiunea 0.1.0 (vezi [Unde este publicat](#where-published)).
+Copia de pe Docker Hub poartă aceeași semnătură, deci aceeași comandă o verifică, cu `liviuepure/qorel:0.1.2` în locul numelui `ghcr.io`.
 
 ### Din sursă {#from-source}
 
@@ -127,18 +127,16 @@ qorel --help
 | Canal | Nume | Versiune | Link |
 |---|---|---|---|
 | GitHub Releases | `qorel-v0.1.2-<target>.tar.gz`, `.deb`, `.rpm`, `SHA256SUMS` | 0.1.2 | [qorechain/QORel releases](https://github.com/qorechain/QORel/releases) |
-| Oglindă de descărcare | `download.qore.host/qorel/v0.1.0/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.0 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
+| Oglindă de descărcare | `download.qore.host/qorel/v0.1.2/<file>`, `download.qore.host/qorel/latest/<file>`, `latest.json` | 0.1.2 | [download.qore.host/qorel/latest.json](https://download.qore.host/qorel/latest.json) |
 | Homebrew | `qorechain/tap/qorel` | 0.1.2 | `brew install qorechain/tap/qorel` |
 | Registrul de containere | `ghcr.io/qorechain/qorel` | 0.1.2 | `docker pull ghcr.io/qorechain/qorel:0.1.2` |
-| Registrul de containere (Docker Hub) | `liviuepure/qorel` | 0.1.0 | `docker pull liviuepure/qorel:0.1.0` |
+| Registrul de containere (Docker Hub) | `liviuepure/qorel` | 0.1.2 | `docker pull liviuepure/qorel:0.1.2` |
 | Sursă | `ibc-relayer-cli`, binar `qorel` | tag `qorel-v0.1.2` | [github.com/qorechain/QORel](https://github.com/qorechain/QORel) |
-
-Copia de pe Docker Hub și oglinda de descărcare conțin încă 0.1.0. Nu au fost încă actualizate la 0.1.2. Folosiți GitHub Releases, `ghcr.io` sau Homebrew pentru 0.1.2.
 
 ## Limite și probleme cunoscute {#limits}
 
 - **Fără build pentru Windows.** Folosiți containerul sub WSL2.
-- **Pre-lansare, fișiere mari.** Versiunea 0.1.2 este publicată ca pre-lansare (pre-release) pe GitHub. Fiecare fișier al lansării are aproximativ 110 MB, deoarece binarele nu sunt încă reduse cu strip. Imaginea se află și pe Docker Hub, ca `liviuepure/qorel:0.1.0` (și `:latest`), care este încă versiunea 0.1.0, sub namespace-ul propriu al maintainerului, nu sub unul `qorechain`.
+- **Pre-lansare, fișiere mari.** Versiunea 0.1.2 este publicată ca pre-lansare (pre-release) pe GitHub. Fiecare fișier al lansării are aproximativ 110 MB, deoarece binarele nu sunt încă reduse cu strip. Imaginea se află și pe Docker Hub, ca `liviuepure/qorel:0.1.2` (și `:latest`), sub namespace-ul propriu al maintainerului, nu sub unul `qorechain`.
 - **Fixați versiunea.** Comenzile de mai sus folosesc `0.1.2`. Folosiți versiunea pe care intenționați să o rulați, nu `latest`, și citiți [pagina de release](https://github.com/qorechain/QORel/releases) pentru versiuni mai noi.
 - **Un proces per cheie.** Nu rulați serviciul din pachet și un container cu aceeași cheie de relayer; două procese care semnează cu aceeași cheie se luptă pentru secvențele contului.
 - **Locația depozitului de chei.** Pachetele păstrează cheile în `/var/lib/qorel`; containerul le citește din directorul montat; o instalare din tarball folosește `~/.hermes/keys`, dacă configurația nu setează `key_store_folder`.

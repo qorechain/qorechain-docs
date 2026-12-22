@@ -148,7 +148,7 @@ Un transfert qui n'est pas livré avant son expiration est remboursé à l'expé
 - **Réseau.** Testnet `qorechain-diana` et testnet public de Cosmos Hub uniquement.
 - **Ce qu'il vous faut.** QORel, un nœud testnet QoreChain que vous exploitez (RPC, gRPC et WebSocket), des points d'accès joignables pour le testnet du Hub, un compte de relayeur approvisionné sur chaque chaîne, et la phrase mnémonique de chacun dans un fichier.
 - **Coûts.** Des frais en jetons de test uniquement : sur QoreChain, le gas multiplié par un prix avec un plancher de 0,1 uqor par gas, sans remboursement du gas inutilisé.
-- **Utilisateurs de conteneurs.** Exécutez chaque commande ci-dessus sous la forme `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.0 <command>`, avec les fichiers de phrases mnémoniques dans le répertoire monté, et `start` comme conteneur de longue durée ([Installation](/qorel/install#container)).
+- **Utilisateurs de conteneurs.** Exécutez chaque commande ci-dessus sous la forme `docker run --rm -v $HOME/.qorel:/home/nonroot/.hermes ghcr.io/qorechain/qorel:0.1.2 <command>`, avec les fichiers de phrases mnémoniques dans le répertoire monté, et `start` comme conteneur de longue durée ([Installation](/qorel/install#container)).
 
 ## Où c'est publié {#where-published}
 
