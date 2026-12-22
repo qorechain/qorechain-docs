@@ -304,3 +304,4 @@ Cheile și semnăturile ML-DSA sunt mari după standardele clasice. Deoarece oct
 * [Comenzi de tranzacții](/cli-reference/transaction-commands) — fluxul CLI `tx pqc gen-key` / `tx pqc cosign`.
 * [Conturi SDK și semnare PQC](/sdk/concepts/accounts-pqc) — chei și semnare hibridă din SDK-ul QoreChain.
 * [Configurarea portofelului](/getting-started/wallet-setup) — creează și gestionează conturi susținute de PQC.
+* [RDK 0.10.0 și v3.3.0](/rollups/rdk-v330): înregistrarea cheii cu dovadă de posesie în kiturile RDK.

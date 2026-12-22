@@ -304,3 +304,4 @@ ML-DSA keys and signatures are large by classical standards. Because the bytes o
 * [Transaction Commands](/cli-reference/transaction-commands) — the `tx pqc gen-key` / `tx pqc cosign` CLI flow.
 * [SDK Accounts & PQC signing](/sdk/concepts/accounts-pqc) — keys and hybrid signing from the QoreChain SDK.
 * [Wallet Setup](/getting-started/wallet-setup) — create and manage PQC-backed accounts.
+* [RDK 0.10.0 and v3.3.0](/rollups/rdk-v330) — key registration with a proof of possession in the RDK kits.

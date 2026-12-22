@@ -28,7 +28,7 @@ Mainnet (**`qorechain-vladi`**, EVM chain ID **9801**; first launched 7 June 202
 
 ## How to use {#how-to-use}
 
-Reads need no key and no funds. The snippets below read the live `rdk` module parameters and the list of rollups on the public testnet (`qorechain-diana`) and were run on 27 October 2026 from the published packages (these runs used 0.7.0; the current version is 0.9.1; 0.8.0 added hybrid signing to the Python, Go, Rust and Java clients and leaves the read calls shown here unchanged, but the snippets were not re-run with it). Each printed the testnet parameters (max rollups 200, minimum stake 10,000 QOR, creation burn rate 0.01, default challenge window 3,600 seconds, maximum DA blob size 2,097,152 bytes, blob retention 432,000 blocks, maximum 10 batches per block) and `0 rollups`.
+Reads need no key and no funds. The snippets below read the live `rdk` module parameters and the list of rollups on the public testnet (`qorechain-diana`) and were run on 27 October 2026 from the published packages (these runs used 0.7.0; the current version is 0.10.0; 0.8.0 added hybrid signing to the Python, Go, Rust and Java clients and leaves the read calls shown here unchanged, but the snippets were not re-run with it). Each printed the testnet parameters (max rollups 200, minimum stake 10,000 QOR, creation burn rate 0.01, default challenge window 3,600 seconds, maximum DA blob size 2,097,152 bytes, blob retention 432,000 blocks, maximum 10 batches per block) and `0 rollups`.
 
 ### TypeScript (tested)
 
@@ -76,7 +76,7 @@ Python 3.10 or later. `qorechain-rdk` depends on `qorechain-pqc`, which pulls `l
 ### Go (tested)
 
 ```bash
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.10.0
 ```
 
 ```go
@@ -183,7 +183,7 @@ npx create-qorechain-rollup my-rollup --template nft-rollup --network testnet --
 cd my-rollup && npm run doctor
 ```
 
-Templates are `defi-rollup`, `gaming-rollup`, `nft-rollup`, `enterprise-rollup`, `custom-rollup` and `multivm-rollup`. The scaffolded project depends on `@qorechain/rdk` `^0.9.0` (`^0.8.0` in 0.8.0, `^0.7.0` before). Scaffolding `nft-rollup` with the 0.6.1 scaffolder produced a project whose `npm run doctor` passed against the testnet (REST reachable, parameters readable, network `qorechain-diana`; it warns about Celestia data availability and a missing signer); scaffolding `defi-rollup` and running `npm run typecheck` passed again on 27 October 2026 with the current release. **Do not use `defi-rollup` to launch a rollup yet** (see [Limits](#limits)). To create a rollup and submit batches, follow [Deploying a Rollup](/rollups/deploying-a-rollup); transactions need a registered post-quantum key and, in the RDK, the TypeScript client given a `pqcKeypair`.
+Templates are `defi-rollup`, `gaming-rollup`, `nft-rollup`, `enterprise-rollup`, `custom-rollup` and `multivm-rollup`. The scaffolded project depends on `@qorechain/rdk` `^0.10.0` (`^0.9.0` in 0.9.x, `^0.8.0` in 0.8.0, `^0.7.0` before). Scaffolding `nft-rollup` with the 0.6.1 scaffolder produced a project whose `npm run doctor` passed against the testnet (REST reachable, parameters readable, network `qorechain-diana`; it warns about Celestia data availability and a missing signer); scaffolding `defi-rollup` and running `npm run typecheck` passed again on 27 October 2026 with the current release. **Do not use `defi-rollup` to launch a rollup yet** (see [Limits](#limits)). To create a rollup and submit batches, follow [Deploying a Rollup](/rollups/deploying-a-rollup); transactions need a registered post-quantum key and, in the RDK, the TypeScript client given a `pqcKeypair`.
 
 ## How to access {#how-to-access}
 
@@ -203,7 +203,7 @@ Both networks serve the RDK queries (`/qorechain/rdk/v1/...`) over REST, gRPC an
 | **Funded account** | An account with enough QOR for the stake, the layer stake and fees. |
 | **Escrowed stake** | Creating a rollup escrows `min_stake_for_rollup`, **10,000 QOR** on both networks. **1 % of the stake (100 QOR) is burned** on creation; the rest stays in escrow and is returned when the rollup is stopped. |
 | **Layer stake** | Creation also registers the rollup's layer in the multilayer module (minimum stake 1,000 QOR). If the layer cannot be registered, the rollup is still created but has no real layer, so its batches cannot be anchored and no receipts can be issued. |
-| **Registered post-quantum key** | An ML-DSA-87 key registered for the account. Native-lane transactions signed only with the classical key are refused. A new account must register its post-quantum key in a transaction of its own before anything else; the RDK clients 0.9.0 do that registration for you. |
+| **Registered post-quantum key** | An ML-DSA-87 key registered for the account. Native-lane transactions signed only with the classical key are refused. A new account must register its post-quantum key in a transaction of its own before anything else; the RDK clients do that registration for you, with a proof of possession from RDK 0.10.0 (see [RDK 0.10.0 and v3.3.0](/rollups/rdk-v330)). |
 | **Fees** | The fee floor is 0.1 uqor per unit of gas; set the gas limit and the fee together. |
 | **Tooling** | Node 20 or later for the CLI and the scaffolder; Python 3.10 or later (with `liboqs`, see above) for the Python client; Java 21 or later for Java (from RDK 0.8.0); the Go module `github.com/qorechain/qorechain-rdk/packages/go`. |
 
@@ -251,23 +251,23 @@ For the lower-level module reference (module parameters, lifecycle internals, bu
 
 Versions checked on the registries on 11 December 2026. All packages are Apache-2.0.
 
-RDK 0.9.0 (12 November 2026) supports chain v3.2.8 (on the testnet from 12 November 2026, on mainnet from 18 November 2026): rollup data posting, based sequencing, qledger-v1 optimistic rollups with fraud proofs, private rollups, canonical ZK inputs; STARK settlement is paused. See the [release notes on GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). RDK 0.9.1 (25 November 2026) is a fix release: `qledger-v1` entries posted through a wrapper (authz or group) are read back; see its [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1).
+RDK 0.9.0 (12 November 2026) supports chain v3.2.8 (on the testnet from 12 November 2026, on mainnet from 18 November 2026): rollup data posting, based sequencing, qledger-v1 optimistic rollups with fraud proofs, private rollups, canonical ZK inputs; STARK settlement is paused. See the [release notes on GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). RDK 0.9.1 (25 November 2026) is a fix release: `qledger-v1` entries posted through a wrapper (authz or group) are read back; see its [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1). RDK 0.10.0 supports chain v3.3.0 (key registration with a proof of possession, default fees, batch rewards for based rollups, the cross-VM callback encoder); see [RDK 0.10.0 and v3.3.0](/rollups/rdk-v330) and its [release notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 | Registry | Package | Current version | Link |
 | -------- | ------- | --------------- | ---- |
-| npm | `@qorechain/rdk` (TypeScript client) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
-| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
-| npm | `create-qorechain-rollup` (scaffolder) | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
-| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.9.1 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
-| crates.io | `qorechain-rdk` (library `qorechain_rdk`) | 0.9.1 | [crates.io](https://crates.io/crates/qorechain-rdk) |
-| Go module proxy | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.1 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
-| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
+| npm | `@qorechain/rdk` (TypeScript client) | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
+| npm | `@qorechain/rdk-cli` (`qorollup`) | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
+| npm | `create-qorechain-rollup` (scaffolder) | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
+| PyPI | `qorechain-rdk` (import `qorrdk`) | 0.10.0 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
+| crates.io | `qorechain-rdk` (library `qorechain_rdk`) | 0.10.0 | [crates.io](https://crates.io/crates/qorechain-rdk) |
+| Go module proxy | `github.com/qorechain/qorechain-rdk/packages/go` | v0.10.0 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
+| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1 (0.10.0 comes in early January) | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
 
-Maven Central serves 0.7.0, 0.7.1, 0.8.0, 0.9.0 and 0.9.1 as well as earlier versions, and the Go proxy's `@latest` can lag a new tag, so pin the Go version. The source is public at [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), the release notes are at [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (and [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)), and the kit's own documentation is at [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). The TypeScript package depends on `@qorechain/sdk` `^0.10.0` (from 0.7.0; 0.6.x used `^0.9.0`; the Python, Go, Rust and Java packages use the matching QoreChain SDK 0.10.x from 0.8.0) and `@qorechain/evm` `^0.8.0`, and the Python package on `qorechain-pqc` 0.2.x. The chain's `x/rdk` module logic itself is not part of the public kit.
+Maven Central serves 0.7.0, 0.7.1, 0.8.0, 0.9.0 and 0.9.1 as well as earlier versions (Java on Maven Central from early January for 0.10.0), and the Go proxy's `@latest` can lag a new tag, so pin the Go version. The source is public at [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk), the release notes are at [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0), [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0) (and [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0), [v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)), and the kit's own documentation is at [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/). The TypeScript package depends on `@qorechain/sdk` `^0.10.0` (from 0.7.0; 0.6.x used `^0.9.0`; the Python, Go, Rust and Java packages use the matching QoreChain SDK 0.10.x from 0.8.0) and `@qorechain/evm` `^0.8.0`, and the Python package on `qorechain-pqc` 0.2.x. The chain's `x/rdk` module logic itself is not part of the public kit.
 
 ## Limits and known issues {#limits}
 
-* **ZK settlement is not production ready.** This covers the `defi` profile, the `defi-rollup` template and every rollup created with `zk` settlement. SNARK batches have been finalized on the testnet, no ZK rollup exists on mainnet, STARK is refused since v3.2.8, and a ZK batch without a registered key is refused. RDK 0.9.1 has a builder for the verification key (`setVerificationKey`). `optimistic` settlement is the more exercised choice (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
+* **ZK settlement is not production ready.** This covers the `defi` profile, the `defi-rollup` template and every rollup created with `zk` settlement. SNARK batches have been finalized on the testnet, no ZK rollup exists on mainnet, STARK is refused since v3.2.8, and a ZK batch without a registered key is refused. RDK 0.10.0 has a builder for the verification key (`setVerificationKey`). `optimistic` settlement is the more exercised choice (see [ZK / STARK & Withdrawals](/rollups/zk-stark-withdrawals)).
 * **No rollup exists on mainnet.** The testnet has rollups; this page did not exercise every client path against them.
 * **Hybrid signing needs your post-quantum key.** From RDK 0.8.0 all five clients sign hybrid when given a post-quantum keypair, and the `qorollup` transaction commands (`create`, `pause`, `resume`, `stop`, `withdraw`) do from 0.7.1; without a key, or on earlier versions, a transaction is classical-only and both networks refuse it. No rollup transaction was sent for this page. Anchored batches are sent by the TypeScript client only.
 * **(a) The `qorollup` CLI printed nothing when installed from npm in 0.6.1 and earlier.** This is **fixed in 0.6.2**: after `npm i -g @qorechain/rdk-cli`, `qorollup ...` works and `qorollup --version` prints 0.6.2.
@@ -276,7 +276,7 @@ Maven Central serves 0.7.0, 0.7.1, 0.8.0, 0.9.0 and 0.9.1 as well as earlier ver
 * **(d) The `defi` template's demo circuit cannot verify.** It is a `snarkjs` multiplier, and the chain checks Groth16 over BLS12-381 against public inputs that circuit does not expose, so you need your own circuit.
 * **Any account can resolve a challenge (v3.2.5 and later, both networks).** The chain checks the fraud proof itself; before v3.2.5 only the rollup's creator could submit the resolution (see [chain v3.2.5 behaviour](#v325) and [Optimistic](#optimistic)).
 * **Not usable on the live networks:** Celestia data availability (not implemented), the [QCAI Rollup Copilot](/rollups/qcai-copilot) (its advisory services are not on the public mainnet endpoints), cross-VM calls on mainnet (the precompile at `0x...0901` is not active on mainnet; on the testnet it is active with an allowlist, tested with `eth_call` on 7 November 2026), shared sequencer sets (the chain has no shared sequencer roster), and `suggest-profile` (it returns `defi` as a fixed fallback).
-* **Version notes.** Use 0.9.1 for everything (0.7.0 and earlier cannot send `qorollup` transactions the networks accept, and before 0.8.0 the Python, Go, Rust and Java clients cannot send any transaction): 0.6.2 and earlier build withdrawal proofs that never verify on chain, and 0.6.1 and earlier print nothing from `qorollup` when installed from npm. 0.5.0 and earlier should not be used for receipts, the Watchtower or cross-VM calldata. The full list of what each release changed is in [RDK 0.8.0: changes and limits](/rollups/deploying-a-rollup#rdk-050-limits).
+* **Version notes.** Use 0.10.0 for everything (Java: 0.9.1 until early January; 0.7.0 and earlier cannot send `qorollup` transactions the networks accept, and before 0.8.0 the Python, Go, Rust and Java clients cannot send any transaction): 0.6.2 and earlier build withdrawal proofs that never verify on chain, and 0.6.1 and earlier print nothing from `qorollup` when installed from npm. 0.5.0 and earlier should not be used for receipts, the Watchtower or cross-VM calldata. The full list of what each release changed is in [RDK 0.8.0: changes and limits](/rollups/deploying-a-rollup#rdk-050-limits).
 
 ---
 

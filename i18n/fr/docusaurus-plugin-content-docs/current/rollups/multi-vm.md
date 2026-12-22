@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`encodeCrossVmCalldata` de `@qorechain/rdk` 0.6.0 et ultérieures (la 0.9.1 est la version actuelle) construit pour vous les mêmes calldata :
+`encodeCrossVmCalldata` de `@qorechain/rdk` 0.6.0 et ultérieures (la 0.10.0 est la version actuelle) construit pour vous les mêmes calldata :
 
 ```ts
 import {

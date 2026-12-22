@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`@qorechain/rdk` 0.6.0 이상(현재는 0.9.1)의 `encodeCrossVmCalldata`가 같은 calldata를 대신 빌드해 줍니다:
+`@qorechain/rdk` 0.6.0 이상(현재는 0.10.0)의 `encodeCrossVmCalldata`가 같은 calldata를 대신 빌드해 줍니다:
 
 ```ts
 import {

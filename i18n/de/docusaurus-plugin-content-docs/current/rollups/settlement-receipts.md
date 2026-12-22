@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Übergeben Sie bei jeder Verifikation einen `client`. Die Beleg-API und ihre Prüfungen haben sich zwischen den Versionen geändert, verwenden Sie daher das aktuelle Release (0.9.1; die hier beschriebenen Beleg-Prüfungen wurden in 0.6.1 eingeführt): 0.5.0 konnte die Chain-Prüfung nicht abschließen, und 0.6.0 verglich nicht jedes Feld des Belegs (siehe unten). Die Clients für Python, Go, Rust und Java bieten dieselbe Build-/Verify-Schnittstelle; ihre Releases ab 0.6.1 verwenden dieselbe Singular-Route für die Schlüsselsuche, dieselbe höhenbasierte Wahl der Anker-Nachricht und denselben feldweisen Vergleich.
+Übergeben Sie bei jeder Verifikation einen `client`. Die Beleg-API und ihre Prüfungen haben sich zwischen den Versionen geändert, verwenden Sie daher das aktuelle Release (0.10.0; die hier beschriebenen Beleg-Prüfungen wurden in 0.6.1 eingeführt): 0.5.0 konnte die Chain-Prüfung nicht abschließen, und 0.6.0 verglich nicht jedes Feld des Belegs (siehe unten). Die Clients für Python, Go, Rust und Java bieten dieselbe Build-/Verify-Schnittstelle; ihre Releases ab 0.6.1 verwenden dieselbe Singular-Route für die Schlüsselsuche, dieselbe höhenbasierte Wahl der Anker-Nachricht und denselben feldweisen Vergleich.
 
 ### Was 0.8.0 verifiziert {#what-060-verifies}
 

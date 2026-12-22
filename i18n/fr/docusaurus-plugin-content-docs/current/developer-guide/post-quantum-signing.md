@@ -304,3 +304,4 @@ Les clés et signatures ML-DSA sont volumineuses au regard des standards classiq
 * [Commandes de transaction](/cli-reference/transaction-commands) — le flux CLI `tx pqc gen-key` / `tx pqc cosign`.
 * [Comptes SDK et signature PQC](/sdk/concepts/accounts-pqc) — clés et signature hybride depuis le SDK QoreChain.
 * [Configuration du wallet](/getting-started/wallet-setup) — créer et gérer des comptes protégés par PQC.
+* [RDK 0.10.0 et v3.3.0](/rollups/rdk-v330) : enregistrement de clé avec une preuve de possession dans les kits RDK.

@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Pass a `client` for every verification. The receipt API and its checks have changed between releases, so use the current release (0.9.1; the receipt checks described here were introduced in 0.6.1): 0.5.0 could not complete the chain check, and 0.6.0 did not compare every field of the receipt (see below). The Python, Go, Rust and Java clients expose the same build/verify surface; their 0.6.1 and later releases use the same singular key-lookup route, the same height-based choice of anchor message and the same field-by-field comparison.
+Pass a `client` for every verification. The receipt API and its checks have changed between releases, so use the current release (0.10.0; the receipt checks described here were introduced in 0.6.1): 0.5.0 could not complete the chain check, and 0.6.0 did not compare every field of the receipt (see below). The Python, Go, Rust and Java clients expose the same build/verify surface; their 0.6.1 and later releases use the same singular key-lookup route, the same height-based choice of anchor message and the same field-by-field comparison.
 
 ### What 0.8.0 verifies {#what-060-verifies}
 

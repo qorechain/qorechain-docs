@@ -28,7 +28,7 @@ RDK は両方のネットワークにデプロイされています。**メイ�
 
 ## 使い方 {#how-to-use}
 
-読み取りには鍵も資金も不要です。以下のスニペットは、公開テストネット（`qorechain-diana`）の稼働中の `rdk` モジュールパラメータとロールアップ一覧を読み取るもので、2026年10月27日に公開済みパッケージから実行しました（これらの実行は 0.7.0 を使用しました。現在のバージョンは 0.9.1 です。0.8.0 は Python、Go、Rust、Java のクライアントにハイブリッド署名を追加しましたが、ここに示した読み取り呼び出しは変わりません。ただし、スニペットは 0.8.0 以降では再実行していません）。いずれもテストネットのパラメータ（ロールアップ最大数 200、最小ステーク 10,000 QOR、作成時バーン率 0.01、デフォルトのチャレンジウィンドウ 3,600 秒、DA ブロブの最大サイズ 2,097,152 バイト、ブロブ保持期間 432,000 ブロック、1 ブロックあたり最大 10 バッチ）と `0 rollups` を出力しました。
+読み取りには鍵も資金も不要です。以下のスニペットは、公開テストネット（`qorechain-diana`）の稼働中の `rdk` モジュールパラメータとロールアップ一覧を読み取るもので、2026年10月27日に公開済みパッケージから実行しました（これらの実行は 0.7.0 を使用しました。現在のバージョンは 0.10.0 です。0.8.0 は Python、Go、Rust、Java のクライアントにハイブリッド署名を追加しましたが、ここに示した読み取り呼び出しは変わりません。ただし、スニペットは 0.8.0 以降では再実行していません）。いずれもテストネットのパラメータ（ロールアップ最大数 200、最小ステーク 10,000 QOR、作成時バーン率 0.01、デフォルトのチャレンジウィンドウ 3,600 秒、DA ブロブの最大サイズ 2,097,152 バイト、ブロブ保持期間 432,000 ブロック、1 ブロックあたり最大 10 バッチ）と `0 rollups` を出力しました。
 
 ### TypeScript（検証済み）
 
@@ -76,7 +76,7 @@ Python 3.10 以降。`qorechain-rdk` は `qorechain-pqc` に依存し、これ�
 ### Go（検証済み）
 
 ```bash
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.10.0
 ```
 
 ```go
@@ -183,7 +183,7 @@ npx create-qorechain-rollup my-rollup --template nft-rollup --network testnet --
 cd my-rollup && npm run doctor
 ```
 
-テンプレートは `defi-rollup`、`gaming-rollup`、`nft-rollup`、`enterprise-rollup`、`custom-rollup`、`multivm-rollup` です。スキャフォールドされたプロジェクトは `@qorechain/rdk` `^0.9.0` に依存します（0.8.0 では `^0.8.0`、それより前は `^0.7.0`）。0.6.1 のスキャフォルダーで `nft-rollup` をスキャフォールドして生成されたプロジェクトの `npm run doctor` は、テストネットに対して成功しました（REST に到達可能、パラメータを読み取り可能、ネットワークは `qorechain-diana`。Celestia データ可用性と署名者の欠如について警告が出ます）。`defi-rollup` をスキャフォールドして `npm run typecheck` を実行した場合も、2026年10月27日に現行リリースで再び成功しました。**まだ `defi-rollup` を使ってロールアップを起動しないでください**（[制限](#limits)を参照）。ロールアップを作成してバッチを提出するには、[ロールアップのデプロイ](/rollups/deploying-a-rollup)に従ってください。トランザクションには登録済みのポスト量子鍵が必要で、RDK では TypeScript クライアントに `pqcKeypair` を渡す必要があります。
+テンプレートは `defi-rollup`、`gaming-rollup`、`nft-rollup`、`enterprise-rollup`、`custom-rollup`、`multivm-rollup` です。スキャフォールドされたプロジェクトは `@qorechain/rdk` `^0.10.0` に依存します（0.9.x では `^0.9.0`、0.8.0 では `^0.8.0`、それより前は `^0.7.0`）。0.6.1 のスキャフォルダーで `nft-rollup` をスキャフォールドして生成されたプロジェクトの `npm run doctor` は、テストネットに対して成功しました（REST に到達可能、パラメータを読み取り可能、ネットワークは `qorechain-diana`。Celestia データ可用性と署名者の欠如について警告が出ます）。`defi-rollup` をスキャフォールドして `npm run typecheck` を実行した場合も、2026年10月27日に現行リリースで再び成功しました。**まだ `defi-rollup` を使ってロールアップを起動しないでください**（[制限](#limits)を参照）。ロールアップを作成してバッチを提出するには、[ロールアップのデプロイ](/rollups/deploying-a-rollup)に従ってください。トランザクションには登録済みのポスト量子鍵が必要で、RDK では TypeScript クライアントに `pqcKeypair` を渡す必要があります。
 
 ## アクセス方法 {#how-to-access}
 
@@ -203,7 +203,7 @@ cd my-rollup && npm run doctor
 | **資金のあるアカウント** | ステーク、レイヤーステーク、手数料に十分な QOR を持つアカウント。 |
 | **エスクローされるステーク** | ロールアップの作成により、`min_stake_for_rollup`、つまり両ネットワークで **10,000 QOR** がエスクローされます。作成時に**ステークの 1 %（100 QOR）がバーンされ**、残りはエスクローに留まり、ロールアップが停止されたときに返還されます。 |
 | **レイヤーステーク** | 作成時には、ロールアップのレイヤーもマルチレイヤーモジュールに登録されます（最小ステーク 1,000 QOR）。レイヤーを登録できない場合でもロールアップは作成されますが、実際のレイヤーを持たないため、そのバッチはアンカーできず、レシートも発行できません。 |
-| **登録済みのポスト量子鍵** | アカウントに登録された ML-DSA-87 鍵。従来型の鍵のみで署名されたネイティブレーンのトランザクションは拒否されます。新しいアカウントは、ほかの何よりも先に、専用のトランザクションでポスト量子鍵を登録する必要があります。RDK クライアント 0.9.0 はこの登録を代わりに行います。 |
+| **登録済みのポスト量子鍵** | アカウントに登録された ML-DSA-87 鍵。従来型の鍵のみで署名されたネイティブレーンのトランザクションは拒否されます。新しいアカウントは、ほかの何よりも先に、専用のトランザクションでポスト量子鍵を登録する必要があります。RDK クライアントはこの登録を代わりに行い、RDK 0.10.0 からは所有証明が付きます（[RDK 0.10.0 と v3.3.0](/rollups/rdk-v330) を参照）。 |
 | **手数料** | 手数料の下限はガス 1 単位あたり 0.1 uqor です。ガスリミットと手数料は一緒に設定してください。 |
 | **ツール** | CLI とスキャフォールダーには Node 20 以降。Python クライアントには Python 3.10 以降（`liboqs` 付き、上記参照）。Java（RDK 0.8.0 から）には Java 21 以降。Go モジュールは `github.com/qorechain/qorechain-rdk/packages/go`。 |
 
@@ -251,23 +251,23 @@ cd my-rollup && npm run doctor
 
 レジストリのバージョンは 2026年12月11日に確認しました。すべてのパッケージは Apache-2.0 です。
 
-RDK 0.9.0(2026年11月12日)はチェーン v3.2.8 に対応します(テストネットでは2026年11月12日から、メインネットでは2026年11月18日から)。ロールアップのデータ投稿、ベースドシーケンシング、不正証明付きの qledger-v1 オプティミスティックロールアップ、プライベートロールアップ、正準な ZK 入力に対応し、STARK 決済は一時停止されています。[GitHub のリリースノート](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)を参照してください。RDK 0.9.1(2026年11月25日)は修正リリースです。ラッパー(authz または group)経由で投稿された `qledger-v1` のエントリーが読み戻されるようになりました。[リリースノート](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1)を参照してください。
+RDK 0.9.0(2026年11月12日)はチェーン v3.2.8 に対応します(テストネットでは2026年11月12日から、メインネットでは2026年11月18日から)。ロールアップのデータ投稿、ベースドシーケンシング、不正証明付きの qledger-v1 オプティミスティックロールアップ、プライベートロールアップ、正準な ZK 入力に対応し、STARK 決済は一時停止されています。[GitHub のリリースノート](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)を参照してください。RDK 0.9.1(2026年11月25日)は修正リリースです。ラッパー(authz または group)経由で投稿された `qledger-v1` のエントリーが読み戻されるようになりました。[リリースノート](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1)を参照してください。RDK 0.10.0 はチェーン v3.3.0 に対応します(所有証明付きの鍵登録、デフォルト手数料、ベースドロールアップのバッチ報酬、クロスVMコールバックエンコーダー)。[RDK 0.10.0 と v3.3.0](/rollups/rdk-v330) とその[リリースノート](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0)を参照してください。
 
 | レジストリ | パッケージ | 現在のバージョン | リンク |
 | -------- | ------- | --------------- | ---- |
-| npm | `@qorechain/rdk`（TypeScript クライアント） | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
-| npm | `@qorechain/rdk-cli`（`qorollup`） | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
-| npm | `create-qorechain-rollup`（スキャフォールダー） | 0.9.1 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
-| PyPI | `qorechain-rdk`（インポート名 `qorrdk`） | 0.9.1 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
-| crates.io | `qorechain-rdk`（ライブラリ `qorechain_rdk`） | 0.9.1 | [crates.io](https://crates.io/crates/qorechain-rdk) |
-| Go モジュールプロキシ | `github.com/qorechain/qorechain-rdk/packages/go` | v0.9.1 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
-| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1 | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
+| npm | `@qorechain/rdk`（TypeScript クライアント） | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk) |
+| npm | `@qorechain/rdk-cli`（`qorollup`） | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/@qorechain/rdk-cli) |
+| npm | `create-qorechain-rollup`（スキャフォールダー） | 0.10.0 | [npmjs.com](https://www.npmjs.com/package/create-qorechain-rollup) |
+| PyPI | `qorechain-rdk`（インポート名 `qorrdk`） | 0.10.0 | [pypi.org](https://pypi.org/project/qorechain-rdk/) |
+| crates.io | `qorechain-rdk`（ライブラリ `qorechain_rdk`） | 0.10.0 | [crates.io](https://crates.io/crates/qorechain-rdk) |
+| Go モジュールプロキシ | `github.com/qorechain/qorechain-rdk/packages/go` | v0.10.0 | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) |
+| Maven Central | `io.github.qorechain:qorechain-rdk` | 0.9.1（0.10.0 は1月初旬） | [central.sonatype.com](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) |
 
-Maven Central は、以前のバージョンに加えて 0.7.0、0.7.1、0.8.0、0.9.0、0.9.1 を提供しています。Go プロキシの `@latest` は新しいタグに遅れることがあるため、Go のバージョンは固定してください。ソースは [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk) で公開されており、リリースノートは [v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)（および [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0)、[v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)）、キット自身のドキュメントは [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/) にあります。TypeScript パッケージは `@qorechain/sdk` `^0.10.0`（0.7.0 から。0.6.x は `^0.9.0` を使用。Python、Go、Rust、Java のパッケージは 0.8.0 から対応する QoreChain SDK 0.10.x を使用）と `@qorechain/evm` `^0.8.0` に依存し、Python パッケージは `qorechain-pqc` 0.2.x に依存します。チェーンの `x/rdk` モジュールのロジック自体は、公開キットには含まれません。
+Maven Central は、以前のバージョンに加えて 0.7.0、0.7.1、0.8.0、0.9.0、0.9.1 を提供しています(0.10.0 の Maven Central の Java は1月初旬から)。Go プロキシの `@latest` は新しいタグに遅れることがあるため、Go のバージョンは固定してください。ソースは [github.com/qorechain/qorechain-rdk](https://github.com/qorechain/qorechain-rdk) で公開されており、リリースノートは [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0)、[v0.9.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0)（および [v0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0)、[v0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1)）、キット自身のドキュメントは [qorechain.github.io/qorechain-rdk](https://qorechain.github.io/qorechain-rdk/) にあります。TypeScript パッケージは `@qorechain/sdk` `^0.10.0`（0.7.0 から。0.6.x は `^0.9.0` を使用。Python、Go、Rust、Java のパッケージは 0.8.0 から対応する QoreChain SDK 0.10.x を使用）と `@qorechain/evm` `^0.8.0` に依存し、Python パッケージは `qorechain-pqc` 0.2.x に依存します。チェーンの `x/rdk` モジュールのロジック自体は、公開キットには含まれません。
 
 ## 制限と既知の問題 {#limits}
 
-* **ZK 決済は本番利用の準備ができていません。** これには `defi` プロファイル、`defi-rollup` テンプレート、`zk` 決済で作成されたすべてのロールアップが含まれます。テストネットでは SNARK バッチがファイナライズされていますが、メインネットに ZK ロールアップは存在せず、STARK は v3.2.8 以降拒否され、登録された鍵のない ZK バッチは拒否されます。RDK 0.9.1 には検証鍵のビルダー（`setVerificationKey`）があります。より実績のある選択肢は `optimistic` 決済です（[ZK / STARK と出金](/rollups/zk-stark-withdrawals)を参照）。
+* **ZK 決済は本番利用の準備ができていません。** これには `defi` プロファイル、`defi-rollup` テンプレート、`zk` 決済で作成されたすべてのロールアップが含まれます。テストネットでは SNARK バッチがファイナライズされていますが、メインネットに ZK ロールアップは存在せず、STARK は v3.2.8 以降拒否され、登録された鍵のない ZK バッチは拒否されます。RDK 0.10.0 には検証鍵のビルダー（`setVerificationKey`）があります。より実績のある選択肢は `optimistic` 決済です（[ZK / STARK と出金](/rollups/zk-stark-withdrawals)を参照）。
 * **メインネットにはロールアップが存在しません。** テストネットにはロールアップがあります。このページでは、すべてのクライアントの経路をそれらに対して実行してはいません。
 * **ハイブリッド署名にはポスト量子鍵が必要です。** RDK 0.8.0 からは、5 つのクライアントすべてがポスト量子キーペアを渡した場合にハイブリッドで署名し、`qorollup` のトランザクションコマンド（`create`、`pause`、`resume`、`stop`、`withdraw`）は 0.7.1 から同様です。鍵がない場合や以前のバージョンでは、トランザクションは従来型のみとなり、どちらのネットワークも拒否します。このページのためにロールアップのトランザクションは送信していません。アンカー付きのバッチを送信できるのは TypeScript クライアントだけです。
 * **(a) `qorollup` CLI は、0.6.1 以前では npm からインストールすると何も出力しませんでした。** これは **0.6.2 で修正されています**。`npm i -g @qorechain/rdk-cli` の後、`qorollup ...` は動作し、`qorollup --version` は 0.6.2 を出力します。
@@ -276,7 +276,7 @@ Maven Central は、以前のバージョンに加えて 0.7.0、0.7.1、0.8.0�
 * **(d) `defi` テンプレートのデモ回路は検証できません。** これは `snarkjs` の乗算器であり、チェーンは BLS12-381 上の Groth16 を、その回路が公開しない公開入力に対して検査するため、独自の回路が必要です。
 * **任意のアカウントがチャレンジを解決できます（v3.2.5 以降、両ネットワーク）。** チェーンは不正証明自体を検証します。v3.2.5 より前は、解決を提出できるのはロールアップの作成者だけでした（[チェーン v3.2.5 の挙動](#v325)と [Optimistic](#optimistic)を参照）。
 * **ライブネットワークでは使用できないもの:** Celestia データ可用性（未実装）、[QCAI ロールアップ・コパイロット](/rollups/qcai-copilot)（そのアドバイザリサービスは公開メインネットエンドポイントにありません）、メインネットでのクロス VM 呼び出し（`0x...0901` のプリコンパイルはメインネットでは有効ではありません。テストネットでは許可リスト付きで有効で、2026年11月7日に `eth_call` でテストしました）、共有シーケンサーセット（チェーンには共有シーケンサーの名簿がありません）、`suggest-profile`（固定のフォールバックとして `defi` を返します）。
-* **バージョンに関する注記。** すべてに 0.9.1 を使用してください（0.7.0 以前は、ネットワークが受け付ける `qorollup` のトランザクションを送信できず、0.8.0 より前は Python、Go、Rust、Java のクライアントがトランザクションを一切送信できません）。0.6.2 以前は、オンチェーンで一度も検証に通らない出金証明を構築し、0.6.1 以前は npm からインストールすると `qorollup` が何も出力しません。0.5.0 以前は、レシート、ウォッチタワー、クロス VM コールデータに使用すべきではありません。各リリースの変更点の全一覧は [RDK 0.8.0：変更点と制限](/rollups/deploying-a-rollup#rdk-050-limits)にあります。
+* **バージョンに関する注記。** すべてに 0.10.0 を使用してください（Java は1月初旬まで 0.9.1。0.7.0 以前は、ネットワークが受け付ける `qorollup` のトランザクションを送信できず、0.8.0 より前は Python、Go、Rust、Java のクライアントがトランザクションを一切送信できません）。0.6.2 以前は、オンチェーンで一度も検証に通らない出金証明を構築し、0.6.1 以前は npm からインストールすると `qorollup` が何も出力しません。0.5.0 以前は、レシート、ウォッチタワー、クロス VM コールデータに使用すべきではありません。各リリースの変更点の全一覧は [RDK 0.8.0：変更点と制限](/rollups/deploying-a-rollup#rdk-050-limits)にあります。
 
 ---
 

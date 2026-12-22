@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | Limbaj | Pachet | Starea versiunii 0.10.0 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 este în curs de publicare; verifică registrul. |
-| Python | `qorechain-rdk` | 0.10.0 este în curs de publicare; verifică registrul. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 este în curs de publicare; verifică registrul. |
-| Rust | `qorechain-rdk` | 0.10.0 este în curs de publicare; verifică registrul. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 este în curs de publicare; verifică registrul. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | Live |
+| Python | `qorechain-rdk` | Live |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | Live (`v0.10.0`) |
+| Rust | `qorechain-rdk` | Live |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1 este acum pe Maven Central; 0.10.0 vine la începutul lui ianuarie |
 
-Până când un registru servește 0.10.0, linia de instalare pentru acel limbaj eșuează sau oferă versiunea anterioară (0.9.1). Kiturile pentru v3.3.0 au nevoie de SDK în intervalul 0.10.x (TypeScript `^0.10.0`) și de `qorechain-pqc` 0.2.x. Proiectele create de `create-qorechain-rollup` 0.10.0 depind de `@qorechain/rdk` `^0.10.0`.
+Verificat pe registre la 22 decembrie 2026. Linia Java de mai sus instalează 0.10.0 doar după ce ajunge pe Maven Central (începutul lui ianuarie); până atunci folosește 0.9.1. Kiturile pentru v3.3.0 au nevoie de SDK în intervalul 0.10.x (TypeScript `^0.10.0`) și de `qorechain-pqc` 0.2.x. Proiectele create de `create-qorechain-rollup` 0.10.0 depind de `@qorechain/rdk` `^0.10.0`. Notele de lansare sunt la [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 ## Înregistrează mai întâi cheia, cu o dovadă de posesie {#registration}
 
@@ -120,7 +120,7 @@ Deoarece angajamentul acoperă conținutul batch-ului, nimeni nu poate copia un 
 
 ## Exemple minime {#examples}
 
-Acestea arată forma unui apel cu kiturile 0.10.0. Nu au fost rulate pentru această pagină, deoarece 0.10.0 nu era pe registre când a fost scrisă. Rulează-le pe testnet după ce kitul tău raportează 0.10.0.
+Acestea arată forma unui apel cu kiturile 0.10.0. Același flux a fost rulat pe testnet pe 20 decembrie 2026 cu build-ul 0.10.0 în toate cele cinci limbaje (vezi [Rulat pe testnet](#evidence)).
 
 TypeScript, mai întâi înregistrarea cheii cu dovada ei, apoi un batch cu `rewardTo`:
 
@@ -176,9 +176,22 @@ Unde este live: pe testnet acum. Pe mainnet este inclus în v3.3.0, deschizându
 * **Arderea la crearea rollup-ului**: kitul citește evenimentul de ardere în ambele forme. De la înălțimea mainnet 4,881,500 evenimentul poartă `rollup_id`; blocurile mai vechi nu.
 * **Chitanțe de decontare** pentru batch-urile care nu sunt încă finale. Vezi [Chitanțe de decontare](/rollups/settlement-receipts).
 
+## Rulat pe testnet {#evidence}
+
+Pe testnetul `qorechain-diana`, 20 decembrie 2026, înregistrarea cheii cu dovadă a fost rulată în toate cele cinci limbaje cu build-ul 0.10.0. Înregistrarea și primul depozit au returnat fiecare codul 0 (prefix și sufix de hash, înălțimea blocului):
+
+| Limbaj | Înregistrare | Depozit |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+Un batch cu `reward_to` a fost comis (E10FF1E3…5826 @12,210,203) și trimis (B432759C…8408 @12,210,207), cu o revendicare de recompensă de 7577 uqor. Arderea la crearea rollup-ului (7D7AFC7B…8DEC @12,210,182) poartă `rollup_id`. Rularea Java a folosit build-ul 0.10.0; lansarea pe Maven Central urmează la începutul lui ianuarie.
+
 ## Limite {#limits}
 
-* RDK 0.10.0 poate să nu fie încă pe toate registrele. Verifică registrul înainte să te bazezi pe o versiune.
-* Exemplele minime de mai sus nu au fost rulate pentru această pagină.
+* Java pe Maven Central rămâne la 0.9.1 până la începutul lui ianuarie. Verifică registrul înainte să te bazezi pe o versiune.
 * Recompensele de batch depind de faptul că rollup-ul este based și de faptul că rețeaua le are activate (`batch_rewards_off` false).
 * Apelurile cross-VM nu sunt încă deschise pe mainnet.

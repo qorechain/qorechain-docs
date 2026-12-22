@@ -10,15 +10,15 @@ sidebar_position: 21
 3つのコマンドラインツールで、QoreChain プロジェクトを何もない状態から、型付きでビルド可能な出発点まで進められます。Node.js で作業するアプリケーション開発者（dApp）とロールアップオペレーター向けです。
 
 * **`create-qorechain-dapp`**（0.15.0。0.13.1 のテンプレート修正も含みます）は、[QoreChain SDK](/sdk/overview) をベースにした7つのテンプレートから dApp をスキャフォールドします。7つのうち4つ（`foundry`、`hardhat`、`viem-wagmi`、`cosmwasm`）は[チェーン開発者キット](/developer-tools/chain-dev-sdk)に属します。
-* **`create-qorechain-rollup`**（0.9.1）は、TypeScript の[ロールアップ開発キット](/rollups/overview)をベースにした6つのテンプレートからロールアップのプロジェクトをスキャフォールドします。
-* **`qorollup`** は `@qorechain/rdk-cli` パッケージ（0.9.1）のコマンドで、オペレーター向けのコマンドラインです。プリフライトチェック、ロールアップの作成と監視、ライブパラメータの読み取りを行います。
+* **`create-qorechain-rollup`**（0.10.0）は、TypeScript の[ロールアップ開発キット](/rollups/overview)をベースにした6つのテンプレートからロールアップのプロジェクトをスキャフォールドします。
+* **`qorollup`** は `@qorechain/rdk-cli` パッケージ（0.10.0）のコマンドで、オペレーター向けのコマンドラインです。プリフライトチェック、ロールアップの作成と監視、ライブパラメータの読み取りを行います。
 
 このページは、2026年10月27日に npm からインストールした公開パッケージの内容と、2026年11月4日にインストールした `create-qorechain-dapp` 0.12.0 を反映しています。現在のバージョンは 0.15.0（npm、2026年12月9日）です。以下で説明する 0.13.1 のテンプレート変更は、新たにインストールして確認したものではなく、パッケージのリリースノートに基づいており、0.14.0 に含まれています。概念的なガイドは[ロールアップのデプロイ](/rollups/deploying-a-rollup)と [SDK CLI リファレンス](/sdk/reference/cli)です。
 
 ## 革新的な点 {#innovations}
 
 * **CI 向けの非対話型スキャフォールド。** すべてのプロンプトにフラグがあります: `--template`、`--network`、`--package-manager`、`--yes`（デフォルトを受け入れる）、`--no-install`。パイプラインは、ターミナルなしで1つのコマンドからプロジェクトを生成してビルドできます。
-* **テンプレートは最新のパッケージに固定されています。** dApp テンプレートは `@qorechain/sdk` `^0.15.0`（EVM テンプレートは `@qorechain/evm` `^0.15.0` にも）に、ロールアップテンプレートは `@qorechain/rdk` `^0.9.1` に依存しています。以前のスキャフォルダー（0.8.0）は、稼働中のネットワークに署名できない SDK に解決される範囲指定を書き出していましたが、現行のものではそうなりません。
+* **テンプレートは最新のパッケージに固定されています。** dApp テンプレートは `@qorechain/sdk` `^0.15.0`（EVM テンプレートは `@qorechain/evm` `^0.15.0` にも）に、ロールアップテンプレートは `@qorechain/rdk` `^0.10.0` に依存しています。以前のスキャフォルダー（0.8.0）は、稼働中のネットワークに署名できない SDK に解決される範囲指定を書き出していましたが、現行のものではそうなりません。
 * **ロールアップテンプレートはユースケースごとに有効な設定を備えています。** 各ロールアップテンプレートは、RDK の互換性マトリクスが受け入れる、決済、シーケンサー、データアベイラビリティ、ガス、VM の組み合わせを設定しており、スキャフォルダーは何かを作成する前に、現時点のステークと作成時のバーン額を表示します。
 * **足りないものを名指しするプリフライトコマンド。** `qorollup doctor`（ロールアップテンプレート内では `npm run doctor`）は、REST エンドポイントが応答すること、モジュールパラメータを読み取れること、エンドポイントが指定したネットワークであること、署名者が設定されていることを確認し、チェックごとに1行を出力します。テンプレート内では、ロールアップの設定を互換性マトリクスに照らして検証することもします。
 * **ハイブリッド署名がテンプレートに組み込まれています。** ロールアップテンプレートは、小さな `signer.ts` を通じて接続します。これはニーモニックからアカウントの ML-DSA-87 鍵を導出し（または生の秘密鍵とともにシードを受け取り）、両ネットワークが Native レーンで必須とするハイブリッド署名を行います。`rollup-app` dApp テンプレートも同じことを行い、`QORE_BROADCAST=1` を設定しない限りドライランとして動作します。
@@ -106,7 +106,7 @@ cd my-rollup && npm run typecheck
 
 ```bash
 npm install -g @qorechain/rdk-cli
-qorollup --version          # インストールされているバージョンを表示（現行は 0.9.1）
+qorollup --version          # インストールされているバージョンを表示（現行は 0.10.0）
 qorollup doctor --network testnet
 ```
 
@@ -171,9 +171,9 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 | レジストリ | パッケージ | バージョン | リンク |
 | --- | --- | --- | --- |
 | npm | `create-qorechain-dapp`（コマンド `create-qorechain-dapp`） | 0.15.0 | https://www.npmjs.com/package/create-qorechain-dapp |
-| npm | `create-qorechain-rollup`（コマンド `create-qorechain-rollup`） | 0.9.1 | https://www.npmjs.com/package/create-qorechain-rollup |
-| npm | `@qorechain/rdk-cli`（コマンド `qorollup`） | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk-cli |
-| npm | `@qorechain/rdk`（テンプレートが使用するライブラリ） | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk |
+| npm | `create-qorechain-rollup`（コマンド `create-qorechain-rollup`） | 0.10.0 | https://www.npmjs.com/package/create-qorechain-rollup |
+| npm | `@qorechain/rdk-cli`（コマンド `qorollup`） | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk-cli |
+| npm | `@qorechain/rdk`（テンプレートが使用するライブラリ） | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk |
 
 ソース: https://github.com/qorechain/qorechain-sdk/tree/main/cli（dApp スキャフォルダー）、https://github.com/qorechain/qorechain-rdk/tree/main/cli（ロールアップスキャフォルダー）、https://github.com/qorechain/qorechain-rdk/tree/main/packages/rdk-cli（`qorollup`）。RDK の 0.9.0 リリースは PyPI、crates.io、Maven Central、Go モジュールプロキシにも公開されています（2026年11月12日に確認）。いずれも Apache-2.0 です。
 
@@ -191,4 +191,4 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 * **`create-qorechain-dapp --version` は `0.5.1` と表示します。** インストールされていたパッケージは 0.12.0 でした（2026年10月27日は 0.10.0 で、2026年11月4日は 0.12.0 で再度確認）。バージョンは `package.json` またはレジストリで確認してください。
 * **パッケージの README は古くなっています。** `create-qorechain-dapp` の README は2つのテンプレート、`create-qorechain-rollup` の README は5つを挙げていますが（2026年10月27日に確認）、`--help` では7つと6つが表示されます。`--help` を信頼してください。
 * **0.6.2 より前のバージョンは npm からでは動作しません。** `qorollup` 0.6.1 以前は、npm でどのようにインストールしても何も出力せず終了コード 0 で終了し、`--version` は `0.4.1` と表示しました。どうしても 0.6.1 にとどまる必要がある場合は、`node node_modules/@qorechain/rdk-cli/dist/index.js <command>` を実行してください。そうでなければアップグレードしてください。
-* **依存関係のコピー（RDK 0.6.x、および SDK 0.12.0 以降と併用する RDK 0.8.0 以降）。** `@qorechain/rdk` 0.6.2 以前は `@qorechain/sdk` `^0.9.0` に依存していたため、SDK 0.10.0 も併せてインストールしたプロジェクトには、ネストされた2つ目の SDK 0.9.x が入っていました。0.7.0 以降、このキットは `@qorechain/sdk` `^0.10.0` に依存し、SDK 0.10.x のアプリとコピーを1つだけ共有します。**SDK 0.12.0 のアプリが `@qorechain/rdk` 0.8.0 も併せてインストールすると、依然として SDK 0.10.0（および `@qorechain/evm` 0.8.0）のネストされたコピーが入ります。** 0.x バージョンに対するキャレット範囲は新しいマイナーバージョンを取り込まないためです（2026年11月4日に `npm ls` で確認）。RDK 0.9.1 も依然として `@qorechain/sdk` `^0.10.0` に依存しているため（2026年12月11日に読み取り）、SDK 0.15.0 と併用する場合も同じことが当てはまります。SDK の呼び出しと RDK の呼び出しは別々のモジュールに置くか、両者の間ではオブジェクトをプレーンなデータとして受け渡してください。
+* **依存関係のコピー（RDK 0.6.x、および SDK 0.12.0 以降と併用する RDK 0.8.0 以降）。** `@qorechain/rdk` 0.6.2 以前は `@qorechain/sdk` `^0.9.0` に依存していたため、SDK 0.10.0 も併せてインストールしたプロジェクトには、ネストされた2つ目の SDK 0.9.x が入っていました。0.7.0 以降、このキットは `@qorechain/sdk` `^0.10.0` に依存し、SDK 0.10.x のアプリとコピーを1つだけ共有します。**SDK 0.12.0 のアプリが `@qorechain/rdk` 0.8.0 も併せてインストールすると、依然として SDK 0.10.0（および `@qorechain/evm` 0.8.0）のネストされたコピーが入ります。** 0.x バージョンに対するキャレット範囲は新しいマイナーバージョンを取り込まないためです（2026年11月4日に `npm ls` で確認）。RDK 0.9.1 は依然として `@qorechain/sdk` `^0.10.0` に依存しており（2026年12月11日に読み取り）、0.10.0 も 0.10.x の範囲を維持しているため、SDK 0.15.0 と併用する場合も同じことが当てはまります。SDK の呼び出しと RDK の呼び出しは別々のモジュールに置くか、両者の間ではオブジェクトをプレーンなデータとして受け渡してください。

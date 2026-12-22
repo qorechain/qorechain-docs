@@ -139,10 +139,10 @@ qorechaind query rdk list-rollups
 
 Das Rollup Development Kit wird als zwei öffentliche npm-Pakete für dasselbe On-Chain-Modul `x/rdk` wie die CLI ausgeliefert. Das Testnet hat Rollups; diese Seite hat nicht jeden Transaktionspfad des Kits gegen sie erprobt. Lesen Sie [Änderungen und Einschränkungen von RDK 0.8.0](#rdk-050-limits), bevor Sie sich darauf verlassen, Transaktionen zu senden:
 
-* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.1`) — das TypeScript-SDK: ein Config-Builder mit Preset-Profilen, Transaktionshelfer für die Lebenszyklen von Rollup und Settlement-Batch, natives DA, typisierte Lese-Clients, Settlement-Belege mit ML-DSA-87-Signatur, der QCAI Rollup Copilot, Cross-VM-Calldata-Helfer und der Watchtower. Es hängt von `@qorechain/sdk` `^0.10.0` (ab 0.7.0; 0.6.x verwendete `^0.9.0`) und `@qorechain/evm` `^0.8.0` ab.
-* **`create-qorechain-rollup`** (`v0.9.1`) — ein Scaffolder, der pro Profil eine lauffähige Starter-Vorlage klont (einschließlich der Vorlage `multivm-rollup`).
+* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.10.0`) — das TypeScript-SDK: ein Config-Builder mit Preset-Profilen, Transaktionshelfer für die Lebenszyklen von Rollup und Settlement-Batch, natives DA, typisierte Lese-Clients, Settlement-Belege mit ML-DSA-87-Signatur, der QCAI Rollup Copilot, Cross-VM-Calldata-Helfer und der Watchtower. Es hängt von `@qorechain/sdk` `^0.10.0` (ab 0.7.0; 0.6.x verwendete `^0.9.0`) und `@qorechain/evm` `^0.8.0` ab.
+* **`create-qorechain-rollup`** (`v0.10.0`) — ein Scaffolder, der pro Profil eine lauffähige Starter-Vorlage klont (einschließlich der Vorlage `multivm-rollup`).
 
-Diese sind auf npm veröffentlicht. Das Repo liefert außerdem eine veröffentlichte Betreiber-CLI, **`@qorechain/rdk-cli`** (`qorollup`, `v0.9.1`), mit den Befehlen `doctor`, `create`, `status`, `watch`, `params`, `suggest`, Lebenszyklus (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw` und `faucet`, sowie den Befehlen `receipt`, `advise` und `watchtower`. Seit 0.7.1 signieren ihre Transaktionsbefehle hybrid (siehe die Einschränkungen unten).
+Diese sind auf npm veröffentlicht. Das Repo liefert außerdem eine veröffentlichte Betreiber-CLI, **`@qorechain/rdk-cli`** (`qorollup`, `v0.10.0`), mit den Befehlen `doctor`, `create`, `status`, `watch`, `params`, `suggest`, Lebenszyklus (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw` und `faucet`, sowie den Befehlen `receipt`, `advise` und `watchtower`. Seit 0.7.1 signieren ihre Transaktionsbefehle hybrid (siehe die Einschränkungen unten).
 
 Highlights nach Release:
 
@@ -156,14 +156,15 @@ Highlights nach Release:
 * **v0.7.0 (GitHub-Release vom 27. Oktober 2026)**: bereit für die Chain v3.2.5 in allen fünf Sprachen (beide Netzwerke laufen damit, und auch mit v3.2.6 und v3.2.7: das Mainnet hat v3.2.5 am 29. Oktober 2026, v3.2.6 am 4. November und v3.2.7 am 12. November angewendet, das Testnet v3.2.5 am 26. Oktober und v3.2.6 am 27. Oktober; beide Netzwerke sind inzwischen auf spätere Releases gewechselt), und es behebt, wie Withdrawals und Data-Availability-Blobs gehasht werden: Mit den Standardwerten von 0.6.x gebaute Withdrawal-Proofs wurden On-Chain nie verifiziert, und 0.7.0 baut exakt den Baum der Chain. Es wechselt zu `@qorechain/sdk` `^0.10.0`, und die Vorlagen pinnen `@qorechain/rdk` `^0.7.0`. Die Details folgen unten.
 * **v0.7.1 (GitHub-Release vom 30. Oktober 2026)**: ein Hotfix für die Betreiber-CLI `qorollup`, deren Transaktionsbefehle jetzt hybrid signieren, wie es beide Netzwerke verlangen.
 * **v0.8.0 (GitHub-Release vom 30. Oktober 2026)**: Die Clients für Python, Go, Rust und Java signieren ebenfalls hybrid, sodass jeder RDK-Client im Mainnet und im Testnet Transaktionen senden kann. Java 21 ist erforderlich.
-* **v0.9.1 (GitHub-Release vom 25. November 2026; aktuell)**: ein Fix-Release: `qledger-v1`-Einträge, die über einen Wrapper (authz oder group) gesendet wurden, werden zurückgelesen, sodass ein Watcher den Batch, der sie verarbeitet hat, prüfen und anfechten kann.
+* **v0.10.0 (GitHub-Release, Dezember 2026; aktuell)**: unterstützt Chain v3.3.0: Schlüsselregistrierung mit einem Besitznachweis als erstem Schritt, Standardgebühren in allen fünf Kits, Batch-Belohnungen für Based Rollups, lesbare Ablehnungen und ein Callback-Encoder für Cross-VM-Aufrufe. Siehe [RDK 0.10.0 und v3.3.0](/rollups/rdk-v330) und die [Release-Notes](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0). Java auf Maven Central bleibt bis Anfang Januar bei 0.9.1.
+* **v0.9.1 (GitHub-Release vom 25. November 2026)**: ein Fix-Release: `qledger-v1`-Einträge, die über einen Wrapper (authz oder group) gesendet wurden, werden zurückgelesen, sodass ein Watcher den Batch, der sie verarbeitet hat, prüfen und anfechten kann.
 * **v0.9.0 (GitHub-Release vom 12. November 2026)**: unterstützt Chain v3.2.8 (im Testnet ab dem 12. November 2026, im Mainnet ab dem 18. November 2026): Senden von Rollup-Daten, Based Sequencing, optimistische qledger-v1-Rollups mit Fraud-Proofs, private Rollups, kanonische ZK-Eingaben; STARK-Settlement ist pausiert. Siehe die [Release Notes auf GitHub](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). Ein neues Konto muss seinen Post-Quanten-Schlüssel in einer eigenen Transaktion registrieren, bevor irgendetwas anderes geschieht; die RDK-Clients 0.9.0 übernehmen diese Registrierung für Sie.
 
-**Veröffentlichte Versionen (in jeder Registry am 11. Dezember 2026 geprüft).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` und `create-qorechain-rollup`: **0.9.1** (`latest`); PyPI `qorechain-rdk`: 0.9.1; crates.io `qorechain-rdk`: 0.9.1; Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.1 (frühere Versionen bleiben verfügbar); Go-Modul `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.1` (das `@latest` des Module-Proxys kann einem neuen Tag hinterherhinken, pinnen Sie daher die Version ausdrücklich). Das GitHub-Release ist [v0.9.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1).
+**Veröffentlichte Versionen (am 22. Dezember 2026 geprüft).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` und `create-qorechain-rollup`: **0.10.0**; PyPI `qorechain-rdk`: 0.10.0; crates.io `qorechain-rdk`: 0.10.0; Go-Modul `github.com/qorechain/qorechain-rdk/packages/go`: `v0.10.0` (das `@latest` des Module-Proxys kann einem neuen Tag hinterherhinken, pinnen Sie daher die Version ausdrücklich); Maven Central `io.github.qorechain:qorechain-rdk`: jetzt 0.9.1, mit Java auf Maven Central ab Anfang Januar (frühere Versionen bleiben verfügbar). Das GitHub-Release ist [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 #### Änderungen und Einschränkungen von RDK 0.8.0 {#rdk-050-limits}
 
-Dieser Abschnitt gibt an, was die veröffentlichten 0.8.0-Pakete tun (und was 0.7.1, 0.7.0, 0.6.2, 0.6.1 und 0.6.0 zuvor geändert haben), geprüft anhand des Paketinhalts und der GitHub-Release-Notes, und was sie weiterhin nicht können. Keiner dieser Punkte ist ein Verhalten der Chain. Wo eine Aussage „live ungetestet“ sagt, war der Weg zum Zeitpunkt der Niederschrift nur anhand des Codes und offline geprüft worden. Das aktuelle Release ist 0.9.1.
+Dieser Abschnitt gibt an, was die veröffentlichten 0.8.0-Pakete tun (und was 0.7.1, 0.7.0, 0.6.2, 0.6.1 und 0.6.0 zuvor geändert haben), geprüft anhand des Paketinhalts und der GitHub-Release-Notes, und was sie weiterhin nicht können. Keiner dieser Punkte ist ein Verhalten der Chain. Wo eine Aussage „live ungetestet“ sagt, war der Weg zum Zeitpunkt der Niederschrift nur anhand des Codes und offline geprüft worden. Das aktuelle Release ist 0.10.0.
 
 **Was sich in 0.8.0 und 0.7.1 geändert hat** (die Release-Notes von [0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0) und [0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1) enthalten die vollständige Liste). Beide Netzwerke verlangen bei Transaktionen auf der nativen Lane eine hybride Signatur (ML-DSA-87 + secp256k1).
 
@@ -215,7 +216,7 @@ Dieser Abschnitt gibt an, was die veröffentlichten 0.8.0-Pakete tun (und was 0.
 
 **Für 0.8.0 festgestellte Einschränkungen, für das aktuelle Release aktualisiert:**
 
-* **ZK-Settlement ist nicht produktionsreif.** Im Testnet wurden SNARK-Batches finalisiert, im Mainnet existiert kein ZK-Rollup, und STARK wird seit v3.2.8 abgelehnt. RDK 0.9.1 hat einen Builder für den Verifying Key (`setVerificationKey`).
+* **ZK-Settlement ist nicht produktionsreif.** Im Testnet wurden SNARK-Batches finalisiert, im Mainnet existiert kein ZK-Rollup, und STARK wird seit v3.2.8 abgelehnt. RDK 0.10.0 hat einen Builder für den Verifying Key (`setVerificationKey`).
 * **Der Demo-Circuit der Vorlage `defi` kann nicht verifizieren.** Es ist ein `snarkjs`-Multiplier-Circuit, während die Chain Groth16 über BLS12-381 gegen öffentliche Eingaben prüft, die er nicht offenlegt (siehe [Groth16-Eingaben](/rollups/rdk-v328#groth16)). Ersetzen Sie den Circuit durch Ihren eigenen State-Transition-Circuit.
 * **In 0.7.0 behoben: Withdrawal-Merkle-Helfer.** In 0.6.2 und früher verwendeten die Helfer standardmäßig SHA-256, und ein mit den Standardwerten gebauter Proof wurde On-Chain nie verifiziert; verwenden Sie ab 0.7.0 `withdrawalsTree` / `assembleWithdrawalProof` (siehe [Blatt- und Knotenkodierung](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)).
 
@@ -240,7 +241,7 @@ pip install qorechain-rdk
 cargo add qorechain-rdk
 
 # Go (pin the version)
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.10.0
 
 # Java (Maven / Gradle)
 # io.github.qorechain:qorechain-rdk:0.9.1 (benötigt Java 21)
@@ -250,7 +251,7 @@ go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 import qorrdk
 ```
 
-Aktuell veröffentlichte Versionen, alle **0.9.1** (geprüft am 11. Dezember 2026): Python `qorechain-rdk` (PyPI, Import `qorrdk`), Go-Modul `github.com/qorechain/qorechain-rdk/packages/go` (`v0.9.1`), Rust `qorechain-rdk` (crates.io) und Java `io.github.qorechain:qorechain-rdk` (Maven Central; **Java 21 oder neuer** ab 0.8.0). Diese Clients lesen den Chain-Zustand und senden ab 0.8.0 hybrid signierte Transaktionen, wenn Sie ihnen ein Post-Quanten-Schlüsselpaar übergeben (siehe [Änderungen und Einschränkungen von RDK 0.8.0](#rdk-050-limits)).
+Aktuell veröffentlichte Versionen (geprüft am 22. Dezember 2026): Python `qorechain-rdk` (PyPI, Import `qorrdk`), Go-Modul `github.com/qorechain/qorechain-rdk/packages/go` und Rust `qorechain-rdk` (crates.io) sind **0.10.0** (`v0.10.0` für Go); Java `io.github.qorechain:qorechain-rdk` (Maven Central; **Java 21 oder neuer** ab 0.8.0) ist jetzt 0.9.1, mit Java auf Maven Central ab Anfang Januar. Diese Clients lesen den Chain-Zustand und senden ab 0.8.0 hybrid signierte Transaktionen, wenn Sie ihnen ein Post-Quanten-Schlüsselpaar übergeben (siehe [Änderungen und Einschränkungen von RDK 0.8.0](#rdk-050-limits)).
 
 :::note
 Das TypeScript-RDK und seine Vorlagen verwenden standardmäßig das **`qorechain-diana`**-Testnet, und die Presets erreichen die öffentlichen Live-Endpunkte ohne weitere Konfiguration. Pinnen Sie Versionen und validieren Sie auf dem Testnet, bevor Sie ins Mainnet gehen.

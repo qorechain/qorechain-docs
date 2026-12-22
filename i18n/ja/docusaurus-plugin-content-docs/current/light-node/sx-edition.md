@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # SX エディション — サーバーデーモン
 
-**SX**(Server eXperience)エディションはヘッドレスのライトノードです。デーモンと完全な管理 CLI から成り、サーバーと自動化のために作られています。バイナリは `lightnode-sx` です。ライトノードのバージョンはチェーンバージョンとは別の独自のラインで、両ネットワークのチャンネルが **3.1.14**(2026年11月13日)を配信しています。このページでは、機能に 3.1.11 以降が必要な箇所を明記しています。
+**SX**(Server eXperience)エディションはヘッドレスのライトノードです。デーモンと完全な管理 CLI から成り、サーバーと自動化のために作られています。バイナリは `lightnode-sx` です。ライトノードのバージョンはチェーンバージョンとは別の独自のラインで、両ネットワークのチャンネルが **3.1.16**(2026年12月22日)を配信しています。このページでは、機能に 3.1.11 以降が必要な箇所を明記しています。
 
 ## インストール {#install}
 
@@ -17,7 +17,7 @@ sidebar_position: 2
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ Windows では、`certutil -hashfile lightnode-sx-<platform>.exe SHA256` の出�
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-マニフェストが示すリリースタグからビルドしてください(現在は `git checkout v3.1.14`)。これにより `build/lightnode-sx` が生成されます。直接実行するか、`PATH` にコピーしてください。登録する前に、[`selftest`](#verify-the-pqc-stack-selftest) でポスト量子署名スタックの健全性を確認してください。
+マニフェストが示すリリースタグからビルドしてください(現在は `git checkout v3.1.16`)。これにより `build/lightnode-sx` が生成されます。直接実行するか、`PATH` にコピーしてください。登録する前に、[`selftest`](#verify-the-pqc-stack-selftest) でポスト量子署名スタックの健全性を確認してください。
 
 ### Docker {#docker}
 
-リリース済みのイメージは公開されており、匿名でプルできます。`ghcr.io/qorechain/qorechain-lightnode-sx` と `ghcr.io/qorechain/qorechain-lightnode-ux` で、それぞれに `latest` と `v<version>`(例: `v3.1.14`)のタグが付いています。ソースリポジトリの `main` ブランチにある `docker-compose.yml` はこれらを使用し、レジストリに到達できない場合はソースからのビルド(`Dockerfile.sx`、`Dockerfile.ux`)にフォールバックします。リリースを固定するには compose ファイルの `image:` タグを変更してください。代わりにリリースタグからビルドするには、`git checkout v<version>` を実行してから `docker compose build` を実行します。アップデートしても、キー、設定、データボリュームはそのまま引き継がれます。
+リリース済みのイメージは公開されており、匿名でプルできます。`ghcr.io/qorechain/qorechain-lightnode-sx` と `ghcr.io/qorechain/qorechain-lightnode-ux` で、それぞれに `latest` と `v<version>`(例: `v3.1.16`)のタグが付いています。ソースリポジトリの `main` ブランチにある `docker-compose.yml` はこれらを使用し、レジストリに到達できない場合はソースからのビルド(`Dockerfile.sx`、`Dockerfile.ux`)にフォールバックします。リリースを固定するには compose ファイルの `image:` タグを変更してください。代わりにリリースタグからビルドするには、`git checkout v<version>` を実行してから `docker compose build` を実行します。アップデートしても、キー、設定、データボリュームはそのまま引き継がれます。
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ docker compose run --rm lightnode-sx status
 - **通知の確認。** ノードはより新しいリリースをログに出力し、ローカルのダッシュボード API の `GET /api/update` で提供します(フィールド `network`、`mode`、`current`、`latest`、`min_compatible`、`notes`、`update_available`、`mandatory`、`can_install`、`blocked`、`last_check`、`last_error`)。UX ダッシュボードにはバナーが表示されます。
 - **コンテナまたは書き込み不可のフォルダー。** ノードは通知のみを行います。イメージまたはファイルは自分で更新してください。
 - **ライトノード 3.1.11 以降**は、新しいリリースが公開されてから6時間以内に自動でインストールします(テストネットのテストノードで確認済み)。
-- **ライトノード 3.1.10 以前**は自己更新しません。一度だけ手動で 3.1.14 をインストールしてください。マニフェストのパスからバージョン付きバイナリをダウンロードし([インストール](#install)を参照)、検証し、ファイルを置き換えて再起動します。その後、ノードはチャンネルに追従します。
+- **ライトノード 3.1.10 以前**は自己更新しません。一度だけ手動で 3.1.16 をインストールしてください。マニフェストのパスからバージョン付きバイナリをダウンロードし([インストール](#install)を参照)、検証し、ファイルを置き換えて再起動します。その後、ノードはチャンネルに追従します。
 - **Docker。** Docker ノードは新しいリリースの通知(ログと `GET /api/update`)を受け取りますが、自分自身を置き換えることはありません。プルがそのままアップデートになります: `docker compose pull && docker compose up -d`(`QORECHAIN_RPC_ADDR` はエクスポートしたままにしてください)。新しいソースタグからビルドする方法も代替手段として使えます。
 
-### 次のリリースへの更新 {#updating-next-release}
+### 3.1.16 への更新 {#updating-3116}
 
-- ライトノード 3.1.11 以降は、`[update] mode` が `notify` または `off` でない限り、公開から6時間以内に次のリリースを自動でインストールします。Docker: 新しいイメージをプルしてコンテナーを再作成します(`docker compose pull && docker compose up -d`)。それより古いバージョン: 上記のとおり、一度だけ手動でインストールします。
+- ライトノード 3.1.11 以降は、`[update] mode` が `notify` または `off` でない限り、公開から6時間以内に 3.1.16 を自動でインストールします。Docker: 新しいイメージをプルしてコンテナーを再作成します(`docker compose pull && docker compose up -d`)。それより古いバージョン: 上記のとおり、一度だけ手動でインストールします。
 - プログラムごとに許可を求める<strong>ファイアウォールアプリ</strong>(たとえば Mac の Little Snitch)は、新しいバージョンが許可されるまで、更新後のノードの接続を止めることがあります。その場合、ログには `context deadline exceeded` が繰り返し出ます。新しいバージョンを許可し、更新のたびにログを確認してください。
-- 次のリリースで変わる内容は、[概要](/light-node/overview#next-release)に記載しています。
+- 3.1.16 で変わる内容は、[概要](/light-node/overview#v3116)に記載しています。
 
 ## 設定 {#configure}
 

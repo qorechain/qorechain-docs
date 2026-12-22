@@ -304,3 +304,4 @@ ML-DSA-Schlüssel und -Signaturen sind nach klassischen Maßstäben groß. Da di
 * [Transaktionsbefehle](/cli-reference/transaction-commands) — der CLI-Ablauf `tx pqc gen-key` / `tx pqc cosign`.
 * [SDK-Konten & PQC-Signierung](/sdk/concepts/accounts-pqc) — Schlüssel und hybride Signierung mit dem QoreChain SDK.
 * [Wallet-Einrichtung](/getting-started/wallet-setup) — PQC-gestützte Konten erstellen und verwalten.
+* [RDK 0.10.0 und v3.3.0](/rollups/rdk-v330) — Schlüsselregistrierung mit einem Besitznachweis in den RDK-Kits.

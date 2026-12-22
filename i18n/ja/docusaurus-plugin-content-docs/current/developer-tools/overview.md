@@ -182,13 +182,13 @@ TypeScriptパッケージには`@qorechain/qoresign/network`サブパスがあ�
 
 | パッケージ | 言語 | バージョン | インストール | ステータス |
 |---|---|---|---|---|
-| [`@qorechain/rdk`](https://www.npmjs.com/package/@qorechain/rdk) | TypeScript | 0.9.1 | `npm install @qorechain/rdk` | 公開済み。`pqcKeypair`を渡した場合にハイブリッドで署名します。読み取りに鍵は不要です |
-| [`@qorechain/rdk-cli`](https://www.npmjs.com/package/@qorechain/rdk-cli) | TypeScript (CLI `qorollup`) | 0.9.1 | `npm install -g @qorechain/rdk-cli` | 公開済み。0.6.2以降はnpmのbinリンク経由で起動します(0.6.1以前は何も出力しませんでした)。0.7.1以降、トランザクションコマンドはポスト量子鍵を解決できる場合にハイブリッドで署名します(0.7.0以前は従来型のみで署名し、ネットワークに拒否されていました) |
-| [`create-qorechain-rollup`](https://www.npmjs.com/package/create-qorechain-rollup) | TypeScript (CLI) | 0.9.1 | `npx create-qorechain-rollup my-rollup` | 公開済み |
-| [`qorechain-rdk`](https://pypi.org/project/qorechain-rdk/) | Python (3.10+, imports `qorrdk`) | 0.9.1 | `pip install qorechain-rdk` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
-| [`qorechain-rdk`](https://crates.io/crates/qorechain-rdk) | Rust | 0.9.1 | `cargo add qorechain-rdk` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
-| [`github.com/qorechain/qorechain-rdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) | Go | v0.9.1 | `go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
-| [`io.github.qorechain:qorechain-rdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) | Java (Java 21+) | 0.9.1 | `implementation("io.github.qorechain:qorechain-rdk:0.9.1")` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
+| [`@qorechain/rdk`](https://www.npmjs.com/package/@qorechain/rdk) | TypeScript | 0.10.0 | `npm install @qorechain/rdk` | 公開済み。`pqcKeypair`を渡した場合にハイブリッドで署名します。読み取りに鍵は不要です |
+| [`@qorechain/rdk-cli`](https://www.npmjs.com/package/@qorechain/rdk-cli) | TypeScript (CLI `qorollup`) | 0.10.0 | `npm install -g @qorechain/rdk-cli` | 公開済み。0.6.2以降はnpmのbinリンク経由で起動します(0.6.1以前は何も出力しませんでした)。0.7.1以降、トランザクションコマンドはポスト量子鍵を解決できる場合にハイブリッドで署名します(0.7.0以前は従来型のみで署名し、ネットワークに拒否されていました) |
+| [`create-qorechain-rollup`](https://www.npmjs.com/package/create-qorechain-rollup) | TypeScript (CLI) | 0.10.0 | `npx create-qorechain-rollup my-rollup` | 公開済み |
+| [`qorechain-rdk`](https://pypi.org/project/qorechain-rdk/) | Python (3.10+, imports `qorrdk`) | 0.10.0 | `pip install qorechain-rdk` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
+| [`qorechain-rdk`](https://crates.io/crates/qorechain-rdk) | Rust | 0.10.0 | `cargo add qorechain-rdk` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
+| [`github.com/qorechain/qorechain-rdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-rdk/packages/go) | Go | v0.10.0 | `go get github.com/qorechain/qorechain-rdk/packages/go@v0.10.0` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
+| [`io.github.qorechain:qorechain-rdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-rdk) | Java (Java 21+) | 0.9.1(0.10.0 は1月初旬) | `implementation("io.github.qorechain:qorechain-rdk:0.9.1")` | 公開済み。読み取りは動作します。0.8.0 から、ポスト量子キーペアを渡すとトランザクションはハイブリッドで署名します(それ以前のバージョンは従来型のみで署名) |
 
 ### ポスト量子プリミティブ(`qorechain-pqc`) {#group-pqc}
 
@@ -306,9 +306,9 @@ TypeScriptパッケージには`@qorechain/qoresign/network`サブパスがあ�
 - **Kotlin 2.3以降。** QoreSignとQoreSealのKotlinおよびAndroidのアーティファクトには、Kotlin 2.3以降のコンパイラが必要です。Kotlin 2.1では、これらに対するコンパイルが失敗します。
 - **Windows向けのホイールはありません。** QoreSignとQoreSealのPythonパッケージのホイールはmacOSとLinux向けのみです。それ以外のプラットフォームではソース配布物からビルドされ、Rustが必要です。
 - **実行していない例:** マニフェストにある45件のクイックスタート項目のうち、43件が実行されて成功しました(2026年10月27日から29日)。2件のAndroidの例(QoreSignとQoreSeal)はJVMアーティファクトの例とコードを共有しており、デバイスでは実行していません。ウォレットアダプター、チェーンブリッジ、ハンドル、MCPサーバー、CLIにはクイックスタート項目がないため、このマニュアルのそれらの例はパッケージの型定義とソースに基づいており、エンドツーエンドでは実行していません。
-- <strong>0.6.2より前の`@qorechain/rdk-cli`</strong>は、npmのbinリンク経由で起動しても何も出力せず、`--version`は0.4.1を出力していました。<strong>0.7.0より前の`@qorechain/rdk`</strong>は、チェーン上で一度も検証を通らない出金証明を構築していました。0.9.1を使用してください。
+- <strong>0.6.2より前の`@qorechain/rdk-cli`</strong>は、npmのbinリンク経由で起動しても何も出力せず、`--version`は0.4.1を出力していました。<strong>0.7.0より前の`@qorechain/rdk`</strong>は、チェーン上で一度も検証を通らない出金証明を構築していました。0.10.0を使用してください(Java は1月初旬まで 0.9.1)。
 - **cosmjsのバージョン競合。** `@qorechain/wallet-adapter`と`@qorechain/chain-bridge`はcosmjs 0.32を使い、SDKはcosmjs 0.39を使います。1つのプロジェクトでアダプターをSDKと並べてインストールすると、npmが`ERESOLVE`を報告します。別々のプロジェクトに分けるか、`--legacy-peer-deps`を渡してください。
-- **古いRDKリリースでのSDKのネストされたコピー。** `@qorechain/rdk` 0.6.2以前は`@qorechain/sdk`の`^0.9.0`に依存していたため、SDK 0.10.0を使うアプリには、ネストされた2つ目のSDK 0.9.xのコピーが入っていました。0.7.0からはキットが`@qorechain/sdk`の`^0.10.0`に依存し、コピーは1つを共有します。**`@qorechain/rdk` 0.8.0 から 0.9.1 は依然として`@qorechain/sdk`の`^0.10.0`に依存している**ため、SDK 0.12.0 以降を使うアプリがそのいずれかをインストールすると、ネストされた SDK 0.10.x(と`@qorechain/evm` 0.8.x)も入ります。0.xバージョンに対するキャレット範囲は新しいマイナーバージョンを取り込みません(2026年12月11日に 0.9.1 のパッケージメタデータを読み取り)。
+- **古いRDKリリースでのSDKのネストされたコピー。** `@qorechain/rdk` 0.6.2以前は`@qorechain/sdk`の`^0.9.0`に依存していたため、SDK 0.10.0を使うアプリには、ネストされた2つ目のSDK 0.9.xのコピーが入っていました。0.7.0からはキットが`@qorechain/sdk`の`^0.10.0`に依存し、コピーは1つを共有します。**`@qorechain/rdk` 0.8.0 から 0.10.0 は依然として`@qorechain/sdk`の`^0.10.0`に依存している**ため、SDK 0.12.0 以降を使うアプリがそのいずれかをインストールすると、ネストされた SDK 0.10.x(と`@qorechain/evm` 0.8.x)も入ります。0.xバージョンに対するキャレット範囲は新しいマイナーバージョンを取り込みません(2026年12月11日に 0.9.1 のパッケージメタデータを読み取り)。
 - **0.8.0より前の従来型のみのRDKクライアント。** 0.8.0より前のPython、Rust、Go、JavaのRDKクライアントは従来型のみで署名するため、両ネットワークのNativeレーンに拒否されます(`qorollup`も0.7.1より前は同様でした)。ポスト量子キーペアを渡すとすべての言語でハイブリッド署名を行う0.8.0以降にアップグレードしてください。
 - **公開ソースリポジトリがないパッケージ。** `@qorechain/chain-bridge`と`@qorechain/handles`は、レジストリのメタデータにソースリポジトリが記載されていません。公開されたパッケージの内容はnpmで読めます。
 - **Pythonの`qorechain-pqc`**は0.2.3ではシードからの鍵生成がなく、liboqsが必要です。

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Édition SX — Démon serveur
 
-L'édition **SX (Server eXperience)** est le light node headless : un démon associé à une CLI de gestion complète, conçu pour les serveurs et l'automatisation. Le binaire s'appelle `lightnode-sx`. Les versions du light node suivent leur propre ligne, distincte de la version de la chaîne : les canaux des deux réseaux portent la **3.1.14** (13 novembre 2026). Cette page indique où une fonctionnalité nécessite la 3.1.11 ou une version ultérieure.
+L'édition **SX (Server eXperience)** est le light node headless : un démon associé à une CLI de gestion complète, conçu pour les serveurs et l'automatisation. Le binaire s'appelle `lightnode-sx`. Les versions du light node suivent leur propre ligne, distincte de la version de la chaîne : les canaux des deux réseaux portent la **3.1.16** (22 décembre 2026). Cette page indique où une fonctionnalité nécessite la 3.1.11 ou une version ultérieure.
 
 ## Installation {#install}
 
@@ -17,7 +17,7 @@ Les binaires précompilés constituent la voie la plus simple. Le client light n
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ Le light node nécessite **Go 1.26.1**. Sa cryptographie post-quantique est une 
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-Compilez à partir du tag de version que nomme le manifeste (`git checkout v3.1.14` aujourd'hui). Cela produit `build/lightnode-sx`. Exécutez-le directement, ou copiez-le dans votre `PATH`. Avant d'enregistrer le nœud, vérifiez la pile de signature post-quantique avec [`selftest`](#verify-the-pqc-stack-selftest).
+Compilez à partir du tag de version que nomme le manifeste (`git checkout v3.1.16` aujourd'hui). Cela produit `build/lightnode-sx`. Exécutez-le directement, ou copiez-le dans votre `PATH`. Avant d'enregistrer le nœud, vérifiez la pile de signature post-quantique avec [`selftest`](#verify-the-pqc-stack-selftest).
 
 ### Docker {#docker}
 
-Les images publiées sont publiques et peuvent être récupérées de façon anonyme : `ghcr.io/qorechain/qorechain-lightnode-sx` et `ghcr.io/qorechain/qorechain-lightnode-ux`, chacune avec les tags `latest` et `v<version>` (par exemple `v3.1.14`). Le `docker-compose.yml` de la branche `main` du dépôt source les utilise et se rabat sur une compilation depuis les sources (`Dockerfile.sx`, `Dockerfile.ux`) lorsque le registre n'est pas joignable. Pour épingler une version, modifiez le tag `image:` dans le fichier compose ; pour compiler plutôt depuis un tag de version, faites `git checkout v<version>` puis exécutez `docker compose build`. Les clés, la configuration et le volume de données sont conservés lors d'une mise à jour.
+Les images publiées sont publiques et peuvent être récupérées de façon anonyme : `ghcr.io/qorechain/qorechain-lightnode-sx` et `ghcr.io/qorechain/qorechain-lightnode-ux`, chacune avec les tags `latest` et `v<version>` (par exemple `v3.1.16`). Le `docker-compose.yml` de la branche `main` du dépôt source les utilise et se rabat sur une compilation depuis les sources (`Dockerfile.sx`, `Dockerfile.ux`) lorsque le registre n'est pas joignable. Pour épingler une version, modifiez le tag `image:` dans le fichier compose ; pour compiler plutôt depuis un tag de version, faites `git checkout v<version>` puis exécutez `docker compose build`. Les clés, la configuration et le volume de données sont conservés lors d'une mise à jour.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ Le nœud signe nativement à l'intérieur du conteneur ; rien d'autre n'est donc
 - **Voir une annonce.** Le nœud journalise une version plus récente et la sert sur l'API du tableau de bord local à `GET /api/update` (champs `network`, `mode`, `current`, `latest`, `min_compatible`, `notes`, `update_available`, `mandatory`, `can_install`, `blocked`, `last_check`, `last_error`) ; le tableau de bord UX affiche une bannière.
 - **Conteneur ou dossier non inscriptible.** Le nœud se contente d'annoncer : mettez à jour l'image ou le fichier vous-même.
 - **Light node 3.1.11 et versions ultérieures** installent les nouvelles versions d'eux-mêmes dans les 6 heures suivant leur publication (vérifié sur le nœud de test du testnet).
-- **Light node 3.1.10 et versions antérieures** ne se mettent pas à jour seuls. Installez la 3.1.14 à la main une fois : téléchargez le binaire versionné depuis le chemin du manifeste (voir [Installation](#install)), vérifiez-le, remplacez le fichier et redémarrez. Ensuite, le nœud suit son canal.
+- **Light node 3.1.10 et versions antérieures** ne se mettent pas à jour seuls. Installez la 3.1.16 à la main une fois : téléchargez le binaire versionné depuis le chemin du manifeste (voir [Installation](#install)), vérifiez-le, remplacez le fichier et redémarrez. Ensuite, le nœud suit son canal.
 - **Docker.** Un nœud Docker est informé d'une nouvelle version (journal et `GET /api/update`) mais ne se remplace jamais lui-même ; le pull est la mise à jour : `docker compose pull && docker compose up -d` (gardez `QORECHAIN_RPC_ADDR` exportée). Compiler depuis le nouveau tag source est l'alternative.
 
-### Mise à jour vers la prochaine version {#updating-next-release}
+### Mise à jour vers la 3.1.16 {#updating-3116}
 
-- Les nœuds légers 3.1.11 et ultérieurs installent la prochaine version d'eux-mêmes dans les 6 heures suivant sa publication, sauf si `[update] mode` vaut `notify` ou `off`. Docker : tirez la nouvelle image et recréez le conteneur (`docker compose pull && docker compose up -d`). Versions plus anciennes : installez à la main une fois, comme ci-dessus.
+- Les nœuds légers 3.1.11 et ultérieurs installent la 3.1.16 d'eux-mêmes dans les 6 heures suivant sa publication, sauf si `[update] mode` vaut `notify` ou `off`. Docker : tirez la nouvelle image et recréez le conteneur (`docker compose pull && docker compose up -d`). Versions plus anciennes : installez à la main une fois, comme ci-dessus.
 - Les **applications de pare-feu** qui demandent autorisation programme par programme (par exemple Little Snitch sur un Mac) peuvent bloquer les connexions d'un nœud mis à jour tant que la nouvelle version n'est pas autorisée. Le journal répète alors `context deadline exceeded`. Autorisez la nouvelle version et vérifiez le journal après chaque mise à jour.
-- Ce que change la prochaine version est listé dans la [Vue d'ensemble](/light-node/overview#next-release).
+- Ce que change la 3.1.16 est listé dans la [Vue d'ensemble](/light-node/overview#v3116).
 
 ## Configuration {#configure}
 

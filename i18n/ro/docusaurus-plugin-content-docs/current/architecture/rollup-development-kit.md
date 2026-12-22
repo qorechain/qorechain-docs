@@ -44,7 +44,7 @@ Rollup-urile ZK oferă demonstrații criptografice de validitate care garanteaz�
 * **Finalitate**: Instantanee la verificarea demonstrației — nu este necesară o fereastră de contestare
 * **Dimensiune maximă a demonstrației**: 1 MB (1,048,576 octeți)
 * **Adâncime de recursivitate**: Adâncime configurabilă a agregării demonstrațiilor (implicit: 1)
-* **Maturitate**: Loturile SNARK sunt verificate on-chain față de cheia de verificare a rollup-ului (înregistrată cu `MsgSetVerificationKey`, începând cu v3.2.7; `@qorechain/rdk` 0.9.1 are constructorul). Au fost finalizate pe testnet; pe mainnet nu există niciun rollup ZK. Decontarea STARK este refuzată pe ambele rețele începând cu v3.2.8, deoarece lanțul verifică doar o afirmație STARK de demonstrație. Tratați decontarea ZK ca nefiind pregătită pentru producție.
+* **Maturitate**: Loturile SNARK sunt verificate on-chain față de cheia de verificare a rollup-ului (înregistrată cu `MsgSetVerificationKey`, începând cu v3.2.7; `@qorechain/rdk` 0.10.0 are constructorul). Au fost finalizate pe testnet; pe mainnet nu există niciun rollup ZK. Decontarea STARK este refuzată pe ambele rețele începând cu v3.2.8, deoarece lanțul verifică doar o afirmație STARK de demonstrație. Tratați decontarea ZK ca nefiind pregătită pentru producție.
 
 **Ciclul de viață al lotului**:
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Lot acceptat ca fiind canonic                       |
 | **Rejected**   | Lot invalidat printr-o contestare reușită         |
 
-Comportamentul RDK 0.6.1 și ulterior (0.9.1 este versiunea curentă): pentru un rollup optimistic, clientul construiește un lot a cărui rădăcină de stare este rădăcina canonică de tranziție a lanțului (`batchTransitionRoot` în RDK), nu o valoare liberă proprie.
+Comportamentul RDK 0.6.1 și ulterior (0.10.0 este versiunea curentă): pentru un rollup optimistic, clientul construiește un lot a cărui rădăcină de stare este rădăcina canonică de tranziție a lanțului (`batchTransitionRoot` în RDK), nu o valoare liberă proprie.
 
 ### Reguli de auto-finalizare
 

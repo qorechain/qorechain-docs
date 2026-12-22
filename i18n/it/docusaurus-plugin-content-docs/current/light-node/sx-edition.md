@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Edizione SX — Server Daemon
 
-L'edizione **SX (Server eXperience)** è il light node headless: un daemon più una CLI di gestione completa, pensato per server e automazione. Il binario è `lightnode-sx`. Le versioni del light node hanno una propria linea, separata dalla versione della chain: i canali di entrambe le reti portano la **3.1.14** (13 novembre 2026). Questa pagina indica dove una funzionalità richiede la 3.1.11 o successiva.
+L'edizione **SX (Server eXperience)** è il light node headless: un daemon più una CLI di gestione completa, pensato per server e automazione. Il binario è `lightnode-sx`. Le versioni del light node hanno una propria linea, separata dalla versione della chain: i canali di entrambe le reti portano la **3.1.16** (22 dicembre 2026). Questa pagina indica dove una funzionalità richiede la 3.1.11 o successiva.
 
 ## Installazione {#install}
 
@@ -17,7 +17,7 @@ I binari precompilati sono il percorso più semplice. Il client del light node �
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ Il light node richiede **Go 1.26.1**. La sua crittografia post-quantistica è un
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-Compila dal tag della release indicato dal manifest (oggi `git checkout v3.1.14`). Questo produce `build/lightnode-sx`. Eseguilo direttamente, oppure copialo nel tuo `PATH`. Prima di registrare il node, verifica lo stack di firma post-quantistica con [`selftest`](#verify-the-pqc-stack-selftest).
+Compila dal tag della release indicato dal manifest (oggi `git checkout v3.1.16`). Questo produce `build/lightnode-sx`. Eseguilo direttamente, oppure copialo nel tuo `PATH`. Prima di registrare il node, verifica lo stack di firma post-quantistica con [`selftest`](#verify-the-pqc-stack-selftest).
 
 ### Docker {#docker}
 
-Le immagini rilasciate sono pubbliche e possono essere scaricate in forma anonima: `ghcr.io/qorechain/qorechain-lightnode-sx` e `ghcr.io/qorechain/qorechain-lightnode-ux`, ciascuna con tag `latest` e `v<version>` (ad esempio `v3.1.14`). Il `docker-compose.yml` sul branch `main` del repository dei sorgenti le usa e ripiega sulla compilazione dai sorgenti (`Dockerfile.sx`, `Dockerfile.ux`) quando il registry non è raggiungibile. Per fissare una release, cambia il tag `image:` nel file compose; per compilare invece da un tag di release, esegui `git checkout v<version>` e poi `docker compose build`. Chiavi, configurazione e volume dati vengono mantenuti quando aggiorni.
+Le immagini rilasciate sono pubbliche e possono essere scaricate in forma anonima: `ghcr.io/qorechain/qorechain-lightnode-sx` e `ghcr.io/qorechain/qorechain-lightnode-ux`, ciascuna con tag `latest` e `v<version>` (ad esempio `v3.1.16`). Il `docker-compose.yml` sul branch `main` del repository dei sorgenti le usa e ripiega sulla compilazione dai sorgenti (`Dockerfile.sx`, `Dockerfile.ux`) quando il registry non è raggiungibile. Per fissare una release, cambia il tag `image:` nel file compose; per compilare invece da un tag di release, esegui `git checkout v<version>` e poi `docker compose build`. Chiavi, configurazione e volume dati vengono mantenuti quando aggiorni.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ Il node firma nativamente all'interno del container, quindi non serve nient'altr
 - **Vedere un annuncio.** Il node registra nei log una release più recente e la espone sull'API della dashboard locale a `GET /api/update` (campi `network`, `mode`, `current`, `latest`, `min_compatible`, `notes`, `update_available`, `mandatory`, `can_install`, `blocked`, `last_check`, `last_error`); la dashboard UX mostra un banner.
 - **Container o cartella non scrivibile.** Il node si limita ad annunciare: aggiorna tu l'immagine o il file.
 - **Light node 3.1.11 e successivi** installano da soli le nuove release entro 6 ore dalla pubblicazione (verificato sul nodo di test della testnet).
-- **Light node 3.1.10 e precedenti** non si aggiornano da soli. Installa la 3.1.14 a mano una volta: scarica il binario con versione dal percorso del manifest (vedi [Installazione](#install)), verificalo, sostituisci il file e riavvia. Dopo di che il node segue il proprio canale.
+- **Light node 3.1.10 e precedenti** non si aggiornano da soli. Installa la 3.1.16 a mano una volta: scarica il binario con versione dal percorso del manifest (vedi [Installazione](#install)), verificalo, sostituisci il file e riavvia. Dopo di che il node segue il proprio canale.
 - **Docker.** Un nodo Docker riceve la notifica di una nuova release (log e `GET /api/update`) ma non si sostituisce mai da solo; il pull è l'aggiornamento: `docker compose pull && docker compose up -d` (mantieni `QORECHAIN_RPC_ADDR` esportata). In alternativa, compila dal nuovo tag sorgente.
 
-### Aggiornamento alla prossima release {#updating-next-release}
+### Aggiornamento alla 3.1.16 {#updating-3116}
 
-- I light node 3.1.11 e successivi installano da soli la prossima release entro 6 ore dalla pubblicazione, a meno che `[update] mode` sia `notify` o `off`. Docker: scarica la nuova immagine e ricrea il container (`docker compose pull && docker compose up -d`). Versioni più vecchie: installa a mano una volta, come sopra.
+- I light node 3.1.11 e successivi installano da soli la 3.1.16 entro 6 ore dalla pubblicazione, a meno che `[update] mode` sia `notify` o `off`. Docker: scarica la nuova immagine e ricrea il container (`docker compose pull && docker compose up -d`). Versioni più vecchie: installa a mano una volta, come sopra.
 - Le **app firewall** che chiedono il permesso programma per programma (per esempio Little Snitch su un Mac) possono bloccare le connessioni di un nodo aggiornato finché la nuova versione non viene consentita. Il log ripete allora `context deadline exceeded`. Consenti la nuova versione e controlla il log dopo ogni aggiornamento.
-- Cosa cambia la prossima release è elencato nella [Panoramica](/light-node/overview#next-release).
+- Cosa cambia la 3.1.16 è elencato nella [Panoramica](/light-node/overview#v3116).
 
 ## Configurazione {#configure}
 

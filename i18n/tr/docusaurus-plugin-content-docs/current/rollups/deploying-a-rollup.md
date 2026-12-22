@@ -139,10 +139,10 @@ qorechaind query rdk list-rollups
 
 Rollup Development Kit, CLI ile aynı zincir üstü `x/rdk` modülü için iki herkese açık npm paketi olarak sunulur. Test ağında rollup'lar vardır; bu sayfa kitin her işlem yolunu onlara karşı denemedi. İşlem göndermek için ona güvenmeden önce [RDK 0.8.0: değişiklikler ve sınırlar](#rdk-050-limits) bölümünü okuyun:
 
-* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.9.1`) — TypeScript SDK'sı: ön ayar profilleriyle bir yapılandırma oluşturucu, rollup ve yerleşim toplu iş (settlement-batch) yaşam döngüleri için işlem yardımcıları, native DA, tipli okuma istemcileri, ML-DSA-87 imzalı yerleşim makbuzları, QCAI Rollup Copilot, VM'ler arası calldata yardımcıları ve watchtower. `@qorechain/sdk` `^0.10.0` (0.7.0'dan itibaren; 0.6.x `^0.9.0` kullanıyordu) ve `@qorechain/evm` `^0.8.0` sürümlerine bağımlıdır.
-* **`create-qorechain-rollup`** (`v0.9.1`) — profil başına bir çalıştırılabilir başlangıç şablonunu (`multivm-rollup` şablonu dahil) klonlayan bir iskelet oluşturucu.
+* **[`@qorechain/rdk`](https://github.com/qorechain/qorechain-rdk)** (`v0.10.0`) — TypeScript SDK'sı: ön ayar profilleriyle bir yapılandırma oluşturucu, rollup ve yerleşim toplu iş (settlement-batch) yaşam döngüleri için işlem yardımcıları, native DA, tipli okuma istemcileri, ML-DSA-87 imzalı yerleşim makbuzları, QCAI Rollup Copilot, VM'ler arası calldata yardımcıları ve watchtower. `@qorechain/sdk` `^0.10.0` (0.7.0'dan itibaren; 0.6.x `^0.9.0` kullanıyordu) ve `@qorechain/evm` `^0.8.0` sürümlerine bağımlıdır.
+* **`create-qorechain-rollup`** (`v0.10.0`) — profil başına bir çalıştırılabilir başlangıç şablonunu (`multivm-rollup` şablonu dahil) klonlayan bir iskelet oluşturucu.
 
-Bunlar npm'e yayınlanmıştır. Depo ayrıca yayınlanmış bir operatör CLI'si olan **`@qorechain/rdk-cli`**'yi (`qorollup`, `v0.9.1`) sunar; bu, `doctor`, `create`, `status`, `watch`, `params`, `suggest`, yaşam döngüsü komutları (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw` ve `faucet` komutlarına, artı `receipt`, `advise` ve `watchtower` komutlarına sahiptir. 0.7.1'den beri işlem komutları hibrit imzalar (aşağıdaki sınırlara bakın).
+Bunlar npm'e yayınlanmıştır. Depo ayrıca yayınlanmış bir operatör CLI'si olan **`@qorechain/rdk-cli`**'yi (`qorollup`, `v0.10.0`) sunar; bu, `doctor`, `create`, `status`, `watch`, `params`, `suggest`, yaşam döngüsü komutları (`pause`/`resume`/`stop`), `keygen`, `manifest`, `withdraw` ve `faucet` komutlarına, artı `receipt`, `advise` ve `watchtower` komutlarına sahiptir. 0.7.1'den beri işlem komutları hibrit imzalar (aşağıdaki sınırlara bakın).
 
 Sürümlere göre öne çıkanlar:
 
@@ -156,14 +156,15 @@ Sürümlere göre öne çıkanlar:
 * **v0.7.0 (27 Ekim 2026 tarihli GitHub sürümü)**: beş dilin hepsinde zincir v3.2.5'e hazırdır (her iki ağ da onu, v3.2.6'yı ve v3.2.7'yi çalıştırır: mainnet v3.2.5'i 29 Ekim 2026'da, v3.2.6'yı 4 Kasım'da ve v3.2.7'yi 12 Kasım'da, test ağı v3.2.5'i 26 Ekim'de ve v3.2.6'yı 27 Ekim'de uyguladı; her iki ağ da o zamandan beri daha sonraki sürümlere geçti) ve çekimlerin ile veri kullanılabilirliği blob'larının nasıl karmalandığını düzeltir: 0.6.x varsayılanlarıyla oluşturulan çekim kanıtları zincirde hiç doğrulanmıyordu, 0.7.0 ise zincirin tam ağacını oluşturur. `@qorechain/sdk` `^0.10.0` sürümüne geçer ve şablonlar `@qorechain/rdk` `^0.7.0` sürümünü sabitler. Ayrıntılar aşağıdadır.
 * **v0.7.1 (30 Ekim 2026 tarihli GitHub sürümü)**: işlem komutları artık her iki ağın gerektirdiği gibi hibrit imzalayan `qorollup` operatör CLI'si için bir acil düzeltme.
 * **v0.8.0 (30 Ekim 2026 tarihli GitHub sürümü)**: Python, Go, Rust ve Java istemcileri de hibrit imzalar; böylece her RDK istemcisi mainnet'te ve test ağında işlem gönderebilir. Java 21 gereklidir.
-* **v0.9.1 (25 Kasım 2026 tarihli GitHub sürümü; güncel)**: bir düzeltme sürümü: bir sarmalayıcı (authz veya group) üzerinden gönderilen `qledger-v1` kayıtları geri okunur, böylece bir izleyici (watcher) onları tüketen toplu işi denetleyebilir ve itiraz edebilir.
+* **v0.10.0 (GitHub sürümü, Aralık 2026; güncel)**: zincir v3.3.0'ı destekler: ilk adım olarak sahiplik kanıtıyla (proof of possession) anahtar kaydı, beş kitin hepsinde varsayılan ücretler, based rollup'lar için batch ödülleri, okunabilir ret mesajları ve VM'ler arası çağrılar için bir callback kodlayıcı. Bkz. [RDK 0.10.0 ve v3.3.0](/rollups/rdk-v330) ve [sürüm notları](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0). Maven Central'daki Java, Ocak başına kadar 0.9.1'de kalır.
+* **v0.9.1 (25 Kasım 2026 tarihli GitHub sürümü)**: bir düzeltme sürümü: bir sarmalayıcı (authz veya group) üzerinden gönderilen `qledger-v1` kayıtları geri okunur, böylece bir izleyici (watcher) onları tüketen toplu işi denetleyebilir ve itiraz edebilir.
 * **v0.9.0 (12 Kasım 2026 tarihli GitHub sürümü)**: zincir v3.2.8'i destekler (test ağında 12 Kasım 2026'dan, mainnet'te 18 Kasım 2026'dan itibaren): rollup veri gönderimi, tabanlı sıralama (based sequencing), hile kanıtlı (fraud proof) qledger-v1 optimistik rollup'ları, özel rollup'lar, kanonik ZK girdileri; STARK mutabakatı duraklatılmıştır. Bkz. [GitHub'daki sürüm notları](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0). Yeni bir hesap, başka herhangi bir şeyden önce kuantum sonrası anahtarını kendi başına bir işlemde kaydetmelidir; RDK istemcileri 0.9.0 bu kaydı sizin için yapar.
 
-**Yayınlanmış sürümler (11 Aralık 2026'da kontrol edildi).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` ve `create-qorechain-rollup`: **0.9.1** (`latest`); PyPI `qorechain-rdk`: 0.9.1; crates.io `qorechain-rdk`: 0.9.1; Maven Central `io.github.qorechain:qorechain-rdk`: 0.9.1 (önceki sürümler erişilebilir kalır); Go modülü `github.com/qorechain/qorechain-rdk/packages/go`: `v0.9.1` (modül proxy'sinin `@latest` değeri yeni bir etiketin gerisinde kalabilir, bu yüzden sürümü açıkça sabitleyin). GitHub sürümü [v0.9.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.1) sürümüdür.
+**Yayınlanmış sürümler (22 Aralık 2026'da kontrol edildi).** npm `@qorechain/rdk`, `@qorechain/rdk-cli` ve `create-qorechain-rollup`: **0.10.0**; PyPI `qorechain-rdk`: 0.10.0; crates.io `qorechain-rdk`: 0.10.0; Go modülü `github.com/qorechain/qorechain-rdk/packages/go`: `v0.10.0` (modül proxy'sinin `@latest` değeri yeni bir etiketin gerisinde kalabilir, bu yüzden sürümü açıkça sabitleyin); Maven Central `io.github.qorechain:qorechain-rdk`: şimdilik 0.9.1, Maven Central'daki Java Ocak başından itibaren (önceki sürümler erişilebilir kalır). GitHub sürümü [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0) sürümüdür.
 
 #### RDK 0.8.0: değişiklikler ve sınırlar {#rdk-050-limits}
 
-Bu bölüm, yayınlanmış 0.8.0 paketlerinin ne yaptığını (ve onlardan önce 0.7.1, 0.7.0, 0.6.2, 0.6.1 ve 0.6.0'ın neyi değiştirdiğini) (paket içerikleri ve GitHub sürüm notlarına karşı denetlenmiş olarak) ve hâlâ neleri yapamadığını belirtir. Bu maddelerin hiçbiri bir zincir davranışı değildir. Bir ifade "canlıda denenmedi" diyorsa, yol yazıldığı sırada yalnızca koda karşı ve çevrimdışı denetlenmiştir. Güncel sürüm 0.9.1'dir.
+Bu bölüm, yayınlanmış 0.8.0 paketlerinin ne yaptığını (ve onlardan önce 0.7.1, 0.7.0, 0.6.2, 0.6.1 ve 0.6.0'ın neyi değiştirdiğini) (paket içerikleri ve GitHub sürüm notlarına karşı denetlenmiş olarak) ve hâlâ neleri yapamadığını belirtir. Bu maddelerin hiçbiri bir zincir davranışı değildir. Bir ifade "canlıda denenmedi" diyorsa, yol yazıldığı sırada yalnızca koda karşı ve çevrimdışı denetlenmiştir. Güncel sürüm 0.10.0'dır.
 
 **0.8.0 ve 0.7.1'de neler değişti** (tam liste [0.8.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.8.0) ve [0.7.1](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.7.1) sürüm notlarında yer alır). Her iki ağ da native hat işlemlerinde hibrit (ML-DSA-87 + secp256k1) imza gerektirir.
 
@@ -215,7 +216,7 @@ Bu bölüm, yayınlanmış 0.8.0 paketlerinin ne yaptığını (ve onlardan önc
 
 **0.8.0 için belirtilen, güncel sürüme göre güncellenen sınırlar:**
 
-* **ZK yerleşimi üretime hazır değildir.** Test ağında SNARK toplu işleri sonlandırılmıştır, mainnet'te hiçbir ZK rollup'ı yoktur ve STARK v3.2.8'den beri reddedilir. RDK 0.9.1'de doğrulama anahtarı için bir oluşturucu vardır (`setVerificationKey`).
+* **ZK yerleşimi üretime hazır değildir.** Test ağında SNARK toplu işleri sonlandırılmıştır, mainnet'te hiçbir ZK rollup'ı yoktur ve STARK v3.2.8'den beri reddedilir. RDK 0.10.0'da doğrulama anahtarı için bir oluşturucu vardır (`setVerificationKey`).
 * **`defi` şablonunun demo devresi doğrulanamaz.** Bu bir `snarkjs` çarpıcı (multiplier) devresidir; oysa zincir, dışarıya sunmadığı herkese açık girdilere karşı BLS12-381 üzerinde Groth16 denetler (bkz. [Groth16 girdileri](/rollups/rdk-v328#groth16)). Devreyi kendi durum geçişi devrenizle değiştirin.
 * **0.7.0'da düzeltildi: çekim Merkle yardımcıları.** 0.6.2 ve öncesinde yardımcılar varsayılan olarak SHA-256 kullanıyordu ve varsayılanlarla oluşturulmuş bir kanıt zincirde hiç doğrulanmıyordu; 0.7.0'dan itibaren `withdrawalsTree` / `assembleWithdrawalProof` kullanın (bkz. [Yaprak ve düğüm kodlaması](/rollups/zk-stark-withdrawals#leaf-and-node-encoding)).
 
@@ -240,7 +241,7 @@ pip install qorechain-rdk
 cargo add qorechain-rdk
 
 # Go (sürümü sabitleyin)
-go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
+go get github.com/qorechain/qorechain-rdk/packages/go@v0.10.0
 
 # Java (Maven / Gradle)
 # io.github.qorechain:qorechain-rdk:0.9.1 (Java 21 gerekir)
@@ -250,7 +251,7 @@ go get github.com/qorechain/qorechain-rdk/packages/go@v0.9.1
 import qorrdk
 ```
 
-Güncel yayınlanmış sürümlerin hepsi **0.9.1**'dir (11 Aralık 2026'da kontrol edildi): Python `qorechain-rdk` (PyPI, `qorrdk` olarak içe aktarılır), Go modülü `github.com/qorechain/qorechain-rdk/packages/go` (`v0.9.1`), Rust `qorechain-rdk` (crates.io) ve Java `io.github.qorechain:qorechain-rdk` (Maven Central; 0.8.0'dan itibaren **Java 21 veya üstü**). Bu istemciler zincir durumunu okur ve 0.8.0'dan itibaren kuantum sonrası bir anahtar çifti verdiğinizde hibrit imzalı işlemler gönderir (bkz. [RDK 0.8.0: değişiklikler ve sınırlar](#rdk-050-limits)).
+Güncel yayınlanmış sürümler (22 Aralık 2026'da kontrol edildi): Python `qorechain-rdk` (PyPI, `qorrdk` olarak içe aktarılır), Go modülü `github.com/qorechain/qorechain-rdk/packages/go` ve Rust `qorechain-rdk` (crates.io) **0.10.0**'dır (Go için `v0.10.0`); Java `io.github.qorechain:qorechain-rdk` (Maven Central; 0.8.0'dan itibaren **Java 21 veya üstü**) şimdilik 0.9.1'dir, Maven Central'daki Java Ocak başından itibaren. Bu istemciler zincir durumunu okur ve 0.8.0'dan itibaren kuantum sonrası bir anahtar çifti verdiğinizde hibrit imzalı işlemler gönderir (bkz. [RDK 0.8.0: değişiklikler ve sınırlar](#rdk-050-limits)).
 
 :::note
 TypeScript RDK ve şablonları varsayılan olarak **`qorechain-diana`** test ağını kullanır ve ön ayarlar kutudan çıktığı gibi herkese açık canlı uç noktalara ulaşır. Sürümleri sabitleyin ve mainnet öncesinde test ağında doğrulayın.

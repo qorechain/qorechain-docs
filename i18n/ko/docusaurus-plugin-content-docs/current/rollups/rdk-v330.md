@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | 언어 | 패키지 | 0.10.0 상태 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 릴리스 진행 중입니다. 레지스트리를 확인하세요. |
-| Python | `qorechain-rdk` | 0.10.0 릴리스 진행 중입니다. 레지스트리를 확인하세요. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 릴리스 진행 중입니다. 레지스트리를 확인하세요. |
-| Rust | `qorechain-rdk` | 0.10.0 릴리스 진행 중입니다. 레지스트리를 확인하세요. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 릴리스 진행 중입니다. 레지스트리를 확인하세요. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 제공 중 |
+| Python | `qorechain-rdk` | 제공 중 |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 제공 중 (`v0.10.0`) |
+| Rust | `qorechain-rdk` | 제공 중 |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1이 현재 Maven Central에 있으며, 0.10.0은 1월 초에 제공됩니다 |
 
-레지스트리가 0.10.0을 제공하기 전까지는 해당 언어의 설치 명령이 실패하거나 이전 릴리스(0.9.1)를 설치합니다. v3.3.0용 키트에는 0.10.x 범위의 SDK(TypeScript는 `^0.10.0`)와 `qorechain-pqc` 0.2.x가 필요합니다. `create-qorechain-rollup` 0.10.0으로 만든 프로젝트는 `@qorechain/rdk` `^0.10.0`에 의존합니다.
+2026년 12월 22일에 레지스트리에서 확인했습니다. 위의 Java 줄은 0.10.0이 Maven Central에 올라온 뒤(1월 초)에만 0.10.0을 설치하며, 그때까지는 0.9.1을 사용하세요. v3.3.0용 키트에는 0.10.x 범위의 SDK(TypeScript는 `^0.10.0`)와 `qorechain-pqc` 0.2.x가 필요합니다. `create-qorechain-rollup` 0.10.0으로 만든 프로젝트는 `@qorechain/rdk` `^0.10.0`에 의존합니다. 릴리스 노트는 [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0)에 있습니다.
 
 ## 먼저 소유 증명으로 키를 등록하세요 {#registration}
 
@@ -120,7 +120,7 @@ TypeScript에서는 `fee: "auto"`이며 기본값입니다. Python, Go, Rust, Ja
 
 ## 최소 예시 {#examples}
 
-0.10.0 키트로 호출하는 모양을 보여 줍니다. 이 페이지를 작성할 때 0.10.0이 레지스트리에 없었으므로 실행하지 않았습니다. 사용하는 키트가 0.10.0이라고 보고하면 테스트넷에서 실행해 보세요.
+0.10.0 키트로 호출하는 모양을 보여 줍니다. 같은 흐름을 2026년 12월 20일에 테스트넷에서 다섯 언어 모두의 0.10.0 빌드로 실행했습니다([테스트넷에서 실행](#evidence) 참조).
 
 TypeScript, 증명이 포함된 키 등록을 먼저, 그다음 `rewardTo`가 있는 배치:
 
@@ -176,9 +176,22 @@ VM 간 호출 후 콜백을 받아야 하는 컨트랙트는 일반 `executeCros
 * **롤업 생성 소각**: 키트는 소각 이벤트를 두 형식 모두로 읽습니다. 메인넷 높이 4,881,500부터 이벤트에 `rollup_id`가 담기며, 이전 블록에는 없습니다.
 * **정산 영수증**: 아직 최종 확정되지 않은 배치용입니다. [정산 영수증](/rollups/settlement-receipts)을 참고하세요.
 
+## 테스트넷에서 실행 {#evidence}
+
+테스트넷 `qorechain-diana`에서 2026년 12월 20일에 소유 증명을 포함한 키 등록을 다섯 언어 모두에서 0.10.0 빌드로 실행했습니다. 등록과 첫 입금은 각각 코드 0을 반환했습니다(해시의 앞부분과 뒷부분, 블록 높이):
+
+| 언어 | 등록 | 입금 |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+`reward_to`가 있는 배치가 커밋되었고(E10FF1E3…5826 @12,210,203) 제출되었으며(B432759C…8408 @12,210,207), 보상 청구액은 7577 uqor였습니다. 롤업 생성 소각(7D7AFC7B…8DEC @12,210,182)에는 `rollup_id`가 포함됩니다. Java 실행에는 0.10.0 빌드를 사용했으며, Maven Central 릴리스는 1월 초에 이어집니다.
+
 ## 한계 {#limits}
 
-* RDK 0.10.0은 아직 모든 레지스트리에 있지 않을 수 있습니다. 버전에 의존하기 전에 레지스트리를 확인하세요.
-* 위의 최소 예시는 이 페이지를 위해 실행하지 않았습니다.
+* Maven Central의 Java는 1월 초까지 0.9.1에 머뭅니다. 버전에 의존하기 전에 레지스트리를 확인하세요.
 * 배치 보상은 롤업이 기반 롤업이어야 하고, 네트워크에서 활성화되어 있어야(`batch_rewards_off`가 false) 작동합니다.
 * VM 간 호출은 아직 메인넷에서 열려 있지 않습니다.

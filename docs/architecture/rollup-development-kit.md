@@ -44,7 +44,7 @@ ZK rollups provide cryptographic validity proofs that guarantee state transition
 * **Finality**: Instant on proof verification — no challenge window required
 * **Max proof size**: 1 MB (1,048,576 bytes)
 * **Recursion depth**: Configurable proof aggregation depth (default: 1)
-* **Maturity**: SNARK batches are verified on chain against the rollup's verification key (registered with `MsgSetVerificationKey`, since v3.2.7; `@qorechain/rdk` 0.9.1 has the builder). They have been finalized on the testnet; no ZK rollup exists on mainnet. STARK settlement is refused on both networks since v3.2.8, because the chain verifies only a demonstration STARK statement. Treat ZK settlement as not production ready.
+* **Maturity**: SNARK batches are verified on chain against the rollup's verification key (registered with `MsgSetVerificationKey`, since v3.2.7; `@qorechain/rdk` 0.10.0 has the builder). They have been finalized on the testnet; no ZK rollup exists on mainnet. STARK settlement is refused on both networks since v3.2.8, because the chain verifies only a demonstration STARK statement. Treat ZK settlement as not production ready.
 
 **Batch lifecycle**:
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Batch accepted as canonical                       |
 | **Rejected**   | Batch invalidated by successful challenge         |
 
-RDK 0.6.1 and later behaviour (0.9.1 is current): for an optimistic rollup the client builds a batch whose state root is the chain's canonical transition root (`batchTransitionRoot` in the RDK), not a free-form value of your own.
+RDK 0.6.1 and later behaviour (0.10.0 is current): for an optimistic rollup the client builds a batch whose state root is the chain's canonical transition root (`batchTransitionRoot` in the RDK), not a free-form value of your own.
 
 ### Auto-Finalization Rules
 

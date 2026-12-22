@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`@qorechain/rdk` 0.6.0 以降（現行は 0.9.1）の `encodeCrossVmCalldata` は、同じコールデータを代わりに構築します:
+`@qorechain/rdk` 0.6.0 以降（現行は 0.10.0）の `encodeCrossVmCalldata` は、同じコールデータを代わりに構築します:
 
 ```ts
 import {

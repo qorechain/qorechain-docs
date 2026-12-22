@@ -304,3 +304,4 @@ Le chiavi e le firme ML-DSA sono grandi rispetto agli standard classici. Poiché
 * [Comandi di Transazione](/cli-reference/transaction-commands) — il flusso CLI `tx pqc gen-key` / `tx pqc cosign`.
 * [Account SDK e firma PQC](/sdk/concepts/accounts-pqc) — chiavi e firma ibrida dall'SDK QoreChain.
 * [Configurazione del Wallet](/getting-started/wallet-setup) — crea e gestisci account con supporto PQC.
+* [RDK 0.10.0 e v3.3.0](/rollups/rdk-v330): registrazione della chiave con una prova di possesso nei kit RDK.

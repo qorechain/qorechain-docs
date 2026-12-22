@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # SX 에디션 — 서버 데몬
 
-**SX(Server eXperience)** 에디션은 헤드리스 라이트 노드입니다. 데몬과 완전한 관리 CLI로 구성되며, 서버 환경과 자동화를 위해 만들어졌습니다. 바이너리 이름은 `lightnode-sx`입니다. 라이트 노드 버전은 체인 버전과는 별개인 자체 버전 라인에 있으며, 두 네트워크의 채널 모두 **3.1.14**(2026년 11월 13일)을 제공합니다. 이 페이지는 어떤 기능에 3.1.11 이상이 필요한지 함께 표시합니다.
+**SX(Server eXperience)** 에디션은 헤드리스 라이트 노드입니다. 데몬과 완전한 관리 CLI로 구성되며, 서버 환경과 자동화를 위해 만들어졌습니다. 바이너리 이름은 `lightnode-sx`입니다. 라이트 노드 버전은 체인 버전과는 별개인 자체 버전 라인에 있으며, 두 네트워크의 채널 모두 **3.1.16**(2026년 12월 22일)을 제공합니다. 이 페이지는 어떤 기능에 3.1.11 이상이 필요한지 함께 표시합니다.
 
 ## 설치 {#install}
 
@@ -17,7 +17,7 @@ sidebar_position: 2
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ Windows에서는 `certutil -hashfile lightnode-sx-<platform>.exe SHA256`의 결�
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-매니페스트가 지정하는 릴리스 태그에서 빌드하세요(현재는 `git checkout v3.1.14`). 이 명령은 `build/lightnode-sx`를 생성합니다. 바로 실행하거나 `PATH`에 복사해서 사용하세요. 등록하기 전에 [`selftest`](#verify-the-pqc-stack-selftest)로 포스트 퀀텀 서명 스택이 정상인지 먼저 점검하시기 바랍니다.
+매니페스트가 지정하는 릴리스 태그에서 빌드하세요(현재는 `git checkout v3.1.16`). 이 명령은 `build/lightnode-sx`를 생성합니다. 바로 실행하거나 `PATH`에 복사해서 사용하세요. 등록하기 전에 [`selftest`](#verify-the-pqc-stack-selftest)로 포스트 퀀텀 서명 스택이 정상인지 먼저 점검하시기 바랍니다.
 
 ### Docker {#docker}
 
-릴리스된 이미지는 공개되어 있으며 익명으로 가져올 수 있습니다: `ghcr.io/qorechain/qorechain-lightnode-sx`와 `ghcr.io/qorechain/qorechain-lightnode-ux`이며, 각각 `latest`와 `v<version>` 태그(예: `v3.1.14`)가 있습니다. 소스 저장소 `main` 브랜치의 `docker-compose.yml`이 이 이미지를 사용하며, 레지스트리에 접근할 수 없으면 소스에서 빌드하는 방식(`Dockerfile.sx`, `Dockerfile.ux`)으로 대체됩니다. 특정 릴리스에 고정하려면 compose 파일의 `image:` 태그를 변경하세요. 대신 릴리스 태그에서 빌드하려면 `git checkout v<version>`을 실행한 뒤 `docker compose build`를 실행하세요. 업데이트할 때 키, 설정, 데이터 볼륨은 그대로 유지됩니다.
+릴리스된 이미지는 공개되어 있으며 익명으로 가져올 수 있습니다: `ghcr.io/qorechain/qorechain-lightnode-sx`와 `ghcr.io/qorechain/qorechain-lightnode-ux`이며, 각각 `latest`와 `v<version>` 태그(예: `v3.1.16`)가 있습니다. 소스 저장소 `main` 브랜치의 `docker-compose.yml`이 이 이미지를 사용하며, 레지스트리에 접근할 수 없으면 소스에서 빌드하는 방식(`Dockerfile.sx`, `Dockerfile.ux`)으로 대체됩니다. 특정 릴리스에 고정하려면 compose 파일의 `image:` 태그를 변경하세요. 대신 릴리스 태그에서 빌드하려면 `git checkout v<version>`을 실행한 뒤 `docker compose build`를 실행하세요. 업데이트할 때 키, 설정, 데이터 볼륨은 그대로 유지됩니다.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ docker compose run --rm lightnode-sx status
 - **공지 확인.** 노드는 더 새로운 릴리스를 로그에 기록하고 로컬 대시보드 API의 `GET /api/update`에서 제공합니다(필드 `network`, `mode`, `current`, `latest`, `min_compatible`, `notes`, `update_available`, `mandatory`, `can_install`, `blocked`, `last_check`, `last_error`). UX 대시보드는 배너를 표시합니다.
 - **컨테이너 또는 쓰기 불가능한 폴더.** 노드는 알리기만 합니다. 이미지나 파일은 직접 업데이트하세요.
 - **라이트 노드 3.1.11 이상**은 새 릴리스가 게시된 후 6시간 이내에 스스로 설치합니다(테스트넷 테스트 노드에서 확인).
-- **라이트 노드 3.1.10 이하**는 스스로 업데이트하지 않습니다. 3.1.14를 한 번 직접 설치하세요. 매니페스트 경로에서 버전이 포함된 바이너리를 다운로드하고([설치](#install) 참조), 검증한 다음, 파일을 교체하고 다시 시작합니다. 그 이후에는 노드가 자신의 채널을 따라갑니다.
+- **라이트 노드 3.1.10 이하**는 스스로 업데이트하지 않습니다. 3.1.16을 한 번 직접 설치하세요. 매니페스트 경로에서 버전이 포함된 바이너리를 다운로드하고([설치](#install) 참조), 검증한 다음, 파일을 교체하고 다시 시작합니다. 그 이후에는 노드가 자신의 채널을 따라갑니다.
 - **Docker.** Docker 노드는 새 릴리스를 알림(로그와 `GET /api/update`)으로 받지만 스스로를 교체하지는 않습니다. 업데이트는 pull입니다: `docker compose pull && docker compose up -d`(`QORECHAIN_RPC_ADDR`를 export된 상태로 유지하세요). 대안은 새 소스 태그에서 빌드하는 것입니다.
 
-### 다음 릴리스로 업데이트 {#updating-next-release}
+### 3.1.16으로 업데이트 {#updating-3116}
 
-- 라이트 노드 3.1.11 이상은 `[update] mode`가 `notify` 또는 `off`가 아닌 한 게시 후 6시간 이내에 다음 릴리스를 스스로 설치합니다. Docker: 새 이미지를 받아 컨테이너를 다시 만드세요(`docker compose pull && docker compose up -d`). 이전 버전: 위와 같이 한 번 직접 설치하세요.
+- 라이트 노드 3.1.11 이상은 `[update] mode`가 `notify` 또는 `off`가 아닌 한 게시 후 6시간 이내에 3.1.16을 스스로 설치합니다. Docker: 새 이미지를 받아 컨테이너를 다시 만드세요(`docker compose pull && docker compose up -d`). 이전 버전: 위와 같이 한 번 직접 설치하세요.
 - **방화벽 앱** 중 프로그램마다 허용 여부를 묻는 것(예: Mac의 Little Snitch)은 새 버전이 허용될 때까지 업데이트된 노드의 연결을 막을 수 있습니다. 그러면 로그에 `context deadline exceeded`가 반복됩니다. 새 버전을 허용하고 업데이트할 때마다 로그를 확인하세요.
-- 다음 릴리스에서 바뀌는 내용은 [개요](/light-node/overview#next-release)에 나와 있습니다.
+- 3.1.16에서 바뀌는 내용은 [개요](/light-node/overview#v3116)에 나와 있습니다.
 
 ## 설정 {#configure}
 

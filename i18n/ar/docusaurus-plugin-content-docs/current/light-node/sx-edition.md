@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # إصدار SX — عفريت الخادم
 
-إصدار **SX (تجربة الخادم - Server eXperience)** هو العقدة الخفيفة بلا واجهة: عفريت إضافةً إلى سطر أوامر إدارة كامل، مبني للخوادم والأتمتة. الثنائي هو `lightnode-sx`. إصدارات العقدة الخفيفة على خط خاص بها، منفصل عن إصدار السلسلة: تحمل قناتا الشبكتين كلتيهما **3.1.14** (13 نوفمبر 2026). تشير هذه الصفحة إلى المواضع التي تتطلب فيها ميزة ما الإصدار 3.1.11 أو أحدث.
+إصدار **SX (تجربة الخادم - Server eXperience)** هو العقدة الخفيفة بلا واجهة: عفريت إضافةً إلى سطر أوامر إدارة كامل، مبني للخوادم والأتمتة. الثنائي هو `lightnode-sx`. إصدارات العقدة الخفيفة على خط خاص بها، منفصل عن إصدار السلسلة: تحمل قناتا الشبكتين كلتيهما **3.1.16** (22 ديسمبر 2026). تشير هذه الصفحة إلى المواضع التي تتطلب فيها ميزة ما الإصدار 3.1.11 أو أحدث.
 
 ## التثبيت {#install}
 
@@ -17,7 +17,7 @@ sidebar_position: 2
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ chmod +x $F
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-ابنِ من وسم الإصدار الذي يسميه البيان (`git checkout v3.1.14` اليوم). ينتج هذا `build/lightnode-sx`. شغِّله مباشرة، أو انسخه إلى `PATH` الخاص بك. قبل التسجيل، تحقَّق من سلامة حزمة التوقيع ما بعد الكمّي عبر [`selftest`](#verify-the-pqc-stack-selftest).
+ابنِ من وسم الإصدار الذي يسميه البيان (`git checkout v3.1.16` اليوم). ينتج هذا `build/lightnode-sx`. شغِّله مباشرة، أو انسخه إلى `PATH` الخاص بك. قبل التسجيل، تحقَّق من سلامة حزمة التوقيع ما بعد الكمّي عبر [`selftest`](#verify-the-pqc-stack-selftest).
 
 ### Docker {#docker}
 
-الصور المنشورة عامة ويمكن سحبها دون مصادقة: `ghcr.io/qorechain/qorechain-lightnode-sx` و`ghcr.io/qorechain/qorechain-lightnode-ux`، لكل منهما الوسمان `latest` و`v<version>` (مثلًا `v3.1.14`). يستخدمهما ملف `docker-compose.yml` في الفرع `main` من مستودع المصدر، ويعود إلى البناء من المصدر (`Dockerfile.sx` و`Dockerfile.ux`) عندما يتعذّر الوصول إلى السجل. لتثبيت إصدار بعينه، غيّر وسم `image:` في ملف compose؛ ولبناء الصورة من وسم إصدار بدلًا من ذلك، نفّذ `git checkout v<version>` ثم `docker compose build`. تنتقل المفاتيح والإعدادات ووحدة تخزين البيانات كما هي عند التحديث.
+الصور المنشورة عامة ويمكن سحبها دون مصادقة: `ghcr.io/qorechain/qorechain-lightnode-sx` و`ghcr.io/qorechain/qorechain-lightnode-ux`، لكل منهما الوسمان `latest` و`v<version>` (مثلًا `v3.1.16`). يستخدمهما ملف `docker-compose.yml` في الفرع `main` من مستودع المصدر، ويعود إلى البناء من المصدر (`Dockerfile.sx` و`Dockerfile.ux`) عندما يتعذّر الوصول إلى السجل. لتثبيت إصدار بعينه، غيّر وسم `image:` في ملف compose؛ ولبناء الصورة من وسم إصدار بدلًا من ذلك، نفّذ `git checkout v<version>` ثم `docker compose build`. تنتقل المفاتيح والإعدادات ووحدة تخزين البيانات كما هي عند التحديث.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ docker compose run --rm lightnode-sx status
 - **رؤية الإعلان.** تسجّل العقدة وجود إصدار أحدث وتقدّمه على واجهة API للوحة التحكم المحلية عند `GET /api/update` (الحقول `network` و`mode` و`current` و`latest` و`min_compatible` و`notes` و`update_available` و`mandatory` و`can_install` و`blocked` و`last_check` و`last_error`)؛ وتعرض لوحة UX شريطًا.
 - **حاوية أو مجلد غير قابل للكتابة.** تكتفي العقدة بالإعلان: حدّث الصورة أو الملف بنفسك.
 - **العقدة الخفيفة 3.1.11 وما بعدها** تثبّت الإصدارات الجديدة بنفسها خلال 6 ساعات من نشرها (جرى التحقق على عقدة اختبار في شبكة الاختبار).
-- **العقدة الخفيفة 3.1.10 وما قبلها** لا تحدّث نفسها. ثبّت الإصدار 3.1.14 يدويًا مرة واحدة: نزّل الثنائي المرقَّم من مسار البيان (راجع [التثبيت](#install))، وتحقق منه، واستبدل الملف وأعد التشغيل. بعد ذلك تتبع العقدة قناتها.
+- **العقدة الخفيفة 3.1.10 وما قبلها** لا تحدّث نفسها. ثبّت الإصدار 3.1.16 يدويًا مرة واحدة: نزّل الثنائي المرقَّم من مسار البيان (راجع [التثبيت](#install))، وتحقق منه، واستبدل الملف وأعد التشغيل. بعد ذلك تتبع العقدة قناتها.
 - **Docker.** تُبلَّغ عقدة Docker بوجود إصدار جديد (في السجل وعبر `GET /api/update`) لكنها لا تستبدل نفسها أبدًا؛ والسحب هو التحديث: `docker compose pull && docker compose up -d` (أبقِ `QORECHAIN_RPC_ADDR` مُصدَّرًا). والبديل هو البناء من وسم المصدر الجديد.
 
-### التحديث إلى الإصدار التالي {#updating-next-release}
+### التحديث إلى 3.1.16 {#updating-3116}
 
-- العقدة الخفيفة 3.1.11 وما بعدها تثبّت الإصدار التالي بنفسها خلال 6 ساعات من نشره، ما لم يكن `[update] mode` هو `notify` أو `off`. Docker: اسحب الصورة الجديدة وأعد إنشاء الحاوية (`docker compose pull && docker compose up -d`). الإصدارات الأقدم: ثبّته يدويًا مرة واحدة، كما هو موضح أعلاه.
+- العقدة الخفيفة 3.1.11 وما بعدها تثبّت الإصدار 3.1.16 بنفسها خلال 6 ساعات من نشره، ما لم يكن `[update] mode` هو `notify` أو `off`. Docker: اسحب الصورة الجديدة وأعد إنشاء الحاوية (`docker compose pull && docker compose up -d`). الإصدارات الأقدم: ثبّته يدويًا مرة واحدة، كما هو موضح أعلاه.
 - <strong>تطبيقات جدار الحماية</strong> التي تسأل عن كل برنامج (مثل Little Snitch على Mac) قد تحجب اتصالات عقدة محدَّثة إلى أن يُسمح بالإصدار الجديد. عندها يكرر السجل `context deadline exceeded`. اسمح بالإصدار الجديد وافحص السجل بعد كل تحديث.
-- ما يغيّره الإصدار التالي مذكور في [النظرة العامة](/light-node/overview#next-release).
+- ما يغيّره الإصدار 3.1.16 مذكور في [النظرة العامة](/light-node/overview#v3116).
 
 ## التهيئة {#configure}
 

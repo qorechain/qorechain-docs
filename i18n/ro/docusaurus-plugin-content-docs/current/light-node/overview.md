@@ -11,10 +11,10 @@ sidebar_position: 1
 
 Rularea și sincronizarea unui nod nu necesită licență. Participarea la partea din recompense este un pas separat: necesită o licență `lightnode_operator`, stake delegat către validatori bonded și o înregistrare pe lanț (vezi [Cum accesați](#how-to-access)).
 
-Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 12 noiembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.14** (mainnet-ul rulează lanțul `v3.3.0` din 22 decembrie 2026, înainte de aceea `v3.2.10` din 9 decembrie, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0, și nu a fost reverificat pe versiuni ulterioare sau pe mainnet). Tratați cele două numere ca fiind fără legătură între ele.
+Nodul light are **propria sa linie de versiune**, separată de versiunea de lansare a lanțului. La 22 decembrie 2026, canalele de lansare ale ambelor rețele conțin nodul light **3.1.16** (mainnet-ul rulează lanțul `v3.3.0` din 22 decembrie 2026, înainte de aceea `v3.2.10` din 9 decembrie, iar testnet-ul `v3.3.0` din 8 decembrie 2026; 3.1.14 a funcționat pe `v3.2.8` pe testnet, unde heartbeat-ul a returnat codul 0). Tratați cele două numere ca fiind fără legătură între ele.
 
 :::note v3.3.0 (upgrade aplicat pe mainnet la blocul 4,881,500)
-Upgrade-ul v3.3.0 **nu cere nicio acțiune din partea operatorilor de noduri light**: lăsați nodul să ruleze. În timpul comutării rețeaua nu produce blocuri pentru scurt timp, iar lanțul numără termenul limită al heartbeat-ului în blocuri, așa că această pauză nu se socotește în defavoarea timpului vostru de funcționare sau a recompenselor. Fiecare release de nod light de la 3.1.8 continuă să funcționeze pe v3.3.0. Testnetul rulează v3.3.0 din 8 decembrie 2026. Detalii: [ce se schimbă la upgrade](#v330-upgrade), noua [regulă de 14 zile pentru timpul de funcționare](/light-node/rewards-and-monitoring#uptime-14-days) și [următorul release](#next-release).
+Upgrade-ul v3.3.0 **nu cere nicio acțiune din partea operatorilor de noduri light**: lăsați nodul să ruleze. În timpul comutării rețeaua nu produce blocuri pentru scurt timp, iar lanțul numără termenul limită al heartbeat-ului în blocuri, așa că această pauză nu se socotește în defavoarea timpului vostru de funcționare sau a recompenselor. Fiecare release de nod light de la 3.1.8 continuă să funcționeze pe v3.3.0. Testnetul rulează v3.3.0 din 8 decembrie 2026. Detalii: [ce se schimbă la upgrade](#v330-upgrade), noua [regulă de 14 zile pentru timpul de funcționare](/light-node/rewards-and-monitoring#uptime-14-days) și [nodul light 3.1.16](#v3116).
 :::
 
 ## Inovații {#innovations}
@@ -43,19 +43,21 @@ Fiecare element de mai jos este un mecanism pe care îl puteți verifica în sur
 - **Consensul post-cuantic** (validatorii semnând blocurile și cu chei post-cuantice) nu schimbă ce verifică nodul light. Pe testnet este activ din 13 decembrie 2026, iar nodurile light au continuat să verifice blocurile normal.
 - **Timpul de funcționare se numără acum pe ultimele 14 zile.** Vezi [Recompense și monitorizare](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## Următorul release de nod light {#next-release}
+## Nod light 3.1.16 {#v3116}
 
-Un nou release de nod light este planificat după upgrade. **Nu a fost lansat încă**, iar această pagină va indica versiunea lui după lansare. Aduce:
+Nodul light 3.1.16 a fost lansat pe 22 decembrie 2026, iar ambele canale de lansare îl conțin. Aduce:
 
-- **Heartbeat-uri la timp.** Versiunile anterioare verifică o dată pe minut, așa că un heartbeat poate pleca la aproximativ 30 de blocuri după termen, ceea ce regula de 14 zile numără ca timp de funcționare pierdut (aproximativ 3%). Următorul release îl trimite când se atinge înălțimea scadentă a lanțului, în mod normal la 1 sau 2 blocuri după aceea, și niciodată mai devreme.
-- **Primul heartbeat imediat.** `register` trimite primul heartbeat imediat după înregistrare, iar `start` trimite unul de îndată ce nodul s-a sincronizat, pentru că recompensele încep cu primul heartbeat.
-- **Întreruperi scurte.** După un eșec care nu a costat nimic, de exemplu un endpoint care nu răspunde, nodul reîncearcă după 10 secunde și apoi la intervale crescânde, astfel încât o întrerupere scurtă nu consumă perioada de grație a lanțului.
-- **Interval preluat de la lanț.** Intervalul heartbeat-ului este citit din lanț cât timp nodul rulează, deci o schimbare prin guvernanță se aplică fără repornire sau editare a configurației.
-- **`status`** arată timpul de funcționare pe care lanțul își bazează judecata recompenselor, lângă minimul de 80%. După o nouă înregistrare spune că în această înregistrare nu s-a trimis încă niciun heartbeat și de la ce înălțime se acceptă unul. Tabloul de bord arată același lucru sau „primul heartbeat în așteptare” imediat după o nouă înregistrare.
-- **Chei post-cuantice.** Generarea, înregistrarea și rotirea cheilor refuză o cheie pe care lanțul ar refuza-o conform regulii sale privind structura cheilor, așa că nodul nu creează și nu trimite niciodată una. Un mesaj de cheie refuzată spune dacă s-a cheltuit o taxă.
-- **Docker.** Imaginea SX devine doar nodul light și nu mai conține `qorechaind`. O cheie de operator care există doar într-un keyring `qorechaind` se mută o singură dată cu `keys add-operator --recover`.
+- **Heartbeat-uri la timp.** Pleacă când se atinge înălțimea scadentă a lanțului, în loc de până la un minut mai târziu.
+- **Primul heartbeat.** Recompensele încep cu primul heartbeat. `register` îl trimite acum; ține `start` pornit pentru următoarele.
+- **Interval preluat de la lanț.** Nodul citește intervalul heartbeat-ului din lanț cât timp rulează. `interval_blocks` din `config.toml` este folosit doar până când lanțul a răspuns.
+- **Timp de funcționare pe 14 zile.** Timpul de funcționare se numără pe ultimele 14 zile de timp al antetelor de bloc. Sub 80% un nod nu câștigă nimic; deasupra, un timp de funcționare mai mare înseamnă o cotă mai mare. Un nod revenit după o întrerupere lungă câștigă din nou după aproximativ 11 zile de heartbeat-uri regulate.
+- **Evidența ta la upgrade.** Contoarele pe care un nod le are la upgrade rămân în fereastra lui până la 14 zile după următorul său heartbeat. Nu sunt tăiate sau resetate.
+- **O nouă înregistrare nu ajută.** Fereastra se oprește cât timp un nod este dezînregistrat și continuă după aceea. Intervalul heartbeat-ului se aplică în continuare, iar nimic nu se câștigă până la primul heartbeat al noii înregistrări.
+- **`status`** arată timpul de funcționare lângă minim, sau că această înregistrare nu are încă niciun heartbeat și de la ce înălțime se acceptă unul.
+- **Docker.** Imaginea SX nu mai conține `qorechaind`. O cheie de operator care există doar într-un keyring `qorechaind` se mută o singură dată cu `keys add-operator --recover`.
+- **Aplicații firewall.** Un firewall care întreabă per program (de exemplu Little Snitch pe un Mac) poate reține conexiunile nodului actualizat până când le permiți. Log-ul repetă atunci `context deadline exceeded`. Permite noua versiune și verifică log-ul după fiecare actualizare.
 
-Cum se actualizează: vezi [Actualizare](/light-node/sx-edition#updating-next-release). Aceste schimbări sunt descrise pe baza planului de release și nu au fost verificate pe un build publicat.
+Cum se actualizează: vezi [Actualizare](/light-node/sx-edition#updating-3116).
 
 ## Cum se folosește {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `https://rpc-testnet.qore.host` (testnet). Pentru ediția UX folosiți `lightnode-ux` cu aceleași comenzi și deschideți `http://127.0.0.1:8420`. Detalii despre fiecare pas: [Ediția SX](/light-node/sx-edition) și [Înregistrare și licențiere](/light-node/registration-and-licensing).
 
-**3. Păstrați-l actualizat.** Nodul light 3.1.11 și versiunile ulterioare se actualizează singure în afara containerelor (vezi elementul despre auto-actualizare de mai sus). Un nod pe 3.1.10 sau mai vechi trebuie să instaleze 3.1.14 manual o singură dată: descărcați binarul cu versiune ca mai sus și înlocuiți fișierul. Cu Docker, rulați `docker compose pull && docker compose up -d`. Vezi [Ediția SX: actualizare](/light-node/sx-edition#updating).
+**3. Păstrați-l actualizat.** Nodul light 3.1.11 și versiunile ulterioare se actualizează singure în afara containerelor (vezi elementul despre auto-actualizare de mai sus). Un nod pe 3.1.10 sau mai vechi trebuie să instaleze 3.1.16 manual o singură dată: descărcați binarul cu versiune ca mai sus și înlocuiți fișierul. Cu Docker, rulați `docker compose pull && docker compose up -d`. Vezi [Ediția SX: actualizare](/light-node/sx-edition#updating).
 
 ## Cum accesați {#how-to-access}
 
@@ -103,7 +105,7 @@ RPC-ul lanțului pentru `onboard` este `https://rpc.qore.host` (mainnet) sau `ht
 | Lanț | `qorechain-vladi` (lanț `v3.3.0`) | `qorechain-diana` (lanț `v3.3.0`) |
 | RPC pentru nod | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pentru interogări | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Versiunea nodului light | 3.1.14 | 3.1.14 |
+| Versiunea nodului light | 3.1.16 | 3.1.16 |
 | Licență | $50, cumpărată pe Dashboard; acordarea este semnată manual, în loturi | Gratuită, în regim self-service: **Nodes & Validators > Light Node**, **Request licence**; semnată automat, de obicei în câteva minute |
 
 **Ce vă trebuie pentru înregistrare**
@@ -141,12 +143,12 @@ Pentru a fi eligibil pentru recompense, un nod light trebuie să fie **înregist
 
 | Ce | Unde | Versiunea curentă |
 | --- | --- | --- |
-| Manifest de lansare, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, înregistrare deschisă) |
-| Manifest de lansare, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, înregistrare deschisă) |
+| Manifest de lansare, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, înregistrare deschisă) |
+| Manifest de lansare, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, înregistrare deschisă) |
 | Binare | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | 12 fișiere per lansare (SX și UX, Linux, macOS și Windows, amd64 și arm64) plus `SHA256SUMS` |
-| Sursă și lansări | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Lansarea `v3.1.14` (curentă) și etichetele anterioare; fiecare conține cele 12 binare, `SHA256SUMS`, `lightnode-build.json` și un APK de previzualizare pentru Android |
+| Sursă și lansări | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Lansarea `v3.1.16` (curentă) și etichetele anterioare; fiecare conține cele 12 binare, `SHA256SUMS`, `lightnode-build.json` și un APK de previzualizare pentru Android |
 | Android | Atașat doar lansării GitHub | Previzualizare: urmărește lanțul, nu se înregistrează, nu câștigă recompense |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` și `ghcr.io/qorechain/qorechain-lightnode-ux`, publice, tag-uri `latest` și `v<version>` (vezi [Ediția SX: Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` și `ghcr.io/qorechain/qorechain-lightnode-ux`, publice, tag-uri `latest` și `v<version>` (vezi [Ediția SX: Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 Verificați `version` din manifestul rețelei dvs. înainte de a descărca, în loc să vă bazați pe acest tabel. Cheia de semnare a lansărilor este încorporată în binar; nu aveți nimic de instalat.
 
@@ -156,7 +158,7 @@ Verificați `version` din manifestul rețelei dvs. înainte de a descărca, în 
 - **Recompensele sunt un plafon.** Limita per nod (2.000 QOR la 30 de zile) este un maxim, iar nodul este plătit doar cu ce se acumulează în fond și doar cât timp este eligibil.
 - **Un heartbeat este o semnătură de funcționare.** Dovedește că cheia operatorului a semnat la timp, nu că software-ul complet a rulat continuu.
 - **Avertismentele de reputație.** De la lanțul v3.2.6 (mainnet, 4 noiembrie 2026), mainnet-ul servește scoruri de reputație per validator, deci verificarea poate rula pe ambele rețele; pe 4 noiembrie `GET /qorechain/reputation/v1/validator/<valoper>` a răspuns 200 pe mainnet pentru un validator bonded. Față de un lanț mai vechi decât v3.2.6 (sau de un validator pe care lanțul nu l-a evaluat), nodul omite acea verificare și spune acest lucru în jurnal. Avertismentele despre jail, despre lipsa din setul activ și despre stake-ul scăzut nu depind de ea. Versiunile de nod dinaintea lui 3.1.11 înregistrau în jurnal o verificare eșuată de reputație la fiecare cinci minute și nu avertizau niciodată despre nimic.
-- **Auto-actualizarea începe de la 3.1.11.** Un nod pe 3.1.10 sau mai vechi nu se actualizează singur și are nevoie de o instalare manuală a lui 3.1.14. Într-un container sau într-un folder care nu poate fi scris, nodul doar anunță versiunile noi.
+- **Auto-actualizarea începe de la 3.1.11.** Un nod pe 3.1.10 sau mai vechi nu se actualizează singur și are nevoie de o instalare manuală a lui 3.1.16. Într-un container sau într-un folder care nu poate fi scris, nodul doar anunță versiunile noi.
 - **Nodurile Docker nu se actualizează singure.** Ele sunt informate despre un release nou, iar actualizarea este `docker compose pull && docker compose up -d`.
 - **Android este o previzualizare** și nu se înregistrează și nu câștigă recompense.
 - **Licențe.** Acordările pe mainnet sunt semnate manual, în loturi, deci există o așteptare între plată și înregistrare. Licența de testnet este limitată la una per cont și una per adresă.

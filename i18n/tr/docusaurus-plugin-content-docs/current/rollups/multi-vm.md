@@ -51,7 +51,7 @@ const calldata = encodeFunctionData({
 });
 ```
 
-`@qorechain/rdk` 0.6.0 ve sonrasındaki (güncel olan 0.9.1) `encodeCrossVmCalldata` aynı calldata'yı sizin için oluşturur:
+`@qorechain/rdk` 0.6.0 ve sonrasındaki (güncel olan 0.10.0) `encodeCrossVmCalldata` aynı calldata'yı sizin için oluşturur:
 
 ```ts
 import {

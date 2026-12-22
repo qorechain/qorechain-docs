@@ -304,3 +304,4 @@ Las claves y firmas ML-DSA son grandes para los estándares clásicos. Como los 
 * [Comandos de transacción](/cli-reference/transaction-commands) — el flujo de CLI `tx pqc gen-key` / `tx pqc cosign`.
 * [Cuentas del SDK y firma PQC](/sdk/concepts/accounts-pqc) — claves y firma híbrida desde el SDK de QoreChain.
 * [Configuración de wallet](/getting-started/wallet-setup) — crea y gestiona cuentas respaldadas por PQC.
+* [RDK 0.10.0 y v3.3.0](/rollups/rdk-v330): registro de claves con una prueba de posesión en los kits del RDK.

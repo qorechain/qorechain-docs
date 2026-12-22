@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Passez un `client` pour chaque vérification. L'API des reçus et ses contrôles ont changé d'une version à l'autre : utilisez donc la version actuelle (0.9.1 ; les contrôles de reçus décrits ici ont été introduits dans la 0.6.1) : la 0.5.0 ne pouvait pas mener à bien le contrôle sur la chaîne, et la 0.6.0 ne comparait pas chaque champ du reçu (voir ci-dessous). Les clients Python, Go, Rust et Java exposent la même surface de construction/vérification ; leurs versions 0.6.1 et ultérieures utilisent la même route de recherche de clé au singulier, le même choix du message d'ancre selon la hauteur et la même comparaison champ par champ.
+Passez un `client` pour chaque vérification. L'API des reçus et ses contrôles ont changé d'une version à l'autre : utilisez donc la version actuelle (0.10.0 ; les contrôles de reçus décrits ici ont été introduits dans la 0.6.1) : la 0.5.0 ne pouvait pas mener à bien le contrôle sur la chaîne, et la 0.6.0 ne comparait pas chaque champ du reçu (voir ci-dessous). Les clients Python, Go, Rust et Java exposent la même surface de construction/vérification ; leurs versions 0.6.1 et ultérieures utilisent la même route de recherche de clé au singulier, le même choix du message d'ancre selon la hauteur et la même comparaison champ par champ.
 
 ### Ce que vérifie la 0.8.0 {#what-060-verifies}
 

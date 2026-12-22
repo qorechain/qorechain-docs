@@ -304,3 +304,4 @@ ML-DSA anahtarları ve imzaları, klasik standartlara göre büyüktür. Bir sta
 * [İşlem Komutları](/cli-reference/transaction-commands) — `tx pqc gen-key` / `tx pqc cosign` CLI akışı.
 * [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc) — QoreChain SDK ile anahtarlar ve hibrit imzalama.
 * [Cüzdan Kurulumu](/getting-started/wallet-setup) — PQC destekli hesaplar oluşturun ve yönetin.
+* [RDK 0.10.0 ve v3.3.0](/rollups/rdk-v330): RDK kitlerinde sahiplik kanıtıyla anahtar kaydı.

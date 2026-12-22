@@ -10,15 +10,15 @@ sidebar_position: 21
 تنقل ثلاث أدوات سطر أوامر مشروع QoreChain من الصفر إلى نقطة بداية مكتوبة الأنواع وقابلة للبناء. وهي موجّهة لمطوري التطبيقات (dApps) ومشغّلي rollup الذين يعملون بـ Node.js:
 
 * **`create-qorechain-dapp`** (0.15.0، الذي يحمل أيضًا إصلاحات القوالب في 0.13.1) يولّد تطبيقًا لامركزيًا من أحد سبعة قوالب، مبنيًا على [QoreChain SDK](/sdk/overview). أربعة من السبعة (`foundry` و`hardhat` و`viem-wagmi` و`cosmwasm`) تنتمي إلى [مجموعة أدوات مطوري السلسلة](/developer-tools/chain-dev-sdk).
-* **`create-qorechain-rollup`** (0.9.1) يولّد مشروع rollup من أحد ستة قوالب، مبنيًا على [حزمة تطوير Rollup](/rollups/overview) بلغة TypeScript.
-* **`qorollup`**، أمر الحزمة `@qorechain/rdk-cli` (0.9.1)، هو سطر أوامر المشغّل: فحوص ما قبل التشغيل، وإنشاء rollup ومراقبته، وقراءة المعاملات الحية.
+* **`create-qorechain-rollup`** (0.10.0) يولّد مشروع rollup من أحد ستة قوالب، مبنيًا على [حزمة تطوير Rollup](/rollups/overview) بلغة TypeScript.
+* **`qorollup`**، أمر الحزمة `@qorechain/rdk-cli` (0.10.0)، هو سطر أوامر المشغّل: فحوص ما قبل التشغيل، وإنشاء rollup ومراقبته، وقراءة المعاملات الحية.
 
 تعكس الصفحة الحزم المنشورة كما ثُبّتت من npm في 27 أكتوبر 2026، وحزمة `create-qorechain-dapp` ‏0.12.0 كما ثُبّتت في 4 نوفمبر 2026؛ والإصدار الحالي هو 0.15.0 (npm، 9 ديسمبر 2026). تأتي تغييرات القوالب في 0.13.1 الموصوفة أدناه من ملاحظات إصدار الحزمة، لا من تشغيل تثبيت جديد، ويحملها 0.14.0. الأدلة المفاهيمية هي [نشر Rollup](/rollups/deploying-a-rollup) و[مرجع SDK CLI](/sdk/reference/cli).
 
 ## الابتكارات {#innovations}
 
 * **توليد غير تفاعلي لأنظمة CI.** لكل سؤال علَم مقابل: `--template` و`--network` و`--package-manager` و`--yes` (قبول القيم الافتراضية) و`--no-install`. يستطيع خط إنتاج توليد مشروع وبناءه بأمر واحد ودون طرفية.
-* **القوالب مثبَّتة على الحزم الحالية.** تعتمد قوالب dApp على `@qorechain/sdk` ‏`^0.15.0` (وقوالب EVM أيضًا على `@qorechain/evm` ‏`^0.15.0`) وقوالب rollup على `@qorechain/rdk` ‏`^0.9.1`. كان مولّد سابق (0.8.0) يكتب نطاقات تُحَلّ إلى SDK لا يستطيع التوقيع للشبكات الحية؛ ولا يحدث ذلك مع المولّد الحالي.
+* **القوالب مثبَّتة على الحزم الحالية.** تعتمد قوالب dApp على `@qorechain/sdk` ‏`^0.15.0` (وقوالب EVM أيضًا على `@qorechain/evm` ‏`^0.15.0`) وقوالب rollup على `@qorechain/rdk` ‏`^0.10.0`. كان مولّد سابق (0.8.0) يكتب نطاقات تُحَلّ إلى SDK لا يستطيع التوقيع للشبكات الحية؛ ولا يحدث ذلك مع المولّد الحالي.
 * **قوالب rollup تُرمّز إعدادًا صالحًا لكل حالة استخدام.** يضبط كل قالب rollup توليفة من التسوية والمُسلسِل (sequencer) وإتاحة البيانات والغاز والآلة الافتراضية تقبلها مصفوفة التوافق في RDK، ويطبع المولّد الرهان الحي وحرق الإنشاء قبل أن تنشئ أي شيء.
 * **أمر ما قبل التشغيل يسمّي ما هو مفقود.** يفحص `qorollup doctor` (و`npm run doctor` داخل قالب rollup) أن نقطة REST تردّ، وأن معاملات الوحدة قابلة للقراءة، وأن نقطة النهاية هي الشبكة التي طلبتها، وأن موقّعًا مُعدّ، ويطبع سطرًا واحدًا لكل فحص. وداخل القالب يتحقق أيضًا من إعداد rollup مقابل مصفوفة التوافق.
 * **توقيع هجين موصول في القوالب.** تتصل قوالب rollup عبر `signer.ts` صغير يشتق مفتاح ML-DSA-87 للحساب من عبارتك الاسترجاعية (أو يأخذ بذرة مع مفتاح خاص خام) ويوقّع توقيعًا هجينًا، وهو ما تشترطه الشبكات على مسار Native. ويفعل قالب dApp ‏`rollup-app` الشيء نفسه ويعمل كتجربة جافة ما لم تضبط `QORE_BROADCAST=1`.
@@ -106,7 +106,7 @@ cd my-rollup && npm run typecheck
 
 ```bash
 npm install -g @qorechain/rdk-cli
-qorollup --version          # prints the installed version (0.9.1 is current)
+qorollup --version          # prints the installed version (0.10.0 is current)
 qorollup doctor --network testnet
 ```
 
@@ -171,9 +171,9 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 | السجل | الحزمة | الإصدار | الرابط |
 | --- | --- | --- | --- |
 | npm | `create-qorechain-dapp` (الأمر `create-qorechain-dapp`) | 0.15.0 | https://www.npmjs.com/package/create-qorechain-dapp |
-| npm | `create-qorechain-rollup` (الأمر `create-qorechain-rollup`) | 0.9.1 | https://www.npmjs.com/package/create-qorechain-rollup |
-| npm | `@qorechain/rdk-cli` (الأمر `qorollup`) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk-cli |
-| npm | `@qorechain/rdk` (المكتبة التي تستخدمها القوالب) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk |
+| npm | `create-qorechain-rollup` (الأمر `create-qorechain-rollup`) | 0.10.0 | https://www.npmjs.com/package/create-qorechain-rollup |
+| npm | `@qorechain/rdk-cli` (الأمر `qorollup`) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk-cli |
+| npm | `@qorechain/rdk` (المكتبة التي تستخدمها القوالب) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk |
 
 المصدر: https://github.com/qorechain/qorechain-sdk/tree/main/cli (مولّد dApp) وhttps://github.com/qorechain/qorechain-rdk/tree/main/cli (مولّد rollup) وhttps://github.com/qorechain/qorechain-rdk/tree/main/packages/rdk-cli (`qorollup`). إصدار RDK 0.9.0 منشور أيضًا على PyPI وcrates.io وMaven Central ووكيل وحدات Go (جرى التحقق في 12 نوفمبر 2026). وجميعها Apache-2.0.
 
@@ -191,4 +191,4 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 * **`create-qorechain-dapp --version` يطبع `0.5.1`** مع أن الحزمة المثبَّتة كانت 0.12.0 (جرى التحقق في 27 أكتوبر 2026 مع 0.10.0 ومرة أخرى في 4 نوفمبر 2026 مع 0.12.0). اقرأ الإصدار من `package.json` أو من السجل.
 * **ملفات README الخاصة بالحزم قديمة.** يذكر README الخاص بـ `create-qorechain-dapp` قالبين وREADME الخاص بـ `create-qorechain-rollup` خمسة (جرى التحقق في 27 أكتوبر 2026)؛ بينما يعرض `--help` سبعة وستة. ثق بـ `--help`.
 * **الإصدارات قبل 0.6.2 لا تعمل من npm.** طبع `qorollup` ‏0.6.1 وما قبله، مثبَّتًا عبر npm بأي طريقة، لا شيء وانتهى بالرمز 0، وطبع `--version` القيمة `0.4.1`. إذا اضطررت للبقاء على 0.6.1 فشغّل `node node_modules/@qorechain/rdk-cli/dist/index.js <command>`؛ وإلا فقم بالترقية.
-* **نسخ الاعتماديات (RDK 0.6.x، وRDK 0.8.0 أو أحدث إلى جانب SDK 0.12.0 أو أحدث).** يعتمد `@qorechain/rdk` ‏0.6.2 وما قبله على `@qorechain/sdk` ‏`^0.9.0`، لذا فإن مشروعًا ثبّت أيضًا SDK 0.10.0 كان يحمل نسخة SDK 0.9.x ثانية متداخلة. ابتداءً من 0.7.0 تعتمد المجموعة على `@qorechain/sdk` ‏`^0.10.0` وتشارك نسخة واحدة مع تطبيق على SDK 0.10.x. **أما تطبيق على SDK 0.12.0 يثبّت أيضًا `@qorechain/rdk` ‏0.8.0 فما زال يحصل على نسخة متداخلة من SDK 0.10.0** (ومن `@qorechain/evm` ‏0.8.0)، لأن نطاق caret على إصدار 0.x لا يأخذ الإصدارات الفرعية الأحدث (جرى التحقق بـ `npm ls` في 4 نوفمبر 2026). ولا يزال RDK 0.9.1 يعتمد على `@qorechain/sdk` `^0.10.0` (قُرئ في 11 ديسمبر 2026)، فينطبق الأمر نفسه إلى جانب SDK 0.15.0. أبقِ استدعاءات SDK واستدعاءات RDK في وحدات منفصلة، أو مرّر الكائنات بينها كبيانات خام.
+* **نسخ الاعتماديات (RDK 0.6.x، وRDK 0.8.0 أو أحدث إلى جانب SDK 0.12.0 أو أحدث).** يعتمد `@qorechain/rdk` ‏0.6.2 وما قبله على `@qorechain/sdk` ‏`^0.9.0`، لذا فإن مشروعًا ثبّت أيضًا SDK 0.10.0 كان يحمل نسخة SDK 0.9.x ثانية متداخلة. ابتداءً من 0.7.0 تعتمد المجموعة على `@qorechain/sdk` ‏`^0.10.0` وتشارك نسخة واحدة مع تطبيق على SDK 0.10.x. **أما تطبيق على SDK 0.12.0 يثبّت أيضًا `@qorechain/rdk` ‏0.8.0 فما زال يحصل على نسخة متداخلة من SDK 0.10.0** (ومن `@qorechain/evm` ‏0.8.0)، لأن نطاق caret على إصدار 0.x لا يأخذ الإصدارات الفرعية الأحدث (جرى التحقق بـ `npm ls` في 4 نوفمبر 2026). وكان RDK 0.9.1 لا يزال يعتمد على `@qorechain/sdk` `^0.10.0` (قُرئ في 11 ديسمبر 2026)، ويُبقي 0.10.0 على نطاق 0.10.x، فينطبق الأمر نفسه إلى جانب SDK 0.15.0. أبقِ استدعاءات SDK واستدعاءات RDK في وحدات منفصلة، أو مرّر الكائنات بينها كبيانات خام.

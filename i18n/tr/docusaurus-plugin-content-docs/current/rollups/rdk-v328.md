@@ -18,7 +18,7 @@ v3.2.8, herkese açık `qorechain-diana` test ağına 12 Kasım 2026'da, `qorech
 :::note Bugün hangi araçlar bunu yapabilir
 
 * **Düğüm komut satırı (`qorechaind`)**: bu sayfadaki her mesaj için bir komut vardır. Bu Linux düğüm ikili dosyasıdır; paketlenmiş bir macOS ikili dosyası yoktur, bu yüzden bir Mac'te onu bir Linux ana makinesinde çalıştırın veya zinciri REST üzerinden okuyun.
-* **RDK kiti**: RDK 0.9.0, v3.2.8'i destekler. Her kayıt defterinde yayımlanmıştır: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) ve Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Sürüm notları: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. Güncel sürüm, bir düzeltme sürümü olan 0.9.1'dir (25 Kasım 2026).
+* **RDK kiti**: RDK 0.9.0, v3.2.8'i destekler. Her kayıt defterinde yayımlanmıştır: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) ve Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Sürüm notları: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. Güncel sürüm, bir düzeltme sürümü olan 0.9.1'dir (25 Kasım 2026). RDK 0.10.0, v3.3.0'ı destekler: bkz. [RDK 0.10.0 ve v3.3.0](/rollups/rdk-v330).
 * **Python, Go, Rust ve Java RDK istemcileri**: her birinin 0.9.0 sürümü v3.2.8'i destekler. Aşağıdaki uçtan uca çalıştırma TypeScript istemcisini kullandı.
 
 :::

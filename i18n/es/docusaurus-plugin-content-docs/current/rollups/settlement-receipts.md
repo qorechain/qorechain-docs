@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Pasa un `client` en cada verificación. La API de recibos y sus comprobaciones han cambiado entre versiones, así que usa la versión actual (0.9.1; las comprobaciones de recibos descritas aquí se introdujeron en la 0.6.1): 0.5.0 no podía completar la comprobación contra la cadena, y 0.6.0 no comparaba todos los campos del recibo (consulta más abajo). Los clientes de Python, Go, Rust y Java exponen la misma superficie de construcción/verificación; sus versiones 0.6.1 y posteriores usan la misma ruta singular de búsqueda de claves, la misma elección del mensaje de ancla según la altura y la misma comparación campo por campo.
+Pasa un `client` en cada verificación. La API de recibos y sus comprobaciones han cambiado entre versiones, así que usa la versión actual (0.10.0; las comprobaciones de recibos descritas aquí se introdujeron en la 0.6.1): 0.5.0 no podía completar la comprobación contra la cadena, y 0.6.0 no comparaba todos los campos del recibo (consulta más abajo). Los clientes de Python, Go, Rust y Java exponen la misma superficie de construcción/verificación; sus versiones 0.6.1 y posteriores usan la misma ruta singular de búsqueda de claves, la misma elección del mensaje de ancla según la altura y la misma comparación campo por campo.
 
 ### Qué verifica 0.8.0 {#what-060-verifies}
 

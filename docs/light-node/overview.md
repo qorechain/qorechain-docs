@@ -11,10 +11,10 @@ The **QoreChain Light Node** is a small client that follows a QoreChain network 
 
 Running and syncing a node needs no licence. Taking part in the reward share is a separate step: it needs a `lightnode_operator` licence, stake delegated to bonded validators, and an on-chain registration (see [How to access](#how-to-access)).
 
-The light node has its **own version line**, separate from the chain release. As of 12 November 2026 both networks' release channels carry light node **3.1.14** (mainnet runs chain `v3.3.0` since 22 December 2026, `v3.2.10` before that from 9 December, and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0, and was not re-checked on later releases or on mainnet). Treat the two numbers as unrelated.
+The light node has its **own version line**, separate from the chain release. As of 22 December 2026 both networks' release channels carry light node **3.1.16** (mainnet runs chain `v3.3.0` since 22 December 2026, `v3.2.10` before that from 9 December, and the testnet `v3.3.0` since 8 December 2026; 3.1.14 worked on `v3.2.8` on the testnet, where the heartbeat returned code 0). Treat the two numbers as unrelated.
 
 :::note v3.3.0 (mainnet upgrade applied at block 4,881,500)
-The v3.3.0 upgrade needs **no action from light node operators**: keep the node running. During the switch the network makes no blocks for a short while, and the chain counts the heartbeat deadline in blocks, so that pause does not count against your uptime or rewards. Every light node release from 3.1.8 keeps working on v3.3.0. The testnet has run v3.3.0 since 8 December 2026. Details: [what changes at the upgrade](#v330-upgrade), the new [14-day uptime rule](/light-node/rewards-and-monitoring#uptime-14-days), and the [next release](#next-release).
+The v3.3.0 upgrade needs **no action from light node operators**: keep the node running. During the switch the network makes no blocks for a short while, and the chain counts the heartbeat deadline in blocks, so that pause does not count against your uptime or rewards. Every light node release from 3.1.8 keeps working on v3.3.0. The testnet has run v3.3.0 since 8 December 2026. Details: [what changes at the upgrade](#v330-upgrade), the new [14-day uptime rule](/light-node/rewards-and-monitoring#uptime-14-days), and [light node 3.1.16](#v3116).
 :::
 
 ## Innovations {#innovations}
@@ -43,19 +43,21 @@ Each item below is a mechanism you can check in the source or by running the nod
 - **Post-quantum consensus** (validators also signing blocks with post-quantum keys) does not change what the light node checks. On the testnet it has been on since 13 December 2026, and light nodes kept verifying blocks normally.
 - **Uptime is now counted over the last 14 days.** See [Rewards and Monitoring](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## The next light node release {#next-release}
+## Light node 3.1.16 {#v3116}
 
-A new light node release is planned after the upgrade. It is **not released yet**, and this page will name its version once it is out. It brings:
+Light node 3.1.16 was released on 22 December 2026 and both release channels carry it. It brings:
 
-- **Heartbeats on time.** Earlier versions check once a minute, so a heartbeat can go out about 30 blocks after it is due, which the 14-day rule counts as lost uptime (about 3%). The next release sends it as the chain's due height is reached, normally 1 or 2 blocks after, and never early.
-- **First heartbeat at once.** `register` sends the first heartbeat right after registering, and `start` sends one as soon as the node has synced, because rewards begin with the first heartbeat.
-- **Short outages.** After a failure that cost nothing, such as an endpoint not answering, the node tries again after 10 seconds and then at growing intervals, so a short outage does not use up the chain's grace period.
-- **Interval from the chain.** The heartbeat interval is read from the chain while the node runs, so a governance change applies without a restart or a config edit.
-- **`status`** shows the uptime the chain judges rewards on, next to the 80% minimum. After registering again it says that no heartbeat has been sent in this registration yet and from which height one is accepted. The dashboard shows the same, or "pending first heartbeat" right after registering again.
-- **Post-quantum keys.** Key generation, registration and rotation refuse a key the chain would refuse under its key structure rule, so the node never makes or sends one. A refused key message says whether a fee was spent.
-- **Docker.** The SX image becomes the light node alone and no longer contains `qorechaind`. An operator key that exists only in a `qorechaind` keyring is moved once with `keys add-operator --recover`.
+- **Heartbeats on time.** They go out as the chain's due height is reached, instead of up to a minute later.
+- **First heartbeat.** Rewards begin with the first heartbeat. `register` now sends it; keep `start` running for the next ones.
+- **Interval from the chain.** The node reads the heartbeat interval from the chain while it runs. `interval_blocks` in `config.toml` is used only until the chain has answered.
+- **Uptime over 14 days.** Uptime is counted over the last 14 days of block header time. Below 80% a node earns nothing; above it, a higher uptime is a larger share. A node back from a long outage earns again after about 11 days of regular heartbeats.
+- **Your record at the upgrade.** The counts a node has at the upgrade stay in its window until 14 days after its next heartbeat. They are not cut or reset.
+- **Registering again does not help.** The window stops while a node is deregistered and goes on afterwards. The heartbeat interval still applies, and nothing is earned until the first heartbeat of the new registration.
+- **`status`** shows the uptime next to the minimum, or that this registration has no heartbeat yet and from which height one is accepted.
+- **Docker.** The SX image no longer contains `qorechaind`. An operator key that exists only in a `qorechaind` keyring is moved once with `keys add-operator --recover`.
+- **Firewall apps.** A firewall that asks per program (for example Little Snitch on a Mac) can hold the updated node's connections until you allow it. The log then repeats `context deadline exceeded`. Allow the new version, and check the log after each update.
 
-How to update: see [Updating](/light-node/sx-edition#updating-next-release). These changes are described from the release plan and have not been checked against a published build.
+How to update: see [Updating](/light-node/sx-edition#updating-3116).
 
 ## How to use {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 The chain RPC for `onboard` is `https://rpc.qore.host` (mainnet) or `https://rpc-testnet.qore.host` (testnet). For the UX edition use `lightnode-ux` with the same commands and open `http://127.0.0.1:8420`. Details of every step: [SX Edition](/light-node/sx-edition) and [Registration and Licensing](/light-node/registration-and-licensing).
 
-**3. Keep it updated.** Light node 3.1.11 and later update themselves outside containers (see the self-update item above). A node on 3.1.10 or earlier must install 3.1.14 by hand once: download the versioned binary as above and replace the file. With Docker, run `docker compose pull && docker compose up -d`. See [SX Edition: updating](/light-node/sx-edition#updating).
+**3. Keep it updated.** Light node 3.1.11 and later update themselves outside containers (see the self-update item above). A node on 3.1.10 or earlier must install 3.1.16 by hand once: download the versioned binary as above and replace the file. With Docker, run `docker compose pull && docker compose up -d`. See [SX Edition: updating](/light-node/sx-edition#updating).
 
 ## How to access {#how-to-access}
 
@@ -103,7 +105,7 @@ The chain RPC for `onboard` is `https://rpc.qore.host` (mainnet) or `https://rpc
 | Chain | `qorechain-vladi` (chain `v3.3.0`) | `qorechain-diana` (chain `v3.3.0`) |
 | RPC for the node | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST for queries | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Light node release | 3.1.14 | 3.1.14 |
+| Light node release | 3.1.16 | 3.1.16 |
 | Licence | $50, bought on the Dashboard; the grant is signed by hand in batches | Free, self-service: **Nodes & Validators > Light Node**, **Request licence**; signed automatically, usually within minutes |
 
 **What you need to register**
@@ -141,12 +143,12 @@ To be eligible for rewards a light node must be **registered on-chain, active** 
 
 | What | Where | Current version |
 | --- | --- | --- |
-| Release manifest, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, registration open) |
-| Release manifest, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, registration open) |
+| Release manifest, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, registration open) |
+| Release manifest, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, registration open) |
 | Binaries | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | 12 files per release (SX and UX, Linux, macOS and Windows, amd64 and arm64) plus `SHA256SUMS` |
-| Source and releases | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Release `v3.1.14` (current) and earlier tags; each carries the 12 binaries, `SHA256SUMS`, `lightnode-build.json` and an Android preview APK |
+| Source and releases | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Release `v3.1.16` (current) and earlier tags; each carries the 12 binaries, `SHA256SUMS`, `lightnode-build.json` and an Android preview APK |
 | Android | Attached to the GitHub release only | Preview: follows the chain, does not register, does not earn |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` and `ghcr.io/qorechain/qorechain-lightnode-ux`, public, tags `latest` and `v<version>` (see [SX Edition: Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` and `ghcr.io/qorechain/qorechain-lightnode-ux`, public, tags `latest` and `v<version>` (see [SX Edition: Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 Check the `version` in the manifest of your network before you download, rather than relying on this table. The release signing key is built into the binary; nothing for you to install.
 
@@ -156,7 +158,7 @@ Check the `version` in the manifest of your network before you download, rather 
 - **Rewards are a ceiling.** The per-node bound (2,000 QOR per 30 days) is a maximum, and the node is paid only what accrues to the pool and only while eligible.
 - **A heartbeat is a liveness signature.** It proves the operator key signed on time, not that the full software ran continuously.
 - **Reputation warnings.** Since chain v3.2.6 (mainnet, 4 November 2026) mainnet serves per-validator reputation scores, so the check can run on both networks; on 4 November `GET /qorechain/reputation/v1/validator/<valoper>` answered 200 on mainnet for a bonded validator. Against a chain older than v3.2.6 (or a validator the chain has not scored) the node skips that one check and says so in its log. The jailed, not-in-the-active-set and low-stake warnings do not depend on it. Node versions before 3.1.11 logged a failed reputation check every five minutes and never warned about anything.
-- **Self-update starts at 3.1.11.** A node on 3.1.10 or earlier does not update itself and needs one manual install of 3.1.14. In a container or an unwritable folder the node only announces new releases.
+- **Self-update starts at 3.1.11.** A node on 3.1.10 or earlier does not update itself and needs one manual install of 3.1.16. In a container or an unwritable folder the node only announces new releases.
 - **Docker nodes do not update themselves.** They are told about a new release, and the update is `docker compose pull && docker compose up -d`.
 - **Android is a preview** and does not register or earn.
 - **Licences.** Mainnet grants are signed by hand in batches, so there is a wait between payment and registration. The testnet licence is limited to one per account and one per address.

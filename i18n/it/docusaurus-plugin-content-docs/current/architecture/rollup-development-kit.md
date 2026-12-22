@@ -44,7 +44,7 @@ I rollup ZK forniscono prove di validità crittografiche che garantiscono la cor
 * **Finalità**: istantanea alla verifica della prova — non è richiesta alcuna finestra di contestazione
 * **Dimensione massima della prova**: 1 MB (1.048.576 byte)
 * **Profondità di ricorsione**: profondità di aggregazione delle prove configurabile (predefinita: 1)
-* **Maturità**: i batch SNARK vengono verificati on-chain rispetto alla verifying key del rollup (registrata con `MsgSetVerificationKey`, dalla v3.2.7; `@qorechain/rdk` 0.9.1 ha il builder). Sono stati finalizzati sulla testnet; sulla mainnet non esiste alcun rollup ZK. Il settlement STARK è rifiutato su entrambe le reti dalla v3.2.8, perché la catena verifica solo uno statement STARK dimostrativo. Considera il settlement ZK non pronto per la produzione.
+* **Maturità**: i batch SNARK vengono verificati on-chain rispetto alla verifying key del rollup (registrata con `MsgSetVerificationKey`, dalla v3.2.7; `@qorechain/rdk` 0.10.0 ha il builder). Sono stati finalizzati sulla testnet; sulla mainnet non esiste alcun rollup ZK. Il settlement STARK è rifiutato su entrambe le reti dalla v3.2.8, perché la catena verifica solo uno statement STARK dimostrativo. Considera il settlement ZK non pronto per la produzione.
 
 **Ciclo di vita del batch**:
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Batch accettato come canonico                                  |
 | **Rejected**   | Batch invalidato da una contestazione riuscita                 |
 
-Comportamento di RDK 0.6.1 e successive (la 0.9.1 è l'attuale): per un rollup optimistic il client costruisce un batch la cui radice di stato è la radice di transizione canonica della catena (`batchTransitionRoot` nell'RDK), non un valore libero a tua scelta.
+Comportamento di RDK 0.6.1 e successive (la 0.10.0 è l'attuale): per un rollup optimistic il client costruisce un batch la cui radice di stato è la radice di transizione canonica della catena (`batchTransitionRoot` nell'RDK), non un valore libero a tua scelta.
 
 ### Regole di finalizzazione automatica
 

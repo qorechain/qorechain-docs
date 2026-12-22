@@ -10,15 +10,15 @@ sidebar_position: 21
 Three command-line tools get a QoreChain project from nothing to a typed, buildable starting point. They are for application developers (dApps) and rollup operators who work in Node.js:
 
 * **`create-qorechain-dapp`** (0.15.0, which also carries the 0.13.1 template fixes) scaffolds a dApp from one of seven templates, built on the [QoreChain SDK](/sdk/overview). Four of the seven (`foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`) belong to the [chain developer kit](/developer-tools/chain-dev-sdk).
-* **`create-qorechain-rollup`** (0.9.1) scaffolds a rollup project from one of six templates, built on the TypeScript [Rollup Development Kit](/rollups/overview).
-* **`qorollup`**, the command of the `@qorechain/rdk-cli` package (0.9.1), is the operator command line: preflight checks, creating and monitoring a rollup, reading live parameters.
+* **`create-qorechain-rollup`** (0.10.0) scaffolds a rollup project from one of six templates, built on the TypeScript [Rollup Development Kit](/rollups/overview).
+* **`qorollup`**, the command of the `@qorechain/rdk-cli` package (0.10.0), is the operator command line: preflight checks, creating and monitoring a rollup, reading live parameters.
 
 The page reflects the published packages as installed from npm on 27 October 2026, and `create-qorechain-dapp` 0.12.0 as installed on 4 November 2026; the current version is 0.15.0 (npm, 9 December 2026). The 0.13.1 template changes described below come from the package's release notes, not from a fresh install run, and 0.14.0 carries them. The conceptual guides are [Deploying a Rollup](/rollups/deploying-a-rollup) and the [SDK CLI reference](/sdk/reference/cli).
 
 ## Innovations {#innovations}
 
 * **Non-interactive scaffolding for CI.** Every prompt has a flag: `--template`, `--network`, `--package-manager`, `--yes` (accept defaults) and `--no-install`. A pipeline can generate and build a project with one command and no terminal.
-* **Templates are pinned to the current packages.** The dApp templates depend on `@qorechain/sdk` `^0.15.0` (the EVM templates also on `@qorechain/evm` `^0.15.0`) and the rollup templates on `@qorechain/rdk` `^0.9.1`. An earlier scaffolder (0.8.0) wrote ranges that resolved to an SDK that could not sign for the live networks; that does not happen with the current one.
+* **Templates are pinned to the current packages.** The dApp templates depend on `@qorechain/sdk` `^0.15.0` (the EVM templates also on `@qorechain/evm` `^0.15.0`) and the rollup templates on `@qorechain/rdk` `^0.10.0`. An earlier scaffolder (0.8.0) wrote ranges that resolved to an SDK that could not sign for the live networks; that does not happen with the current one.
 * **Rollup templates encode a valid configuration per use case.** Each rollup template sets a settlement, sequencer, data-availability, gas and VM combination that the RDK's compatibility matrix accepts, and the scaffolder prints the live stake and creation burn before you create anything.
 * **A preflight command that names what is missing.** `qorollup doctor` (and `npm run doctor` inside a rollup template) checks that the REST endpoint answers, that the module parameters can be read, that the endpoint is the network you asked for, and that a signer is configured, and it prints one line per check. Inside a template it also validates the rollup configuration against the compatibility matrix.
 * **Hybrid signing wired into the templates.** The rollup templates connect through a small `signer.ts` that derives the account's ML-DSA-87 key from your mnemonic (or takes a seed with a raw private key) and signs hybrid, which the networks require on the native lane. The `rollup-app` dApp template does the same and runs as a dry run unless you set `QORE_BROADCAST=1`.
@@ -106,7 +106,7 @@ Next steps, as the scaffolder prints them: `npm install`, fill the operator key 
 
 ```bash
 npm install -g @qorechain/rdk-cli
-qorollup --version          # prints the installed version (0.9.1 is current)
+qorollup --version          # prints the installed version (0.10.0 is current)
 qorollup doctor --network testnet
 ```
 
@@ -171,9 +171,9 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 | Registry | Package | Version | Link |
 | --- | --- | --- | --- |
 | npm | `create-qorechain-dapp` (command `create-qorechain-dapp`) | 0.15.0 | https://www.npmjs.com/package/create-qorechain-dapp |
-| npm | `create-qorechain-rollup` (command `create-qorechain-rollup`) | 0.9.1 | https://www.npmjs.com/package/create-qorechain-rollup |
-| npm | `@qorechain/rdk-cli` (command `qorollup`) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk-cli |
-| npm | `@qorechain/rdk` (library the templates use) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk |
+| npm | `create-qorechain-rollup` (command `create-qorechain-rollup`) | 0.10.0 | https://www.npmjs.com/package/create-qorechain-rollup |
+| npm | `@qorechain/rdk-cli` (command `qorollup`) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk-cli |
+| npm | `@qorechain/rdk` (library the templates use) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk |
 
 Source: https://github.com/qorechain/qorechain-sdk/tree/main/cli (dApp scaffolder), https://github.com/qorechain/qorechain-rdk/tree/main/cli (rollup scaffolder) and https://github.com/qorechain/qorechain-rdk/tree/main/packages/rdk-cli (`qorollup`). The 0.9.0 release of the RDK is also on PyPI, crates.io, Maven Central and the Go module proxy (checked 12 November 2026). All are Apache-2.0.
 
@@ -191,4 +191,4 @@ Source: https://github.com/qorechain/qorechain-sdk/tree/main/cli (dApp scaffolde
 * **`create-qorechain-dapp --version` prints `0.5.1`** although the installed package was 0.12.0 (checked on 27 October 2026 with 0.10.0 and again on 4 November 2026 with 0.12.0). Read the version from `package.json` or the registry.
 * **The package READMEs are out of date.** The `create-qorechain-dapp` README lists two templates and the `create-qorechain-rollup` README five (checked 27 October 2026); `--help` shows seven and six. Trust `--help`.
 * **Versions before 0.6.2 do not work from npm.** `qorollup` 0.6.1 and earlier, installed through npm in any way, printed nothing and exited with code 0, and `--version` printed `0.4.1`. If you must stay on 0.6.1, run `node node_modules/@qorechain/rdk-cli/dist/index.js <command>`; otherwise upgrade.
-* **Dependency copies (RDK 0.6.x, and RDK 0.8.0 or later next to SDK 0.12.0 or later).** `@qorechain/rdk` 0.6.2 and earlier depend on `@qorechain/sdk` `^0.9.0`, so a project that also installed SDK 0.10.0 held a second, nested SDK 0.9.x. From 0.7.0 the kit depends on `@qorechain/sdk` `^0.10.0` and shares one copy with an SDK 0.10.x app. **An app on SDK 0.12.0 that also installs `@qorechain/rdk` 0.8.0 still gets a nested copy of SDK 0.10.0** (and of `@qorechain/evm` 0.8.0), because a caret range on a 0.x version does not take newer minors (checked with `npm ls` on 4 November 2026). RDK 0.9.1 still depends on `@qorechain/sdk` `^0.10.0` (read 11 December 2026), so the same applies next to SDK 0.15.0. Keep SDK calls and RDK calls in separate modules, or pass objects between them as plain data.
+* **Dependency copies (RDK 0.6.x, and RDK 0.8.0 or later next to SDK 0.12.0 or later).** `@qorechain/rdk` 0.6.2 and earlier depend on `@qorechain/sdk` `^0.9.0`, so a project that also installed SDK 0.10.0 held a second, nested SDK 0.9.x. From 0.7.0 the kit depends on `@qorechain/sdk` `^0.10.0` and shares one copy with an SDK 0.10.x app. **An app on SDK 0.12.0 that also installs `@qorechain/rdk` 0.8.0 still gets a nested copy of SDK 0.10.0** (and of `@qorechain/evm` 0.8.0), because a caret range on a 0.x version does not take newer minors (checked with `npm ls` on 4 November 2026). RDK 0.9.1 still depended on `@qorechain/sdk` `^0.10.0` (read 11 December 2026), and 0.10.0 keeps the 0.10.x range, so the same applies next to SDK 0.15.0. Keep SDK calls and RDK calls in separate modules, or pass objects between them as plain data.

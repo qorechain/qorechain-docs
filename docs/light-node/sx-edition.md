@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # SX Edition — Server Daemon
 
-The **SX (Server eXperience)** edition is the headless light node: a daemon plus a full management CLI, built for servers and automation. The binary is `lightnode-sx`. Light node versions are on their own line, separate from the chain version: both networks' channels carry **3.1.14** (13 November 2026). This page notes where a feature needs 3.1.11 or later.
+The **SX (Server eXperience)** edition is the headless light node: a daemon plus a full management CLI, built for servers and automation. The binary is `lightnode-sx`. Light node versions are on their own line, separate from the chain version: both networks' channels carry **3.1.16** (22 December 2026). This page notes where a feature needs 3.1.11 or later.
 
 ## Install {#install}
 
@@ -17,7 +17,7 @@ Prebuilt binaries are the easiest path. The light node client is a single static
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ The light node requires **Go 1.26.1**. Its post-quantum cryptography is a pure-G
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-Build from the release tag the manifest names (`git checkout v3.1.14` today). This produces `build/lightnode-sx`. Run it directly, or copy it onto your `PATH`. Before registering, sanity-check the post-quantum signing stack with [`selftest`](#verify-the-pqc-stack-selftest).
+Build from the release tag the manifest names (`git checkout v3.1.16` today). This produces `build/lightnode-sx`. Run it directly, or copy it onto your `PATH`. Before registering, sanity-check the post-quantum signing stack with [`selftest`](#verify-the-pqc-stack-selftest).
 
 ### Docker {#docker}
 
-The released images are public and can be pulled anonymously: `ghcr.io/qorechain/qorechain-lightnode-sx` and `ghcr.io/qorechain/qorechain-lightnode-ux`, each tagged `latest` and `v<version>` (for example `v3.1.14`). The `docker-compose.yml` on the `main` branch of the source repository uses them and falls back to building from source (`Dockerfile.sx`, `Dockerfile.ux`) when the registry is not reachable. To pin a release, change the `image:` tag in the compose file; to build from a release tag instead, `git checkout v<version>` and run `docker compose build`. Keys, config and the data volume carry over when you update.
+The released images are public and can be pulled anonymously: `ghcr.io/qorechain/qorechain-lightnode-sx` and `ghcr.io/qorechain/qorechain-lightnode-ux`, each tagged `latest` and `v<version>` (for example `v3.1.16`). The `docker-compose.yml` on the `main` branch of the source repository uses them and falls back to building from source (`Dockerfile.sx`, `Dockerfile.ux`) when the registry is not reachable. To pin a release, change the `image:` tag in the compose file; to build from a release tag instead, `git checkout v<version>` and run `docker compose build`. Keys, config and the data volume carry over when you update.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ The node signs natively inside the container, so nothing else is required. The S
 - **Seeing an announcement.** The node logs a newer release and serves it on the local dashboard API at `GET /api/update` (fields `network`, `mode`, `current`, `latest`, `min_compatible`, `notes`, `update_available`, `mandatory`, `can_install`, `blocked`, `last_check`, `last_error`); the UX dashboard shows a banner.
 - **Container or unwritable folder.** The node only announces: update the image or the file yourself.
 - **Light node 3.1.11 and later** install new releases by themselves within 6 hours of publication (checked on the testnet test node).
-- **Light node 3.1.10 and earlier** do not update themselves. Install 3.1.14 by hand once: download the versioned binary from the manifest path (see [Install](#install)), verify it, replace the file and restart. After that the node follows its channel.
+- **Light node 3.1.10 and earlier** do not update themselves. Install 3.1.16 by hand once: download the versioned binary from the manifest path (see [Install](#install)), verify it, replace the file and restart. After that the node follows its channel.
 - **Docker.** A Docker node is notified of a new release (log and `GET /api/update`) but never replaces itself; the pull is the update: `docker compose pull && docker compose up -d` (keep `QORECHAIN_RPC_ADDR` exported). Building from the new source tag is the alternative.
 
-### Updating to the next release {#updating-next-release}
+### Updating to 3.1.16 {#updating-3116}
 
-- Light node 3.1.11 and later install the next release by themselves within 6 hours of publication, unless `[update] mode` is `notify` or `off`. Docker: pull the new image and recreate the container (`docker compose pull && docker compose up -d`). Older versions: install by hand once, as above.
+- Light node 3.1.11 and later install 3.1.16 by themselves within 6 hours of publication, unless `[update] mode` is `notify` or `off`. Docker: pull the new image and recreate the container (`docker compose pull && docker compose up -d`). Older versions: install by hand once, as above.
 - **Firewall apps** that ask per program (for example Little Snitch on a Mac) can hold an updated node's connections until the new version is allowed. The log then repeats `context deadline exceeded`. Allow the new version and check the log after each update.
-- What the next release changes is listed in the [Overview](/light-node/overview#next-release).
+- What 3.1.16 changes is listed in the [Overview](/light-node/overview#v3116).
 
 ## Configure {#configure}
 

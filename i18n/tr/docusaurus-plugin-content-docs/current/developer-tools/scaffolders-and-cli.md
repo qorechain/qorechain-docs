@@ -10,15 +10,15 @@ sidebar_position: 21
 Üç komut satırı aracı, bir QoreChain projesini sıfırdan tipli, derlenebilir bir başlangıç noktasına getirir. Node.js ile çalışan uygulama geliştiricileri (dApp'ler) ve rollup operatörleri içindir:
 
 * **`create-qorechain-dapp`** (0.15.0, 0.13.1 şablon düzeltmelerini de taşır), [QoreChain SDK](/sdk/overview) üzerine kurulu yedi şablondan biriyle bir dApp iskeleti oluşturur. Yedi şablondan dördü (`foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`) [zincir geliştirici kitine](/developer-tools/chain-dev-sdk) aittir.
-* **`create-qorechain-rollup`** (0.9.1), TypeScript [Rollup Geliştirme Kiti](/rollups/overview) üzerine kurulu altı şablondan biriyle bir rollup projesi iskeleti oluşturur.
-* **`qorollup`**, `@qorechain/rdk-cli` paketinin (0.9.1) komutudur; operatör komut satırıdır: ön kontroller, bir rollup oluşturma ve izleme, canlı parametreleri okuma.
+* **`create-qorechain-rollup`** (0.10.0), TypeScript [Rollup Geliştirme Kiti](/rollups/overview) üzerine kurulu altı şablondan biriyle bir rollup projesi iskeleti oluşturur.
+* **`qorollup`**, `@qorechain/rdk-cli` paketinin (0.10.0) komutudur; operatör komut satırıdır: ön kontroller, bir rollup oluşturma ve izleme, canlı parametreleri okuma.
 
 Bu sayfa, 27 Ekim 2026'da npm'den kurulan yayımlanmış paketleri ve 4 Kasım 2026'da kurulan `create-qorechain-dapp` 0.12.0 sürümünü yansıtır; güncel sürüm 0.15.0'dır (npm, 9 Aralık 2026). Aşağıda anlatılan 0.13.1 şablon değişiklikleri yeni bir kurulum çalıştırmasından değil, paketin sürüm notlarından alınmıştır ve 0.14.0 bunları taşır. Kavramsal kılavuzlar [Rollup Dağıtımı](/rollups/deploying-a-rollup) ve [SDK CLI başvurusu](/sdk/reference/cli) sayfalarıdır.
 
 ## Yenilikler {#innovations}
 
 * **CI için etkileşimsiz iskele oluşturma.** Her soru için bir bayrak vardır: `--template`, `--network`, `--package-manager`, `--yes` (varsayılanları kabul et) ve `--no-install`. Bir işlem hattı (pipeline) tek komutla ve terminal olmadan bir proje üretip derleyebilir.
-* **Şablonlar güncel paketlere sabitlenmiştir.** dApp şablonları `@qorechain/sdk` `^0.15.0` sürümüne (EVM şablonları ayrıca `@qorechain/evm` `^0.15.0` sürümüne), rollup şablonları ise `@qorechain/rdk` `^0.9.1` sürümüne bağlıdır. Önceki bir iskele aracı (0.8.0), canlı ağlar için imzalayamayan bir SDK'ya çözülen aralıklar yazıyordu; güncel sürümde bu olmaz.
+* **Şablonlar güncel paketlere sabitlenmiştir.** dApp şablonları `@qorechain/sdk` `^0.15.0` sürümüne (EVM şablonları ayrıca `@qorechain/evm` `^0.15.0` sürümüne), rollup şablonları ise `@qorechain/rdk` `^0.10.0` sürümüne bağlıdır. Önceki bir iskele aracı (0.8.0), canlı ağlar için imzalayamayan bir SDK'ya çözülen aralıklar yazıyordu; güncel sürümde bu olmaz.
 * **Rollup şablonları her kullanım senaryosu için geçerli bir yapılandırma kodlar.** Her rollup şablonu, RDK'nın uyumluluk matrisinin kabul ettiği bir settlement, sequencer, veri erişilebilirliği, gaz ve VM birleşimi ayarlar ve iskele aracı, siz herhangi bir şey oluşturmadan önce canlı stake'i ve oluşturma yakımını yazdırır.
 * **Neyin eksik olduğunu söyleyen bir ön kontrol komutu.** `qorollup doctor` (ve bir rollup şablonunun içinde `npm run doctor`), REST uç noktasının yanıt verdiğini, modül parametrelerinin okunabildiğini, uç noktanın istediğiniz ağ olduğunu ve bir imzacının yapılandırıldığını kontrol eder ve her kontrol için bir satır yazdırır. Bir şablonun içinde ayrıca rollup yapılandırmasını uyumluluk matrisine karşı doğrular.
 * **Şablonlara bağlanmış hibrit imzalama.** Rollup şablonları, hesabın ML-DSA-87 anahtarını mnemonic'inizden türeten (veya ham özel anahtarla bir seed alan) ve ağların native lane üzerinde zorunlu kıldığı hibrit imzayı atan küçük bir `signer.ts` üzerinden bağlanır. `rollup-app` dApp şablonu da aynısını yapar ve `QORE_BROADCAST=1` ayarlamadığınız sürece bir deneme çalıştırması (dry run) olarak çalışır.
@@ -106,7 +106,7 @@ cd my-rollup && npm run typecheck
 
 ```bash
 npm install -g @qorechain/rdk-cli
-qorollup --version          # kurulu sürümü yazdırır (güncel: 0.9.1)
+qorollup --version          # kurulu sürümü yazdırır (güncel: 0.10.0)
 qorollup doctor --network testnet
 ```
 
@@ -171,9 +171,9 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 | Kayıt defteri | Paket | Sürüm | Bağlantı |
 | --- | --- | --- | --- |
 | npm | `create-qorechain-dapp` (komut `create-qorechain-dapp`) | 0.15.0 | https://www.npmjs.com/package/create-qorechain-dapp |
-| npm | `create-qorechain-rollup` (komut `create-qorechain-rollup`) | 0.9.1 | https://www.npmjs.com/package/create-qorechain-rollup |
-| npm | `@qorechain/rdk-cli` (komut `qorollup`) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk-cli |
-| npm | `@qorechain/rdk` (şablonların kullandığı kütüphane) | 0.9.1 | https://www.npmjs.com/package/@qorechain/rdk |
+| npm | `create-qorechain-rollup` (komut `create-qorechain-rollup`) | 0.10.0 | https://www.npmjs.com/package/create-qorechain-rollup |
+| npm | `@qorechain/rdk-cli` (komut `qorollup`) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk-cli |
+| npm | `@qorechain/rdk` (şablonların kullandığı kütüphane) | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk |
 
 Kaynak: https://github.com/qorechain/qorechain-sdk/tree/main/cli (dApp iskele aracı), https://github.com/qorechain/qorechain-rdk/tree/main/cli (rollup iskele aracı) ve https://github.com/qorechain/qorechain-rdk/tree/main/packages/rdk-cli (`qorollup`). RDK'nın 0.9.0 sürümü ayrıca PyPI, crates.io, Maven Central ve Go modül proxy'sindedir (12 Kasım 2026'da kontrol edildi). Hepsi Apache-2.0'dır.
 
@@ -191,4 +191,4 @@ Kaynak: https://github.com/qorechain/qorechain-sdk/tree/main/cli (dApp iskele ar
 * **`create-qorechain-dapp --version`, kurulu paket 0.12.0 idi, buna rağmen `0.5.1` yazdırır** (27 Ekim 2026'da 0.10.0 ile ve 4 Kasım 2026'da 0.12.0 ile tekrar kontrol edildi). Sürümü `package.json` dosyasından veya kayıt defterinden okuyun.
 * **Paket README'leri güncel değil.** `create-qorechain-dapp` README'si iki, `create-qorechain-rollup` README'si beş şablon listeler (27 Ekim 2026'da kontrol edildi); `--help` yedi ve altı gösterir. `--help` çıktısına güvenin.
 * **0.6.2'den önceki sürümler npm'den çalışmaz.** `qorollup` 0.6.1 ve öncesi, npm üzerinden herhangi bir şekilde kurulduğunda hiçbir şey yazdırmadı ve 0 koduyla çıktı; `--version` `0.4.1` yazdırdı. 0.6.1'de kalmanız gerekiyorsa `node node_modules/@qorechain/rdk-cli/dist/index.js <command>` çalıştırın; aksi halde yükseltin.
-* **Bağımlılık kopyaları (RDK 0.6.x ve SDK 0.12.0 veya sonrasının yanındaki RDK 0.8.0 veya sonrası).** `@qorechain/rdk` 0.6.2 ve öncesi `@qorechain/sdk` `^0.9.0` sürümüne bağlıdır; bu nedenle SDK 0.10.0'ı da kuran bir proje, ikinci bir iç içe SDK 0.9.x barındırıyordu. 0.7.0'dan itibaren kit `@qorechain/sdk` `^0.10.0` sürümüne bağlıdır ve bir SDK 0.10.x uygulamasıyla tek bir kopyayı paylaşır. **`@qorechain/rdk` 0.8.0'ı da kuran SDK 0.12.0 üzerindeki bir uygulama yine de SDK 0.10.0'ın (ve `@qorechain/evm` 0.8.0'ın) iç içe bir kopyasını alır**, çünkü 0.x sürümündeki bir caret aralığı daha yeni minor sürümleri almaz (4 Kasım 2026'da `npm ls` ile kontrol edildi). RDK 0.9.1 hâlâ `@qorechain/sdk` `^0.10.0` sürümüne bağlıdır (11 Aralık 2026'da okundu), bu yüzden aynı durum SDK 0.15.0'ın yanında da geçerlidir. SDK çağrılarını ve RDK çağrılarını ayrı modüllerde tutun veya aralarında nesneleri düz veri olarak geçirin.
+* **Bağımlılık kopyaları (RDK 0.6.x ve SDK 0.12.0 veya sonrasının yanındaki RDK 0.8.0 veya sonrası).** `@qorechain/rdk` 0.6.2 ve öncesi `@qorechain/sdk` `^0.9.0` sürümüne bağlıdır; bu nedenle SDK 0.10.0'ı da kuran bir proje, ikinci bir iç içe SDK 0.9.x barındırıyordu. 0.7.0'dan itibaren kit `@qorechain/sdk` `^0.10.0` sürümüne bağlıdır ve bir SDK 0.10.x uygulamasıyla tek bir kopyayı paylaşır. **`@qorechain/rdk` 0.8.0'ı da kuran SDK 0.12.0 üzerindeki bir uygulama yine de SDK 0.10.0'ın (ve `@qorechain/evm` 0.8.0'ın) iç içe bir kopyasını alır**, çünkü 0.x sürümündeki bir caret aralığı daha yeni minor sürümleri almaz (4 Kasım 2026'da `npm ls` ile kontrol edildi). RDK 0.9.1 hâlâ `@qorechain/sdk` `^0.10.0` sürümüne bağlıydı (11 Aralık 2026'da okundu) ve 0.10.0 0.10.x aralığını korur, bu yüzden aynı durum SDK 0.15.0'ın yanında da geçerlidir. SDK çağrılarını ve RDK çağrılarını ayrı modüllerde tutun veya aralarında nesneleri düz veri olarak geçirin.

@@ -18,7 +18,7 @@ v3.2.8 reached the public testnet `qorechain-diana` on 12 November 2026 and main
 :::note Which tools can do this today
 
 * **Node command line (`qorechaind`)**: every message on this page has a command. This is the Linux node binary; there is no packaged macOS binary, so on a Mac run it on a Linux host or read the chain over REST.
-* **RDK kit**: RDK 0.9.0 supports v3.2.8. It is published on every registry: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) and Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Release notes: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. The current release is 0.9.1 (25 November 2026), a fix release.
+* **RDK kit**: RDK 0.9.0 supports v3.2.8. It is published on every registry: npm (`@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup`), PyPI (`qorechain-rdk`), crates.io (`qorechain-rdk`), Maven (`io.github.qorechain:qorechain-rdk`) and Go (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). Release notes: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. The current release is 0.9.1 (25 November 2026), a fix release. RDK 0.10.0 supports v3.3.0: see [RDK 0.10.0 and v3.3.0](/rollups/rdk-v330).
 * **Python, Go, Rust and Java RDK clients**: version 0.9.0 of each supports v3.2.8. The end-to-end run below used the TypeScript client.
 
 :::

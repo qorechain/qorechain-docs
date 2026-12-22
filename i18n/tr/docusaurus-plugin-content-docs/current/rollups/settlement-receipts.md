@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Her doğrulama için bir `client` iletin. Makbuz API'si ve kontrolleri sürümler arasında değişmiştir; bu nedenle güncel sürümü (0.9.1; burada anlatılan makbuz kontrolleri 0.6.1'de getirilmiştir) kullanın: 0.5.0 zincir kontrolünü tamamlayamıyordu ve 0.6.0 makbuzun her alanını karşılaştırmıyordu (aşağıya bakın). Python, Go, Rust ve Java istemcileri aynı oluşturma/doğrulama yüzeyini sunar; 0.6.1 ve sonraki sürümleri aynı tekil anahtar arama rotasını, çapa mesajının aynı yüksekliğe dayalı seçimini ve aynı alan alan karşılaştırmayı kullanır.
+Her doğrulama için bir `client` iletin. Makbuz API'si ve kontrolleri sürümler arasında değişmiştir; bu nedenle güncel sürümü (0.10.0; burada anlatılan makbuz kontrolleri 0.6.1'de getirilmiştir) kullanın: 0.5.0 zincir kontrolünü tamamlayamıyordu ve 0.6.0 makbuzun her alanını karşılaştırmıyordu (aşağıya bakın). Python, Go, Rust ve Java istemcileri aynı oluşturma/doğrulama yüzeyini sunar; 0.6.1 ve sonraki sürümleri aynı tekil anahtar arama rotasını, çapa mesajının aynı yüksekliğe dayalı seçimini ve aynı alan alan karşılaştırmayı kullanır.
 
 ### 0.8.0 neyi doğrular {#what-060-verifies}
 

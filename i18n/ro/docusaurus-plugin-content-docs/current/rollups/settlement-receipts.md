@@ -46,7 +46,7 @@ const result = await verifySettlementReceipt(receipt, { client: rdk });
 console.log(result.valid);
 ```
 
-Transmite un `client` la fiecare verificare. API-ul bonurilor și verificările sale s-au schimbat între versiuni, așa că folosește versiunea curentă (0.9.1; verificările pentru bonuri descrise aici au fost introduse în 0.6.1): 0.5.0 nu putea finaliza verificarea în lanț, iar 0.6.0 nu compara fiecare câmp al bonului (vezi mai jos). Clienții Python, Go, Rust și Java expun aceeași suprafață de construire/verificare; versiunile lor 0.6.1 și ulterioare folosesc aceeași rută la singular de căutare a cheii, aceeași alegere a mesajului ancorei în funcție de înălțime și aceeași comparare câmp cu câmp.
+Transmite un `client` la fiecare verificare. API-ul bonurilor și verificările sale s-au schimbat între versiuni, așa că folosește versiunea curentă (0.10.0; verificările pentru bonuri descrise aici au fost introduse în 0.6.1): 0.5.0 nu putea finaliza verificarea în lanț, iar 0.6.0 nu compara fiecare câmp al bonului (vezi mai jos). Clienții Python, Go, Rust și Java expun aceeași suprafață de construire/verificare; versiunile lor 0.6.1 și ulterioare folosesc aceeași rută la singular de căutare a cheii, aceeași alegere a mesajului ancorei în funcție de înălțime și aceeași comparare câmp cu câmp.
 
 ### Ce verifică 0.8.0 {#what-060-verifies}
 

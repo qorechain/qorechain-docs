@@ -18,7 +18,7 @@ sidebar_position: 11
 :::note أي الأدوات تستطيع فعل هذا اليوم
 
 * **سطر أوامر العقدة (`qorechaind`)**: لكل رسالة في هذه الصفحة أمر. وهذا هو الملف الثنائي للعقدة على Linux؛ ولا يوجد ملف ثنائي مُحزَّم لـ macOS، لذا شغّله على مضيف Linux إن كنت على Mac، أو اقرأ السلسلة عبر REST.
-* **عدة RDK**: يدعم RDK 0.9.0 الإصدار v3.2.8. وهو منشور على كل السجلات: npm (`@qorechain/rdk` و`@qorechain/rdk-cli` و`create-qorechain-rollup`) وPyPI (`qorechain-rdk`) وcrates.io (`qorechain-rdk`) وMaven (`io.github.qorechain:qorechain-rdk`) وGo (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). ملاحظات الإصدار: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. والإصدار الحالي هو 0.9.1 (25 نوفمبر 2026)، وهو إصدار إصلاحي.
+* **عدة RDK**: يدعم RDK 0.9.0 الإصدار v3.2.8. وهو منشور على كل السجلات: npm (`@qorechain/rdk` و`@qorechain/rdk-cli` و`create-qorechain-rollup`) وPyPI (`qorechain-rdk`) وcrates.io (`qorechain-rdk`) وMaven (`io.github.qorechain:qorechain-rdk`) وGo (`github.com/qorechain/qorechain-rdk/packages/go` v0.9.0). ملاحظات الإصدار: https://github.com/qorechain/qorechain-rdk/releases/tag/v0.9.0. والإصدار الحالي هو 0.9.1 (25 نوفمبر 2026)، وهو إصدار إصلاحي. ويدعم RDK 0.10.0 الإصدار v3.3.0: راجع [RDK 0.10.0 وv3.3.0](/rollups/rdk-v330).
 * **عملاء RDK لـ Python وGo وRust وJava**: يدعم الإصدار 0.9.0 من كل منها v3.2.8. أما التشغيل من البداية إلى النهاية أدناه فاستخدم عميل TypeScript.
 
 :::

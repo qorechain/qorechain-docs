@@ -44,7 +44,7 @@ ZK rollup'lar, durum geçişinin doğruluğunu garanti eden kriptografik geçerl
 * **Kesinlik**: Kanıt doğrulamasında anında — itiraz penceresi gerekmez
 * **Maksimum kanıt boyutu**: 1 MB (1,048,576 bayt)
 * **Özyineleme derinliği**: Yapılandırılabilir kanıt toplama derinliği (varsayılan: 1)
-* **Olgunluk**: SNARK partileri, rollup'ın doğrulama anahtarına karşı zincir üstünde doğrulanır (v3.2.7'den beri `MsgSetVerificationKey` ile kaydedilir; oluşturucu `@qorechain/rdk` 0.9.1'de vardır). Test ağında kesinleştirilmişlerdir; ana ağda hiçbir ZK rollup yoktur. STARK uzlaşması v3.2.8'den beri her iki ağda reddedilir, çünkü zincir yalnızca bir gösterim STARK ifadesini doğrular. ZK uzlaşmayı üretime hazır değil olarak değerlendirin.
+* **Olgunluk**: SNARK partileri, rollup'ın doğrulama anahtarına karşı zincir üstünde doğrulanır (v3.2.7'den beri `MsgSetVerificationKey` ile kaydedilir; oluşturucu `@qorechain/rdk` 0.10.0'da vardır). Test ağında kesinleştirilmişlerdir; ana ağda hiçbir ZK rollup yoktur. STARK uzlaşması v3.2.8'den beri her iki ağda reddedilir, çünkü zincir yalnızca bir gösterim STARK ifadesini doğrular. ZK uzlaşmayı üretime hazır değil olarak değerlendirin.
 
 **Parti yaşam döngüsü**:
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Parti kanonik olarak kabul edildi                 |
 | **Rejected**   | Parti, başarılı bir itiraz ile geçersiz kılındı   |
 
-RDK 0.6.1 ve sonraki davranışı (güncel sürüm 0.9.1): optimistic bir rollup için istemci, durum kökü zincirin kanonik geçiş kökü (RDK'de `batchTransitionRoot`) olan bir parti oluşturur; kendi belirlediğiniz serbest biçimli bir değer değildir.
+RDK 0.6.1 ve sonraki davranışı (güncel sürüm 0.10.0): optimistic bir rollup için istemci, durum kökü zincirin kanonik geçiş kökü (RDK'de `batchTransitionRoot`) olan bir parti oluşturur; kendi belirlediğiniz serbest biçimli bir değer değildir.
 
 ### Otomatik Kesinleştirme Kuralları
 

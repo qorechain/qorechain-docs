@@ -44,7 +44,7 @@ Los rollups ZK proporcionan pruebas criptográficas de validez que garantizan la
 * **Finalidad**: instantánea al verificar la prueba — no se requiere ventana de impugnación
 * **Tamaño máximo de prueba**: 1 MB (1,048,576 bytes)
 * **Profundidad de recursión**: profundidad de agregación de pruebas configurable (por defecto: 1)
-* **Madurez**: los lotes SNARK se verifican on-chain contra la clave de verificación del rollup (registrada con `MsgSetVerificationKey`, desde v3.2.7; `@qorechain/rdk` 0.9.1 tiene el constructor). Se han finalizado en la testnet; no existe ningún rollup ZK en la mainnet. La liquidación STARK se rechaza en ambas redes desde v3.2.8, porque la cadena solo verifica una declaración STARK de demostración. Trate la liquidación ZK como no apta para producción.
+* **Madurez**: los lotes SNARK se verifican on-chain contra la clave de verificación del rollup (registrada con `MsgSetVerificationKey`, desde v3.2.7; `@qorechain/rdk` 0.10.0 tiene el constructor). Se han finalizado en la testnet; no existe ningún rollup ZK en la mainnet. La liquidación STARK se rechaza en ambas redes desde v3.2.8, porque la cadena solo verifica una declaración STARK de demostración. Trate la liquidación ZK como no apta para producción.
 
 **Ciclo de vida del lote**:
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Lote aceptado como canónico                        |
 | **Rejected**   | Lote invalidado por una impugnación exitosa        |
 
-Comportamiento del RDK 0.6.1 y posteriores (la 0.9.1 es la actual): para un rollup optimistic, el cliente construye un lote cuya raíz de estado es la raíz de transición canónica de la cadena (`batchTransitionRoot` en el RDK), no un valor libre propio.
+Comportamiento del RDK 0.6.1 y posteriores (la 0.10.0 es la actual): para un rollup optimistic, el cliente construye un lote cuya raíz de estado es la raíz de transición canónica de la cadena (`batchTransitionRoot` en el RDK), no un valor libre propio.
 
 ### Reglas de auto-finalización
 

@@ -11,10 +11,10 @@ sidebar_position: 1
 
 Bir düğümü çalıştırmak ve senkronize etmek lisans gerektirmez. Ödül payına katılmak ayrı bir adımdır: bir `lightnode_operator` lisansı, bağlı doğrulayıcılara delege edilmiş stake ve bir zincir üzeri kayıt gerekir ([Nasıl erişilir](#how-to-access) bölümüne bakın).
 
-Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 12 Kasım 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.14** sürümünü taşır (ana ağ 22 Aralık 2026'dan beri zincir `v3.3.0`, ondan önce 9 Aralık'tan itibaren `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü ve sonraki sürümlerde veya ana ağda yeniden kontrol edilmedi). İki numarayı birbiriyle ilgisiz kabul edin.
+Hafif düğümün zincir sürümünden ayrı, **kendine ait bir sürüm hattı** vardır. 22 Aralık 2026 itibarıyla her iki ağın sürüm kanalı da hafif düğüm **3.1.16** sürümünü taşır (ana ağ 22 Aralık 2026'dan beri zincir `v3.3.0`, ondan önce 9 Aralık'tan itibaren `v3.2.10`, test ağı ise 8 Aralık 2026'dan beri `v3.3.0` çalıştırır; 3.1.14 test ağında `v3.2.8` üzerinde çalıştı, orada heartbeat 0 kodu döndürdü). İki numarayı birbiriyle ilgisiz kabul edin.
 
 :::note v3.3.0 (ana ağ yükseltmesi uygulandı, blok 4,881,500)
-v3.3.0 yükseltmesi **hafif düğüm operatörlerinden hiçbir işlem gerektirmez**: düğümü çalışır halde tutun. Geçiş sırasında ağ kısa bir süre blok üretmez ve zincir heartbeat son tarihini blok olarak saydığı için bu duraklama çalışma sürenize veya ödüllerinize aleyhte sayılmaz. 3.1.8'den itibaren her hafif düğüm sürümü v3.3.0'da çalışmaya devam eder. Testnet, v3.3.0'ı 8 Aralık 2026'dan beri çalıştırıyor. Ayrıntılar: [yükseltmede neler değişiyor](#v330-upgrade), yeni [14 günlük çalışma süresi kuralı](/light-node/rewards-and-monitoring#uptime-14-days) ve [sonraki sürüm](#next-release).
+v3.3.0 yükseltmesi **hafif düğüm operatörlerinden hiçbir işlem gerektirmez**: düğümü çalışır halde tutun. Geçiş sırasında ağ kısa bir süre blok üretmez ve zincir heartbeat son tarihini blok olarak saydığı için bu duraklama çalışma sürenize veya ödüllerinize aleyhte sayılmaz. 3.1.8'den itibaren her hafif düğüm sürümü v3.3.0'da çalışmaya devam eder. Testnet, v3.3.0'ı 8 Aralık 2026'dan beri çalıştırıyor. Ayrıntılar: [yükseltmede neler değişiyor](#v330-upgrade), yeni [14 günlük çalışma süresi kuralı](/light-node/rewards-and-monitoring#uptime-14-days) ve [hafif düğüm 3.1.16](#v3116).
 :::
 
 ## Yenilikler {#innovations}
@@ -43,19 +43,21 @@ Aşağıdaki her madde, kaynakta veya düğümü çalıştırarak kontrol edebil
 - **Kuantum sonrası uzlaşı** (doğrulayıcıların blokları kuantum sonrası anahtarlarla da imzalaması) hafif düğümün neyi kontrol ettiğini değiştirmez. Testnet'te 13 Aralık 2026'dan beri açık ve hafif düğümler blokları normal şekilde doğrulamayı sürdürdü.
 - **Çalışma süresi artık son 14 güne göre sayılır.** Bkz. [Ödüller ve İzleme](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## Sonraki hafif düğüm sürümü {#next-release}
+## Hafif düğüm 3.1.16 {#v3116}
 
-Yükseltmeden sonra yeni bir hafif düğüm sürümü planlanıyor. Henüz **yayımlanmadı**; yayımlandığında bu sayfa sürüm numarasını belirtecek. Şunları getiriyor:
+Hafif düğüm 3.1.16, 22 Aralık 2026'da yayımlandı ve her iki sürüm kanalı da onu taşıyor. Şunları getiriyor:
 
-- **Zamanında heartbeat'ler.** Önceki sürümler dakikada bir kontrol eder; bu yüzden bir heartbeat vadesinden yaklaşık 30 blok sonra çıkabilir ve 14 günlük kural bunu kayıp çalışma süresi olarak sayar (yaklaşık %3). Sonraki sürüm onu zincirin vade yüksekliğine ulaşıldığında, normalde 1 veya 2 blok sonra gönderir ve asla erken göndermez.
-- **İlk heartbeat hemen.** `register`, kayıttan hemen sonra ilk heartbeat'i gönderir; `start` da düğüm senkronize olur olmaz bir tane gönderir, çünkü ödüller ilk heartbeat ile başlar.
-- **Kısa kesintiler.** Bir uç noktanın yanıt vermemesi gibi hiçbir şeye mal olmayan bir hatadan sonra düğüm 10 saniye sonra, ardından artan aralıklarla yeniden dener; böylece kısa bir kesinti zincirin tolerans süresini tüketmez.
-- **Aralık zincirden.** Heartbeat aralığı düğüm çalışırken zincirden okunur; böylece bir yönetişim değişikliği yeniden başlatma veya yapılandırma düzenlemesi olmadan uygulanır.
-- **`status`**, ödüllerin üzerinden değerlendirildiği çalışma süresini %80 asgari değerin yanında gösterir. Yeniden kayıttan sonra, bu kayıtta henüz heartbeat gönderilmediğini ve hangi yükseklikten itibaren birinin kabul edildiğini söyler. Pano da aynısını veya yeniden kayıttan hemen sonra "ilk heartbeat bekleniyor" ifadesini gösterir.
-- **Kuantum sonrası anahtarlar.** Anahtar üretimi, kaydı ve rotasyonu, zincirin anahtar yapısı kuralı gereği reddedeceği bir anahtarı reddeder; böylece düğüm hiçbir zaman böyle bir anahtar üretmez veya göndermez. Reddedilen anahtar mesajı bir ücret harcanıp harcanmadığını söyler.
-- **Docker.** SX imajı yalnızca hafif düğüm olur ve artık `qorechaind` içermez. Yalnızca bir `qorechaind` anahtarlığında bulunan operatör anahtarı `keys add-operator --recover` ile bir kez taşınır.
+- **Zamanında heartbeat'ler.** Zincirin vade yüksekliğine ulaşıldığında gönderilir, bir dakikaya kadar gecikmez.
+- **İlk heartbeat.** Ödüller ilk heartbeat ile başlar. `register` artık onu gönderir; sonrakiler için `start`'ı çalışır halde tutun.
+- **Aralık zincirden.** Düğüm, heartbeat aralığını çalışırken zincirden okur. `config.toml` içindeki `interval_blocks` yalnızca zincir yanıt verene kadar kullanılır.
+- **14 günlük çalışma süresi.** Çalışma süresi, blok başlığı zamanının son 14 günü üzerinden sayılır. %80'in altında bir düğüm hiçbir şey kazanmaz; üstünde, daha yüksek çalışma süresi daha büyük bir paydır. Uzun bir kesintiden dönen bir düğüm, düzenli heartbeat'lerle yaklaşık 11 gün sonra yeniden kazanır.
+- **Yükseltmedeki kaydınız.** Bir düğümün yükseltmede sahip olduğu sayılar, bir sonraki heartbeat'inden 14 gün sonrasına kadar penceresinde kalır. Kesilmez veya sıfırlanmaz.
+- **Yeniden kayıt işe yaramaz.** Bir düğümün kaydı silinmişken pencere durur ve sonrasında devam eder. Heartbeat aralığı yine geçerlidir ve yeni kaydın ilk heartbeat'ine kadar hiçbir şey kazanılmaz.
+- **`status`**, çalışma süresini asgari değerin yanında gösterir; ya da bu kayıtta henüz heartbeat olmadığını ve hangi yükseklikten itibaren birinin kabul edildiğini söyler.
+- **Docker.** SX imajı artık `qorechaind` içermez. Yalnızca bir `qorechaind` anahtarlığında bulunan operatör anahtarı `keys add-operator --recover` ile bir kez taşınır.
+- **Güvenlik duvarı uygulamaları.** Program başına soran bir güvenlik duvarı (örneğin Mac'te Little Snitch), siz izin verene kadar güncellenen düğümün bağlantılarını tutabilir. Günlükte o zaman `context deadline exceeded` tekrar eder. Yeni sürüme izin verin ve her güncellemeden sonra günlüğü kontrol edin.
 
-Nasıl güncellenir: bkz. [Güncelleme](/light-node/sx-edition#updating-next-release). Bu değişiklikler sürüm planından anlatılmıştır ve yayımlanmış bir derlemeye karşı kontrol edilmemiştir.
+Nasıl güncellenir: bkz. [Güncelleme](/light-node/sx-edition#updating-3116).
 
 ## Nasıl kullanılır {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 `onboard` için zincir RPC'si `https://rpc.qore.host` (ana ağ) veya `https://rpc-testnet.qore.host` (test ağı) adresidir. UX sürümü için aynı komutlarla `lightnode-ux` kullanın ve `http://127.0.0.1:8420` adresini açın. Her adımın ayrıntıları: [SX Sürümü](/light-node/sx-edition) ve [Kayıt ve Lisanslama](/light-node/registration-and-licensing).
 
-**3. Güncel tutun.** Hafif düğüm 3.1.11 ve sonrası kapsayıcıların dışında kendini günceller (yukarıdaki kendini güncelleme maddesine bakın). 3.1.10 veya daha eski bir düğüm 3.1.14'ü bir kez elle kurmalıdır: sürüme özgü ikili dosyayı yukarıdaki gibi indirin ve dosyayı değiştirin. Docker ile `docker compose pull && docker compose up -d` çalıştırın. Bkz. [SX Sürümü: güncelleme](/light-node/sx-edition#updating).
+**3. Güncel tutun.** Hafif düğüm 3.1.11 ve sonrası kapsayıcıların dışında kendini günceller (yukarıdaki kendini güncelleme maddesine bakın). 3.1.10 veya daha eski bir düğüm 3.1.16'yı bir kez elle kurmalıdır: sürüme özgü ikili dosyayı yukarıdaki gibi indirin ve dosyayı değiştirin. Docker ile `docker compose pull && docker compose up -d` çalıştırın. Bkz. [SX Sürümü: güncelleme](/light-node/sx-edition#updating).
 
 ## Nasıl erişilir {#how-to-access}
 
@@ -103,7 +105,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 | Zincir | `qorechain-vladi` (zincir `v3.3.0`) | `qorechain-diana` (zincir `v3.3.0`) |
 | Düğüm için RPC | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | Sorgular için REST | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Hafif düğüm sürümü | 3.1.14 | 3.1.14 |
+| Hafif düğüm sürümü | 3.1.16 | 3.1.16 |
 | Lisans | 50 $, Dashboard'dan satın alınır; hibe elle, gruplar halinde imzalanır | Ücretsiz, self-servis: **Nodes & Validators > Light Node**, **Request licence**; otomatik imzalanır, genellikle birkaç dakika içinde |
 
 **Kaydolmak için gerekenler**
@@ -141,12 +143,12 @@ Bu %3, hafif düğüm modül hesabına ödenen tutardır; düğüm başına bir 
 
 | Ne | Nerede | Güncel sürüm |
 | --- | --- | --- |
-| Sürüm manifesti, ana ağ | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, kayıt açık) |
-| Sürüm manifesti, test ağı | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, kayıt açık) |
+| Sürüm manifesti, ana ağ | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, kayıt açık) |
+| Sürüm manifesti, test ağı | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, kayıt açık) |
 | İkili dosyalar | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | Sürüm başına 12 dosya (SX ve UX, Linux, macOS ve Windows, amd64 ve arm64) artı `SHA256SUMS` |
-| Kaynak ve sürümler | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Sürüm `v3.1.14` (güncel) ve önceki etiketler; her biri 12 ikili dosyayı, `SHA256SUMS`, `lightnode-build.json` ve bir Android önizleme APK'sını taşır |
+| Kaynak ve sürümler | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Sürüm `v3.1.16` (güncel) ve önceki etiketler; her biri 12 ikili dosyayı, `SHA256SUMS`, `lightnode-build.json` ve bir Android önizleme APK'sını taşır |
 | Android | Yalnızca GitHub sürümüne eklenmiştir | Önizleme: zinciri takip eder, kayıt olmaz, kazanmaz |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` ve `ghcr.io/qorechain/qorechain-lightnode-ux`, herkese açık, etiketler `latest` ve `v<version>` (bkz. [SX Sürümü: Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` ve `ghcr.io/qorechain/qorechain-lightnode-ux`, herkese açık, etiketler `latest` ve `v<version>` (bkz. [SX Sürümü: Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 İndirmeden önce bu tabloya güvenmek yerine ağınızın manifestindeki `version` değerini kontrol edin. Sürüm imzalama anahtarı ikili dosyaya gömülüdür; sizin kurmanız gereken bir şey yoktur.
 
@@ -156,7 +158,7 @@ Bu %3, hafif düğüm modül hesabına ödenen tutardır; düğüm başına bir 
 - **Ödüller bir tavandır.** Düğüm başına sınır (30 günde 2.000 QOR) bir azami değerdir ve düğüm yalnızca havuza biriken tutarı ve yalnızca uygun olduğu sürece alır.
 - **Kalp atışı bir canlılık imzasıdır.** Operatör anahtarının zamanında imzaladığını kanıtlar, tam yazılımın kesintisiz çalıştığını değil.
 - **İtibar uyarıları.** Zincir v3.2.6'dan beri (ana ağ, 4 Kasım 2026) ana ağ doğrulayıcı başına itibar puanlarını sunar; böylece kontrol her iki ağda çalışabilir; 4 Kasım'da `GET /qorechain/reputation/v1/validator/<valoper>` ana ağda bağlı bir doğrulayıcı için 200 yanıtı verdi. v3.2.6'dan eski bir zincire karşı (veya zincirin puanlamadığı bir doğrulayıcı için) düğüm o tek kontrolü atlar ve bunu günlüğünde söyler. Jail edilmiş, aktif kümede olmayan ve düşük stake uyarıları buna bağlı değildir. 3.1.11'den önceki düğüm sürümleri başarısız bir itibar kontrolünü her beş dakikada bir kaydediyordu ve hiçbir şey için uyarı vermiyordu.
-- **Kendini güncelleme 3.1.11 ile başlar.** 3.1.10 veya daha eski bir düğüm kendini güncellemez ve 3.1.14'ün bir kez elle kurulmasını gerektirir. Bir kapsayıcıda veya yazılamaz bir klasörde düğüm yalnızca yeni sürümleri duyurur.
+- **Kendini güncelleme 3.1.11 ile başlar.** 3.1.10 veya daha eski bir düğüm kendini güncellemez ve 3.1.16'nın bir kez elle kurulmasını gerektirir. Bir kapsayıcıda veya yazılamaz bir klasörde düğüm yalnızca yeni sürümleri duyurur.
 - **Docker düğümleri kendilerini güncellemez.** Yeni bir sürümden haberdar edilirler ve güncelleme `docker compose pull && docker compose up -d` komutudur.
 - **Android bir önizlemedir** ve kayıt olmaz veya kazanmaz.
 - **Lisanslar.** Ana ağ hibeleri gruplar halinde elle imzalanır, bu yüzden ödeme ile kayıt arasında bir bekleme vardır. Test ağı lisansı hesap başına bir ve adres başına bir ile sınırlıdır.

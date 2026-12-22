@@ -304,3 +304,4 @@ ML-DSA 키와 서명은 클래식 암호 기준으로는 큽니다. 표준의 �
 * [트랜잭션 명령어](/cli-reference/transaction-commands) — `tx pqc gen-key` / `tx pqc cosign` CLI 플로우.
 * [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc) — QoreChain SDK에서의 키 및 하이브리드 서명.
 * [지갑 설정](/getting-started/wallet-setup) — PQC 기반 계정 생성 및 관리.
+* [RDK 0.10.0과 v3.3.0](/rollups/rdk-v330): RDK 키트의 소유 증명을 포함한 키 등록.

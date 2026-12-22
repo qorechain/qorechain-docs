@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | Language | Package | Status of 0.10.0 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 is being released; check the registry. |
-| Python | `qorechain-rdk` | 0.10.0 is being released; check the registry. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 is being released; check the registry. |
-| Rust | `qorechain-rdk` | 0.10.0 is being released; check the registry. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 is being released; check the registry. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | Live |
+| Python | `qorechain-rdk` | Live |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | Live (`v0.10.0`) |
+| Rust | `qorechain-rdk` | Live |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1 is on Maven Central now; 0.10.0 comes in early January |
 
-Until a registry serves 0.10.0, the install line for that language fails or gives the previous release (0.9.1). The kits for v3.3.0 need the SDK in the 0.10.x range (TypeScript `^0.10.0`) and `qorechain-pqc` 0.2.x. Projects made by `create-qorechain-rollup` 0.10.0 depend on `@qorechain/rdk` `^0.10.0`.
+Checked on the registries on 22 December 2026. The Java line above installs 0.10.0 only once it is on Maven Central (early January); until then use 0.9.1. The kits for v3.3.0 need the SDK in the 0.10.x range (TypeScript `^0.10.0`) and `qorechain-pqc` 0.2.x. Projects made by `create-qorechain-rollup` 0.10.0 depend on `@qorechain/rdk` `^0.10.0`. The release notes are at [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 ## Register the key first, with a proof of possession {#registration}
 
@@ -120,7 +120,7 @@ Because the commitment covers the batch content, nobody can copy a batch that is
 
 ## Minimal examples {#examples}
 
-These show the shape of a call with the 0.10.0 kits. They were not run for this page, because 0.10.0 was not on the registries when it was written. Run them against the testnet once your kit reports 0.10.0.
+These show the shape of a call with the 0.10.0 kits. The same flow was run on the testnet on 20 December 2026 with the 0.10.0 build in all five languages (see [Run on the testnet](#evidence)).
 
 TypeScript, key registration with its proof first, then a batch with `rewardTo`:
 
@@ -176,9 +176,22 @@ Where it is live: on the testnet now. On mainnet it is built into v3.3.0, openin
 * **Rollup creation burn**: the kit reads the burn event in both forms. From mainnet height 4,881,500 the event carries `rollup_id`; older blocks do not.
 * **Settlement receipts** for batches that are not final yet. See [Settlement receipts](/rollups/settlement-receipts).
 
+## Run on the testnet {#evidence}
+
+On the testnet `qorechain-diana`, 20 December 2026, the key registration with proof was run in all five languages with the 0.10.0 build. Registration and first deposit each returned code 0 (hash prefix and suffix, block height):
+
+| Language | Registration | Deposit |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+A batch with `reward_to` was committed (E10FF1E3…5826 @12,210,203) and submitted (B432759C…8408 @12,210,207), with a reward claim of 7577 uqor. The rollup creation burn (7D7AFC7B…8DEC @12,210,182) carries `rollup_id`. The Java run used the 0.10.0 build; the Maven Central release follows in early January.
+
 ## Limits {#limits}
 
-* RDK 0.10.0 may not be on every registry yet. Check the registry before you rely on a version.
-* The minimal examples above were not run for this page.
+* Java on Maven Central stays at 0.9.1 until early January. Check the registry before you rely on a version.
 * Batch rewards depend on the rollup being based, and on the network having them enabled (`batch_rewards_off` false).
 * Cross-VM calls are not open on mainnet yet.

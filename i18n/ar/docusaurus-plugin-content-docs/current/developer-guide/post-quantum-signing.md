@@ -304,3 +304,4 @@ pqc.MLDSA.Verify(pk, msg, sig) // true
 * [أوامر المعاملات](/cli-reference/transaction-commands) — مسار سطر الأوامر `tx pqc gen-key` / `tx pqc cosign`.
 * [حسابات SDK وتوقيع PQC](/sdk/concepts/accounts-pqc) — المفاتيح والتوقيع الهجين من QoreChain SDK.
 * [إعداد المحفظة](/getting-started/wallet-setup) — إنشاء الحسابات المدعومة بـ PQC وإدارتها.
+* [RDK 0.10.0 وv3.3.0](/rollups/rdk-v330): تسجيل المفتاح مع إثبات الحيازة في حزم RDK.

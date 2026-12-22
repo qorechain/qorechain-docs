@@ -44,7 +44,7 @@ Les rollups ZK fournissent des preuves de validité cryptographiques qui garanti
 * **Finalité** : instantanée à la vérification de la preuve — aucune fenêtre de contestation requise
 * **Taille de preuve maximale** : 1 Mo (1 048 576 octets)
 * **Profondeur de récursion** : profondeur d'agrégation de preuves configurable (par défaut : 1)
-* **Maturité** : les lots SNARK sont vérifiés on-chain par rapport à la clé de vérification du rollup (enregistrée avec `MsgSetVerificationKey`, depuis la v3.2.7 ; `@qorechain/rdk` 0.9.1 fournit le constructeur). Ils ont été finalisés sur le testnet ; aucun rollup ZK n'existe sur le mainnet. Le règlement STARK est refusé sur les deux réseaux depuis la v3.2.8, car la chaîne ne vérifie qu'un énoncé STARK de démonstration. Considérez le règlement ZK comme non prêt pour la production.
+* **Maturité** : les lots SNARK sont vérifiés on-chain par rapport à la clé de vérification du rollup (enregistrée avec `MsgSetVerificationKey`, depuis la v3.2.7 ; `@qorechain/rdk` 0.10.0 fournit le constructeur). Ils ont été finalisés sur le testnet ; aucun rollup ZK n'existe sur le mainnet. Le règlement STARK est refusé sur les deux réseaux depuis la v3.2.8, car la chaîne ne vérifie qu'un énoncé STARK de démonstration. Considérez le règlement ZK comme non prêt pour la production.
 
 **Cycle de vie d'un lot** :
 
@@ -215,7 +215,7 @@ Submitted → Challenged → Rejected                  (fraud detected)
 | **Finalized**  | Lot accepté comme canonique                       |
 | **Rejected**   | Lot invalidé par une contestation réussie         |
 
-Comportement de RDK 0.6.1 et ultérieur (la 0.9.1 est la version actuelle) : pour un rollup optimistic, le client construit un lot dont la racine d'état est la racine de transition canonique de la chaîne (`batchTransitionRoot` dans le RDK), et non une valeur libre de votre choix.
+Comportement de RDK 0.6.1 et ultérieur (la 0.10.0 est la version actuelle) : pour un rollup optimistic, le client construit un lot dont la racine d'état est la racine de transition canonique de la chaîne (`batchTransitionRoot` dans le RDK), et non une valeur libre de votre choix.
 
 ### Règles de finalisation automatique
 

@@ -11,10 +11,10 @@ Die **QoreChain Light Node** ist ein kleiner Client, der einem QoreChain-Netzwer
 
 Der Betrieb und die Synchronisierung eines Knotens braucht keine Lizenz. Die Teilnahme am Belohnungsanteil ist ein separater Schritt: Sie erfordert eine `lightnode_operator`-Lizenz, an gebondete Validatoren delegierten Stake und eine On-Chain-Registrierung (siehe [So erhalten Sie Zugang](#how-to-access)).
 
-Die Light Node hat eine **eigene Versionslinie**, getrennt vom Chain-Release. Stand 12. November 2026 führen die Release-Channels beider Netzwerke die Light Node **3.1.14** (das Mainnet läuft seit dem 22. Dezember 2026 mit Chain `v3.3.0`, davor ab dem 9. Dezember mit `v3.2.10`, und das Testnet seit dem 8. Dezember 2026 mit `v3.3.0`; 3.1.14 funktionierte im Testnet auf `v3.2.8`, wo der Heartbeat den Code 0 zurückgab, und wurde weder auf späteren Releases noch im Mainnet erneut geprüft). Behandeln Sie die beiden Nummern als voneinander unabhängig.
+Die Light Node hat eine **eigene Versionslinie**, getrennt vom Chain-Release. Stand 22. Dezember 2026 führen die Release-Channels beider Netzwerke die Light Node **3.1.16** (das Mainnet läuft seit dem 22. Dezember 2026 mit Chain `v3.3.0`, davor ab dem 9. Dezember mit `v3.2.10`, und das Testnet seit dem 8. Dezember 2026 mit `v3.3.0`; 3.1.14 funktionierte im Testnet auf `v3.2.8`, wo der Heartbeat den Code 0 zurückgab). Behandeln Sie die beiden Nummern als voneinander unabhängig.
 
 :::note v3.3.0 (Mainnet-Upgrade bei Block 4,881,500 angewendet)
-Das Upgrade auf v3.3.0 erfordert **keine Maßnahme von Light-Node-Betreibern**: Lassen Sie den Node weiterlaufen. Während des Wechsels erzeugt das Netzwerk kurze Zeit keine Blöcke, und die Chain zählt die Heartbeat-Frist in Blöcken, sodass diese Pause weder Ihre Uptime noch Ihre Belohnungen schmälert. Jedes Light-Node-Release ab 3.1.8 funktioniert weiter auf v3.3.0. Das Testnet läuft seit dem 8. Dezember 2026 auf v3.3.0. Details: [was sich beim Upgrade ändert](#v330-upgrade), die neue [14-Tage-Uptime-Regel](/light-node/rewards-and-monitoring#uptime-14-days) und das [nächste Release](#next-release).
+Das Upgrade auf v3.3.0 erfordert **keine Maßnahme von Light-Node-Betreibern**: Lassen Sie den Node weiterlaufen. Während des Wechsels erzeugt das Netzwerk kurze Zeit keine Blöcke, und die Chain zählt die Heartbeat-Frist in Blöcken, sodass diese Pause weder Ihre Uptime noch Ihre Belohnungen schmälert. Jedes Light-Node-Release ab 3.1.8 funktioniert weiter auf v3.3.0. Das Testnet läuft seit dem 8. Dezember 2026 auf v3.3.0. Details: [was sich beim Upgrade ändert](#v330-upgrade), die neue [14-Tage-Uptime-Regel](/light-node/rewards-and-monitoring#uptime-14-days) und [Light Node 3.1.16](#v3116).
 :::
 
 ## Innovationen {#innovations}
@@ -43,19 +43,21 @@ Jeder der folgenden Punkte ist ein Mechanismus, den Sie im Quellcode oder durch 
 - **Post-Quanten-Konsens** (Validatoren signieren Blöcke zusätzlich mit Post-Quanten-Schlüsseln) ändert nichts an dem, was die Light Node prüft. Im Testnet ist er seit dem 13. Dezember 2026 aktiv, und Light Nodes haben Blöcke weiterhin normal verifiziert.
 - **Uptime wird jetzt über die letzten 14 Tage gezählt.** Siehe [Belohnungen und Monitoring](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## Das nächste Light-Node-Release {#next-release}
+## Light Node 3.1.16 {#v3116}
 
-Nach dem Upgrade ist ein neues Light-Node-Release geplant. Es ist **noch nicht veröffentlicht**, und diese Seite nennt seine Version, sobald es erschienen ist. Es bringt:
+Light Node 3.1.16 wurde am 22. Dezember 2026 veröffentlicht, und die Release-Channels beider Netzwerke führen es. Es bringt:
 
-- **Heartbeats pünktlich.** Frühere Versionen prüfen einmal pro Minute, sodass ein Heartbeat etwa 30 Blöcke nach seiner Fälligkeit hinausgehen kann, was die 14-Tage-Regel als verlorene Uptime zählt (etwa 3%). Das nächste Release sendet ihn, sobald die von der Chain vorgegebene Fälligkeitshöhe erreicht ist, normalerweise 1 oder 2 Blöcke danach und nie früher.
-- **Erster Heartbeat sofort.** `register` sendet den ersten Heartbeat direkt nach der Registrierung, und `start` sendet einen, sobald der Node synchronisiert ist, denn Belohnungen beginnen mit dem ersten Heartbeat.
-- **Kurze Ausfälle.** Nach einem Fehler, der nichts gekostet hat, etwa wenn ein Endpunkt nicht antwortet, versucht der Node es nach 10 Sekunden erneut und dann in wachsenden Abständen, sodass ein kurzer Ausfall die Karenzzeit der Chain nicht aufbraucht.
-- **Intervall aus der Chain.** Das Heartbeat-Intervall wird bei laufendem Node aus der Chain gelesen, sodass eine Änderung per Governance ohne Neustart oder Konfigurationsänderung greift.
-- **`status`** zeigt die Uptime, nach der die Chain Belohnungen bemisst, neben dem Minimum von 80%. Nach einer erneuten Registrierung steht dort, dass in dieser Registrierung noch kein Heartbeat gesendet wurde und ab welcher Höhe einer akzeptiert wird. Das Dashboard zeigt dasselbe, oder "pending first heartbeat" direkt nach einer erneuten Registrierung.
-- **Post-Quanten-Schlüssel.** Schlüsselerzeugung, Registrierung und Rotation lehnen einen Schlüssel ab, den die Chain nach ihrer Regel zur Schlüsselstruktur ablehnen würde, sodass der Node einen solchen weder erzeugt noch sendet. Eine Ablehnungsmeldung sagt, ob eine Gebühr angefallen ist.
-- **Docker.** Das SX-Image enthält nur noch die Light Node und kein `qorechaind` mehr. Ein Operator-Schlüssel, der nur in einem `qorechaind`-Keyring liegt, wird einmalig mit `keys add-operator --recover` übertragen.
+- **Heartbeats pünktlich.** Sie gehen hinaus, sobald die von der Chain vorgegebene Fälligkeitshöhe erreicht ist, statt bis zu eine Minute später.
+- **Erster Heartbeat.** Belohnungen beginnen mit dem ersten Heartbeat. `register` sendet ihn jetzt; lassen Sie `start` für die nächsten weiterlaufen.
+- **Intervall aus der Chain.** Der Node liest das Heartbeat-Intervall bei laufendem Betrieb aus der Chain. `interval_blocks` in `config.toml` wird nur verwendet, bis die Chain geantwortet hat.
+- **Uptime über 14 Tage.** Die Uptime wird über die letzten 14 Tage der Block-Header-Zeit gezählt. Unter 80% verdient ein Node nichts; darüber ist eine höhere Uptime ein größerer Anteil. Ein Node, der nach einem langen Ausfall zurückkehrt, verdient nach etwa 11 Tagen regelmäßiger Heartbeats wieder.
+- **Ihr Stand beim Upgrade.** Die Zählwerte, die ein Node beim Upgrade hat, bleiben in seinem Fenster, bis 14 Tage nach seinem nächsten Heartbeat vergangen sind. Sie werden nicht gekürzt oder zurückgesetzt.
+- **Erneutes Registrieren hilft nicht.** Das Fenster pausiert, solange ein Node abgemeldet ist, und läuft danach weiter. Das Heartbeat-Intervall gilt weiterhin, und bis zum ersten Heartbeat der neuen Registrierung wird nichts verdient.
+- **`status`** zeigt die Uptime neben dem Minimum, oder dass diese Registrierung noch keinen Heartbeat hat und ab welcher Höhe einer akzeptiert wird.
+- **Docker.** Das SX-Image enthält kein `qorechaind` mehr. Ein Operator-Schlüssel, der nur in einem `qorechaind`-Keyring liegt, wird einmalig mit `keys add-operator --recover` übertragen.
+- **Firewall-Apps.** Eine Firewall, die pro Programm nachfragt (zum Beispiel Little Snitch auf einem Mac), kann die Verbindungen des aktualisierten Nodes blockieren, bis Sie sie erlauben. Im Log wiederholt sich dann `context deadline exceeded`. Erlauben Sie die neue Version und prüfen Sie das Log nach jedem Update.
 
-So aktualisieren Sie: siehe [Aktualisieren](/light-node/sx-edition#updating-next-release). Diese Änderungen sind aus dem Release-Plan beschrieben und wurden nicht an einem veröffentlichten Build geprüft.
+So aktualisieren Sie: siehe [Aktualisieren](/light-node/sx-edition#updating-3116).
 
 ## So nutzen Sie sie {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 Der Chain-RPC für `onboard` ist `https://rpc.qore.host` (Mainnet) oder `https://rpc-testnet.qore.host` (Testnet). Verwenden Sie für die UX-Edition `lightnode-ux` mit denselben Befehlen und öffnen Sie `http://127.0.0.1:8420`. Details zu jedem Schritt: [SX-Edition](/light-node/sx-edition) und [Registrierung und Lizenzierung](/light-node/registration-and-licensing).
 
-**3. Aktuell halten.** Light Node 3.1.11 und neuer aktualisieren sich außerhalb von Containern selbst (siehe den Punkt zum Self-Update oben). Ein Knoten mit 3.1.10 oder früher muss 3.1.14 einmal von Hand installieren: Laden Sie die versionierte Binärdatei wie oben herunter und ersetzen Sie die Datei. Bei Docker führen Sie `docker compose pull && docker compose up -d` aus. Siehe [SX-Edition: Aktualisieren](/light-node/sx-edition#updating).
+**3. Aktuell halten.** Light Node 3.1.11 und neuer aktualisieren sich außerhalb von Containern selbst (siehe den Punkt zum Self-Update oben). Ein Knoten mit 3.1.10 oder früher muss 3.1.16 einmal von Hand installieren: Laden Sie die versionierte Binärdatei wie oben herunter und ersetzen Sie die Datei. Bei Docker führen Sie `docker compose pull && docker compose up -d` aus. Siehe [SX-Edition: Aktualisieren](/light-node/sx-edition#updating).
 
 ## So erhalten Sie Zugang {#how-to-access}
 
@@ -103,7 +105,7 @@ Der Chain-RPC für `onboard` ist `https://rpc.qore.host` (Mainnet) oder `https:/
 | Chain | `qorechain-vladi` (Chain `v3.3.0`) | `qorechain-diana` (Chain `v3.3.0`) |
 | RPC für den Knoten | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST für Abfragen | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Light-Node-Release | 3.1.14 | 3.1.14 |
+| Light-Node-Release | 3.1.16 | 3.1.16 |
 | Lizenz | $50, im Dashboard gekauft; die Vergabe wird in Stapeln von Hand signiert | Kostenlos, Self-Service: **Nodes & Validators > Light Node**, **Request licence**; automatisch signiert, in der Regel innerhalb weniger Minuten |
 
 **Was Sie für die Registrierung brauchen**
@@ -141,12 +143,12 @@ Um für Belohnungen berechtigt zu sein, muss eine Light Node **on-chain registri
 
 | Was | Wo | Aktuelle Version |
 | --- | --- | --- |
-| Release-Manifest, Mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, Registrierung offen) |
-| Release-Manifest, Testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, Registrierung offen) |
+| Release-Manifest, Mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, Registrierung offen) |
+| Release-Manifest, Testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, Registrierung offen) |
 | Binärdateien | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | 12 Dateien pro Release (SX und UX, Linux, macOS und Windows, amd64 und arm64) plus `SHA256SUMS` |
-| Quellcode und Releases | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Release `v3.1.14` (aktuell) und frühere Tags; jedes enthält die 12 Binärdateien, `SHA256SUMS`, `lightnode-build.json` und eine Android-Vorschau-APK |
+| Quellcode und Releases | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Release `v3.1.16` (aktuell) und frühere Tags; jedes enthält die 12 Binärdateien, `SHA256SUMS`, `lightnode-build.json` und eine Android-Vorschau-APK |
 | Android | Nur dem GitHub-Release beigefügt | Vorschau: folgt der Chain, registriert sich nicht, verdient nichts |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` und `ghcr.io/qorechain/qorechain-lightnode-ux`, öffentlich, Tags `latest` und `v<version>` (siehe [SX-Edition: Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` und `ghcr.io/qorechain/qorechain-lightnode-ux`, öffentlich, Tags `latest` und `v<version>` (siehe [SX-Edition: Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 Prüfen Sie die `version` im Manifest Ihres Netzwerks, bevor Sie herunterladen, anstatt sich auf diese Tabelle zu verlassen. Der Release-Signaturschlüssel ist in die Binärdatei eingebaut; Sie müssen nichts installieren.
 
@@ -156,7 +158,7 @@ Prüfen Sie die `version` im Manifest Ihres Netzwerks, bevor Sie herunterladen, 
 - **Belohnungen sind eine Obergrenze.** Die Grenze pro Knoten (2.000 QOR pro 30 Tage) ist ein Maximum, und der Knoten wird nur für das bezahlt, was dem Pool zufließt, und nur, solange er berechtigt ist.
 - **Ein Heartbeat ist eine Liveness-Signatur.** Er belegt, dass der Operator-Schlüssel rechtzeitig signiert hat, nicht, dass die vollständige Software durchgehend lief.
 - **Reputationswarnungen.** Seit Chain v3.2.6 (Mainnet, 4. November 2026) stellt das Mainnet Reputationswerte pro Validator bereit, daher kann die Prüfung auf beiden Netzwerken laufen; am 4. November antwortete `GET /qorechain/reputation/v1/validator/<valoper>` im Mainnet für einen gebondeten Validator mit 200. Gegen eine Chain älter als v3.2.6 (oder einen Validator, den die Chain nicht bewertet hat) überspringt der Knoten diese eine Prüfung und sagt das in seinem Log. Die Warnungen zu inhaftiert (jailed), nicht im aktiven Set und zu niedrigem Stake hängen nicht davon ab. Knotenversionen vor 3.1.11 protokollierten alle fünf Minuten eine fehlgeschlagene Reputationsprüfung und warnten nie vor irgendetwas.
-- **Das Self-Update beginnt bei 3.1.11.** Ein Knoten mit 3.1.10 oder früher aktualisiert sich nicht selbst und braucht eine manuelle Installation von 3.1.14. In einem Container oder einem nicht beschreibbaren Ordner kündigt der Knoten neue Releases nur an.
+- **Das Self-Update beginnt bei 3.1.11.** Ein Knoten mit 3.1.10 oder früher aktualisiert sich nicht selbst und braucht eine manuelle Installation von 3.1.16. In einem Container oder einem nicht beschreibbaren Ordner kündigt der Knoten neue Releases nur an.
 - **Docker-Knoten aktualisieren sich nicht selbst.** Sie werden über ein neues Release informiert, und das Update ist `docker compose pull && docker compose up -d`.
 - **Android ist eine Vorschau** und registriert sich nicht und verdient nichts.
 - **Lizenzen.** Mainnet-Vergaben werden in Stapeln von Hand signiert, es gibt also eine Wartezeit zwischen Zahlung und Registrierung. Die Testnet-Lizenz ist auf eine pro Konto und eine pro Adresse begrenzt.

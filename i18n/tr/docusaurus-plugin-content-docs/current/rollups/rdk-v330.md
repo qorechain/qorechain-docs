@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | Dil | Paket | 0.10.0 durumu |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 yayımlanmaktadır; registry'yi kontrol edin. |
-| Python | `qorechain-rdk` | 0.10.0 yayımlanmaktadır; registry'yi kontrol edin. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 yayımlanmaktadır; registry'yi kontrol edin. |
-| Rust | `qorechain-rdk` | 0.10.0 yayımlanmaktadır; registry'yi kontrol edin. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 yayımlanmaktadır; registry'yi kontrol edin. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | Yayında |
+| Python | `qorechain-rdk` | Yayında |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | Yayında (`v0.10.0`) |
+| Rust | `qorechain-rdk` | Yayında |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1 şimdi Maven Central'da; 0.10.0 Ocak başında gelecek |
 
-Bir registry 0.10.0'ı sunana kadar, o dilin kurulum satırı başarısız olur veya önceki sürümü (0.9.1) verir. v3.3.0 için kitler, 0.10.x aralığında SDK'ya (TypeScript `^0.10.0`) ve `qorechain-pqc` 0.2.x'e ihtiyaç duyar. `create-qorechain-rollup` 0.10.0 ile oluşturulan projeler `@qorechain/rdk` `^0.10.0` sürümüne bağlıdır.
+Registry'lerde 22 Aralık 2026'da kontrol edildi. Yukarıdaki Java satırı, 0.10.0'ı yalnızca Maven Central'a girdikten sonra (Ocak başı) kurar; o zamana kadar 0.9.1'i kullanın. v3.3.0 için kitler, 0.10.x aralığında SDK'ya (TypeScript `^0.10.0`) ve `qorechain-pqc` 0.2.x'e ihtiyaç duyar. `create-qorechain-rollup` 0.10.0 ile oluşturulan projeler `@qorechain/rdk` `^0.10.0` sürümüne bağlıdır. Sürüm notları [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0) adresindedir.
 
 ## Önce anahtarı sahiplik kanıtıyla kaydedin {#registration}
 
@@ -120,7 +120,7 @@ Taahhüt batch içeriğini kapsadığı için, kimse mempool'da bekleyen bir bat
 
 ## Asgari örnekler {#examples}
 
-Bunlar, 0.10.0 kitleriyle bir çağrının biçimini gösterir. Bu sayfa için çalıştırılmadılar, çünkü sayfa yazıldığında 0.10.0 registry'lerde yoktu. Kitiniz 0.10.0 bildirdiğinde bunları testnet'e karşı çalıştırın.
+Bunlar, 0.10.0 kitleriyle bir çağrının biçimini gösterir. Aynı akış, testnet'te 20 Aralık 2026'da beş dilin hepsinde 0.10.0 derlemesiyle çalıştırıldı (bkz. [Testnet'te çalıştırma](#evidence)).
 
 TypeScript, önce kanıtıyla anahtar kaydı, ardından `rewardTo` ile bir batch:
 
@@ -176,9 +176,22 @@ Nerede canlı: şu anda testnet'te. Mainnet'te v3.3.0'a yerleşiktir ve mainnet'
 * **Rollup oluşturma yakımı**: kit yakım olayını her iki biçimde de okur. 4,881,500 mainnet yüksekliğinden itibaren olay `rollup_id` taşır; daha eski bloklar taşımaz.
 * Henüz kesinleşmemiş batch'ler için **settlement makbuzları**. Bkz. [Settlement makbuzları](/rollups/settlement-receipts).
 
+## Testnet'te çalıştırma {#evidence}
+
+Testnet `qorechain-diana` üzerinde, 20 Aralık 2026'da, kanıtlı anahtar kaydı beş dilin hepsinde 0.10.0 derlemesiyle çalıştırıldı. Kayıt ve ilk yatırma işleminin her biri 0 kodu döndürdü (hash öneki ve soneki, blok yüksekliği):
+
+| Dil | Kayıt | Yatırma |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+`reward_to` içeren bir batch commit edildi (E10FF1E3…5826 @12,210,203) ve gönderildi (B432759C…8408 @12,210,207); ödül talebi 7577 uqor. Rollup oluşturma yakımı (7D7AFC7B…8DEC @12,210,182) `rollup_id` taşır. Java çalıştırması 0.10.0 derlemesini kullandı; Maven Central sürümü Ocak başında gelir.
+
 ## Sınırlar {#limits}
 
-* RDK 0.10.0 henüz her registry'de olmayabilir. Bir sürüme güvenmeden önce registry'yi kontrol edin.
-* Yukarıdaki asgari örnekler bu sayfa için çalıştırılmadı.
+* Maven Central'daki Java, Ocak başına kadar 0.9.1'de kalır. Bir sürüme güvenmeden önce registry'yi kontrol edin.
 * Batch ödülleri, rollup'ın based olmasına ve ağda etkinleştirilmiş olmalarına (`batch_rewards_off` false) bağlıdır.
 * VM'ler arası çağrılar mainnet'te henüz açık değildir.

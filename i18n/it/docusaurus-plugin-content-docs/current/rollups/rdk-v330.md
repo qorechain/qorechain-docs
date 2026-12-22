@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | Linguaggio | Pacchetto | Stato di 0.10.0 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 è in fase di rilascio; controlla il registry. |
-| Python | `qorechain-rdk` | 0.10.0 è in fase di rilascio; controlla il registry. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 è in fase di rilascio; controlla il registry. |
-| Rust | `qorechain-rdk` | 0.10.0 è in fase di rilascio; controlla il registry. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 è in fase di rilascio; controlla il registry. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | Disponibile |
+| Python | `qorechain-rdk` | Disponibile |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | Disponibile (`v0.10.0`) |
+| Rust | `qorechain-rdk` | Disponibile |
+| Java | `io.github.qorechain:qorechain-rdk` | La 0.9.1 è ora su Maven Central; la 0.10.0 arriva a inizio gennaio |
 
-Finché un registry non serve 0.10.0, la riga di installazione per quel linguaggio fallisce oppure restituisce la versione precedente (0.9.1). I kit per v3.3.0 richiedono l'SDK nella serie 0.10.x (TypeScript `^0.10.0`) e `qorechain-pqc` 0.2.x. I progetti creati da `create-qorechain-rollup` 0.10.0 dipendono da `@qorechain/rdk` `^0.10.0`.
+Verificato sui registry il 22 dicembre 2026. La riga Java qui sopra installa la 0.10.0 solo quando sarà su Maven Central (inizio gennaio); fino ad allora usa la 0.9.1. I kit per v3.3.0 richiedono l'SDK nella serie 0.10.x (TypeScript `^0.10.0`) e `qorechain-pqc` 0.2.x. I progetti creati da `create-qorechain-rollup` 0.10.0 dipendono da `@qorechain/rdk` `^0.10.0`. Le note di release sono su [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 ## Registrare prima la chiave, con una prova di possesso {#registration}
 
@@ -120,7 +120,7 @@ Poiché l'impegno copre il contenuto del batch, nessuno può copiare un batch in
 
 ## Esempi minimi {#examples}
 
-Questi mostrano la forma di una chiamata con i kit 0.10.0. Non sono stati eseguiti per questa pagina, perché 0.10.0 non era sui registry quando è stata scritta. Eseguili sulla testnet quando il tuo kit riporta 0.10.0.
+Questi mostrano la forma di una chiamata con i kit 0.10.0. Lo stesso flusso è stato eseguito sulla testnet il 20 dicembre 2026 con la build 0.10.0 in tutti e cinque i linguaggi (vedi [Eseguito sulla testnet](#evidence)).
 
 TypeScript, prima la registrazione della chiave con la sua prova, poi un batch con `rewardTo`:
 
@@ -176,9 +176,22 @@ Dove è attiva: sulla testnet già ora. Su mainnet è inclusa in v3.3.0 e si apr
 * **Burn alla creazione del rollup**: il kit legge l'evento di burn in entrambe le forme. Dall'altezza mainnet 4,881,500 l'evento contiene `rollup_id`; i blocchi precedenti no.
 * **Ricevute di settlement** per i batch non ancora definitivi. Vedi [Ricevute di settlement](/rollups/settlement-receipts).
 
+## Eseguito sulla testnet {#evidence}
+
+Sulla testnet `qorechain-diana`, il 20 dicembre 2026, la registrazione della chiave con prova è stata eseguita in tutti e cinque i linguaggi con la build 0.10.0. La registrazione e il primo deposito hanno restituito entrambi il codice 0 (prefisso e suffisso dell'hash, altezza del blocco):
+
+| Linguaggio | Registrazione | Deposito |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+Un batch con `reward_to` è stato sottoposto a commit (E10FF1E3…5826 @12,210,203) e inviato (B432759C…8408 @12,210,207), con una richiesta di ricompensa di 7577 uqor. Il burn alla creazione del rollup (7D7AFC7B…8DEC @12,210,182) contiene `rollup_id`. L'esecuzione Java ha usato la build 0.10.0; la release su Maven Central segue a inizio gennaio.
+
 ## Limiti {#limits}
 
-* RDK 0.10.0 potrebbe non essere ancora su tutti i registry. Controlla il registry prima di affidarti a una versione.
-* Gli esempi minimi qui sopra non sono stati eseguiti per questa pagina.
+* Java su Maven Central resta alla 0.9.1 fino a inizio gennaio. Controlla il registry prima di affidarti a una versione.
 * Le ricompense dei batch dipendono dal fatto che il rollup sia based e che la rete le abbia attivate (`batch_rewards_off` false).
 * Le chiamate cross-VM non sono ancora aperte su mainnet.

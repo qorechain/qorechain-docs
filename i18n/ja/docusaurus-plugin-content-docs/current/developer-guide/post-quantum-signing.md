@@ -304,3 +304,4 @@ ML-DSA の鍵と署名は、従来型の基準からすると大きなサイズ�
 * [トランザクションコマンド](/cli-reference/transaction-commands) — `tx pqc gen-key` / `tx pqc cosign` の CLI フロー。
 * [SDK アカウントと PQC 署名](/sdk/concepts/accounts-pqc) — QoreChain SDK からの鍵管理とハイブリッド署名。
 * [ウォレットセットアップ](/getting-started/wallet-setup) — PQC 対応アカウントの作成と管理。
+* [RDK 0.10.0 と v3.3.0](/rollups/rdk-v330): RDK キットでの所有証明付きの鍵登録。

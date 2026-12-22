@@ -11,10 +11,10 @@ El **nodo ligero de QoreChain** es un cliente pequeño que sigue una red QoreCha
 
 Ejecutar y sincronizar un nodo no requiere licencia. Participar en la parte de recompensas es un paso aparte: requiere una licencia `lightnode_operator`, stake delegado a validadores bonded y un registro on-chain (consulta [Cómo acceder](#how-to-access)).
 
-El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 12 de noviembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.14** (la mainnet ejecuta la cadena `v3.3.0` desde el 22 de diciembre de 2026, antes `v3.2.10` desde el 9 de diciembre, y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0, y no se ha vuelto a comprobar en versiones posteriores ni en la mainnet). Trata los dos números como no relacionados.
+El nodo ligero tiene su **propia línea de versiones**, separada de la versión de lanzamiento de la cadena. A fecha de 22 de diciembre de 2026, los canales de versiones de ambas redes llevan el nodo ligero **3.1.16** (la mainnet ejecuta la cadena `v3.3.0` desde el 22 de diciembre de 2026, antes `v3.2.10` desde el 9 de diciembre, y la testnet `v3.3.0` desde el 8 de diciembre de 2026; la 3.1.14 funcionó en `v3.2.8` en la testnet, donde el heartbeat devolvió código 0). Trata los dos números como no relacionados.
 
 :::note v3.3.0 (actualización de la mainnet aplicada en el bloque 4,881,500)
-La actualización a v3.3.0 **no requiere ninguna acción de los operadores de nodos ligeros**: mantén el nodo en marcha. Durante el cambio la red no produce bloques durante un breve tiempo, y la cadena cuenta el plazo del heartbeat en bloques, así que esa pausa no cuenta en contra de tu tiempo de actividad ni de tus recompensas. Todas las versiones del nodo ligero desde la 3.1.8 siguen funcionando en v3.3.0. La testnet funciona con v3.3.0 desde el 8 de diciembre de 2026. Detalles: [qué cambia con la actualización](#v330-upgrade), la nueva [regla de tiempo de actividad de 14 días](/light-node/rewards-and-monitoring#uptime-14-days) y la [próxima versión](#next-release).
+La actualización a v3.3.0 **no requiere ninguna acción de los operadores de nodos ligeros**: mantén el nodo en marcha. Durante el cambio la red no produce bloques durante un breve tiempo, y la cadena cuenta el plazo del heartbeat en bloques, así que esa pausa no cuenta en contra de tu tiempo de actividad ni de tus recompensas. Todas las versiones del nodo ligero desde la 3.1.8 siguen funcionando en v3.3.0. La testnet funciona con v3.3.0 desde el 8 de diciembre de 2026. Detalles: [qué cambia con la actualización](#v330-upgrade), la nueva [regla de tiempo de actividad de 14 días](/light-node/rewards-and-monitoring#uptime-14-days) y el [nodo ligero 3.1.16](#v3116).
 :::
 
 ## Innovaciones {#innovations}
@@ -43,19 +43,21 @@ Cada elemento siguiente es un mecanismo que puedes comprobar en el código fuent
 - **El consenso poscuántico** (los validadores firman además los bloques con claves poscuánticas) no cambia lo que comprueba el nodo ligero. En la testnet está activo desde el 13 de diciembre de 2026, y los nodos ligeros siguieron verificando bloques con normalidad.
 - **El tiempo de actividad se cuenta ahora sobre los últimos 14 días.** Consulta [Recompensas y monitorización](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## La próxima versión del nodo ligero {#next-release}
+## Nodo ligero 3.1.16 {#v3116}
 
-Está prevista una nueva versión del nodo ligero tras la actualización. **Aún no se ha publicado**, y esta página indicará su versión cuando salga. Aporta:
+El nodo ligero 3.1.16 se publicó el 22 de diciembre de 2026 y los canales de versiones de ambas redes lo llevan. Aporta:
 
-- **Heartbeats a tiempo.** Las versiones anteriores comprueban una vez por minuto, así que un heartbeat puede salir unos 30 bloques después de su vencimiento, lo que la regla de 14 días cuenta como tiempo de actividad perdido (alrededor del 3%). La próxima versión lo envía en cuanto se alcanza la altura de vencimiento que fija la cadena, normalmente 1 o 2 bloques después, y nunca antes.
-- **Primer heartbeat de inmediato.** `register` envía el primer heartbeat justo después de registrarse, y `start` envía uno en cuanto el nodo se ha sincronizado, porque las recompensas empiezan con el primer heartbeat.
-- **Cortes breves.** Tras un fallo que no costó nada, como un endpoint que no responde, el nodo lo intenta de nuevo a los 10 segundos y después a intervalos crecientes, para que un corte breve no agote el periodo de gracia de la cadena.
-- **Intervalo desde la cadena.** El intervalo del heartbeat se lee de la cadena mientras el nodo funciona, así que un cambio de gobernanza se aplica sin reiniciar ni editar la configuración.
-- **`status`** muestra el tiempo de actividad con el que la cadena juzga las recompensas, junto al mínimo del 80%. Tras registrarse de nuevo indica que en este registro aún no se ha enviado ningún heartbeat y desde qué altura se acepta uno. El panel muestra lo mismo, o "pending first heartbeat" justo después de registrarse de nuevo.
-- **Claves poscuánticas.** La generación, el registro y la rotación de claves rechazan una clave que la cadena rechazaría según su regla de estructura de claves, así que el nodo nunca crea ni envía una. El mensaje de una clave rechazada indica si se gastó una comisión.
-- **Docker.** La imagen SX pasa a ser solo el nodo ligero y ya no contiene `qorechaind`. Una clave de operador que existe solo en un keyring de `qorechaind` se traslada una vez con `keys add-operator --recover`.
+- **Heartbeats a tiempo.** Salen en cuanto se alcanza la altura de vencimiento que fija la cadena, en lugar de hasta un minuto después.
+- **Primer heartbeat.** Las recompensas empiezan con el primer heartbeat. `register` ahora lo envía; mantén `start` en marcha para los siguientes.
+- **Intervalo desde la cadena.** El nodo lee de la cadena el intervalo del heartbeat mientras funciona. `interval_blocks` en `config.toml` se usa solo hasta que la cadena ha respondido.
+- **Tiempo de actividad en 14 días.** El tiempo de actividad se cuenta sobre los últimos 14 días del tiempo de cabecera de bloque. Por debajo del 80%, un nodo no gana nada; por encima, un mayor tiempo de actividad es una parte mayor. Un nodo que vuelve de una caída larga vuelve a ganar tras unos 11 días de heartbeats regulares.
+- **Tu registro en la actualización.** Los recuentos que un nodo tiene en la actualización permanecen en su ventana hasta 14 días después de su siguiente heartbeat. No se recortan ni se reinician.
+- **Registrarse de nuevo no ayuda.** La ventana se detiene mientras un nodo está dado de baja y continúa después. El intervalo del heartbeat sigue aplicándose, y no se gana nada hasta el primer heartbeat del nuevo registro.
+- **`status`** muestra el tiempo de actividad junto al mínimo, o que este registro aún no tiene ningún heartbeat y desde qué altura se acepta uno.
+- **Docker.** La imagen SX ya no contiene `qorechaind`. Una clave de operador que existe solo en un keyring de `qorechaind` se traslada una vez con `keys add-operator --recover`.
+- **Aplicaciones de cortafuegos.** Un cortafuegos que pregunta por programa (por ejemplo Little Snitch en un Mac) puede retener las conexiones del nodo actualizado hasta que lo permitas. El registro repite entonces `context deadline exceeded`. Permite la nueva versión y revisa el registro después de cada actualización.
 
-Cómo actualizar: consulta [Actualización](/light-node/sx-edition#updating-next-release). Estos cambios se describen a partir del plan de la versión y no se han comprobado con una compilación publicada.
+Cómo actualizar: consulta [Actualización](/light-node/sx-edition#updating-3116).
 
 ## Cómo usarlo {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 El RPC de la cadena para `onboard` es `https://rpc.qore.host` (mainnet) o `https://rpc-testnet.qore.host` (testnet). Para la edición UX usa `lightnode-ux` con los mismos comandos y abre `http://127.0.0.1:8420`. Detalles de cada paso: [Edición SX](/light-node/sx-edition) y [Registro y licenciamiento](/light-node/registration-and-licensing).
 
-**3. Mantenlo actualizado.** El nodo ligero 3.1.11 y posteriores se actualizan solos fuera de contenedores (consulta el elemento de autoactualización más arriba). Un nodo en 3.1.10 o anterior debe instalar 3.1.14 a mano una vez: descarga el binario versionado como arriba y sustituye el archivo. Con Docker, ejecuta `docker compose pull && docker compose up -d`. Consulta [Edición SX: actualización](/light-node/sx-edition#updating).
+**3. Mantenlo actualizado.** El nodo ligero 3.1.11 y posteriores se actualizan solos fuera de contenedores (consulta el elemento de autoactualización más arriba). Un nodo en 3.1.10 o anterior debe instalar 3.1.16 a mano una vez: descarga el binario versionado como arriba y sustituye el archivo. Con Docker, ejecuta `docker compose pull && docker compose up -d`. Consulta [Edición SX: actualización](/light-node/sx-edition#updating).
 
 ## Cómo acceder {#how-to-access}
 
@@ -103,7 +105,7 @@ El RPC de la cadena para `onboard` es `https://rpc.qore.host` (mainnet) o `https
 | Cadena | `qorechain-vladi` (cadena `v3.3.0`) | `qorechain-diana` (cadena `v3.3.0`) |
 | RPC para el nodo | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST para consultas | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Versión del nodo ligero | 3.1.14 | 3.1.14 |
+| Versión del nodo ligero | 3.1.16 | 3.1.16 |
 | Licencia | $50, comprada en el Dashboard; la concesión se firma a mano por lotes | Gratuita, de autoservicio: **Nodes & Validators > Light Node**, **Request licence**; se firma automáticamente, normalmente en unos minutos |
 
 **Qué necesitas para registrarte**
@@ -141,12 +143,12 @@ Para ser elegible para recompensas, un nodo ligero debe estar **registrado on-ch
 
 | Qué | Dónde | Versión actual |
 | --- | --- | --- |
-| Manifiesto de versión, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, registro abierto) |
-| Manifiesto de versión, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, registro abierto) |
+| Manifiesto de versión, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, registro abierto) |
+| Manifiesto de versión, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, registro abierto) |
 | Binarios | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | 12 archivos por versión (SX y UX, Linux, macOS y Windows, amd64 y arm64) más `SHA256SUMS` |
-| Código fuente y versiones | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Versión `v3.1.14` (actual) y etiquetas anteriores; cada una incluye los 12 binarios, `SHA256SUMS`, `lightnode-build.json` y un APK de vista previa para Android |
+| Código fuente y versiones | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Versión `v3.1.16` (actual) y etiquetas anteriores; cada una incluye los 12 binarios, `SHA256SUMS`, `lightnode-build.json` y un APK de vista previa para Android |
 | Android | Adjunto solo a la versión de GitHub | Vista previa: sigue la cadena, no se registra, no gana |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` y `ghcr.io/qorechain/qorechain-lightnode-ux`, públicas, etiquetas `latest` y `v<version>` (consulta [Edición SX: Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` y `ghcr.io/qorechain/qorechain-lightnode-ux`, públicas, etiquetas `latest` y `v<version>` (consulta [Edición SX: Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 Comprueba la `version` del manifiesto de tu red antes de descargar, en lugar de fiarte de esta tabla. La clave de firma de versiones está incorporada en el binario; no hay nada que instalar por tu parte.
 
@@ -156,7 +158,7 @@ Comprueba la `version` del manifiesto de tu red antes de descargar, en lugar de 
 - **Las recompensas son un techo.** El límite por nodo (2.000 QOR cada 30 días) es un máximo, y el nodo cobra solo lo que se acumula en el pool y solo mientras es elegible.
 - **Un heartbeat es una firma de liveness.** Demuestra que la clave del operador firmó a tiempo, no que el software completo se ejecutara de forma continua.
 - **Avisos de reputación.** Desde la cadena v3.2.6 (mainnet, 4 de noviembre de 2026) la mainnet sirve puntuaciones de reputación por validador, así que la comprobación puede ejecutarse en ambas redes; el 4 de noviembre `GET /qorechain/reputation/v1/validator/<valoper>` respondió 200 en mainnet para un validador bonded. Frente a una cadena anterior a v3.2.6 (o a un validador que la cadena no ha puntuado) el nodo omite esa comprobación y lo dice en su registro. Los avisos de jail, de fuera del conjunto activo y de stake bajo no dependen de ella. Las versiones del nodo anteriores a 3.1.11 registraban una comprobación de reputación fallida cada cinco minutos y nunca avisaban de nada.
-- **La autoactualización empieza en 3.1.11.** Un nodo en 3.1.10 o anterior no se actualiza solo y necesita una instalación manual de 3.1.14. En un contenedor o en una carpeta no escribible, el nodo solo anuncia nuevas versiones.
+- **La autoactualización empieza en 3.1.11.** Un nodo en 3.1.10 o anterior no se actualiza solo y necesita una instalación manual de 3.1.16. En un contenedor o en una carpeta no escribible, el nodo solo anuncia nuevas versiones.
 - **Los nodos Docker no se actualizan solos.** Se les avisa de una nueva versión, y la actualización es `docker compose pull && docker compose up -d`.
 - **Android es una vista previa** y no se registra ni gana.
 - **Licencias.** Las concesiones de mainnet se firman a mano por lotes, así que hay una espera entre el pago y el registro. La licencia de testnet se limita a una por cuenta y una por dirección.

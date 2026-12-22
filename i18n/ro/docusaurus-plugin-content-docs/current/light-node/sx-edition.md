@@ -7,7 +7,7 @@ sidebar_position: 2
 
 # Ediția SX — Daemon Server
 
-Ediția **SX (Server eXperience)** este light node-ul headless: un daemon plus un CLI complet de administrare, construit pentru servere și automatizare. Binarul este `lightnode-sx`. Versiunile light node-ului au o linie proprie, separată de versiunea lanțului: canalele ambelor rețele poartă versiunea **3.1.14** (13 noiembrie 2026). Această pagină indică unde o funcție necesită 3.1.11 sau o versiune ulterioară.
+Ediția **SX (Server eXperience)** este light node-ul headless: un daemon plus un CLI complet de administrare, construit pentru servere și automatizare. Binarul este `lightnode-sx`. Versiunile light node-ului au o linie proprie, separată de versiunea lanțului: canalele ambelor rețele poartă versiunea **3.1.16** (22 decembrie 2026). Această pagină indică unde o funcție necesită 3.1.11 sau o versiune ulterioară.
 
 ## Instalare {#install}
 
@@ -17,7 +17,7 @@ Binarele precompilate sunt calea cea mai simplă. Clientul light node este un si
 
 ```bash
 NET=mainnet            # or testnet
-V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.14 on both networks today
+V=$(curl -fsS https://download.qore.host/$NET/lightnode/latest.json | jq -r .version)   # 3.1.16 on both networks today
 F=lightnode-sx-linux-amd64   # see the artifact list in latest.json
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/$F
 curl -fsSLO https://download.qore.host/$NET/lightnode/v$V/SHA256SUMS
@@ -39,11 +39,11 @@ Light node-ul necesită **Go 1.26.1**. Criptografia sa post-cuantică este o imp
 go build -o build/lightnode-sx ./cmd/lightnode-sx/
 ```
 
-Construiește din tag-ul de release pe care îl indică manifestul (`git checkout v3.1.14` astăzi). Aceasta produce `build/lightnode-sx`. Rulează-l direct sau copiază-l în `PATH`. Înainte de înregistrare, verifică rapid stiva de semnare post-cuantică cu [`selftest`](#verify-the-pqc-stack-selftest).
+Construiește din tag-ul de release pe care îl indică manifestul (`git checkout v3.1.16` astăzi). Aceasta produce `build/lightnode-sx`. Rulează-l direct sau copiază-l în `PATH`. Înainte de înregistrare, verifică rapid stiva de semnare post-cuantică cu [`selftest`](#verify-the-pqc-stack-selftest).
 
 ### Docker {#docker}
 
-Imaginile publicate sunt publice și pot fi descărcate anonim: `ghcr.io/qorechain/qorechain-lightnode-sx` și `ghcr.io/qorechain/qorechain-lightnode-ux`, fiecare cu tag-urile `latest` și `v<version>` (de exemplu `v3.1.14`). Fișierul `docker-compose.yml` din ramura `main` a depozitului sursă le folosește și revine la construirea din sursă (`Dockerfile.sx`, `Dockerfile.ux`) când registrul nu este accesibil. Pentru a fixa un release, schimbă tag-ul `image:` din fișierul compose; pentru a construi în schimb dintr-un tag de release, rulează `git checkout v<version>` și apoi `docker compose build`. Cheile, configurația și volumul de date se păstrează când actualizezi.
+Imaginile publicate sunt publice și pot fi descărcate anonim: `ghcr.io/qorechain/qorechain-lightnode-sx` și `ghcr.io/qorechain/qorechain-lightnode-ux`, fiecare cu tag-urile `latest` și `v<version>` (de exemplu `v3.1.16`). Fișierul `docker-compose.yml` din ramura `main` a depozitului sursă le folosește și revine la construirea din sursă (`Dockerfile.sx`, `Dockerfile.ux`) când registrul nu este accesibil. Pentru a fixa un release, schimbă tag-ul `image:` din fișierul compose; pentru a construi în schimb dintr-un tag de release, rulează `git checkout v<version>` și apoi `docker compose build`. Cheile, configurația și volumul de date se păstrează când actualizezi.
 
 ```bash
 git clone https://github.com/qorechain/qorechain-lightnode
@@ -79,14 +79,14 @@ Nodul semnează nativ în interiorul containerului, deci nu este nevoie de nimic
 - **Cum vezi un anunț.** Nodul jurnalizează un release mai nou și îl servește în API-ul tabloului de bord local la `GET /api/update` (câmpuri `network`, `mode`, `current`, `latest`, `min_compatible`, `notes`, `update_available`, `mandatory`, `can_install`, `blocked`, `last_check`, `last_error`); tabloul de bord UX afișează un banner.
 - **Container sau folder fără drept de scriere.** Nodul doar anunță: actualizează tu imaginea sau fișierul.
 - **Light node 3.1.11 și ulterior** instalează singure versiunile noi în 6 ore de la publicare (verificat pe nodul de test de pe testnet).
-- **Light node 3.1.10 și anterioare** nu se actualizează singure. Instalează 3.1.14 manual o dată: descarcă binarul versionat din calea manifestului (vezi [Instalare](#install)), verifică-l, înlocuiește fișierul și repornește. După aceea nodul urmează canalul său.
+- **Light node 3.1.10 și anterioare** nu se actualizează singure. Instalează 3.1.16 manual o dată: descarcă binarul versionat din calea manifestului (vezi [Instalare](#install)), verifică-l, înlocuiește fișierul și repornește. După aceea nodul urmează canalul său.
 - **Docker.** Un nod Docker este notificat despre un release nou (în jurnal și la `GET /api/update`), dar nu se înlocuiește niciodată singur; descărcarea este actualizarea: `docker compose pull && docker compose up -d` (păstrează `QORECHAIN_RPC_ADDR` exportat). Alternativa este construirea din noul tag sursă.
 
-### Actualizarea la următorul release {#updating-next-release}
+### Actualizarea la 3.1.16 {#updating-3116}
 
-- Light node 3.1.11 și ulterior instalează singure următorul release în 6 ore de la publicare, dacă `[update] mode` nu este `notify` sau `off`. Docker: trageți imaginea nouă și recreați containerul (`docker compose pull && docker compose up -d`). Versiunile mai vechi: instalați o dată manual, ca mai sus.
+- Light node 3.1.11 și ulterior instalează singure 3.1.16 în 6 ore de la publicare, dacă `[update] mode` nu este `notify` sau `off`. Docker: trageți imaginea nouă și recreați containerul (`docker compose pull && docker compose up -d`). Versiunile mai vechi: instalați o dată manual, ca mai sus.
 - **Aplicațiile firewall** care întreabă pentru fiecare program (de exemplu Little Snitch pe un Mac) pot bloca conexiunile unui nod actualizat până când noua versiune este permisă. Jurnalul repetă atunci `context deadline exceeded`. Permiteți noua versiune și verificați jurnalul după fiecare actualizare.
-- Ce schimbă următorul release este listat în [Prezentare generală](/light-node/overview#next-release).
+- Ce schimbă 3.1.16 este listat în [Prezentare generală](/light-node/overview#v3116).
 
 ## Configurare {#configure}
 

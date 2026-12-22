@@ -94,7 +94,7 @@ qorechaind tx pqc cosign claim.json --from operator --pqc-key <key-name> --chain
 
 - **3.1.11 이상(`rebalance_enabled = true`, 기본값).** 위임하는 검증자가 감금(jailed)된 경우, 활성 집합에 속하지 않은 경우, 그리고 본딩된 스테이크가 `min_delegated_stake`(1,000 QOR) 미만으로 떨어진 경우에 경고합니다. 세 경우 모두 체인은 노드에 대한 보상 지급을 중단하며 아무런 메시지도 주지 않습니다. 경고는 나타날 때 기록되고, 지속되는 동안 매시간 기록되며, 해소될 때 한 번 기록됩니다.
 - **평판 점수(3.1.12).** 노드는 또한 `GET /qorechain/reputation/v1/validator/<valoper>`에서 위임된 각 검증자의 점수를 읽고 `min_reputation`(기본값 `0.5`) 미만이면 경고합니다. 체인이 아직 점수를 매기지 않은 검증자(`404`)는 건너뜁니다. 이제 두 네트워크 모두 이 경로를 제공합니다. 테스트넷은 이미 제공했고, **메인넷은 체인 v3.2.6(2026년 11월 4일)부터 제공합니다(그날 확인했을 때 이 경로는 본딩된 검증자의 점수와 함께 200으로 응답했으며, 10월 30일에는 "Not Implemented"로 응답했습니다)**. 경로가 제공되기 전까지 노드는 점수가 게시되지 않았다고 한 번 알리고 여섯 시간마다 다시 확인합니다.
-- **3.1.10 및 이전.** 평판 확인은 한 번도 동작하지 않았습니다. 5분마다 "failed to check reputation"을 기록할 뿐 경고를 내지 않았습니다. 해당 버전에서는 경고에 의존하지 마시고, 한 번 직접 3.1.14를 설치하세요([SX 에디션: 업데이트](/light-node/sx-edition#updating) 참고).
+- **3.1.10 및 이전.** 평판 확인은 한 번도 동작하지 않았습니다. 5분마다 "failed to check reputation"을 기록할 뿐 경고를 내지 않았습니다. 해당 버전에서는 경고에 의존하지 마시고, 한 번 직접 3.1.16을 설치하세요([SX 에디션: 업데이트](/light-node/sx-edition#updating) 참고).
 
 `[delegation]`의 `validators` 및 `split_weights` 옵션은 허용되지만 현재는 사용되지 않습니다.
 

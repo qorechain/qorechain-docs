@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | 言語 | パッケージ | 0.10.0 の状況 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 はリリース作業中です。レジストリをご確認ください。 |
-| Python | `qorechain-rdk` | 0.10.0 はリリース作業中です。レジストリをご確認ください。 |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 はリリース作業中です。レジストリをご確認ください。 |
-| Rust | `qorechain-rdk` | 0.10.0 はリリース作業中です。レジストリをご確認ください。 |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 はリリース作業中です。レジストリをご確認ください。 |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 公開済み |
+| Python | `qorechain-rdk` | 公開済み |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 公開済み（`v0.10.0`） |
+| Rust | `qorechain-rdk` | 公開済み |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1 は現在 Maven Central にあります。0.10.0 は1月初旬 |
 
-レジストリが 0.10.0 を提供するまでは、その言語のインストールコマンドは失敗するか、前のリリース(0.9.1)が入ります。v3.3.0 向けのキットには、0.10.x 系の SDK(TypeScript では `^0.10.0`)と `qorechain-pqc` 0.2.x が必要です。`create-qorechain-rollup` 0.10.0 が作成するプロジェクトは、`@qorechain/rdk` の `^0.10.0` に依存します。
+2026年12月22日にレジストリで確認しました。上記の Java の行は、0.10.0 が Maven Central に公開されて(1月初旬)から初めて 0.10.0 をインストールします。それまでは 0.9.1 を使用してください。v3.3.0 向けのキットには、0.10.x 系の SDK(TypeScript では `^0.10.0`)と `qorechain-pqc` 0.2.x が必要です。`create-qorechain-rollup` 0.10.0 が作成するプロジェクトは、`@qorechain/rdk` の `^0.10.0` に依存します。リリースノートは [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0) にあります。
 
 ## 最初に所有証明付きで鍵を登録する {#registration}
 
@@ -120,7 +120,7 @@ based ロールアップとは、チェーンがトランザクションの順�
 
 ## 最小限の例 {#examples}
 
-0.10.0 キットでの呼び出しの形を示します。このページを書いた時点で 0.10.0 はレジストリになかったため、実行はしていません。お使いのキットが 0.10.0 を報告するようになったら、テストネットで実行してください。
+0.10.0 キットでの呼び出しの形を示します。同じフローは 2026年12月20日にテストネットで、5つの言語すべての 0.10.0 ビルドを使って実行しました([テストネットでの実行](#evidence)を参照)。
 
 TypeScript、まず所有証明付きの鍵登録、次に `rewardTo` 付きのバッチ:
 
@@ -176,9 +176,22 @@ tx.broadcast_messages([claim_batch_reward_msg(claimer=tx.address, rollup_id=batc
 * <strong>ロールアップ作成のバーン</strong>: キットはバーンイベントを両方の形式で読み取ります。メインネットの高さ 4,881,500 以降、イベントには `rollup_id` が含まれます。それより古いブロックには含まれません。
 * <strong>決済レシート</strong>: まだファイナルになっていないバッチ向けです。[決済レシート](/rollups/settlement-receipts)を参照してください。
 
+## テストネットでの実行 {#evidence}
+
+テストネット `qorechain-diana` で 2026年12月20日に、所有証明付きの鍵登録を 0.10.0 ビルドで5つの言語すべてで実行しました。登録と最初のデポジットは、それぞれコード 0 を返しました(ハッシュの先頭と末尾、ブロック高):
+
+| 言語 | 登録 | デポジット |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+`reward_to` 付きのバッチがコミットされ(E10FF1E3…5826 @12,210,203)、提出され(B432759C…8408 @12,210,207)、報酬の請求は 7577 uqor でした。ロールアップ作成時のバーン(7D7AFC7B…8DEC @12,210,182)には `rollup_id` が含まれます。Java の実行は 0.10.0 ビルドを使用しました。Maven Central のリリースは1月初旬に続きます。
+
 ## 制限事項 {#limits}
 
-* RDK 0.10.0 は、まだすべてのレジストリにあるとは限りません。バージョンに依存する前に、レジストリを確認してください。
-* 上記の最小限の例は、このページのために実行していません。
+* Maven Central の Java は、1月初旬まで 0.9.1 のままです。バージョンに依存する前に、レジストリを確認してください。
 * バッチ報酬は、ロールアップが based であること、およびネットワークで有効になっていること(`batch_rewards_off` が false)に依存します。
 * クロス VM コールは、まだメインネットで開放されていません。

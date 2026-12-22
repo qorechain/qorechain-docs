@@ -43,13 +43,13 @@ implementation("io.github.qorechain:qorechain-rdk:0.10.0")
 
 | Sprache | Paket | Status von 0.10.0 |
 | --- | --- | --- |
-| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | 0.10.0 wird gerade veröffentlicht; prüfen Sie die Registry. |
-| Python | `qorechain-rdk` | 0.10.0 wird gerade veröffentlicht; prüfen Sie die Registry. |
-| Go | `github.com/qorechain/qorechain-rdk/packages/go` | 0.10.0 wird gerade veröffentlicht; prüfen Sie die Registry. |
-| Rust | `qorechain-rdk` | 0.10.0 wird gerade veröffentlicht; prüfen Sie die Registry. |
-| Java | `io.github.qorechain:qorechain-rdk` | 0.10.0 wird gerade veröffentlicht; prüfen Sie die Registry. |
+| TypeScript | `@qorechain/rdk`, `@qorechain/rdk-cli`, `create-qorechain-rollup` | Live |
+| Python | `qorechain-rdk` | Live |
+| Go | `github.com/qorechain/qorechain-rdk/packages/go` | Live (`v0.10.0`) |
+| Rust | `qorechain-rdk` | Live |
+| Java | `io.github.qorechain:qorechain-rdk` | 0.9.1 ist jetzt auf Maven Central; 0.10.0 kommt Anfang Januar |
 
-Solange eine Registry 0.10.0 nicht ausliefert, schlägt die Installationszeile für diese Sprache fehl oder liefert das vorherige Release (0.9.1). Die Kits für v3.3.0 benötigen das SDK im Bereich 0.10.x (TypeScript `^0.10.0`) und `qorechain-pqc` 0.2.x. Von `create-qorechain-rollup` 0.10.0 erzeugte Projekte hängen von `@qorechain/rdk` `^0.10.0` ab.
+In den Registries am 22. Dezember 2026 geprüft. Die Java-Zeile oben installiert 0.10.0 erst, wenn es auf Maven Central ist (Anfang Januar); bis dahin verwenden Sie 0.9.1. Die Kits für v3.3.0 benötigen das SDK im Bereich 0.10.x (TypeScript `^0.10.0`) und `qorechain-pqc` 0.2.x. Von `create-qorechain-rollup` 0.10.0 erzeugte Projekte hängen von `@qorechain/rdk` `^0.10.0` ab. Die Release-Hinweise stehen unter [v0.10.0](https://github.com/qorechain/qorechain-rdk/releases/tag/v0.10.0).
 
 ## Zuerst den Schlüssel registrieren, mit Besitznachweis {#registration}
 
@@ -120,7 +120,7 @@ Da die Verpflichtung den Batch-Inhalt abdeckt, kann niemand einen im Mempool war
 
 ## Minimale Beispiele {#examples}
 
-Diese zeigen die Form eines Aufrufs mit den 0.10.0-Kits. Sie wurden für diese Seite nicht ausgeführt, weil 0.10.0 beim Schreiben noch nicht in den Registries war. Führen Sie sie im Testnet aus, sobald Ihr Kit 0.10.0 meldet.
+Diese zeigen die Form eines Aufrufs mit den 0.10.0-Kits. Derselbe Ablauf wurde am 20. Dezember 2026 im Testnet mit dem 0.10.0-Build in allen fünf Sprachen ausgeführt (siehe [Im Testnet ausgeführt](#evidence)).
 
 TypeScript, zuerst die Schlüsselregistrierung mit Nachweis, dann ein Batch mit `rewardTo`:
 
@@ -176,9 +176,22 @@ Wo es aktiv ist: im Testnet jetzt. Im Mainnet ist es in v3.3.0 eingebaut und wir
 * **Burn bei der Rollup-Erstellung**: Das Kit liest das Burn-Ereignis in beiden Formen. Ab Mainnet-Höhe 4,881,500 enthält das Ereignis `rollup_id`; ältere Blöcke nicht.
 * **Settlement-Belege** für Batches, die noch nicht final sind. Siehe [Settlement-Belege](/rollups/settlement-receipts).
 
+## Im Testnet ausgeführt {#evidence}
+
+Im Testnet `qorechain-diana` wurde am 20. Dezember 2026 die Schlüsselregistrierung mit Nachweis in allen fünf Sprachen mit dem 0.10.0-Build ausgeführt. Registrierung und erste Einzahlung gaben jeweils Code 0 zurück (Hash-Anfang und -Ende, Blockhöhe):
+
+| Sprache | Registrierung | Einzahlung |
+| --- | --- | --- |
+| TypeScript | 209DCA6B…F0A1 @12,210,346 | 554F5BD9…A466 @12,210,349 |
+| Python | 5E093B43…DFFB3 @12,210,464 | 57052054…1735 @12,210,560 |
+| Go | DB9F1EA8…4585 @12,210,641 | 6BD1F3D6…7F97 @12,210,642 |
+| Rust | 291AD2D4…394D @12,210,737 | A0916C6B…FFE0 @12,210,738 |
+| Java | A56F281E…112C @12,210,797 | 517F4C7C…A5C5 @12,210,799 |
+
+Ein Batch mit `reward_to` wurde committet (E10FF1E3…5826 @12,210,203) und eingereicht (B432759C…8408 @12,210,207), mit einem Belohnungsanspruch von 7577 uqor. Der Burn bei der Rollup-Erstellung (7D7AFC7B…8DEC @12,210,182) trägt `rollup_id`. Der Java-Lauf verwendete den 0.10.0-Build; das Release auf Maven Central folgt Anfang Januar.
+
 ## Grenzen {#limits}
 
-* RDK 0.10.0 ist möglicherweise noch nicht in jeder Registry. Prüfen Sie die Registry, bevor Sie sich auf eine Version verlassen.
-* Die minimalen Beispiele oben wurden für diese Seite nicht ausgeführt.
+* Java auf Maven Central bleibt bis Anfang Januar bei 0.9.1. Prüfen Sie die Registry, bevor Sie sich auf eine Version verlassen.
 * Batch-Belohnungen setzen voraus, dass das Rollup ein Based Rollup ist und das Netzwerk sie aktiviert hat (`batch_rewards_off` false).
 * VM-übergreifende Aufrufe sind im Mainnet noch nicht geöffnet.

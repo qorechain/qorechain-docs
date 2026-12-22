@@ -11,10 +11,10 @@ Le **nœud léger QoreChain** est un petit client qui suit un réseau QoreChain 
 
 Exécuter et synchroniser un nœud ne nécessite aucune licence. Participer à la part de récompense est une étape distincte : elle nécessite une licence `lightnode_operator`, du stake délégué à des validateurs bondés, et un enregistrement on-chain (voir [Comment y accéder](#how-to-access)).
 
-Le nœud léger a sa **propre ligne de version**, distincte de la version de publication de la chaîne. Au 12 novembre 2026, les canaux de publication des deux réseaux fournissent le nœud léger **3.1.14** (le mainnet exécute la chaîne `v3.3.0` depuis le 22 décembre 2026, la `v3.2.10` auparavant à partir du 9 décembre, et le testnet la `v3.3.0` depuis le 8 décembre 2026 ; la 3.1.14 a fonctionné sur la `v3.2.8` du testnet, où le heartbeat a renvoyé le code 0, et n'a pas été revérifiée sur des versions ultérieures ni sur le mainnet). Considérez ces deux numéros comme sans rapport.
+Le nœud léger a sa **propre ligne de version**, distincte de la version de publication de la chaîne. Au 22 décembre 2026, les canaux de publication des deux réseaux fournissent le nœud léger **3.1.16** (le mainnet exécute la chaîne `v3.3.0` depuis le 22 décembre 2026, la `v3.2.10` auparavant à partir du 9 décembre, et le testnet la `v3.3.0` depuis le 8 décembre 2026 ; la 3.1.14 a fonctionné sur la `v3.2.8` du testnet, où le heartbeat a renvoyé le code 0). Considérez ces deux numéros comme sans rapport.
 
 :::note v3.3.0 (mise à niveau du mainnet appliquée au bloc 4 881 500)
-La mise à niveau v3.3.0 **ne demande aucune action aux opérateurs de nœuds légers** : laissez le nœud tourner. Pendant le basculement, le réseau ne produit pas de blocs pendant un court moment, et la chaîne compte le délai du heartbeat en blocs, donc cette pause ne compte pas contre votre disponibilité ni vos récompenses. Toutes les versions du nœud léger à partir de la 3.1.8 continuent de fonctionner sur la v3.3.0. Le testnet exécute la v3.3.0 depuis le 8 décembre 2026. Détails : [ce qui change lors de la mise à niveau](#v330-upgrade), la nouvelle [règle de disponibilité sur 14 jours](/light-node/rewards-and-monitoring#uptime-14-days) et la [prochaine version](#next-release).
+La mise à niveau v3.3.0 **ne demande aucune action aux opérateurs de nœuds légers** : laissez le nœud tourner. Pendant le basculement, le réseau ne produit pas de blocs pendant un court moment, et la chaîne compte le délai du heartbeat en blocs, donc cette pause ne compte pas contre votre disponibilité ni vos récompenses. Toutes les versions du nœud léger à partir de la 3.1.8 continuent de fonctionner sur la v3.3.0. Le testnet exécute la v3.3.0 depuis le 8 décembre 2026. Détails : [ce qui change lors de la mise à niveau](#v330-upgrade), la nouvelle [règle de disponibilité sur 14 jours](/light-node/rewards-and-monitoring#uptime-14-days) et le [nœud léger 3.1.16](#v3116).
 :::
 
 ## Innovations {#innovations}
@@ -43,19 +43,21 @@ Chaque élément ci-dessous est un mécanisme que vous pouvez vérifier dans le 
 - **Le consensus post-quantique** (les validateurs signent aussi les blocs avec des clés post-quantiques) ne change pas ce que vérifie le nœud léger. Sur le testnet, il est actif depuis le 13 décembre 2026, et les nœuds légers ont continué à vérifier les blocs normalement.
 - **La disponibilité est désormais comptée sur les 14 derniers jours.** Voir [Récompenses et surveillance](/light-node/rewards-and-monitoring#uptime-14-days).
 
-## La prochaine version du nœud léger {#next-release}
+## Nœud léger 3.1.16 {#v3116}
 
-Une nouvelle version du nœud léger est prévue après la mise à niveau. Elle n'est **pas encore publiée**, et cette page indiquera son numéro de version une fois sortie. Elle apporte :
+Le nœud léger 3.1.16 a été publié le 22 décembre 2026 et les canaux de publication des deux réseaux le fournissent. Il apporte :
 
-- **Des heartbeats à l'heure.** Les versions précédentes vérifient une fois par minute, si bien qu'un heartbeat peut partir environ 30 blocs après son échéance, ce que la règle des 14 jours compte comme de la disponibilité perdue (environ 3 %). La prochaine version l'envoie dès que la hauteur d'échéance de la chaîne est atteinte, normalement 1 ou 2 blocs après, et jamais en avance.
-- **Premier heartbeat immédiat.** `register` envoie le premier heartbeat juste après l'enregistrement, et `start` en envoie un dès que le nœud est synchronisé, car les récompenses commencent avec le premier heartbeat.
-- **Pannes courtes.** Après un échec qui n'a rien coûté, comme un point de terminaison qui ne répond pas, le nœud réessaie après 10 secondes puis à intervalles croissants, de sorte qu'une courte panne n'épuise pas le délai de grâce de la chaîne.
-- **Intervalle lu depuis la chaîne.** L'intervalle de heartbeat est lu depuis la chaîne pendant l'exécution du nœud, donc un changement de gouvernance s'applique sans redémarrage ni modification de la configuration.
-- **`status`** affiche la disponibilité sur laquelle la chaîne juge les récompenses, à côté du minimum de 80 %. Après un nouvel enregistrement, il indique qu'aucun heartbeat n'a encore été envoyé dans cet enregistrement et à partir de quelle hauteur un heartbeat est accepté. Le tableau de bord affiche la même chose, ou « pending first heartbeat » juste après un nouvel enregistrement.
-- **Clés post-quantiques.** La génération, l'enregistrement et la rotation des clés refusent une clé que la chaîne refuserait selon sa règle de structure des clés, de sorte que le nœud n'en crée ni n'en envoie jamais. Un message de clé refusée indique si des frais ont été dépensés.
-- **Docker.** L'image SX devient le nœud léger seul et ne contient plus `qorechaind`. Une clé d'opérateur qui n'existe que dans un trousseau `qorechaind` se déplace une seule fois avec `keys add-operator --recover`.
+- **Des heartbeats à l'heure.** Ils partent dès que la hauteur d'échéance de la chaîne est atteinte, au lieu d'une minute plus tard au maximum.
+- **Premier heartbeat.** Les récompenses commencent avec le premier heartbeat. `register` l'envoie désormais ; gardez `start` en cours d'exécution pour les suivants.
+- **Intervalle lu depuis la chaîne.** Le nœud lit l'intervalle de heartbeat depuis la chaîne pendant son exécution. `interval_blocks` dans `config.toml` n'est utilisé que jusqu'à ce que la chaîne ait répondu.
+- **Disponibilité sur 14 jours.** La disponibilité est comptée sur les 14 derniers jours du temps d'en-tête de bloc. En dessous de 80 %, un nœud ne gagne rien ; au-dessus, une disponibilité plus élevée donne une part plus grande. Un nœud de retour après une longue panne gagne à nouveau après environ 11 jours de heartbeats réguliers.
+- **Votre historique lors de la mise à niveau.** Les compteurs d'un nœud au moment de la mise à niveau restent dans sa fenêtre jusqu'à 14 jours après son prochain heartbeat. Ils ne sont ni tronqués ni remis à zéro.
+- **S'enregistrer de nouveau n'aide pas.** La fenêtre s'arrête pendant qu'un nœud est désenregistré et reprend ensuite. L'intervalle de heartbeat s'applique toujours, et rien n'est gagné avant le premier heartbeat du nouvel enregistrement.
+- **`status`** affiche la disponibilité à côté du minimum, ou indique que cet enregistrement n'a pas encore de heartbeat et à partir de quelle hauteur un heartbeat est accepté.
+- **Docker.** L'image SX ne contient plus `qorechaind`. Une clé d'opérateur qui n'existe que dans un trousseau `qorechaind` se déplace une seule fois avec `keys add-operator --recover`.
+- **Applications pare-feu.** Un pare-feu qui demande une autorisation par programme (par exemple Little Snitch sur un Mac) peut bloquer les connexions du nœud mis à jour jusqu'à ce que vous les autorisiez. Le journal répète alors `context deadline exceeded`. Autorisez la nouvelle version, et vérifiez le journal après chaque mise à jour.
 
-Comment mettre à jour : voir [Mise à jour](/light-node/sx-edition#updating-next-release). Ces changements sont décrits d'après le plan de la version et n'ont pas été vérifiés sur une build publiée.
+Comment mettre à jour : voir [Mise à jour](/light-node/sx-edition#updating-3116).
 
 ## Comment l'utiliser {#how-to-use}
 
@@ -94,7 +96,7 @@ export QORE_LIGHTNODE_KEYRING_PASSPHRASE='choose-a-passphrase'
 
 Le RPC de la chaîne pour `onboard` est `https://rpc.qore.host` (mainnet) ou `https://rpc-testnet.qore.host` (testnet). Pour l'édition UX, utilisez `lightnode-ux` avec les mêmes commandes et ouvrez `http://127.0.0.1:8420`. Détails de chaque étape : [Édition SX](/light-node/sx-edition) et [Enregistrement et licence](/light-node/registration-and-licensing).
 
-**3. Gardez-le à jour.** Les nœuds légers 3.1.11 et ultérieurs se mettent à jour eux-mêmes hors des conteneurs (voir l'élément de mise à jour automatique ci-dessus). Un nœud en 3.1.10 ou antérieur doit installer la 3.1.14 à la main une fois : téléchargez le binaire versionné comme ci-dessus et remplacez le fichier. Avec Docker, exécutez `docker compose pull && docker compose up -d`. Voir [Édition SX : mise à jour](/light-node/sx-edition#updating).
+**3. Gardez-le à jour.** Les nœuds légers 3.1.11 et ultérieurs se mettent à jour eux-mêmes hors des conteneurs (voir l'élément de mise à jour automatique ci-dessus). Un nœud en 3.1.10 ou antérieur doit installer la 3.1.16 à la main une fois : téléchargez le binaire versionné comme ci-dessus et remplacez le fichier. Avec Docker, exécutez `docker compose pull && docker compose up -d`. Voir [Édition SX : mise à jour](/light-node/sx-edition#updating).
 
 ## Comment y accéder {#how-to-access}
 
@@ -103,7 +105,7 @@ Le RPC de la chaîne pour `onboard` est `https://rpc.qore.host` (mainnet) ou `ht
 | Chaîne | `qorechain-vladi` (chaîne `v3.3.0`) | `qorechain-diana` (chaîne `v3.3.0`) |
 | RPC pour le nœud | `https://rpc.qore.host` | `https://rpc-testnet.qore.host` |
 | REST pour les requêtes | `https://api.qore.host` | `https://api-testnet.qore.host` |
-| Version du nœud léger | 3.1.14 | 3.1.14 |
+| Version du nœud léger | 3.1.16 | 3.1.16 |
 | Licence | 50 $, achetée sur le Dashboard ; l'attribution est signée à la main par lots | Gratuite, en libre-service : **Nodes & Validators > Light Node**, **Request licence** ; signée automatiquement, généralement en quelques minutes |
 
 **Ce qu'il vous faut pour vous enregistrer**
@@ -141,12 +143,12 @@ Pour être éligible aux récompenses, un nœud léger doit être **enregistré 
 
 | Quoi | Où | Version actuelle |
 | --- | --- | --- |
-| Manifeste de publication, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, enregistrement ouvert) |
-| Manifeste de publication, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.14 (`minCompatible` 3.1.9, enregistrement ouvert) |
+| Manifeste de publication, mainnet | `https://download.qore.host/mainnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, enregistrement ouvert) |
+| Manifeste de publication, testnet | `https://download.qore.host/testnet/lightnode/latest.json` | 3.1.16 (`minCompatible` 3.1.9, enregistrement ouvert) |
 | Binaires | `https://download.qore.host/<net>/lightnode/v<version>/<file>` | 12 fichiers par publication (SX et UX, Linux, macOS et Windows, amd64 et arm64) plus `SHA256SUMS` |
-| Code source et publications | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Publication `v3.1.14` (actuelle) et tags antérieurs ; chacune comprend les 12 binaires, `SHA256SUMS`, `lightnode-build.json` et un APK Android en aperçu |
+| Code source et publications | `github.com/qorechain/qorechain-lightnode` (Apache 2.0) | Publication `v3.1.16` (actuelle) et tags antérieurs ; chacune comprend les 12 binaires, `SHA256SUMS`, `lightnode-build.json` et un APK Android en aperçu |
 | Android | Joint à la publication GitHub uniquement | Aperçu : suit la chaîne, ne s'enregistre pas, ne gagne rien |
-| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` et `ghcr.io/qorechain/qorechain-lightnode-ux`, publiques, tags `latest` et `v<version>` (voir [Édition SX : Docker](/light-node/sx-edition#docker)) | `v3.1.14` |
+| Docker | `ghcr.io/qorechain/qorechain-lightnode-sx` et `ghcr.io/qorechain/qorechain-lightnode-ux`, publiques, tags `latest` et `v<version>` (voir [Édition SX : Docker](/light-node/sx-edition#docker)) | `v3.1.16` |
 
 Vérifiez la `version` dans le manifeste de votre réseau avant de télécharger, plutôt que de vous fier à ce tableau. La clé de signature des publications est intégrée au binaire ; il n'y a rien à installer de votre côté.
 
@@ -156,7 +158,7 @@ Vérifiez la `version` dans le manifeste de votre réseau avant de télécharger
 - **Les récompenses sont un plafond.** Le plafond par nœud (2 000 QOR par 30 jours) est un maximum, et le nœud n'est payé que de ce qui s'accumule dans le pool et uniquement tant qu'il est éligible.
 - **Un heartbeat est une signature de vivacité.** Il prouve que la clé de l'opérateur a signé à temps, et non que le logiciel complet a tourné en continu.
 - **Les avertissements de réputation.** Depuis la chaîne v3.2.6 (mainnet, 4 novembre 2026), le mainnet sert les scores de réputation par validateur, de sorte que la vérification peut s'exécuter sur les deux réseaux ; le 4 novembre, `GET /qorechain/reputation/v1/validator/<valoper>` a répondu 200 sur le mainnet pour un validateur bondé. Face à une chaîne antérieure à la v3.2.6 (ou à un validateur que la chaîne n'a pas noté), le nœud ignore cette seule vérification et l'indique dans son journal. Les avertissements « jailed », « hors de l'ensemble actif » et « stake faible » n'en dépendent pas. Les versions du nœud antérieures à la 3.1.11 consignaient un échec de la vérification de réputation toutes les cinq minutes et n'avertissaient jamais de rien.
-- **La mise à jour automatique commence à la 3.1.11.** Un nœud en 3.1.10 ou antérieur ne se met pas à jour tout seul et nécessite une installation manuelle de la 3.1.14. Dans un conteneur ou un dossier non accessible en écriture, le nœud ne fait qu'annoncer les nouvelles versions.
+- **La mise à jour automatique commence à la 3.1.11.** Un nœud en 3.1.10 ou antérieur ne se met pas à jour tout seul et nécessite une installation manuelle de la 3.1.16. Dans un conteneur ou un dossier non accessible en écriture, le nœud ne fait qu'annoncer les nouvelles versions.
 - **Les nœuds Docker ne se mettent pas à jour eux-mêmes.** Ils sont informés d'une nouvelle version, et la mise à jour se fait avec `docker compose pull && docker compose up -d`.
 - **Android est un aperçu** et ne s'enregistre pas et ne gagne rien.
 - **Licences.** Les attributions du mainnet sont signées à la main par lots ; il y a donc une attente entre le paiement et l'enregistrement. La licence testnet est limitée à une par compte et une par adresse.
