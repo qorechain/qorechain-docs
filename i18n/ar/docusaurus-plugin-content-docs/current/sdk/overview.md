@@ -48,7 +48,7 @@ SVM، والاستدعاءات عبر الآلات الافتراضية، ومس
 الغاز غير متاحين. يكرر كل دليل هذا التنبيه حيثما
 ينطبق.
 
-تُوقِّع SDK المنشورة (0.17.0؛ وJava بالإصدار 0.16.1) بالصيغة التي تتحقق منها الشبكتان
+تُوقِّع SDK المنشورة (0.17.1؛ وJava بالإصدار 0.16.1) بالصيغة التي تتحقق منها الشبكتان
 (بايتات التوقيع الهجينة v2، تُحدَّد من حالة السلسلة)، ولم تتغير صيغة التوقيع
 والعناوين والمنازل العشرية والمذكرات والرسوم في v3.2.3 ولا في v3.2.4 ولا في v3.2.5 ولا في v3.2.6 (عملت الشبكة الرئيسية بالإصدار v3.2.7 من 12 نوفمبر 2026،
 الارتفاع 4,164,600، مقترح الحوكمة 16، بعد v3.2.6 في 4 نوفمبر، وعملت بالإصدار v3.2.8 من 18 نوفمبر 2026، الارتفاع 4,273,000، مقترح الحوكمة 17، وعملت بالإصدار v3.2.9 من 26 نوفمبر 2026، الارتفاع 4,420,000، مقترح الحوكمة 18، وعملت بالإصدار v3.2.10 من 9 ديسمبر 2026، الارتفاع 4,653,500، مقترح الحوكمة 21، وتعمل بالإصدار v3.3.0 منذ 22 ديسمبر 2026، الارتفاع 4,881,500، مقترح الحوكمة 22؛ وطبّقت شبكة الاختبار v3.2.6 في 27 أكتوبر، وv3.2.7 في 6 نوفمبر، وv3.2.8 في 12 نوفمبر وv3.2.9 في 20 نوفمبر، وv3.2.10 في 24 نوفمبر، وتعمل بالإصدار v3.3.0 منذ 8 ديسمبر 2026، الارتفاع 11,529,500، مقترح شبكة الاختبار المعجَّل 73؛ ولدى SDK 0.14.0 أدوات بناء لإضافات v3.2.8، وتسري قواعد v3.2.8 الجديدة على الشبكتين؛ ورسائل v3.2.7 على الشبكة الرئيسية منذ 12 نوفمبر 2026). وهي تحمل
@@ -128,15 +128,15 @@ QoreChain**، لأنها مبنية على ميزات بروتوكولية لا 
 
 | الحزمة | اللغة | التثبيت | الحالة |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | منشورة (npm، الإصدار v0.17.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (الاستيراد باسم `qorsdk`) | منشورة (PyPI، الإصدار v0.17.0) |
-| `qorechain-sdk` (وحدة Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | منشورة (وكيل Go، الوسم `packages/go/v0.17.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (الاستيراد باسم `qorechain`) | منشورة (crates.io، الإصدار v0.17.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | منشورة (npm، الإصدار v0.17.1) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (الاستيراد باسم `qorsdk`) | منشورة (PyPI، الإصدار v0.17.1) |
+| `qorechain-sdk` (وحدة Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | منشورة (وكيل Go، الوسم `packages/go/v0.17.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (الاستيراد باسم `qorechain`) | منشورة (crates.io، الإصدار v0.17.1) |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | منشورة (Maven Central، الإصدار v0.16.1؛ JDK 17 أو أحدث) |
-| `@qorechain/evm` | TypeScript (محوِّل EVM) | `npm i @qorechain/evm viem` | منشورة (npm، الإصدار v0.17.0) |
-| `@qorechain/svm` | TypeScript (محوِّل SVM) | `npm i @qorechain/svm @solana/web3.js` | منشورة (npm، الإصدار v0.17.0) |
-| `@qorechain/react` | TypeScript (حزمة React) | `npm i @qorechain/react` | منشورة (npm، الإصدار v0.17.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | منشورة (npm، الإصدار v0.17.0) |
+| `@qorechain/evm` | TypeScript (محوِّل EVM) | `npm i @qorechain/evm viem` | منشورة (npm، الإصدار v0.17.1) |
+| `@qorechain/svm` | TypeScript (محوِّل SVM) | `npm i @qorechain/svm @solana/web3.js` | منشورة (npm، الإصدار v0.17.1) |
+| `@qorechain/react` | TypeScript (حزمة React) | `npm i @qorechain/react` | منشورة (npm، الإصدار v0.17.1) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | منشورة (npm، الإصدار v0.17.1) |
 
 > توزيعة Python تُثبَّت باسم `qorechain-sdk` لكنها **تُستورَد باسم
 > `qorsdk`**. جميع العملاء منشورون في سجلاتهم — راجع
@@ -150,13 +150,13 @@ QoreChain**، لأنها مبنية على ميزات بروتوكولية لا 
 القياسية، وعملاء استعلام منمَّطون، ودورة حياة المعاملة الكاملة (الغاز
 التلقائي، وفك ترميز الأخطاء، وتتبع المعاملات، والبحث في الكتل/المعاملات)،
 والمعاملات الهجينة ما بعد الكمومية، واشتراكات WebSocket. جميع هؤلاء العملاء
-**منشورون**: ‏TypeScript على npm ‏(`@qorechain/sdk` 0.17.0)، و Python على
-PyPI ‏(`qorechain-sdk` 0.17.0، الاستيراد باسم `qorsdk`)، و Go على وكيل
-الوحدات (الوسم `packages/go/v0.17.0`)، و Rust على crates.io
-‏(`qorechain-sdk` 0.17.0)، و Java على Maven Central
-‏(`io.github.qorechain:qorechain-sdk` 0.16.1؛ ويأتي 0.16.2 ثم 0.17.0 بعد 1 يناير 2027). أما محوِّلات التنفيذ EVM/SVM
-‏(`@qorechain/evm` و `@qorechain/svm`، وكلاهما 0.17.0)، وحزمة
-`@qorechain/react` ‏(0.17.0)، وأداة السقالة `create-qorechain-dapp` ‏(0.17.0)
+**منشورون**: ‏TypeScript على npm ‏(`@qorechain/sdk` 0.17.1)، و Python على
+PyPI ‏(`qorechain-sdk` 0.17.1، الاستيراد باسم `qorsdk`)، و Go على وكيل
+الوحدات (الوسم `packages/go/v0.17.1`)، و Rust على crates.io
+‏(`qorechain-sdk` 0.17.1)، و Java على Maven Central
+‏(`io.github.qorechain:qorechain-sdk` 0.16.1؛ ويأتي 0.16.2 و0.17.0 و0.17.1 بعد 1 يناير 2027). أما محوِّلات التنفيذ EVM/SVM
+‏(`@qorechain/evm` و `@qorechain/svm`، وكلاهما 0.17.1)، وحزمة
+`@qorechain/react` ‏(0.17.1)، وأداة السقالة `create-qorechain-dapp` ‏(0.17.1)
 فهي خاصة بـ TypeScript فقط ومنشورة كذلك على npm. راجع
 [التثبيت](/sdk/install#related-packages) للاطلاع على الحزم المصاحبة.
 
@@ -273,6 +273,9 @@ codespace الخاص بها، وتهيّئ `create-qorechain-dapp` المشار�
 **0.17.0، قاعدتا اشتقاق مفتاح ML-DSA.** يحدد مُحلِّلٌ أي قاعدة وأي جيل أنتجا
 المفتاح المسجَّل لحساب. راجع
 [ما الذي يغيّره 0.17.0](/sdk/install#whats-new-0170).
+
+**0.17.1، إصلاحات لقاعدتَي المفاتيح وللمُحلِّل.** وهو يغيّر السلوك، لذا اقرأ
+[ما الذي يغيّره 0.17.1](/sdk/install#whats-new-0171) قبل الترقية.
 
 ## إلى أين تتجه بعد ذلك
 

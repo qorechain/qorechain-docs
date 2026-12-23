@@ -169,7 +169,9 @@ folosește regula căii, are o altă cheie înregistrată: vezi
 
 Din SDK **0.17.0** există două reguli oficiale care derivă cheia ML-DSA-87 a unui
 cont din fraza sa de recuperare. Java le primește cu Java 0.17.0, după
-1 ianuarie 2027. În ambele reguli `address` este adresa `qor1` a contului cu litere
+1 ianuarie 2027. SDK **0.17.1** corectează felul în care sunt aplicate regulile (vezi
+[Ce schimbă 0.17.1](/sdk/install#whats-new-0171)), iar această secțiune descrie
+0.17.1; Java primește aceste corecturi cu Java 0.17.1. În ambele reguli `address` este adresa `qor1` a contului cu litere
 mici (o adresă `0x` este citită în forma sa `qor1`), iar `n` este generația,
 scrisă în zecimal.
 
@@ -196,6 +198,11 @@ n    = 0..32
 `||` înseamnă că bytes-ii textului sunt urmați de cei 32 de bytes ai cheii private
 a nodului.
 
+Regula 2 este definită doar pentru adresa cheii clasice `m/44'/118'/0'/0/i`, în
+formă Cosmos sau în formă eth-style. Rezolvatorul nu o încearcă pentru nicio altă
+adresă, cum ar fi adresa eth-native `m/44'/60'/0'/0/i`. `derivePqcPathRule` și
+echivalentele ei derivă în continuare o cheie pentru orice adresă le dați.
+
 ### Găsește cheia pe care o folosește un cont {#pqc-key-resolver}
 
 Nu presupune generația 0 pentru un cont existent. `resolvePqcKey` citește cheia
@@ -206,29 +213,53 @@ generația și perechea de chei care se potrivesc cu ea.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-Candidații sunt încercați în această ordine:
+Candidații sunt încercați în această ordine, 100 în total:
 
 1. regula 1, generația 0;
 2. regula 1, generațiile de la 1 la 32;
-3. regula 2, generațiile de la 0 la 32;
+3. regula 2, generațiile de la 0 la 32, doar când adresa este adresa
+   `m/44'/118'/0'/0/i` (formă Cosmos sau eth-style) de la `accountIndex`-ul dat;
 4. cheia legacy, `SHAKE-256` din fraza așa cum este stocată;
-5. cheia cu ortografie brută, regula 1 generația 0 peste fraza exact așa cum a fost tastată.
+5. cheile cu ortografie brută, generațiile de la 0 la 32: formulele regulii 1
+   peste fraza exact așa cum a fost tastată, doar când acea ortografie nu este
+   deja canonică.
 
-Ultimele două sunt doar recunoscute, niciodată create, și au nevoie de o frază
-BIP-39 validă. Dacă ai deja cheia publică înregistrată,
+Pentru o cheie cu ortografie brută, `phrase` de mai jos este textul exact așa cum
+este stocat:
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Ultimele două tipuri sunt doar recunoscute, niciodată create, și au nevoie de o
+frază BIP-39 validă. Dacă ai deja cheia publică înregistrată,
 `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` face aceeași căutare
 fără rețea.
 
-Când nimic nu se potrivește, apelul aruncă o eroare de tipul `pqc_key_not_found`,
-cu motivul `no-match` (o cheie este înregistrată, dar niciun candidat nu este egal
-cu ea) sau `not-registered` (contul nu are cheie). **Nu semna** în primul caz. O
-eroare de rețea sau HTTP este raportată ca eroare diferită, niciodată ca
-`not-registered`.
+Rezolvatorul folosește doar `accountIndex`-ul pe care îl transmiteți (implicit
+0). Nu caută alți indecși, deci transmiteți indexul la care a fost derivată
+adresa. Un portofel care nu îl știe poate încerca singur un interval de indecși
+(de exemplu de la 0 la 99).
+
+Când nimic nu se potrivește, apelul aruncă o eroare not-found. **Nu semnați.**
+
+| Tip | Când |
+| --- | --- |
+| `pqc_key_not_found`, motiv `not-registered` | Contul nu are cheie. |
+| `pqc_key_not_found`, motiv `no-match` | O cheie este înregistrată, dar niciun candidat nu este egal cu ea. |
+| `pqc_account_index_mismatch`, motiv `no-match` | Niciun candidat nu se potrivește, iar adresa nu este nici adresa `m/44'/118'/0'/0/i` (formă Cosmos sau eth-style), nici adresa eth-native `m/44'/60'/0'/0/i` de la `accountIndex`-ul dat. De obicei indexul este greșit sau fraza aparține altui cont. |
+
+Al treilea tip este un subtip al erorii not-found, deci codul care prinde acel tip
+îl prinde în continuare. Codul care compară șirul tipului cu `pqc_key_not_found`
+trebuie să accepte și `pqc_account_index_mismatch`. Verificarea nu necesită niciun
+apel de rețea suplimentar. O eroare de rețea sau HTTP este raportată ca eroare
+diferită, niciodată ca `not-registered`.
 
 O opțiune `cache` reține regula și generația potrivite pentru fiecare adresă. Nu
 păstrează niciodată material de cheie. În TypeScript este potrivit un `Map`. Dacă
@@ -239,8 +270,8 @@ rulează din nou.
 
 `nextPqcKeyRotation` dă regula și generația următoare, iar
 `derivePqcNextRotation` derivă și perechea de chei. Rotația rămâne în cadrul
-regulii cheii curente. O cheie legacy sau cu ortografie brută trece la regula 1
-generația 0.
+regulii cheii curente. O cheie cu ortografie brută la generația `n` trece la regula 1
+generația `n`, iar o cheie legacy trece la regula 1 generația 0.
 
 ```ts
 import {

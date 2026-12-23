@@ -47,7 +47,7 @@ PQC 검증, PQC 키 상태, 합의 파라미터, 크로스 VM 브리지 `0x…09
 xQORE와 가스 추상화는 사용할 수 없습니다. 각 가이드는 해당되는 곳마다 이 주의 사항을
 반복합니다.
 
-게시된 SDK(0.17.0, Java는 0.16.1)는 두 네트워크가 검증하는 형태(체인 상태로부터
+게시된 SDK(0.17.1, Java는 0.16.1)는 두 네트워크가 검증하는 형태(체인 상태로부터
 결정되는 v2 하이브리드 sign-bytes)로 서명하며, 서명 형식, 주소, 소수 자릿수,
 메모, 수수료는 v3.2.3, v3.2.4, v3.2.5, v3.2.6에서 바뀌지 않았습니다(메인넷은 2026년 11월 12일부터 v3.2.7을 실행했고,
 높이 4,164,600, 거버넌스 제안 16이며, 11월 4일의 v3.2.6 이후, 2026년 11월 18일부터 v3.2.8을 실행했고(높이 4,273,000, 거버넌스 제안 17), 2026년 11월 26일부터 v3.2.9를 실행했고(높이 4,420,000, 거버넌스 제안 18), 2026년 12월 9일부터 v3.2.10을 실행했고(높이 4,653,500, 거버넌스 제안 21), 2026년 12월 22일부터 v3.3.0을 실행 중입니다(높이 4,881,500, 거버넌스 제안 22). 테스트넷은 10월 27일에 v3.2.6을, 11월 6일에 v3.2.7을, 11월 12일에 v3.2.8을, 11월 20일에 v3.2.9를, 11월 24일에 v3.2.10을 적용했고 2026년 12월 8일(높이 11,529,500, 긴급 테스트넷 제안 73)부터 v3.3.0을 실행 중입니다. SDK 0.14.0에는 v3.2.8 추가 항목을 위한 빌더가 있으며, 새 v3.2.8 규칙은 두 네트워크 모두에 적용됩니다. v3.2.7 메시지는 2026년 11월 12일부터 메인넷에 있습니다). 이후의 포스트 양자
@@ -123,15 +123,15 @@ SDK는 원하는 언어로 개발할 수 있도록 패키지 제품군으로 배
 
 | 패키지 | 언어 | 설치 | 상태 |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 게시됨 (npm, v0.17.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | 게시됨 (PyPI, v0.17.0) |
-| `qorechain-sdk` (Go 모듈) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 게시됨 (Go 프록시, 태그 `packages/go/v0.17.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | 게시됨 (crates.io, v0.17.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 게시됨 (npm, v0.17.1) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | 게시됨 (PyPI, v0.17.1) |
+| `qorechain-sdk` (Go 모듈) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 게시됨 (Go 프록시, 태그 `packages/go/v0.17.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | 게시됨 (crates.io, v0.17.1) |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | Published (Maven Central, v0.16.1; JDK 17 이상) |
-| `@qorechain/evm` | TypeScript (EVM 어댑터) | `npm i @qorechain/evm viem` | 게시됨 (npm, v0.17.0) |
-| `@qorechain/svm` | TypeScript (SVM 어댑터) | `npm i @qorechain/svm @solana/web3.js` | 게시됨 (npm, v0.17.0) |
-| `@qorechain/react` | TypeScript (React 키트) | `npm i @qorechain/react` | 게시됨 (npm, v0.17.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 게시됨 (npm, v0.17.0) |
+| `@qorechain/evm` | TypeScript (EVM 어댑터) | `npm i @qorechain/evm viem` | 게시됨 (npm, v0.17.1) |
+| `@qorechain/svm` | TypeScript (SVM 어댑터) | `npm i @qorechain/svm @solana/web3.js` | 게시됨 (npm, v0.17.1) |
+| `@qorechain/react` | TypeScript (React 키트) | `npm i @qorechain/react` | 게시됨 (npm, v0.17.1) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 게시됨 (npm, v0.17.1) |
 
 > Python 배포판은 `qorechain-sdk`라는 이름으로 설치되지만 **`qorsdk`로
 > import**합니다. 모든 클라이언트는 각 레지스트리에 게시되어 있습니다 —
@@ -145,12 +145,12 @@ Python, Go, Rust, Java 클라이언트는 TypeScript와 **완전한 네이티브
 트랜잭션 라이프사이클(자동 가스, 오류 디코딩, 트랜잭션 추적, 블록/트랜잭션
 검색), 하이브리드 포스트 양자 트랜잭션, 그리고 WebSocket 구독까지
 지원합니다. 이 모든 클라이언트는 **게시**되어 있습니다: TypeScript는
-npm(`@qorechain/sdk` 0.17.0), Python은 PyPI(`qorechain-sdk` 0.17.0, import
-`qorsdk`), Go는 모듈 프록시(태그 `packages/go/v0.17.0`), Rust는
-crates.io(`qorechain-sdk` 0.17.0), Java는 Maven
-Central(`io.github.qorechain:qorechain-sdk` 0.16.1. 0.16.2와 이후 0.17.0은 2027년 1월 1일 이후에 게시)에 게시되어 있습니다.
-EVM/SVM 실행 어댑터(`@qorechain/evm`, `@qorechain/svm`, 둘 다 0.17.0),
-`@qorechain/react` 키트(0.17.0), `create-qorechain-dapp` 스캐폴딩 CLI(0.17.0)는
+npm(`@qorechain/sdk` 0.17.1), Python은 PyPI(`qorechain-sdk` 0.17.1, import
+`qorsdk`), Go는 모듈 프록시(태그 `packages/go/v0.17.1`), Rust는
+crates.io(`qorechain-sdk` 0.17.1), Java는 Maven
+Central(`io.github.qorechain:qorechain-sdk` 0.16.1. 0.16.2, 0.17.0, 0.17.1은 2027년 1월 1일 이후에 게시)에 게시되어 있습니다.
+EVM/SVM 실행 어댑터(`@qorechain/evm`, `@qorechain/svm`, 둘 다 0.17.1),
+`@qorechain/react` 키트(0.17.1), `create-qorechain-dapp` 스캐폴딩 CLI(0.17.1)는
 TypeScript 전용이며 마찬가지로 npm에 게시되어 있습니다. 부속 패키지는
 [설치](/sdk/install#related-packages)를 참고하세요.
 
@@ -264,6 +264,9 @@ EVM 체인, 주소 검사, 필수 EVM 윈도우 범위, 트랜잭션당 포스�
 **0.17.0, 두 가지 ML-DSA 키 파생 규칙.** 리졸버는 계정에 등록된 키가 어떤 규칙과
 세대에서 만들어졌는지 찾습니다.
 [0.17.0의 변경 사항](/sdk/install#whats-new-0170)을 참고하세요.
+
+**0.17.1, 키 규칙과 리졸버 수정.** 동작이 바뀌므로 업그레이드하기 전에
+[0.17.1의 변경 사항](/sdk/install#whats-new-0171)을 읽으세요.
 
 ## 다음 단계
 

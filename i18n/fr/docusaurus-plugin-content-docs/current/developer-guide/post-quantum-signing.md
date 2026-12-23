@@ -285,7 +285,7 @@ Sur le testnet, depuis la v3.3.0, une transaction avec une signature hybride est
 Il existe trois façons de produire cette signature hybride :
 
 * **La CLI** — `qorechaind tx pqc cosign` attache la cosignature Dilithium-5 à une transaction et la diffuse (après `qorechaind tx pqc gen-key` et l'enregistrement de la clé). Elle ne fait partie que du binaire de release. Voir [Commandes de transaction](/cli-reference/transaction-commands).
-* **Le SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passez `rest` pour que la forme des sign-bytes soit résolue) font l'équivalent en TypeScript, Python, Go, Rust et Java ; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 et versions ultérieures ; la 0.17.0 est la version actuelle) signe chaque transaction en mode hybride. Enregistrez d'abord votre clé (voir plus haut). Voir [Comptes SDK et signature PQC](/sdk/concepts/accounts-pqc).
+* **Le SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passez `rest` pour que la forme des sign-bytes soit résolue) font l'équivalent en TypeScript, Python, Go, Rust et Java ; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 et versions ultérieures ; la 0.17.1 est la version actuelle) signe chaque transaction en mode hybride. Enregistrez d'abord votre clé (voir plus haut). Voir [Comptes SDK et signature PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` directement** — utilisez `hybridSignBytes` pour cadrer les sign bytes et `mldsa.sign` pour produire la signature Dilithium-5, lorsque vous construisez des outils en dehors du SDK dans l'un des six langages pris en charge.
 
 ## Optimiser l'empreinte on-chain

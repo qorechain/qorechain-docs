@@ -97,14 +97,14 @@ décimales (convention EVM), ce qui est distinct de la base native `uqor` de
 
 ## Quels paquets sont publiés, et où ?
 
-Tous (vérifié le 23 décembre 2026). Le cœur TypeScript (`@qorechain/sdk`, 0.17.0),
-le kit React (`@qorechain/react`, 0.17.0), le générateur `create-qorechain-dapp`
-(0.17.0) et les adaptateurs EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.17.0)
+Tous (vérifié le 23 décembre 2026). Le cœur TypeScript (`@qorechain/sdk`, 0.17.1),
+le kit React (`@qorechain/react`, 0.17.1), le générateur `create-qorechain-dapp`
+(0.17.1) et les adaptateurs EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.17.1)
 sont sur npm ; le client Python est sur PyPI (`pip install qorechain-sdk` en
-version 0.17.0, import `qorsdk`) ; le client Go est sur le proxy de modules
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0`) ; le client Rust
-est sur crates.io (`cargo add qorechain-sdk`, 0.17.0) ; et le client Java est sur
-Maven Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 ou ultérieur ; la 0.16.2 puis la 0.17.0 arrivent après le 1er janvier 2027). Voir
+version 0.17.1, import `qorsdk`) ; le client Go est sur le proxy de modules
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.1`) ; le client Rust
+est sur crates.io (`cargo add qorechain-sdk`, 0.17.1) ; et le client Java est sur
+Maven Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 ou ultérieur ; la 0.16.2, la 0.17.0 et la 0.17.1 arrivent après le 1er janvier 2027). Voir
 [Installation](/sdk/install) pour la liste complète des commandes par
 langage.
 
@@ -135,7 +135,7 @@ une tx hybride échoue avec le code `pqc` 21 (`hybrid_verify_failed`), la cause
 est la version des sign-bytes, le chain-id, une bibliothèque PQC obsolète ou une
 clé non enregistrée ou différente, jamais la signature hedged.
 Les deux réseaux vérifient la forme v2 des sign-bytes ; utilisez donc le SDK
-**0.8.1 ou ultérieur** (la 0.17.0 est la version actuelle, 0.16.1 pour Java) et passez `rest` (ou
+**0.8.1 ou ultérieur** (la 0.17.1 est la version actuelle, 0.16.1 pour Java) et passez `rest` (ou
 `signBytesVersion`) : les builders lèvent une erreur sur `qorechain-vladi` /
 `qorechain-diana` sans l'un des deux.
 Voir
@@ -163,12 +163,13 @@ rejetées on-chain, sur toutes les voies (y compris eth-native).
 
 ## Avec quelles versions de chaîne le SDK fonctionne-t-il ?
 
-Le SDK **0.17.0** est la version actuelle. La prise en charge côté client de la chaîne **v3.3.0**, que les deux
+Le SDK **0.17.1** est la version actuelle. La prise en charge côté client de la chaîne **v3.3.0**, que les deux
 réseaux publics exécutent, est arrivée avec la 0.16.2 (voir
 [Ce que changent les versions 0.16.0 à 0.16.2](/sdk/install#whats-new-0160)) ; la 0.17.0 ajoute les
 [deux règles de dérivation de clé ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules)
-(voir [Ce que change la 0.17.0](/sdk/install#whats-new-0170)). Le SDK Java est en 0.16.1 ;
-la 0.16.2 puis la 0.17.0 arrivent après le 1er janvier 2027. Versions antérieures :
+(voir [Ce que change la 0.17.0](/sdk/install#whats-new-0170)), et la 0.17.1 corrige la façon dont elles sont
+recherchées (voir [Ce que change la 0.17.1](/sdk/install#whats-new-0171)). Le SDK Java est en 0.16.1 ;
+la 0.16.2, la 0.17.0 et la 0.17.1 arrivent après le 1er janvier 2027. Versions antérieures :
 
 Le SDK **0.12.0** est la version cliente pour la chaîne **v3.2.5** (mainnet depuis
 le 29 octobre 2026 à la hauteur 3,906,833 ; testnet depuis le 26 octobre). Le mainnet

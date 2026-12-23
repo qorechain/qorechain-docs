@@ -285,7 +285,7 @@ Sulla testnet, dalla v3.3.0, una transazione con firma ibrida viene rifiutata an
 Ci sono tre modi per produrre questa firma ibrida:
 
 * **La CLI** — `qorechaind tx pqc cosign` allega la cofirma Dilithium-5 a una transazione e la trasmette (dopo `qorechaind tx pqc gen-key` e la registrazione della chiave). Fa parte solo del binario di release. Consulta [Comandi di Transazione](/cli-reference/transaction-commands).
-* **L'SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passa `rest` in modo che la forma dei sign-bytes venga risolta) fanno l'equivalente in TypeScript, Python, Go, Rust e Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 e successivi; la 0.17.0 è la release attuale) firma ogni transazione in modo ibrido. Registra prima la tua chiave (vedi sopra). Consulta [Account SDK e firma PQC](/sdk/concepts/accounts-pqc).
+* **L'SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passa `rest` in modo che la forma dei sign-bytes venga risolta) fanno l'equivalente in TypeScript, Python, Go, Rust e Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 e successivi; la 0.17.1 è la release attuale) firma ogni transazione in modo ibrido. Registra prima la tua chiave (vedi sopra). Consulta [Account SDK e firma PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` direttamente** — usa `hybridSignBytes` per costruire il framing dei sign bytes e `mldsa.sign` per produrre la firma Dilithium-5, quando costruisci strumenti al di fuori dell'SDK in uno dei sei linguaggi supportati.
 
 ## Ottimizzare l'ingombro on-chain

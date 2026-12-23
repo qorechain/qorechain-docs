@@ -498,7 +498,9 @@ usage avancé.
 
 Depuis le SDK **0.17.0**, deux règles officielles dérivent la clé ML-DSA-87 d'un
 compte à partir de sa phrase de récupération. Java les reçoit avec Java 0.17.0,
-après le 1er janvier 2027. Dans les deux règles, `address` est l'adresse `qor1` du
+après le 1er janvier 2027. Le SDK **0.17.1** corrige la façon dont les règles sont appliquées (voir
+[Ce que change la 0.17.1](/sdk/install#whats-new-0171)), et cette section décrit la
+0.17.1 ; Java reçoit ces correctifs avec Java 0.17.1. Dans les deux règles, `address` est l'adresse `qor1` du
 compte en minuscules (une adresse `0x` est lue sous sa forme `qor1`) et `n` est la
 génération, écrite en décimal.
 
@@ -526,6 +528,12 @@ n    = 0..32
 `||` signifie que les octets du texte sont suivis des 32 octets de la clé privée
 du nœud.
 
+La règle 2 n'est définie que pour l'adresse de la clé classique
+`m/44'/118'/0'/0/i`, sous forme Cosmos ou de style eth. Le résolveur ne
+l'essaie pour aucune autre adresse, comme l'adresse eth-native `m/44'/60'/0'/0/i`.
+`derivePqcPathRule` et ses équivalents dérivent tout de même une clé pour toute adresse que vous
+leur donnez.
+
 ### Trouver la clé qu'utilise un compte {#pqc-key-resolver}
 
 Ne supposez pas la génération 0 pour un compte existant. `resolvePqcKey` lit la
@@ -536,28 +544,49 @@ règle, la génération et la paire de clés qui y correspondent.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-Les candidats sont essayés dans cet ordre :
+Les candidats sont essayés dans cet ordre, 100 au total :
 
 1. règle 1, génération 0 ;
 2. règle 1, générations 1 à 32 ;
-3. règle 2, générations 0 à 32 ;
+3. règle 2, générations 0 à 32, uniquement lorsque l'adresse est l'adresse
+   `m/44'/118'/0'/0/i` (forme Cosmos ou de style eth) à l'`accountIndex` donné ;
 4. la clé legacy, `SHAKE-256` de la phrase telle qu'elle est stockée ;
-5. la clé d'orthographe brute, règle 1 génération 0 sur la phrase exactement telle qu'elle a été saisie.
+5. les clés d'orthographe brute, générations 0 à 32 : les formules de la règle 1 sur la
+   phrase exactement telle qu'elle a été saisie, uniquement lorsque cette orthographe n'est pas déjà canonique.
 
-Les deux dernières sont seulement reconnues, jamais créées, et exigent une phrase
+Pour une clé d'orthographe brute, `phrase` ci-dessous désigne le texte exactement tel qu'il est stocké :
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Les deux derniers types sont seulement reconnus, jamais créés, et exigent une phrase
 BIP-39 valide. Si vous avez déjà la clé publique enregistrée,
 `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` effectue la même
 recherche sans le réseau.
 
-Lorsque rien ne correspond, l'appel lève une erreur de genre `pqc_key_not_found`,
-avec la raison `no-match` (une clé est enregistrée mais aucun candidat ne lui est
-égal) ou `not-registered` (le compte n'a pas de clé). **Ne signez pas** dans le
-premier cas. Une défaillance réseau ou HTTP est signalée comme une erreur
+Le résolveur n'utilise que l'`accountIndex` que vous passez (0 par défaut). Il
+ne cherche pas dans les autres index : passez donc l'index auquel l'adresse a été dérivée. Un wallet qui
+ne le connaît pas peut essayer lui-même une plage d'index (par exemple 0 à 99).
+
+Lorsque rien ne correspond, l'appel lève une erreur de type « introuvable ». **Ne signez pas.**
+
+| Genre | Quand |
+| --- | --- |
+| `pqc_key_not_found`, raison `not-registered` | Le compte n'a pas de clé. |
+| `pqc_key_not_found`, raison `no-match` | Une clé est enregistrée mais aucun candidat ne lui est égal. |
+| `pqc_account_index_mismatch`, raison `no-match` | Aucun candidat ne correspond, et l'adresse n'est ni l'adresse `m/44'/118'/0'/0/i` (forme Cosmos ou de style eth) ni l'adresse eth-native `m/44'/60'/0'/0/i` à l'`accountIndex` donné. En général, l'index est faux, ou la phrase appartient à un autre compte. |
+
+Le troisième genre est un sous-type de l'erreur « introuvable », de sorte que le code qui intercepte ce
+type l'intercepte toujours. Le code qui compare la chaîne du genre à
+`pqc_key_not_found` doit aussi accepter `pqc_account_index_mismatch`. La vérification
+ne demande aucun appel réseau supplémentaire. Une défaillance réseau ou HTTP est signalée comme une erreur
 différente, jamais comme `not-registered`.
 
 Une option `cache` facultative mémorise la règle et la génération trouvées pour
@@ -569,8 +598,8 @@ recherche complète est relancée.
 
 `nextPqcKeyRotation` donne la règle et la génération suivantes, et
 `derivePqcNextRotation` dérive aussi la paire de clés correspondante. La rotation
-reste dans la règle de la clé actuelle. Une clé legacy ou d'orthographe brute
-passe à la règle 1, génération 0.
+reste dans la règle de la clé actuelle. Une clé d'orthographe brute à la génération `n`
+passe à la règle 1, génération `n`, et une clé legacy passe à la règle 1, génération 0.
 
 ```ts
 import {

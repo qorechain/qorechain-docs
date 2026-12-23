@@ -159,7 +159,7 @@ TypeScript, Python, Go, Rust에 대해 확인).
 ## 두 가지 ML-DSA 키 파생 규칙 {#pqc-derivation-rules}
 
 SDK **0.17.0**부터 복구 문구에서 계정의 ML-DSA-87 키를 파생하는 공식 규칙은 두
-가지입니다. Java는 2027년 1월 1일 이후 Java 0.17.0에서 제공됩니다. 두 규칙 모두
+가지입니다. Java는 2027년 1월 1일 이후 Java 0.17.0에서 제공됩니다. SDK **0.17.1**은 규칙이 적용되는 방식을 수정하며([0.17.1의 변경 사항](/sdk/install#whats-new-0171) 참조), 이 절은 0.17.1을 설명합니다. Java는 이 수정 사항을 Java 0.17.1에서 받습니다. 두 규칙 모두
 `address`는 계정의 소문자 `qor1` 주소이며(`0x` 주소는 `qor1` 형태로 읽습니다),
 `n`은 10진수로 쓴 세대입니다.
 
@@ -185,6 +185,11 @@ n    = 0..32
 
 `||`는 텍스트 바이트 뒤에 노드 개인 키의 32바이트가 이어진다는 뜻입니다.
 
+규칙 2는 고전 키 `m/44'/118'/0'/0/i`의 주소(Cosmos 형식 또는 eth 스타일 형식)에
+대해서만 정의됩니다. 리졸버는 eth 네이티브 `m/44'/60'/0'/0/i` 주소 같은 다른
+주소에는 이 규칙을 시도하지 않습니다. `derivePqcPathRule`과 이에 해당하는 함수들은
+여전히 전달한 어떤 주소에 대해서도 키를 파생합니다.
+
 ### 계정이 사용하는 키 찾기 {#pqc-key-resolver}
 
 기존 계정이 0세대라고 가정하지 마세요. `resolvePqcKey`는
@@ -195,28 +200,50 @@ n    = 0..32
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-후보는 다음 순서로 시도합니다:
+후보는 총 100개이며 다음 순서로 시도합니다:
 
 1. 규칙 1, 0세대;
 2. 규칙 1, 1~32세대;
-3. 규칙 2, 0~32세대;
+3. 규칙 2, 0~32세대. 주소가 지정한 `accountIndex`의 `m/44'/118'/0'/0/i`
+   주소(Cosmos 또는 eth 스타일 형식)인 경우에만;
 4. 레거시 키, 저장된 그대로의 문구에 대한 `SHAKE-256`;
-5. 원문 철자 키, 입력한 그대로의 문구에 대한 규칙 1의 0세대.
+5. 원문 철자 키, 0~32세대: 입력한 그대로의 문구에 대한 규칙 1의 공식이며, 그
+   철자가 이미 표준 형식이 아닌 경우에만 해당합니다.
 
-마지막 두 가지는 인식만 할 뿐 새로 생성하지 않으며, 유효한 BIP-39 문구가
-필요합니다. 등록된 공개 키를 이미 가지고 있다면 `resolvePqcKeyOffline(address,
-phrase, registeredPublicKey)`가 네트워크 없이 같은 검색을 수행합니다.
+원문 철자 키의 경우, 아래의 `phrase`는 저장된 그대로의 텍스트입니다:
 
-일치하는 것이 없으면 호출은 `pqc_key_not_found` 종류의 오류를 발생시키며, 사유는
-`no-match`(키는 등록되어 있지만 일치하는 후보가 없음) 또는
-`not-registered`(계정에 키가 없음)입니다. 첫 번째 경우에는 **서명하지 마세요**.
-네트워크 또는 HTTP 실패는 별도의 오류로 보고되며, `not-registered`로 보고되는
-일은 없습니다.
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+마지막 두 종류는 인식만 할 뿐 새로 생성하지 않으며, 유효한 BIP-39 문구가
+필요합니다. 등록된 공개 키를 이미 가지고 있다면
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)`가 네트워크 없이 같은
+검색을 수행합니다.
+
+리졸버는 전달한 `accountIndex`(기본값 0)만 사용합니다. 다른 인덱스는 검색하지
+않으므로, 주소를 파생할 때 사용한 인덱스를 전달하세요. 인덱스를 모르는 지갑은
+직접 일정 범위의 인덱스(예: 0~99)를 시도할 수 있습니다.
+
+일치하는 것이 없으면 호출은 not-found 오류를 발생시킵니다. **서명하지 마세요.**
+
+| 종류 | 발생 조건 |
+| --- | --- |
+| `pqc_key_not_found`, 사유 `not-registered` | 계정에 키가 없습니다. |
+| `pqc_key_not_found`, 사유 `no-match` | 키는 등록되어 있지만 일치하는 후보가 없습니다. |
+| `pqc_account_index_mismatch`, 사유 `no-match` | 일치하는 후보가 없고, 주소가 지정한 `accountIndex`의 `m/44'/118'/0'/0/i` 주소(Cosmos 또는 eth 스타일 형식)도 eth 네이티브 `m/44'/60'/0'/0/i` 주소도 아닙니다. 대개 인덱스가 틀렸거나 문구가 다른 계정의 것입니다. |
+
+세 번째 종류는 not-found 오류의 하위 타입이므로, 해당 타입을 잡는 코드는 이 오류도
+그대로 잡습니다. 종류 문자열을 `pqc_key_not_found`와 비교하는 코드는
+`pqc_account_index_mismatch`도 받아들여야 합니다. 이 검사에는 추가 네트워크 호출이
+필요하지 않습니다. 네트워크 또는 HTTP 실패는 별도의 오류로 보고되며,
+`not-registered`로 보고되는 일은 없습니다.
 
 선택 옵션 `cache`는 주소마다 일치한 규칙과 세대를 기억합니다. 키 자료는 절대
 보관하지 않습니다. TypeScript에서는 `Map`을 그대로 쓸 수 있습니다. 체인의 키가
@@ -225,8 +252,8 @@ phrase, registeredPublicKey)`가 네트워크 없이 같은 검색을 수행합�
 ### 다음 세대로 로테이션 {#pqc-next-rotation}
 
 `nextPqcKeyRotation`은 다음 규칙과 세대를 알려 주고, `derivePqcNextRotation`은 그
-키페어까지 파생합니다. 로테이션은 현재 키의 규칙 안에서 이루어집니다. 레거시 키나
-원문 철자 키는 규칙 1의 0세대로 이동합니다.
+키페어까지 파생합니다. 로테이션은 현재 키의 규칙 안에서 이루어집니다. 원문 철자 키가 `n`세대이면 규칙 1의
+`n`세대로 이동하고, 레거시 키는 규칙 1의 0세대로 이동합니다.
 
 ```ts
 import {

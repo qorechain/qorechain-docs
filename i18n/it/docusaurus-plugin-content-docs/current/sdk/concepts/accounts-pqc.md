@@ -489,7 +489,9 @@ avanzati.
 
 Dall'SDK **0.17.0** esistono due regole ufficiali che derivano la chiave ML-DSA-87
 di un account dalla sua frase di recupero. Java le riceve con Java 0.17.0, dopo il
-1° gennaio 2027. In entrambe le regole `address` è l'indirizzo `qor1` dell'account
+1° gennaio 2027. L'SDK **0.17.1** corregge il modo in cui le regole vengono applicate (vedi
+[Cosa cambia la 0.17.1](/sdk/install#whats-new-0171)) e questa sezione descrive la
+0.17.1; Java riceve queste correzioni con Java 0.17.1. In entrambe le regole `address` è l'indirizzo `qor1` dell'account
 in minuscolo (un indirizzo `0x` viene letto nella sua forma `qor1`) e `n` è la
 generazione, scritta in decimale.
 
@@ -516,6 +518,12 @@ n    = 0..32
 `||` significa che i byte del testo sono seguiti dai 32 byte della chiave privata
 del nodo.
 
+La regola 2 è definita solo per l'indirizzo della chiave classica
+`m/44'/118'/0'/0/i`, in forma Cosmos o in stile eth. Il resolver non la prova
+per nessun altro indirizzo, come l'indirizzo eth-native `m/44'/60'/0'/0/i`.
+`derivePqcPathRule` e i suoi equivalenti derivano comunque una chiave per qualsiasi indirizzo
+gli si passi.
+
 ### Trovare la chiave usata da un account {#pqc-key-resolver}
 
 Non presumere la generazione 0 per un account esistente. `resolvePqcKey` legge la
@@ -526,28 +534,49 @@ regola, la generazione e la coppia di chiavi corrispondenti.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-I candidati vengono provati in questo ordine:
+I candidati vengono provati in questo ordine, 100 in totale:
 
 1. regola 1, generazione 0;
 2. regola 1, generazioni da 1 a 32;
-3. regola 2, generazioni da 0 a 32;
+3. regola 2, generazioni da 0 a 32, solo quando l'indirizzo è l'indirizzo
+   `m/44'/118'/0'/0/i` (forma Cosmos o in stile eth) all'`accountIndex` dato;
 4. la chiave legacy, `SHAKE-256` della frase così come è memorizzata;
-5. la chiave a grafia grezza, regola 1 generazione 0 sulla frase esattamente come digitata.
+5. le chiavi a grafia grezza, generazioni da 0 a 32: le formule della regola 1 sulla
+   frase esattamente come digitata, solo quando quella grafia non è già canonica.
 
-Le ultime due vengono solo riconosciute, mai create, e richiedono una frase BIP-39
+Per una chiave a grafia grezza, `phrase` qui sotto è il testo esattamente come memorizzato:
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Gli ultimi due tipi vengono solo riconosciuti, mai creati, e richiedono una frase BIP-39
 valida. Se hai già la chiave pubblica registrata,
 `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` esegue la stessa
 ricerca senza la rete.
 
-Quando nulla corrisponde, la chiamata solleva un errore di tipo
-`pqc_key_not_found`, con motivo `no-match` (una chiave è registrata ma nessun
-candidato coincide) o `not-registered` (l'account non ha alcuna chiave). **Non
-firmare** nel primo caso. Un errore di rete o HTTP viene segnalato come un errore
+Il resolver usa solo l'`accountIndex` che passi (predefinito 0). Non cerca in
+altri indici, quindi passa l'indice al quale l'indirizzo è stato derivato. Un wallet che
+non lo conosce può provare da sé un intervallo di indici (per esempio da 0 a 99).
+
+Quando nulla corrisponde, la chiamata solleva un errore di tipo «non trovato». **Non firmare.**
+
+| Tipo | Quando |
+| --- | --- |
+| `pqc_key_not_found`, motivo `not-registered` | L'account non ha alcuna chiave. |
+| `pqc_key_not_found`, motivo `no-match` | Una chiave è registrata ma nessun candidato coincide. |
+| `pqc_account_index_mismatch`, motivo `no-match` | Nessun candidato corrisponde e l'indirizzo non è né l'indirizzo `m/44'/118'/0'/0/i` (forma Cosmos o in stile eth) né l'indirizzo eth-native `m/44'/60'/0'/0/i` all'`accountIndex` dato. Di solito l'indice è sbagliato, oppure la frase appartiene a un altro account. |
+
+Il terzo tipo è un sottotipo dell'errore «non trovato», quindi il codice che intercetta quel
+tipo lo intercetta ancora. Il codice che confronta la stringa del tipo con
+`pqc_key_not_found` deve accettare anche `pqc_account_index_mismatch`. Il controllo
+non richiede alcuna chiamata di rete in più. Un errore di rete o HTTP viene segnalato come un errore
 diverso, mai come `not-registered`.
 
 Un'opzione `cache` facoltativa ricorda la regola e la generazione trovate per
@@ -559,8 +588,8 @@ completa viene ripetuta.
 
 `nextPqcKeyRotation` indica la regola e la generazione successive, e
 `derivePqcNextRotation` ne deriva anche la coppia di chiavi. La rotazione resta
-all'interno della regola della chiave attuale. Una chiave legacy o a grafia grezza
-passa alla regola 1, generazione 0.
+all'interno della regola della chiave attuale. Una chiave a grafia grezza alla generazione `n`
+passa alla regola 1, generazione `n`, e una chiave legacy passa alla regola 1, generazione 0.
 
 ```ts
 import {

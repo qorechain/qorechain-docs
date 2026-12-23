@@ -285,7 +285,7 @@ Test ağında, v3.3.0'dan beri, hibrit imzalı bir işlem, gövde baytları kano
 Bu hibrit imzayı üretmenin üç yolu vardır:
 
 * **CLI** — `qorechaind tx pqc cosign`, bir işleme Dilithium-5 eş imzasını ekler ve yayınlar (`qorechaind tx pqc gen-key` sonrasında ve anahtarı kaydettikten sonra). Yalnızca sürüm ikili dosyasının parçasıdır. Bkz. [İşlem Komutları](/cli-reference/transaction-commands).
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.17.0) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.17.1) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
 * **Doğrudan `qorechain-pqc`** — desteklenen altı dilden birinde SDK dışında araç geliştiriyorsanız, imza baytlarını çerçevelemek için `hybridSignBytes` ve Dilithium-5 imzasını üretmek için `mldsa.sign` kullanın.
 
 ## Zincir üzerindeki ayak izini optimize etme

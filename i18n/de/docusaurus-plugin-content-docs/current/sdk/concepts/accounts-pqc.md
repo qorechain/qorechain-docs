@@ -487,7 +487,9 @@ fortgeschrittene Anwendungsfälle exportiert.
 
 Seit SDK **0.17.0** gibt es zwei offizielle Regeln, die den ML-DSA-87-Schlüssel
 eines Kontos aus seiner Wiederherstellungsphrase ableiten. Java erhält sie mit
-Java 0.17.0, nach dem 1. Januar 2027. In beiden Regeln ist `address` die
+Java 0.17.0, nach dem 1. Januar 2027. SDK **0.17.1** korrigiert, wie die Regeln angewendet
+werden (siehe [Was 0.17.1 ändert](/sdk/install#whats-new-0171)), und dieser
+Abschnitt beschreibt 0.17.1; Java erhält diese Korrekturen mit Java 0.17.1. In beiden Regeln ist `address` die
 `qor1`-Adresse des Kontos in Kleinbuchstaben (eine `0x`-Adresse wird als ihre
 `qor1`-Form gelesen) und `n` die Generation, dezimal geschrieben.
 
@@ -515,6 +517,12 @@ n    = 0..32
 `||` bedeutet, dass auf die Textbytes die 32 Bytes des privaten Schlüssels des
 Knotens folgen.
 
+Regel 2 ist nur für die Adresse des klassischen Schlüssels
+`m/44'/118'/0'/0/i` definiert, in Cosmos- oder eth-artiger Form. Der Resolver
+probiert sie für keine andere Adresse, etwa die eth-native Adresse
+`m/44'/60'/0'/0/i`. `derivePqcPathRule` und seine Entsprechungen leiten weiterhin
+für jede Adresse, die Sie ihnen geben, einen Schlüssel ab.
+
 ### Den Schlüssel finden, den ein Konto verwendet {#pqc-key-resolver}
 
 Nehmen Sie für ein bestehendes Konto nicht Generation 0 an. `resolvePqcKey` liest
@@ -525,30 +533,55 @@ gibt die Regel, die Generation und das dazu passende Schlüsselpaar zurück.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-Die Kandidaten werden in dieser Reihenfolge geprüft:
+Die Kandidaten werden in dieser Reihenfolge geprüft, insgesamt 100:
 
 1. Regel 1, Generation 0;
 2. Regel 1, Generationen 1 bis 32;
-3. Regel 2, Generationen 0 bis 32;
+3. Regel 2, Generationen 0 bis 32, nur wenn die Adresse beim angegebenen
+   `accountIndex` die Adresse `m/44'/118'/0'/0/i` ist (Cosmos- oder eth-artige
+   Form);
 4. der Legacy-Schlüssel, `SHAKE-256` der Phrase wie gespeichert;
-5. der Schlüssel der Roh-Schreibweise, Regel 1 Generation 0 über die Phrase genau
-   wie eingegeben.
+5. die Schlüssel der Roh-Schreibweise, Generationen 0 bis 32: die Formeln der
+   Regel 1 über die Phrase genau wie eingegeben, nur wenn diese Schreibweise nicht
+   bereits kanonisch ist.
 
-Die letzten beiden werden nur erkannt, nie erzeugt, und brauchen eine gültige
+Bei einem Schlüssel der Roh-Schreibweise ist `phrase` unten der Text genau wie
+gespeichert:
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Die letzten beiden Arten werden nur erkannt, nie erzeugt, und brauchen eine gültige
 BIP-39-Phrase. Wenn Sie den registrierten öffentlichen Schlüssel bereits haben,
 führt `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` dieselbe Suche
 ohne das Netzwerk durch.
 
-Wenn nichts passt, löst der Aufruf einen Fehler der Art `pqc_key_not_found` aus,
-mit dem Grund `no-match` (ein Schlüssel ist registriert, aber kein Kandidat
-entspricht ihm) oder `not-registered` (das Konto hat keinen Schlüssel).
-**Signieren Sie nicht** im ersten Fall. Ein Netzwerk- oder HTTP-Fehler wird als
-anderer Fehler gemeldet, nie als `not-registered`.
+Der Resolver verwendet nur den `accountIndex`, den Sie übergeben (Standard 0). Er
+durchsucht keine anderen Indizes, übergeben Sie also den Index, bei dem die Adresse
+abgeleitet wurde. Eine Wallet, die ihn nicht kennt, kann selbst einen Bereich von
+Indizes ausprobieren (zum Beispiel 0 bis 99).
+
+Wenn nichts passt, löst der Aufruf einen Nicht-gefunden-Fehler aus.
+**Signieren Sie nicht.**
+
+| Art | Wann |
+| --- | --- |
+| `pqc_key_not_found`, Grund `not-registered` | Das Konto hat keinen Schlüssel. |
+| `pqc_key_not_found`, Grund `no-match` | Ein Schlüssel ist registriert, aber kein Kandidat entspricht ihm. |
+| `pqc_account_index_mismatch`, Grund `no-match` | Kein Kandidat passt, und die Adresse ist beim angegebenen `accountIndex` weder die Adresse `m/44'/118'/0'/0/i` (Cosmos- oder eth-artige Form) noch die eth-native Adresse `m/44'/60'/0'/0/i`. Meist ist der Index falsch, oder die Phrase gehört zu einem anderen Konto. |
+
+Die dritte Art ist ein Untertyp des Nicht-gefunden-Fehlers, sodass Code, der diesen
+Typ abfängt, ihn weiterhin abfängt. Code, der die Zeichenfolge der Art mit
+`pqc_key_not_found` vergleicht, muss auch `pqc_account_index_mismatch`
+akzeptieren. Die Prüfung braucht keinen zusätzlichen Netzwerkaufruf. Ein Netzwerk-
+oder HTTP-Fehler wird als anderer Fehler gemeldet, nie als `not-registered`.
 
 Eine optionale Option `cache` merkt sich die gefundene Regel und Generation je
 Adresse. Sie speichert nie Schlüsselmaterial. In TypeScript passt eine `Map`. Wenn
@@ -559,8 +592,9 @@ vollständige Suche läuft erneut.
 
 `nextPqcKeyRotation` liefert die nächste Regel und Generation, und
 `derivePqcNextRotation` leitet auch das zugehörige Schlüsselpaar ab. Die Rotation
-bleibt innerhalb der Regel des aktuellen Schlüssels. Ein Legacy-Schlüssel oder
-ein Schlüssel der Roh-Schreibweise wechselt zu Regel 1 Generation 0.
+bleibt innerhalb der Regel des aktuellen Schlüssels. Ein Schlüssel der
+Roh-Schreibweise in Generation `n` wechselt zu Regel 1 Generation `n`, und ein
+Legacy-Schlüssel wechselt zu Regel 1 Generation 0.
 
 ```ts
 import {

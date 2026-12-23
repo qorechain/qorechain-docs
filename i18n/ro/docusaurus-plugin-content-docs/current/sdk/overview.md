@@ -49,7 +49,7 @@ deschise conturilor obișnuite (pe testnet, instanțierea este deschisă, iar î
 xQORE și abstractizarea gazului nu sunt disponibile. Fiecare ghid repetă avertismentul acolo unde
 se aplică.
 
-SDK-ul publicat (0.17.0; Java 0.16.1) semnează în forma pe care o verifică
+SDK-ul publicat (0.17.1; Java 0.16.1) semnează în forma pe care o verifică
 ambele rețele (sign-bytes hibrid v2, stabilit din starea lanțului), iar formatul
 de semnare, adresele, zecimalele, memo-urile și comisioanele nu s-au schimbat în
 v3.2.3, v3.2.4, v3.2.5 sau v3.2.6 (mainnet-ul a rulat v3.2.7 din 12 noiembrie 2026,
@@ -129,15 +129,15 @@ derivare, aritmetică a denominărilor și suprafețe de citire.
 
 | Pachet | Limbaj | Instalare | Stare |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publicat (npm, v0.17.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publicat (PyPI, v0.17.0) |
-| `qorechain-sdk` (modul Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publicat (Go proxy, tag `packages/go/v0.17.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publicat (crates.io, v0.17.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publicat (npm, v0.17.1) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publicat (PyPI, v0.17.1) |
+| `qorechain-sdk` (modul Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publicat (Go proxy, tag `packages/go/v0.17.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publicat (crates.io, v0.17.1) |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | Publicat (Maven Central, v0.16.1; JDK 17+) |
-| `@qorechain/evm` | TypeScript (adaptor EVM) | `npm i @qorechain/evm viem` | Publicat (npm, v0.17.0) |
-| `@qorechain/svm` | TypeScript (adaptor SVM) | `npm i @qorechain/svm @solana/web3.js` | Publicat (npm, v0.17.0) |
-| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publicat (npm, v0.17.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publicat (npm, v0.17.0) |
+| `@qorechain/evm` | TypeScript (adaptor EVM) | `npm i @qorechain/evm viem` | Publicat (npm, v0.17.1) |
+| `@qorechain/svm` | TypeScript (adaptor SVM) | `npm i @qorechain/svm @solana/web3.js` | Publicat (npm, v0.17.1) |
+| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publicat (npm, v0.17.1) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publicat (npm, v0.17.1) |
 
 > Distribuția Python se instalează ca `qorechain-sdk`, dar **se importă ca
 > `qorsdk`**. Toți clienții sunt publicați în registrele lor — vezi
@@ -152,13 +152,13 @@ plus modulele Cosmos standard, clienți de interogare tipizați, ciclul de viaț
 complet al tranzacției (auto-gas, decodarea erorilor, urmărirea tranzacțiilor,
 căutare de blocuri/tranzacții), tranzacții post-cuantice hibride și abonamente
 WebSocket. Toți acești clienți sunt **publicați**: TypeScript pe npm
-(`@qorechain/sdk` 0.17.0), Python pe PyPI (`qorechain-sdk` 0.17.0, import
-`qorsdk`), Go pe module proxy (tag `packages/go/v0.17.0`), Rust pe crates.io
-(`qorechain-sdk` 0.17.0) și Java pe Maven Central
-(`io.github.qorechain:qorechain-sdk` 0.16.1; 0.16.2 și apoi 0.17.0 vin după 1 ianuarie 2027). Adaptoarele de
-execuție EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, ambele 0.17.0), kitul
-`@qorechain/react` (0.17.0) și CLI-ul de schelet `create-qorechain-dapp`
-(0.17.0) sunt exclusiv TypeScript și, de asemenea, publicate pe npm. Vezi
+(`@qorechain/sdk` 0.17.1), Python pe PyPI (`qorechain-sdk` 0.17.1, import
+`qorsdk`), Go pe module proxy (tag `packages/go/v0.17.1`), Rust pe crates.io
+(`qorechain-sdk` 0.17.1) și Java pe Maven Central
+(`io.github.qorechain:qorechain-sdk` 0.16.1; 0.16.2, 0.17.0 și 0.17.1 vin după 1 ianuarie 2027). Adaptoarele de
+execuție EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, ambele 0.17.1), kitul
+`@qorechain/react` (0.17.1) și CLI-ul de schelet `create-qorechain-dapp`
+(0.17.1) sunt exclusiv TypeScript și, de asemenea, publicate pe npm. Vezi
 [Instalare](/sdk/install#related-packages) pentru pachetele însoțitoare.
 
 ## Noutăți de la 0.6 la 0.16 {#whats-new-in-06-07-08-09-and-010}
@@ -279,6 +279,10 @@ dată urmată de așteptare după hash și metoda callback cross-VM. Vezi
 **0.17.0, două reguli de derivare a cheii ML-DSA.** Un rezolvator găsește ce regulă și
 ce generație au produs cheia înregistrată pentru un cont. Vezi
 [Ce schimbă 0.17.0](/sdk/install#whats-new-0170).
+
+**0.17.1, corecturi la regulile de cheie și la rezolvator.** Schimbă
+comportamentul, deci citiți [Ce schimbă 0.17.1](/sdk/install#whats-new-0171)
+înainte de upgrade.
 
 ## Unde să mergi mai departe
 

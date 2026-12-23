@@ -49,7 +49,7 @@ hesaplara açık değildir (testnet'te instantiate açıktır, yükleme değildi
 gaz soyutlaması kullanılamaz. Her kılavuz, geçerli olduğu yerde bu uyarıyı
 yineler.
 
-Yayımlanan SDK (0.17.0; Java 0.16.1), her iki ağın doğruladığı biçimde imzalar
+Yayımlanan SDK (0.17.1; Java 0.16.1), her iki ağın doğruladığı biçimde imzalar
 (v2 hibrit sign-bytes, zincir durumundan çözümlenir); imzalama biçimi, adresler,
 ondalık basamaklar, memo'lar ve ücretler v3.2.3, v3.2.4, v3.2.5 veya v3.2.6'da değişmedi (mainnet 12 Kasım 2026'dan itibaren v3.2.7 çalıştırdı,
 yükseklik 4.164.600, yönetişim önerisi 16, 4 Kasım'daki v3.2.6'dan sonra, 18 Kasım 2026'dan itibaren v3.2.8 çalıştırdı, yükseklik 4.273.000, yönetişim önerisi 17, 26 Kasım 2026'dan itibaren v3.2.9 çalıştırdı, yükseklik 4.420.000, yönetişim önerisi 18, 9 Aralık 2026'dan itibaren v3.2.10 çalıştırdı, yükseklik 4.653.500, yönetişim önerisi 21, ve 22 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 4.881.500, yönetişim önerisi 22; testnet v3.2.6'yı 27 Ekim'de, v3.2.7'yi 6 Kasım'da, v3.2.8'i 12 Kasım'da ve v3.2.9'u 20 Kasım'da, v3.2.10'u 24 Kasım'da uyguladı ve 8 Aralık 2026'dan beri v3.3.0 çalıştırır, yükseklik 11.529.500, hızlandırılmış testnet önerisi 73; SDK 0.14.0'ın v3.2.8 eklemeleri için oluşturucuları vardır ve yeni v3.2.8 kuralları her iki ağda da geçerlidir; v3.2.7 mesajları mainnet'te 12 Kasım 2026'dan beri vardır). Sonraki
@@ -129,15 +129,15 @@ birim (denominasyon) matematiğini ve okuma yüzeylerini paylaşır.
 
 | Paket | Dil | Kurulum | Durum |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Yayında (npm, v0.17.0) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Yayında (PyPI, v0.17.0) |
-| `qorechain-sdk` (Go modülü) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Yayında (Go proxy, etiket `packages/go/v0.17.0`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Yayında (crates.io, v0.17.0) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Yayında (npm, v0.17.1) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Yayında (PyPI, v0.17.1) |
+| `qorechain-sdk` (Go modülü) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Yayında (Go proxy, etiket `packages/go/v0.17.1`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Yayında (crates.io, v0.17.1) |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | Yayımlandı (Maven Central, v0.16.1; JDK 17+) |
-| `@qorechain/evm` | TypeScript (EVM adaptörü) | `npm i @qorechain/evm viem` | Yayında (npm, v0.17.0) |
-| `@qorechain/svm` | TypeScript (SVM adaptörü) | `npm i @qorechain/svm @solana/web3.js` | Yayında (npm, v0.17.0) |
-| `@qorechain/react` | TypeScript (React kiti) | `npm i @qorechain/react` | Yayında (npm, v0.17.0) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Yayında (npm, v0.17.0) |
+| `@qorechain/evm` | TypeScript (EVM adaptörü) | `npm i @qorechain/evm viem` | Yayında (npm, v0.17.1) |
+| `@qorechain/svm` | TypeScript (SVM adaptörü) | `npm i @qorechain/svm @solana/web3.js` | Yayında (npm, v0.17.1) |
+| `@qorechain/react` | TypeScript (React kiti) | `npm i @qorechain/react` | Yayında (npm, v0.17.1) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Yayında (npm, v0.17.1) |
 
 > Python dağıtımı `qorechain-sdk` olarak kurulur ancak **`qorsdk` olarak
 > import edilir**. Tüm istemciler kendi kayıt defterlerinde yayınlanmıştır —
@@ -151,13 +151,13 @@ ve standart Cosmos modülleri için tipli mesaj oluşturucular, tipli sorgu
 istemcileri, eksiksiz işlem yaşam döngüsü (otomatik gaz, hata çözümleme,
 işlem takibi, blok/işlem arama), hibrit post-kuantum işlemler ve WebSocket
 abonelikleri. Bu istemcilerin tümü **yayınlanmıştır**: TypeScript npm'de
-(`@qorechain/sdk` 0.17.0), Python PyPI'da (`qorechain-sdk` 0.17.0, import
-`qorsdk`), Go modül proxy'sinde (etiket `packages/go/v0.17.0`), Rust
-crates.io'da (`qorechain-sdk` 0.17.0) ve Java Maven
-Central'da (`io.github.qorechain:qorechain-sdk` 0.16.1; 0.16.2 ve ardından 0.17.0, 1 Ocak 2027'den sonra gelecek). EVM/SVM yürütme
-adaptörleri (`@qorechain/evm`, `@qorechain/svm`, ikisi de 0.17.0),
-`@qorechain/react` kiti (0.17.0) ve `create-qorechain-dapp` iskele oluşturma
-CLI'si (0.17.0) yalnızca TypeScript içindir ve aynı şekilde npm'de
+(`@qorechain/sdk` 0.17.1), Python PyPI'da (`qorechain-sdk` 0.17.1, import
+`qorsdk`), Go modül proxy'sinde (etiket `packages/go/v0.17.1`), Rust
+crates.io'da (`qorechain-sdk` 0.17.1) ve Java Maven
+Central'da (`io.github.qorechain:qorechain-sdk` 0.16.1; 0.16.2, 0.17.0 ve 0.17.1, 1 Ocak 2027'den sonra gelecek). EVM/SVM yürütme
+adaptörleri (`@qorechain/evm`, `@qorechain/svm`, ikisi de 0.17.1),
+`@qorechain/react` kiti (0.17.1) ve `create-qorechain-dapp` iskele oluşturma
+CLI'si (0.17.1) yalnızca TypeScript içindir ve aynı şekilde npm'de
 yayınlanmıştır. Yardımcı paketler için
 [Kurulum](/sdk/install#related-packages) sayfasına bakın.
 
@@ -276,6 +276,10 @@ geri çağırma (callback) yöntemi. Bkz.
 **0.17.0, iki ML-DSA anahtar türetme kuralı.** Bir çözümleyici, bir hesap için kayıtlı
 anahtarı hangi kuralın ve neslin ürettiğini bulur. Bkz.
 [0.17.0 neyi değiştiriyor](/sdk/install#whats-new-0170).
+
+**0.17.1, anahtar kuralları ve çözümleyici düzeltmeleri.** Davranışı
+değiştirir, bu yüzden yükseltmeden önce
+[0.17.1 neyi değiştiriyor](/sdk/install#whats-new-0171) bölümünü okuyun.
 
 ## Sonraki adımlar
 

@@ -153,9 +153,9 @@ constantes d'identifiants de programmes.
 
 | Langage | Documentation générée | Installation |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), docstrings sur l'API publique | `pip install qorechain-sdk` en `0.17.0` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.17.0` (tag `packages/go/v0.17.0`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.17.0 ; import `qorechain`) |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), docstrings sur l'API publique | `pip install qorechain-sdk` en `0.17.1` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.17.1` (tag `packages/go/v0.17.1`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.17.1 ; import `qorechain`) |
 | Java | Javadoc sur Maven Central | `io.github.qorechain:qorechain-sdk:0.16.1` |
 
 Chaque package reflète la même surface (préréglages réseau, utilitaires

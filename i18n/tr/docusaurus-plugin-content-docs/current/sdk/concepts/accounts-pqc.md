@@ -166,7 +166,9 @@ kayıtlı anahtarı farklıdır: bkz.
 
 SDK **0.17.0** sürümünden itibaren bir hesabın ML-DSA-87 anahtarını kurtarma
 ifadesinden türeten iki resmi kural vardır. Java bunları 1 Ocak 2027'den sonra
-Java 0.17.0 ile alır. Her iki kuralda da `address`, hesabın küçük harfli `qor1`
+Java 0.17.0 ile alır. SDK **0.17.1**, kuralların uygulanma biçimini düzeltir (bkz.
+[0.17.1 neyi değiştiriyor](/sdk/install#whats-new-0171)) ve bu bölüm 0.17.1'i
+anlatır; Java bu düzeltmeleri Java 0.17.1 ile alır. Her iki kuralda da `address`, hesabın küçük harfli `qor1`
 adresidir (bir `0x` adresi `qor1` biçimi olarak okunur), `n` ise ondalık olarak
 yazılan nesildir.
 
@@ -193,6 +195,11 @@ n    = 0..32
 `||`, metin baytlarının ardından düğümün özel anahtarının 32 baytının geldiği
 anlamına gelir.
 
+Kural 2 yalnızca klasik anahtar `m/44'/118'/0'/0/i` adresi için, Cosmos biçiminde
+veya eth tarzı biçimde tanımlıdır. Çözümleyici onu, eth-native
+`m/44'/60'/0'/0/i` adresi gibi başka hiçbir adres için denemez. `derivePqcPathRule`
+ve eşdeğerleri ise verdiğiniz her adres için yine bir anahtar türetir.
+
 ### Bir hesabın kullandığı anahtarı bulma {#pqc-key-resolver}
 
 Mevcut bir hesap için 0. nesli varsaymayın. `resolvePqcKey`, kayıtlı anahtarı
@@ -203,29 +210,51 @@ kuralı, nesli ve anahtar çiftini döndürür.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-Adaylar şu sırayla denenir:
+Adaylar, toplamda 100 tane olmak üzere şu sırayla denenir:
 
 1. kural 1, 0. nesil;
 2. kural 1, 1'den 32'ye kadar nesiller;
-3. kural 2, 0'dan 32'ye kadar nesiller;
+3. kural 2, 0'dan 32'ye kadar nesiller, yalnızca adres verilen `accountIndex`
+   değerindeki `m/44'/118'/0'/0/i` adresi (Cosmos veya eth tarzı biçim) ise;
 4. eski (legacy) anahtar, ifadenin saklandığı hâlinin `SHAKE-256` değeri;
-5. ham yazım anahtarı, ifade tam olarak yazıldığı gibi kullanılarak kural 1'in 0. nesli.
+5. ham yazım anahtarları, 0'dan 32'ye kadar nesiller: ifade tam olarak yazıldığı
+   gibi kullanılarak kural 1 formülleri, yalnızca bu yazım zaten kanonik değilse.
 
-Son ikisi yalnızca tanınır, hiçbir zaman oluşturulmaz ve geçerli bir BIP-39
+Ham yazım anahtarı için aşağıdaki `phrase`, metnin saklandığı hâlinin aynısıdır:
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Son iki tür yalnızca tanınır, hiçbir zaman oluşturulmaz ve geçerli bir BIP-39
 ifadesi gerektirir. Kayıtlı açık anahtar zaten elinizdeyse
 `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` aynı aramayı ağ
 olmadan yapar.
 
-Hiçbir şey eşleşmediğinde çağrı `pqc_key_not_found` türünde bir hata fırlatır;
-nedeni `no-match` (bir anahtar kayıtlı ama hiçbir aday ona eşit değil) veya
-`not-registered` (hesabın anahtarı yok) olur. İlk durumda **imzalamayın**. Ağ veya
-HTTP hatası farklı bir hata olarak bildirilir, asla `not-registered` olarak
-bildirilmez.
+Çözümleyici yalnızca verdiğiniz `accountIndex` değerini kullanır (varsayılan 0).
+Başka indeksleri aramaz, bu yüzden adresin türetildiği indeksi verin. Bunu
+bilmeyen bir cüzdan, bir indeks aralığını kendisi deneyebilir (örneğin 0'dan
+99'a).
+
+Hiçbir şey eşleşmediğinde çağrı bir not-found hatası fırlatır. **İmzalamayın.**
+
+| Tür | Ne zaman |
+| --- | --- |
+| `pqc_key_not_found`, neden `not-registered` | Hesabın anahtarı yok. |
+| `pqc_key_not_found`, neden `no-match` | Bir anahtar kayıtlı ama hiçbir aday ona eşit değil. |
+| `pqc_account_index_mismatch`, neden `no-match` | Hiçbir aday eşleşmiyor ve adres, verilen `accountIndex` değerindeki ne `m/44'/118'/0'/0/i` adresi (Cosmos veya eth tarzı biçim) ne de eth-native `m/44'/60'/0'/0/i` adresi. Genellikle indeks yanlıştır veya ifade başka bir hesaba aittir. |
+
+Üçüncü tür, not-found hatasının bir alt türüdür; bu yüzden o türü yakalayan kod
+onu da yakalamaya devam eder. Tür dizesini `pqc_key_not_found` ile karşılaştıran
+kod `pqc_account_index_mismatch` değerini de kabul etmelidir. Bu denetim ek bir ağ
+çağrısı gerektirmez. Ağ veya HTTP hatası farklı bir hata olarak bildirilir, asla
+`not-registered` olarak bildirilmez.
 
 İsteğe bağlı bir `cache` seçeneği, her adres için eşleşen kuralı ve nesli
 hatırlar. Hiçbir zaman anahtar materyali tutmaz. TypeScript'te bir `Map` uygundur.
@@ -234,8 +263,9 @@ Zincirdeki anahtar değiştiyse girdi silinir ve tam arama yeniden çalıştır�
 ### Sonraki nesle rotasyon {#pqc-next-rotation}
 
 `nextPqcKeyRotation` sonraki kuralı ve nesli verir, `derivePqcNextRotation` ise
-anahtar çiftini de türetir. Rotasyon, mevcut anahtarın kuralı içinde kalır. Eski
-veya ham yazım anahtarı kural 1'in 0. nesline geçer.
+anahtar çiftini de türetir. Rotasyon, mevcut anahtarın kuralı içinde kalır. `n`. nesildeki
+ham yazım anahtarı kural 1'in `n`. nesline, eski (legacy) anahtar ise kural 1'in
+0. nesline geçer.
 
 ```ts
 import {

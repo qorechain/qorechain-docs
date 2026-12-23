@@ -471,7 +471,9 @@ use.
 
 Since SDK **0.17.0** there are two official rules that derive an account's
 ML-DSA-87 key from its recovery phrase. Java gets them with Java 0.17.0, after
-1 January 2027. In both rules `address` is the account's `qor1` address in lower
+1 January 2027. SDK **0.17.1** corrects how the rules are applied (see
+[What 0.17.1 changes](/sdk/install#whats-new-0171)), and this section describes
+0.17.1; Java gets these fixes with Java 0.17.1. In both rules `address` is the account's `qor1` address in lower
 case (a `0x` address is read as its `qor1` form) and `n` is the generation,
 written in decimal.
 
@@ -497,6 +499,12 @@ n    = 0..32
 
 `||` means the text bytes are followed by the 32 bytes of the node's private key.
 
+Rule 2 is defined only for the address of the classical key
+`m/44'/118'/0'/0/i`, in Cosmos form or eth-style form. The resolver does not try
+it for any other address, such as the eth-native `m/44'/60'/0'/0/i` address.
+`derivePqcPathRule` and its equivalents still derive a key for any address you
+give them.
+
 ### Find the key an account uses {#pqc-key-resolver}
 
 Do not assume generation 0 for an existing account. `resolvePqcKey` reads the
@@ -507,28 +515,51 @@ rule, the generation and the keypair that match it.
 import { resolvePqcKey } from "@qorechain/sdk";
 
 const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
-  accountIndex: 0, // used by the path rule
+  accountIndex: 0, // the index the address was derived at (default 0)
   rest: "https://api.qore.host",
 });
 ```
 
-The candidates are tried in this order:
+The candidates are tried in this order, 100 in total:
 
 1. rule 1, generation 0;
 2. rule 1, generations 1 to 32;
-3. rule 2, generations 0 to 32;
+3. rule 2, generations 0 to 32, only when the address is the
+   `m/44'/118'/0'/0/i` address (Cosmos or eth-style form) at the given
+   `accountIndex`;
 4. the legacy key, `SHAKE-256` of the phrase as stored;
-5. the raw-spelling key, rule 1 generation 0 over the phrase exactly as typed.
+5. the raw-spelling keys, generations 0 to 32: the rule 1 formulas over the
+   phrase exactly as typed, only when that spelling is not already canonical.
 
-The last two are only recognised, never created, and need a valid BIP-39 phrase.
-If you have the registered public key already, `resolvePqcKeyOffline(address,
-phrase, registeredPublicKey)` does the same search without the network.
+For a raw-spelling key, `phrase` below is the text exactly as stored:
 
-When nothing matches, the call raises an error of kind `pqc_key_not_found`, with
-reason `no-match` (a key is registered but no candidate equals it) or
-`not-registered` (the account has no key). **Do not sign** in the first case. A
-network or HTTP failure is reported as a different error, never as
-`not-registered`.
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+The last two kinds are only recognised, never created, and need a valid BIP-39
+phrase. If you have the registered public key already,
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)` does the same search
+without the network.
+
+The resolver uses only the `accountIndex` you pass (default 0). It does not
+search other indexes, so pass the index the address was derived at. A wallet that
+does not know it may try a range of indexes itself (for example 0 to 99).
+
+When nothing matches, the call raises a not-found error. **Do not sign.**
+
+| Kind | When |
+| --- | --- |
+| `pqc_key_not_found`, reason `not-registered` | The account has no key. |
+| `pqc_key_not_found`, reason `no-match` | A key is registered but no candidate equals it. |
+| `pqc_account_index_mismatch`, reason `no-match` | No candidate matches, and the address is neither the `m/44'/118'/0'/0/i` address (Cosmos or eth-style form) nor the eth-native `m/44'/60'/0'/0/i` address at the given `accountIndex`. Usually the index is wrong, or the phrase belongs to another account. |
+
+The third kind is a subtype of the not-found error, so code that catches that
+type still catches it. Code that compares the kind string with
+`pqc_key_not_found` must also accept `pqc_account_index_mismatch`. The check
+needs no extra network call. A network or HTTP failure is reported as a different
+error, never as `not-registered`.
 
 An optional `cache` option remembers the matched rule and generation for each
 address. It never holds key material. A `Map` fits in TypeScript. If the key on
@@ -538,7 +569,8 @@ chain has changed, the entry is removed and the full search runs again.
 
 `nextPqcKeyRotation` gives the next rule and generation, and
 `derivePqcNextRotation` also derives its keypair. Rotation stays within the rule
-of the current key. A legacy or raw-spelling key moves to rule 1 generation 0.
+of the current key. A raw-spelling key at generation `n` moves to rule 1
+generation `n`, and a legacy key moves to rule 1 generation 0.
 
 ```ts
 import {

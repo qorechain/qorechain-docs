@@ -38,7 +38,7 @@ SVM の読み取り。
 **メインネットでは利用できないもの:** EVM プリコンパイル（そこではどれも有効ではありません）、SVM トランザクション、クロス VM 呼び出し、公開 EVM エンドポイントでの `qor_` JSON-RPC 名前空間、オーセンティケーター／抽象アカウントのフロー（そこではモジュールは停止中で、テストネットでは有効です）。
 **このほかの制限:** AI プリコンパイルの 2 つは両方のネットワークで無効です（テストネットでは PQC 検証、PQC 鍵ステータス、コンセンサスパラメータ、クロス VM ブリッジ `0x…0901` が有効で、ブリッジは許可リスト付きです）。QoreChain Native のアップロードとインスタンス化は通常のアカウントには開放されておらず（テストネットではインスタンス化は開放されていますが、アップロードは開放されていません）、xQORE とガスアブストラクションは利用できません。各ガイドでは、該当する箇所で改めて注意点を示しています。
 
-公開されている SDK（0.17.0。Java は 0.16.1）は、両ネットワークが検証する形式
+公開されている SDK（0.17.1。Java は 0.16.1）は、両ネットワークが検証する形式
 （チェーンの状態から解決される v2 ハイブリッド sign-bytes）で署名します。署名形式、
 アドレス、小数桁数、メモ、手数料は v3.2.3、v3.2.4、v3.2.5、v3.2.6 のいずれでも変わっていません（メインネットは 2026年11月12日から v3.2.7 を実行し（高さ 4,164,600、ガバナンス提案 16。その前は 11月4日の v3.2.6）、2026年11月18日から v3.2.8 を実行し（高さ 4,273,000、ガバナンス提案 17）、2026年11月26日からは v3.2.9 を実行し（高さ 4,420,000、ガバナンス提案 18）、2026年12月9日からは v3.2.10 を実行し（高さ 4,653,500、ガバナンス提案 21）、2026年12月22日からは v3.3.0 を実行しており（高さ 4,881,500、ガバナンス提案 22）、
 テストネットは v3.2.6 を 10月27日に、v3.2.7 を 11月6日に、v3.2.8 を 11月12日に、v3.2.9 を 11月20日に、v3.2.10 を 11月24日に適用し、2026年12月8日からは v3.3.0 を実行しています（高さ 11,529,500、緊急（expedited）テストネット提案 73）。SDK 0.14.0 には v3.2.8 の追加分のビルダーがあり、v3.2.8 の新しいルールは両方のネットワークに適用されます。v3.2.7 のメッセージは 2026年11月12日からメインネットにあります）。
@@ -117,15 +117,15 @@ SDK は、好みの言語で開発できるようにパッケージファミリ�
 
 | パッケージ | 言語 | インストール | ステータス |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 公開済み（npm、v0.17.0） |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk`（インポートは `qorsdk`） | 公開済み（PyPI、v0.17.0） |
-| `qorechain-sdk`（Go モジュール） | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 公開済み（Go proxy、タグ `packages/go/v0.17.0`） |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk`（インポートは `qorechain`） | 公開済み（crates.io、v0.17.0） |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | 公開済み（npm、v0.17.1） |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk`（インポートは `qorsdk`） | 公開済み（PyPI、v0.17.1） |
+| `qorechain-sdk`（Go モジュール） | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | 公開済み（Go proxy、タグ `packages/go/v0.17.1`） |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk`（インポートは `qorechain`） | 公開済み（crates.io、v0.17.1） |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | 公開済み（Maven Central、v0.16.1。JDK 17 以降） |
-| `@qorechain/evm` | TypeScript（EVM アダプター） | `npm i @qorechain/evm viem` | 公開済み（npm、v0.17.0） |
-| `@qorechain/svm` | TypeScript（SVM アダプター） | `npm i @qorechain/svm @solana/web3.js` | 公開済み（npm、v0.17.0） |
-| `@qorechain/react` | TypeScript（React キット） | `npm i @qorechain/react` | 公開済み（npm、v0.17.0） |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 公開済み（npm、v0.17.0） |
+| `@qorechain/evm` | TypeScript（EVM アダプター） | `npm i @qorechain/evm viem` | 公開済み（npm、v0.17.1） |
+| `@qorechain/svm` | TypeScript（SVM アダプター） | `npm i @qorechain/svm @solana/web3.js` | 公開済み（npm、v0.17.1） |
+| `@qorechain/react` | TypeScript（React キット） | `npm i @qorechain/react` | 公開済み（npm、v0.17.1） |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | 公開済み（npm、v0.17.1） |
 
 > Python ディストリビューションは `qorechain-sdk` としてインストールされますが、
 > **インポート名は `qorsdk`** です。すべてのクライアントは各レジストリに公開
@@ -141,13 +141,13 @@ Python、Go、Rust、Java の各クライアントは、TypeScript との**完�
 ライフサイクル（自動ガス、エラーデコード、tx 追跡、ブロック／tx 検索）、
 ハイブリッドポスト量子トランザクション、そして WebSocket サブスクリプション
 です。これらのクライアントはすべて**公開済み**です。TypeScript は npm
-（`@qorechain/sdk` 0.17.0）、Python は PyPI（`qorechain-sdk` 0.17.0、インポート
-は `qorsdk`）、Go はモジュールプロキシ（タグ `packages/go/v0.17.0`）、Rust は
-crates.io（`qorechain-sdk` 0.17.0）、Java は Maven
-Central（`io.github.qorechain:qorechain-sdk` 0.16.1。0.16.2、続いて 0.17.0 は2027年1月1日より後に公開）に公開されています。
-EVM/SVM 実行アダプター（`@qorechain/evm`、`@qorechain/svm`、いずれも 0.17.0）、
-`@qorechain/react` キット（0.17.0）、および `create-qorechain-dapp`
-スキャフォールディング CLI（0.17.0）は TypeScript 専用で、同様に npm に公開
+（`@qorechain/sdk` 0.17.1）、Python は PyPI（`qorechain-sdk` 0.17.1、インポート
+は `qorsdk`）、Go はモジュールプロキシ（タグ `packages/go/v0.17.1`）、Rust は
+crates.io（`qorechain-sdk` 0.17.1）、Java は Maven
+Central（`io.github.qorechain:qorechain-sdk` 0.16.1。0.16.2、0.17.0、0.17.1 は2027年1月1日より後に公開）に公開されています。
+EVM/SVM 実行アダプター（`@qorechain/evm`、`@qorechain/svm`、いずれも 0.17.1）、
+`@qorechain/react` キット（0.17.1）、および `create-qorechain-dapp`
+スキャフォールディング CLI（0.17.1）は TypeScript 専用で、同様に npm に公開
 されています。関連パッケージについては
 [インストール](/sdk/install#related-packages) を参照してください。
 
@@ -264,6 +264,9 @@ npm 以外には 0.11.0 はなく、他の言語は 0.10.0 から 0.12.0 に移�
 <strong>0.17.0: 2 つの ML-DSA 鍵導出ルール。</strong>リゾルバーが、アカウントに登録されている鍵が
 どのルールと世代で生成されたかを特定します。
 [0.17.0 の変更点](/sdk/install#whats-new-0170)を参照してください。
+
+<strong>0.17.1: 鍵のルールとリゾルバーの修正。</strong>動作が変わるため、アップグレードする前に
+[0.17.1 の変更点](/sdk/install#whats-new-0171)をお読みください。
 
 ## 次に読むもの
 
