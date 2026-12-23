@@ -91,14 +91,14 @@ is distinct from the Native `uqor` base of 10^6.
 
 ## Which packages are published, and where?
 
-All of them (checked 23 December 2026). The TypeScript core (`@qorechain/sdk`, 0.16.2),
-the React kit (`@qorechain/react`, 0.16.2), the `create-qorechain-dapp` scaffolder
-(0.16.2) and the EVM/SVM adapters (`@qorechain/evm`, `@qorechain/svm`, 0.16.2) are on
-npm; the Python client is on PyPI (`pip install qorechain-sdk` at 0.16.2, import
+All of them (checked 23 December 2026). The TypeScript core (`@qorechain/sdk`, 0.17.0),
+the React kit (`@qorechain/react`, 0.17.0), the `create-qorechain-dapp` scaffolder
+(0.17.0) and the EVM/SVM adapters (`@qorechain/evm`, `@qorechain/svm`, 0.17.0) are on
+npm; the Python client is on PyPI (`pip install qorechain-sdk` at 0.17.0, import
 `qorsdk`); the Go client is on the module proxy
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`); the Rust client is
-on crates.io (`cargo add qorechain-sdk`, 0.16.2); and the Java client is on Maven
-Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 or later; 0.16.2 comes
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0`); the Rust client is
+on crates.io (`cargo add qorechain-sdk`, 0.17.0); and the Java client is on Maven
+Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 or later; 0.16.2 and then 0.17.0 come
 after 1 January 2027). See [Install](/sdk/install) for the full
 per-language commands.
 
@@ -125,7 +125,7 @@ transaction always has the same signature and tx hash. If a hybrid tx fails with
 `pqc` code 21 (`hybrid_verify_failed`), the cause is the sign-bytes version,
 the chain-id, a stale PQC library or an unregistered or different key, never hedged
 signing.
-Both networks verify the v2 sign-bytes form, so use SDK **0.8.1 or later** (0.16.2
+Both networks verify the v2 sign-bytes form, so use SDK **0.8.1 or later** (0.17.0
 is current, Java 0.16.1) and pass `rest` (or `signBytesVersion`): the builders throw on
 `qorechain-vladi` / `qorechain-diana` without one of them. See
 [Troubleshooting code 21](/developer-guide/post-quantum-signing#code-21) and
@@ -150,9 +150,12 @@ eth-native).
 
 ## Which chain versions does the SDK work with?
 
-SDK **0.16.2** is the client release for chain **v3.3.0**, which both public networks
-run (the Java SDK is at 0.16.1 until after 1 January 2027); see
-[What 0.16.0 to 0.16.2 change](/sdk/install#whats-new-0160). Earlier releases:
+SDK **0.17.0** is the current release. Client support for chain **v3.3.0**, which both
+public networks run, came in 0.16.2 (see
+[What 0.16.0 to 0.16.2 change](/sdk/install#whats-new-0160)); 0.17.0 adds the
+[two ML-DSA key derivation rules](/sdk/concepts/accounts-pqc#pqc-derivation-rules)
+(see [What 0.17.0 changes](/sdk/install#whats-new-0170)). The Java SDK is at 0.16.1;
+0.16.2 and then 0.17.0 come after 1 January 2027. Earlier releases:
 
 SDK **0.12.0** is the client release for chain **v3.2.5** (mainnet since 29 October
 2026 at height 3,906,833; the testnet since 26 October). Mainnet runs v3.3.0

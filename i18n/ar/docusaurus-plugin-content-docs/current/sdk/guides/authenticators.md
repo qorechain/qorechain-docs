@@ -468,6 +468,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 تُعيد `derivePqcLegacy(mnemonic)` إنتاج زوج المفاتيح القديم بمفردها عند
 الحاجة (مثلاً لمواصلة التوقيع إلى أن يكتمل التدوير على السلسلة).
 
+تشمل هذه الدالة المساعدة المفتاح القانوني والمفتاح القديم ومفتاح الكتابة الخام. ولتدوير مفتاح إلى
+جيله التالي (SDK 0.17.0)، راجع
+[التدوير إلى الجيل التالي](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## الخطوات التالية
 
 - [الحسابات وتوقيع PQC](/sdk/concepts/accounts-pqc) — الحسابات الموحَّدة

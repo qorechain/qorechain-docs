@@ -122,8 +122,10 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### Una chiave che puoi recuperare {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)` deriva la chiave ML-DSA-87 dell'account dal suo
-indirizzo e dal suo mnemonic, così un dispositivo perso è recuperabile e ogni linguaggio e wallet
-deriva la stessa chiave (un mnemonic, una chiave per account). Riconduce prima l'indirizzo alla sua
+indirizzo e dal suo mnemonic, così un dispositivo perso è recuperabile e ogni linguaggio
+deriva la stessa chiave. Questa è la generazione 0 della regola della frase; un account ruotato, o configurato
+da un wallet che usa la regola del percorso, ha un'altra chiave (vedi
+[le due regole di derivazione](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Riconduce prima l'indirizzo alla sua
 forma `qor1…` in minuscolo, quindi la forma `0x` di un account unificato produce la
 stessa chiave. Gli equivalenti:
 

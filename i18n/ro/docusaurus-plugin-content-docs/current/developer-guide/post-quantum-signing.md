@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-Fiecare instrument publicat (`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge` ≥0.1.1) derivă aceeași cheie, astfel încât un mnemonic produce o singură cheie indiferent de instrumentele folosite. Recuperează o cheie din CLI (mnemonicul pe stdin):
+`@qorechain/wallet-adapter`, `@qorechain/sdk` și `@qorechain/chain-bridge` (0.1.1 sau mai nou) derivă aceeași cheie, astfel încât un cont nou primește aceeași cheie de la oricare dintre ele. Aceasta este generația 0 a regulii frazei. SDK 0.17.0 adaugă generații de rotație și o a doua regulă pentru portofelele care nu văd niciodată fraza, deci cheia înregistrată pentru un cont existent poate fi diferită: vezi [cele două reguli de derivare a cheii ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules) și folosește `resolvePqcKey` ca să o găsești. Recuperează o cheie de generația 0 din CLI (mnemonicul pe stdin):
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ Cheia privată recuperată este scrisă ca hex necriptat (mod 0600) în `<home>/
 
 ## Rotația cheilor (același algoritm) {#key-rotation}
 
-Începând cu versiunea de lanț **v3.1.85**, **`MsgRotatePQCKey`** rotește cheia ML-DSA-87 a unui cont **în cadrul aceluiași algoritm** — anterior, înregistrarea era o operațiune unică, iar `MigratePQCKey` traversa doar între algoritmi. Folosește-l pentru a migra o cheie derivată în mod legacy către derivarea canonică legată de adresă sau pentru a retrage o cheie compromisă.
+Începând cu versiunea de lanț **v3.1.85**, **`MsgRotatePQCKey`** rotește cheia ML-DSA-87 a unui cont **în cadrul aceluiași algoritm** — anterior, înregistrarea era o operațiune unică, iar `MigratePQCKey` traversa doar între algoritmi. Folosește-l pentru a migra o cheie derivată în mod legacy către derivarea canonică legată de adresă sau pentru a retrage o cheie compromisă. Cu SDK 0.17.0 poți roti și către [generația următoare](/sdk/concepts/accounts-pqc#pqc-next-rotation) a unei chei derivate din fraza ta, astfel încât noua cheie rămâne recuperabilă.
 
 Rotația este **semnată dublu**: atât cheia veche, cât și cea nouă semnează mesajul cu separare de domeniu `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Replay-ul este structural imposibil — odată rotită, cheia veche nu mai corespunde cheii înregistrate, deci același mesaj nu se poate reaplica. Rotația este o operațiune **exclusiv pentru cheia rădăcină** (niciodată delegabilă unui [authenticator](/developer-guide/account-abstraction#authenticators)), iar tranzacția în sine este în continuare semnată hibrid cu cheia *veche*, dovedind proprietatea curentă.
 
@@ -285,7 +285,7 @@ Pe testnet, începând cu v3.3.0, o tranzacție cu semnătură hibridă este ref
 Există trei moduri de a produce această semnătură hibridă:
 
 * **CLI-ul** — `qorechaind tx pqc cosign` atașează cosemnătura Dilithium-5 unei tranzacții și o difuzează (după `qorechaind tx pqc gen-key` și înregistrarea cheii). Face parte doar din binarul de release. Vezi [Comenzi de tranzacții](/cli-reference/transaction-commands).
-* **SDK-ul QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (transmite `rest` pentru ca forma sign-bytes să fie determinată) fac echivalentul în TypeScript, Python, Go, Rust și Java; în TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 și ulterior; 0.16.2 este versiunea curentă) semnează hibrid fiecare tranzacție. Înregistrează mai întâi cheia (vezi mai sus). Vezi [Conturi SDK și semnare PQC](/sdk/concepts/accounts-pqc).
+* **SDK-ul QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (transmite `rest` pentru ca forma sign-bytes să fie determinată) fac echivalentul în TypeScript, Python, Go, Rust și Java; în TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 și ulterior; 0.17.0 este versiunea curentă) semnează hibrid fiecare tranzacție. Înregistrează mai întâi cheia (vezi mai sus). Vezi [Conturi SDK și semnare PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` direct** — folosește `hybridSignBytes` pentru a încadra sign bytes și `mldsa.sign` pentru a produce semnătura Dilithium-5, atunci când construiești instrumente în afara SDK-ului într-unul dintre cele șase limbaje suportate.
 
 ## Optimizarea amprentei on-chain

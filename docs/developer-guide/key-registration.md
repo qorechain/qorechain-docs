@@ -609,7 +609,7 @@ qorechaind tx pqc rotate-key --old-derivation bridge --new-derivation adapter \
 
 Always name `--old-derivation` yourself (`bridge` or `adapter`).
 
-**Mnemonic spelling.** The canonical form of a mnemonic is its words in lower case, separated by single spaces. The v3.3.0 `qorechaind` converts what you give it to that form, so it cannot rebuild a key that was derived from another spelling. The SDKs can, from 0.16.1: `detectPqcDerivation` says which derivation produced the registered key (`canonical`, `raw-spelling`, `legacy` or `unknown`), and `rotatePqcKeyMsgFromRawSpelling` builds the rotation to the canonical key.
+**Mnemonic spelling.** The canonical form of a mnemonic is its words in lower case, separated by single spaces. The v3.3.0 `qorechaind` converts what you give it to that form, so it cannot rebuild a key that was derived from another spelling. The SDKs can, from 0.16.1: `detectPqcDerivation` says which derivation produced the registered key (`canonical`, `raw-spelling`, `legacy` or `unknown`), and `rotatePqcKeyMsgFromRawSpelling` builds the rotation to the canonical key. `unknown` does not mean the key is lost: it can be a later generation or a path-rule key. From SDK 0.17.0, `resolvePqcKey` searches [both derivation rules](/sdk/concepts/accounts-pqc#pqc-derivation-rules).
 
 :::warning Rotating revokes your delegated permissions (v3.3.0)
 When an account rotates its post-quantum key, **every authz grant and fee allowance it gave, and every linked key, is revoked in the same transaction** (testnet since v3.3.0). Note them before you rotate and set them up again afterwards. Rotating is not the same as unbonding: staked coins are not touched.

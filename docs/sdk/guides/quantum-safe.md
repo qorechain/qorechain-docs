@@ -123,8 +123,10 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### A key you can recover {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)` derives the account's ML-DSA-87 key from its
-address and mnemonic, so a lost device is recoverable and every language and wallet
-derives the same key (one mnemonic, one key per account). It resolves the address to
+address and mnemonic, so a lost device is recoverable and every language derives the
+same key. This is generation 0 of the phrase rule; a rotated account, or one set up
+by a wallet that uses the path rule, has another key (see
+[the two derivation rules](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). It resolves the address to
 its lower-case `qor1…` form first, so the `0x` form of a unified account gives the
 same key. The equivalents:
 

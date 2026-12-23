@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-Chaque outil publié (`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge` ≥0.1.1) dérive cette même clé : un mnémonique produit donc une seule et même clé quel que soit l'outillage. Récupérez une clé en CLI (mnémonique sur stdin) :
+`@qorechain/wallet-adapter`, `@qorechain/sdk` et `@qorechain/chain-bridge` (0.1.1 ou ultérieur) dérivent cette même clé : un nouveau compte obtient donc la même clé avec chacun d'eux. C'est la génération 0 de la règle de la phrase. Le SDK 0.17.0 ajoute des générations de rotation et une seconde règle pour les wallets qui ne voient jamais la phrase : la clé enregistrée pour un compte existant peut donc différer. Voir [les deux règles de dérivation de clé ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules), et utilisez `resolvePqcKey` pour la retrouver. Récupérez une clé de génération 0 en CLI (mnémonique sur stdin) :
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ La clé privée récupérée est écrite en hexadécimal non chiffré (mode 0600
 
 ## Rotation de clé (même algorithme) {#key-rotation}
 
-Depuis la version **v3.1.85** de la chaîne, **`MsgRotatePQCKey`** fait tourner la clé ML-DSA-87 d'un compte **au sein du même algorithme** — auparavant, l'enregistrement était définitif et `MigratePQCKey` ne permettait que de changer d'algorithme. Utilisez-le pour migrer une clé issue de la dérivation legacy vers la dérivation canonique liée à l'adresse, ou pour retirer une clé compromise.
+Depuis la version **v3.1.85** de la chaîne, **`MsgRotatePQCKey`** fait tourner la clé ML-DSA-87 d'un compte **au sein du même algorithme** — auparavant, l'enregistrement était définitif et `MigratePQCKey` ne permettait que de changer d'algorithme. Utilisez-le pour migrer une clé issue de la dérivation legacy vers la dérivation canonique liée à l'adresse, ou pour retirer une clé compromise. Avec le SDK 0.17.0, vous pouvez aussi faire tourner vers la [génération suivante](/sdk/concepts/accounts-pqc#pqc-next-rotation) d'une clé dérivée de votre phrase : la nouvelle clé reste ainsi récupérable.
 
 La rotation est **doublement signée** : l'ancienne et la nouvelle clé signent toutes deux le message à séparation de domaine `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Le rejeu est structurellement impossible — une fois la rotation effectuée, l'ancienne clé ne correspond plus à la clé enregistrée, donc le même message ne peut pas être réappliqué. La rotation est une opération **réservée à la clé racine** (jamais délégable à un [authenticator](/developer-guide/account-abstraction#authenticators)), et la transaction elle-même reste signée en mode hybride avec l'*ancienne* clé, ce qui prouve la propriété actuelle du compte.
 
@@ -285,7 +285,7 @@ Sur le testnet, depuis la v3.3.0, une transaction avec une signature hybride est
 Il existe trois façons de produire cette signature hybride :
 
 * **La CLI** — `qorechaind tx pqc cosign` attache la cosignature Dilithium-5 à une transaction et la diffuse (après `qorechaind tx pqc gen-key` et l'enregistrement de la clé). Elle ne fait partie que du binaire de release. Voir [Commandes de transaction](/cli-reference/transaction-commands).
-* **Le SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passez `rest` pour que la forme des sign-bytes soit résolue) font l'équivalent en TypeScript, Python, Go, Rust et Java ; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 et versions ultérieures ; la 0.16.2 est la version actuelle) signe chaque transaction en mode hybride. Enregistrez d'abord votre clé (voir plus haut). Voir [Comptes SDK et signature PQC](/sdk/concepts/accounts-pqc).
+* **Le SDK QoreChain** — `buildHybridTx` / `signAndBroadcastHybrid` (passez `rest` pour que la forme des sign-bytes soit résolue) font l'équivalent en TypeScript, Python, Go, Rust et Java ; en TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 et versions ultérieures ; la 0.17.0 est la version actuelle) signe chaque transaction en mode hybride. Enregistrez d'abord votre clé (voir plus haut). Voir [Comptes SDK et signature PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` directement** — utilisez `hybridSignBytes` pour cadrer les sign bytes et `mldsa.sign` pour produire la signature Dilithium-5, lorsque vous construisez des outils en dehors du SDK dans l'un des six langages pris en charge.
 
 ## Optimiser l'empreinte on-chain

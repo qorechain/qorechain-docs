@@ -410,6 +410,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 
 `derivePqcLegacy(mnemonic)` は、必要なとき（例: ローテーションが確定するまで署名を続ける場合）に、レガシーな鍵ペアを単独で再現します。
 
+このヘルパーは、正規の鍵、レガシー鍵、生の綴りの鍵に対応しています。鍵を次の世代へ
+ローテーションするには（SDK 0.17.0）、
+[次の世代へローテーションする](/sdk/concepts/accounts-pqc#pqc-next-rotation)を参照してください。
+
 ## 次のステップ
 
 - [アカウントと PQC 署名](/sdk/concepts/accounts-pqc) — 統合アカウントとハイブリッド署名。

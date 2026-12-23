@@ -157,6 +157,132 @@ Rust `try_derive_pqc_canonical`, Java `Authenticator.derivePqcCanonical`; bkz.
 ve aynı `{ address, mnemonic }` hepsinde aynı anahtarı verir (Ekim 2026'da
 TypeScript, Python, Go ve Rust için doğrulandı).
 
+Bu, ifade kuralının 0. neslidir; yeni bir hesabın kaydettiği anahtardır. Anahtarı
+rotasyona uğramış veya yol kuralını kullanan bir cüzdanla oluşturulmuş bir hesabın
+kayıtlı anahtarı farklıdır: bkz.
+[İki türetme kuralı](#pqc-derivation-rules).
+
+## İki ML-DSA anahtar türetme kuralı {#pqc-derivation-rules}
+
+SDK **0.17.0** sürümünden itibaren bir hesabın ML-DSA-87 anahtarını kurtarma
+ifadesinden türeten iki resmi kural vardır. Java bunları 1 Ocak 2027'den sonra
+Java 0.17.0 ile alır. Her iki kuralda da `address`, hesabın küçük harfli `qor1`
+adresidir (bir `0x` adresi `qor1` biçimi olarak okunur), `n` ise ondalık olarak
+yazılan nesildir.
+
+**Kural 1, ifade kuralı**, ifadenin kelimelerini tutan cüzdanlar içindir. `phrase`
+kanonik BIP-39 yazımıdır (küçük harf, tek boşluk).
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+0. nesil, yukarıdaki kanonik anahtardır (`derivePqcCanonical`). 1'den 32'ye kadar
+olan nesiller rotasyon için kullanılır.
+
+**Kural 2, yol kuralı**, BIP-32 düğümlerini alan ama ifadeyi hiç almayan cüzdanlar
+içindir.
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+`||`, metin baytlarının ardından düğümün özel anahtarının 32 baytının geldiği
+anlamına gelir.
+
+### Bir hesabın kullandığı anahtarı bulma {#pqc-key-resolver}
+
+Mevcut bir hesap için 0. nesli varsaymayın. `resolvePqcKey`, kayıtlı anahtarı
+`GET /qorechain/pqc/v1/account/{address}` adresinden okur ve onunla eşleşen
+kuralı, nesli ve anahtar çiftini döndürür.
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+Adaylar şu sırayla denenir:
+
+1. kural 1, 0. nesil;
+2. kural 1, 1'den 32'ye kadar nesiller;
+3. kural 2, 0'dan 32'ye kadar nesiller;
+4. eski (legacy) anahtar, ifadenin saklandığı hâlinin `SHAKE-256` değeri;
+5. ham yazım anahtarı, ifade tam olarak yazıldığı gibi kullanılarak kural 1'in 0. nesli.
+
+Son ikisi yalnızca tanınır, hiçbir zaman oluşturulmaz ve geçerli bir BIP-39
+ifadesi gerektirir. Kayıtlı açık anahtar zaten elinizdeyse
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)` aynı aramayı ağ
+olmadan yapar.
+
+Hiçbir şey eşleşmediğinde çağrı `pqc_key_not_found` türünde bir hata fırlatır;
+nedeni `no-match` (bir anahtar kayıtlı ama hiçbir aday ona eşit değil) veya
+`not-registered` (hesabın anahtarı yok) olur. İlk durumda **imzalamayın**. Ağ veya
+HTTP hatası farklı bir hata olarak bildirilir, asla `not-registered` olarak
+bildirilmez.
+
+İsteğe bağlı bir `cache` seçeneği, her adres için eşleşen kuralı ve nesli
+hatırlar. Hiçbir zaman anahtar materyali tutmaz. TypeScript'te bir `Map` uygundur.
+Zincirdeki anahtar değiştiyse girdi silinir ve tam arama yeniden çalıştırılır.
+
+### Sonraki nesle rotasyon {#pqc-next-rotation}
+
+`nextPqcKeyRotation` sonraki kuralı ve nesli verir, `derivePqcNextRotation` ise
+anahtar çiftini de türetir. Rotasyon, mevcut anahtarın kuralı içinde kalır. Eski
+veya ham yazım anahtarı kural 1'in 0. nesline geçer.
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+32. nesil sonuncusudur. Onun ötesinde çağrı `pqc_generation_exhausted` fırlatır.
+Başa dönüş yoktur: fonları yeni bir hesaba taşıyın. Rotasyon, devredilen izinleri
+de iptal eder (v3.3.0): bkz.
+[Anahtar eşleşmiyor](/developer-guide/key-registration#mismatch).
+
+### Her dildeki adlar {#pqc-rule-names}
+
+| Dil | Kurallar | Çözümleyici | Sonraki rotasyon |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go (package `authenticator`) | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java (0.17.0 sürümünden itibaren, `PqcRules` sınıfı) | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### Aynı ifade, farklı cüzdanlar {#pqc-wallet-accounts}
+
+Yukarıdaki kurallar tek bir adresin kuantum sonrası anahtarını seçer. Adresin
+kendisi klasik anahtardan gelir. Cosmos türü hesaplar her cüzdanda aynıdır.
+Eth-native hesaplar farklı olabilir: SDK ve QoreX bunları `m/44'/60'/0'/0/i`
+yolunda türetirken, donanım cüzdanları gibi bazı yol tabanlı imzalayıcılar eth
+tarzı bir adresle `m/44'/118'/0'/0/i` kullanır. Bu, aynı ifade için farklı bir
+hesap verir ve bu hesap QoreX'e veya SDK'ya taşınamaz.
+
 ### Native hatta eth anahtarıyla gönderim
 
 Birleşik bir hesap, Native yolu işlemlerini `eth_secp256k1` şemasıyla imzalar:
@@ -483,7 +609,8 @@ algoritmanın** yeni bir anahtarıyla döndürebilir — eski bir
 `rotatePqcKeyMsgFromMnemonic` kullanılır (her iki anahtar da rotasyon
 baytlarını çift imzalar). Tam bir örnek için Kimlik Doğrulayıcılar
 kılavuzundaki [Anahtar rotasyonu](/sdk/guides/authenticators#key-rotation)
-bölümüne bakın.
+bölümüne bakın. Bir nesilden diğerine rotasyon için
+[Sonraki nesle rotasyon](#pqc-next-rotation) bölümüne bakın.
 
 ## Algoritma tanımlayıcıları
 

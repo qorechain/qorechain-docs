@@ -152,9 +152,9 @@ Program-ID-Konstanten.
 
 | Sprache | Generierte Dokumentation | Installation |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), Docstrings auf der öffentlichen API | `pip install qorechain-sdk` in Version `0.16.2` (Import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.16.2` (Tag `packages/go/v0.16.2`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.16.2; Import `qorechain`) |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), Docstrings auf der öffentlichen API | `pip install qorechain-sdk` in Version `0.17.0` (Import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.17.0` (Tag `packages/go/v0.17.0`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.17.0; Import `qorechain`) |
 | Java | Maven-Central-Javadoc | `io.github.qorechain:qorechain-sdk:0.16.1` |
 
 Jedes Paket spiegelt dieselbe Oberfläche wider (Netzwerk-Presets,

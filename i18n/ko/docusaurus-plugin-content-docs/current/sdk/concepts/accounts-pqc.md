@@ -152,6 +152,127 @@ pqcSeed = shake256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic, 32)
 `{ address, mnemonic }`은 모든 언어에서 같은 키를 생성합니다(2026년 10월에
 TypeScript, Python, Go, Rust에 대해 확인).
 
+이것은 문구 규칙의 0세대로, 새 계정이 등록하는 키입니다. 키를 로테이션했거나
+경로 규칙을 사용하는 지갑으로 만든 계정은 등록된 키가 다릅니다.
+[두 가지 파생 규칙](#pqc-derivation-rules)을 참조하세요.
+
+## 두 가지 ML-DSA 키 파생 규칙 {#pqc-derivation-rules}
+
+SDK **0.17.0**부터 복구 문구에서 계정의 ML-DSA-87 키를 파생하는 공식 규칙은 두
+가지입니다. Java는 2027년 1월 1일 이후 Java 0.17.0에서 제공됩니다. 두 규칙 모두
+`address`는 계정의 소문자 `qor1` 주소이며(`0x` 주소는 `qor1` 형태로 읽습니다),
+`n`은 10진수로 쓴 세대입니다.
+
+**규칙 1, 문구 규칙**은 문구 단어를 보유한 지갑을 위한 것입니다. `phrase`는
+표준 BIP-39 철자(소문자, 공백 하나)입니다.
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+0세대는 위의 표준 키(`derivePqcCanonical`)입니다. 1세대부터 32세대까지는
+로테이션에 사용됩니다.
+
+**규칙 2, 경로 규칙**은 BIP-32 노드는 받지만 문구는 전혀 받지 않는 지갑을 위한
+것입니다.
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+`||`는 텍스트 바이트 뒤에 노드 개인 키의 32바이트가 이어진다는 뜻입니다.
+
+### 계정이 사용하는 키 찾기 {#pqc-key-resolver}
+
+기존 계정이 0세대라고 가정하지 마세요. `resolvePqcKey`는
+`GET /qorechain/pqc/v1/account/{address}`에서 등록된 키를 읽고, 그 키와 일치하는
+규칙, 세대, 키페어를 반환합니다.
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+후보는 다음 순서로 시도합니다:
+
+1. 규칙 1, 0세대;
+2. 규칙 1, 1~32세대;
+3. 규칙 2, 0~32세대;
+4. 레거시 키, 저장된 그대로의 문구에 대한 `SHAKE-256`;
+5. 원문 철자 키, 입력한 그대로의 문구에 대한 규칙 1의 0세대.
+
+마지막 두 가지는 인식만 할 뿐 새로 생성하지 않으며, 유효한 BIP-39 문구가
+필요합니다. 등록된 공개 키를 이미 가지고 있다면 `resolvePqcKeyOffline(address,
+phrase, registeredPublicKey)`가 네트워크 없이 같은 검색을 수행합니다.
+
+일치하는 것이 없으면 호출은 `pqc_key_not_found` 종류의 오류를 발생시키며, 사유는
+`no-match`(키는 등록되어 있지만 일치하는 후보가 없음) 또는
+`not-registered`(계정에 키가 없음)입니다. 첫 번째 경우에는 **서명하지 마세요**.
+네트워크 또는 HTTP 실패는 별도의 오류로 보고되며, `not-registered`로 보고되는
+일은 없습니다.
+
+선택 옵션 `cache`는 주소마다 일치한 규칙과 세대를 기억합니다. 키 자료는 절대
+보관하지 않습니다. TypeScript에서는 `Map`을 그대로 쓸 수 있습니다. 체인의 키가
+바뀌었으면 해당 항목을 제거하고 전체 검색을 다시 실행합니다.
+
+### 다음 세대로 로테이션 {#pqc-next-rotation}
+
+`nextPqcKeyRotation`은 다음 규칙과 세대를 알려 주고, `derivePqcNextRotation`은 그
+키페어까지 파생합니다. 로테이션은 현재 키의 규칙 안에서 이루어집니다. 레거시 키나
+원문 철자 키는 규칙 1의 0세대로 이동합니다.
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+32세대가 마지막입니다. 그 이후의 호출은 `pqc_generation_exhausted`를
+발생시킵니다. 처음으로 되돌아가지 않으므로 자금을 새 계정으로 옮기세요. 로테이션은
+위임된 권한도 철회합니다(v3.3.0).
+[키가 일치하지 않는 경우](/developer-guide/key-registration#mismatch)를 참조하세요.
+
+### 각 언어의 이름 {#pqc-rule-names}
+
+| 언어 | 규칙 | 리졸버 | 다음 로테이션 |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go (package `authenticator`) | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java(0.17.0부터, 클래스 `PqcRules`) | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### 같은 문구, 다른 지갑 {#pqc-wallet-accounts}
+
+위의 규칙은 하나의 주소에 대한 포스트 양자 키를 정합니다. 주소 자체는 클래식 키에서
+나옵니다. Cosmos 방식 계정은 모든 지갑에서 동일합니다. eth-native 계정은 다를 수
+있습니다. SDK와 QoreX는 `m/44'/60'/0'/0/i`에서 파생하지만, 하드웨어 지갑 같은 일부
+경로 기반 서명자는 eth 방식 주소와 함께 `m/44'/118'/0'/0/i`를 사용합니다. 그러면
+같은 문구에서 다른 계정이 나오며, 이 계정은 QoreX나 SDK로 옮겨 쓸 수 없습니다.
+
 ### eth 키로 Native 레인에서 전송하기
 
 통합 계정은 `eth_secp256k1` 스킴으로 Native 경로 트랜잭션에 서명합니다.
@@ -474,7 +595,8 @@ SDK 0.7.0 이후로 계정은 ML-DSA-87 키를 **동일한 알고리즘**의 새
 마이그레이션하는 것이며 — `rotatePqcKeyMsgFromMnemonic`를 통해
 수행됩니다(두 키가 회전 바이트에 이중 서명합니다). 전체 예제는
 Authenticators 가이드의
-[키 회전](/sdk/guides/authenticators#key-rotation)을 참고하세요.
+[키 회전](/sdk/guides/authenticators#key-rotation)을 참고하세요. 한 세대에서 다음 세대로 로테이션하려면
+[다음 세대로 로테이션](#pqc-next-rotation)을 참고하세요.
 
 ## 알고리즘 식별자
 

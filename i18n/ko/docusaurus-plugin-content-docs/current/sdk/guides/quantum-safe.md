@@ -120,8 +120,9 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### 복구할 수 있는 키 {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)`은 계정의 주소와 니모닉으로부터 ML-DSA-87
-키를 파생하므로, 분실한 기기를 복구할 수 있고 모든 언어와 지갑이 동일한 키를
-파생합니다(니모닉 하나, 계정당 키 하나). 먼저 주소를 소문자 `qor1…` 형태로
+키를 파생하므로, 분실한 기기를 복구할 수 있고 모든 언어가 동일한 키를
+파생합니다. 이것은 문구 규칙의 0세대입니다. 로테이션한 계정이나 경로 규칙을 사용하는 지갑으로
+설정한 계정은 키가 다릅니다([두 가지 파생 규칙](/sdk/concepts/accounts-pqc#pqc-derivation-rules) 참조). 먼저 주소를 소문자 `qor1…` 형태로
 정규화하므로, 통합 계정의 `0x` 형태도 같은 키를 생성합니다. 대응하는 함수는
 다음과 같습니다:
 

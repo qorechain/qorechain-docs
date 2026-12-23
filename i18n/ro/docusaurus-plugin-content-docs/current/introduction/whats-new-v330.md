@@ -44,7 +44,7 @@ Aceste funcționalități sunt în binarul v3.3.0 și rulează astăzi pe testne
 ## Portofele și instrumente
 
 - **QoreX 1.2.9** dovedește automat, o singură dată, o cheie mai veche; arată cheilor legate o autorizare lizibilă; și adaugă o fereastră pentru cheia ML-KEM. Vezi [Chei ML-KEM](/developer-guide/kem-keys#qorex).
-- **SDK-uri:** [SDK 0.16.2](/sdk/install#whats-new-0160) în TypeScript, Python, Go și Rust (Java 0.16.1 până după 1 ianuarie 2027), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 și QoreSeal 0.2.2.
+- **SDK-uri:** [SDK 0.17.0](/sdk/install#whats-new-0170) în TypeScript, Python, Go și Rust (Java 0.16.1; 0.16.2 și apoi 0.17.0 vin după 1 ianuarie 2027; suportul client pentru v3.3.0 a venit în [0.16.2](/sdk/install#whats-new-0160)), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 și QoreSeal 0.2.2.
 
 ## Ziua upgrade-ului
 

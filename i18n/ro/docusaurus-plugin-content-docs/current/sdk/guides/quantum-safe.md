@@ -127,7 +127,9 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 
 `derivePqcCanonical(address, mnemonic)` derivă cheia ML-DSA-87 a contului din adresa
 și mnemonicul său, astfel încât un dispozitiv pierdut este recuperabil, iar fiecare
-limbaj și portofel derivă aceeași cheie (un mnemonic, o cheie per cont). Rezolvă mai
+limbaj derivă aceeași cheie. Aceasta este generația 0 a regulii frazei; un cont rotit sau
+configurat de un portofel care folosește regula căii are o altă cheie (vezi
+[cele două reguli de derivare](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Rezolvă mai
 întâi adresa la forma sa `qor1…` cu litere mici, deci forma `0x` a unui cont unificat
 dă aceeași cheie. Echivalentele:
 

@@ -477,6 +477,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 serve (ad esempio per continuare a firmare finché la rotazione non viene
 registrata on-chain).
 
+Questo helper copre le chiavi canonica, legacy e a grafia grezza. Per ruotare una
+chiave alla generazione successiva (SDK 0.17.0), vedi
+[Ruotare alla generazione successiva](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Prossimi passi
 
 - [Account e firma PQC](/sdk/concepts/accounts-pqc) — account unificati e

@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-كل أداة منشورة (`@qorechain/wallet-adapter` و`@qorechain/sdk` و`@qorechain/chain-bridge` ≥0.1.1) تشتق هذا المفتاح نفسه، بحيث تُنتج عبارة استذكارية واحدة مفتاحًا واحدًا بصرف النظر عن الأداة المستخدمة. استرد مفتاحًا عبر سطر الأوامر (العبارة الاستذكارية عبر stdin):
+تشتق `@qorechain/wallet-adapter` و`@qorechain/sdk` و`@qorechain/chain-bridge` (0.1.1 أو أحدث) هذا المفتاح نفسه، بحيث يحصل الحساب الجديد على المفتاح نفسه من كل منها. وهو الجيل 0 من قاعدة العبارة. يضيف SDK 0.17.0 أجيال تدوير وقاعدة ثانية للمحافظ التي لا ترى العبارة أبدًا، لذا قد يختلف المفتاح المسجَّل لحساب موجود: راجع [قاعدتَي اشتقاق مفتاح ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules)، واستخدم `resolvePqcKey` للعثور عليه. استرد مفتاح الجيل 0 عبر سطر الأوامر (العبارة الاستذكارية عبر stdin):
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ qorechaind tx pqc recover-key mykey qor1youraddress... --derivation bridge < mne
 
 ## تدوير المفاتيح (نفس الخوارزمية) {#key-rotation}
 
-اعتبارًا من إصدار السلسلة **v3.1.85**، تقوم **`MsgRotatePQCKey`** بتدوير مفتاح ML-DSA-87 الخاص بالحساب **ضمن نفس الخوارزمية** — بينما كان التسجيل سابقًا لمرة واحدة فقط، وكانت `MigratePQCKey` تعبر بين الخوارزميات فحسب. استخدمها لترحيل مفتاح مشتق بالطريقة القديمة إلى الاشتقاق القانوني المرتبط بالعنوان، أو لسحب مفتاح مُخترَق من الخدمة.
+اعتبارًا من إصدار السلسلة **v3.1.85**، تقوم **`MsgRotatePQCKey`** بتدوير مفتاح ML-DSA-87 الخاص بالحساب **ضمن نفس الخوارزمية** — بينما كان التسجيل سابقًا لمرة واحدة فقط، وكانت `MigratePQCKey` تعبر بين الخوارزميات فحسب. استخدمها لترحيل مفتاح مشتق بالطريقة القديمة إلى الاشتقاق القانوني المرتبط بالعنوان، أو لسحب مفتاح مُخترَق من الخدمة. ومع SDK 0.17.0 يمكنك أيضًا التدوير إلى [الجيل التالي](/sdk/concepts/accounts-pqc#pqc-next-rotation) من مفتاح مشتق من عبارتك، فيبقى المفتاح الجديد قابلًا للاسترداد.
 
 التدوير **موقَّع توقيعًا مزدوجًا**: يوقّع كل من المفتاح القديم والمفتاح الجديد الرسالة مفصولة النطاق `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. إعادة التشغيل (replay) مستحيلة بنيويًا — فبمجرد التدوير، لم يعد المفتاح القديم يطابق المفتاح المسجَّل، وبالتالي لا يمكن للرسالة نفسها أن تُطبَّق مجددًا. التدوير عملية **مقصورة على المفتاح الجذري فقط** (لا يمكن تفويضها أبدًا إلى [مُوثِّق](/developer-guide/account-abstraction#authenticators))، والمعاملة نفسها لا تزال موقَّعة توقيعًا هجينًا بالمفتاح *القديم*، ما يثبت الملكية الحالية.
 
@@ -285,7 +285,7 @@ pqc.MLDSA.Verify(pk, msg, sig) // true
 هناك ثلاث طرق لإنتاج هذا التوقيع الهجين:
 
 * **سطر الأوامر** — يُرفق `qorechaind tx pqc cosign` توقيع Dilithium-5 المصاحب بالمعاملة ويبثّها (بعد `qorechaind tx pqc gen-key` وتسجيل المفتاح). وهو جزء من الملف التنفيذي الرسمي فقط. راجع [أوامر المعاملات](/cli-reference/transaction-commands).
-* **حزمة QoreChain SDK** — تقوم `buildHybridTx` / `signAndBroadcastHybrid` (مرّر `rest` كي تُحدَّد صيغة بايتات التوقيع) بالعمل المكافئ في TypeScript وPython وGo وRust وJava؛ وفي TypeScript توقّع `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 وما بعده؛ والإصدار 0.16.2 هو الحالي) كل معاملة توقيعاً هجيناً. سجّل مفتاحك أولًا (انظر أعلاه). راجع [حسابات SDK وتوقيع PQC](/sdk/concepts/accounts-pqc).
+* **حزمة QoreChain SDK** — تقوم `buildHybridTx` / `signAndBroadcastHybrid` (مرّر `rest` كي تُحدَّد صيغة بايتات التوقيع) بالعمل المكافئ في TypeScript وPython وGo وRust وJava؛ وفي TypeScript توقّع `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 وما بعده؛ والإصدار 0.17.0 هو الحالي) كل معاملة توقيعاً هجيناً. سجّل مفتاحك أولًا (انظر أعلاه). راجع [حسابات SDK وتوقيع PQC](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` مباشرة** — استخدم `hybridSignBytes` لتأطير بايتات التوقيع و`mldsa.sign` لإنتاج توقيع Dilithium-5، عندما تبني أدوات خارج SDK بإحدى اللغات الست المدعومة.
 
 ## تحسين البصمة على السلسلة

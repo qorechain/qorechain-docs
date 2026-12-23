@@ -94,14 +94,14 @@ ceea ce este diferit de baza `uqor` Native de 10^6.
 
 ## Ce pachete sunt publicate și unde?
 
-Toate (verificat la 23 decembrie 2026). Nucleul TypeScript (`@qorechain/sdk`, 0.16.2),
-kitul React (`@qorechain/react`, 0.16.2), scaffolder-ul `create-qorechain-dapp`
-(0.16.2) și adaptoarele EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.16.2) sunt pe
-npm; clientul Python este pe PyPI (`pip install qorechain-sdk` la 0.16.2, import
+Toate (verificat la 23 decembrie 2026). Nucleul TypeScript (`@qorechain/sdk`, 0.17.0),
+kitul React (`@qorechain/react`, 0.17.0), scaffolder-ul `create-qorechain-dapp`
+(0.17.0) și adaptoarele EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, 0.17.0) sunt pe
+npm; clientul Python este pe PyPI (`pip install qorechain-sdk` la 0.17.0, import
 `qorsdk`); clientul Go este pe module proxy
-(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2`); clientul Rust este
-pe crates.io (`cargo add qorechain-sdk`, 0.16.2); iar clientul Java este pe Maven
-Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 sau mai nou; 0.16.2 vine
+(`go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0`); clientul Rust este
+pe crates.io (`cargo add qorechain-sdk`, 0.17.0); iar clientul Java este pe Maven
+Central (`io.github.qorechain:qorechain-sdk`, 0.16.1, JDK 17 sau mai nou; 0.16.2 și apoi 0.17.0 vin
 după 1 ianuarie 2027). Vedeți [Instalare](/sdk/install) pentru comenzile complete
 pentru fiecare limbaj.
 
@@ -131,7 +131,7 @@ Dacă o tx hibridă eșuează cu `pqc` cod 21 (`hybrid_verify_failed`), cauza es
 versiunea sign-bytes, chain-id-ul, o bibliotecă PQC învechită sau o cheie
 neînregistrată ori diferită, niciodată semnarea hedged.
 Ambele rețele verifică forma v2 a sign-bytes, așa că folosiți SDK **0.8.1 sau
-mai nou** (0.16.2 este cel curent, Java 0.16.1) și transmiteți `rest` (sau `signBytesVersion`):
+mai nou** (0.17.0 este cel curent, Java 0.16.1) și transmiteți `rest` (sau `signBytesVersion`):
 builder-ele aruncă o eroare pe `qorechain-vladi` / `qorechain-diana` dacă lipsesc
 amândouă. Vedeți
 [Depanarea codului 21](/developer-guide/post-quantum-signing#code-21) și
@@ -157,9 +157,12 @@ vechi sunt respinse on-chain, pe fiecare cale (inclusiv eth-native).
 
 ## Cu ce versiuni de chain funcționează SDK-ul?
 
-SDK **0.16.2** este versiunea de client pentru chain **v3.3.0**, pe care îl rulează
-ambele rețele publice (SDK-ul Java este la 0.16.1 până după 1 ianuarie 2027); vedeți
-[Ce schimbă versiunile 0.16.0 până la 0.16.2](/sdk/install#whats-new-0160). Versiuni anterioare:
+SDK **0.17.0** este versiunea curentă. Suportul client pentru chain **v3.3.0**, pe care
+îl rulează ambele rețele publice, a venit în 0.16.2 (vedeți
+[Ce schimbă versiunile 0.16.0 până la 0.16.2](/sdk/install#whats-new-0160)); 0.17.0 adaugă
+[cele două reguli de derivare a cheii ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules)
+(vedeți [Ce schimbă 0.17.0](/sdk/install#whats-new-0170)). SDK-ul Java este la 0.16.1;
+0.16.2 și apoi 0.17.0 vin după 1 ianuarie 2027. Versiuni anterioare:
 
 SDK **0.12.0** este versiunea de client pentru chain **v3.2.5** (mainnet din 29 octombrie
 2026, la înălțimea 3.906.833; testnet din 26 octombrie). Mainnet-ul rulează v3.3.0

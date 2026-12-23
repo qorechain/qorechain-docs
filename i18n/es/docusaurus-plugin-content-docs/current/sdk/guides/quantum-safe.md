@@ -123,8 +123,10 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### Una clave que puedes recuperar {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)` deriva la clave ML-DSA-87 de la cuenta a partir de su
-dirección y su mnemónico, de modo que un dispositivo perdido es recuperable y cada lenguaje y
-cada cartera derivan la misma clave (un mnemónico, una clave por cuenta). Primero resuelve la dirección a
+dirección y su mnemónico, de modo que un dispositivo perdido es recuperable y cada lenguaje
+deriva la misma clave. Esta es la generación 0 de la regla de la frase; una cuenta rotada, o una
+configurada por una cartera que usa la regla de ruta, tiene otra clave (consulta
+[las dos reglas de derivación](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Primero resuelve la dirección a
 su forma `qor1…` en minúsculas, así que la forma `0x` de una cuenta unificada da la
 misma clave. Los equivalentes:
 

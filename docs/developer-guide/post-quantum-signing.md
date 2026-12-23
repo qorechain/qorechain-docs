@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-Every published tool (`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge` ≥0.1.1) derives this same key, so one mnemonic produces one key regardless of tooling. Recover a key on the CLI (mnemonic on stdin):
+`@qorechain/wallet-adapter`, `@qorechain/sdk` and `@qorechain/chain-bridge` (0.1.1 or later) derive this same key, so a new account gets the same key from each of them. It is generation 0 of the phrase rule. SDK 0.17.0 adds rotation generations and a second rule for wallets that never see the phrase, so the key registered for an existing account can differ: see [the two ML-DSA key derivation rules](/sdk/concepts/accounts-pqc#pqc-derivation-rules), and use `resolvePqcKey` to find it. Recover a generation 0 key on the CLI (mnemonic on stdin):
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ The recovered private key is written as unencrypted hex (mode 0600) to `<home>/p
 
 ## Key rotation (same algorithm) {#key-rotation}
 
-As of chain version **v3.1.85**, **`MsgRotatePQCKey`** rotates an account's ML-DSA-87 key **within the same algorithm** — previously registration was one-shot and `MigratePQCKey` only crossed algorithms. Use it to migrate a legacy-derived key to the canonical address-bound derivation, or to retire a compromised key.
+As of chain version **v3.1.85**, **`MsgRotatePQCKey`** rotates an account's ML-DSA-87 key **within the same algorithm** — previously registration was one-shot and `MigratePQCKey` only crossed algorithms. Use it to migrate a legacy-derived key to the canonical address-bound derivation, or to retire a compromised key. With SDK 0.17.0 you can also rotate to the [next generation](/sdk/concepts/accounts-pqc#pqc-next-rotation) of a key derived from your phrase, so the new key stays recoverable.
 
 The rotation is **dual-signed**: both the old and the new key sign the domain-separated message `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`. Replay is structurally impossible — once rotated, the old key no longer matches the registered key, so the same message cannot re-apply. Rotation is a **root-key-only** operation (never delegable to an [authenticator](/developer-guide/account-abstraction#authenticators)), and the transaction itself is still hybrid-signed with the *old* key, proving current ownership.
 
@@ -285,7 +285,7 @@ On the testnet, since v3.3.0, a transaction with a hybrid signature is also refu
 There are three ways to produce this hybrid signature:
 
 * **The CLI** — `qorechaind tx pqc cosign` attaches the Dilithium-5 cosignature to a transaction and broadcasts it (after `qorechaind tx pqc gen-key`, and registering the key). It is part of the release binary only. See [Transaction Commands](/cli-reference/transaction-commands).
-* **The QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (pass `rest` so the sign-bytes form is resolved) do the equivalent in TypeScript, Python, Go, Rust and Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 and later; 0.16.2 is the current release) signs every transaction hybrid. Register your key first (see above). See [SDK Accounts & PQC signing](/sdk/concepts/accounts-pqc).
+* **The QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (pass `rest` so the sign-bytes form is resolved) do the equivalent in TypeScript, Python, Go, Rust and Java; in TypeScript, `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 and later; 0.17.0 is the current release) signs every transaction hybrid. Register your key first (see above). See [SDK Accounts & PQC signing](/sdk/concepts/accounts-pqc).
 * **`qorechain-pqc` directly** — use `hybridSignBytes` to frame the sign bytes and `mldsa.sign` to produce the Dilithium-5 signature, when you are building tooling outside the SDK in one of the six supported languages.
 
 ## Optimizing on-chain footprint

@@ -9,8 +9,8 @@ sidebar_position: 34
 
 Kitul pentru dezvoltatori de lanț este partea din QoreChain SDK care îi ajută pe dezvoltatorii de Solidity și de contracte inteligente să construiască pe QoreChain cu uneltele pe care le folosesc deja. Adaugă definiții de lanț viem și ajutoare pentru fereastra de autorizare EVM în `@qorechain/evm`, patru șabloane de proiect în `create-qorechain-dapp` (Foundry, Hardhat 3, viem cu wagmi și un token CosmWasm QoreChain Native), quickstart-uri EVM pentru cinci limbaje și o referință despre cum diferă EVM-ul QoreChain de Ethereum. Este destinat echipelor Solidity care portează contracte de pe Ethereum, dezvoltatorilor de front-end pentru dApp-uri pe wagmi și RainbowKit, dezvoltatorilor CosmWasm și mentenanților de unelte EVM care vor să adauge QoreChain.
 
-:::note Live: inclus în SDK 0.16.2
-Kitul este **live și instalabil** în QoreChain SDK curent (0.16.2). Conținutul său a apărut prima dată ca 0.11.0 doar pe npm (29 octombrie 2026) și a fost în 0.12.0 (30 octombrie 2026); niciun alt registru nu are un 0.11.0. Rulările de test de pe această pagină au fost făcute față de 0.12.0 pe 4 noiembrie 2026; 0.13.0 a schimbat helperul de cont pe calea cu seed și tratarea `PRIVATE_KEY` în șabloane (vezi [Ce schimbă 0.13.0](/sdk/install#whats-new-0130)), iar 0.14.0 adaugă suport client pentru lanțul v3.2.8, inclusiv noile câmpuri de domeniu ale ferestrei (vezi [Ce schimbă 0.14.0](/sdk/install#whats-new-0140)). Versiunea curentă este 0.16.2 (22 decembrie 2026), cu SDK-ul Java la 0.16.1 până după 1 ianuarie 2027 (vezi [Ce schimbă versiunile 0.16.0 până la 0.16.2](/sdk/install#whats-new-0160)).
+:::note Live: inclus în SDK 0.17.0
+Kitul este **live și instalabil** în QoreChain SDK curent (0.17.0). Conținutul său a apărut prima dată ca 0.11.0 doar pe npm (29 octombrie 2026) și a fost în 0.12.0 (30 octombrie 2026); niciun alt registru nu are un 0.11.0. Rulările de test de pe această pagină au fost făcute față de 0.12.0 pe 4 noiembrie 2026; 0.13.0 a schimbat helperul de cont pe calea cu seed și tratarea `PRIVATE_KEY` în șabloane (vezi [Ce schimbă 0.13.0](/sdk/install#whats-new-0130)), iar 0.14.0 adaugă suport client pentru lanțul v3.2.8, inclusiv noile câmpuri de domeniu ale ferestrei (vezi [Ce schimbă 0.14.0](/sdk/install#whats-new-0140)). Versiunea curentă este 0.17.0 (23 decembrie 2026), cu SDK-ul Java la 0.16.1 până după 1 ianuarie 2027 (vezi [Ce schimbă versiunile 0.16.0 până la 0.16.2](/sdk/install#whats-new-0160)).
 :::
 
 Kitul vizează mainnet (`qorechain-vladi`, ID de lanț EVM 9801) și testnet (`qorechain-diana`, ID de lanț EVM 9800).
@@ -20,14 +20,14 @@ Kitul vizează mainnet (`qorechain-vladi`, ID de lanț EVM 9801) și testnet (`q
 | Element | Pachet și versiune | Unde |
 |---|---|---|
 | Citire cu ethers v6, web3.py, go-ethereum, alloy sau web3j pe endpoint-urile publice | Nu este nevoie de niciun pachet QoreChain | [Quickstart 1](#quickstart-ethers) |
-| `createEvmClient`, ajutoare ERC-20, ERC-721 și ERC-1155, binding-urile `precompiles`, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.16.2 | [Quickstart 2](#quickstart-evm-080) |
-| Definițiile de lanț viem `qorechain` și `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.16.2 | [Quickstart 3](#quickstart-viem) |
-| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, convertoare de adrese, constantele ferestrei, subcalea `@qorechain/evm/window` | `@qorechain/evm` 0.16.2 | [Quickstart 4](#quickstart-window-helpers) |
-| Deschiderea și citirea unei ferestre de autorizare EVM cu semnare, cu `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount` | `@qorechain/sdk` 0.16.2 | [Quickstart 5](#quickstart-open-window) |
+| `createEvmClient`, ajutoare ERC-20, ERC-721 și ERC-1155, binding-urile `precompiles`, `PRECOMPILE_ADDRESSES` | `@qorechain/evm` 0.17.0 | [Quickstart 2](#quickstart-evm-080) |
+| Definițiile de lanț viem `qorechain` și `qorechainTestnet`, `QORECHAIN_CHAINS`, `QORECHAIN_REST_ENDPOINTS` | `@qorechain/evm` 0.17.0 | [Quickstart 3](#quickstart-viem) |
+| `evmWindowStatus`, `openEvmWindowMessage`, `evmWindowCost`, `classifyEvmWindowRejection`, convertoare de adrese, constantele ferestrei, subcalea `@qorechain/evm/window` | `@qorechain/evm` 0.17.0 | [Quickstart 4](#quickstart-window-helpers) |
+| Deschiderea și citirea unei ferestre de autorizare EVM cu semnare, cu `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount` | `@qorechain/sdk` 0.17.0 | [Quickstart 5](#quickstart-open-window) |
 | Aceleași constructoare de fereastră în Python, Go, Rust și Java | SDK-urile actuale | [API principal](#main-api) |
-| Ajutoarele de consimțământ EIP-7702 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.16.2 | [API principal](#main-api) |
-| Șapte șabloane de generator: `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, și ajutorul `pnpm window` | `create-qorechain-dapp` 0.16.2 | [Șabloane](#templates) |
-| `PqcStatusBadge` | `@qorechain/react` 0.16.2 | [API principal](#main-api) |
+| Ajutoarele de consimțământ EIP-7702 `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection` | `@qorechain/sdk` 0.17.0 | [API principal](#main-api) |
+| Șapte șabloane de generator: `evm-solidity`, `fullstack-web`, `rollup-app`, `foundry`, `hardhat`, `viem-wagmi`, `cosmwasm`, și ajutorul `pnpm window` | `create-qorechain-dapp` 0.17.0 | [Șabloane](#templates) |
+| `PqcStatusBadge` | `@qorechain/react` 0.17.0 | [API principal](#main-api) |
 
 ## Inovații {#innovations}
 
@@ -57,7 +57,7 @@ Existente înainte de kit (0.8.0 și mai nou): `createEvmClient`, `evmAccountFro
 
 ### Șabloane {#templates}
 
-`create-qorechain-dapp` 0.16.2 are șapte șabloane: `evm-solidity`, `fullstack-web` și `rollup-app` (vezi [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli)) și patru care aparțin kitului:
+`create-qorechain-dapp` 0.17.0 are șapte șabloane: `evm-solidity`, `fullstack-web` și `rollup-app` (vezi [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli)) și patru care aparțin kitului:
 
 | Șablon | Ce primești |
 |---|---|
@@ -66,11 +66,11 @@ Existente înainte de kit (0.8.0 și mai nou): `createEvmClient`, `evmAccountFro
 | `viem-wagmi` | Un dApp Vite, React, wagmi și RainbowKit cu portofelul QoreX (`@qorechain/qorex-rainbowkit`) și definițiile de lanț din `@qorechain/evm`. Afișează ultimul bloc, soldul de QOR și fereastra EVM a contului. Fixează viem la `~2.53.1` și ajunge la REST printr-un proxy Vite `/lcd` (REST-ul public nu trimite antete CORS), deci codul din browser apelează `/lcd/...` în dev (0.13.1). |
 | `cosmwasm` | Un token CW20 QoreChain Native (CosmWasm) pe `cw20-base` din cw-plus, un build optimizat în Docker, un script pentru propunerea de încărcare prin guvernanță și scripturi de instanțiere și interogare pe testnet. |
 
-Șabloanele fixează `@qorechain/evm` și `@qorechain/sdk` la `^0.16.2` (șabloanele 0.12.0 fixau `^0.12.0`, citit dintr-un proiect generat cu `foundry` pe 4 noiembrie 2026).
+Șabloanele fixează `@qorechain/evm` și `@qorechain/sdk` la `^0.17.0` (șabloanele 0.12.0 fixau `^0.12.0`, citit dintr-un proiect generat cu `foundry` pe 4 noiembrie 2026).
 
 ### Ghiduri în repository-ul SDK {#guides}
 
-Repository-ul (`docs/docs/guides/`, eticheta `v0.16.2`) conține `evm-quickstarts.md` (citiri pentru viem, ethers v6, web3.py, go-ethereum, alloy și web3j, plus o secțiune „Before you send"), `evm-differences.md` („QoreChain EVM compared with Ethereum"), `evm.md` și `cosmwasm.md`. Același material pe acest site: [ghidul EVM](/sdk/guides/evm), [Dezvoltare EVM](/developer-guide/evm-development) și [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development).
+Repository-ul (`docs/docs/guides/`, eticheta `v0.17.0`) conține `evm-quickstarts.md` (citiri pentru viem, ethers v6, web3.py, go-ethereum, alloy și web3j, plus o secțiune „Before you send"), `evm-differences.md` („QoreChain EVM compared with Ethereum"), `evm.md` și `cosmwasm.md`. Același material pe acest site: [ghidul EVM](/sdk/guides/evm), [Dezvoltare EVM](/developer-guide/evm-development) și [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development).
 
 Tot în repository: fișiere de contribuție pentru alte unelte (definiții de lanț viem, intrări de lanț Sourcify și o extensie Scaffold-ETH 2) în `contrib/` și `templates/scaffold-eth-extension/`. Sunt fișiere pregătite în repository, nu integrate în proiectele respective.
 
@@ -120,13 +120,13 @@ Toate fragmentele care citesc folosesc testnet-ul public (`qorechain-diana`, ID 
 
 | Limbaj sau unealtă | Instalare | Platformă minimă |
 |---|---|---|
-| TypeScript, citiri EVM, ajutoare ERC, definiții de lanț viem, ajutoare pentru fereastră | `npm install @qorechain/evm viem` (0.16.2) | Node.js 20 sau mai nou; peer `viem ^2` |
-| TypeScript, semnarea mesajului ferestrei | `npm install @qorechain/sdk` (0.16.2 are `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`) | Node.js 20 sau mai nou |
-| React, insigna de stare PQC | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.16.2) | Node.js 20 sau mai nou |
-| Generator de proiecte, toate cele șapte șabloane | `npx create-qorechain-dapp my-app --template <name>` (0.16.2) | Node.js 20 sau mai nou; Foundry pentru `foundry`; Node.js 22 pentru `hardhat` (Hardhat 3); Rust și Docker pentru `cosmwasm` |
-| Python (citiri EVM) | `pip install "web3>=7,<8"`; mesajul ferestrei din `pip install qorechain-sdk` (0.16.2) | Python 3.10 sau mai nou |
-| Go (citiri EVM) | `go get github.com/ethereum/go-ethereum@latest`; mesajul ferestrei din `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2` | Toolchain Go |
-| Rust (citiri EVM) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }`; mesajul ferestrei din crate-ul `qorechain-sdk` 0.16.2 | Rust stable |
+| TypeScript, citiri EVM, ajutoare ERC, definiții de lanț viem, ajutoare pentru fereastră | `npm install @qorechain/evm viem` (0.17.0) | Node.js 20 sau mai nou; peer `viem ^2` |
+| TypeScript, semnarea mesajului ferestrei | `npm install @qorechain/sdk` (0.17.0 are `openEvmWindowMsg`, `fetchEvmWindow`, `EthNativeSigner`, `deriveUnifiedAccount`) | Node.js 20 sau mai nou |
+| React, insigna de stare PQC | `npm install @qorechain/react @qorechain/sdk react react-dom` (0.17.0) | Node.js 20 sau mai nou |
+| Generator de proiecte, toate cele șapte șabloane | `npx create-qorechain-dapp my-app --template <name>` (0.17.0) | Node.js 20 sau mai nou; Foundry pentru `foundry`; Node.js 22 pentru `hardhat` (Hardhat 3); Rust și Docker pentru `cosmwasm` |
+| Python (citiri EVM) | `pip install "web3>=7,<8"`; mesajul ferestrei din `pip install qorechain-sdk` (0.17.0) | Python 3.10 sau mai nou |
+| Go (citiri EVM) | `go get github.com/ethereum/go-ethereum@latest`; mesajul ferestrei din `go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0` | Toolchain Go |
+| Rust (citiri EVM) | `alloy = { version = "1", features = ["provider-http", "contract", "sol-types"] }`; mesajul ferestrei din crate-ul `qorechain-sdk` 0.17.0 | Rust stable |
 | Java (citiri EVM) | `org.web3j:core:5.0.0`; mesajul ferestrei din `io.github.qorechain:qorechain-sdk:0.16.1` | JDK 21 (SDK-ul QoreChain Java este construit cu un toolchain JDK 21) |
 
 ### Quickstart 1: citire cu ethers v6 {#quickstart-ethers}
@@ -275,7 +275,7 @@ Generatorul acceptă cele patru nume de șabloane ale kitului (vezi tabelul de f
 
 `@qorechain/evm` nu semnează și nu difuzează tranzacții ale lane-ului nativ; folosiți `@qorechain/sdk` sau SDK-urile de limbaj pentru asta.
 
-### Construirea și citirea unei ferestre în fiecare SDK (0.16.2) {#api-window}
+### Construirea și citirea unei ferestre în fiecare SDK (0.17.0) {#api-window}
 
 | Limbaj | Deschide o fereastră | Citește o fereastră |
 |---|---|---|
@@ -285,9 +285,9 @@ Generatorul acceptă cele patru nume de șabloane ale kitului (vezi tabelul de f
 | Rust | `qorechain::msg::pqc::open_evm_window` | REST `/qorechain/pqc/v1/evm_window/{address}` |
 | Java | `io.github.qorechain.evm.EvmWindow.open` | `EvmWindow.restPath` |
 
-Consimțământ EIP-7702 (TypeScript, `@qorechain/sdk` 0.16.2): `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
+Consimțământ EIP-7702 (TypeScript, `@qorechain/sdk` 0.17.0): `authorizeEvmDelegationMsg`, `clearEvmDelegationMsg`, `classifyEvmDelegationRejection`.
 
-`@qorechain/react` 0.16.2 exportă `PqcStatusBadge` (etichete implicite „PQC key registered" și „No PQC key") alături de `QuantumSafeBadge`, mai vechi.
+`@qorechain/react` 0.17.0 exportă `PqcStatusBadge` (etichete implicite „PQC key registered" și „No PQC key") alături de `QuantumSafeBadge`, mai vechi.
 
 ### Flag-urile `create-qorechain-dapp` {#api-scaffolder}
 
@@ -336,26 +336,26 @@ Variabilele de mediu ale șabloanelor (în `.env`, niciodată comise): `PRIVATE_
 
 ## Unde este publicat {#where-published}
 
-Versiunile au fost citite live din registre la 23 decembrie 2026 (inclusiv Maven Central). Eticheta GitHub `v0.12.0` există. Cele cinci pachete npm au și un 0.11.0 (29 octombrie 2026) care purta același conținut de kit; SDK-urile Python, Rust, Go și Java au trecut direct de la 0.10.0 la 0.12.0, iar fiecare limbaj a ajuns la 0.14.0; astăzi pachetele TypeScript, Python, Rust și Go sunt la 0.16.2, iar SDK-ul Java la 0.16.1.
+Versiunile au fost citite live din registre la 23 decembrie 2026 (inclusiv Maven Central). Eticheta GitHub `v0.12.0` există. Cele cinci pachete npm au și un 0.11.0 (29 octombrie 2026) care purta același conținut de kit; SDK-urile Python, Rust, Go și Java au trecut direct de la 0.10.0 la 0.12.0, iar fiecare limbaj a ajuns la 0.14.0; astăzi pachetele TypeScript, Python, Rust și Go sunt la 0.17.0, iar SDK-ul Java la 0.16.1.
 
 | Registru | Pachet | Versiune | Link |
 |---|---|---|---|
-| npm | `@qorechain/evm` | 0.16.2 | https://www.npmjs.com/package/@qorechain/evm |
-| npm | `@qorechain/sdk` | 0.16.2 | https://www.npmjs.com/package/@qorechain/sdk |
-| npm | `@qorechain/react` | 0.16.2 | https://www.npmjs.com/package/@qorechain/react |
-| npm | `@qorechain/svm` | 0.16.2 | https://www.npmjs.com/package/@qorechain/svm |
-| npm | `create-qorechain-dapp` | 0.16.2 (șapte șabloane) | https://www.npmjs.com/package/create-qorechain-dapp |
+| npm | `@qorechain/evm` | 0.17.0 | https://www.npmjs.com/package/@qorechain/evm |
+| npm | `@qorechain/sdk` | 0.17.0 | https://www.npmjs.com/package/@qorechain/sdk |
+| npm | `@qorechain/react` | 0.17.0 | https://www.npmjs.com/package/@qorechain/react |
+| npm | `@qorechain/svm` | 0.17.0 | https://www.npmjs.com/package/@qorechain/svm |
+| npm | `create-qorechain-dapp` | 0.17.0 (șapte șabloane) | https://www.npmjs.com/package/create-qorechain-dapp |
 | npm | `@qorechain/qorex-rainbowkit` (folosit de `viem-wagmi`) | 0.1.0 | https://www.npmjs.com/package/@qorechain/qorex-rainbowkit |
-| PyPI | `qorechain-sdk` | 0.16.2 | https://pypi.org/project/qorechain-sdk/ |
-| crates.io | `qorechain-sdk` | 0.16.2 | https://crates.io/crates/qorechain-sdk |
-| Go proxy | `github.com/qorechain/qorechain-sdk/packages/go` | v0.16.2 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
-| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.16.1 (0.16.2 vine după 1 ianuarie 2027) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
+| PyPI | `qorechain-sdk` | 0.17.0 | https://pypi.org/project/qorechain-sdk/ |
+| crates.io | `qorechain-sdk` | 0.17.0 | https://crates.io/crates/qorechain-sdk |
+| Go proxy | `github.com/qorechain/qorechain-sdk/packages/go` | v0.17.0 | https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go |
+| Maven Central | `io.github.qorechain:qorechain-sdk` | 0.16.1 (0.16.2 și apoi 0.17.0 vin după 1 ianuarie 2027) | https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk |
 
-Sursă: [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), eticheta `v0.16.2`; căile `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, întreținut de Asociația QoreChain.
+Sursă: [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk), eticheta `v0.17.0`; căile `packages/evm`, `cli/`, `templates/`, `docs/docs/guides/`, `contrib/`. Apache-2.0, întreținut de Asociația QoreChain.
 
 ## Limite și probleme cunoscute {#limits}
 
-- **0.11.0 pe npm este înlocuit.** Folosiți 0.16.2; 0.11.0 există doar pe npm, iar șabloanele din 0.16.2 depind de `^0.16.2`.
+- **0.11.0 pe npm este înlocuit.** Folosiți 0.17.0; 0.11.0 există doar pe npm, iar șabloanele din 0.17.0 depind de `^0.17.0`.
 - **`@qorechain/evm` citește fereastra și compune mesajul; nu semnează și nu difuzează** tranzacții ale lane-ului nativ.
 - **Niciun ajutor nu deschide automat o fereastră înaintea unei trimiteri**, intenționat.
 - **Portofelul QoreX din șablonul `viem-wagmi`** transmite cererile către propriul provider EVM al portofelului QoreX. QoreX semnează tranzacții EVM; aprobarea sa deschide o fereastră când niciuna nu acoperă tranzacția (vezi [integrarea dApp](/qorex/dapp-integration#evm)).
@@ -377,7 +377,7 @@ Sursă: [github.com/qorechain/qorechain-sdk](https://github.com/qorechain/qorech
 
 ## Pagini conexe {#related}
 
-- [Prezentare generală a pachetelor pentru dezvoltatori](/developer-tools/overview) și [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.16.2)
+- [Prezentare generală a pachetelor pentru dezvoltatori](/developer-tools/overview) și [Generatoare de proiecte și CLI](/developer-tools/scaffolders-and-cli) (`create-qorechain-dapp` 0.17.0)
 - [Prezentare generală SDK](/sdk/overview), [Instalare SDK](/sdk/install) și [ghidul EVM](/sdk/guides/evm) (fereastră, ferestre limitate, consimțământ EIP-7702, precompile-uri)
 - [Dezvoltare EVM](/developer-guide/evm-development) și [Precompile-uri EVM](/developer-guide/evm-precompiles#network-status)
 - [Dezvoltare QoreChain Native](/developer-guide/cosmwasm-development) (CosmWasm și propuneri de guvernanță)

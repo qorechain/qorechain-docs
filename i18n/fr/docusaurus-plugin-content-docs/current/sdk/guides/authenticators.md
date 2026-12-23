@@ -482,6 +482,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 quand vous en avez besoin (par ex. pour continuer à signer jusqu'à ce que la
 rotation soit effective).
 
+Cet assistant couvre les clés canonique, legacy et d'orthographe brute. Pour faire
+passer une clé à sa génération suivante (SDK 0.17.0), voir
+[Passer à la génération suivante](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Et ensuite
 
 - [Comptes et signature PQC](/sdk/concepts/accounts-pqc) — comptes unifiés et

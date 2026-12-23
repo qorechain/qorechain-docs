@@ -40,7 +40,7 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 | QoreChain을 수탁 기관이나 거래소로서 통합(주소 검사, 출금 검증, 입금 반영) | 커스터디 키트 | [커스터디 키트](/developer-tools/custody-kit) |
 | 노드, 네트워크, Solidity 소스의 암호화 자산을 CycloneDX CBOM으로 목록화 | QoreScan | [QoreScan](/developer-tools/qorescan) |
 | 테스트넷에서 허가형 실물 자산 토큰 프로토타입 제작(ERC-3643, CMTAT, 지분 제한 볼트, 포스트 퀀텀 보유자 검사) | Asset Kit | [Asset Kit](/developer-tools/asset-kit) |
-| Foundry, Hardhat, viem으로 QoreChain에서 Solidity 또는 CosmWasm 프로젝트를 빌드하고 테스트 | 체인 개발자 키트(SDK 0.16.2에 포함) | [체인 개발자 키트](/developer-tools/chain-dev-sdk) |
+| Foundry, Hardhat, viem으로 QoreChain에서 Solidity 또는 CosmWasm 프로젝트를 빌드하고 테스트 | 체인 개발자 키트(SDK 0.17.0에 포함) | [체인 개발자 키트](/developer-tools/chain-dev-sdk) |
 
 패키지 하나를 설치하고 먼저 공개 테스트넷에서 퀵스타트를 실행해 보세요. 읽기에는 계정도, 키도, 수수료도 필요하지 않습니다.
 
@@ -84,17 +84,17 @@ QoreChain은 개발자 도구를 공개 레지스트리(npm, PyPI, crates.io, Go
 
 | 패키지 | 언어 | 버전 | 설치 | 상태 |
 |---|---|---|---|---|
-| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.16.2 | `npm install @qorechain/sdk` | Published |
-| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.16.2 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton`, PQC 상태 배지(`PqcStatusBadge`, 그리고 0.10.0부터 유지되는 `QuantumSafeBadge`) |
-| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.16.2 | `npm install @qorechain/evm viem` | Published. viem 체인 정의와 EVM 윈도우 헬퍼 포함([체인 개발자 키트](#group-chain-dev-sdk) 참조) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.16.2 | `npm install @qorechain/svm @solana/web3.js` | Published. SVM 레인은 메인넷에서 닫혀 있고(그곳에서는 읽기만 가능) 테스트넷에서는 열려 있음 |
-| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.16.2 | `npx create-qorechain-dapp my-dapp` | Published. 템플릿 일곱 가지 |
-| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.16.2 | `pip install qorechain-sdk` | Published |
-| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.16.2 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
-| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.16.2 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2` | Published |
+| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.17.0 | `npm install @qorechain/sdk` | Published |
+| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.17.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | Published. Provider, hooks, `ConnectButton`, PQC 상태 배지(`PqcStatusBadge`, 그리고 0.10.0부터 유지되는 `QuantumSafeBadge`) |
+| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.17.0 | `npm install @qorechain/evm viem` | Published. viem 체인 정의와 EVM 윈도우 헬퍼 포함([체인 개발자 키트](#group-chain-dev-sdk) 참조) |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.17.0 | `npm install @qorechain/svm @solana/web3.js` | Published. SVM 레인은 메인넷에서 닫혀 있고(그곳에서는 읽기만 가능) 테스트넷에서는 열려 있음 |
+| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.17.0 | `npx create-qorechain-dapp my-dapp` | Published. 템플릿 일곱 가지 |
+| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.17.0 | `pip install qorechain-sdk` | Published |
+| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.17.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | Published |
+| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.17.0 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0` | Published |
 | [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.16.1 | `implementation("io.github.qorechain:qorechain-sdk:0.16.1")` | Published (Maven Central, v0.16.1; JDK 17+) |
 
-SDK 0.16.2가 현재 릴리스이며(2026년 12월 22일), Java SDK는 0.16.1이고 Java 0.16.2는 2027년 1월 1일 이후에 나옵니다. 0.16.0부터 0.16.2까지는 체인 v3.2.9부터 v3.3.0까지의 클라이언트 지원을 추가하고 일부 동작을 변경합니다. [0.16.0부터 0.16.2까지의 변경 사항](/sdk/install#whats-new-0160)을 참조하세요. 0.15.0(2026년 11월 19일)과 0.15.1(Go와 Java)은 수정 및 보안 강화 릴리스였습니다. SDK 0.14.0(2026년 11월 12일)은 체인 v3.2.8 클라이언트 지원을 추가했습니다: 키 연결의 소유 증명, 가치를 이동하는 키의 지출 규칙, 전체 필드 거버넌스 파라미터 업데이트, 실행 결과, 새 EVM 윈도우 범위 필드, 가스 한도. [0.14.0의 변경 사항](/sdk/install#whats-new-0140)을 참조하세요. SDK 0.13.0(2026년 11월 11일)은 시드 경로 계정 헬퍼를 바꾸었으며, 이제 `QRC1` 복구 코드 또는 독립적인 32바이트 PQC 비밀이 필요합니다. 니모닉 계정, 서명, 체인 동작은 그대로입니다. [0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조). SDK 0.12.0은 2026년 10월 30일부터 현재 릴리스였습니다. 0.10.0과 비교하면 프리셋이 기본값으로 공개 엔드포인트를 사용하고(메인넷 `api.qore.host`, `rpc.qore.host`, `evm.qore.host`, 테스트넷은 `-testnet` 호스트이며, 이전의 기본값은 localhost였습니다), 로컬 프리셋의 체인 ID는 `qorechain-devnet`이고, 가스는 v3.2.5 이상 노드에서 정확하며(시뮬레이션 값에 1.02를 곱하고 2,000을 더함. 이전 노드에는 기존 경로가 유지됨), ML-KEM-1024 키 레지스트리를 지원하고(등록, 삭제, 그리고 `/qorechain/pqc/v1/kem/\{address\}` 조회), [체인 개발자 키트](#group-chain-dev-sdk)가 포함됩니다. 하이브리드 서명은 변경되지 않았습니다. Python, Rust, Go, Java 패키지는 0.10.0에서 곧바로 0.12.0이 되었고, npm 패키지 다섯 개에는 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있었으나 0.12.0이 이를 대체합니다.
+SDK 0.17.0이 현재 릴리스이며(2026년 12월 23일), Java SDK는 0.16.1이고 Java 0.16.2와 이후 0.17.0은 2027년 1월 1일 이후에 나옵니다. 0.17.0은 [두 가지 ML-DSA 키 파생 규칙](/sdk/concepts/accounts-pqc#pqc-derivation-rules)을 추가합니다. [0.17.0의 변경 사항](/sdk/install#whats-new-0170)을 참조하세요. 0.16.0부터 0.16.2까지는 체인 v3.2.9부터 v3.3.0까지의 클라이언트 지원을 추가하고 일부 동작을 변경합니다. [0.16.0부터 0.16.2까지의 변경 사항](/sdk/install#whats-new-0160)을 참조하세요. 0.15.0(2026년 11월 19일)과 0.15.1(Go와 Java)은 수정 및 보안 강화 릴리스였습니다. SDK 0.14.0(2026년 11월 12일)은 체인 v3.2.8 클라이언트 지원을 추가했습니다: 키 연결의 소유 증명, 가치를 이동하는 키의 지출 규칙, 전체 필드 거버넌스 파라미터 업데이트, 실행 결과, 새 EVM 윈도우 범위 필드, 가스 한도. [0.14.0의 변경 사항](/sdk/install#whats-new-0140)을 참조하세요. SDK 0.13.0(2026년 11월 11일)은 시드 경로 계정 헬퍼를 바꾸었으며, 이제 `QRC1` 복구 코드 또는 독립적인 32바이트 PQC 비밀이 필요합니다. 니모닉 계정, 서명, 체인 동작은 그대로입니다. [0.13.0의 변경 사항](/sdk/install#whats-new-0130) 참조). SDK 0.12.0은 2026년 10월 30일부터 현재 릴리스였습니다. 0.10.0과 비교하면 프리셋이 기본값으로 공개 엔드포인트를 사용하고(메인넷 `api.qore.host`, `rpc.qore.host`, `evm.qore.host`, 테스트넷은 `-testnet` 호스트이며, 이전의 기본값은 localhost였습니다), 로컬 프리셋의 체인 ID는 `qorechain-devnet`이고, 가스는 v3.2.5 이상 노드에서 정확하며(시뮬레이션 값에 1.02를 곱하고 2,000을 더함. 이전 노드에는 기존 경로가 유지됨), ML-KEM-1024 키 레지스트리를 지원하고(등록, 삭제, 그리고 `/qorechain/pqc/v1/kem/\{address\}` 조회), [체인 개발자 키트](#group-chain-dev-sdk)가 포함됩니다. 하이브리드 서명은 변경되지 않았습니다. Python, Rust, Go, Java 패키지는 0.10.0에서 곧바로 0.12.0이 되었고, npm 패키지 다섯 개에는 키트 내용을 담은 0.11.0(2026년 10월 29일)도 있었으나 0.12.0이 이를 대체합니다.
 
 ### QoreSign {#group-qoresign}
 
@@ -170,11 +170,11 @@ TypeScript 패키지에는 `@qorechain/qoresign/network` 하위 경로가 있고
 | [`@qorechain/asset-kit`](https://www.npmjs.com/package/@qorechain/asset-kit) | TypeScript (제안용 클라이언트) | 0.1.0 | `npm install @qorechain/asset-kit` | Published |
 | [`qorechain-asset-kit`](https://pypi.org/project/qorechain-asset-kit/) | Python 3.10+ (제안용 클라이언트, `qorechain_asset_kit`로 import) | 0.1.0 | `pip install qorechain-asset-kit` | Published |
 
-### 체인 개발자 키트 (SDK 0.16.2) {#group-chain-dev-sdk}
+### 체인 개발자 키트 (SDK 0.17.0) {#group-chain-dev-sdk}
 
 페이지: [체인 개발자 키트](/developer-tools/chain-dev-sdk). 소스: [qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk). Solidity 및 스마트 컨트랙트 팀을 위한 QoreChain SDK의 일부입니다. `@qorechain/evm`의 viem 체인 정의와 EVM 인가 윈도우 헬퍼, `create-qorechain-dapp` 템플릿 네 가지(Foundry, Hardhat 3, wagmi를 쓰는 viem, QoreChain Native 토큰), EVM 퀵스타트, 그리고 QoreChain EVM이 Ethereum과 어떻게 다른지 설명하는 페이지로 구성됩니다.
 
-**라이브이며 SDK 0.16.2에 포함되어 있습니다**(0.12.0부터): 별도의 패키지는 없습니다. [SDK 표](#group-sdk)의 패키지를 설치하세요(체인 정의와 윈도우 헬퍼는 `@qorechain/evm` 0.16.2, 템플릿은 `create-qorechain-dapp` 0.16.2). 키트 내용은 npm에 0.11.0(2026년 10월 29일)으로 처음 나타났으며, 0.12.0이 이를 대체합니다.
+**라이브이며 SDK 0.17.0에 포함되어 있습니다**(0.12.0부터): 별도의 패키지는 없습니다. [SDK 표](#group-sdk)의 패키지를 설치하세요(체인 정의와 윈도우 헬퍼는 `@qorechain/evm` 0.17.0, 템플릿은 `create-qorechain-dapp` 0.17.0). 키트 내용은 npm에 0.11.0(2026년 10월 29일)으로 처음 나타났으며, 0.12.0이 이를 대체합니다.
 
 ### 롤업 개발 키트 (RDK) {#group-rdk}
 

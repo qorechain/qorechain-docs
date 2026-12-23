@@ -608,7 +608,7 @@ qorechaind tx pqc rotate-key --old-derivation bridge --new-derivation adapter \
 
 `--old-derivation`（`bridge` または `adapter`）は、必ずご自身で指定してください。
 
-**ニーモニックの綴り。** ニーモニックの正規形は、単語を小文字にし、1 つのスペースで区切ったものです。v3.3.0 の `qorechaind` は、入力されたものをその形に変換するため、別の綴りから導出された鍵を再構築できません。SDK は 0.16.1 から再構築できます。`detectPqcDerivation` は、登録済みの鍵がどの導出によるものかを示し（`canonical`、`raw-spelling`、`legacy`、`unknown`）、`rotatePqcKeyMsgFromRawSpelling` は正規の鍵へのローテーションを構築します。
+**ニーモニックの綴り。** ニーモニックの正規形は、単語を小文字にし、1 つのスペースで区切ったものです。v3.3.0 の `qorechaind` は、入力されたものをその形に変換するため、別の綴りから導出された鍵を再構築できません。SDK は 0.16.1 から再構築できます。`detectPqcDerivation` は、登録済みの鍵がどの導出によるものかを示し（`canonical`、`raw-spelling`、`legacy`、`unknown`）、`rotatePqcKeyMsgFromRawSpelling` は正規の鍵へのローテーションを構築します。`unknown` は鍵が失われたという意味ではありません。後の世代の鍵や、パスルールの鍵である可能性があります。SDK 0.17.0 以降、`resolvePqcKey` は[両方の導出ルール](/sdk/concepts/accounts-pqc#pqc-derivation-rules)を検索します。
 
 :::warning ローテーションすると委任した権限が取り消されます（v3.3.0）
 アカウントがポスト量子鍵をローテーションすると、そのアカウントが与えた<strong>すべての authz グラントと手数料アローワンス、およびすべてのリンクされた鍵が、同じトランザクションで取り消されます</strong>（テストネットでは v3.3.0 以降）。ローテーションの前にそれらを控えておき、後で設定し直してください。ローテーションはアンボンドとは異なります。ステークされたコインには影響しません。

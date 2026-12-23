@@ -9,16 +9,16 @@ sidebar_position: 21
 
 3つのコマンドラインツールで、QoreChain プロジェクトを何もない状態から、型付きでビルド可能な出発点まで進められます。Node.js で作業するアプリケーション開発者（dApp）とロールアップオペレーター向けです。
 
-* **`create-qorechain-dapp`**（0.16.2。0.13.1 のテンプレート修正も含みます）は、[QoreChain SDK](/sdk/overview) をベースにした7つのテンプレートから dApp をスキャフォールドします。7つのうち4つ（`foundry`、`hardhat`、`viem-wagmi`、`cosmwasm`）は[チェーン開発者キット](/developer-tools/chain-dev-sdk)に属します。
+* **`create-qorechain-dapp`**（0.17.0。0.13.1 のテンプレート修正も含みます）は、[QoreChain SDK](/sdk/overview) をベースにした7つのテンプレートから dApp をスキャフォールドします。7つのうち4つ（`foundry`、`hardhat`、`viem-wagmi`、`cosmwasm`）は[チェーン開発者キット](/developer-tools/chain-dev-sdk)に属します。
 * **`create-qorechain-rollup`**（0.10.0）は、TypeScript の[ロールアップ開発キット](/rollups/overview)をベースにした6つのテンプレートからロールアップのプロジェクトをスキャフォールドします。
 * **`qorollup`** は `@qorechain/rdk-cli` パッケージ（0.10.0）のコマンドで、オペレーター向けのコマンドラインです。プリフライトチェック、ロールアップの作成と監視、ライブパラメータの読み取りを行います。
 
-このページは、2026年10月27日に npm からインストールした公開パッケージの内容と、2026年11月4日にインストールした `create-qorechain-dapp` 0.12.0 を反映しています。現在のバージョンは 0.16.2（npm、2026年12月22日）です。0.16.0 以降、`foundry` と `hardhat` のテンプレートは、`QORE_WINDOW_TARGETS` が設定されていればそこに含まれるアドレス向けに EVM ウィンドウを開き、設定されていなければスコープなしのウィンドウ（デプロイにはこれが必要です）を開きます。以下で説明する 0.13.1 のテンプレート変更は、新たにインストールして確認したものではなく、パッケージのリリースノートに基づいており、0.14.0 に含まれています。概念的なガイドは[ロールアップのデプロイ](/rollups/deploying-a-rollup)と [SDK CLI リファレンス](/sdk/reference/cli)です。
+このページは、2026年10月27日に npm からインストールした公開パッケージの内容と、2026年11月4日にインストールした `create-qorechain-dapp` 0.12.0 を反映しています。現在のバージョンは 0.17.0（npm、2026年12月23日）です。0.16.0 以降、`foundry` と `hardhat` のテンプレートは、`QORE_WINDOW_TARGETS` が設定されていればそこに含まれるアドレス向けに EVM ウィンドウを開き、設定されていなければスコープなしのウィンドウ（デプロイにはこれが必要です）を開きます。以下で説明する 0.13.1 のテンプレート変更は、新たにインストールして確認したものではなく、パッケージのリリースノートに基づいており、0.14.0 に含まれています。概念的なガイドは[ロールアップのデプロイ](/rollups/deploying-a-rollup)と [SDK CLI リファレンス](/sdk/reference/cli)です。
 
 ## 革新的な点 {#innovations}
 
 * **CI 向けの非対話型スキャフォールド。** すべてのプロンプトにフラグがあります: `--template`、`--network`、`--package-manager`、`--yes`（デフォルトを受け入れる）、`--no-install`。パイプラインは、ターミナルなしで1つのコマンドからプロジェクトを生成してビルドできます。
-* **テンプレートは最新のパッケージに固定されています。** dApp テンプレートは `@qorechain/sdk` `^0.16.2`（EVM テンプレートは `@qorechain/evm` `^0.16.2` にも）に、ロールアップテンプレートは `@qorechain/rdk` `^0.10.0` に依存しています。以前のスキャフォルダー（0.8.0）は、稼働中のネットワークに署名できない SDK に解決される範囲指定を書き出していましたが、現行のものではそうなりません。
+* **テンプレートは最新のパッケージに固定されています。** dApp テンプレートは `@qorechain/sdk` `^0.17.0`（EVM テンプレートは `@qorechain/evm` `^0.17.0` にも）に、ロールアップテンプレートは `@qorechain/rdk` `^0.10.0` に依存しています。以前のスキャフォルダー（0.8.0）は、稼働中のネットワークに署名できない SDK に解決される範囲指定を書き出していましたが、現行のものではそうなりません。
 * **ロールアップテンプレートはユースケースごとに有効な設定を備えています。** 各ロールアップテンプレートは、RDK の互換性マトリクスが受け入れる、決済、シーケンサー、データアベイラビリティ、ガス、VM の組み合わせを設定しており、スキャフォルダーは何かを作成する前に、現時点のステークと作成時のバーン額を表示します。
 * **足りないものを名指しするプリフライトコマンド。** `qorollup doctor`（ロールアップテンプレート内では `npm run doctor`）は、REST エンドポイントが応答すること、モジュールパラメータを読み取れること、エンドポイントが指定したネットワークであること、署名者が設定されていることを確認し、チェックごとに1行を出力します。テンプレート内では、ロールアップの設定を互換性マトリクスに照らして検証することもします。
 * **ハイブリッド署名がテンプレートに組み込まれています。** ロールアップテンプレートは、小さな `signer.ts` を通じて接続します。これはニーモニックからアカウントの ML-DSA-87 鍵を導出し（または生の秘密鍵とともにシードを受け取り）、両ネットワークが Native レーンで必須とするハイブリッド署名を行います。`rollup-app` dApp テンプレートも同じことを行い、`QORE_BROADCAST=1` を設定しない限りドライランとして動作します。
@@ -170,7 +170,7 @@ qorollup create --rollup-id my-roll --profile defi --dry-run --network testnet
 
 | レジストリ | パッケージ | バージョン | リンク |
 | --- | --- | --- | --- |
-| npm | `create-qorechain-dapp`（コマンド `create-qorechain-dapp`） | 0.16.2 | https://www.npmjs.com/package/create-qorechain-dapp |
+| npm | `create-qorechain-dapp`（コマンド `create-qorechain-dapp`） | 0.17.0 | https://www.npmjs.com/package/create-qorechain-dapp |
 | npm | `create-qorechain-rollup`（コマンド `create-qorechain-rollup`） | 0.10.0 | https://www.npmjs.com/package/create-qorechain-rollup |
 | npm | `@qorechain/rdk-cli`（コマンド `qorollup`） | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk-cli |
 | npm | `@qorechain/rdk`（テンプレートが使用するライブラリ） | 0.10.0 | https://www.npmjs.com/package/@qorechain/rdk |

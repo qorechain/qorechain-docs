@@ -487,6 +487,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 wenn Sie es benötigen (z. B. um bis zum Abschluss der Rotation weiter zu
 signieren).
 
+Diese Hilfsfunktion deckt den kanonischen Schlüssel, den Legacy-Schlüssel und den Schlüssel der
+Roh-Schreibweise ab. Um einen Schlüssel auf seine nächste Generation zu rotieren (SDK 0.17.0), siehe
+[Zur nächsten Generation rotieren](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Weiter
 
 - [Accounts & PQC-Signierung](/sdk/concepts/accounts-pqc) — vereinheitlichte

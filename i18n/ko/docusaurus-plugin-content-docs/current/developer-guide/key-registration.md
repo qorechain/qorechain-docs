@@ -609,7 +609,7 @@ qorechaind tx pqc rotate-key --old-derivation bridge --new-derivation adapter \
 
 `--old-derivation`은 항상 직접 지정하세요(`bridge` 또는 `adapter`).
 
-**니모닉 철자.** 니모닉의 표준 형태는 단어를 소문자로, 공백 하나로 구분한 것입니다. v3.3.0 `qorechaind`는 입력받은 것을 그 형태로 변환하므로, 다른 철자에서 파생된 키는 다시 만들 수 없습니다. SDK는 0.16.1부터 가능합니다. `detectPqcDerivation`은 등록된 키를 만든 파생 방식을 알려 주고(`canonical`, `raw-spelling`, `legacy` 또는 `unknown`), `rotatePqcKeyMsgFromRawSpelling`은 표준 키로의 로테이션을 구성합니다.
+**니모닉 철자.** 니모닉의 표준 형태는 단어를 소문자로, 공백 하나로 구분한 것입니다. v3.3.0 `qorechaind`는 입력받은 것을 그 형태로 변환하므로, 다른 철자에서 파생된 키는 다시 만들 수 없습니다. SDK는 0.16.1부터 가능합니다. `detectPqcDerivation`은 등록된 키를 만든 파생 방식을 알려 주고(`canonical`, `raw-spelling`, `legacy` 또는 `unknown`), `rotatePqcKeyMsgFromRawSpelling`은 표준 키로의 로테이션을 구성합니다. `unknown`이라고 해서 키를 잃은 것은 아닙니다. 이후 세대의 키이거나 경로 규칙의 키일 수 있습니다. SDK 0.17.0부터 `resolvePqcKey`는 [두 파생 규칙](/sdk/concepts/accounts-pqc#pqc-derivation-rules)을 모두 검색합니다.
 
 :::warning 로테이션하면 위임한 권한이 철회됩니다 (v3.3.0)
 계정이 양자내성 키를 로테이션하면 **그 계정이 부여한 모든 authz 권한 부여와 수수료 허용량, 그리고 모든 연결된 키가 같은 트랜잭션에서 철회됩니다**(v3.3.0부터 테스트넷). 로테이션하기 전에 이를 기록해 두고 이후에 다시 설정하세요. 로테이션은 언본딩과 다릅니다. 스테이킹된 코인은 건드리지 않습니다.

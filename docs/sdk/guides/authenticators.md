@@ -472,6 +472,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 `derivePqcLegacy(mnemonic)` reproduces the legacy keypair on its own when you
 need it (e.g. to keep signing until the rotation lands).
 
+This helper covers the canonical, legacy and raw-spelling keys. To rotate a key to
+its next generation (SDK 0.17.0), see
+[Rotate to the next generation](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Next
 
 - [Accounts & PQC signing](/sdk/concepts/accounts-pqc) — unified accounts and

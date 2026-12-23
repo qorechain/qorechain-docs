@@ -158,6 +158,11 @@ Jede Sprache hat dieselbe Funktion (Python `derive_pqc_canonical`, Go
 und dieselben `{ address, mnemonic }` ergeben in allen denselben Schlüssel (für
 TypeScript, Python, Go und Rust im Oktober 2026 geprüft).
 
+Dies ist Generation 0 der Phrasenregel, der Schlüssel, den ein neues Konto
+registriert. Ein Konto, dessen Schlüssel rotiert wurde oder das von einer Wallet
+mit der Pfadregel erstellt wurde, hat einen anderen registrierten Schlüssel: siehe
+[Die beiden Ableitungsregeln](#pqc-derivation-rules).
+
 ### Senden auf der Native-Lane mit dem Eth-Key
 
 Ein Unified Account signiert Transaktionen auf dem Native-Pfad mit dem
@@ -478,6 +483,132 @@ fortgeschrittene Anwendungsfälle exportiert.
 > Live-Netzwerk für Cosmos-Transaktionen. Die lokalen Sign-/Verify-Primitiven
 > und Tx-Building-Hilfsfunktionen stehen bereits heute zur Verfügung.
 
+## Die beiden Ableitungsregeln für ML-DSA-Schlüssel {#pqc-derivation-rules}
+
+Seit SDK **0.17.0** gibt es zwei offizielle Regeln, die den ML-DSA-87-Schlüssel
+eines Kontos aus seiner Wiederherstellungsphrase ableiten. Java erhält sie mit
+Java 0.17.0, nach dem 1. Januar 2027. In beiden Regeln ist `address` die
+`qor1`-Adresse des Kontos in Kleinbuchstaben (eine `0x`-Adresse wird als ihre
+`qor1`-Form gelesen) und `n` die Generation, dezimal geschrieben.
+
+**Regel 1, die Phrasenregel**, ist für Wallets, die die Wörter der Phrase
+besitzen. `phrase` ist die kanonische BIP-39-Schreibweise (Kleinbuchstaben,
+einzelne Leerzeichen).
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Generation 0 ist der kanonische Schlüssel von oben (`derivePqcCanonical`). Die
+Generationen 1 bis 32 werden für die Rotation verwendet.
+
+**Regel 2, die Pfadregel**, ist für Wallets, die BIP-32-Knoten erhalten, aber nie
+die Phrase.
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+`||` bedeutet, dass auf die Textbytes die 32 Bytes des privaten Schlüssels des
+Knotens folgen.
+
+### Den Schlüssel finden, den ein Konto verwendet {#pqc-key-resolver}
+
+Nehmen Sie für ein bestehendes Konto nicht Generation 0 an. `resolvePqcKey` liest
+den registrierten Schlüssel aus `GET /qorechain/pqc/v1/account/{address}` und
+gibt die Regel, die Generation und das dazu passende Schlüsselpaar zurück.
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+Die Kandidaten werden in dieser Reihenfolge geprüft:
+
+1. Regel 1, Generation 0;
+2. Regel 1, Generationen 1 bis 32;
+3. Regel 2, Generationen 0 bis 32;
+4. der Legacy-Schlüssel, `SHAKE-256` der Phrase wie gespeichert;
+5. der Schlüssel der Roh-Schreibweise, Regel 1 Generation 0 über die Phrase genau
+   wie eingegeben.
+
+Die letzten beiden werden nur erkannt, nie erzeugt, und brauchen eine gültige
+BIP-39-Phrase. Wenn Sie den registrierten öffentlichen Schlüssel bereits haben,
+führt `resolvePqcKeyOffline(address, phrase, registeredPublicKey)` dieselbe Suche
+ohne das Netzwerk durch.
+
+Wenn nichts passt, löst der Aufruf einen Fehler der Art `pqc_key_not_found` aus,
+mit dem Grund `no-match` (ein Schlüssel ist registriert, aber kein Kandidat
+entspricht ihm) oder `not-registered` (das Konto hat keinen Schlüssel).
+**Signieren Sie nicht** im ersten Fall. Ein Netzwerk- oder HTTP-Fehler wird als
+anderer Fehler gemeldet, nie als `not-registered`.
+
+Eine optionale Option `cache` merkt sich die gefundene Regel und Generation je
+Adresse. Sie speichert nie Schlüsselmaterial. In TypeScript passt eine `Map`. Wenn
+sich der Schlüssel auf der Chain geändert hat, wird der Eintrag entfernt und die
+vollständige Suche läuft erneut.
+
+### Zur nächsten Generation rotieren {#pqc-next-rotation}
+
+`nextPqcKeyRotation` liefert die nächste Regel und Generation, und
+`derivePqcNextRotation` leitet auch das zugehörige Schlüsselpaar ab. Die Rotation
+bleibt innerhalb der Regel des aktuellen Schlüssels. Ein Legacy-Schlüssel oder
+ein Schlüssel der Roh-Schreibweise wechselt zu Regel 1 Generation 0.
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+Generation 32 ist die letzte. Danach löst der Aufruf `pqc_generation_exhausted`
+aus. Es gibt keinen Überlauf zum Anfang: Übertragen Sie die Mittel auf ein neues
+Konto. Eine Rotation widerruft außerdem delegierte Berechtigungen (v3.3.0): siehe
+[Der Schlüssel passt nicht](/developer-guide/key-registration#mismatch).
+
+### Namen in den einzelnen Sprachen {#pqc-rule-names}
+
+| Sprache | Regeln | Resolver | Nächste Rotation |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go (Paket `authenticator`) | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java (ab 0.17.0, Klasse `PqcRules`) | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### Gleiche Phrase, verschiedene Wallets {#pqc-wallet-accounts}
+
+Die obigen Regeln wählen den Post-Quanten-Schlüssel einer Adresse. Die Adresse
+selbst stammt aus dem klassischen Schlüssel. Konten der Cosmos-Art sind in jeder
+Wallet gleich. Eth-native Konten können abweichen: Das SDK und QoreX leiten sie
+unter `m/44'/60'/0'/0/i` ab, während manche pfadbasierten Signierer, etwa
+Hardware-Wallets, `m/44'/118'/0'/0/i` mit einer Adresse im eth-Stil verwenden. Das
+ergibt für dieselbe Phrase ein anderes Konto, das nicht nach QoreX oder ins SDK
+übertragbar ist.
+
 ## PQC-Schlüsselrotation
 
 Seit SDK 0.7.0 kann ein Konto seinen ML-DSA-87-Schlüssel auf einen neuen
@@ -487,7 +618,8 @@ alten `shake256(mnemonic)`-Schlüssel auf den adressgebundenen
 `rotatePqcKeyMsgFromMnemonic` (beide Schlüssel signieren die Rotationsbytes
 gemeinsam). Ein vollständiges Beispiel finden Sie unter
 [Schlüsselrotation](/sdk/guides/authenticators#key-rotation) im
-Authenticators-Guide.
+Authenticators-Guide. Um von einer Generation zur nächsten zu rotieren, siehe
+[Zur nächsten Generation rotieren](#pqc-next-rotation).
 
 ## Algorithmus-Identifikatoren
 

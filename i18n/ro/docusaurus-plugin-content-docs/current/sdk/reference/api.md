@@ -151,9 +151,9 @@ program-id.
 
 | Limbaj | Documentație generată | Instalare |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), docstring-uri pe API-ul public | `pip install qorechain-sdk` la `0.16.2` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.16.2` (tag `packages/go/v0.16.2`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.16.2; import `qorechain`) |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/), docstring-uri pe API-ul public | `pip install qorechain-sdk` la `0.17.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.17.0` (tag `packages/go/v0.17.0`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.17.0; import `qorechain`) |
 | Java | Javadoc pe Maven Central | `io.github.qorechain:qorechain-sdk:0.16.1` |
 
 Fiecare pachet oglindește aceeași suprafață (preseturi de rețea, utilitare

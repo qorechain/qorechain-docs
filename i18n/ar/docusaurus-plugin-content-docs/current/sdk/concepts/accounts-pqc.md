@@ -156,6 +156,11 @@ pqcSeed = shake256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic, 32)
 ويعطي `{ address, mnemonic }` نفسه المفتاح نفسه في جميعها (جرى التحقق من
 TypeScript وPython وGo وRust في أكتوبر 2026).
 
+هذا هو الجيل 0 من قاعدة العبارة، وهو المفتاح الذي يسجّله الحساب الجديد. أما
+الحساب الذي دُوِّر مفتاحه، أو أنشأته محفظة تستخدم قاعدة المسار، فله مفتاح مسجَّل
+مختلف: راجع
+[قاعدتَي الاشتقاق](#pqc-derivation-rules).
+
 ### الإرسال على مسار Native باستخدام مفتاح eth
 
 يوقّع الحساب الموحّد معاملات مسار Native بمخطط `eth_secp256k1`: التوقيع
@@ -462,6 +467,124 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 > cosmos. أما العمليات الأولية المحلية للتوقيع/التحقق وأدوات بناء المعاملات
 > فمتاحة اليوم.
 
+## قاعدتا اشتقاق مفتاح ML-DSA {#pqc-derivation-rules}
+
+منذ SDK **0.17.0** توجد قاعدتان رسميتان تشتقان مفتاح ML-DSA-87 للحساب من عبارة
+الاسترجاع الخاصة به. وتحصل عليهما Java مع Java 0.17.0 بعد 1 يناير 2027. في
+القاعدتين كلتيهما، `address` هو عنوان `qor1` للحساب بأحرف صغيرة (ويُقرأ عنوان
+`0x` بصيغته `qor1`)، و`n` هو الجيل مكتوبًا بالنظام العشري.
+
+**القاعدة 1، قاعدة العبارة**، مخصّصة للمحافظ التي تحتفظ بكلمات العبارة.
+و`phrase` هي الصيغة القانونية وفق BIP-39 (أحرف صغيرة ومسافات مفردة).
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+الجيل 0 هو المفتاح القانوني المذكور أعلاه (`derivePqcCanonical`). وتُستخدم
+الأجيال من 1 إلى 32 للتدوير.
+
+**القاعدة 2، قاعدة المسار**، مخصّصة للمحافظ التي تحصل على عُقد BIP-32 دون
+العبارة أبدًا.
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+تعني `||` أن بايتات النص تتبعها البايتات الـ 32 للمفتاح الخاص للعقدة.
+
+### العثور على المفتاح الذي يستخدمه الحساب {#pqc-key-resolver}
+
+لا تفترض الجيل 0 لحساب موجود. تقرأ `resolvePqcKey` المفتاح المسجَّل من
+`GET /qorechain/pqc/v1/account/{address}` وتُرجع القاعدة والجيل وزوج المفاتيح
+المطابق له.
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+تُجرَّب المرشحات بهذا الترتيب:
+
+1. القاعدة 1، الجيل 0؛
+2. القاعدة 1، الأجيال من 1 إلى 32؛
+3. القاعدة 2، الأجيال من 0 إلى 32؛
+4. المفتاح القديم، `SHAKE-256` للعبارة كما هي مخزَّنة؛
+5. مفتاح الكتابة الخام، أي القاعدة 1 الجيل 0 على العبارة كما كُتبت تمامًا.
+
+الأخيران يُتعرَّف عليهما فقط ولا يُنشآن أبدًا، ويحتاجان إلى عبارة BIP-39 صالحة.
+وإذا كان المفتاح العام المسجَّل لديك بالفعل، فإن
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)` تجري البحث نفسه دون
+الشبكة.
+
+عندما لا يتطابق شيء، يُطلق الاستدعاء خطأ من النوع `pqc_key_not_found`، بسبب
+`no-match` (مفتاح مسجَّل لكن لا يساويه أي مرشح) أو `not-registered` (لا مفتاح
+للحساب). **لا توقّع** في الحالة الأولى. ويُبلَّغ عن فشل الشبكة أو HTTP بوصفه خطأ
+مختلفًا، لا بوصفه `not-registered` أبدًا.
+
+يتذكّر خيار `cache` الاختياري القاعدة والجيل المطابقين لكل عنوان. ولا يحتفظ
+بمادة المفاتيح أبدًا. ويصلح `Map` في TypeScript. وإذا تغيّر المفتاح على السلسلة،
+تُحذف المُدخلة ويُجرى البحث الكامل من جديد.
+
+### التدوير إلى الجيل التالي {#pqc-next-rotation}
+
+تعطي `nextPqcKeyRotation` القاعدة والجيل التاليين، وتشتق
+`derivePqcNextRotation` زوج مفاتيحه أيضًا. ويبقى التدوير ضمن قاعدة المفتاح
+الحالي. أما المفتاح القديم أو مفتاح الكتابة الخام فينتقل إلى القاعدة 1 الجيل 0.
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+الجيل 32 هو الأخير. وبعده يُطلق الاستدعاء `pqc_generation_exhausted`. لا يوجد
+التفاف إلى البداية: انقل الأموال إلى حساب جديد. ويلغي التدوير أيضًا الصلاحيات
+المفوَّضة (v3.3.0): راجع
+[المفتاح غير مطابق](/developer-guide/key-registration#mismatch).
+
+### الأسماء في كل لغة {#pqc-rule-names}
+
+| اللغة | القواعد | المُحلِّل | التدوير التالي |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go (الحزمة `authenticator`) | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java (ابتداءً من 0.17.0، الصنف `PqcRules`) | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### العبارة نفسها، محافظ مختلفة {#pqc-wallet-accounts}
+
+تختار القواعد أعلاه المفتاح ما بعد الكمّي لعنوان واحد. أما العنوان نفسه فيأتي من
+المفتاح الكلاسيكي. حسابات Cosmos متطابقة في كل محفظة. وقد تختلف حسابات
+eth-native: إذ يشتقها SDK وQoreX على `m/44'/60'/0'/0/i`، بينما تستخدم بعض
+الموقِّعات القائمة على المسار، مثل المحافظ العتادية، `m/44'/118'/0'/0/i` مع عنوان
+بأسلوب eth. ويعطي ذلك حسابًا مختلفًا للعبارة نفسها، لا يمكن نقله إلى QoreX أو
+SDK.
+
 ## تدوير مفتاح PQC
 
 منذ SDK 0.7.0 يمكن للحساب تدوير مفتاح ML-DSA-87 الخاص به إلى مفتاح جديد
@@ -470,7 +593,8 @@ v2: "qorechain-pqc-hybrid-v2" ‖ BE64(len chainId) ‖ chainId ‖ BE32(len B0)
 `shake256("qorechain:pqc:v1|addr|mnemonic")` — عبر
 `rotatePqcKeyMsgFromMnemonic` (يوقّع كلا المفتاحين بايتات التدوير توقيعًا
 مزدوجًا). راجع [تدوير المفاتيح](/sdk/guides/authenticators#key-rotation) في
-دليل المُصادِقين للاطلاع على مثال كامل.
+دليل المُصادِقين للاطلاع على مثال كامل. وللتدوير من جيل إلى الجيل التالي، راجع
+[التدوير إلى الجيل التالي](#pqc-next-rotation).
 
 ## معرِّفات الخوارزميات
 

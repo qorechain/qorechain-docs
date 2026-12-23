@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-게시된 모든 도구(`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge` ≥0.1.1)가 이와 동일한 키를 파생하므로, 어떤 툴링을 사용하든 하나의 니모닉은 하나의 키를 생성합니다. CLI에서 키를 복구하려면(니모닉은 stdin으로 입력):
+`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge`(0.1.1 이상)는 이와 동일한 키를 파생하므로, 새 계정은 어느 것에서든 같은 키를 얻습니다. 이것은 문구 규칙의 0세대입니다. SDK 0.17.0은 로테이션 세대와, 문구를 전혀 보지 않는 지갑을 위한 두 번째 규칙을 추가하므로 기존 계정에 등록된 키는 다를 수 있습니다. [두 가지 ML-DSA 키 파생 규칙](/sdk/concepts/accounts-pqc#pqc-derivation-rules)을 참조하고, `resolvePqcKey`로 해당 키를 찾으세요. CLI에서 0세대 키를 복구하려면(니모닉은 stdin으로 입력):
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ qorechaind tx pqc recover-key mykey qor1youraddress... --derivation bridge < mne
 
 ## 키 로테이션 (동일 알고리즘) {#key-rotation}
 
-체인 버전 **v3.1.85**부터 **`MsgRotatePQCKey`**가 계정의 ML-DSA-87 키를 **동일한 알고리즘 내에서** 로테이션합니다 — 이전에는 등록이 일회성이었고 `MigratePQCKey`는 알고리즘 간 전환만 가능했습니다. 레거시 방식으로 파생된 키를 표준(canonical) 주소 바인딩 파생 방식으로 마이그레이션하거나, 유출된 키를 폐기하는 데 사용하세요.
+체인 버전 **v3.1.85**부터 **`MsgRotatePQCKey`**가 계정의 ML-DSA-87 키를 **동일한 알고리즘 내에서** 로테이션합니다 — 이전에는 등록이 일회성이었고 `MigratePQCKey`는 알고리즘 간 전환만 가능했습니다. 레거시 방식으로 파생된 키를 표준(canonical) 주소 바인딩 파생 방식으로 마이그레이션하거나, 유출된 키를 폐기하는 데 사용하세요. SDK 0.17.0에서는 문구에서 파생한 키의 [다음 세대](/sdk/concepts/accounts-pqc#pqc-next-rotation)로 로테이션할 수도 있으므로, 새 키를 계속 복구할 수 있습니다.
 
 로테이션은 **이중 서명(dual-signed)** 방식입니다: 이전 키와 새 키가 모두 도메인 분리된 메시지 `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"`에 서명합니다. 재사용(replay)은 구조적으로 불가능합니다 — 일단 로테이션되면 이전 키는 더 이상 등록된 키와 일치하지 않으므로 동일한 메시지를 다시 적용할 수 없습니다. 로테이션은 **루트 키 전용** 작업이며([인증자(authenticator)](/developer-guide/account-abstraction#authenticators)에 절대 위임할 수 없음), 트랜잭션 자체는 여전히 *이전* 키로 하이브리드 서명되어 현재 소유권을 증명합니다.
 
@@ -285,7 +285,7 @@ QoreChain의 지갑 호환 **하이브리드 확장 서명 바이트(sign-bytes)
 이 하이브리드 서명을 생성하는 방법은 세 가지입니다:
 
 * **CLI** — `qorechaind tx pqc cosign`이 트랜잭션에 Dilithium-5 공동 서명을 첨부하고 브로드캐스트합니다(`qorechaind tx pqc gen-key` 실행 및 키 등록 이후). 릴리스 바이너리에만 포함되어 있습니다. [트랜잭션 명령어](/cli-reference/transaction-commands)를 참조하세요.
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.16.2)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid`(sign-bytes 형식이 결정되도록 `rest`를 전달하세요)가 TypeScript, Python, Go, Rust, Java에서 동일한 작업을 수행하며, TypeScript에서는 `client.connectTx(signer, { pqcKeypair })`(SDK 0.9.0 이상, 현재 릴리스는 0.17.0)가 모든 트랜잭션을 하이브리드로 서명합니다. 먼저 키를 등록하세요(위 참조). [SDK 계정 및 PQC 서명](/sdk/concepts/accounts-pqc)을 참조하세요.
 * **`qorechain-pqc` 직접 사용** — 지원되는 6개 언어 중 하나로 SDK 외부에서 툴링을 구축하는 경우, `hybridSignBytes`로 서명 바이트를 프레이밍하고 `mldsa.sign`으로 Dilithium-5 서명을 생성하세요.
 
 ## 온체인 풋프린트 최적화

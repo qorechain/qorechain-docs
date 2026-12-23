@@ -49,7 +49,7 @@ ouverts aux comptes ordinaires (sur le testnet, l'instanciation est ouverte et l
 xQORE et l'abstraction de gas ne sont pas disponibles. Chaque guide rappelle la réserve là où elle
 s'applique.
 
-Le SDK publié (0.16.2 ; Java 0.16.1) signe sous la forme que vérifient les deux réseaux
+Le SDK publié (0.17.0 ; Java 0.16.1) signe sous la forme que vérifient les deux réseaux
 (sign-bytes hybrides v2, déterminés à partir de l'état de la chaîne), et le format de signature,
 les adresses, les décimales, les memos et les frais n'ont pas changé dans la v3.2.3, la v3.2.4 ni la v3.2.5 ni la v3.2.6 (le mainnet a exécuté la v3.2.7 à partir du 12 novembre 2026,
 hauteur 4,164,600, proposition de gouvernance 16, après la v3.2.6 le 4 novembre, a exécuté la v3.2.8 à partir du 18 novembre 2026, hauteur 4,273,000, proposition de gouvernance 17, a exécuté la v3.2.9 à partir du 26 novembre 2026, hauteur 4,420,000, proposition de gouvernance 18, a exécuté la v3.2.10 à partir du 9 décembre 2026, hauteur 4,653,500, proposition de gouvernance 21, et exécute la v3.3.0 depuis le 22 décembre 2026, hauteur 4,881,500, proposition de gouvernance 22 ; le testnet a appliqué la v3.2.6 le 27 octobre, la v3.2.7 le 6 novembre, la v3.2.8 le 12 novembre, la v3.2.9 le 20 novembre et la v3.2.10 le 24 novembre, et exécute la v3.3.0 depuis le 8 décembre 2026, hauteur 11,529,500, proposition accélérée 73 du testnet ; le SDK 0.14.0 a des constructeurs pour les ajouts de la v3.2.8, et les nouvelles règles de la v3.2.8 s'appliquent sur les deux réseaux ; les messages de la v3.2.7 sont sur le mainnet depuis le 12 novembre 2026). Il porte
@@ -128,15 +128,15 @@ de lecture.
 
 | Package | Langage | Installation | Statut |
 | --- | --- | --- | --- |
-| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publié (npm, v0.16.2) |
-| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publié (PyPI, v0.16.2) |
-| `qorechain-sdk` (module Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publié (proxy Go, tag `packages/go/v0.16.2`) |
-| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publié (crates.io, v0.16.2) |
+| `@qorechain/sdk` | TypeScript | `npm i @qorechain/sdk` | Publié (npm, v0.17.0) |
+| `qorechain-sdk` | Python | `pip install qorechain-sdk` (import `qorsdk`) | Publié (PyPI, v0.17.0) |
+| `qorechain-sdk` (module Go) | Go | `go get github.com/qorechain/qorechain-sdk/packages/go/...` | Publié (proxy Go, tag `packages/go/v0.17.0`) |
+| `qorechain-sdk` | Rust | `cargo add qorechain-sdk` (import `qorechain`) | Publié (crates.io, v0.17.0) |
 | `io.github.qorechain:qorechain-sdk` | Java | `io.github.qorechain:qorechain-sdk:0.16.1` | Publié (Maven Central, v0.16.1 ; JDK 17+) |
-| `@qorechain/evm` | TypeScript (adaptateur EVM) | `npm i @qorechain/evm viem` | Publié (npm, v0.16.2) |
-| `@qorechain/svm` | TypeScript (adaptateur SVM) | `npm i @qorechain/svm @solana/web3.js` | Publié (npm, v0.16.2) |
-| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publié (npm, v0.16.2) |
-| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publié (npm, v0.16.2) |
+| `@qorechain/evm` | TypeScript (adaptateur EVM) | `npm i @qorechain/evm viem` | Publié (npm, v0.17.0) |
+| `@qorechain/svm` | TypeScript (adaptateur SVM) | `npm i @qorechain/svm @solana/web3.js` | Publié (npm, v0.17.0) |
+| `@qorechain/react` | TypeScript (kit React) | `npm i @qorechain/react` | Publié (npm, v0.17.0) |
+| `create-qorechain-dapp` | CLI | `npm create qorechain-dapp` | Publié (npm, v0.17.0) |
 
 > La distribution Python s'installe sous le nom `qorechain-sdk` mais
 > **s'importe sous `qorsdk`**. Tous les clients sont publiés sur leurs
@@ -152,13 +152,13 @@ ainsi que pour les modules Cosmos standard, clients de requête typés, le cycle
 de vie complet des transactions (auto-gas, décodage d'erreurs, suivi des tx,
 recherche de blocs/tx), les transactions post-quantiques hybrides et les
 abonnements WebSocket. Tous ces clients sont **publiés** : TypeScript sur npm
-(`@qorechain/sdk` 0.16.2), Python sur PyPI (`qorechain-sdk` 0.16.2, import
-`qorsdk`), Go sur le proxy de modules (tag `packages/go/v0.16.2`), Rust sur
-crates.io (`qorechain-sdk` 0.16.2), et Java sur Maven Central
-(`io.github.qorechain:qorechain-sdk` 0.16.1 ; la 0.16.2 arrive après le 1er janvier 2027). Les adaptateurs d'exécution
-EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, tous deux en 0.16.2), le kit
-`@qorechain/react` (0.16.2) et la CLI d'échafaudage `create-qorechain-dapp`
-(0.16.2) sont uniquement en TypeScript et également publiés sur npm. Voir
+(`@qorechain/sdk` 0.17.0), Python sur PyPI (`qorechain-sdk` 0.17.0, import
+`qorsdk`), Go sur le proxy de modules (tag `packages/go/v0.17.0`), Rust sur
+crates.io (`qorechain-sdk` 0.17.0), et Java sur Maven Central
+(`io.github.qorechain:qorechain-sdk` 0.16.1 ; la 0.16.2 puis la 0.17.0 arrivent après le 1er janvier 2027). Les adaptateurs d'exécution
+EVM/SVM (`@qorechain/evm`, `@qorechain/svm`, tous deux en 0.17.0), le kit
+`@qorechain/react` (0.17.0) et la CLI d'échafaudage `create-qorechain-dapp`
+(0.17.0) sont uniquement en TypeScript et également publiés sur npm. Voir
 [Installation](/sdk/install#related-packages) pour les packages complémentaires.
 
 ## Nouveautés des versions 0.6 à 0.16 {#whats-new-in-06-07-08-09-and-010}
@@ -273,6 +273,10 @@ chaîne EVM et des adresses avant la signature, un périmètre de fenêtre EVM o
 signature post-quantique par transaction, une diffusion unique puis une attente par hash, et la
 méthode de callback cross-VM. Voir
 [Ce que changent les versions 0.16.0 à 0.16.2](/sdk/install#whats-new-0160).
+
+**0.17.0, deux règles de dérivation de clé ML-DSA.** Un résolveur trouve quelle règle et quelle
+génération ont produit la clé enregistrée pour un compte. Voir
+[Ce que change la 0.17.0](/sdk/install#whats-new-0170).
 
 ## Pour aller plus loin
 

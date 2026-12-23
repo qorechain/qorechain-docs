@@ -124,8 +124,10 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### Une clé que vous pouvez récupérer {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)` dérive la clé ML-DSA-87 du compte à partir de son
-adresse et de son mnémonique : un appareil perdu est donc récupérable, et chaque langage et
-chaque wallet dérive la même clé (un mnémonique, une clé par compte). Elle ramène d'abord
+adresse et de son mnémonique : un appareil perdu est donc récupérable, et chaque langage
+dérive la même clé. Il s'agit de la génération 0 de la règle de la phrase ; un compte dont la clé a été tournée, ou
+configuré par un wallet utilisant la règle du chemin, a une autre clé (voir
+[les deux règles de dérivation](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Elle ramène d'abord
 l'adresse à sa forme `qor1…` en minuscules, de sorte que la forme `0x` d'un compte unifié
 donne la même clé. Les équivalents :
 

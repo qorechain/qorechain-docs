@@ -40,7 +40,7 @@ sidebar_position: 1
 | تدمج QoreChain بصفتك جهة حفظ أو منصة تداول (فحص العناوين، والتحقق من السحوبات، واحتساب الإيداعات) | Custody kit | [Custody kit](/developer-tools/custody-kit) |
 | تجرد التشفير في عقدة أو شبكة أو مصادر Solidity على شكل CycloneDX CBOM | QoreScan | [QoreScan](/developer-tools/qorescan) |
 | تنشئ نموذجاً أولياً لرمز أصل حقيقي مقيَّد الصلاحيات على شبكة الاختبار (ERC-3643 وCMTAT وخزائن بحصص مقيَّدة وفحص حامل ما بعد كمّي) | Asset Kit | [Asset Kit](/developer-tools/asset-kit) |
-| تبني وتختبر مشاريع Solidity أو CosmWasm على QoreChain باستخدام Foundry أو Hardhat أو viem | Chain developer kit (مضمَّن في SDK 0.16.2) | [Chain developer kit](/developer-tools/chain-dev-sdk) |
+| تبني وتختبر مشاريع Solidity أو CosmWasm على QoreChain باستخدام Foundry أو Hardhat أو viem | Chain developer kit (مضمَّن في SDK 0.17.0) | [Chain developer kit](/developer-tools/chain-dev-sdk) |
 
 ثبّت حزمة واحدة وشغّل بدايتها السريعة على شبكة الاختبار العامة أولاً. القراءات لا تحتاج حساباً ولا مفتاحاً ولا رسوماً.
 
@@ -84,17 +84,17 @@ sidebar_position: 1
 
 | الحزمة | اللغة | الإصدار | التثبيت | الحالة |
 |---|---|---|---|---|
-| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.16.2 | `npm install @qorechain/sdk` | منشورة |
-| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.16.2 | `npm install @qorechain/react @qorechain/sdk react react-dom` | منشورة. المزوّد والخطافات و`ConnectButton` وشارة حالة PQC (`PqcStatusBadge`، مع بقاء `QuantumSafeBadge` من 0.10.0) |
-| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.16.2 | `npm install @qorechain/evm viem` | منشورة. تتضمن تعريفات سلاسل viem ومساعدات نافذة EVM (راجع [Chain developer kit](#group-chain-dev-sdk)) |
-| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.16.2 | `npm install @qorechain/svm @solana/web3.js` | منشورة. مسار SVM مغلق على الشبكة الرئيسية (قراءات فقط هناك) ومفتوح على شبكة الاختبار |
-| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.16.2 | `npx create-qorechain-dapp my-dapp` | منشورة. سبعة قوالب |
-| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.16.2 | `pip install qorechain-sdk` | منشورة |
-| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.16.2 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | منشورة |
-| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.16.2 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.16.2` | منشورة |
+| [`@qorechain/sdk`](https://www.npmjs.com/package/@qorechain/sdk) | TypeScript | 0.17.0 | `npm install @qorechain/sdk` | منشورة |
+| [`@qorechain/react`](https://www.npmjs.com/package/@qorechain/react) | TypeScript (React) | 0.17.0 | `npm install @qorechain/react @qorechain/sdk react react-dom` | منشورة. المزوّد والخطافات و`ConnectButton` وشارة حالة PQC (`PqcStatusBadge`، مع بقاء `QuantumSafeBadge` من 0.10.0) |
+| [`@qorechain/evm`](https://www.npmjs.com/package/@qorechain/evm) | TypeScript | 0.17.0 | `npm install @qorechain/evm viem` | منشورة. تتضمن تعريفات سلاسل viem ومساعدات نافذة EVM (راجع [Chain developer kit](#group-chain-dev-sdk)) |
+| [`@qorechain/svm`](https://www.npmjs.com/package/@qorechain/svm) | TypeScript | 0.17.0 | `npm install @qorechain/svm @solana/web3.js` | منشورة. مسار SVM مغلق على الشبكة الرئيسية (قراءات فقط هناك) ومفتوح على شبكة الاختبار |
+| [`create-qorechain-dapp`](https://www.npmjs.com/package/create-qorechain-dapp) | TypeScript (CLI) | 0.17.0 | `npx create-qorechain-dapp my-dapp` | منشورة. سبعة قوالب |
+| [`qorechain-sdk`](https://pypi.org/project/qorechain-sdk/) | Python | 0.17.0 | `pip install qorechain-sdk` | منشورة |
+| [`qorechain-sdk`](https://crates.io/crates/qorechain-sdk) | Rust | 0.17.0 | `cargo add qorechain-sdk tokio --features tokio/macros,tokio/rt-multi-thread` | منشورة |
+| [`github.com/qorechain/qorechain-sdk/packages/go`](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) | Go | v0.17.0 | `go get github.com/qorechain/qorechain-sdk/packages/go@v0.17.0` | منشورة |
 | [`io.github.qorechain:qorechain-sdk`](https://central.sonatype.com/artifact/io.github.qorechain/qorechain-sdk) | Java (JDK 17+) | 0.16.1 | `implementation("io.github.qorechain:qorechain-sdk:0.16.1")` | منشورة (Maven Central، v0.16.1؛ JDK 17 أو أحدث) |
 
-SDK 0.16.2 هو الإصدار الحالي (22 ديسمبر 2026)؛ وJava SDK بالإصدار 0.16.1، ويأتي Java 0.16.2 بعد 1 يناير 2027. وتضيف الإصدارات من 0.16.0 إلى 0.16.2 دعم العميل لسلسلة من v3.2.9 إلى v3.3.0 وتغيّر بعض السلوك؛ راجع [ما الذي تغيّره الإصدارات من 0.16.0 إلى 0.16.2](/sdk/install#whats-new-0160). وكان 0.15.0 (19 نوفمبر 2026) و0.15.1 (Go وJava) إصداري إصلاح وتقوية. وأضاف SDK 0.14.0 (12 نوفمبر 2026) دعم العميل لسلسلة v3.2.8: إثبات الحيازة لربط المفاتيح، وقواعد الإنفاق للمفاتيح التي تنقل قيمة، وتحديثات معاملات الحوكمة بكل الحقول، ونتائج التنفيذ، وحقول نطاق نافذة EVM الجديدة، وحدود الغاز؛ راجع [ما الذي يغيّره 0.14.0](/sdk/install#whats-new-0140). وكان SDK 0.13.0 (11 نوفمبر 2026) قد غيّر مساعد الحساب على مسار البذرة، الذي صار يحتاج رمز استرداد `QRC1` أو سرّ PQC مستقلًا من 32 بايتًا؛ أما الحسابات المشتقة من عبارة ذاكرية والتوقيع وسلوك السلسلة فدون تغيير؛ راجع [ما الذي يغيّره 0.13.0](/sdk/install#whats-new-0130). وكان SDK 0.12.0 هو الحالي منذ 30 أكتوبر 2026. مقارنةً بـ 0.10.0 تستخدم الإعدادات المسبقة نقاط النهاية العامة افتراضيًا (الشبكة الرئيسية `api.qore.host` و`rpc.qore.host` و`evm.qore.host`؛ وشبكة الاختبار مضيفات `-testnet`؛ وكان الافتراضي سابقًا localhost)، وللإعداد المحلي معرّف السلسلة `qorechain-devnet`، والغاز دقيق على العقد بالإصدار v3.2.5 أو أحدث (المحاكاة مضروبة في 1.02 زائد 2,000؛ ويبقى المسار القديم للعقد الأقدم)، ويُدعم سجل مفاتيح ML-KEM-1024 (التسجيل والحذف والاستعلام عن `/qorechain/pqc/v1/kem/\{address\}`)، وتتضمن الحزمة [chain developer kit](#group-chain-dev-sdk). التوقيع الهجين دون تغيير. انتقلت حزم Python وRust وGo وJava من 0.10.0 مباشرة إلى 0.12.0؛ وللحزم الخمس على npm أيضًا إصدار 0.11.0 (29 أكتوبر 2026) بمحتوى الحزمة نفسه، يحل 0.12.0 محله.
+SDK 0.17.0 هو الإصدار الحالي (23 ديسمبر 2026)؛ وJava SDK بالإصدار 0.16.1، ويأتي Java 0.16.2 ثم 0.17.0 بعد 1 يناير 2027. ويضيف 0.17.0 [قاعدتَي اشتقاق مفتاح ML-DSA](/sdk/concepts/accounts-pqc#pqc-derivation-rules)؛ راجع [ما الذي يغيّره 0.17.0](/sdk/install#whats-new-0170). وتضيف الإصدارات من 0.16.0 إلى 0.16.2 دعم العميل لسلسلة من v3.2.9 إلى v3.3.0 وتغيّر بعض السلوك؛ راجع [ما الذي تغيّره الإصدارات من 0.16.0 إلى 0.16.2](/sdk/install#whats-new-0160). وكان 0.15.0 (19 نوفمبر 2026) و0.15.1 (Go وJava) إصداري إصلاح وتقوية. وأضاف SDK 0.14.0 (12 نوفمبر 2026) دعم العميل لسلسلة v3.2.8: إثبات الحيازة لربط المفاتيح، وقواعد الإنفاق للمفاتيح التي تنقل قيمة، وتحديثات معاملات الحوكمة بكل الحقول، ونتائج التنفيذ، وحقول نطاق نافذة EVM الجديدة، وحدود الغاز؛ راجع [ما الذي يغيّره 0.14.0](/sdk/install#whats-new-0140). وكان SDK 0.13.0 (11 نوفمبر 2026) قد غيّر مساعد الحساب على مسار البذرة، الذي صار يحتاج رمز استرداد `QRC1` أو سرّ PQC مستقلًا من 32 بايتًا؛ أما الحسابات المشتقة من عبارة ذاكرية والتوقيع وسلوك السلسلة فدون تغيير؛ راجع [ما الذي يغيّره 0.13.0](/sdk/install#whats-new-0130). وكان SDK 0.12.0 هو الحالي منذ 30 أكتوبر 2026. مقارنةً بـ 0.10.0 تستخدم الإعدادات المسبقة نقاط النهاية العامة افتراضيًا (الشبكة الرئيسية `api.qore.host` و`rpc.qore.host` و`evm.qore.host`؛ وشبكة الاختبار مضيفات `-testnet`؛ وكان الافتراضي سابقًا localhost)، وللإعداد المحلي معرّف السلسلة `qorechain-devnet`، والغاز دقيق على العقد بالإصدار v3.2.5 أو أحدث (المحاكاة مضروبة في 1.02 زائد 2,000؛ ويبقى المسار القديم للعقد الأقدم)، ويُدعم سجل مفاتيح ML-KEM-1024 (التسجيل والحذف والاستعلام عن `/qorechain/pqc/v1/kem/\{address\}`)، وتتضمن الحزمة [chain developer kit](#group-chain-dev-sdk). التوقيع الهجين دون تغيير. انتقلت حزم Python وRust وGo وJava من 0.10.0 مباشرة إلى 0.12.0؛ وللحزم الخمس على npm أيضًا إصدار 0.11.0 (29 أكتوبر 2026) بمحتوى الحزمة نفسه، يحل 0.12.0 محله.
 
 ### QoreSign {#group-qoresign}
 
@@ -170,11 +170,11 @@ SDK 0.16.2 هو الإصدار الحالي (22 ديسمبر 2026)؛ وJava SDK 
 | [`@qorechain/asset-kit`](https://www.npmjs.com/package/@qorechain/asset-kit) | TypeScript (عميل للمقترح) | 0.1.0 | `npm install @qorechain/asset-kit` | منشورة |
 | [`qorechain-asset-kit`](https://pypi.org/project/qorechain-asset-kit/) | Python 3.10+ (عميل للمقترح؛ يُستورد باسم `qorechain_asset_kit`) | 0.1.0 | `pip install qorechain-asset-kit` | منشورة |
 
-### Chain developer kit (SDK 0.16.2) {#group-chain-dev-sdk}
+### Chain developer kit (SDK 0.17.0) {#group-chain-dev-sdk}
 
 الصفحة: [Chain developer kit](/developer-tools/chain-dev-sdk). المصدر: [qorechain/qorechain-sdk](https://github.com/qorechain/qorechain-sdk). الجزء من QoreChain SDK 0.11.0 الموجّه لفرق Solidity والعقود الذكية: تعريفات سلسلة viem ومساعدات نافذة تفويض EVM في `@qorechain/evm`، وأربعة قوالب في `create-qorechain-dapp` (Foundry وHardhat 3 وviem مع wagmi، ورمز QoreChain Native)، وبدايات سريعة لـ EVM، وصفحة عن اختلاف EVM في QoreChain عن Ethereum.
 
-إنها **متاحة ومضمَّنة في SDK 0.16.2** (منذ 0.12.0): لا توجد حزمة منفصلة. ثبّت الحزم في [جدول SDK](#group-sdk) (`@qorechain/evm` 0.16.2 لتعريفات السلاسل ومساعدات النافذة، و`create-qorechain-dapp` 0.16.2 للقوالب). ظهر محتوى الحزمة أول مرة بالإصدار 0.11.0 على npm (29 أكتوبر 2026)؛ ويحل 0.12.0 محله.
+إنها **متاحة ومضمَّنة في SDK 0.17.0** (منذ 0.12.0): لا توجد حزمة منفصلة. ثبّت الحزم في [جدول SDK](#group-sdk) (`@qorechain/evm` 0.17.0 لتعريفات السلاسل ومساعدات النافذة، و`create-qorechain-dapp` 0.17.0 للقوالب). ظهر محتوى الحزمة أول مرة بالإصدار 0.11.0 على npm (29 أكتوبر 2026)؛ ويحل 0.12.0 محله.
 
 ### Rollup Development Kit (RDK) {#group-rdk}
 

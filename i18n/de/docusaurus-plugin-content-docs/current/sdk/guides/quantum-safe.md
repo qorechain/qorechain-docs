@@ -126,7 +126,9 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 
 `derivePqcCanonical(address, mnemonic)` leitet den ML-DSA-87-Schlüssel des Kontos aus seiner
 Adresse und Mnemonic ab, sodass ein verlorenes Gerät wiederherstellbar ist und jede Sprache
-und jede Wallet denselben Schlüssel ableitet (eine Mnemonic, ein Schlüssel pro Konto). Es
+denselben Schlüssel ableitet. Das ist Generation 0 der Phrasenregel; ein rotiertes Konto oder eines,
+das von einer Wallet mit der Pfadregel eingerichtet wurde, hat einen anderen Schlüssel (siehe
+[die beiden Ableitungsregeln](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Es
 löst die Adresse zuerst in ihre kleingeschriebene Form `qor1…` auf, sodass die `0x`-Form
 eines vereinheitlichten Kontos denselben Schlüssel ergibt. Die Entsprechungen:
 

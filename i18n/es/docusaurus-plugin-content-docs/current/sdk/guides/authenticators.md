@@ -482,6 +482,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 `derivePqcLegacy(mnemonic)` reproduce por sí solo el keypair heredado cuando lo
 necesites (p. ej. para seguir firmando hasta que la rotación se confirme).
 
+Este ayudante cubre las claves canónica, heredada y de ortografía sin procesar. Para rotar una clave
+a su siguiente generación (SDK 0.17.0), consulta
+[Rotar a la siguiente generación](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Siguientes pasos
 
 - [Cuentas y firma PQC](/sdk/concepts/accounts-pqc) — cuentas unificadas y

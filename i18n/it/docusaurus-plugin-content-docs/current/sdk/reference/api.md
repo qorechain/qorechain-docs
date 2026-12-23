@@ -150,9 +150,9 @@ program-id.
 
 | Linguaggio | Documentazione generata | Installazione |
 | --- | --- | --- |
-| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) , docstring sull'API pubblica | `pip install qorechain-sdk` alla `0.16.2` (import `qorsdk`) |
-| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.16.2` (tag `packages/go/v0.16.2`) |
-| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.16.2; import `qorechain`) |
+| Python | [PyPI](https://pypi.org/project/qorechain-sdk/) , docstring sull'API pubblica | `pip install qorechain-sdk` alla `0.17.0` (import `qorsdk`) |
+| Go | [pkg.go.dev](https://pkg.go.dev/github.com/qorechain/qorechain-sdk/packages/go) (godoc) | `go get github.com/qorechain/qorechain-sdk/packages/go/...@v0.17.0` (tag `packages/go/v0.17.0`) |
+| Rust | [docs.rs](https://docs.rs/qorechain-sdk) (rustdoc) | `cargo add qorechain-sdk` (0.17.0; import `qorechain`) |
 | Java | Javadoc su Maven Central | `io.github.qorechain:qorechain-sdk:0.16.1` |
 
 Ogni pacchetto rispecchia la stessa superficie (preset di rete, utility per

@@ -44,7 +44,7 @@ sidebar_label: ما الجديد في v3.3.0
 ## المحافظ والأدوات
 
 - <strong>QoreX 1.2.9</strong> يثبت المفتاح الأقدم تلقائيًا، مرة واحدة؛ ويعرض للمفاتيح المرتبطة تفويضًا مقروءًا؛ ويضيف نافذة لمفتاح ML-KEM. انظر [مفاتيح ML-KEM](/developer-guide/kem-keys#qorex).
-- <strong>حزم SDK:</strong> [SDK 0.16.2](/sdk/install#whats-new-0160) بلغات TypeScript وPython وGo وRust (وJava بالإصدار 0.16.1 إلى ما بعد 1 يناير 2027)، و`@qorechain/wallet-adapter` 0.6.4، و`@qorechain/chain-bridge` 0.2.5، و`@qorechain/pqc` 0.2.6، وQoreSign 0.3.2، وQoreSeal 0.2.2.
+- <strong>حزم SDK:</strong> [SDK 0.17.0](/sdk/install#whats-new-0170) بلغات TypeScript وPython وGo وRust (وJava بالإصدار 0.16.1؛ ويأتي 0.16.2 ثم 0.17.0 بعد 1 يناير 2027؛ وقد جاء دعم العميل لـ v3.3.0 في [0.16.2](/sdk/install#whats-new-0160))، و`@qorechain/wallet-adapter` 0.6.4، و`@qorechain/chain-bridge` 0.2.5، و`@qorechain/pqc` 0.2.6، وQoreSign 0.3.2، وQoreSeal 0.2.2.
 
 ## يوم الترقية
 

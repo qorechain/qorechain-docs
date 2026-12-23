@@ -483,6 +483,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 atunci când aveți nevoie de ea (de ex. pentru a continua semnarea până când
 rotația este confirmată on-chain).
 
+Acest helper acoperă cheile canonică, legacy și cu ortografie brută. Pentru a roti o
+cheie către generația sa următoare (SDK 0.17.0), vedeți
+[Rotește către generația următoare](/sdk/concepts/accounts-pqc#pqc-next-rotation).
+
 ## Pașii următori
 
 - [Conturi și semnare PQC](/sdk/concepts/accounts-pqc) — conturi unificate și

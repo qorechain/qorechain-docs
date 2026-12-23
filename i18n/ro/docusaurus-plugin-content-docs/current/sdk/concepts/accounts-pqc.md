@@ -160,6 +160,134 @@ cheie. Fiecare limbaj are aceeași funcție (Python `derive_pqc_canonical`, Go
 iar același `{ address, mnemonic }` produce aceeași cheie în toate (verificat
 pentru TypeScript, Python, Go și Rust în octombrie 2026).
 
+Aceasta este generația 0 a regulii frazei, cheia pe care o înregistrează un cont
+nou. Un cont a cărui cheie a fost rotită, sau care a fost creat de un portofel ce
+folosește regula căii, are o altă cheie înregistrată: vezi
+[Cele două reguli de derivare](#pqc-derivation-rules).
+
+## Cele două reguli de derivare a cheii ML-DSA {#pqc-derivation-rules}
+
+Din SDK **0.17.0** există două reguli oficiale care derivă cheia ML-DSA-87 a unui
+cont din fraza sa de recuperare. Java le primește cu Java 0.17.0, după
+1 ianuarie 2027. În ambele reguli `address` este adresa `qor1` a contului cu litere
+mici (o adresă `0x` este citită în forma sa `qor1`), iar `n` este generația,
+scrisă în zecimal.
+
+**Regula 1, regula frazei**, este pentru portofelele care dețin cuvintele frazei.
+`phrase` este ortografia canonică BIP-39 (litere mici, spații simple).
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+Generația 0 este cheia canonică de mai sus (`derivePqcCanonical`). Generațiile de
+la 1 la 32 sunt folosite pentru rotație.
+
+**Regula 2, regula căii**, este pentru portofelele care primesc noduri BIP-32, dar
+niciodată fraza.
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+`||` înseamnă că bytes-ii textului sunt urmați de cei 32 de bytes ai cheii private
+a nodului.
+
+### Găsește cheia pe care o folosește un cont {#pqc-key-resolver}
+
+Nu presupune generația 0 pentru un cont existent. `resolvePqcKey` citește cheia
+înregistrată de la `GET /qorechain/pqc/v1/account/{address}` și returnează regula,
+generația și perechea de chei care se potrivesc cu ea.
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+Candidații sunt încercați în această ordine:
+
+1. regula 1, generația 0;
+2. regula 1, generațiile de la 1 la 32;
+3. regula 2, generațiile de la 0 la 32;
+4. cheia legacy, `SHAKE-256` din fraza așa cum este stocată;
+5. cheia cu ortografie brută, regula 1 generația 0 peste fraza exact așa cum a fost tastată.
+
+Ultimele două sunt doar recunoscute, niciodată create, și au nevoie de o frază
+BIP-39 validă. Dacă ai deja cheia publică înregistrată,
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)` face aceeași căutare
+fără rețea.
+
+Când nimic nu se potrivește, apelul aruncă o eroare de tipul `pqc_key_not_found`,
+cu motivul `no-match` (o cheie este înregistrată, dar niciun candidat nu este egal
+cu ea) sau `not-registered` (contul nu are cheie). **Nu semna** în primul caz. O
+eroare de rețea sau HTTP este raportată ca eroare diferită, niciodată ca
+`not-registered`.
+
+O opțiune `cache` reține regula și generația potrivite pentru fiecare adresă. Nu
+păstrează niciodată material de cheie. În TypeScript este potrivit un `Map`. Dacă
+cheia de pe lanț s-a schimbat, intrarea este eliminată, iar căutarea completă
+rulează din nou.
+
+### Rotește către generația următoare {#pqc-next-rotation}
+
+`nextPqcKeyRotation` dă regula și generația următoare, iar
+`derivePqcNextRotation` derivă și perechea de chei. Rotația rămâne în cadrul
+regulii cheii curente. O cheie legacy sau cu ortografie brută trece la regula 1
+generația 0.
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+Generația 32 este ultima. Dincolo de ea apelul aruncă
+`pqc_generation_exhausted`. Nu există revenire de la început: mută fondurile într-un
+cont nou. O rotație revocă și permisiunile delegate (v3.3.0): vezi
+[Cheia nu se potrivește](/developer-guide/key-registration#mismatch).
+
+### Numele în fiecare limbaj {#pqc-rule-names}
+
+| Limbaj | Reguli | Rezolvator | Rotația următoare |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go (package `authenticator`) | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java (din 0.17.0, clasa `PqcRules`) | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### Aceeași frază, portofele diferite {#pqc-wallet-accounts}
+
+Regulile de mai sus aleg cheia post-cuantică a unei adrese. Adresa în sine vine din
+cheia clasică. Conturile de tip Cosmos sunt aceleași în orice portofel. Conturile
+eth-native pot diferi: SDK-ul și QoreX le derivă la `m/44'/60'/0'/0/i`, în timp ce
+unii semnatari bazați pe cale, cum sunt portofelele hardware, folosesc
+`m/44'/118'/0'/0/i` cu o adresă în stil eth. Asta dă un cont diferit pentru aceeași
+frază, care nu este portabil în QoreX sau în SDK.
+
 ### Trimiterea pe lane-ul Native cu cheia eth
 
 Un cont unificat semnează tranzacțiile pe calea Native cu schema
@@ -491,7 +619,8 @@ nouă, de **același algoritm** — migrând canonic o cheie legacy
 `shake256("qorechain:pqc:v1|addr|mnemonic")` — prin
 `rotatePqcKeyMsgFromMnemonic` (ambele chei semnează dual bytes-ii rotației).
 Vezi [Rotația cheii](/sdk/guides/authenticators#key-rotation) în ghidul
-Autentificatori pentru un exemplu complet.
+Autentificatori pentru un exemplu complet. Pentru a roti de la o generație la următoarea, vezi
+[Rotește către generația următoare](#pqc-next-rotation).
 
 ## Identificatori de algoritm
 

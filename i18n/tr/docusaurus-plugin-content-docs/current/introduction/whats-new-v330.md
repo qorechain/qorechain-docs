@@ -44,7 +44,7 @@ Bu özellikler v3.3.0 ikilisinde bulunur ve bugün test ağında çalışır. An
 ## Cüzdanlar ve araçlar
 
 - **QoreX 1.2.9** eski bir anahtarı bir kez, otomatik olarak kanıtlar; bağlı anahtarlara okunabilir bir yetkilendirme gösterir; ve bir ML-KEM anahtar penceresi ekler. Bkz. [ML-KEM anahtarları](/developer-guide/kem-keys#qorex).
-- **SDK'lar:** TypeScript, Python, Go ve Rust için [SDK 0.16.2](/sdk/install#whats-new-0160) (Java, 1 Ocak 2027 sonrasına kadar 0.16.1), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 ve QoreSeal 0.2.2.
+- **SDK'lar:** TypeScript, Python, Go ve Rust için [SDK 0.17.0](/sdk/install#whats-new-0170) (Java 0.16.1; 0.16.2 ve ardından 0.17.0, 1 Ocak 2027'den sonra gelecek; v3.3.0 için istemci desteği [0.16.2](/sdk/install#whats-new-0160) ile geldi), `@qorechain/wallet-adapter` 0.6.4, `@qorechain/chain-bridge` 0.2.5, `@qorechain/pqc` 0.2.6, QoreSign 0.3.2 ve QoreSeal 0.2.2.
 
 ## Yükseltme günü
 

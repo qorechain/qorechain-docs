@@ -123,8 +123,10 @@ await tx.bankSend("qor1…", [{ denom: "uqor", amount: "1000000" }]); // hybrid-
 ### Kurtarabileceğiniz bir anahtar {#canonical-derivation}
 
 `derivePqcCanonical(address, mnemonic)`, hesabın ML-DSA-87 anahtarını adresinden ve
-mnemonic'inden türetir; böylece kaybedilen bir cihaz kurtarılabilir ve her dil ve
-cüzdan aynı anahtarı türetir (bir mnemonic, hesap başına bir anahtar). Önce adresi
+mnemonic'inden türetir; böylece kaybedilen bir cihaz kurtarılabilir ve her dil aynı
+anahtarı türetir. Bu, ifade kuralının 0. neslidir; rotasyona uğramış veya yol kuralını
+kullanan bir cüzdanla kurulmuş bir hesabın anahtarı farklıdır (bkz.
+[iki türetme kuralı](/sdk/concepts/accounts-pqc#pqc-derivation-rules)). Önce adresi
 küçük harfli `qor1…` biçimine çözümler; dolayısıyla birleşik bir hesabın `0x` biçimi
 aynı anahtarı verir. Eşdeğerleri:
 

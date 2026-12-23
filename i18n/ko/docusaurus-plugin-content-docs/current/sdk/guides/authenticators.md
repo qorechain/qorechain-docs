@@ -469,6 +469,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 `derivePqcLegacy(mnemonic)`은 필요할 때(예: 로테이션이 반영되기 전까지 계속
 서명해야 하는 경우) 레거시 키페어를 단독으로 재생성합니다.
 
+이 헬퍼는 표준(canonical) 키, 레거시 키, 원문 철자 키를 다룹니다. 키를 다음 세대로
+로테이션하려면(SDK 0.17.0)
+[다음 세대로 로테이션](/sdk/concepts/accounts-pqc#pqc-next-rotation)을 참고하세요.
+
 ## 다음 단계
 
 - [계정 & PQC 서명](/sdk/concepts/accounts-pqc) — 통합 계정과 하이브리드

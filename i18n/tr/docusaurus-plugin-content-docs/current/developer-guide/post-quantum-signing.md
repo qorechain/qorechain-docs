@@ -146,7 +146,7 @@ seed = SHAKE-256("qorechain:pqc:v1|" + cosmosAddress + "|" + mnemonic)
 (publicKey, secretKey) = mldsa.keygen(seed)
 ```
 
-Yayımlanmış her araç (`@qorechain/wallet-adapter`, `@qorechain/sdk`, `@qorechain/chain-bridge` ≥0.1.1) aynı anahtarı türetir; dolayısıyla bir mnemonic, kullanılan araçtan bağımsız olarak tek bir anahtar üretir. CLI üzerinde bir anahtarı kurtarın (mnemonic stdin'den):
+`@qorechain/wallet-adapter`, `@qorechain/sdk` ve `@qorechain/chain-bridge` (0.1.1 veya sonrası) aynı anahtarı türetir; dolayısıyla yeni bir hesap bunların her birinden aynı anahtarı alır. Bu, ifade kuralının 0. neslidir. SDK 0.17.0, rotasyon nesilleri ve ifadeyi hiç görmeyen cüzdanlar için ikinci bir kural ekler; bu nedenle mevcut bir hesap için kayıtlı anahtar farklı olabilir: [iki ML-DSA anahtar türetme kuralına](/sdk/concepts/accounts-pqc#pqc-derivation-rules) bakın ve onu bulmak için `resolvePqcKey` kullanın. CLI üzerinde 0. nesil bir anahtarı kurtarın (mnemonic stdin'den):
 
 ```bash
 # the mnemonic is read from stdin; keep it out of shell history by redirecting from a file you delete afterwards
@@ -159,7 +159,7 @@ Kurtarılan özel anahtar, `tx pqc cosign` ile kullanılmak üzere şifrelenmemi
 
 ## Anahtar rotasyonu (aynı algoritma) {#key-rotation}
 
-Zincir sürümü **v3.1.85** itibarıyla **`MsgRotatePQCKey`**, bir hesabın ML-DSA-87 anahtarını **aynı algoritma içinde** döndürür — daha önce kayıt tek seferlikti ve `MigratePQCKey` yalnızca algoritmalar arası geçiş yapıyordu. Bunu, legacy yöntemle türetilmiş bir anahtarı kanonik, adrese bağlı türetmeye taşımak veya ele geçirilmiş bir anahtarı emekliye ayırmak için kullanın.
+Zincir sürümü **v3.1.85** itibarıyla **`MsgRotatePQCKey`**, bir hesabın ML-DSA-87 anahtarını **aynı algoritma içinde** döndürür — daha önce kayıt tek seferlikti ve `MigratePQCKey` yalnızca algoritmalar arası geçiş yapıyordu. Bunu, legacy yöntemle türetilmiş bir anahtarı kanonik, adrese bağlı türetmeye taşımak veya ele geçirilmiş bir anahtarı emekliye ayırmak için kullanın. SDK 0.17.0 ile ifadenizden türetilmiş bir anahtarın [sonraki nesline](/sdk/concepts/accounts-pqc#pqc-next-rotation) de rotasyon yapabilirsiniz; böylece yeni anahtar kurtarılabilir kalır.
 
 Rotasyon **çift imzalıdır**: hem eski hem de yeni anahtar, alan ayrımlı (domain-separated) `"qorechain-pqc-rotate-v1|chainId|algorithm|account|oldPubHex|newPubHex"` mesajını imzalar. Yeniden oynatma (replay) yapısal olarak imkânsızdır — rotasyondan sonra eski anahtar artık kayıtlı anahtarla eşleşmez, bu yüzden aynı mesaj yeniden uygulanamaz. Rotasyon **yalnızca kök anahtarla yapılabilen** bir işlemdir (asla bir [authenticator'a](/developer-guide/account-abstraction#authenticators) devredilemez) ve işlemin kendisi hâlâ *eski* anahtarla hibrit imzalanır; bu da mevcut sahipliği kanıtlar.
 
@@ -285,7 +285,7 @@ Test ağında, v3.3.0'dan beri, hibrit imzalı bir işlem, gövde baytları kano
 Bu hibrit imzayı üretmenin üç yolu vardır:
 
 * **CLI** — `qorechaind tx pqc cosign`, bir işleme Dilithium-5 eş imzasını ekler ve yayınlar (`qorechaind tx pqc gen-key` sonrasında ve anahtarı kaydettikten sonra). Yalnızca sürüm ikili dosyasının parçasıdır. Bkz. [İşlem Komutları](/cli-reference/transaction-commands).
-* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.16.2) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
+* **QoreChain SDK** — `buildHybridTx` / `signAndBroadcastHybrid` (sign-bytes biçiminin çözümlenmesi için `rest` geçirin) aynısını TypeScript, Python, Go, Rust ve Java'da yapar; TypeScript'te `client.connectTx(signer, { pqcKeypair })` (SDK 0.9.0 ve sonrası; güncel sürüm 0.17.0) her işlemi hibrit imzalar. Önce anahtarınızı kaydedin (yukarıya bakın). Bkz. [SDK Hesapları ve PQC imzalama](/sdk/concepts/accounts-pqc).
 * **Doğrudan `qorechain-pqc`** — desteklenen altı dilden birinde SDK dışında araç geliştiriyorsanız, imza baytlarını çerçevelemek için `hybridSignBytes` ve Dilithium-5 imzasını üretmek için `mldsa.sign` kullanın.
 
 ## Zincir üzerindeki ayak izini optimize etme

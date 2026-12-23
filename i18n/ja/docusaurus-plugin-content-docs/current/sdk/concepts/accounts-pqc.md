@@ -139,6 +139,10 @@ SDK 0.8.3以降、`derivePqcCanonical(account, mnemonic)`は、まず`account`�
 同じ`{ address, mnemonic }`からは、そのすべてで同じ鍵が得られます
 (2026年10月にTypeScript、Python、Go、Rustで確認済み)。
 
+これはフレーズルールの世代 0 で、新しいアカウントが登録する鍵です。鍵をローテーションした
+アカウントや、パスルールを使うウォレットで作成されたアカウントには、別の鍵が登録されています。
+[2 つの導出ルール](#pqc-derivation-rules)を参照してください。
+
 ### eth鍵によるNativeレーンでの送金
 
 統一アカウントは、`eth_secp256k1`方式でNativeパスのトランザクションに署名します。
@@ -442,6 +446,122 @@ ML-DSA-87署名が計算され、`PQCHybridSignature`拡張として付加され
 > 必須のパスです。ローカルでの署名/検証プリミティブとtx構築ヘルパーは、現時点で
 > 利用可能です。
 
+## 2 つの ML-DSA 鍵導出ルール {#pqc-derivation-rules}
+
+SDK <strong>0.17.0</strong> 以降、アカウントのリカバリーフレーズから ML-DSA-87 鍵を導出する
+公式ルールは 2 つあります。Java では2027年1月1日より後の Java 0.17.0 で利用できるようになります。
+どちらのルールでも、`address` はアカウントの小文字の `qor1` アドレス（`0x` アドレスは
+`qor1` 形式として読み取ります）、`n` は 10 進数で表した世代です。
+
+<strong>ルール 1（フレーズルール）</strong>は、フレーズの単語を保持するウォレット向けです。
+`phrase` は BIP-39 の正規の綴り（小文字、単語間は 1 つのスペース）です。
+
+```text
+generation 0      seed = SHAKE-256("qorechain:pqc:v1|" + address + "|" + phrase, 32)
+generations 1..32 seed = SHAKE-256("qorechain:pqc:rotate:v1|" + address + "|" + n + "|" + phrase, 32)
+```
+
+世代 0 は上記の正規の鍵（`derivePqcCanonical`）です。世代 1 から 32 はローテーションに使います。
+
+<strong>ルール 2（パスルール）</strong>は、BIP-32 ノードは受け取るものの、フレーズは一切
+受け取らないウォレット向けです。
+
+```text
+node = BIP-32 secp256k1 node m/44'/118'/0'/20561'/i'   (i = account index, BIP-39 seed with an empty passphrase)
+seed = SHAKE-256("qorechain:pqc:path:v1|" + address + "|" + n + "|" || private key of the node, 32)
+n    = 0..32
+```
+
+`||` は、テキストのバイト列の後にノードの秘密鍵の 32 バイトが続くことを意味します。
+
+### アカウントが使っている鍵を特定する {#pqc-key-resolver}
+
+既存のアカウントを世代 0 だと決めつけないでください。`resolvePqcKey` は
+`GET /qorechain/pqc/v1/account/{address}` から登録済みの鍵を読み取り、それに一致する
+ルール、世代、鍵ペアを返します。
+
+```ts
+import { resolvePqcKey } from "@qorechain/sdk";
+
+const { rule, generation, keypair } = await resolvePqcKey(address, phrase, {
+  accountIndex: 0, // used by the path rule
+  rest: "https://api.qore.host",
+});
+```
+
+候補は次の順に試されます。
+
+1. ルール 1、世代 0
+2. ルール 1、世代 1 から 32
+3. ルール 2、世代 0 から 32
+4. レガシー鍵（保存されているとおりのフレーズの `SHAKE-256`）
+5. 生の綴りの鍵（入力されたそのままのフレーズに対するルール 1 の世代 0）
+
+最後の 2 つは認識されるだけで作成されることはなく、有効な BIP-39 フレーズが必要です。
+登録済みの公開鍵がすでに手元にある場合は、
+`resolvePqcKeyOffline(address, phrase, registeredPublicKey)` がネットワークを使わずに
+同じ検索を行います。
+
+どれにも一致しない場合、呼び出しは種類 `pqc_key_not_found` のエラーを送出し、理由は
+`no-match`（鍵は登録されているが、どの候補も一致しない）または `not-registered`
+（アカウントに鍵がない）です。前者の場合は<strong>署名しないでください</strong>。ネットワークや
+HTTP の失敗は別のエラーとして報告され、`not-registered` になることはありません。
+
+任意の `cache` オプションは、アドレスごとに一致したルールと世代を記憶します。鍵の素材を
+保持することはありません。TypeScript では `Map` が使えます。チェーン上の鍵が変わっていた
+場合は、そのエントリーが削除され、完全な検索が再実行されます。
+
+### 次の世代へローテーションする {#pqc-next-rotation}
+
+`nextPqcKeyRotation` は次のルールと世代を返し、`derivePqcNextRotation` はその鍵ペアも
+導出します。ローテーションは現在の鍵のルール内にとどまります。レガシー鍵や生の綴りの鍵は、
+ルール 1 の世代 0 に移行します。
+
+```ts
+import {
+  resolvePqcKey, derivePqcNextRotation, rotationSignBytes, rotatePqcKeyMsg, pqcSign,
+} from "@qorechain/sdk";
+
+// address is the lower-case qor1 form.
+const current = await resolvePqcKey(address, phrase, { rest });
+const next = derivePqcNextRotation(address, phrase, current);
+
+const bytes = new TextEncoder().encode(
+  rotationSignBytes(chainId, 1, address, current.keypair.publicKey, next.keypair.publicKey),
+);
+const msg = rotatePqcKeyMsg({
+  sender: address,
+  oldPublicKey: current.keypair.publicKey,
+  newPublicKey: next.keypair.publicKey,
+  oldSignature: pqcSign(current.keypair.secretKey, bytes),
+  newSignature: pqcSign(next.keypair.secretKey, bytes),
+});
+// Broadcast msg from the account, hybrid-signed with current.keypair.
+```
+
+世代 32 が最後です。それを超えると、呼び出しは `pqc_generation_exhausted` を送出します。
+最初の世代に戻ることはありません。資金を新しいアカウントに移してください。ローテーションは
+委任した権限も取り消します（v3.3.0）。
+[鍵が一致しない](/developer-guide/key-registration#mismatch)を参照してください。
+
+### 各言語での名前 {#pqc-rule-names}
+
+| 言語 | ルール | リゾルバー | 次のローテーション |
+| --- | --- | --- | --- |
+| TypeScript | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+| Python | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_async`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Go（パッケージ `authenticator`） | `DerivePQCPhraseRule`, `DerivePQCPathRule`, `DerivePQCPathRuleFromNodeKey`, `PQCPathRuleNodeKey`, `DerivePQCKeyByRule` | `ResolvePQCKey`, `ResolvePQCKeyOffline` | `NextPQCKeyRotation`, `DerivePQCNextRotation` |
+| Rust | `derive_pqc_phrase_rule`, `derive_pqc_path_rule`, `derive_pqc_path_rule_from_node_key`, `pqc_path_rule_node_key`, `derive_pqc_key_by_rule` | `resolve_pqc_key`, `resolve_pqc_key_offline` | `next_pqc_key_rotation`, `derive_pqc_next_rotation` |
+| Java（0.17.0 から、クラス `PqcRules`） | `derivePqcPhraseRule`, `derivePqcPathRule`, `derivePqcPathRuleFromNodeKey`, `pqcPathRuleNodeKey`, `derivePqcKeyByRule` | `resolvePqcKey`, `resolvePqcKeyOffline` | `nextPqcKeyRotation`, `derivePqcNextRotation` |
+
+### 同じフレーズ、異なるウォレット {#pqc-wallet-accounts}
+
+上記のルールは、1 つのアドレスのポスト量子鍵を選ぶものです。アドレス自体は従来型の鍵から
+決まります。Cosmos 型のアカウントはどのウォレットでも同じです。eth-native アカウントは
+異なる場合があります。SDK と QoreX は `m/44'/60'/0'/0/i` で導出しますが、ハードウェア
+ウォレットなど一部のパスベースの署名者は、eth 形式のアドレスで `m/44'/118'/0'/0/i` を
+使います。この場合、同じフレーズでも別のアカウントになり、QoreX や SDK へは持ち運べません。
+
 ## PQC鍵ローテーション
 
 SDK 0.7.0以降、アカウントはML-DSA-87鍵を**同一アルゴリズム**の新しい鍵に
@@ -449,7 +569,8 @@ SDK 0.7.0以降、アカウントはML-DSA-87鍵を**同一アルゴリズム**�
 紐付いた`shake256("qorechain:pqc:v1|addr|mnemonic")`鍵へと正規に移行するもので、
 `rotatePqcKeyMsgFromMnemonic`を介して行います(両方の鍵がローテーションバイト列に
 二重署名します)。完全な例については、Authenticatorsガイドの
-[鍵ローテーション](/sdk/guides/authenticators#key-rotation)を参照してください。
+[鍵ローテーション](/sdk/guides/authenticators#key-rotation)を参照してください。ある世代から次の世代へのローテーションについては、
+[次の世代へローテーションする](#pqc-next-rotation)を参照してください。
 
 ## アルゴリズム識別子
 

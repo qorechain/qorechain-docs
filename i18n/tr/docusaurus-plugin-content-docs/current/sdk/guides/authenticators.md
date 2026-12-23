@@ -485,6 +485,10 @@ const { msg, oldKeypair, newKeypair } = rotatePqcKeyMsgFromMnemonic({
 işlenene kadar imzalamaya devam etmek için) eski anahtar çiftini kendi başına
 yeniden üretir.
 
+Bu yardımcı kanonik, eski (legacy) ve ham yazım anahtarlarını kapsar. Bir anahtarı
+sonraki nesline rotasyon için (SDK 0.17.0)
+[Sonraki nesle rotasyon](/sdk/concepts/accounts-pqc#pqc-next-rotation) bölümüne bakın.
+
 ## Sonraki adımlar
 
 - [Hesaplar ve PQC imzalama](/sdk/concepts/accounts-pqc) — birleşik hesaplar ve

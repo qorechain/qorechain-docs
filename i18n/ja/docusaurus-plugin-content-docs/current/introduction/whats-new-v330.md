@@ -44,7 +44,7 @@ sidebar_label: v3.3.0 の新機能
 ## ウォレットとツール
 
 - <strong>QoreX 1.2.9</strong> は、古い鍵を一度だけ自動で証明し、リンクされた鍵に読める形の承認を表示し、ML-KEM 鍵のウィンドウを追加します。[ML-KEM 鍵](/developer-guide/kem-keys#qorex)を参照してください。
-- <strong>SDK:</strong> TypeScript、Python、Go、Rust 向けの [SDK 0.16.2](/sdk/install#whats-new-0160)（Java は2027年1月1日より後まで 0.16.1）、`@qorechain/wallet-adapter` 0.6.4、`@qorechain/chain-bridge` 0.2.5、`@qorechain/pqc` 0.2.6、QoreSign 0.3.2、QoreSeal 0.2.2。
+- <strong>SDK:</strong> TypeScript、Python、Go、Rust 向けの [SDK 0.17.0](/sdk/install#whats-new-0170)（Java は 0.16.1。0.16.2、続いて 0.17.0 は2027年1月1日より後に公開されます。v3.3.0 のクライアントサポートは [0.16.2](/sdk/install#whats-new-0160) で提供されました）、`@qorechain/wallet-adapter` 0.6.4、`@qorechain/chain-bridge` 0.2.5、`@qorechain/pqc` 0.2.6、QoreSign 0.3.2、QoreSeal 0.2.2。
 
 ## アップグレード当日
 
