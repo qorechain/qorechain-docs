@@ -40,13 +40,25 @@ Consulte [Tokenomics](/architecture/tokenomics#stranded-and-reserve) para saber 
 
 ---
 
+## Firmas de bloque poscuánticas en la mainnet (24 de diciembre de 2026) {#pq-consensus-mainnet}
+
+No hay versión nueva: es el consenso poscuántico de [v3.3.0](#v330) que entra en vigor en la mainnet `qorechain-vladi`.
+
+* **Activación.** Altura de activación 4,924,700. A partir de ahí cada validador firma con ML-DSA-65 junto con Ed25519. Las firmas del bloque H viajan en el bloque H+1, en `pq_last_commit`, así que el [bloque 4,924,701](https://rpc.qore.host/block?height=4924701) (19:38:13 UTC) es el primer bloque que las lleva.
+* **Obligatorio desde la activación.** Desde el bloque 4,924,700 cada voto de validador debe llevar una firma Ed25519 válida y una firma ML-DSA-65 válida, y los votos solo clásicos se rechazan. Un bloque necesita firmas poscuánticas de más de dos tercios del poder de voto.
+* **Observado.** En los primeros 216 bloques los 8 validadores firmaron todos los bloques con ambas claves. Las claves registradas y cualquier validador ausente se listan en [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status).
+* **Alcance.** Se refiere a las firmas de bloque de los validadores. El commit clásico que ven los clientes ligeros y el IBC no cambia, y esto no convierte en poscuánticas las conexiones IBC, los puentes, los relayers ni las conexiones de los socios.
+* **State sync.** Un nodo nuevo de mainnet que use state sync debe definir `trust_pq_hash`. Consulta [Ejecutar un Nodo](/developer-guide/running-a-node#fast-bootstrap).
+
+---
+
 ## v3.3.0: firmas poscuánticas de validadores (mainnet y testnet) {#v330}
 
 v3.3.0 se ejecuta en la testnet `qorechain-diana` desde el 8 de diciembre de 2026 y en la mainnet `qorechain-vladi` desde el 22 de diciembre de 2026.
 
 Testnet: aplicada mediante la propuesta de gobernanza acelerada 73 de la testnet en la altura 11,529,500 el 8 de diciembre de 2026 (hora de bloque hacia las 22:33 UTC). El manifiesto de la testnet (`https://download.qore.host/testnet/latest.json`, leído el 11 de diciembre de 2026) fija `version` y `minCompatible` en 3.3.0 y `upgradeHeight` en 11529500, con el paquete `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
-* **Firmas de validadores.** Desde el bloque 11,572,700 (9 de diciembre de 2026, 15:56 UTC) cada validador debe firmar con ML-DSA-65 junto con Ed25519. Los validadores de la mainnet firman solo con Ed25519.
+* **Firmas de validadores.** Desde el bloque 11,572,700 (9 de diciembre de 2026, 15:56 UTC) cada validador debe firmar con ML-DSA-65 junto con Ed25519. La mainnet siguió el 24 de diciembre de 2026, véase [firmas de bloque poscuánticas en la mainnet](#pq-consensus-mainnet).
 * **Llamadas cross-VM.** Un contrato QoreChain Native puede llamar hacia la SVM, un contrato alcanzado a través de `0x0901` puede llamar de vuelta a la EVM, se puede adjuntar QOR a una llamada de puente hacia un contrato QoreChain Native, y los programas SVM incluidos en la lista por la gobernanza pueden llamar a los otros lanes (ninguno incluido el 11 de diciembre de 2026). Consulte [Quién puede llamar a qué](/developer-guide/cross-vm-interoperability#who-can-call-what).
 * **State sync.** Un nodo nuevo que usa state sync también debe establecer `trust_pq_hash`. Consulte [Conexión a la red de pruebas](/getting-started/connecting-to-testnet#trust-pq-hash).
 * **Registro de claves.** Un primer registro de clave poscuántica sin prueba de posesión se rechaza (código 231 de `pqc`, sin comisión). Use `tx pqc register-key-v2` con `--pqc-key`.

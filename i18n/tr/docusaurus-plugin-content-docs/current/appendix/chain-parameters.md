@@ -457,7 +457,7 @@ Bir ağın listesinde bulunmayan her mesaj türü o ağda etkindir; standart ban
 | SVM işlem hattı (`x/svm` `enabled`, 29 Kasım 2026) | `false` (kapalı) | `true` (açık) |
 | REST üzerinden parametre rotaları | Test ağıyla aynı: `/qorechain/pqc/v1/params`, `/qorechain/rlconsensus/v1/params`, `/qorechain/reputation/v1/params`, `/qorechain/crossvm/v1/params` ve `/qorechain/rdk/v1/params` rotalarının hepsi 4 Kasım 2026'da 200 döndürdü | Aynı rotalar yanıt verir |
 | Blok süresi ve doğrulayıcılar | yaklaşık 4,8 sn; 8 bağlı doğrulayıcı | yaklaşık 1,5 sn; 4 bağlı doğrulayıcı |
-| Doğrulayıcı blok imzaları | Yalnızca Ed25519 | Ed25519 ve 11.572.700 bloğundan (9 Aralık 2026) itibaren yanında zorunlu bir ML-DSA-65 imzası |
+| Doğrulayıcı blok imzaları | Ed25519 ve 4,924,700 bloğundan (24 Aralık 2026) itibaren yanında ML-DSA-65; o bloktan itibaren zorunlu | Ed25519 ve 11,572,700 bloğundan (9 Aralık 2026) itibaren yanında zorunlu bir ML-DSA-65 imzası |
 | Ücret bölüşümü (doğrulayıcılar / yakım / hazine / stake edenler / hafif düğümler / geliştiriciler), 11 Aralık 2026'da okundu | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | Emisyon bölüşümü (stake'e göre / doğrulayıcı başına sabit / hazine / hafif düğümler / yakım), 14 Aralık 2026'da okundu | ücret bölüşümünü izler | 77 / 10 / 10 / 3 / 0 |
 | İşlem başına EVM gas sınırı | 16,777,216 (v3.3.0 öncesinde 30,000,000) | 16,777,216 |

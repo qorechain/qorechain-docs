@@ -147,7 +147,7 @@ Exemplu real, testnet, citit la 20 decembrie 2026:
 - **Schimbarea unei chei:** un validator bonded își poate schimba cheia post-cuantică cel mult o dată la `key_change_min_blocks` (17,280 de blocuri, aproximativ o zi; guvernanța o poate reduce). **O cheie înlocuită nu mai poate fi niciodată înregistrată.** O rotație merge întotdeauna la o cheie nouă, iar o copie de rezervă mai veche a cheii înlocuite este inutilă după aceea. Creați următoarea cheie cu `gen-consensus-key --next` și înregistrați-o cu `register-consensus-key --next`; nodul trece singur la ea la două blocuri după înregistrare.
 - După activare, dovezile de atac asupra light client-ului sunt refuzate, deci un atac asupra light client-ului nu mai poate fi raportat on-chain. Semnarea dublă este pedepsită în continuare prin dovada de vot duplicat, cu ambele voturi verificate post-cuantic.
 
-Notă mainnet: consensul post-cuantic a ajuns pe mainnet odată cu upgrade-ul din 22 decembrie 2026, dar lanțul continuă să semneze clasic până când fiecare validator s-a înregistrat. Notă testnet: este activ pe testnet (vezi starea de mai sus).
+Notă mainnet: consensul post-cuantic este activ. Înălțimea de activare este 4,924,700, iar [blocul 4,924,701](https://rpc.qore.host/block?height=4924701) (24 decembrie 2026, 19:38:13 UTC) este primul bloc care poartă `pq_last_commit`. De la blocul 4,924,700, fiecare vot de validator trebuie să poarte o semnătură Ed25519 validă și o semnătură ML-DSA-65 validă, voturile doar clasice sunt refuzate, iar un bloc are nevoie de semnături post-cuantice de la mai mult de două treimi din puterea de vot. În primele 216 blocuri, toți cei 8 validatori au semnat fiecare bloc cu ambele chei. Citește starea curentă la [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status). Notă testnet: este activ și pe testnet (vezi starea de mai sus).
 
 ## 4. P2P hibrid {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash`:** a doua jumătate (64 de caractere hex) din `keys.binding` în răspunsul la `GET /pq_commit?height=<trust_height>`, citită de la două noduri în care aveți încredere, ca `trust_hash`. Folosiți un `trust_height` la sau după înălțimea de activare.
+- **`trust_pq_hash`:** a doua jumătate (64 de caractere hex) din `keys.binding` în răspunsul la `GET /pq_commit?height=<trust_height>`, citită de la două noduri în care aveți încredere, ca `trust_hash`. Folosiți un `trust_height` la sau după înălțimea de activare (mainnet 4,924,700, testnet 11,572,700).
 - **`allow_classical_only = true`:** doar cât timp rețeaua nu a programat niciodată consensul post-cuantic. Un snapshot al unui lanț unde acesta este activ este refuzat cu această setare.
 - Fără niciuna dintre setări, un nod cu state sync activat nu pornește. Setarea ambelor este refuzată într-un fișier editat manual.
 - Docker: `docker-compose.node.yml` transmite `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` și `TRUST_PERIOD` (implicit `168h0m0s`) către `join-network.sh`. Când sunt setate și `TRUST_PQ_HASH`, și `ALLOW_CLASSICAL_ONLY`, câștigă rădăcina post-cuantică. Vezi [ghidul pentru exchange-uri](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ Funcțiile de căutare publicate de SDK-uri acceptă un interval de înălțimi 
 
 ## Limite {#limits}
 
-- Pe mainnet, semnarea hibridă a blocurilor începe doar când fiecare validator bonded și-a înregistrat o cheie. Până atunci validatorii semnează clasic.
+- Consensul post-cuantic privește semnăturile de bloc ale validatorilor. Commit-ul clasic pe care îl văd clienții ușori și IBC este neschimbat, iar aceasta nu face post-cuantice conexiunile IBC, punțile, relayerii sau conexiunile partenerilor.
 - P2P-ul hibrid protejează împotriva unui atac de tip înregistrare și decriptare ulterioară a conexiunii. Nu autentifică un peer nefixat dincolo de node id-ul lui.
 - Această pagină nu acoperă funcționalitățile incluse în v3.3.0, dar deschise pe mainnet pas cu pas prin guvernanță (lane-ul compatibil Solana, bridge-ul QCB, Quantum Vault, IBC prin QORel, gazul în USDT și precompile-urile EVM suplimentare). Sunt active acum pe testnet. Nu schimbă nimic din pașii de mai sus.
 - Netestat pentru această pagină: pachetul arm64 (suma de control luată din versiune, fișierul în sine nu a fost descărcat), un upgrade cosmovisor, `register-consensus-key` pe un validator în funcțiune și trimiterea tranzacțiilor cu cheia de consens (le trimit validatorii; ajutorul comenzilor a fost verificat pe build-ul de release v3.3.0).

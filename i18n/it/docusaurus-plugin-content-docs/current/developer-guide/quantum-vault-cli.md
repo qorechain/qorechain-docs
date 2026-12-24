@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Il gas osservato per un messaggio del vault è stato di circa 150.000 a 225.000, quindi `--gas 600000` lascia margine. Il minimo della commissione è 0.1 uqor per unità di gas.
 
+Con `-b sync`, `code 0` significa solo che la transazione è stata ricevuta. `qorechaind query tx <hash> --node $NODE` mostra il risultato.
+
 Nel resto di questa pagina, `SIGN` indica questi due passaggi. I comandi che non richiedono alcuna firma del tuo account (i comandi `query`, `slhdsa-keygen`, `slhdsa-sign`) sono semplici.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Crea la chiave di recupero (offline) {#recovery-key}
 
 La chiave di recupero è una chiave SLH-DSA-SHA2-128s (FIPS 205). Creala su una macchina di cui ti fidi, idealmente offline, e fanne un backup prima di creare il vault.
+
+:::caution
+Un file della chiave di recovery sullo stesso computer del wallet dà a un ladro entrambe le chiavi. Nell'uso reale la chiave di recovery va tenuta offline.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Regole verificate alla creazione (i tre errori qui sotto sono stati prodotti sul
 - Un ritardo di rotazione inferiore al ritardo di prelievo più un giorno: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 In questa build, questi errori di policy tornano con codice 1 e quel testo (non con il codice registrato 7).
+
+Il wallet all'indirizzo `recovery_address` ha bisogno di una propria chiave post-quantistica per spostare qualsiasi cosa riceva. Crea quella chiave dalla sua frase di recupero con `tx pqc recover-key` (la frase viene letta da stdin), non con `tx pqc gen-key`. `gen-key` crea una chiave casuale che esiste solo nel suo file, quindi il wallet non potrebbe essere ripristinato dalla sua frase e i coin svuotati resterebbero bloccati.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Poi elimina `mnemonic.txt`. Quindi registra la chiave se l'account non ne ha ancora una (vedi [Registrazione delle chiavi](/developer-guide/key-registration)).
 
 ### Creare {#create-command}
 
@@ -255,6 +269,8 @@ Sulla devnet (ritardo di rotazione di 86.460 secondi) sono stati eseguiti l'avvi
 ## 10. Recuperare (svuotare tutto subito) {#recover}
 
 La chiave di recupero svuota ogni moneta del vault verso `recovery_address` in un istante e annulla tutto ciò che è in sospeso. Usala quando la chiave del proprietario potrebbe essere compromessa.
+
+Prima di svuotare, controlla che il wallet all'indirizzo `recovery_address` abbia una chiave post-quantistica che puoi ripristinare dalla sua frase: vedi [campi della policy](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

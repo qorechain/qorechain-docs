@@ -40,7 +40,7 @@ Chaque élément ci-dessous est un mécanisme que vous pouvez vérifier dans le 
 - **Rien à faire.** Laissez le nœud tourner. Si les points de terminaison publics répondent par des erreurs pendant le basculement, le nœud réessaie et envoie son heartbeat dès que les blocs reprennent.
 - **La signature ne change pas pour vous.** La v3.3.0 exige une signature classique et une signature post-quantique sur chaque transaction. Le nœud léger signe les deux depuis la 3.1.8.
 - **Preuve de possession.** Une clé post-quantique a besoin d'une preuve de possession lors de son enregistrement. Le nœud léger l'envoie automatiquement depuis la 3.1.8, donc `register` fonctionne comme avant, et les clés déjà enregistrées continuent de fonctionner.
-- **Le consensus post-quantique** (les validateurs signent aussi les blocs avec des clés post-quantiques) ne change pas ce que vérifie le nœud léger. Sur le testnet, il est actif depuis le 13 décembre 2026, et les nœuds légers ont continué à vérifier les blocs normalement.
+- **Le consensus post-quantique** (les validateurs signent aussi les blocs avec des clés post-quantiques) ne change pas ce que vérifie le nœud léger. Les validateurs du mainnet signent ainsi à partir du bloc 4 924 700 (24 décembre 2026). Sur le testnet, il est actif depuis le 13 décembre 2026, et les nœuds légers ont continué à vérifier les blocs normalement.
 - **La disponibilité est désormais comptée sur les 14 derniers jours.** Voir [Récompenses et surveillance](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Nœud léger 3.1.16 {#v3116}

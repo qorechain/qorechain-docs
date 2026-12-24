@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+Un nod nou are nevoie și de `trust_pq_hash` în `[statesync]`, deoarece mainnet-ul are semnături de bloc post-cuantice de la blocul 4,924,700. Manifestul nu o conține, iar înălțimea de încredere trebuie să fie 4,924,700 sau mai mare: vezi [Rularea unui nod](/developer-guide/running-a-node#fast-bootstrap).
+
 Apoi setează secțiunea `[statesync]` din `config.toml` cu aceste valori — vezi [Rularea unui nod](/developer-guide/running-a-node) pentru fluxul complet de lucru, inclusiv un fallback manual bazat pe RPC dacă trebuie să derivezi singur un punct de încredere.
 
 Un snapshot al datelor de chain este listat de asemenea în manifest (`snapshot.url`, `snapshot.sha256`, `snapshot.height`). Citește valorile din manifest în loc să hardcodezi un nume de fișier sau o înălțime, deoarece un snapshot nou îl înlocuiește pe cel vechi. Snapshot-ul este mare (zeci de gigaocteți) și, așa cum a fost publicat în octombrie 2026, a fost luat la înălțimea 1,966,629 (21 august 2026) — înainte de fiecare înălțime de upgrade listată mai sus — deci un nod restaurat din el trebuie să reia acele upgrade-uri; state sync este de obicei mai rapid și evită acest lucru:

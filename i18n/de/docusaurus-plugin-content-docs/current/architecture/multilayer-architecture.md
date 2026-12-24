@@ -62,7 +62,7 @@ Die Hauptchain ist der Trust-Root für das gesamte QoreChain-Ökosystem.
 | Eigenschaft | Wert                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Konsens    | QoreChain-Konsens (siehe [Konsensmechanismus](/architecture/consensus-mechanism), was heute verdrahtet ist) |
-| Sicherheit | Post-Quanten-Kontosignaturen (Dilithium-5); Mainnet-Validatoren signieren Blöcke mit Ed25519 |
+| Sicherheit | Post-Quanten-Kontosignaturen (Dilithium-5); Blocksignaturen der Validatoren mit ML-DSA-65 neben Ed25519 |
 | Rolle      | Settlement-Schicht, Speicherung von State-Anchors, QCAI-Routing-Engine, Trust-Root |
 | Blockzeit  | Netzwerkabhängig: etwa 4,8 Sekunden im Mainnet, etwa 1,5 Sekunden im Testnet (gemessen am 11. Dezember 2026) |
 

@@ -11,7 +11,7 @@ Mainnet-ul `qorechain-vladi` rulează v3.3.0 din 2026-12-22, aplicată la înăl
 | Funcționalitate | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Semnături hibride ML-DSA-87 ale conturilor (lane-ul Native) | obligatorii | obligatorii |
-| Semnături ML-DSA-65 ale validatorilor alături de Ed25519 | programate, vezi [validatori](#validators) | active |
+| Semnături ML-DSA-65 ale validatorilor alături de Ed25519 | active de la blocul 4,924,700, vezi [validatori](#validators) | active |
 | Conexiuni post-cuantice între noduri | între nodurile v3.3.0 | între nodurile v3.3.0 |
 | SVM | închis | deschis |
 | Crearea de Quantum Vault | închisă | deschisă |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 Pe propriul nod, limita este `max_search_matches` sub `[rpc]` în `config.toml`.
 
-**State sync.** Un nod nou care folosește state sync trebuie să seteze și `trust_pq_hash` odată ce consensul post-cuantic este activ. Vezi [Conectarea la testnet](/getting-started/connecting-to-testnet#trust-pq-hash) pentru modul în care se citește.
+**State sync.** Un nod nou care folosește state sync trebuie să seteze și `trust_pq_hash` odată ce consensul post-cuantic este activ. Acest lucru se aplică pe ambele rețele. Vezi [Rularea unui nod](/developer-guide/running-a-node#fast-bootstrap) pentru modul în care se citește.
 
 ## Pentru validatori și operatori de noduri {#validators}
 
@@ -76,6 +76,8 @@ Fiecare nod rulează v3.3.0 de la înălțimea upgrade-ului: validatori, sentrie
 5. Verificați `qorechaind query pqc consensus-status` până când lista `missing` este goală.
 
 **Când încep semnăturile post-cuantice.** Cel mai devreme la 43,200 de blocuri după înălțimea upgrade-ului și doar când toată puterea de vot bonded are o cheie înregistrată. Până atunci, blocurile sunt semnate ca înainte. Un validator fără cheie este pus în jail odată ce semnăturile sunt active.
+
+Pe mainnet, înălțimea de activare este 4,924,700 (24 decembrie 2026). De la acel bloc, fiecare vot de validator trebuie să poarte o semnătură Ed25519 validă și o semnătură ML-DSA-65 validă, iar voturile doar clasice sunt refuzate.
 
 **Conexiunile între noduri.** Două noduri v3.3.0 se conectează printr-un schimb post-cuantic; cu un nod mai vechi se conectează clasic cât timp `allow_classical_peers = true` sub `[p2p]` (valoarea implicită). Odată ce întregul dumneavoastră set de noduri rulează v3.3.0, setați-o pe `false` la validatori și sentries și reporniți. Un fișier de configurare dintr-o versiune anterioară nu are o astfel de linie: adăugați-o.
 

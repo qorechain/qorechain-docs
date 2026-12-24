@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client` è una specifica in bozza e un verificatore di riferimento per checkpoint firmati con ML-DSA-87 (FIPS 204). Nel design proposto, i validator firmano un breve checkpoint alla fine di ogni epoca con una chiave di checkpoint ML-DSA-87 separata, e un light client segue la catena di checkpoint verificando quelle firme e nient'altro. È pensato per ricercatori di protocollo, sviluppatori di relayer e bridge, e team di altre chain che vogliono rivedere il design e provarlo. Versione **0.1.0**, Apache-2.0, mantenuto dalla QoreChain Association.
 
-**La chain non supporta questi checkpoint e nulla è in programma.** QoreChain non produce i checkpoint che questo pacchetto verifica, né sulla mainnet (`qorechain-vladi`) né sulla testnet (`qorechain-diana`). Nessuna versione della chain li supporta e non sono previsti aggiornamenti né date. I validator della mainnet firmano solo con Ed25519. Sulla testnet una firma validator ML-DSA-65 accanto a Ed25519 è obbligatoria dal blocco 11,572,700; non è la firma di checkpoint verificata da questo pacchetto. Il pacchetto non può seguire una rete live: funziona su insiemi di validator simulati e sui vettori di test condivisi. Non rende post-quantistica alcuna route, bridge o canale IBC di QoreChain.
+**La chain non supporta questi checkpoint e nulla è in programma.** QoreChain non produce i checkpoint che questo pacchetto verifica, né sulla mainnet (`qorechain-vladi`) né sulla testnet (`qorechain-diana`). Nessuna versione della chain li supporta e non sono previsti aggiornamenti né date. I validator di entrambe le reti firmano i blocchi con ML-DSA-65 accanto a Ed25519 (mainnet dal blocco 4.924.700, testnet dal blocco 11.572.700); questa non è la firma di checkpoint ML-DSA-87 verificata da questo pacchetto. Il pacchetto non può seguire una rete live: funziona su insiemi di validator simulati e sui vettori di test condivisi. Non rende post-quantistica alcuna route, bridge o canale IBC di QoreChain.
 
 ## Innovazioni {#innovations}
 
@@ -190,7 +190,7 @@ Codici di errore, condivisi da tutti e tre i linguaggi, e cosa dovrebbe fare un 
 ## Come accedere {#how-to-access}
 
 - **Mainnet `qorechain-vladi` e testnet `qorechain-diana`:** non vengono prodotti checkpoint, quindi i verificatori non possono seguire nessuna delle due reti. Nessuna versione della chain li supporta e nessuna è in programma.
-- Cosa fanno le reti oggi: i validator della mainnet firmano solo con Ed25519; quelli della testnet firmano con Ed25519 e ML-DSA-65 (obbligatorio dal blocco 11,572,700). Le vote extension sono disattivate e IBC usa il tipo di light client standard 07, quindi i light client di altre chain verificano solo le firme Ed25519.
+- Cosa fanno le reti oggi: i validator firmano i blocchi con Ed25519 e ML-DSA-65 (mainnet dal blocco 4.924.700, testnet dal blocco 11.572.700). Le vote extension sono disattivate e IBC usa il tipo di light client standard 07, quindi i light client di altre chain verificano solo le firme Ed25519.
 - **Per eseguire il pacchetto** non serve nulla oltre al runtime del linguaggio. Nessun account, nessuna chiave, nessun endpoint, nessun costo. I vettori usano chiavi di test pubbliche e i chain id `qorechain-sim` e `qorechain-sim-21`.
 - Solo per riferimento (questo pacchetto non li usa): REST `https://api.qore.host` e `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` e `https://rpc-testnet.qore.host`.
 
@@ -208,7 +208,7 @@ Sorgente: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qo
 
 ## Limiti e problemi noti {#limits}
 
-- **Non rende post-quantistica QoreChain, alcun canale IBC, bridge o relayer.** Le firme dei validator della mainnet oggi non sono post-quantistiche. Il pacchetto non legge né verifica le firme dei blocchi ML-DSA-65 della testnet.
+- **Non rende post-quantistica QoreChain, alcun canale IBC, bridge o relayer.** Le firme dei blocchi ML-DSA-65 delle reti non cambiano ciò che verificano i light client di altre chain. Il pacchetto non le legge né le verifica.
 - **Non può seguire una rete live.** `fetchCheckpoint` fallisce sempre con `REQUIRES_CHAIN_SUPPORT`. Funziona su insiemi di validator simulati e sui vettori condivisi.
 - **La specifica è una bozza, aperta alla revisione.** Nulla in essa è un impegno.
 - **Note di design senza codice:** il tipo di client IBC (sezione 14) e i verificatori EVM e Solana (sezione 15).

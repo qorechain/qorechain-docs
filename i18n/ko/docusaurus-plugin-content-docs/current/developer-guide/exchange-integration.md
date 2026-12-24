@@ -60,7 +60,7 @@ QoreChain은 **즉시 완결성**(리오그 없음)을 가지므로 **1회 확�
 메인넷은 2026년 12월 22일 높이 4,881,500에서 v3.3.0을 적용했습니다(거버넌스 제안 22). 자체 노드를 운영하는 거래소에는 세 가지 설정이 중요합니다. 전체 노드 가이드는 [v3.3.0에서 노드 운영하기](/developer-guide/node-operators-v330)입니다.
 
 * **검색 한도.** `tx_search`와 `block_search`는 `max_search_matches`(`config.toml`의 `[rpc]`, 기본값 100,000, 0이면 제한 해제)를 넘는 결과와 일치하는 쿼리를 거부합니다. 입금 스캐너나 계정 내역 쿼리에는 높이 범위 `tx.height >= A AND tx.height <= B`를 추가해야 하며, 이는 100,000건과 일치하는 범위 없는 쿼리보다 약 15배 저렴합니다. 2026년 12월 20일 테스트넷에서 읽은 결과: `tx.height>0`은 오류 `the query matches too many results: more than 100000 transactions; narrow it (for example with a height range)`를 반환하고, 블록 열 개 범위는 해당 트랜잭션을 반환합니다. 노드에서는 `tx-search-max-concurrent`(`app.toml`, `[qorechain]`, 기본값 2)가 동시에 실행되는 REST 및 gRPC 트랜잭션 검색 수를 제한합니다.
-* **상태 동기화에는 포스트 양자 신뢰 루트가 필요합니다.** `[statesync]`에서 `trust_pq_hash`(신뢰하는 두 노드에서 읽은 `GET /pq_commit?height=<trust_height>`의 `keys.binding` 뒷절반, 16진수 64자)를 설정하거나, 네트워크가 포스트 양자 합의를 한 번도 예약한 적이 없는 동안에만 `allow_classical_only = true`를 설정하세요. 둘 다 없으면 노드가 시작되지 않습니다.
+* **상태 동기화에는 포스트 양자 신뢰 루트가 필요합니다.** `[statesync]`에서 `trust_pq_hash`(신뢰하는 두 노드에서 읽은 `GET /pq_commit?height=<trust_height>`의 `keys.binding` 뒷절반, 16진수 64자)를 설정하거나, 네트워크가 포스트 양자 합의를 한 번도 예약한 적이 없는 동안에만 `allow_classical_only = true`를 설정하세요. 둘 다 없으면 노드가 시작되지 않습니다. 메인넷과 테스트넷 모두 포스트 양자 합의가 켜져 있으므로 `trust_pq_hash`를 설정하고, 메인넷에서는 신뢰 높이를 4,924,700 이상으로 하세요.
 * **Docker.** `docker-compose.node.yml`은 같은 선택을 위해 `TRUST_PQ_HASH`와 `ALLOW_CLASSICAL_ONLY`(`1`로 설정)를, 라이트 클라이언트 신뢰 기간을 위해 `TRUST_PERIOD`(기본값 `168h0m0s`)를 받습니다. `TRUST_PQ_HASH`와 `ALLOW_CLASSICAL_ONLY`를 모두 설정하면 포스트 양자 루트가 우선합니다.
 
 ## 경로 A — Cosmos (네이티브) {#path-a-cosmos}

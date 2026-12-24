@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Gazul observat pentru un mesaj de seif a fost de aproximativ 150.000 până la 225.000, deci `--gas 600000` lasă loc. Pragul minim al taxei este 0,1 uqor per unitate de gaz.
 
+Cu `-b sync`, `code 0` înseamnă doar că tranzacția a fost primită. `qorechaind query tx <hash> --node $NODE` arată rezultatul.
+
 În restul paginii, `SIGN` înseamnă acești doi pași. Comenzile care nu cer semnătura contului tău (comenzile `query`, `slhdsa-keygen`, `slhdsa-sign`) se rulează direct.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Fă cheia de recuperare (offline) {#recovery-key}
 
 Cheia de recuperare este o cheie SLH-DSA-SHA2-128s (FIPS 205). Fă-o pe o mașină de încredere, de preferat offline, și fă-i o copie de siguranță înainte de a crea seiful.
+
+:::caution
+Un fișier cu cheia de recuperare pe același calculator cu portofelul îi dă unui hoț ambele chei. Pentru utilizare reală, cheia de recuperare trebuie ținută offline.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Reguli verificate la creare (cele trei erori de mai jos au fost produse pe devne
 - O întârziere de rotire sub întârzierea de retragere plus o zi: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 În acest build, aceste erori de politică revin cu codul 1 și textul respectiv (nu cu codul înregistrat 7).
+
+Portofelul de la `recovery_address` are nevoie de propria cheie post-cuantică pentru a muta orice primește. Creați acea cheie din fraza lui de recuperare cu `tx pqc recover-key` (fraza se citește din stdin), nu cu `tx pqc gen-key`. `gen-key` face o cheie aleatorie care există doar în fișierul ei, deci portofelul nu ar putea fi restaurat din fraza lui, iar monedele măturate ar rămâne blocate.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Ștergeți apoi `mnemonic.txt`. După aceea, înregistrați cheia dacă contul nu are încă una (vezi [Înregistrarea cheilor](/developer-guide/key-registration)).
 
 ### Creare {#create-command}
 
@@ -255,6 +269,8 @@ Pe devnet (întârziere de rotire 86.460 de secunde) au fost rulate pornirea și
 ## 10. Recuperează (mută tot, acum) {#recover}
 
 Cheia de recuperare mută imediat fiecare monedă din seif la `recovery_address` și anulează tot ce este în așteptare. Folosește-o când cheia proprietarului ar putea fi compromisă.
+
+Înainte de a mătura fondurile, verificați că portofelul de la `recovery_address` are o cheie post-cuantică pe care o puteți restaura din fraza lui: vezi [câmpurile politicii](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

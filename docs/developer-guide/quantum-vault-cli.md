@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Observed gas for a vault message was roughly 150,000 to 225,000, so `--gas 600000` leaves room. The fee floor is 0.1 uqor per unit of gas.
 
+With `-b sync`, `code 0` only means the transaction was received. `qorechaind query tx <hash> --node $NODE` shows the result.
+
 In the rest of this page, `SIGN` means those two steps. Commands that need no signature of your account (the `query` commands, `slhdsa-keygen`, `slhdsa-sign`) are plain.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Make the recovery key (offline) {#recovery-key}
 
 The recovery key is an SLH-DSA-SHA2-128s key (FIPS 205). Make it on a machine you trust, ideally offline, and back it up before you create the vault.
+
+:::caution
+A recovery key file on the same computer as the wallet gives a thief both keys. For real use the recovery key belongs offline.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Rules checked on creation (the three failures below were produced on the devnet)
 - A rotation delay below the withdrawal delay plus one day: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 On this build, these policy failures come back as code 1 with that text (not as the registered code 7).
+
+The wallet at `recovery_address` needs its own post-quantum key to move anything it receives. Make that key from its recovery phrase with `tx pqc recover-key` (the phrase is read from stdin), not with `tx pqc gen-key`. `gen-key` makes a random key that exists only in its file, so the wallet could not be restored from its phrase and swept coins would be stuck.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Delete `mnemonic.txt` afterwards. Then register the key if the account has none yet (see [Key Registration](/developer-guide/key-registration)).
 
 ### Create {#create-command}
 
@@ -255,6 +269,8 @@ On the devnet (rotation delay 86,460 seconds) the start and the owner's cancel w
 ## 10. Recover (sweep everything now) {#recover}
 
 The recovery key sweeps every coin in the vault to `recovery_address` at once and cancels everything pending. Use it when the owner key may be compromised.
+
+Before you sweep, check that the wallet at `recovery_address` has a post-quantum key you can restore from its phrase: see [policy fields](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

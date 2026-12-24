@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 El gas observado para un mensaje de la bóveda fue de aproximadamente 150,000 a 225,000, así que `--gas 600000` deja margen. El mínimo de comisión es 0.1 uqor por unidad de gas.
 
+Con `-b sync`, `code 0` solo significa que la transacción se ha recibido. `qorechaind query tx <hash> --node $NODE` muestra el resultado.
+
 En el resto de esta página, `SIGN` significa esos dos pasos. Los comandos que no necesitan la firma de tu cuenta (los comandos `query`, `slhdsa-keygen`, `slhdsa-sign`) se ejecutan directamente.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Crear la clave de recuperación (sin conexión) {#recovery-key}
 
 La clave de recuperación es una clave SLH-DSA-SHA2-128s (FIPS 205). Créala en una máquina de confianza, idealmente sin conexión, y haz una copia de seguridad antes de crear la bóveda.
+
+:::caution
+Un archivo de clave de recuperación en el mismo ordenador que la cartera le da a un ladrón ambas claves. Para un uso real, la clave de recuperación debe estar sin conexión.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Reglas comprobadas al crear (los tres fallos siguientes se produjeron en la devn
 - Un retardo de rotación por debajo del retardo de retiro más un día: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 En esta build, estos fallos de política devuelven el código 1 con ese texto (no el código registrado 7).
+
+La cartera en `recovery_address` necesita su propia clave poscuántica para mover cualquier cosa que reciba. Crea esa clave a partir de su frase de recuperación con `tx pqc recover-key` (la frase se lee desde stdin), no con `tx pqc gen-key`. `gen-key` genera una clave aleatoria que solo existe en su archivo, así que la cartera no podría restaurarse a partir de su frase y las monedas barridas quedarían bloqueadas.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Elimina `mnemonic.txt` después. Luego registra la clave si la cuenta todavía no tiene ninguna (consulta [Registro de claves](/developer-guide/key-registration)).
 
 ### Crear {#create-command}
 
@@ -255,6 +269,8 @@ En la devnet (retardo de rotación de 86,460 segundos) se ejecutaron el inicio y
 ## 10. Recuperar (barrer todo ya) {#recover}
 
 La clave de recuperación barre todas las monedas de la bóveda hacia `recovery_address` de inmediato y cancela todo lo pendiente. Úsala cuando la clave del propietario pueda estar comprometida.
+
+Antes de barrer los fondos, comprueba que la cartera en `recovery_address` tenga una clave poscuántica que puedas restaurar a partir de su frase: consulta [campos de la política](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

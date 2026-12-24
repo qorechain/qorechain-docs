@@ -40,13 +40,25 @@ See [Tokenomics](/architecture/tokenomics#stranded-and-reserve) for what the rel
 
 ---
 
+## Post-quantum block signatures on mainnet (24 December 2026) {#pq-consensus-mainnet}
+
+No new release: this is the [v3.3.0](#v330) post-quantum consensus taking effect on mainnet `qorechain-vladi`.
+
+* **Activation.** Activation height 4,924,700. From there each validator signs with ML-DSA-65 beside Ed25519. The signatures for block H are carried in block H+1, in `pq_last_commit`, so [block 4,924,701](https://rpc.qore.host/block?height=4924701) (19:38:13 UTC) is the first block that carries them.
+* **Mandatory from activation.** Since block 4,924,700 every validator vote must carry a valid Ed25519 and a valid ML-DSA-65 signature, and classical-only votes are refused. A block needs post-quantum signatures from more than two thirds of the voting power.
+* **Observed.** In the first 216 blocks all 8 validators signed every block with both keys. Registered keys and any missing validator are listed at [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status).
+* **Scope.** This covers validator block signatures. The classical commit that light clients and IBC see is unchanged, and it does not make IBC, bridges, relayers or partners' connections post-quantum.
+* **State sync.** A new mainnet node that uses state sync must set `trust_pq_hash`. See [Running a Node](/developer-guide/running-a-node#fast-bootstrap).
+
+---
+
 ## v3.3.0: Post-Quantum Validator Signatures (mainnet and testnet) {#v330}
 
 v3.3.0 runs on the `qorechain-diana` testnet since 8 December 2026 and on mainnet `qorechain-vladi` since 22 December 2026.
 
 Testnet: applied by expedited testnet governance proposal 73 at height 11,529,500 on 8 December 2026 (block time about 22:33 UTC). The testnet manifest (`https://download.qore.host/testnet/latest.json`, read 11 December 2026) sets `version` and `minCompatible` to 3.3.0 and `upgradeHeight` to 11529500, with the bundle `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109,289,458 bytes, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
-* **Validator signatures.** From block 11,572,700 (9 December 2026, 15:56 UTC) each validator must sign with ML-DSA-65 beside Ed25519. Mainnet validators sign with Ed25519 only.
+* **Validator signatures.** From block 11,572,700 (9 December 2026, 15:56 UTC) each validator must sign with ML-DSA-65 beside Ed25519. Mainnet followed on 24 December 2026, see [post-quantum block signatures on mainnet](#pq-consensus-mainnet).
 * **Cross-VM calls.** A QoreChain Native contract can call into the SVM, a contract reached through `0x0901` can call back into the EVM, QOR can be attached to a bridge call into a QoreChain Native contract, and SVM programs listed by governance can call the other lanes (none listed on 11 December 2026). See [Who can call what](/developer-guide/cross-vm-interoperability#who-can-call-what).
 * **State sync.** A new node that uses state sync must also set `trust_pq_hash`. See [Connecting to Testnet](/getting-started/connecting-to-testnet#trust-pq-hash).
 * **Key registration.** A first post-quantum key registration without a proof of possession is refused (`pqc` code 231, no fee). Use `tx pqc register-key-v2` with `--pqc-key`.

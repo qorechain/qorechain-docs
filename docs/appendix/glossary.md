@@ -43,7 +43,7 @@ Alphabetical reference of terms, abbreviations, and acronyms used throughout the
 
 **MEV** — Maximal Extractable Value. The profit that can be obtained by reordering, inserting, or censoring transactions within a block. QoreChain's FairBlock module (tIBE encryption) is designed to mitigate MEV extraction; it is not yet enabled.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (security level 5). The NIST-standardized post-quantum digital signature scheme used by QoreChain, together with secp256k1, for hybrid transaction signatures on the native lane. Produces signatures of 4,627 bytes with public keys of 2,592 bytes. This covers account signatures: mainnet validators sign blocks with Ed25519 only, while the testnet also requires an ML-DSA-65 validator signature since block 11,572,700.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (security level 5). The NIST-standardized post-quantum digital signature scheme used by QoreChain, together with secp256k1, for hybrid transaction signatures on the native lane. Produces signatures of 4,627 bytes with public keys of 2,592 bytes. This covers account signatures. Validator block signatures are separate: they use ML-DSA-65 beside Ed25519, on mainnet from block 4,924,700 and on the testnet from block 11,572,700.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism (security level 5). A NIST-standardized post-quantum key encapsulation scheme available in QoreChain's PQC algorithm registry for future encrypted communication channels.
 

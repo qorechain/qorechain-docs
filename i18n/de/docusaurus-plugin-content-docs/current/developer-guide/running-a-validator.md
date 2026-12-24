@@ -35,7 +35,7 @@ Die Blockproduktion verwendet die standardmäßige, nach Stake gewichtete Valida
 
 ## Dem Netzwerk beitreten {#joining}
 
-**Verwenden Sie State Sync als Standardweg zum Beitritt.** Es holt einen aktuellen Anwendungszustand von Peers, statt Blöcke abzuspielen, also statt jeden Block ab Genesis erneut abzuspielen. Der Snapshot-Download ist nur ein Ausweichweg: Der Snapshot im Mainnet-Manifest ist weiterhin das Archiv vom 21. August 2026 (Höhe 1.966.629, etwa 27 GB), das vor mehreren Upgrades liegt und danach etwa zwei Monate an Blöcken abspielt; das Testnet veröffentlicht überhaupt keinen Snapshot. Im Testnet benötigt `[statesync]` außerdem `trust_pq_hash`; siehe [Einen Node betreiben: State Sync](/developer-guide/running-a-node#fast-bootstrap).
+**Verwenden Sie State Sync als Standardweg zum Beitritt.** Es holt einen aktuellen Anwendungszustand von Peers, statt Blöcke abzuspielen, also statt jeden Block ab Genesis erneut abzuspielen. Der Snapshot-Download ist nur ein Ausweichweg: Der Snapshot im Mainnet-Manifest ist weiterhin das Archiv vom 21. August 2026 (Höhe 1.966.629, etwa 27 GB), das vor mehreren Upgrades liegt und danach etwa zwei Monate an Blöcken abspielt; das Testnet veröffentlicht überhaupt keinen Snapshot. `[statesync]` benötigt außerdem in beiden Netzwerken `trust_pq_hash`; siehe [Einen Node betreiben: State Sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Installieren Sie das Release-`qorechaind`, das das Manifest nennt (siehe [Einen Node betreiben](/developer-guide/running-a-node#fetch-the-manifest)), führen Sie `qorechaind init <moniker> --chain-id qorechain-vladi` aus, legen Sie dann Genesis, Peers und Seeds aus dem Manifest wie dort beschrieben ab und setzen Sie `minimum-gas-prices = "0.1uqor"` in `app.toml`.
 2. Übernehmen Sie den Trust Point aus dem Manifest und schreiben Sie den Abschnitt `[statesync]` der `config.toml`:
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**Blocksignaturen.** Mainnet-Validatoren signieren nur mit Ed25519. Im Testnet muss ein Validator ab Block 11.572.700 (9. Dezember 2026) neben Ed25519 auch mit ML-DSA-65 signieren.
+**Blocksignaturen.** Validatoren signieren mit ML-DSA-65 neben Ed25519: im Mainnet ab Block 4.924.700 (24. Dezember 2026), im Testnet ab Block 11.572.700 (9. Dezember 2026). Im Mainnet werden seit Block 4.924.700 Stimmen ohne beide Signaturen abgelehnt. Ein neuer Validator benötigt daher einen ML-DSA-65-Konsensschlüssel, registriert vor `create-validator`; siehe [Den Konsensschlüssel registrieren](/developer-guide/node-operators-v330#register-consensus-key).
 
 Die Gebührenuntergrenze des Netzwerks beträgt **0,1 uqor pro Gas-Einheit**, ein Gaslimit von 600.000 erfordert also mindestens 60.000 uqor.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **Software aktuell halten.** Verfolgen Sie QoreChain-Releases und spielen Sie Updates zeitnah ein. Stimmen Sie sich für Chain-Upgrades mit der Validator-Community ab.
 
-5. **Ihre Schlüssel sichern.** Schützen Sie den Konsensschlüssel des Validators (`priv_validator_key.json`) und bewahren Sie Backups offline auf; erwägen Sie einen Remote-Signer. Remote-Signing (`priv_validator_laddr`) wurde mit dem Release-Binary `qorechaind` nicht verifiziert, und das Post-Quanten-Modul ändert den Typ des Konsensschlüssels (ed25519) nicht, testen Sie also jedes Signer-Setup im Testnet, bevor Sie sich darauf verlassen. Halten Sie die Schlüssel des Operator-Kontos und dessen PQC-Schlüsseldatei nach Möglichkeit von der Maschine fern, auf der der Validator läuft.
+5. **Ihre Schlüssel sichern.** Schützen Sie den Konsensschlüssel des Validators (`priv_validator_key.json`) und bewahren Sie Backups offline auf; erwägen Sie einen Remote-Signer. Remote-Signing (`priv_validator_laddr`) wurde mit dem Release-Binary `qorechaind` nicht verifiziert, testen Sie also jedes Signer-Setup im Testnet, bevor Sie sich darauf verlassen. Der klassische Konsensschlüssel bleibt ed25519. Der ML-DSA-65-Konsensschlüssel (`priv_validator_pq_key.json`) ist eine zweite Datei, die auf dieselbe Weise gesichert werden muss; siehe [die Post-Quanten-Schlüsseldatei](/developer-guide/node-operators-v330#validator-key). Halten Sie die Schlüssel des Operator-Kontos und dessen PQC-Schlüsseldatei nach Möglichkeit von der Maschine fern, auf der der Validator läuft.
 
 6. **Zuerst einen PQC-Schlüssel registrieren.** Das Operator-Konto benötigt einen registrierten ML-DSA-87-Schlüssel, bevor es einen Validator erstellen oder eine andere Transaktion auf der Cosmos-Lane senden kann.
 

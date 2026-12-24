@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client`, ML-DSA-87 (FIPS 204) ile imzalanmış kontrol noktaları (checkpoint) için bir taslak şartname ve bir referans doğrulayıcıdır. Önerilen tasarımda doğrulayıcılar (validator) her epoch sonunda ayrı bir ML-DSA-87 kontrol noktası anahtarıyla kısa bir kontrol noktası imzalar ve bir hafif istemci, yalnızca bu imzaları doğrulayarak kontrol noktaları zincirini izler. Protokol araştırmacıları, röle (relayer) ve köprü geliştiricileri ile tasarımı incelemek ve ona karşı test yapmak isteyen diğer zincirlerdeki ekipler için hazırlanmıştır. Sürüm **0.1.0**, Apache-2.0, QoreChain Association tarafından sürdürülür.
 
-**Zincir bu kontrol noktalarını desteklemez ve hiçbir şey planlanmış değildir.** QoreChain, bu paketin doğruladığı kontrol noktalarını ne ana ağda (`qorechain-vladi`) ne de test ağında (`qorechain-diana`) üretir. Hiçbir zincir sürümü bunları desteklemez ve planlanmış bir yükseltme veya tarih yoktur. Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Test ağında 11,572,700 numaralı bloktan itibaren Ed25519'un yanında bir ML-DSA-65 doğrulayıcı imzası zorunludur; bu, paketin doğruladığı kontrol noktası imzası değildir. Paket canlı bir ağı izleyemez: simüle edilmiş doğrulayıcı kümelerine ve paylaşılan test vektörlerine karşı çalışır. Hiçbir QoreChain rotasını, köprüsünü veya IBC kanalını kuantum sonrası yapmaz.
+**Zincir bu kontrol noktalarını desteklemez ve hiçbir şey planlanmış değildir.** QoreChain, bu paketin doğruladığı kontrol noktalarını ne ana ağda (`qorechain-vladi`) ne de test ağında (`qorechain-diana`) üretir. Hiçbir zincir sürümü bunları desteklemez ve planlanmış bir yükseltme veya tarih yoktur. Her iki ağdaki doğrulayıcılar blokları Ed25519'un yanında ML-DSA-65 ile imzalar (ana ağ 4,924,700 bloğundan, test ağı 11,572,700 bloğundan itibaren); bu, paketin doğruladığı ML-DSA-87 kontrol noktası imzası değildir. Paket canlı bir ağı izleyemez: simüle edilmiş doğrulayıcı kümelerine ve paylaşılan test vektörlerine karşı çalışır. Hiçbir QoreChain rotasını, köprüsünü veya IBC kanalını kuantum sonrası yapmaz.
 
 ## Yenilikler {#innovations}
 
@@ -190,7 +190,7 @@ API üç dilde de aynıdır (TypeScript camelCase, Go PascalCase, Rust snake_cas
 ## Nasıl erişilir {#how-to-access}
 
 - **Ana ağ `qorechain-vladi` ve test ağı `qorechain-diana`:** kontrol noktası üretilmez; bu yüzden doğrulayıcılar hiçbir ağı izleyemez. Hiçbir zincir sürümü bunları desteklemez ve planlanmış bir şey yoktur.
-- Ağların bugün yaptığı: ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar; test ağı doğrulayıcıları Ed25519 ve ML-DSA-65 ile imzalar (11,572,700 numaralı bloktan beri zorunlu). Vote extension'lar kapalıdır ve IBC standart 07 hafif istemci türünü kullanır; bu nedenle diğer zincirlerdeki hafif istemciler yalnızca Ed25519 imzalarını denetler.
+- Ağların bugün yaptığı: doğrulayıcılar blokları Ed25519 ve ML-DSA-65 ile imzalar (ana ağ 4,924,700 bloğundan, test ağı 11,572,700 bloğundan itibaren). Vote extension'lar kapalıdır ve IBC standart 07 hafif istemci türünü kullanır; bu nedenle diğer zincirlerdeki hafif istemciler yalnızca Ed25519 imzalarını denetler.
 - **Paketi çalıştırmak** için dil çalışma zamanının ötesinde hiçbir şeye ihtiyacınız yok. Hesap, anahtar, uç nokta ve maliyet yok. Vektörler herkese açık test anahtarlarını ve `qorechain-sim` ile `qorechain-sim-21` zincir kimliklerini kullanır.
 - Yalnızca bilgi için (bu paket bunları kullanmaz): REST `https://api.qore.host` ve `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` ve `https://rpc-testnet.qore.host`.
 
@@ -208,7 +208,7 @@ Kaynak: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Sınırlar ve bilinen sorunlar {#limits}
 
-- **QoreChain'i, herhangi bir IBC kanalını, köprüyü veya röleyi kuantum sonrası yapmaz.** Mainnet doğrulayıcı imzaları bugün kuantum sonrası değildir. Paket, testnet'in ML-DSA-65 blok imzalarını okumaz veya doğrulamaz.
+- **QoreChain'i, herhangi bir IBC kanalını, köprüyü veya röleyi kuantum sonrası yapmaz.** Ağların ML-DSA-65 blok imzaları, diğer zincirlerdeki hafif istemcilerin neyi denetlediğini değiştirmez. Paket bu imzaları okumaz veya doğrulamaz.
 - **Canlı bir ağı izleyemez.** `fetchCheckpoint` her zaman `REQUIRES_CHAIN_SUPPORT` ile başarısız olur. Simüle edilmiş doğrulayıcı kümeleri ve paylaşılan vektörler üzerinde çalışır.
 - **Şartname, incelemeye açık bir taslaktır.** İçindeki hiçbir şey bir taahhüt değildir.
 - **Kodu olmayan tasarım notları:** IBC istemci türü (bölüm 14) ve EVM ile Solana doğrulayıcıları (bölüm 15).

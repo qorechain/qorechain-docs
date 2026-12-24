@@ -147,7 +147,7 @@ qorechaind query pqc consensus-key <cons-address>      # hex or valcons address
 - <strong>鍵の変更:</strong>ボンドされたバリデータがポスト量子鍵を変更できるのは、`key_change_min_blocks`（17,280 ブロック、約 1 日。ガバナンスで下げられます）あたり最大 1 回です。<strong>置き換えられた鍵は二度と登録できません。</strong>ローテーションは常に新しい鍵に対して行われ、置き換えられた鍵の古いバックアップはその後は役に立ちません。次の鍵は `gen-consensus-key --next` で作成し、`register-consensus-key --next` で登録します。ノードは登録の 2 ブロック後に自動で切り替わります。
 - 有効化後、ライトクライアント攻撃のエビデンスは拒否されるため、ライトクライアント攻撃をオンチェーンで報告することはできなくなります。二重署名は、重複投票のエビデンスを通じて引き続き処罰され、両方の投票がポスト量子で検証されます。
 
-メインネットについての注記: ポスト量子コンセンサスは 2026年12月22日のアップグレードでメインネットに来ましたが、すべてのバリデータが登録するまで、チェーンは従来どおりの署名を続けます。テストネットについての注記: テストネットでは有効です（上のステータスを参照）。
+メインネットについての注記: ポスト量子コンセンサスは有効です。アクティベーション高さは 4,924,700 で、`pq_last_commit` を含む最初のブロックは[ブロック 4,924,701](https://rpc.qore.host/block?height=4924701)（2026年12月24日 19:38:13 UTC）です。ブロック 4,924,700 以降、すべてのバリデータ投票は有効な Ed25519 署名と有効な ML-DSA-65 署名の両方を含む必要があり、従来型のみの投票は拒否され、ブロックには投票力の 3 分の 2 を超える分のポスト量子署名が必要です。最初の 216 ブロックでは、8 つのバリデータすべてが全ブロックに両方の鍵で署名しました。現在の状態は [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status) で確認できます。テストネットについての注記: テストネットでも有効です（上のステータスを参照）。
 
 ## 4. ハイブリッド p2p {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- <strong>`trust_pq_hash`:</strong> `GET /pq_commit?height=<trust_height>` の回答の `keys.binding` の後半（16 進数 64 文字）で、`trust_hash` と同様に、信頼できる 2 つのノードから読み取ります。`trust_height` には、有効化のブロック高以降のものを使ってください。
+- <strong>`trust_pq_hash`:</strong> `GET /pq_commit?height=<trust_height>` の回答の `keys.binding` の後半（16 進数 64 文字）で、`trust_hash` と同様に、信頼できる 2 つのノードから読み取ります。`trust_height` には、有効化のブロック高（メインネット 4,924,700、テストネット 11,572,700）以降のものを使ってください。
 - <strong>`allow_classical_only = true`:</strong> ネットワークがポスト量子コンセンサスをまだ一度も予定していない間に限られます。ポスト量子コンセンサスがオンになっているチェーンのスナップショットは、この設定では拒否されます。
 - どちらの設定もない場合、ステートシンクが有効なノードは起動しません。手で編集したファイルで両方を設定すると、拒否されます。
 - Docker: `docker-compose.node.yml` は、`TRUST_PQ_HASH`、`ALLOW_CLASSICAL_ONLY`、`TRUST_PERIOD`（デフォルト `168h0m0s`）を `join-network.sh` に渡します。`TRUST_PQ_HASH` と `ALLOW_CLASSICAL_ONLY` の両方が設定されている場合は、ポスト量子の起点が優先されます。[取引所ガイド](/developer-guide/exchange-integration#v330-node-settings)を参照してください。
@@ -245,7 +245,7 @@ SDK が公開している検索ヘルパーは、イベントクエリに 2 つ�
 
 ## 制限 {#limits}
 
-- メインネットでは、ハイブリッドのブロック署名は、ボンドされたすべてのバリデータが鍵を登録したときにのみ始まります。それまで、バリデータは従来方式で署名します。
+- ポスト量子コンセンサスはバリデータのブロック署名を対象とします。ライトクライアントと IBC が参照する従来型のコミットは変わらず、IBC、ブリッジ、リレイヤー、パートナーの接続をポスト量子にするものではありません。
 - ハイブリッド p2p は、接続を記録しておいて後から復号する攻撃から保護します。ピン留めされていないピアを、そのノード ID を超えて認証することはありません。
 - このページは、v3.3.0 に組み込み済みで、ガバナンスを通じて段階的にメインネットで開放される機能（Solana 互換レーン、QCB ブリッジ、Quantum Vault、QORel による IBC、USDT ガス、追加の EVM プリコンパイル）を扱いません。これらは現在テストネットで稼働しており、上記の手順には何も影響しません。
 - このページでは未テスト: arm64 パッケージ（チェックサムはリリースから取得したもので、ファイル自体はダウンロードしていません）、cosmovisor によるアップグレード、稼働中のバリデータに対する `register-consensus-key`、およびコンセンサス鍵トランザクションの送信（これはバリデータが送ります。コマンドのヘルプは v3.3.0 のリリースビルドで確認しました）。

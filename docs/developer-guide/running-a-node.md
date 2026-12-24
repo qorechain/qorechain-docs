@@ -40,13 +40,13 @@ Two settings matter from v3.2.1 on: keep the system clock synchronised with NTP 
 
 | Aspect              | Node-only (this guide)                          | Validator                                  |
 | ------------------- | ----------------------------------------------- | ------------------------------------------ |
-| Consensus key       | None                                            | ed25519 consensus key (must be secured)    |
+| Consensus key       | None                                            | ed25519 and ML-DSA-65 keys (must be secured) |
 | Block production    | No                                              | Yes — proposes and signs blocks            |
 | Staking / slashing  | Not applicable                                  | Self-delegation, slashing risk             |
 | Primary purpose     | Serve RPC/REST/gRPC/EVM (and SVM) to integrations | Secure the network (staking rewards apply) |
 | Public exposure     | RPC/EVM endpoints typically exposed             | Validator hidden behind sentry nodes       |
 
-Mainnet validators sign with Ed25519 only. On the testnet, from block 11,572,700 (9 December 2026), a validator must also sign with ML-DSA-65 beside Ed25519.
+Validators sign blocks with ML-DSA-65 beside Ed25519: on mainnet from block 4,924,700 (24 December 2026), on the testnet from block 11,572,700 (9 December 2026). From those blocks a vote without both signatures is refused.
 
 ---
 
@@ -252,10 +252,11 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync cross-checks the trust point against **two** RPC servers. The manifest's `stateSync.rpcServers` lists `https://rpc.qore.host` twice on mainnet (and `https://rpc-testnet.qore.host` twice on the testnet): two identical entries satisfy the count but defeat the cross-check. Add a second RPC that you run or trust independently, and compare the trust hash with a second source, for example `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, which must equal `$TRUST_HASH`.
 :::
 
-**Testnet only: set `trust_pq_hash` too.** The testnet requires post-quantum validator signatures from block 11,572,700, and a new testnet node that joins by state sync refuses to start without `trust_pq_hash` in `[statesync]`. The manifest does not carry this value and the public join script does not set it, so add it by hand. The trust height must be 11,572,700 or later. Take the last 32 bytes of `keys.binding` at your trust height and write them as 64 hexadecimal characters:
+**Set `trust_pq_hash` too.** Both networks have post-quantum block signatures on, and a new node that joins by state sync needs `trust_pq_hash` in `[statesync]`. The manifest does not carry this value, so add it by hand (the public testnet join script does not set it). The trust height must be 4,924,700 or later on mainnet and 11,572,700 or later on the testnet; use the same height for `trust_height` and `trust_hash`. Take the last 32 bytes of `keys.binding` at your trust height and write them as 64 hexadecimal characters:
 
 ```bash
-curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+# testnet: use https://rpc-testnet.qore.host
+curl -s "https://rpc.qore.host/pq_commit?height=$TRUST_HEIGHT" \
   | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
 ```
 
@@ -264,7 +265,7 @@ curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
 trust_pq_hash = "<64 HEX CHARACTERS>"
 ```
 
-Add the line to your existing `[statesync]` section. This was read from the live endpoint on 11 December 2026 (`keys.binding` is 64 bytes in base64); a node was not started with the value for this page. Mainnet needs no `trust_pq_hash`.
+Add the line to your existing `[statesync]` section. `keys.binding` is 64 bytes in base64 on both networks (read from the testnet endpoint on 11 December 2026 and from mainnet after activation); a node was not started with the value for this page.
 
 As a fallback/alternative, you can derive a trusted height and hash yourself from the public RPC:
 

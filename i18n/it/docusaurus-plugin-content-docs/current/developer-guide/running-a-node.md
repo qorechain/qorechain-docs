@@ -40,13 +40,13 @@ Dalla v3.2.1 contano due impostazioni: mantieni l'orologio di sistema sincronizz
 
 | Aspetto              | Solo nodo (questa guida)                        | Validator                                  |
 | ------------------- | ----------------------------------------------- | ------------------------------------------ |
-| Chiave di consenso       | Nessuna                                      | Chiave di consenso ed25519 (da proteggere)    |
+| Chiave di consenso       | Nessuna                                      | Chiavi ed25519 e ML-DSA-65 (da proteggere)    |
 | Produzione blocchi    | No                                              | Sì — propone e firma i blocchi         |
 | Staking / slashing  | Non applicabile                                  | Self-delegation, rischio di slashing |
 | Scopo principale     | Servire RPC/REST/gRPC/EVM (e SVM) alle integrazioni     | Proteggere la rete (si applicano le ricompense di staking)           |
 | Esposizione pubblica     | Endpoint RPC/EVM tipicamente esposti             | Validator nascosto dietro sentry node       |
 
-I validatori della mainnet firmano solo con Ed25519. Sulla testnet, dal blocco 11.572.700 (9 dicembre 2026), un validatore deve firmare anche con ML-DSA-65 accanto a Ed25519.
+I validatori firmano i blocchi con ML-DSA-65 accanto a Ed25519: sulla mainnet dal blocco 4.924.700 (24 dicembre 2026), sulla testnet dal blocco 11.572.700 (9 dicembre 2026). Da quei blocchi un voto senza entrambe le firme viene rifiutato.
 
 ---
 
@@ -252,10 +252,11 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 Lo state sync verifica il trust point incrociandolo con **due** server RPC. Il campo `stateSync.rpcServers` del manifest elenca `https://rpc.qore.host` due volte sulla mainnet (e `https://rpc-testnet.qore.host` due volte sulla testnet): due voci identiche soddisfano il conteggio ma vanificano il controllo incrociato. Aggiungi un secondo RPC che gestisci o di cui ti fidi in modo indipendente, e confronta l'hash di fiducia con una seconda fonte, per esempio `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, che deve essere uguale a `$TRUST_HASH`.
 :::
 
-**Solo testnet: imposta anche `trust_pq_hash`.** La testnet richiede firme post-quantistiche dei validatori dal blocco 11.572.700, e un nuovo nodo testnet che si unisce tramite state sync si rifiuta di avviarsi senza `trust_pq_hash` in `[statesync]`. Il manifest non contiene questo valore e lo script pubblico di adesione non lo imposta, quindi aggiungilo a mano. La trust height deve essere 11.572.700 o successiva. Prendi gli ultimi 32 byte di `keys.binding` alla tua trust height e scrivili come 64 caratteri esadecimali:
+**Imposta anche `trust_pq_hash`.** Entrambe le reti hanno le firme dei blocchi post-quantistiche attive, e un nuovo nodo che si unisce tramite state sync ha bisogno di `trust_pq_hash` in `[statesync]`. Il manifest non contiene questo valore, quindi aggiungilo a mano (lo script pubblico di adesione alla testnet non lo imposta). La trust height deve essere 4.924.700 o successiva sulla mainnet e 11.572.700 o successiva sulla testnet; usa la stessa altezza per `trust_height` e `trust_hash`. Prendi gli ultimi 32 byte di `keys.binding` alla tua trust height e scrivili come 64 caratteri esadecimali:
 
 ```bash
-curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+# testnet: use https://rpc-testnet.qore.host
+curl -s "https://rpc.qore.host/pq_commit?height=$TRUST_HEIGHT" \
   | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
 ```
 
@@ -264,7 +265,7 @@ curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
 trust_pq_hash = "<64 HEX CHARACTERS>"
 ```
 
-Aggiungi la riga alla sezione `[statesync]` esistente. Il valore è stato letto dall'endpoint live l'11 dicembre 2026 (`keys.binding` è di 64 byte in base64); per questa pagina non è stato avviato un nodo con tale valore. La mainnet non richiede `trust_pq_hash`.
+Aggiungi la riga alla sezione `[statesync]` esistente. `keys.binding` è di 64 byte in base64 su entrambe le reti (letto dall'endpoint della testnet l'11 dicembre 2026 e dalla mainnet dopo l'attivazione); per questa pagina non è stato avviato un nodo con tale valore.
 
 In alternativa/come fallback, puoi derivare tu stesso un'altezza e un hash affidabili dall'RPC pubblico:
 

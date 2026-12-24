@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Bir kasa mesajı için gözlenen gas kabaca 150,000 ile 225,000 arasındaydı, bu yüzden `--gas 600000` pay bırakır. Ücret tabanı, gas birimi başına 0.1 uqor'dur.
 
+`-b sync` ile `code 0` yalnızca işlemin alındığı anlamına gelir. `qorechaind query tx <hash> --node $NODE` sonucu gösterir.
+
 Bu sayfanın geri kalanında `SIGN`, bu iki adım anlamına gelir. Hesabınızın imzasını gerektirmeyen komutlar (`query` komutları, `slhdsa-keygen`, `slhdsa-sign`) düz çalıştırılır.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Kurtarma anahtarını üretin (çevrimdışı) {#recovery-key}
 
 Kurtarma anahtarı bir SLH-DSA-SHA2-128s anahtarıdır (FIPS 205). Güvendiğiniz, tercihen çevrimdışı bir makinede üretin ve kasayı oluşturmadan önce yedekleyin.
+
+:::caution
+Cüzdanla aynı bilgisayarda duran bir kurtarma anahtarı dosyası, bir hırsıza her iki anahtarı da verir. Gerçek kullanımda kurtarma anahtarı çevrimdışı durmalıdır.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Oluşturma sırasında denetlenen kurallar (aşağıdaki üç hata devnette üre
 - Çekim gecikmesi artı bir günden düşük bir rotasyon gecikmesi: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 Bu derlemede bu politika hataları, kayıtlı kod 7 olarak değil, bu metinle kod 1 olarak döner.
+
+`recovery_address` adresindeki cüzdanın, aldığı herhangi bir şeyi taşıyabilmek için kendi kuantum sonrası anahtarına ihtiyacı vardır. Bu anahtarı `tx pqc gen-key` ile değil, `tx pqc recover-key` ile cüzdanın kurtarma ifadesinden oluşturun (ifade stdin'den okunur). `gen-key` yalnızca kendi dosyasında bulunan rastgele bir anahtar üretir; bu durumda cüzdan ifadesinden geri yüklenemez ve süpürülen paralar sıkışıp kalır.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Ardından `mnemonic.txt` dosyasını silin. Sonra hesabın henüz bir anahtarı yoksa anahtarı kaydedin (bkz. [Anahtar Kaydı](/developer-guide/key-registration)).
 
 ### Oluşturma {#create-command}
 
@@ -255,6 +269,8 @@ Devnette (rotasyon gecikmesi 86,460 saniye) başlatma ve sahibin iptali çalış
 ## 10. Kurtarma (her şeyi hemen süpürme) {#recover}
 
 Kurtarma anahtarı, kasadaki her coini hemen `recovery_address` adresine süpürür ve bekleyen her şeyi iptal eder. Sahip anahtarı ele geçirilmiş olabilirse kullanın.
+
+Süpürmeden önce, `recovery_address` adresindeki cüzdanın ifadesinden geri yükleyebileceğiniz bir kuantum sonrası anahtarı olduğunu kontrol edin: bkz. [politika alanları](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

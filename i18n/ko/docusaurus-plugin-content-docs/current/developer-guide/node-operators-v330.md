@@ -147,7 +147,7 @@ qorechaind query pqc consensus-key <cons-address>      # hex or valcons address
 - <strong>키 변경:</strong> 본딩된 검증인은 `key_change_min_blocks`(17,280블록, 약 하루이며 거버넌스가 낮출 수 있음)마다 최대 한 번만 양자내성 키를 바꿀 수 있습니다. <strong>교체된 키는 다시 등록할 수 없습니다.</strong> 교체는 항상 새 키로 가며, 교체된 키의 오래된 백업은 이후 쓸모가 없습니다. 다음 키는 `gen-consensus-key --next`로 만들고 `register-consensus-key --next`로 등록하세요. 노드는 등록 후 두 블록 뒤에 스스로 전환합니다.
 - 활성화 이후에는 라이트 클라이언트 공격 증거가 거부되므로 라이트 클라이언트 공격을 더 이상 온체인에 보고할 수 없습니다. 이중 서명은 중복 투표 증거를 통해 여전히 처벌되며, 두 투표 모두 양자내성으로 검증됩니다.
 
-메인넷 참고: 양자내성 합의는 2026년 12월 22일의 업그레이드와 함께 메인넷에 도입되었지만, 모든 검증인이 등록할 때까지 체인은 클래식 방식으로 계속 서명합니다. 테스트넷 참고: 테스트넷에서는 활성화되어 있습니다(위의 상태 참조).
+메인넷 참고: 양자내성 합의는 활성화되어 있습니다. 활성화 높이는 4,924,700이며, [블록 4,924,701](https://rpc.qore.host/block?height=4924701)(2026년 12월 24일 19:38:13 UTC)이 `pq_last_commit`을 담은 첫 블록입니다. 블록 4,924,700부터 모든 검증인 투표에는 유효한 Ed25519 서명과 유효한 ML-DSA-65 서명이 있어야 하고, 클래식 서명만 있는 투표는 거부되며, 블록에는 투표권의 3분의 2를 초과하는 양자내성 서명이 필요합니다. 처음 216개 블록에서 검증인 8곳 모두가 모든 블록에 두 키로 서명했습니다. 현재 상태는 [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status)에서 확인하세요. 테스트넷 참고: 테스트넷에서도 활성화되어 있습니다(위의 상태 참조).
 
 ## 4. 하이브리드 p2p {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- <strong>`trust_pq_hash`:</strong> `GET /pq_commit?height=<trust_height>`의 응답에 있는 `keys.binding`의 두 번째 절반(16진수 64자)이며, `trust_hash`처럼 신뢰하는 두 노드에서 읽습니다. 활성화 높이 이후이거나 같은 `trust_height`를 사용하세요.
+- <strong>`trust_pq_hash`:</strong> `GET /pq_commit?height=<trust_height>`의 응답에 있는 `keys.binding`의 두 번째 절반(16진수 64자)이며, `trust_hash`처럼 신뢰하는 두 노드에서 읽습니다. 활성화 높이(메인넷 4,924,700, 테스트넷 11,572,700) 이후이거나 같은 `trust_height`를 사용하세요.
 - <strong>`allow_classical_only = true`:</strong> 네트워크가 양자내성 합의를 예약한 적이 없을 때만 사용합니다. 이것이 켜진 체인의 스냅샷은 이 설정에서 거부됩니다.
 - 둘 다 없으면 상태 동기화가 켜진 노드는 시작하지 않습니다. 직접 편집한 파일에서 둘 다 설정하면 거부됩니다.
 - Docker: `docker-compose.node.yml`은 `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY`, `TRUST_PERIOD`(기본값 `168h0m0s`)를 `join-network.sh`에 전달합니다. `TRUST_PQ_HASH`와 `ALLOW_CLASSICAL_ONLY`가 모두 설정되면 양자내성 루트가 우선합니다. [거래소 가이드](/developer-guide/exchange-integration#v330-node-settings)를 참조하세요.
@@ -245,7 +245,7 @@ SDK가 게시한 검색 도우미는 이벤트 쿼리에 두 개의 추가 조�
 
 ## 한계 {#limits}
 
-- 메인넷에서 하이브리드 블록 서명은 본딩된 모든 검증인이 키를 등록했을 때만 시작됩니다. 그때까지 검증인은 클래식 방식으로 서명합니다.
+- 양자내성 합의는 검증인 블록 서명에 해당합니다. 라이트 클라이언트와 IBC가 보는 클래식 커밋은 바뀌지 않으며, IBC, 브리지, 릴레이어 또는 파트너의 연결을 양자내성으로 만들지 않습니다.
 - 하이브리드 p2p는 연결을 기록해 두었다가 나중에 복호화하는 공격으로부터 보호합니다. 고정되지 않은 피어를 노드 ID 이상으로 인증하지는 않습니다.
 - 이 페이지는 v3.3.0에 내장되어 있지만 거버넌스를 통해 메인넷에서 단계적으로 열리는 기능(Solana 호환 레인, QCB 브리지, Quantum Vault, QORel을 통한 IBC, USDT 가스, 추가 EVM 프리컴파일)을 다루지 않습니다. 이들은 지금 테스트넷에서 동작하며, 위의 단계에는 아무 변화도 주지 않습니다.
 - 이 페이지에서 테스트하지 않음: arm64 패키지(체크섬은 릴리스에서 가져왔고 파일 자체는 내려받지 않음), cosmovisor 업그레이드, 실행 중인 검증인에 대한 `register-consensus-key`, 그리고 합의 키 트랜잭션 전송(검증인이 보내는 것이며, 명령 도움말은 v3.3.0 릴리스 빌드에서 확인했습니다).

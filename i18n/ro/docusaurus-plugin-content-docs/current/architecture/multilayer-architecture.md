@@ -62,7 +62,7 @@ Lanțul principal este rădăcina de încredere pentru întregul ecosistem QoreC
 | Proprietate | Valoare                                                                          |
 | ----------- | ------------------------------------------------------------------------------- |
 | Consens     | Consens QoreChain (vezi [Mecanismul de consens](/architecture/consensus-mechanism) pentru ce este conectat astăzi) |
-| Securitate  | Semnături post-cuantice ale conturilor (Dilithium-5); validatorii de pe mainnet semnează blocurile cu Ed25519 |
+| Securitate  | Semnături post-cuantice ale conturilor (Dilithium-5); semnături de bloc ale validatorilor cu ML-DSA-65 alături de Ed25519 |
 | Rol         | Strat de decontare, stocarea ancorelor de stare, motorul de rutare QCAI, rădăcina de încredere |
 | Timp de bloc | Depinde de rețea: aproximativ 4,8 secunde pe mainnet, aproximativ 1,5 secunde pe testnet (măsurat la 11 decembrie 2026) |
 

@@ -209,7 +209,7 @@ Zincir genelindeki hibrit uygulama düzeyi yönetişimle yapılandırılabilir. 
 
 Ana ağda Cosmos (yerel) şeridi genesis'ten beri **Required** modundadır (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Hesaplar kuantum sonrası anahtarlarını genesis'ten sonra kaydeder ve bu ilk kayıt klasik anahtarla imzalanır. EVM şeridi, kuantum sonrası yetkilendirme penceresini 25 Eylül 2026'da v3.2.0 ile aldı. Üç mod yönetişim kontrollü kalır ve öneriyle ayarlanabilir.
 
-**Doğrulayıcı imzaları.** Ana ağ doğrulayıcıları blokları yalnızca Ed25519 ile imzalar. Test ağında, 11,572,700 numaralı bloktan (9 Aralık 2026, 15:56 UTC) itibaren Ed25519'un yanında bir ML-DSA-65 doğrulayıcı imzası zorunludur; H bloğunun imzaları H+1 bloğunda, `pq_last_commit` alanında taşınır.
+**Doğrulayıcı imzaları.** Doğrulayıcılar blokları Ed25519'un yanında ML-DSA-65 ile imzalar. H bloğunun imzaları H+1 bloğunda, `pq_last_commit` alanında taşınır. Ana ağda etkinleşme yüksekliği 4,924,700'dür ve [4,924,701 numaralı blok](https://rpc.qore.host/block?height=4924701) (24 Aralık 2026, 19:38:13 UTC) bunları taşıyan ilk bloktur. 4,924,700 bloğundan beri her doğrulayıcı oyu geçerli bir Ed25519 ve geçerli bir ML-DSA-65 imzası taşımalıdır, yalnızca klasik oylar reddedilir ve bir blok, oy gücünün üçte ikisinden fazlasından kuantum sonrası imzalara ihtiyaç duyar. Test ağında ML-DSA-65 imzası 11,572,700 bloğundan (9 Aralık 2026, 15:56 UTC) beri zorunludur. Hesap imzaları ML-DSA-87 kullanır ve ayrı bir konudur. Hafif istemcilerin ve IBC'nin gördüğü klasik commit değişmemiştir; dolayısıyla bu, IBC'yi, köprüleri veya röleleri kuantum sonrası yapmaz.
 
 ## Algoritma Çevikliği Çerçevesi
 

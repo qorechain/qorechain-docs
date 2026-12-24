@@ -40,13 +40,25 @@ Sürümlerin ne anlama geldiği için bkz. [Tokenomics](/architecture/tokenomics
 
 ---
 
+## Ana ağda kuantum sonrası blok imzaları (24 Aralık 2026) {#pq-consensus-mainnet}
+
+Yeni bir sürüm yoktur: bu, [v3.3.0](#v330) kuantum sonrası konsensüsünün `qorechain-vladi` ana ağında yürürlüğe girmesidir.
+
+* **Etkinleşme.** Etkinleşme yüksekliği 4,924,700. O noktadan itibaren her doğrulayıcı Ed25519'un yanında ML-DSA-65 ile imzalar. H bloğunun imzaları H+1 bloğunda, `pq_last_commit` alanında taşınır; bu nedenle [4,924,701 numaralı blok](https://rpc.qore.host/block?height=4924701) (19:38:13 UTC) bunları taşıyan ilk bloktur.
+* **Etkinleşmeden itibaren zorunlu.** 4,924,700 bloğundan beri her doğrulayıcı oyu geçerli bir Ed25519 ve geçerli bir ML-DSA-65 imzası taşımalıdır ve yalnızca klasik oylar reddedilir. Bir blok, oy gücünün üçte ikisinden fazlasından kuantum sonrası imzalara ihtiyaç duyar.
+* **Gözlemlenen.** İlk 216 blokta 8 doğrulayıcının tümü her bloğu iki anahtarla da imzaladı. Kayıtlı anahtarlar ve eksik olan doğrulayıcılar [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status) adresinde listelenir.
+* **Kapsam.** Bu, doğrulayıcı blok imzalarını kapsar. Hafif istemcilerin ve IBC'nin gördüğü klasik commit değişmemiştir ve bu, IBC'yi, köprüleri, röleleri veya ortakların bağlantılarını kuantum sonrası yapmaz.
+* **State sync.** State sync kullanan yeni bir ana ağ düğümü `trust_pq_hash` ayarlamalıdır. Bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node#fast-bootstrap).
+
+---
+
 ## v3.3.0: Kuantum Sonrası Doğrulayıcı İmzaları (ana ağ ve test ağı) {#v330}
 
 v3.3.0, `qorechain-diana` test ağında 8 Aralık 2026'dan beri ve `qorechain-vladi` ana ağında 22 Aralık 2026'dan beri çalışır.
 
 Test ağı: 8 Aralık 2026'da 11.529.500 yüksekliğinde 73 numaralı hızlandırılmış test ağı yönetişim önerisi ile uygulandı (blok zamanı yaklaşık 22:33 UTC). Test ağı manifestosu (`https://download.qore.host/testnet/latest.json`, 11 Aralık 2026'da okundu) `version` ve `minCompatible` değerlerini 3.3.0, `upgradeHeight` değerini 11529500 olarak ayarlar; paket `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` dosyasıdır (109.289.458 bayt, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
-* **Doğrulayıcı imzaları.** 11.572.700 bloğundan (9 Aralık 2026, 15:56 UTC) itibaren her doğrulayıcı Ed25519'un yanında ML-DSA-65 ile imzalamak zorundadır. Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar.
+* **Doğrulayıcı imzaları.** 11,572,700 bloğundan (9 Aralık 2026, 15:56 UTC) itibaren her doğrulayıcı Ed25519'un yanında ML-DSA-65 ile imzalamak zorundadır. Ana ağ 24 Aralık 2026'da aynı adımı izledi, bkz. [ana ağda kuantum sonrası blok imzaları](#pq-consensus-mainnet).
 * **VM'ler arası çağrılar.** Bir QoreChain Native sözleşmesi SVM'ye çağrı yapabilir, `0x0901` üzerinden ulaşılan bir sözleşme EVM'ye geri çağrı yapabilir, bir QoreChain Native sözleşmesine yapılan köprü çağrısına QOR eklenebilir ve yönetişimin listelediği SVM programları diğer hatları çağırabilir (11 Aralık 2026'da hiçbiri listelenmemişti). Bkz. [Kim neyi çağırabilir](/developer-guide/cross-vm-interoperability#who-can-call-what).
 * **State sync.** State sync kullanan yeni bir düğüm ayrıca `trust_pq_hash` ayarlamalıdır. Bkz. [Testnet'e Bağlanma](/getting-started/connecting-to-testnet#trust-pq-hash).
 * **Anahtar kaydı.** Sahiplik kanıtı olmadan yapılan ilk kuantum sonrası anahtar kaydı reddedilir (`pqc` kodu 231, ücret alınmaz). `tx pqc register-key-v2` komutunu `--pqc-key` ile kullanın.

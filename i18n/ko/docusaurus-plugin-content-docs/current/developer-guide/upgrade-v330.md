@@ -11,7 +11,7 @@ title: "v3.3.0 메인넷 업그레이드"
 | 기능 | 메인넷 `qorechain-vladi` | 테스트넷 `qorechain-diana` |
 | --- | --- | --- |
 | 하이브리드 ML-DSA-87 계정 서명(Native 레인) | 필수 | 필수 |
-| Ed25519와 함께 쓰는 ML-DSA-65 검증인 서명 | 예정, [검증인](#validators) 참조 | 라이브 |
+| Ed25519와 함께 쓰는 ML-DSA-65 검증인 서명 | 블록 4,924,700부터 라이브, [검증인](#validators) 참조 | 라이브 |
 | 양자내성 노드 연결 | v3.3.0 노드 사이 | v3.3.0 노드 사이 |
 | SVM | 닫힘 | 열림 |
 | Quantum Vault 생성 | 닫힘 | 열림 |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 직접 운영하는 노드에서는 `config.toml`의 `[rpc]` 아래 `max_search_matches`가 한도입니다.
 
-**상태 동기화.** 상태 동기화를 사용하는 새 노드는 양자내성 합의가 활성화되면 `trust_pq_hash`도 설정해야 합니다. 읽는 방법은 [테스트넷 연결](/getting-started/connecting-to-testnet#trust-pq-hash)을 참조하세요.
+**상태 동기화.** 상태 동기화를 사용하는 새 노드는 양자내성 합의가 활성화되면 `trust_pq_hash`도 설정해야 합니다. 이는 두 네트워크 모두에 적용됩니다. 읽는 방법은 [노드 실행](/developer-guide/running-a-node#fast-bootstrap)을 참조하세요.
 
 ## 검증인과 노드 운영자 {#validators}
 
@@ -76,6 +76,8 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 5. `missing` 목록이 빌 때까지 `qorechaind query pqc consensus-status`를 확인하세요.
 
 **양자내성 서명이 시작되는 시점.** 빨라야 업그레이드 높이로부터 43,200블록 뒤이며, 본딩된 전체 투표력에 등록된 키가 있을 때만 시작됩니다. 그때까지 블록은 이전과 같이 서명됩니다. 키가 없는 검증인은 활성화되면 감옥에 갇힙니다.
+
+메인넷의 활성화 높이는 4,924,700(2026년 12월 24일)입니다. 해당 블록부터 모든 검증인 투표에는 유효한 Ed25519 서명과 유효한 ML-DSA-65 서명이 있어야 하며, 클래식 서명만 있는 투표는 거부됩니다.
 
 **노드 연결.** v3.3.0 노드 두 개는 양자내성 교환으로 연결됩니다. 이전 노드와는 `[p2p]` 아래 `allow_classical_peers = true`(기본값)인 동안 클래식 방식으로 연결됩니다. 전체 노드 집합이 v3.3.0을 실행하게 되면 검증인과 센트리에서 이를 `false`로 설정하고 재시작하세요. 이전 릴리스의 설정 파일에는 이런 줄이 없으므로 추가해야 합니다.
 

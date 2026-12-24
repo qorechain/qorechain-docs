@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+Yeni bir düğümün ayrıca `[statesync]` içinde `trust_pq_hash` değerine ihtiyacı vardır, çünkü ana ağda 4,924,700 bloğundan itibaren kuantum sonrası blok imzaları vardır. Manifest bu değeri taşımaz ve güven yüksekliği 4,924,700 veya sonrası olmalıdır: bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node#fast-bootstrap).
+
 Ardından `config.toml` dosyasının `[statesync]` bölümünü bu değerlerle ayarlayın — güven noktasını kendiniz türetmeniz gerekirse elle RPC tabanlı bir yedek yöntem dahil olmak üzere tam iş akışı için [Düğüm Çalıştırma](/developer-guide/running-a-node) sayfasına bakın.
 
 Bir zincir verisi anlık görüntüsü (snapshot) de manifestoda listelenir (`snapshot.url`, `snapshot.sha256`, `snapshot.height`). Yeni bir anlık görüntü eskisinin yerini aldığından, bir dosya adını veya yüksekliği sabit kodlamak yerine değerleri manifestodan okuyun. Anlık görüntü büyüktür (onlarca gigabayt) ve Ekim 2026'da yayımlandığı haliyle 1,966,629 yüksekliğinde (21 Ağustos 2026) alınmıştır — yukarıda listelenen her yükseltme yüksekliğinden önce — dolayısıyla ondan geri yüklenen bir düğüm bu yükseltmeleri yeniden oynatmalıdır; state sync genellikle daha hızlıdır ve bunu önler:

@@ -40,13 +40,25 @@ Vezi [Tokenomics](/architecture/tokenomics#stranded-and-reserve) pentru ce înse
 
 ---
 
+## Semnături de bloc post-cuantice pe mainnet (24 decembrie 2026) {#pq-consensus-mainnet}
+
+Nu există o versiune nouă: este consensul post-cuantic din [v3.3.0](#v330) care intră în vigoare pe mainnet `qorechain-vladi`.
+
+* **Activare.** Înălțimea de activare 4,924,700. De acolo, fiecare validator semnează cu ML-DSA-65 alături de Ed25519. Semnăturile pentru blocul H sunt purtate în blocul H+1, în `pq_last_commit`, așa că [blocul 4,924,701](https://rpc.qore.host/block?height=4924701) (19:38:13 UTC) este primul bloc care le poartă.
+* **Obligatoriu de la activare.** De la blocul 4,924,700, fiecare vot de validator trebuie să poarte o semnătură Ed25519 validă și o semnătură ML-DSA-65 validă, iar voturile doar clasice sunt refuzate. Un bloc are nevoie de semnături post-cuantice de la mai mult de două treimi din puterea de vot.
+* **Observat.** În primele 216 blocuri, toți cei 8 validatori au semnat fiecare bloc cu ambele chei. Cheile înregistrate și orice validator lipsă sunt listate la [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status).
+* **Domeniu.** Aceasta privește semnăturile de bloc ale validatorilor. Commit-ul clasic pe care îl văd clienții ușori și IBC este neschimbat, iar aceasta nu face post-cuantice conexiunile IBC, punțile, relayerii sau conexiunile partenerilor.
+* **State sync.** Un nod nou de mainnet care folosește state sync trebuie să seteze `trust_pq_hash`. Vezi [Rularea unui nod](/developer-guide/running-a-node#fast-bootstrap).
+
+---
+
 ## v3.3.0: Semnături post-cuantice ale validatorilor (mainnet și testnet) {#v330}
 
 v3.3.0 rulează pe testnet-ul `qorechain-diana` din 8 decembrie 2026 și pe mainnet-ul `qorechain-vladi` din 22 decembrie 2026.
 
 Testnet: aplicată prin propunerea de guvernanță expedited 73 a testnet-ului la înălțimea 11.529.500, pe 8 decembrie 2026 (ora blocului în jurul 22:33 UTC). Manifestul testnet-ului (`https://download.qore.host/testnet/latest.json`, citit la 11 decembrie 2026) setează `version` și `minCompatible` la 3.3.0 și `upgradeHeight` la 11529500, cu pachetul `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz` (109.289.458 de octeți, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`).
 
-* **Semnăturile validatorilor.** De la blocul 11.572.700 (9 decembrie 2026, 15:56 UTC), fiecare validator trebuie să semneze cu ML-DSA-65 alături de Ed25519. Validatorii de pe mainnet semnează doar cu Ed25519.
+* **Semnăturile validatorilor.** De la blocul 11,572,700 (9 decembrie 2026, 15:56 UTC), fiecare validator trebuie să semneze cu ML-DSA-65 alături de Ed25519. Mainnet a urmat la 24 decembrie 2026, vezi [semnăturile de bloc post-cuantice pe mainnet](#pq-consensus-mainnet).
 * **Apeluri cross-VM.** Un contract QoreChain Native poate apela în SVM, un contract atins prin `0x0901` poate apela înapoi în EVM, QOR poate fi atașat la un apel prin punte către un contract QoreChain Native, iar programele SVM enumerate de guvernanță pot apela celelalte lane-uri (niciunul enumerat la 11 decembrie 2026). Vezi [Cine poate apela ce](/developer-guide/cross-vm-interoperability#who-can-call-what).
 * **State sync.** Un nod nou care folosește state sync trebuie să seteze și `trust_pq_hash`. Vezi [Conectarea la testnet](/getting-started/connecting-to-testnet#trust-pq-hash).
 * **Înregistrarea cheilor.** O primă înregistrare a unei chei post-cuantice fără dovadă de posesie este refuzată (`pqc` code 231, fără comision). Folosește `tx pqc register-key-v2` cu `--pqc-key`.

@@ -11,7 +11,7 @@ Mainnet `qorechain-vladi` runs v3.3.0 since 2026-12-22, applied at height 4,881,
 | Feature | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Hybrid ML-DSA-87 account signatures (Native lane) | required | required |
-| ML-DSA-65 validator signatures beside Ed25519 | scheduled, see [validators](#validators) | live |
+| ML-DSA-65 validator signatures beside Ed25519 | live from block 4,924,700, see [validators](#validators) | live |
 | Post-quantum node connections | between v3.3.0 nodes | between v3.3.0 nodes |
 | SVM | closed | open |
 | Quantum Vault creation | closed | open |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 On your own node the limit is `max_search_matches` under `[rpc]` in `config.toml`.
 
-**State sync.** A new node that uses state sync must also set `trust_pq_hash` once post-quantum consensus is active. See [Connecting to Testnet](/getting-started/connecting-to-testnet#trust-pq-hash) for how it is read.
+**State sync.** A new node that uses state sync must also set `trust_pq_hash` once post-quantum consensus is active. This applies on both networks. See [Running a Node](/developer-guide/running-a-node#fast-bootstrap) for how it is read.
 
 ## For validators and node operators {#validators}
 
@@ -76,6 +76,8 @@ Every node runs v3.3.0 from the upgrade height: validators, sentries, RPC, archi
 5. Check `qorechaind query pqc consensus-status` until the `missing` list is empty.
 
 **When post-quantum signatures start.** At the earliest 43,200 blocks after the upgrade height, and only when all bonded voting power has a registered key. Until then blocks are signed as before. A validator without a key is jailed once it is active.
+
+On mainnet the activation height is 4,924,700 (24 December 2026). Since that block every validator vote must carry a valid Ed25519 and a valid ML-DSA-65 signature, and classical-only votes are refused.
 
 **Node connections.** Two v3.3.0 nodes connect with a post-quantum exchange; with an older node they connect classically while `allow_classical_peers = true` under `[p2p]` (the default). Once your whole set of nodes runs v3.3.0, set it to `false` on validators and sentries and restart. A configuration file from an earlier release has no such line: add it.
 

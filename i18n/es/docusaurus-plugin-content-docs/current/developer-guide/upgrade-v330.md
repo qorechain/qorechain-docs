@@ -11,7 +11,7 @@ La mainnet `qorechain-vladi` ejecuta v3.3.0 desde 2026-12-22, aplicada en la alt
 | Función | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Firmas de cuenta híbridas ML-DSA-87 (carril Native) | obligatorias | obligatorias |
-| Firmas de validador ML-DSA-65 junto a Ed25519 | programadas, véase [validadores](#validators) | activas |
+| Firmas de validador ML-DSA-65 junto a Ed25519 | activas desde el bloque 4,924,700, véase [validadores](#validators) | activas |
 | Conexiones de nodo poscuánticas | entre nodos v3.3.0 | entre nodos v3.3.0 |
 | SVM | cerrado | abierto |
 | Creación de Quantum Vault | cerrada | abierta |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 En tu propio nodo el límite es `max_search_matches` bajo `[rpc]` en `config.toml`.
 
-**State sync.** Un nodo nuevo que usa state sync debe además definir `trust_pq_hash` una vez que el consenso poscuántico esté activo. Consulta [Conectarse a la testnet](/getting-started/connecting-to-testnet#trust-pq-hash) para saber cómo se lee.
+**State sync.** Un nodo nuevo que usa state sync debe además definir `trust_pq_hash` una vez que el consenso poscuántico esté activo. Esto se aplica en ambas redes. Consulta [Ejecutar un Nodo](/developer-guide/running-a-node#fast-bootstrap) para saber cómo se lee.
 
 ## Para validadores y operadores de nodos {#validators}
 
@@ -76,6 +76,8 @@ Todos los nodos ejecutan v3.3.0 desde la altura de la actualización: validadore
 5. Comprueba `qorechaind query pqc consensus-status` hasta que la lista `missing` esté vacía.
 
 **Cuándo empiezan las firmas poscuánticas.** Como pronto 43,200 bloques después de la altura de la actualización, y solo cuando todo el poder de voto bonded tiene una clave registrada. Hasta entonces los bloques se firman como antes. Un validador sin clave es encarcelado (jailed) una vez que esté activo.
+
+En la mainnet la altura de activación es 4,924,700 (24 de diciembre de 2026). Desde ese bloque cada voto de validador debe llevar una firma Ed25519 válida y una firma ML-DSA-65 válida, y los votos solo clásicos se rechazan.
 
 **Conexiones de nodo.** Dos nodos v3.3.0 se conectan con un intercambio poscuántico; con un nodo más antiguo se conectan de forma clásica mientras `allow_classical_peers = true` bajo `[p2p]` (el valor por defecto). Cuando todo tu conjunto de nodos ejecute v3.3.0, ponlo en `false` en validadores y sentries y reinicia. Un archivo de configuración de una versión anterior no tiene esa línea: añádela.
 

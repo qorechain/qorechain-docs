@@ -11,7 +11,7 @@ La mainnet `qorechain-vladi` esegue la v3.3.0 dal 2026-12-22, applicata all'alte
 | Funzionalità | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Firme ibride ML-DSA-87 degli account (lane Native) | obbligatorie | obbligatorie |
-| Firme dei validatori ML-DSA-65 accanto a Ed25519 | programmate, vedi [validatori](#validators) | attive |
+| Firme dei validatori ML-DSA-65 accanto a Ed25519 | attive dal blocco 4.924.700, vedi [validatori](#validators) | attive |
 | Connessioni dei nodi post-quantistiche | tra nodi v3.3.0 | tra nodi v3.3.0 |
 | SVM | chiusa | aperta |
 | Creazione di Quantum Vault | chiusa | aperta |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 Sul tuo nodo il limite è `max_search_matches` sotto `[rpc]` in `config.toml`.
 
-**State sync.** Un nuovo nodo che usa lo state sync deve impostare anche `trust_pq_hash` una volta attivo il consenso post-quantistico. Vedi [Connessione alla testnet](/getting-started/connecting-to-testnet#trust-pq-hash) per come si legge.
+**State sync.** Un nuovo nodo che usa lo state sync deve impostare anche `trust_pq_hash` una volta attivo il consenso post-quantistico. Questo vale su entrambe le reti. Vedi [Esecuzione di un nodo](/developer-guide/running-a-node#fast-bootstrap) per come si legge.
 
 ## Per validatori e operatori di nodi {#validators}
 
@@ -76,6 +76,8 @@ Ogni nodo esegue la v3.3.0 dall'altezza dell'upgrade: validatori, sentry, nodi R
 5. Controlla `qorechaind query pqc consensus-status` finché l'elenco `missing` non è vuoto.
 
 **Quando partono le firme post-quantistiche.** Al più presto 43.200 blocchi dopo l'altezza dell'upgrade, e solo quando tutto il voting power bonded ha una chiave registrata. Fino ad allora i blocchi sono firmati come prima. Un validatore senza chiave viene messo in jail una volta che la funzione è attiva.
+
+Sulla mainnet l'altezza di attivazione è 4.924.700 (24 dicembre 2026). Da quel blocco ogni voto di validatore deve portare una firma Ed25519 valida e una firma ML-DSA-65 valida, e i voti solo classici vengono rifiutati.
 
 **Connessioni dei nodi.** Due nodi v3.3.0 si connettono con uno scambio post-quantistico; con un nodo più vecchio si connettono in modo classico finché `allow_classical_peers = true` sotto `[p2p]` (il valore predefinito). Quando tutti i tuoi nodi eseguono la v3.3.0, impostalo a `false` su validatori e sentry e riavvia. Un file di configurazione di una release precedente non ha questa riga: aggiungila.
 

@@ -11,7 +11,7 @@ Das Mainnet `qorechain-vladi` läuft seit 2026-12-22 mit v3.3.0, angewendet auf 
 | Funktion | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Hybride ML-DSA-87-Kontosignaturen (Native-Lane) | erforderlich | erforderlich |
-| ML-DSA-65-Validatorsignaturen neben Ed25519 | geplant, siehe [Validatoren](#validators) | live |
+| ML-DSA-65-Validatorsignaturen neben Ed25519 | live ab Block 4.924.700, siehe [Validatoren](#validators) | live |
 | Post-Quanten-Node-Verbindungen | zwischen v3.3.0-Nodes | zwischen v3.3.0-Nodes |
 | SVM | geschlossen | offen |
 | Erstellung von Quantum Vaults | geschlossen | offen |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 Auf Ihrem eigenen Node ist das Limit `max_search_matches` unter `[rpc]` in `config.toml`.
 
-**State Sync.** Ein neuer Node, der State Sync verwendet, muss zusätzlich `trust_pq_hash` setzen, sobald der Post-Quanten-Konsens aktiv ist. Wie er gelesen wird, steht unter [Verbindung zum Testnet](/getting-started/connecting-to-testnet#trust-pq-hash).
+**State Sync.** Ein neuer Node, der State Sync verwendet, muss zusätzlich `trust_pq_hash` setzen, sobald der Post-Quanten-Konsens aktiv ist. Das gilt in beiden Netzwerken. Wie er gelesen wird, steht unter [Einen Node betreiben](/developer-guide/running-a-node#fast-bootstrap).
 
 ## Für Validatoren und Node-Betreiber {#validators}
 
@@ -76,6 +76,8 @@ Jeder Node führt ab der Upgrade-Höhe v3.3.0 aus: Validatoren, Sentries, RPC-, 
 5. Prüfen Sie `qorechaind query pqc consensus-status`, bis die Liste `missing` leer ist.
 
 **Wann Post-Quanten-Signaturen beginnen.** Frühestens 43.200 Blöcke nach der Upgrade-Höhe, und nur wenn die gesamte gebondete Stimmkraft einen registrierten Schlüssel hat. Bis dahin werden Blöcke wie bisher signiert. Ein Validator ohne Schlüssel wird inhaftiert, sobald er aktiv ist.
+
+Im Mainnet ist die Aktivierungshöhe 4.924.700 (24. Dezember 2026). Seit diesem Block muss jede Validatorstimme eine gültige Ed25519- und eine gültige ML-DSA-65-Signatur tragen, und rein klassische Stimmen werden abgelehnt.
 
 **Node-Verbindungen.** Zwei v3.3.0-Nodes verbinden sich mit einem Post-Quanten-Austausch; mit einem älteren Node verbinden sie sich klassisch, solange `allow_classical_peers = true` unter `[p2p]` gilt (der Standard). Sobald Ihr gesamter Node-Satz v3.3.0 ausführt, setzen Sie es auf Validatoren und Sentries auf `false` und starten Sie neu. Eine Konfigurationsdatei aus einem früheren Release hat keine solche Zeile: Fügen Sie sie hinzu.
 

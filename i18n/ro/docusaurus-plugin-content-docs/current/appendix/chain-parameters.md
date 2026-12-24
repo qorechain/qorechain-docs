@@ -457,7 +457,7 @@ Citite în direct la 27 octombrie 2026 și reverificate la 30 octombrie 2026, du
 | Lane de tranzacții SVM (`x/svm` `enabled`, 29 noiembrie 2026) | `false` (închis) | `true` (deschis) |
 | Rute de parametri prin REST | La fel ca pe testnet: `/qorechain/pqc/v1/params`, `/qorechain/rlconsensus/v1/params`, `/qorechain/reputation/v1/params`, `/qorechain/crossvm/v1/params` și `/qorechain/rdk/v1/params` au răspuns toate 200 la 4 noiembrie 2026 | Aceleași rute răspund |
 | Timp de bloc și validatori | aproximativ 4,8 s; 8 validatori bonded | aproximativ 1,5 s; 4 validatori bonded |
-| Semnăturile de bloc ale validatorilor | doar Ed25519 | Ed25519, iar de la blocul 11,572,700 (9 decembrie 2026) o semnătură ML-DSA-65 obligatorie alături de ea |
+| Semnăturile de bloc ale validatorilor | Ed25519 și, alături de ea, ML-DSA-65 de la blocul 4,924,700 (24 decembrie 2026); obligatorie de la acel bloc | Ed25519, iar de la blocul 11,572,700 (9 decembrie 2026) o semnătură ML-DSA-65 obligatorie alături de ea |
 | Împărțirea comisioanelor (validatori / ardere / trezorerie / stakeri / noduri light / dezvoltatori), citită la 11 decembrie 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | Împărțirea emisiei (după stake / fix per validator / trezorerie / noduri light / ardere), citită la 14 decembrie 2026 | urmează împărțirea comisioanelor | 77 / 10 / 10 / 3 / 0 |
 | Plafon de gas EVM per tranzacție | 16,777,216 (30,000,000 înainte de v3.3.0) | 16,777,216 |

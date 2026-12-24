@@ -9,7 +9,7 @@ sidebar_position: 31
 
 `qorechain-pq-light-client` este o specificație în formă de schiță și un verificator de referință pentru checkpoint-uri semnate cu ML-DSA-87 (FIPS 204). În designul propus, validatorii semnează un checkpoint scurt la sfârșitul fiecărei epoci cu o cheie de checkpoint ML-DSA-87 separată, iar un client ușor urmărește lanțul de checkpoint-uri verificând aceste semnături și nimic altceva. Este destinat cercetătorilor de protocol, dezvoltatorilor de relayere și punți și echipelor de pe alte lanțuri care vor să revizuiască designul și să testeze cu el. Versiunea **0.1.0**, Apache-2.0, întreținută de Asociația QoreChain.
 
-**Lanțul nu acceptă aceste checkpoint-uri și nimic nu este programat.** QoreChain nu produce checkpoint-urile pe care le verifică acest pachet, nici pe mainnet (`qorechain-vladi`), nici pe testnet (`qorechain-diana`). Nicio versiune de lanț nu le acceptă și nu este planificată nicio actualizare sau dată. Validatorii de pe mainnet semnează numai cu Ed25519. Pe testnet, o semnătură de validator ML-DSA-65 alături de Ed25519 este obligatorie de la blocul 11,572,700; ea nu este semnătura de checkpoint pe care o verifică acest pachet. Pachetul nu poate urmări o rețea live: rulează pe seturi de validatori simulate și pe vectorii de test partajați. Nu face post-cuantică nicio rută, punte sau canal IBC QoreChain.
+**Lanțul nu acceptă aceste checkpoint-uri și nimic nu este programat.** QoreChain nu produce checkpoint-urile pe care le verifică acest pachet, nici pe mainnet (`qorechain-vladi`), nici pe testnet (`qorechain-diana`). Nicio versiune de lanț nu le acceptă și nu este planificată nicio actualizare sau dată. Validatorii de pe ambele rețele semnează blocurile cu ML-DSA-65 alături de Ed25519 (mainnet de la blocul 4,924,700, testnet de la blocul 11,572,700); aceasta nu este semnătura de checkpoint ML-DSA-87 pe care o verifică acest pachet. Pachetul nu poate urmări o rețea live: rulează pe seturi de validatori simulate și pe vectorii de test partajați. Nu face post-cuantică nicio rută, punte sau canal IBC QoreChain.
 
 ## Inovații {#innovations}
 
@@ -190,7 +190,7 @@ Codurile de eroare, comune celor trei limbaje, și ce ar trebui să facă un rel
 ## Cum se accesează {#how-to-access}
 
 - **Mainnet `qorechain-vladi` și testnet `qorechain-diana`:** nu se produc checkpoint-uri, deci verificatoarele nu pot urmări niciuna dintre rețele. Nicio versiune de lanț nu le acceptă și niciuna nu este programată.
-- Ce fac rețelele astăzi: validatorii de pe mainnet semnează numai cu Ed25519; cei de pe testnet semnează cu Ed25519 și ML-DSA-65 (obligatoriu de la blocul 11,572,700). Extensiile de vot sunt oprite, iar IBC folosește tipul standard de client ușor 07, deci clienții ușori de pe alte lanțuri verifică numai semnăturile Ed25519.
+- Ce fac rețelele astăzi: validatorii semnează blocurile cu Ed25519 și ML-DSA-65 (mainnet de la blocul 4,924,700, testnet de la blocul 11,572,700). Extensiile de vot sunt oprite, iar IBC folosește tipul standard de client ușor 07, deci clienții ușori de pe alte lanțuri verifică numai semnăturile Ed25519.
 - **Pentru a rula pachetul** nu aveți nevoie de nimic în afară de runtime-ul limbajului. Fără cont, fără chei, fără endpoint, fără cost. Vectorii folosesc chei de test publice și ID-urile de lanț `qorechain-sim` și `qorechain-sim-21`.
 - Doar pentru referință (acest pachet nu le folosește): REST `https://api.qore.host` și `https://api-testnet.qore.host`, RPC `https://rpc.qore.host` și `https://rpc-testnet.qore.host`.
 
@@ -208,7 +208,7 @@ Sursă: [github.com/qorechain/qorechain-pq-light-client](https://github.com/qore
 
 ## Limite și probleme cunoscute {#limits}
 
-- **Nu face post-cuantic QoreChain, niciun canal IBC, nicio punte și niciun relayer.** Semnăturile validatorilor de pe mainnet nu sunt post-cuantice astăzi. Pachetul nu citește și nu verifică semnăturile de bloc ML-DSA-65 ale testnet-ului.
+- **Nu face post-cuantic QoreChain, niciun canal IBC, nicio punte și niciun relayer.** Semnăturile de bloc ML-DSA-65 ale rețelelor nu schimbă ce verifică clienții ușori de pe alte lanțuri. Pachetul nu le citește și nu le verifică.
 - **Nu poate urmări o rețea live.** `fetchCheckpoint` eșuează mereu cu `REQUIRES_CHAIN_SUPPORT`. Funcționează pe seturi de validatori simulate și pe vectorii partajați.
 - **Specificația este o schiță, deschisă pentru revizuire.** Nimic din ea nu este un angajament.
 - **Note de design fără cod:** tipul de client IBC (secțiunea 14) și verificatoarele EVM și Solana (secțiunea 15).

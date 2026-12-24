@@ -62,7 +62,7 @@ La chaîne principale est la racine de confiance de l'ensemble de l'écosystème
 | Propriété       | Valeur                                                                          |
 | --------------- | ------------------------------------------------------------------------------ |
 | Consensus       | Consensus QoreChain (voir [Mécanisme de consensus](/architecture/consensus-mechanism) pour ce qui est branché aujourd'hui) |
-| Sécurité        | Signatures de comptes post-quantiques (Dilithium-5) ; les validateurs du mainnet signent les blocs avec Ed25519 |
+| Sécurité        | Signatures de comptes post-quantiques (Dilithium-5) ; signatures de blocs des validateurs avec ML-DSA-65 à côté d'Ed25519 |
 | Rôle            | Couche de règlement, stockage des ancres d'état, moteur de routage QCAI, racine de confiance |
 | Temps de bloc   | Variable selon le réseau : environ 4,8 secondes sur le mainnet, environ 1,5 seconde sur le testnet (mesuré le 11 décembre 2026) |
 

@@ -40,13 +40,13 @@ Două setări contează începând cu v3.2.1: mențineți ceasul sistemului sinc
 
 | Aspect                | Doar-nod (acest ghid)                           | Validator                                  |
 | ---------------------- | ----------------------------------------------- | ------------------------------------------ |
-| Cheie de consens       | Niciuna                                          | Cheie de consens ed25519 (trebuie securizată) |
+| Cheie de consens       | Niciuna                                          | Chei ed25519 și ML-DSA-65 (trebuie securizate) |
 | Producție de blocuri   | Nu                                              | Da — propune și semnează blocuri           |
 | Staking / slashing     | Nu se aplică                                    | Auto-delegare, risc de slashing            |
 | Scop principal         | Servește RPC/REST/gRPC/EVM (și SVM) pentru integrări | Securizează rețeaua (se aplică recompense de staking) |
 | Expunere publică       | Endpoint-urile RPC/EVM sunt de obicei expuse    | Validatorul este ascuns în spatele nodurilor sentry |
 
-Validatorii de pe mainnet semnează doar cu Ed25519. Pe testnet, începând cu blocul 11.572.700 (9 decembrie 2026), un validator trebuie să semneze și cu ML-DSA-65, alături de Ed25519.
+Validatorii semnează blocurile cu ML-DSA-65 alături de Ed25519: pe mainnet de la blocul 4,924,700 (24 decembrie 2026), pe testnet de la blocul 11,572,700 (9 decembrie 2026). De la acele blocuri, un vot fără ambele semnături este refuzat.
 
 ---
 
@@ -252,10 +252,11 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync verifică prin încrucișare punctul de încredere față de **două** servere RPC. Câmpul `stateSync.rpcServers` al manifestului listează `https://rpc.qore.host` de două ori pe mainnet (și `https://rpc-testnet.qore.host` de două ori pe testnet): două intrări identice satisfac numărul cerut, dar anulează verificarea încrucișată. Adăugați un al doilea RPC pe care îl rulați sau în care aveți încredere independent și comparați hash-ul de încredere cu o a doua sursă, de exemplu `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, care trebuie să fie egal cu `$TRUST_HASH`.
 :::
 
-**Doar testnet: setați și `trust_pq_hash`.** Testnet-ul cere semnături post-cuantice ale validatorilor de la blocul 11.572.700, iar un nod nou de testnet care se alătură prin state sync refuză să pornească fără `trust_pq_hash` în `[statesync]`. Manifestul nu conține această valoare, iar scriptul public de alăturare nu o setează, așa că adăugați-o manual. Înălțimea de încredere trebuie să fie 11.572.700 sau mai mare. Luați ultimii 32 de octeți din `keys.binding` la înălțimea voastră de încredere și scrieți-i ca 64 de caractere hexazecimale:
+**Setați și `trust_pq_hash`.** Ambele rețele au semnăturile de bloc post-cuantice active, iar un nod nou care se alătură prin state sync are nevoie de `trust_pq_hash` în `[statesync]`. Manifestul nu conține această valoare, așa că adăugați-o manual (scriptul public de alăturare la testnet nu o setează). Înălțimea de încredere trebuie să fie 4,924,700 sau mai mare pe mainnet și 11,572,700 sau mai mare pe testnet; folosiți aceeași înălțime pentru `trust_height` și `trust_hash`. Luați ultimii 32 de octeți din `keys.binding` la înălțimea voastră de încredere și scrieți-i ca 64 de caractere hexazecimale:
 
 ```bash
-curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+# testnet: use https://rpc-testnet.qore.host
+curl -s "https://rpc.qore.host/pq_commit?height=$TRUST_HEIGHT" \
   | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
 ```
 
@@ -264,7 +265,7 @@ curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
 trust_pq_hash = "<64 HEX CHARACTERS>"
 ```
 
-Adăugați linia în secțiunea voastră `[statesync]` existentă. Aceasta a fost citită de la endpoint-ul live la 11 decembrie 2026 (`keys.binding` are 64 de octeți în base64); pentru această pagină nu a fost pornit niciun nod cu această valoare. Mainnet-ul nu are nevoie de `trust_pq_hash`.
+Adăugați linia în secțiunea voastră `[statesync]` existentă. `keys.binding` are 64 de octeți în base64 pe ambele rețele (citit de la endpoint-ul testnet la 11 decembrie 2026 și de pe mainnet după activare); pentru această pagină nu a fost pornit niciun nod cu această valoare.
 
 Ca alternativă/rezervă, puteți deriva singuri o înălțime și un hash de încredere din RPC-ul public:
 

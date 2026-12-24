@@ -457,7 +457,7 @@ Read live on 27 October 2026 and re-checked on 30 October 2026 after the v3.2.5 
 | SVM transaction lane (`x/svm` `enabled`, 29 November 2026) | `false` (closed) | `true` (open) |
 | Parameter routes over REST | Same as testnet: `/qorechain/pqc/v1/params`, `/qorechain/rlconsensus/v1/params`, `/qorechain/reputation/v1/params`, `/qorechain/crossvm/v1/params` and `/qorechain/rdk/v1/params` all answered 200 on 4 November 2026 | Same routes answer |
 | Block time and validators | about 4.8 s; 8 bonded validators | about 1.5 s; 4 bonded validators |
-| Validator block signatures | Ed25519 only | Ed25519, and from block 11,572,700 (9 December 2026) a mandatory ML-DSA-65 signature beside it |
+| Validator block signatures | Ed25519, and ML-DSA-65 beside it from block 4,924,700 (24 December 2026); mandatory from that block | Ed25519, and from block 11,572,700 (9 December 2026) a mandatory ML-DSA-65 signature beside it |
 | Fee split (validators / burn / treasury / stakers / light nodes / developers), read 11 December 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | Emission split (by stake / flat per validator / treasury / light nodes / burn), read 14 December 2026 | follows the fee split | 77 / 10 / 10 / 3 / 0 |
 | EVM gas cap per transaction | 16,777,216 (30,000,000 before v3.3.0) | 16,777,216 |

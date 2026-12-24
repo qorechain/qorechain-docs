@@ -457,7 +457,7 @@ Letti in diretta il 27 ottobre 2026 e ricontrollati il 30 ottobre 2026 dopo l'up
 | Lane di transazioni SVM (`x/svm` `enabled`, 29 novembre 2026) | `false` (chiusa) | `true` (aperta) |
 | Route dei parametri tramite REST | Come la testnet: `/qorechain/pqc/v1/params`, `/qorechain/rlconsensus/v1/params`, `/qorechain/reputation/v1/params`, `/qorechain/crossvm/v1/params` e `/qorechain/rdk/v1/params` hanno risposto tutte 200 il 4 novembre 2026 | Le stesse route rispondono |
 | Tempo di blocco e validatori | circa 4,8 s; 8 validatori bonded | circa 1,5 s; 4 validatori bonded |
-| Firme dei blocchi dei validatori | solo Ed25519 | Ed25519 e, dal blocco 11.572.700 (9 dicembre 2026), una firma ML-DSA-65 obbligatoria accanto |
+| Firme dei blocchi dei validatori | Ed25519 e, accanto, ML-DSA-65 dal blocco 4.924.700 (24 dicembre 2026); obbligatoria da quel blocco | Ed25519 e, dal blocco 11.572.700 (9 dicembre 2026), una firma ML-DSA-65 obbligatoria accanto |
 | Ripartizione delle commissioni (validatori / burn / treasury / staker / light node / sviluppatori), letta l'11 dicembre 2026 | 37 / 30 / 20 / 10 / 3 / 0 | 40 / 10 / 20 / 12 / 3 / 15 |
 | Ripartizione dell'emissione (per stake / fissa per validatore / treasury / light node / burn), letta il 14 dicembre 2026 | segue la ripartizione delle commissioni | 77 / 10 / 10 / 3 / 0 |
 | Limite di gas EVM per transazione | 16,777,216 (30,000,000 prima della v3.3.0) | 16,777,216 |

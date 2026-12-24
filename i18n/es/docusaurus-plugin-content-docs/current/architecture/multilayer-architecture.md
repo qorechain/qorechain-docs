@@ -62,7 +62,7 @@ La cadena principal es la raíz de confianza para todo el ecosistema de QoreChai
 | Propiedad           | Valor                                                                          |
 | ------------------- | ------------------------------------------------------------------------------ |
 | Consenso            | Consenso de QoreChain (ver [Mecanismo de Consenso](/architecture/consensus-mechanism) para lo que está conectado hoy) |
-| Seguridad           | Firmas de cuenta poscuánticas (Dilithium-5); los validadores de la mainnet firman los bloques con Ed25519 |
+| Seguridad           | Firmas de cuenta poscuánticas (Dilithium-5); firmas de bloque de los validadores con ML-DSA-65 junto a Ed25519 |
 | Función             | Capa de liquidación, almacenamiento de anclas de estado, motor de enrutamiento QCAI, raíz de confianza |
 | Tiempo de bloque    | Depende de la red: unos 4,8 segundos en la mainnet y unos 1,5 segundos en la testnet (medido el 11 de diciembre de 2026) |
 

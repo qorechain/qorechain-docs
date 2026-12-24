@@ -11,7 +11,7 @@ Ana ağ `qorechain-vladi`, v3.3.0'ı 2026-12-22 tarihinden beri çalıştırıyo
 | Özellik | Ana ağ `qorechain-vladi` | Test ağı `qorechain-diana` |
 | --- | --- | --- |
 | Hibrit ML-DSA-87 hesap imzaları (Native şeridi) | zorunlu | zorunlu |
-| Ed25519'un yanında ML-DSA-65 doğrulayıcı imzaları | planlandı, bkz. [doğrulayıcılar](#validators) | canlı |
+| Ed25519'un yanında ML-DSA-65 doğrulayıcı imzaları | 4,924,700 bloğundan itibaren canlı, bkz. [doğrulayıcılar](#validators) | canlı |
 | Kuantum sonrası düğüm bağlantıları | v3.3.0 düğümleri arasında | v3.3.0 düğümleri arasında |
 | SVM | kapalı | açık |
 | Quantum Vault oluşturma | kapalı | açık |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 Kendi düğümünüzde sınır, `config.toml` içindeki `[rpc]` altında `max_search_matches` değeridir.
 
-**Durum eşitleme (state sync).** Durum eşitleme kullanan yeni bir düğüm, kuantum sonrası konsensüs etkinleştikten sonra `trust_pq_hash` değerini de ayarlamalıdır. Nasıl okunduğu için bkz. [Test Ağına Bağlanma](/getting-started/connecting-to-testnet#trust-pq-hash).
+**Durum eşitleme (state sync).** Durum eşitleme kullanan yeni bir düğüm, kuantum sonrası konsensüs etkinleştikten sonra `trust_pq_hash` değerini de ayarlamalıdır. Bu her iki ağ için de geçerlidir. Nasıl okunduğu için bkz. [Bir Düğüm Çalıştırma](/developer-guide/running-a-node#fast-bootstrap).
 
 ## Doğrulayıcılar ve düğüm operatörleri için {#validators}
 
@@ -76,6 +76,8 @@ Her düğüm yükseltme yüksekliğinden itibaren v3.3.0 çalıştırır: doğru
 5. `missing` listesi boşalana kadar `qorechaind query pqc consensus-status` komutunu kontrol edin.
 
 **Kuantum sonrası imzalar ne zaman başlar.** En erken yükseltme yüksekliğinden 43.200 blok sonra ve yalnızca bağlı (bonded) oy gücünün tamamının kayıtlı bir anahtarı olduğunda. O zamana kadar bloklar eskisi gibi imzalanır. Anahtarı olmayan bir doğrulayıcı, etkinleştikten sonra hapse atılır.
+
+Ana ağda etkinleşme yüksekliği 4,924,700'dür (24 Aralık 2026). O bloktan beri her doğrulayıcı oyu geçerli bir Ed25519 ve geçerli bir ML-DSA-65 imzası taşımalıdır ve yalnızca klasik oylar reddedilir.
 
 **Düğüm bağlantıları.** İki v3.3.0 düğümü kuantum sonrası bir değişimle bağlanır; daha eski bir düğümle, `config.toml` içindeki `[p2p]` altında `allow_classical_peers = true` olduğu sürece (varsayılan) klasik olarak bağlanırlar. Tüm düğüm kümeniz v3.3.0 çalıştırdığında, doğrulayıcılarda ve sentry'lerde bunu `false` yapın ve yeniden başlatın. Önceki bir sürümden kalan yapılandırma dosyasında böyle bir satır yoktur: ekleyin.
 

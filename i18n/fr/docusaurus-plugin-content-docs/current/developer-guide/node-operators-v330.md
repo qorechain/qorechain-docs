@@ -147,7 +147,7 @@ Ce jour-là, le bloc du testnet à la hauteur 12,210,257 portait un `pq_last_com
 - **Changer une clé :** un validateur bonded peut changer sa clé post-quantique au plus une fois par `key_change_min_blocks` (17,280 blocs, environ un jour ; la gouvernance peut l'abaisser). **Une clé remplacée ne peut jamais être enregistrée de nouveau.** Une rotation va toujours vers une nouvelle clé, et une sauvegarde plus ancienne de la clé remplacée devient inutile. Créez la clé suivante avec `gen-consensus-key --next` et enregistrez-la avec `register-consensus-key --next` ; le nœud bascule de lui-même deux blocs après l'enregistrement.
 - Après l'activation, les preuves d'attaque sur client léger sont refusées, une attaque sur client léger ne peut donc plus être signalée on-chain. La double signature reste punie par les preuves de vote en double, les deux votes étant vérifiés de façon post-quantique.
 
-Note mainnet : le consensus post-quantique est arrivé sur le mainnet avec la mise à niveau du 22 décembre 2026, mais la chaîne continue de signer de façon classique tant que tous les validateurs ne se sont pas enregistrés. Note testnet : il est actif sur le testnet (voir le statut ci-dessus).
+Note mainnet : le consensus post-quantique est actif. La hauteur d'activation est 4 924 700, et le [bloc 4 924 701](https://rpc.qore.host/block?height=4924701) (24 décembre 2026, 19:38:13 UTC) est le premier bloc qui porte `pq_last_commit`. Depuis le bloc 4 924 700, chaque vote de validateur doit porter une signature Ed25519 valide et une signature ML-DSA-65 valide, les votes uniquement classiques sont refusés, et un bloc a besoin de signatures post-quantiques de plus des deux tiers du pouvoir de vote. Sur les 216 premiers blocs, les 8 validateurs ont tous signé chaque bloc avec les deux clés. Consultez l'état actuel sur [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status). Note testnet : il est aussi actif sur le testnet (voir le statut ci-dessus).
 
 ## 4. p2p hybride {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash` :** la seconde moitié (64 caractères hexadécimaux) de `keys.binding` dans la réponse de `GET /pq_commit?height=<trust_height>`, lue sur deux nœuds de confiance, comme `trust_hash`. Utilisez un `trust_height` égal ou postérieur à la hauteur d'activation.
+- **`trust_pq_hash` :** la seconde moitié (64 caractères hexadécimaux) de `keys.binding` dans la réponse de `GET /pq_commit?height=<trust_height>`, lue sur deux nœuds de confiance, comme `trust_hash`. Utilisez un `trust_height` égal ou postérieur à la hauteur d'activation (mainnet 4 924 700, testnet 11 572 700).
 - **`allow_classical_only = true` :** seulement tant que le réseau n'a jamais programmé le consensus post-quantique. Un snapshot d'une chaîne où il est actif est refusé avec ce réglage.
 - Sans aucun des deux réglages, un nœud avec le state sync activé ne démarre pas. Définir les deux est refusé dans un fichier modifié à la main.
 - Docker : `docker-compose.node.yml` transmet `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` et `TRUST_PERIOD` (par défaut `168h0m0s`) à `join-network.sh`. Quand `TRUST_PQ_HASH` et `ALLOW_CLASSICAL_ONLY` sont tous deux définis, la racine post-quantique l'emporte. Voir le [guide pour plateformes d'échange](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ Les fonctions de recherche publiées des SDK acceptent une plage de hauteurs sou
 
 ## Limites {#limits}
 
-- Sur le mainnet, la signature hybride des blocs ne démarre que lorsque chaque validateur bonded a enregistré une clé. D'ici là, les validateurs signent de façon classique.
+- Le consensus post-quantique concerne les signatures de blocs des validateurs. Le commit classique que voient les clients légers et IBC est inchangé, et cela ne rend post-quantiques ni IBC, ni les ponts, ni les relayeurs, ni les connexions des partenaires.
 - Le p2p hybride protège contre une attaque qui enregistre la connexion pour la déchiffrer plus tard. Il n'authentifie pas un pair non épinglé au-delà de son node id.
 - Cette page ne couvre pas les fonctionnalités intégrées à la v3.3.0 mais ouvertes sur le mainnet pas à pas par la gouvernance (la voie compatible Solana, le bridge QCB, le Quantum Vault, IBC via QORel, le gas en USDT et des precompiles EVM supplémentaires). Elles sont actives sur le testnet dès maintenant. Elles ne changent rien aux étapes ci-dessus.
 - Non testé pour cette page : le paquet arm64 (somme de contrôle prise de la version, le fichier lui-même n'a pas été téléchargé), une mise à niveau cosmovisor, `register-consensus-key` sur un validateur en cours d'exécution, et l'envoi des transactions de clé de consensus (ce sont les validateurs qui les envoient ; l'aide des commandes a été vérifiée sur le build de la version v3.3.0).

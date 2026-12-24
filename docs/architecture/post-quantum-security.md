@@ -209,7 +209,7 @@ The chain-wide hybrid enforcement level is governance-configurable. The **curren
 
 On mainnet the Cosmos (native) lane has been **Required** since genesis (`hybrid_signature_mode = 2`, `allow_classical_fallback = false`). Accounts register their post-quantum key after genesis, and that first registration is signed with the classical key. The EVM lane got its post-quantum authorisation window with v3.2.0 on 25 September 2026. The three modes remain governance-controlled and can be adjusted by proposal.
 
-**Validator signatures.** Mainnet validators sign blocks with Ed25519 only. On the testnet, an ML-DSA-65 validator signature beside Ed25519 has been mandatory since block 11,572,700 (9 December 2026, 15:56 UTC); the signatures for block H are carried in block H+1 in `pq_last_commit`.
+**Validator signatures.** Validators sign blocks with ML-DSA-65 beside Ed25519. The signatures for block H are carried in block H+1 in `pq_last_commit`. On mainnet the activation height is 4,924,700, and [block 4,924,701](https://rpc.qore.host/block?height=4924701) (24 December 2026, 19:38:13 UTC) is the first block that carries them. Since block 4,924,700 every validator vote must carry a valid Ed25519 and a valid ML-DSA-65 signature, classical-only votes are refused, and a block needs post-quantum signatures from more than two thirds of the voting power. On the testnet the ML-DSA-65 signature has been mandatory since block 11,572,700 (9 December 2026, 15:56 UTC). Account signatures use ML-DSA-87 and are a separate matter. The classical commit that light clients and IBC see is unchanged, so this does not make IBC, bridges or relayers post-quantum.
 
 ## Algorithm Agility Framework
 

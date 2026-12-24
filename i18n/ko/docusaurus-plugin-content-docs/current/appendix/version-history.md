@@ -40,13 +40,25 @@ QoreChain의 공개 버전 기록입니다. 메인넷 **`qorechain-vladi`**(EVM 
 
 ---
 
+## 메인넷의 포스트 양자 블록 서명 (2026년 12월 24일) {#pq-consensus-mainnet}
+
+새 릴리스는 없습니다. 이는 [v3.3.0](#v330)의 포스트 양자 합의가 메인넷 `qorechain-vladi`에서 적용된 것입니다.
+
+* **활성화.** 활성화 높이는 4,924,700입니다. 그때부터 각 검증인은 Ed25519와 함께 ML-DSA-65로 서명합니다. 블록 H의 서명은 블록 H+1의 `pq_last_commit`에 담기므로, [블록 4,924,701](https://rpc.qore.host/block?height=4924701)(19:38:13 UTC)이 서명을 담은 첫 블록입니다.
+* **활성화부터 필수.** 블록 4,924,700부터 모든 검증인 투표에는 유효한 Ed25519 서명과 유효한 ML-DSA-65 서명이 있어야 하며, 클래식 서명만 있는 투표는 거부됩니다. 블록에는 투표권의 3분의 2를 초과하는 포스트 양자 서명이 필요합니다.
+* **관측 결과.** 처음 216개 블록에서 검증인 8곳 모두가 모든 블록에 두 키로 서명했습니다. 등록된 키와 누락된 검증인은 [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status)에 나열됩니다.
+* **범위.** 이는 검증인 블록 서명에 해당합니다. 라이트 클라이언트와 IBC가 보는 클래식 커밋은 바뀌지 않으며, IBC, 브리지, 릴레이어 또는 파트너의 연결을 포스트 양자로 만들지 않습니다.
+* **상태 동기화.** 상태 동기화를 사용하는 새 메인넷 노드는 `trust_pq_hash`를 설정해야 합니다. [노드 실행](/developer-guide/running-a-node#fast-bootstrap)을 참조하세요.
+
+---
+
 ## v3.3.0: 포스트 양자 검증인 서명 (메인넷과 테스트넷) {#v330}
 
 v3.3.0은 2026년 12월 8일부터 `qorechain-diana` 테스트넷에서, 2026년 12월 22일부터 메인넷 `qorechain-vladi`에서 실행됩니다.
 
 테스트넷: 2026년 12월 8일 높이 11,529,500에서 긴급 테스트넷 거버넌스 제안 73으로 적용되었습니다(블록 시간 약 22:33 UTC). 테스트넷 매니페스트(`https://download.qore.host/testnet/latest.json`, 2026년 12월 11일 확인)는 `version`과 `minCompatible`을 3.3.0으로, `upgradeHeight`를 11529500으로 설정하며, 번들은 `qorechaind-v3.3.0-final-r1-linux-amd64.tar.gz`(109,289,458 바이트, sha256 `51f5df407df030d2e961569e9cb8849394b8d8ed7cb34b09eb9d3e19c3c4dbd7`)입니다.
 
-* **검증인 서명.** 블록 11,572,700(2026년 12월 9일 15:56 UTC)부터 각 검증인은 Ed25519와 함께 ML-DSA-65로도 서명해야 합니다. 메인넷 검증인은 Ed25519로만 서명합니다.
+* **검증인 서명.** 블록 11,572,700(2026년 12월 9일 15:56 UTC)부터 각 검증인은 Ed25519와 함께 ML-DSA-65로도 서명해야 합니다. 메인넷은 2026년 12월 24일에 뒤를 이었습니다. [메인넷의 포스트 양자 블록 서명](#pq-consensus-mainnet)을 참조하세요.
 * **크로스 VM 호출.** QoreChain Native 컨트랙트는 SVM을 호출할 수 있고, `0x0901`을 통해 호출된 컨트랙트는 EVM을 다시 호출할 수 있으며, QoreChain Native 컨트랙트로의 브리지 호출에 QOR를 첨부할 수 있고, 거버넌스에 등록된 SVM 프로그램은 다른 레인을 호출할 수 있습니다(2026년 12월 11일 기준 등록된 프로그램 없음). [누가 무엇을 호출할 수 있는가](/developer-guide/cross-vm-interoperability#who-can-call-what)를 참조하십시오.
 * **State sync.** state sync를 사용하는 새 노드는 `trust_pq_hash`도 설정해야 합니다. [테스트넷 연결하기](/getting-started/connecting-to-testnet#trust-pq-hash)를 참조하십시오.
 * **키 등록.** 소유 증명이 없는 첫 포스트 양자 키 등록은 거부됩니다(`pqc` 코드 231, 수수료 없음). `--pqc-key`와 함께 `tx pqc register-key-v2`를 사용하십시오.

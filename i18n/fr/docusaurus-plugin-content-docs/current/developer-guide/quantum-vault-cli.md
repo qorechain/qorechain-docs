@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Le gas observé pour un message de coffre était d'environ 150 000 à 225 000, donc `--gas 600000` laisse de la marge. Le plancher des frais est de 0.1 uqor par unité de gas.
 
+Avec `-b sync`, `code 0` signifie seulement que la transaction a été reçue. `qorechaind query tx <hash> --node $NODE` affiche le résultat.
+
 Dans le reste de cette page, `SIGN` désigne ces deux étapes. Les commandes qui ne demandent aucune signature de votre compte (les commandes `query`, `slhdsa-keygen`, `slhdsa-sign`) sont simples.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Créer la clé de récupération (hors ligne) {#recovery-key}
 
 La clé de récupération est une clé SLH-DSA-SHA2-128s (FIPS 205). Créez-la sur une machine de confiance, idéalement hors ligne, et sauvegardez-la avant de créer le coffre.
+
+:::caution
+Un fichier de clé de récupération sur le même ordinateur que le portefeuille donne à un voleur les deux clés. En usage réel, la clé de récupération doit rester hors ligne.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Règles vérifiées à la création (les trois échecs ci-dessous ont été prod
 - Un délai de rotation inférieur au délai de retrait plus un jour : `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 Dans ce build, ces échecs de politique reviennent avec le code 1 et ce texte (et non avec le code enregistré 7).
+
+Le portefeuille à `recovery_address` a besoin de sa propre clé post-quantique pour déplacer quoi que ce soit qu'il reçoit. Créez cette clé à partir de sa phrase de récupération avec `tx pqc recover-key` (la phrase est lue sur stdin), et non avec `tx pqc gen-key`. `gen-key` crée une clé aléatoire qui n'existe que dans son fichier : le portefeuille ne pourrait donc pas être restauré à partir de sa phrase et les coins balayés resteraient bloqués.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Supprimez ensuite `mnemonic.txt`. Puis enregistrez la clé si le compte n'en a pas encore (voir [Enregistrement des clés](/developer-guide/key-registration)).
 
 ### Créer {#create-command}
 
@@ -255,6 +269,8 @@ Sur le devnet (délai de rotation 86 460 secondes), le démarrage et l'annulatio
 ## 10. Récupérer (tout balayer maintenant) {#recover}
 
 La clé de récupération balaie immédiatement toutes les pièces du coffre vers `recovery_address` et annule tout ce qui est en attente. Utilisez-la quand la clé du propriétaire peut être compromise.
+
+Avant de balayer, vérifiez que le portefeuille à `recovery_address` possède une clé post-quantique que vous pouvez restaurer à partir de sa phrase : voir [champs de la politique](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

@@ -35,7 +35,7 @@ sidebar_position: 9
 
 ## 네트워크 참여하기 {#joining}
 
-**기본적으로 상태 동기화(state sync)를 사용해 참여하세요.** 제네시스부터 모든 블록을 재생하는 대신, 피어에서 최근 애플리케이션 상태를 가져옵니다. 스냅샷 다운로드는 대체 수단일 뿐입니다. 메인넷 매니페스트의 스냅샷은 여전히 2026년 8월 21일자 아카이브(높이 1,966,629, 약 27 GB)로, 여러 업그레이드 이전의 것이어서 이후 약 두 달 치 블록을 재생해야 하며, 테스트넷은 스냅샷을 아예 게시하지 않습니다. 테스트넷에서는 `[statesync]`에 `trust_pq_hash`도 필요합니다. [노드 실행: 스테이트 싱크](/developer-guide/running-a-node#fast-bootstrap)를 참조하세요.
+**기본적으로 상태 동기화(state sync)를 사용해 참여하세요.** 제네시스부터 모든 블록을 재생하는 대신, 피어에서 최근 애플리케이션 상태를 가져옵니다. 스냅샷 다운로드는 대체 수단일 뿐입니다. 메인넷 매니페스트의 스냅샷은 여전히 2026년 8월 21일자 아카이브(높이 1,966,629, 약 27 GB)로, 여러 업그레이드 이전의 것이어서 이후 약 두 달 치 블록을 재생해야 하며, 테스트넷은 스냅샷을 아예 게시하지 않습니다. `[statesync]`에는 두 네트워크 모두에서 `trust_pq_hash`도 필요합니다. [노드 실행: 스테이트 싱크](/developer-guide/running-a-node#fast-bootstrap)를 참조하세요.
 
 1. 매니페스트가 명시한 릴리스 `qorechaind`를 설치하고([노드 운영하기](/developer-guide/running-a-node#fetch-the-manifest) 참고), `qorechaind init <moniker> --chain-id qorechain-vladi`를 실행한 다음, 그곳에 설명된 대로 매니페스트의 제네시스, 피어, 시드를 제자리에 두고, `app.toml`에 `minimum-gas-prices = "0.1uqor"`를 설정합니다.
 2. 매니페스트에서 신뢰 지점(trust point)을 가져와 `config.toml`의 `[statesync]` 섹션을 작성합니다.
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**블록 서명.** 메인넷 밸리데이터는 Ed25519로만 서명합니다. 테스트넷에서는 블록 11,572,700(2026년 12월 9일)부터 밸리데이터가 Ed25519와 함께 ML-DSA-65로도 서명해야 합니다.
+**블록 서명.** 밸리데이터는 Ed25519와 함께 ML-DSA-65로 서명합니다. 메인넷에서는 블록 4,924,700(2026년 12월 24일)부터, 테스트넷에서는 블록 11,572,700(2026년 12월 9일)부터입니다. 메인넷에서는 블록 4,924,700부터 두 서명이 모두 없는 투표가 거부됩니다. 따라서 새 밸리데이터에는 ML-DSA-65 합의 키가 필요하며, `create-validator` 전에 등록해야 합니다. [합의 키 등록](/developer-guide/node-operators-v330#register-consensus-key)을 참조하세요.
 
 네트워크 수수료 하한은 **가스 단위당 0.1 uqor**이므로, 가스 한도 600,000에는 최소 60,000 uqor가 필요합니다.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **소프트웨어를 최신 상태로 유지하세요.** QoreChain 릴리스를 추적하고 업데이트를 신속하게 적용하세요. 체인 업그레이드에 대해서는 밸리데이터 커뮤니티와 조율하세요.
 
-5. **키를 안전하게 보관하세요.** 밸리데이터 합의 키(`priv_validator_key.json`)를 보호하고 백업은 오프라인에 보관하세요. 원격 서명자도 고려해 볼 수 있습니다. 원격 서명(`priv_validator_laddr`)은 `qorechaind` 릴리스 바이너리로 검증되지 않았고, 포스트 퀀텀 모듈은 합의 키 유형(ed25519)을 바꾸지 않으므로, 서명자 구성에 의존하기 전에 반드시 테스트넷에서 테스트하세요. 가능하면 운영자 계정의 키와 그 PQC 키 파일은 밸리데이터를 실행하는 머신에서 분리해 두세요.
+5. **키를 안전하게 보관하세요.** 밸리데이터 합의 키(`priv_validator_key.json`)를 보호하고 백업은 오프라인에 보관하세요. 원격 서명자도 고려해 볼 수 있습니다. 원격 서명(`priv_validator_laddr`)은 `qorechaind` 릴리스 바이너리로 검증되지 않았으므로, 서명자 구성에 의존하기 전에 반드시 테스트넷에서 테스트하세요. 클래식 합의 키는 ed25519 그대로입니다. ML-DSA-65 합의 키(`priv_validator_pq_key.json`)는 같은 방식으로 백업해야 하는 두 번째 파일입니다. [포스트 양자 키 파일](/developer-guide/node-operators-v330#validator-key)을 참조하세요. 가능하면 운영자 계정의 키와 그 PQC 키 파일은 밸리데이터를 실행하는 머신에서 분리해 두세요.
 
 6. **PQC 키를 먼저 등록하세요.** 운영자 계정은 밸리데이터를 생성하거나 다른 Cosmos 레인 트랜잭션을 보내기 전에 등록된 ML-DSA-87 키가 있어야 합니다.
 

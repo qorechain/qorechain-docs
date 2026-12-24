@@ -147,7 +147,7 @@ Ese día el bloque de la testnet en la altura 12,210,257 llevaba un `pq_last_com
 - **Cambiar una clave:** un validador en bonding puede cambiar su clave poscuántica como máximo una vez cada `key_change_min_blocks` (17,280 bloques, aproximadamente un día; la gobernanza puede reducirlo). **Una clave reemplazada nunca puede registrarse de nuevo.** Una rotación siempre va a una clave nueva, y una copia de seguridad anterior de la clave reemplazada no sirve después. Crea la siguiente clave con `gen-consensus-key --next` y regístrala con `register-consensus-key --next`; el nodo cambia por sí solo dos bloques después del registro.
 - Tras la activación se rechaza la evidencia de ataque a light clients, así que un ataque a light clients ya no puede reportarse en la cadena. La doble firma sigue castigándose mediante evidencia de voto duplicado, con ambos votos verificados de forma poscuántica.
 
-Nota sobre la mainnet: el consenso poscuántico llegó a la mainnet con la actualización del 22 de diciembre de 2026, pero la cadena sigue firmando de forma clásica hasta que todos los validadores se hayan registrado. Nota sobre la testnet: está activo en la testnet (consulta el estado de arriba).
+Nota sobre la mainnet: el consenso poscuántico está activo. La altura de activación es 4,924,700, y el [bloque 4,924,701](https://rpc.qore.host/block?height=4924701) (24 de diciembre de 2026, 19:38:13 UTC) es el primer bloque que lleva `pq_last_commit`. Desde el bloque 4,924,700 cada voto de validador debe llevar una firma Ed25519 válida y una firma ML-DSA-65 válida, los votos solo clásicos se rechazan y un bloque necesita firmas poscuánticas de más de dos tercios del poder de voto. En los primeros 216 bloques los 8 validadores firmaron todos los bloques con ambas claves. Consulta el estado actual en [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status). Nota sobre la testnet: también está activo en la testnet (consulta el estado de arriba).
 
 ## 4. p2p híbrido {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash`:** la segunda mitad (64 caracteres hex) de `keys.binding` en la respuesta de `GET /pq_commit?height=<trust_height>`, leída de dos nodos de confianza, igual que `trust_hash`. Usa un `trust_height` igual o posterior a la altura de activación.
+- **`trust_pq_hash`:** la segunda mitad (64 caracteres hex) de `keys.binding` en la respuesta de `GET /pq_commit?height=<trust_height>`, leída de dos nodos de confianza, igual que `trust_hash`. Usa un `trust_height` igual o posterior a la altura de activación (mainnet 4,924,700, testnet 11,572,700).
 - **`allow_classical_only = true`:** solo mientras la red nunca haya programado el consenso poscuántico. Un snapshot de una cadena donde está activo se rechaza con esta opción.
 - Sin ninguna de las dos opciones, un nodo con state sync habilitado no arranca. Establecer ambas se rechaza en un archivo editado a mano.
 - Docker: `docker-compose.node.yml` pasa `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` y `TRUST_PERIOD` (por defecto `168h0m0s`) a `join-network.sh`. Con `TRUST_PQ_HASH` y `ALLOW_CLASSICAL_ONLY` establecidos a la vez, gana la raíz poscuántica. Consulta la [guía para exchanges](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ Las funciones de búsqueda publicadas de los SDK aceptan un rango de alturas com
 
 ## Límites {#limits}
 
-- En la mainnet la firma híbrida de bloques empieza solo cuando todos los validadores en bonding han registrado una clave. Hasta entonces los validadores firman de forma clásica.
+- El consenso poscuántico se refiere a las firmas de bloque de los validadores. El commit clásico que ven los clientes ligeros y el IBC no cambia, y esto no convierte en poscuánticas las conexiones IBC, los puentes, los relayers ni las conexiones de los socios.
 - El p2p híbrido protege contra un ataque de grabar ahora y descifrar después en la conexión. No autentica a un peer que no esté fijado más allá de su node id.
 - Esta página no cubre las funciones que están integradas en v3.3.0 pero se abren en la mainnet paso a paso mediante gobernanza (el carril compatible con Solana, el puente QCB, el Quantum Vault, el IBC mediante QORel, el gas en USDT y precompilados EVM adicionales). Están en vivo en la testnet ahora. No cambian nada de los pasos anteriores.
 - No probado para esta página: el paquete arm64 (checksum tomado de la versión, el archivo en sí no se descargó), una actualización con cosmovisor, `register-consensus-key` contra un validador en ejecución y el envío de las transacciones de clave de consenso (las envían los validadores; la ayuda de los comandos se comprobó en la compilación de la versión v3.3.0).

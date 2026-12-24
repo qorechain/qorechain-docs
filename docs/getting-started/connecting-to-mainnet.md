@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+A new node also needs `trust_pq_hash` in `[statesync]`, because mainnet has post-quantum block signatures from block 4,924,700. The manifest does not carry it, and the trust height must be 4,924,700 or later: see [Running a Node](/developer-guide/running-a-node#fast-bootstrap).
+
 Then set the `[statesync]` section of `config.toml` with those values — see [Running a Node](/developer-guide/running-a-node) for the full workflow, including a manual RPC-based fallback if you need to derive a trust point yourself.
 
 A chain-data snapshot is also listed in the manifest (`snapshot.url`, `snapshot.sha256`, `snapshot.height`). Read the values from the manifest rather than hardcoding a filename or height, since a new snapshot supersedes the old one. The snapshot is large (tens of gigabytes) and, as published in October 2026, was taken at height 1,966,629 (21 August 2026) — before every upgrade height listed above — so a node restored from it has to replay those upgrades; state sync is usually faster and avoids that:

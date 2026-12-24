@@ -35,7 +35,7 @@ Block production uses the standard stake-weighted validator rotation, and slashi
 
 ## Joining the Network {#joining}
 
-**Use state sync as the default way to join.** It fetches a recent application state from peers instead of replaying blocks, instead of replaying every block from genesis. The snapshot download is a fallback only: the mainnet manifest's snapshot is still the 21 August 2026 archive (height 1,966,629, about 27 GB), which predates several upgrades and then replays about two months of blocks, and the testnet publishes no snapshot at all. On the testnet, `[statesync]` also needs `trust_pq_hash`; see [Running a Node: state sync](/developer-guide/running-a-node#fast-bootstrap).
+**Use state sync as the default way to join.** It fetches a recent application state from peers instead of replaying blocks, instead of replaying every block from genesis. The snapshot download is a fallback only: the mainnet manifest's snapshot is still the 21 August 2026 archive (height 1,966,629, about 27 GB), which predates several upgrades and then replays about two months of blocks, and the testnet publishes no snapshot at all. `[statesync]` also needs `trust_pq_hash` on both networks; see [Running a Node: state sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Install the release `qorechaind` the manifest names (see [Running a Node](/developer-guide/running-a-node#fetch-the-manifest)), run `qorechaind init <moniker> --chain-id qorechain-vladi`, then put the manifest's genesis, peers and seeds in place as described there, and set `minimum-gas-prices = "0.1uqor"` in `app.toml`.
 2. Take the trust point from the manifest and write the `[statesync]` section of `config.toml`:
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**Block signatures.** Mainnet validators sign with Ed25519 only. On the testnet, from block 11,572,700 (9 December 2026), a validator must also sign with ML-DSA-65 beside Ed25519.
+**Block signatures.** Validators sign with ML-DSA-65 beside Ed25519: on mainnet from block 4,924,700 (24 December 2026), on the testnet from block 11,572,700 (9 December 2026). On mainnet, votes without both signatures are refused since block 4,924,700. A new validator therefore needs an ML-DSA-65 consensus key, registered before `create-validator`; see [Register the consensus key](/developer-guide/node-operators-v330#register-consensus-key).
 
 The network fee floor is **0.1 uqor per unit of gas**, so a 600,000 gas limit needs at least 60,000 uqor.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **Keep software updated.** Track QoreChain releases and apply updates promptly. Coordinate with the validator community for chain upgrades.
 
-5. **Secure your keys.** Protect the validator consensus key (`priv_validator_key.json`) and keep backups offline; consider a remote signer. Remote signing (`priv_validator_laddr`) has not been verified with the `qorechaind` release binary, and the post-quantum module does not change the consensus key type (ed25519), so test any signer setup on the testnet before you rely on it. Keep the operator account's keys and its PQC key file off the machine that runs the validator where you can.
+5. **Secure your keys.** Protect the validator consensus key (`priv_validator_key.json`) and keep backups offline; consider a remote signer. Remote signing (`priv_validator_laddr`) has not been verified with the `qorechaind` release binary, and test any signer setup on the testnet before you rely on it. The classical consensus key stays ed25519. The ML-DSA-65 consensus key (`priv_validator_pq_key.json`) is a second file to back up the same way; see [the post-quantum key file](/developer-guide/node-operators-v330#validator-key). Keep the operator account's keys and its PQC key file off the machine that runs the validator where you can.
 
 6. **Register a PQC key first.** The operator account needs a registered ML-DSA-87 key before it can create a validator or send any other Cosmos-lane transaction.
 

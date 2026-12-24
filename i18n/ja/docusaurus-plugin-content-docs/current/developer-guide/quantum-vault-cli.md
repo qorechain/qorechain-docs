@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 ボールトのメッセージで観測されたガスは約 150,000 から 225,000 でしたので、`--gas 600000` で十分な余裕があります。手数料の下限は 1 ガスあたり 0.1 uqor です。
 
+`-b sync` では、`code 0` はトランザクションが受け付けられたことを意味するだけです。結果は `qorechaind query tx <hash> --node $NODE` で確認できます。
+
 このページの以降では、`SIGN` はこの 2 つのステップを指します。アカウントの署名が不要なコマンド(`query` コマンド、`slhdsa-keygen`、`slhdsa-sign`)は、そのまま実行します。
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. リカバリー鍵を作る(オフライン) {#recovery-key}
 
 リカバリー鍵は SLH-DSA-SHA2-128s 鍵(FIPS 205)です。信頼できるマシン、できればオフラインのマシンで作成し、ボールトを作る前にバックアップしてください。
+
+:::caution
+ウォレットと同じコンピューターにある復旧鍵ファイルは、盗んだ者に両方の鍵を与えてしまいます。実際の運用では、復旧鍵はオフラインに置くべきです。
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ python3 -c "import base64,sys;print(base64.b64encode(bytes.fromhex(sys.argv[1]))
 - ローテーション遅延が出金遅延に 1 日を加えた値より短い: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`。
 
 このビルドでは、これらのポリシーの失敗は、登録されたコード 7 ではなく、そのテキストとともにコード 1 で返ります。
+
+`recovery_address` のウォレットが受け取ったものを動かすには、そのウォレット自身のポスト量子鍵が必要です。その鍵は、`tx pqc gen-key` ではなく `tx pqc recover-key` を使ってウォレットの復旧フレーズから作成してください（フレーズは stdin から読み込まれます）。`gen-key` は、そのファイルの中にしか存在しないランダムな鍵を作るため、ウォレットをフレーズから復元できず、スイープされたコインが動かせなくなります。
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+その後、`mnemonic.txt` を削除してください。次に、アカウントにまだ鍵がなければ登録します（[鍵の登録](/developer-guide/key-registration)を参照）。
 
 ### 作成 {#create-command}
 
@@ -255,6 +269,8 @@ devnet(ローテーション遅延 86,460 秒)では、開始とオーナーに�
 ## 10. リカバー(今すぐすべてをスイープ) {#recover}
 
 リカバリー鍵は、ボールト内のすべてのコインを `recovery_address` に即座にスイープし、保留中のものをすべてキャンセルします。オーナー鍵が漏えいした可能性があるときに使います。
+
+スイープする前に、`recovery_address` のウォレットに、そのフレーズから復元できるポスト量子鍵があることを確認してください。[ポリシーのフィールド](#policy-fields)を参照してください。
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

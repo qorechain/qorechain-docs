@@ -35,7 +35,7 @@ Blok üretimi standart, stake ağırlıklı doğrulayıcı rotasyonunu kullanır
 
 ## Ağa Katılma {#joining}
 
-**Katılmanın varsayılan yolu olarak state sync kullanın.** Blokları yeniden oynatmak yerine, genesis'ten itibaren her bloğu yeniden oynatmak yerine, eşlerden yakın tarihli bir uygulama durumunu getirir. Anlık görüntü (snapshot) indirmesi yalnızca bir yedektir: ana ağ manifestindeki anlık görüntü hâlâ 21 Ağustos 2026 arşividir (yükseklik 1.966.629, yaklaşık 27 GB); birkaç yükseltmeden öncedir ve ardından yaklaşık iki aylık bloğu yeniden oynatır, test ağı ise hiç anlık görüntü yayımlamaz. Test ağında `[statesync]` ayrıca `trust_pq_hash` gerektirir; bkz. [Bir Düğüm Çalıştırma: state sync](/developer-guide/running-a-node#fast-bootstrap).
+**Katılmanın varsayılan yolu olarak state sync kullanın.** Blokları yeniden oynatmak yerine, genesis'ten itibaren her bloğu yeniden oynatmak yerine, eşlerden yakın tarihli bir uygulama durumunu getirir. Anlık görüntü (snapshot) indirmesi yalnızca bir yedektir: ana ağ manifestindeki anlık görüntü hâlâ 21 Ağustos 2026 arşividir (yükseklik 1.966.629, yaklaşık 27 GB); birkaç yükseltmeden öncedir ve ardından yaklaşık iki aylık bloğu yeniden oynatır, test ağı ise hiç anlık görüntü yayımlamaz. `[statesync]` ayrıca her iki ağda da `trust_pq_hash` gerektirir; bkz. [Bir Düğüm Çalıştırma: state sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Manifestin belirttiği yayın sürümü `qorechaind` dosyasını kurun (bkz. [Düğüm Çalıştırma](/developer-guide/running-a-node#fetch-the-manifest)), `qorechaind init <moniker> --chain-id qorechain-vladi` komutunu çalıştırın, ardından orada anlatıldığı gibi manifestin genesis, peers ve seeds değerlerini yerine koyun ve `app.toml` içinde `minimum-gas-prices = "0.1uqor"` ayarlayın.
 2. Güven noktasını manifestten alın ve `config.toml` içindeki `[statesync]` bölümünü yazın:
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**Blok imzaları.** Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren bir doğrulayıcı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır.
+**Blok imzaları.** Doğrulayıcılar Ed25519'un yanında ML-DSA-65 ile imzalar: ana ağda 4,924,700 bloğundan (24 Aralık 2026), test ağında 11,572,700 bloğundan (9 Aralık 2026) itibaren. Ana ağda 4,924,700 bloğundan beri iki imzayı da taşımayan oylar reddedilir. Bu nedenle yeni bir doğrulayıcının, `create-validator` öncesinde kaydedilmiş bir ML-DSA-65 konsensüs anahtarına ihtiyacı vardır; bkz. [Konsensüs anahtarını kaydedin](/developer-guide/node-operators-v330#register-consensus-key).
 
 Ağ ücret tabanı **gas birimi başına 0,1 uqor**'dur; dolayısıyla 600.000 gas limiti en az 60.000 uqor gerektirir.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **Yazılımı güncel tutun.** QoreChain sürümlerini takip edin ve güncellemeleri hızlıca uygulayın. Zincir yükseltmeleri için doğrulayıcı topluluğuyla koordinasyon sağlayın.
 
-5. **Anahtarlarınızı güvende tutun.** Doğrulayıcı konsensüs anahtarını (`priv_validator_key.json`) koruyun ve yedeklerini çevrimdışı tutun; bir uzak imzalayıcı değerlendirin. Uzak imzalama (`priv_validator_laddr`) `qorechaind` yayın ikili dosyasıyla doğrulanmamıştır ve post-kuantum modül konsensüs anahtarı türünü (ed25519) değiştirmez; bu nedenle herhangi bir imzalayıcı kurulumuna güvenmeden önce test ağında deneyin. Operatör hesabının anahtarlarını ve PQC anahtar dosyasını mümkün olduğunca doğrulayıcıyı çalıştıran makineden uzak tutun.
+5. **Anahtarlarınızı güvende tutun.** Doğrulayıcı konsensüs anahtarını (`priv_validator_key.json`) koruyun ve yedeklerini çevrimdışı tutun; bir uzak imzalayıcı değerlendirin. Uzak imzalama (`priv_validator_laddr`) `qorechaind` yayın ikili dosyasıyla doğrulanmamıştır; herhangi bir imzalayıcı kurulumuna güvenmeden önce test ağında deneyin. Klasik konsensüs anahtarı ed25519 olarak kalır. ML-DSA-65 konsensüs anahtarı (`priv_validator_pq_key.json`) aynı şekilde yedeklenmesi gereken ikinci bir dosyadır; bkz. [kuantum sonrası anahtar dosyası](/developer-guide/node-operators-v330#validator-key). Operatör hesabının anahtarlarını ve PQC anahtar dosyasını mümkün olduğunca doğrulayıcıyı çalıştıran makineden uzak tutun.
 
 6. **Önce bir PQC anahtarı kaydedin.** Operatör hesabının, bir doğrulayıcı oluşturabilmesi veya başka herhangi bir Cosmos yolu işlemi gönderebilmesi için kayıtlı bir ML-DSA-87 anahtarına ihtiyacı vardır.
 

@@ -40,7 +40,7 @@ Each item below is a mechanism you can check in the source or by running the nod
 - **Nothing to do.** Keep the node running. If the public endpoints answer with errors during the switch, the node keeps trying and sends its heartbeat once blocks resume.
 - **Signing is unchanged for you.** v3.3.0 requires a classical and a post-quantum signature on every transaction. The light node has signed both since 3.1.8.
 - **Proof of possession.** A post-quantum key needs a proof of possession when it is registered. The light node has sent it automatically since 3.1.8, so `register` works as before, and keys already registered keep working.
-- **Post-quantum consensus** (validators also signing blocks with post-quantum keys) does not change what the light node checks. On the testnet it has been on since 13 December 2026, and light nodes kept verifying blocks normally.
+- **Post-quantum consensus** (validators also signing blocks with post-quantum keys) does not change what the light node checks. Mainnet validators sign this way from block 4,924,700 (24 December 2026). On the testnet it has been on since 13 December 2026, and light nodes kept verifying blocks normally.
 - **Uptime is now counted over the last 14 days.** See [Rewards and Monitoring](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Light node 3.1.16 {#v3116}

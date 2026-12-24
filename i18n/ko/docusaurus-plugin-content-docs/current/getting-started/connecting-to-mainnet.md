@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+새 노드에는 `[statesync]`의 `trust_pq_hash`도 필요합니다. 메인넷은 블록 4,924,700부터 포스트 양자 블록 서명을 사용하기 때문입니다. 매니페스트에는 이 값이 없으며, 신뢰 높이는 4,924,700 이상이어야 합니다. [노드 실행](/developer-guide/running-a-node#fast-bootstrap)을 참조하세요.
+
 그런 다음 `config.toml`의 `[statesync]` 섹션을 위 값으로 설정하세요 — 신뢰 지점을 직접 구해야 할 때를 위한 수동 RPC 기반 대체 방법을 포함한 전체 절차는 [노드 운영하기](/developer-guide/running-a-node)를 참고하세요.
 
 체인 데이터 스냅샷도 매니페스트에 나열되어 있습니다(`snapshot.url`, `snapshot.sha256`, `snapshot.height`). 새 스냅샷이 이전 것을 대체하므로 파일명이나 높이를 하드코딩하지 말고 매니페스트에서 값을 읽으세요. 이 스냅샷은 용량이 크며(수십 기가바이트) 2026년 10월에 게시된 것은 블록 높이 1,966,629(2026년 8월 21일)에서 생성되었습니다 — 위에 나열된 모든 업그레이드 높이보다 이전이므로, 이를 복원한 노드는 해당 업그레이드를 리플레이해야 합니다. 대개는 상태 동기화가 더 빠르고 이를 피할 수 있습니다.

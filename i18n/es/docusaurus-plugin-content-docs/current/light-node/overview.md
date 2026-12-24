@@ -40,7 +40,7 @@ Cada elemento siguiente es un mecanismo que puedes comprobar en el código fuent
 - **Nada que hacer.** Mantén el nodo en marcha. Si los endpoints públicos responden con errores durante el cambio, el nodo sigue intentándolo y envía su heartbeat cuando se reanudan los bloques.
 - **La firma no cambia para ti.** v3.3.0 exige una firma clásica y una firma poscuántica en cada transacción. El nodo ligero firma ambas desde la 3.1.8.
 - **Prueba de posesión.** Una clave poscuántica necesita una prueba de posesión cuando se registra. El nodo ligero la envía automáticamente desde la 3.1.8, así que `register` funciona como antes y las claves ya registradas siguen funcionando.
-- **El consenso poscuántico** (los validadores firman además los bloques con claves poscuánticas) no cambia lo que comprueba el nodo ligero. En la testnet está activo desde el 13 de diciembre de 2026, y los nodos ligeros siguieron verificando bloques con normalidad.
+- **El consenso poscuántico** (los validadores firman además los bloques con claves poscuánticas) no cambia lo que comprueba el nodo ligero. Los validadores de la mainnet firman así desde el bloque 4,924,700 (24 de diciembre de 2026). En la testnet está activo desde el 13 de diciembre de 2026, y los nodos ligeros siguieron verificando bloques con normalidad.
 - **El tiempo de actividad se cuenta ahora sobre los últimos 14 días.** Consulta [Recompensas y monitorización](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Nodo ligero 3.1.16 {#v3116}

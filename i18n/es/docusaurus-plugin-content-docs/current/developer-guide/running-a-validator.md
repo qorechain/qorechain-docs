@@ -35,7 +35,7 @@ La producción de bloques usa la rotación estándar de validadores ponderada po
 
 ## Unirse a la red {#joining}
 
-**Usa state sync como forma predeterminada de unirte.** Obtiene un estado de aplicación reciente de los peers en lugar de reproducir bloques, en vez de reproducir cada bloque desde el génesis. La descarga del snapshot es solo una alternativa: el snapshot del manifiesto de la mainnet sigue siendo el archivo del 21 de agosto de 2026 (altura 1,966,629, unos 27 GB), que es anterior a varias actualizaciones y después reproduce unos dos meses de bloques, y la testnet no publica ningún snapshot. En la testnet, `[statesync]` también necesita `trust_pq_hash`; consulta [Ejecutar un Nodo: state sync](/developer-guide/running-a-node#fast-bootstrap).
+**Usa state sync como forma predeterminada de unirte.** Obtiene un estado de aplicación reciente de los peers en lugar de reproducir bloques, en vez de reproducir cada bloque desde el génesis. La descarga del snapshot es solo una alternativa: el snapshot del manifiesto de la mainnet sigue siendo el archivo del 21 de agosto de 2026 (altura 1,966,629, unos 27 GB), que es anterior a varias actualizaciones y después reproduce unos dos meses de bloques, y la testnet no publica ningún snapshot. `[statesync]` también necesita `trust_pq_hash` en ambas redes; consulta [Ejecutar un Nodo: state sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Instala el `qorechaind` de release que indica el manifiesto (ver [Ejecutar un Nodo](/developer-guide/running-a-node#fetch-the-manifest)), ejecuta `qorechaind init <moniker> --chain-id qorechain-vladi`, coloca después el génesis, los peers y los seeds del manifiesto como se describe allí, y fija `minimum-gas-prices = "0.1uqor"` en `app.toml`.
 2. Toma el punto de confianza del manifiesto y escribe la sección `[statesync]` de `config.toml`:
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**Firmas de bloque.** Los validadores de la mainnet firman solo con Ed25519. En la testnet, desde el bloque 11,572,700 (9 de diciembre de 2026), un validador debe firmar además con ML-DSA-65 junto con Ed25519.
+**Firmas de bloque.** Los validadores firman con ML-DSA-65 junto a Ed25519: en la mainnet desde el bloque 4,924,700 (24 de diciembre de 2026), en la testnet desde el bloque 11,572,700 (9 de diciembre de 2026). En la mainnet, los votos sin ambas firmas se rechazan desde el bloque 4,924,700. Por tanto, un validador nuevo necesita una clave de consenso ML-DSA-65, registrada antes de `create-validator`; consulta [Registrar la clave de consenso](/developer-guide/node-operators-v330#register-consensus-key).
 
 El mínimo de comisión de la red es de **0.1 uqor por unidad de gas**, así que un límite de 600,000 de gas requiere al menos 60,000 uqor.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **Mantén el software actualizado.** Sigue las versiones de QoreChain y aplica las actualizaciones con prontitud. Coordínate con la comunidad de validadores para las actualizaciones de cadena.
 
-5. **Asegura tus claves.** Protege la clave de consenso del validador (`priv_validator_key.json`) y guarda copias de seguridad sin conexión; considera un firmante remoto. La firma remota (`priv_validator_laddr`) no se ha verificado con el binario de release de `qorechaind`, y el módulo poscuántico no cambia el tipo de la clave de consenso (ed25519), así que prueba cualquier configuración de firmante en la testnet antes de depender de ella. Mantén las claves de la cuenta del operador y su archivo de clave PQC fuera de la máquina que ejecuta el validador en la medida de lo posible.
+5. **Asegura tus claves.** Protege la clave de consenso del validador (`priv_validator_key.json`) y guarda copias de seguridad sin conexión; considera un firmante remoto. La firma remota (`priv_validator_laddr`) no se ha verificado con el binario de release de `qorechaind`, así que prueba cualquier configuración de firmante en la testnet antes de depender de ella. La clave de consenso clásica sigue siendo ed25519. La clave de consenso ML-DSA-65 (`priv_validator_pq_key.json`) es un segundo archivo del que hay que hacer copia de seguridad del mismo modo; consulta [el archivo de clave poscuántica](/developer-guide/node-operators-v330#validator-key). Mantén las claves de la cuenta del operador y su archivo de clave PQC fuera de la máquina que ejecuta el validador en la medida de lo posible.
 
 6. **Registra primero una clave PQC.** La cuenta del operador necesita una clave ML-DSA-87 registrada antes de poder crear un validador o enviar cualquier otra transacción de la vía Cosmos.
 

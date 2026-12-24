@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 vault 메시지에서 관찰된 가스는 대략 150,000에서 225,000이었으므로 `--gas 600000`이면 여유가 있습니다. 수수료 하한은 가스 1단위당 0.1 uqor입니다.
 
+`-b sync`에서 `code 0`은 트랜잭션이 접수되었다는 뜻일 뿐입니다. 결과는 `qorechaind query tx <hash> --node $NODE`로 확인합니다.
+
 이 페이지의 나머지 부분에서 `SIGN`은 위의 두 단계를 뜻합니다. 계정 서명이 필요 없는 명령(`query` 명령, `slhdsa-keygen`, `slhdsa-sign`)은 그대로 실행합니다.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. 복구 키 만들기 (오프라인) {#recovery-key}
 
 복구 키는 SLH-DSA-SHA2-128s 키(FIPS 205)입니다. 신뢰할 수 있는 기기, 가능하면 오프라인 기기에서 만들고, vault를 만들기 전에 백업하세요.
+
+:::caution
+지갑과 같은 컴퓨터에 있는 복구 키 파일은 도둑에게 두 키를 모두 넘겨줍니다. 실제 사용에서는 복구 키를 오프라인에 두어야 합니다.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ python3 -c "import base64,sys;print(base64.b64encode(bytes.fromhex(sys.argv[1]))
 - 교체 지연이 출금 지연에 하루를 더한 값보다 짧은 경우: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 이 빌드에서는 이러한 정책 실패가 등록된 코드 7이 아니라 같은 문장과 함께 코드 1로 반환됩니다.
+
+`recovery_address`의 지갑은 받은 것을 옮기려면 자체 포스트 양자 키가 필요합니다. 그 키는 `tx pqc gen-key`가 아니라 `tx pqc recover-key`로 지갑의 복구 문구에서 만드세요(문구는 stdin에서 읽습니다). `gen-key`는 그 파일에만 존재하는 임의의 키를 만들기 때문에, 지갑을 문구로 복원할 수 없게 되고 스윕한 코인이 묶이게 됩니다.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+그런 다음 `mnemonic.txt`를 삭제하세요. 이어서 계정에 아직 키가 없다면 등록하세요([키 등록](/developer-guide/key-registration) 참조).
 
 ### 생성 {#create-command}
 
@@ -255,6 +269,8 @@ devnet(교체 지연 86,460초)에서는 시작과 소유자의 취소를 실행
 ## 10. 복구 (지금 모두 스윕) {#recover}
 
 복구 키는 vault의 모든 코인을 `recovery_address`로 즉시 스윕하고 대기 중인 모든 것을 취소합니다. 소유자 키가 탈취되었을 수 있을 때 사용하세요.
+
+스윕하기 전에 `recovery_address`의 지갑에 그 문구로 복원할 수 있는 포스트 양자 키가 있는지 확인하세요. [정책 필드](#policy-fields)를 참조하세요.
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

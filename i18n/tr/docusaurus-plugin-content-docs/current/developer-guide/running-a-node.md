@@ -40,13 +40,13 @@ v3.2.1'den itibaren iki ayar önem taşır: sistem saatini NTP ile senkronize tu
 
 | Konu                | Yalnızca düğüm (bu kılavuz)                     | Doğrulayıcı                                |
 | ------------------- | ----------------------------------------------- | ------------------------------------------ |
-| Konsensüs anahtarı  | Yok                                             | ed25519 konsensüs anahtarı (güvence altına alınmalıdır) |
+| Konsensüs anahtarı  | Yok                                             | ed25519 ve ML-DSA-65 anahtarları (güvence altına alınmalıdır) |
 | Blok üretimi        | Hayır                                           | Evet — blok önerir ve imzalar              |
 | Staking / slashing  | Geçerli değil                                   | Öz-delegasyon, slashing riski              |
 | Temel amaç          | Entegrasyonlara RPC/REST/gRPC/EVM (ve SVM) sunmak | Ağı güvence altına almak (staking ödülleri geçerlidir) |
 | Genele açıklık      | RPC/EVM uç noktaları genellikle dışa açılır     | Doğrulayıcı, sentry düğümlerin arkasında gizlenir |
 
-Ana ağ doğrulayıcıları yalnızca Ed25519 ile imzalar. Test ağında, 11.572.700 bloğundan (9 Aralık 2026) itibaren bir doğrulayıcı Ed25519'un yanında ML-DSA-65 ile de imzalamak zorundadır.
+Doğrulayıcılar blokları Ed25519'un yanında ML-DSA-65 ile imzalar: ana ağda 4,924,700 bloğundan (24 Aralık 2026), test ağında 11,572,700 bloğundan (9 Aralık 2026) itibaren. O bloklardan itibaren iki imzayı da taşımayan bir oy reddedilir.
 
 ---
 
@@ -252,10 +252,11 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync, güven noktasını **iki** RPC sunucusuna karşı çapraz kontrol eder. Manifestonun `stateSync.rpcServers` alanı mainnet'te `https://rpc.qore.host` adresini iki kez listeler (testnet'te ise `https://rpc-testnet.qore.host` adresini iki kez): iki özdeş girdi sayı koşulunu karşılar ama çapraz kontrolü boşa çıkarır. Bağımsız olarak çalıştırdığınız veya güvendiğiniz ikinci bir RPC ekleyin ve güven hash'ini ikinci bir kaynakla karşılaştırın, örneğin `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`; çıktı `$TRUST_HASH` değerine eşit olmalıdır.
 :::
 
-**Yalnızca test ağı: `trust_pq_hash` değerini de ayarlayın.** Test ağı 11.572.700 bloğundan itibaren kuantum sonrası doğrulayıcı imzalarını zorunlu kılar ve state sync ile katılan yeni bir test ağı düğümü `[statesync]` içinde `trust_pq_hash` olmadan başlamayı reddeder. Manifest bu değeri taşımaz ve genel katılım betiği bunu ayarlamaz, bu yüzden elle ekleyin. Güven yüksekliği 11.572.700 veya sonrası olmalıdır. Güven yüksekliğinizdeki `keys.binding` değerinin son 32 baytını alın ve 64 onaltılık karakter olarak yazın:
+**`trust_pq_hash` değerini de ayarlayın.** Her iki ağda da kuantum sonrası blok imzaları açıktır ve state sync ile katılan yeni bir düğümün `[statesync]` içinde `trust_pq_hash` değerine ihtiyacı vardır. Manifest bu değeri taşımaz, bu yüzden elle ekleyin (genel test ağı katılım betiği bunu ayarlamaz). Güven yüksekliği ana ağda 4,924,700 veya sonrası, test ağında 11,572,700 veya sonrası olmalıdır; `trust_height` ve `trust_hash` için aynı yüksekliği kullanın. Güven yüksekliğinizdeki `keys.binding` değerinin son 32 baytını alın ve 64 onaltılık karakter olarak yazın:
 
 ```bash
-curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+# testnet: use https://rpc-testnet.qore.host
+curl -s "https://rpc.qore.host/pq_commit?height=$TRUST_HEIGHT" \
   | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
 ```
 
@@ -264,7 +265,7 @@ curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
 trust_pq_hash = "<64 HEX CHARACTERS>"
 ```
 
-Bu satırı mevcut `[statesync]` bölümünüze ekleyin. Bu değer 11 Aralık 2026'da canlı uç noktadan okundu (`keys.binding`, base64 olarak 64 bayttır); bu sayfa için bu değerle bir düğüm başlatılmadı. Mainnet `trust_pq_hash` gerektirmez.
+Bu satırı mevcut `[statesync]` bölümünüze ekleyin. `keys.binding` her iki ağda da base64 olarak 64 bayttır (11 Aralık 2026'da test ağı uç noktasından ve etkinleşmeden sonra ana ağdan okundu); bu sayfa için bu değerle bir düğüm başlatılmadı.
 
 Yedek/alternatif olarak, güvenilir bir yükseklik ve hash değerini genele açık RPC'den kendiniz türetebilirsiniz:
 

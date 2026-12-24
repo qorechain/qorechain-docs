@@ -11,7 +11,7 @@ Le mainnet `qorechain-vladi` exécute la v3.3.0 depuis 2026-12-22, appliquée à
 | Fonctionnalité | Mainnet `qorechain-vladi` | Testnet `qorechain-diana` |
 | --- | --- | --- |
 | Signatures de compte hybrides ML-DSA-87 (voie Native) | requises | requises |
-| Signatures de validateur ML-DSA-65 à côté d'Ed25519 | planifié, voir [validateurs](#validators) | actif |
+| Signatures de validateur ML-DSA-65 à côté d'Ed25519 | actif à partir du bloc 4 924 700, voir [validateurs](#validators) | actif |
 | Connexions de nœuds post-quantiques | entre nœuds v3.3.0 | entre nœuds v3.3.0 |
 | SVM | fermée | ouverte |
 | Création de Quantum Vault | fermée | ouverte |
@@ -63,7 +63,7 @@ message.sender='<address>' AND tx.height >= <from> AND tx.height <= <to>
 
 Sur votre propre nœud, la limite est `max_search_matches` sous `[rpc]` dans `config.toml`.
 
-**State sync.** Un nouveau nœud qui utilise le state sync doit aussi définir `trust_pq_hash` une fois le consensus post-quantique actif. Voir [Se connecter au testnet](/getting-started/connecting-to-testnet#trust-pq-hash) pour savoir comment le lire.
+**State sync.** Un nouveau nœud qui utilise le state sync doit aussi définir `trust_pq_hash` une fois le consensus post-quantique actif. Cela vaut pour les deux réseaux. Voir [Exécuter un nœud](/developer-guide/running-a-node#fast-bootstrap) pour savoir comment le lire.
 
 ## Pour les validateurs et les opérateurs de nœuds {#validators}
 
@@ -76,6 +76,8 @@ Chaque nœud exécute la v3.3.0 à partir de la hauteur de mise à niveau : vali
 5. Vérifiez avec `qorechaind query pqc consensus-status` jusqu'à ce que la liste `missing` soit vide.
 
 **Quand les signatures post-quantiques démarrent.** Au plus tôt 43 200 blocs après la hauteur de mise à niveau, et seulement lorsque tout le pouvoir de vote bondé a une clé enregistrée. D'ici là, les blocs sont signés comme avant. Un validateur sans clé est emprisonné une fois la fonctionnalité active.
+
+Sur le mainnet, la hauteur d'activation est 4 924 700 (24 décembre 2026). Depuis ce bloc, chaque vote de validateur doit porter une signature Ed25519 valide et une signature ML-DSA-65 valide, et les votes uniquement classiques sont refusés.
 
 **Connexions entre nœuds.** Deux nœuds v3.3.0 se connectent avec un échange post-quantique ; avec un nœud plus ancien, ils se connectent de façon classique tant que `allow_classical_peers = true` sous `[p2p]` (valeur par défaut). Une fois que tout votre ensemble de nœuds exécute la v3.3.0, définissez-le à `false` sur les validateurs et les sentries et redémarrez. Un fichier de configuration d'une version antérieure n'a pas cette ligne : ajoutez-la.
 

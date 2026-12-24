@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+Un nouveau nœud a aussi besoin de `trust_pq_hash` dans `[statesync]`, car le mainnet a des signatures de blocs post-quantiques à partir du bloc 4 924 700. Le manifeste ne le contient pas, et la hauteur de confiance doit être de 4 924 700 ou plus : voir [Exécuter un nœud](/developer-guide/running-a-node#fast-bootstrap).
+
 Définissez ensuite la section `[statesync]` de `config.toml` avec ces valeurs — voir [Exécuter un nœud](/developer-guide/running-a-node) pour le workflow complet, y compris une méthode manuelle de repli basée sur le RPC si vous devez dériver vous-même un point de confiance.
 
 Un snapshot des données de la chaîne figure également dans le manifeste (`snapshot.url`, `snapshot.sha256`, `snapshot.height`). Lisez les valeurs depuis le manifeste plutôt que de coder en dur un nom de fichier ou une hauteur, car un nouveau snapshot remplace l'ancien. Le snapshot est volumineux (des dizaines de gigaoctets) et, tel que publié en octobre 2026, a été pris à la hauteur 1 966 629 (21 août 2026) — avant chacune des hauteurs de mise à niveau indiquées ci-dessus — de sorte qu'un nœud restauré à partir de celui-ci doit rejouer ces mises à niveau ; la synchronisation d'état est généralement plus rapide et évite cela :

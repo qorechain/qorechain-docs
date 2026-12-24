@@ -147,7 +147,7 @@ An jenem Tag trug der Testnet-Block bei Höhe 12,210,257 ein `pq_last_commit` mi
 - **Einen Schlüssel ändern:** Ein gebondeter Validator kann seinen Post-Quanten-Schlüssel höchstens einmal pro `key_change_min_blocks` ändern (17,280 Blöcke, etwa ein Tag; die Governance kann es senken). **Ein ersetzter Schlüssel kann nie wieder registriert werden.** Eine Rotation geht immer auf einen neuen Schlüssel, und eine ältere Sicherung des ersetzten Schlüssels ist danach nutzlos. Erstellen Sie den nächsten Schlüssel mit `gen-consensus-key --next` und registrieren Sie ihn mit `register-consensus-key --next`; der Node wechselt zwei Blöcke nach der Registrierung selbstständig.
 - Nach der Aktivierung werden Beweise für Light-Client-Angriffe abgelehnt, sodass ein Light-Client-Angriff nicht mehr on-chain gemeldet werden kann. Doppeltes Signieren wird weiterhin über Beweise für doppelte Stimmen bestraft, wobei beide Stimmen Post-Quanten-verifiziert werden.
 
-Hinweis zum Mainnet: Der Post-Quanten-Konsens ist im Mainnet mit dem Upgrade vom 22. Dezember 2026 gekommen, aber die Chain signiert weiter klassisch, bis jeder Validator sich registriert hat. Hinweis zum Testnet: Er ist im Testnet aktiv (siehe den Status oben).
+Hinweis zum Mainnet: Der Post-Quanten-Konsens ist aktiv. Die Aktivierungshöhe ist 4.924.700, und [Block 4.924.701](https://rpc.qore.host/block?height=4924701) (24. Dezember 2026, 19:38:13 UTC) ist der erste Block, der `pq_last_commit` trägt. Seit Block 4.924.700 muss jede Validatorstimme eine gültige Ed25519- und eine gültige ML-DSA-65-Signatur tragen, rein klassische Stimmen werden abgelehnt, und ein Block benötigt Post-Quanten-Signaturen von mehr als zwei Dritteln der Stimmkraft. In den ersten 216 Blöcken haben alle 8 Validatoren jeden Block mit beiden Schlüsseln signiert. Den aktuellen Stand lesen Sie unter [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status). Hinweis zum Testnet: Er ist auch im Testnet aktiv (siehe den Status oben).
 
 ## 4. Hybrides p2p {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash`:** die zweite Hälfte (64 Hex-Zeichen) von `keys.binding` in der Antwort von `GET /pq_commit?height=<trust_height>`, gelesen von zwei Nodes, denen Sie vertrauen, wie `trust_hash`. Verwenden Sie eine `trust_height` bei oder nach der Aktivierungshöhe.
+- **`trust_pq_hash`:** die zweite Hälfte (64 Hex-Zeichen) von `keys.binding` in der Antwort von `GET /pq_commit?height=<trust_height>`, gelesen von zwei Nodes, denen Sie vertrauen, wie `trust_hash`. Verwenden Sie eine `trust_height` bei oder nach der Aktivierungshöhe (Mainnet 4.924.700, Testnet 11.572.700).
 - **`allow_classical_only = true`:** nur, solange das Netzwerk nie einen Post-Quanten-Konsens geplant hat. Ein Snapshot einer Chain, auf der er aktiv ist, wird mit dieser Einstellung abgelehnt.
 - Ohne eine der beiden Einstellungen startet ein Node mit aktiviertem State Sync nicht. Beide zu setzen wird in einer von Hand bearbeiteten Datei abgelehnt.
 - Docker: `docker-compose.node.yml` reicht `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` und `TRUST_PERIOD` (Standard `168h0m0s`) an `join-network.sh` weiter. Sind sowohl `TRUST_PQ_HASH` als auch `ALLOW_CLASSICAL_ONLY` gesetzt, gewinnt die Post-Quanten-Wurzel. Siehe den [Börsenleitfaden](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ Die veröffentlichten Suchhelfer der SDKs akzeptieren einen Höhenbereich als zw
 
 ## Grenzen {#limits}
 
-- Im Mainnet beginnt die hybride Blocksignierung erst, wenn jeder gebondete Validator einen Schlüssel registriert hat. Bis dahin signieren Validatoren klassisch.
+- Der Post-Quanten-Konsens betrifft die Blocksignaturen der Validatoren. Der klassische Commit, den Light Clients und IBC sehen, ist unverändert, und IBC, Bridges, Relayer oder Verbindungen von Partnern werden dadurch nicht post-quantensicher.
 - Hybrides p2p schützt vor einem Angriff, bei dem die Verbindung aufgezeichnet und später entschlüsselt wird. Es authentifiziert einen nicht angepinnten Peer nicht über seine Node-ID hinaus.
 - Diese Seite behandelt nicht die Funktionen, die in v3.3.0 eingebaut sind, sich im Mainnet aber schrittweise per Governance öffnen (die Solana-kompatible Lane, die QCB-Bridge, der Quantum Vault, IBC über QORel, USDT-Gas und zusätzliche EVM-Precompiles). Sie sind im Testnet jetzt live. Sie ändern nichts an den obigen Schritten.
 - Für diese Seite nicht getestet: das arm64-Paket (Prüfsumme aus dem Release übernommen, die Datei selbst wurde nicht heruntergeladen), ein Cosmovisor-Upgrade, `register-consensus-key` gegen einen laufenden Validator und das Senden der Transaktionen für den Konsensschlüssel (das tun Validatoren; die Befehlshilfe wurde mit dem Release-Build v3.3.0 geprüft).

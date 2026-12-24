@@ -43,7 +43,7 @@ QoreChain dokümantasyonu boyunca kullanılan terimlerin, kısaltmaların ve akr
 
 **MEV** — Maximal Extractable Value (Maksimum Çıkarılabilir Değer). Bir blok içindeki işlemleri yeniden sıralayarak, ekleyerek veya sansürleyerek elde edilebilecek kâr. QoreChain'in FairBlock modülü (tIBE şifrelemesi) MEV çıkarımını azaltmak üzere tasarlanmıştır; henüz etkin değildir.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (güvenlik düzeyi 5). QoreChain'in yerel şeritte secp256k1 ile birlikte hibrit işlem imzaları için kullandığı NIST tarafından standartlaştırılmış kuantum sonrası dijital imza şeması. 2.592 baytlık genel anahtarlarla 4.627 baytlık imzalar üretir. Bu, hesap imzalarını kapsar: ana ağ doğrulayıcıları blokları yalnızca Ed25519 ile imzalarken, test ağı 11.572.700 bloğundan beri ayrıca bir ML-DSA-65 doğrulayıcı imzası zorunlu kılar.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm (güvenlik düzeyi 5). QoreChain'in yerel şeritte secp256k1 ile birlikte hibrit işlem imzaları için kullandığı NIST tarafından standartlaştırılmış kuantum sonrası dijital imza şeması. 2.592 baytlık genel anahtarlarla 4.627 baytlık imzalar üretir. Bu, hesap imzalarını kapsar. Doğrulayıcı blok imzaları ayrıdır: Ed25519'un yanında ML-DSA-65 kullanırlar, ana ağda 4,924,700 bloğundan ve test ağında 11,572,700 bloğundan itibaren.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism (güvenlik düzeyi 5). QoreChain'in PQC algoritma kayıt defterinde gelecekteki şifreli iletişim kanalları için mevcut olan, NIST tarafından standartlaştırılmış kuantum sonrası bir anahtar kapsülleme şeması.
 

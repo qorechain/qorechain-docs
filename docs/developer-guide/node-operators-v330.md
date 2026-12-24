@@ -147,7 +147,7 @@ On that day the testnet block at height 12,210,257 carried a `pq_last_commit` wi
 - **Changing a key:** a bonded validator can change its post-quantum key at most once per `key_change_min_blocks` (17,280 blocks, about a day; governance can lower it). **A replaced key can never be registered again.** A rotation always goes to a new key, and an older backup of the replaced key is useless afterwards. Create the next key with `gen-consensus-key --next` and register it with `register-consensus-key --next`; the node switches by itself two blocks after the registration.
 - After activation, light client attack evidence is refused, so a light client attack can no longer be reported on chain. Double signing is still punished through duplicate vote evidence, with both votes verified post-quantum.
 
-Mainnet note: post-quantum consensus came to mainnet with the upgrade of 22 December 2026, but the chain keeps signing classically until every validator has registered. Testnet note: it is active on the testnet (see the status above).
+Mainnet note: post-quantum consensus is active. The activation height is 4,924,700, and [block 4,924,701](https://rpc.qore.host/block?height=4924701) (24 December 2026, 19:38:13 UTC) is the first block that carries `pq_last_commit`. Since block 4,924,700 every validator vote must carry a valid Ed25519 and a valid ML-DSA-65 signature, classical-only votes are refused, and a block needs post-quantum signatures from more than two thirds of the voting power. In the first 216 blocks all 8 validators signed every block with both keys. Read the current state at [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status). Testnet note: it is also active on the testnet (see the status above).
 
 ## 4. Hybrid p2p {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash`:** the second half (64 hex characters) of `keys.binding` in the answer of `GET /pq_commit?height=<trust_height>`, read from two nodes you trust, like `trust_hash`. Use a `trust_height` at or after the activation height.
+- **`trust_pq_hash`:** the second half (64 hex characters) of `keys.binding` in the answer of `GET /pq_commit?height=<trust_height>`, read from two nodes you trust, like `trust_hash`. Use a `trust_height` at or after the activation height (mainnet 4,924,700, testnet 11,572,700).
 - **`allow_classical_only = true`:** only while the network has never scheduled post-quantum consensus. A snapshot of a chain where it is on is refused under this setting.
 - With neither setting, a node with state sync enabled does not start. Setting both is refused in a hand-edited file.
 - Docker: `docker-compose.node.yml` passes `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` and `TRUST_PERIOD` (default `168h0m0s`) to `join-network.sh`. With both `TRUST_PQ_HASH` and `ALLOW_CLASSICAL_ONLY` set, the post-quantum root wins. See the [exchange guide](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ The SDKs' published search helpers accept a height range as two extra conditions
 
 ## Limits {#limits}
 
-- On mainnet the hybrid block signing starts only when every bonded validator has registered a key. Until then validators sign classically.
+- Post-quantum consensus covers validator block signatures. The classical commit that light clients and IBC see is unchanged, and it does not make IBC, bridges, relayers or partners' connections post-quantum.
 - Hybrid p2p protects against a recorded-and-decrypted-later attack on the connection. It does not authenticate a peer that is not pinned beyond its node id.
 - This page does not cover the features that are built into v3.3.0 but opening on mainnet step by step through governance (the Solana-compatible lane, the QCB bridge, the Quantum Vault, IBC through QORel, USDT gas and extra EVM precompiles). They are live on the testnet now. They change nothing in the steps above.
 - Not tested for this page: the arm64 package (checksum taken from the release, the file itself was not downloaded), a cosmovisor upgrade, `register-consensus-key` against a running validator, and sending the consensus-key transactions (validators send those; the command help was checked on the v3.3.0 release build).

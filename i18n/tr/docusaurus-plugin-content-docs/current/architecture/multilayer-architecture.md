@@ -62,7 +62,7 @@ Ana zincir, tüm QoreChain ekosisteminin güven köküdür.
 | Özellik    | Değer                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Uzlaşma    | QoreChain uzlaşması (bugün devrede olanlar için bkz. [Uzlaşma Mekanizması](/architecture/consensus-mechanism)) |
-| Güvenlik   | Kuantum sonrası hesap imzaları (Dilithium-5); ana ağ doğrulayıcıları blokları Ed25519 ile imzalar |
+| Güvenlik   | Kuantum sonrası hesap imzaları (Dilithium-5); Ed25519'un yanında ML-DSA-65 ile doğrulayıcı blok imzaları |
 | Rol        | Uzlaştırma katmanı, durum bağlantısı (anchor) depolama, QCAI yönlendirme motoru, güven kökü |
 | Blok süresi | Ağa bağlıdır: ana ağda yaklaşık 4.8 saniye, test ağında yaklaşık 1.5 saniye (11 Aralık 2026'da ölçülmüştür) |
 

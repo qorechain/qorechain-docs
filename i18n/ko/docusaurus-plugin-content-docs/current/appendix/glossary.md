@@ -43,7 +43,7 @@ QoreChain 문서 전반에서 사용되는 용어, 약어, 두문자어를 알�
 
 **MEV** — Maximal Extractable Value(최대 추출 가능 가치). 블록 내 트랜잭션을 재정렬, 삽입, 검열하여 얻을 수 있는 이익. QoreChain의 FairBlock 모듈(tIBE 암호화)은 MEV 추출을 완화하도록 설계되었으며, 아직 활성화되지 않았습니다.
 
-**ML-DSA-87** — Module-Lattice Digital Signature Algorithm(보안 수준 5). QoreChain이 네이티브 레인의 하이브리드 트랜잭션 서명에 secp256k1과 함께 사용하는 NIST 표준화 포스트 양자 디지털 서명 체계. 4,627바이트의 서명과 2,592바이트의 공개키를 생성합니다. 이는 계정 서명에 관한 것입니다. 메인넷 검증인은 Ed25519로만 블록에 서명하는 반면, 테스트넷은 블록 11,572,700부터 ML-DSA-65 검증인 서명도 요구합니다.
+**ML-DSA-87** — Module-Lattice Digital Signature Algorithm(보안 수준 5). QoreChain이 네이티브 레인의 하이브리드 트랜잭션 서명에 secp256k1과 함께 사용하는 NIST 표준화 포스트 양자 디지털 서명 체계. 4,627바이트의 서명과 2,592바이트의 공개키를 생성합니다. 이는 계정 서명에 관한 것입니다. 검증인 블록 서명은 별개이며, Ed25519와 함께 ML-DSA-65를 사용합니다. 메인넷에서는 블록 4,924,700부터, 테스트넷에서는 블록 11,572,700부터입니다.
 
 **ML-KEM-1024** — Module-Lattice Key Encapsulation Mechanism(보안 수준 5). 향후 암호화 통신 채널을 위해 QoreChain의 PQC 알고리즘 레지스트리에서 사용 가능한 NIST 표준화 포스트 양자 키 캡슐화 체계.
 

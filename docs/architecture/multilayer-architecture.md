@@ -62,7 +62,7 @@ The main chain is the trust root for the entire QoreChain ecosystem.
 | Property   | Value                                                                          |
 | ---------- | ------------------------------------------------------------------------------ |
 | Consensus  | QoreChain consensus (see [Consensus Mechanism](/architecture/consensus-mechanism) for what is wired today) |
-| Security   | Post-quantum account signatures (Dilithium-5); mainnet validators sign blocks with Ed25519 |
+| Security   | Post-quantum account signatures (Dilithium-5); validator block signatures with ML-DSA-65 beside Ed25519 |
 | Role       | Settlement layer, state anchor storage, QCAI routing engine, trust root        |
 | Block time | Network-dependent: about 4.8 seconds on mainnet, about 1.5 seconds on testnet (measured 11 December 2026) |
 

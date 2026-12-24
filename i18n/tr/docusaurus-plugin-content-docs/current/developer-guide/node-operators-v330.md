@@ -147,7 +147,7 @@ O gün test ağının 12.210.257 yüksekliğindeki bloğu, klasik `last_commit` 
 - **Anahtar değiştirmek:** stake edilmiş bir doğrulayıcı kuantum sonrası anahtarını `key_change_min_blocks` başına en fazla bir kez değiştirebilir (17.280 blok, yaklaşık bir gün; yönetişim bunu düşürebilir). **Değiştirilmiş bir anahtar bir daha asla kaydedilemez.** Bir rotasyon her zaman yeni bir anahtara gider ve değiştirilen anahtarın eski bir yedeği sonradan işe yaramaz. Sonraki anahtarı `gen-consensus-key --next` ile oluşturun ve `register-consensus-key --next` ile kaydedin; düğüm kayıttan iki blok sonra kendiliğinden geçer.
 - Etkinleşmeden sonra hafif istemci saldırısı kanıtı reddedilir, bu yüzden bir hafif istemci saldırısı artık zincir üzerinde bildirilemez. Çift imza yine çift oy kanıtıyla cezalandırılır ve iki oy da kuantum sonrası doğrulanır.
 
-Ana ağ notu: kuantum sonrası konsensüs ana ağa 22 Aralık 2026 yükseltmesiyle geldi, ama her doğrulayıcı kaydolana kadar zincir klasik imzalamaya devam eder. Test ağı notu: test ağında etkindir (yukarıdaki duruma bakın).
+Ana ağ notu: kuantum sonrası konsensüs etkindir. Etkinleşme yüksekliği 4,924,700'dür ve [4,924,701 numaralı blok](https://rpc.qore.host/block?height=4924701) (24 Aralık 2026, 19:38:13 UTC) `pq_last_commit` taşıyan ilk bloktur. 4,924,700 bloğundan beri her doğrulayıcı oyu geçerli bir Ed25519 ve geçerli bir ML-DSA-65 imzası taşımalıdır, yalnızca klasik oylar reddedilir ve bir blok, oy gücünün üçte ikisinden fazlasından kuantum sonrası imzalara ihtiyaç duyar. İlk 216 blokta 8 doğrulayıcının tümü her bloğu iki anahtarla da imzaladı. Güncel durumu [`consensus_status`](https://api.qore.host/qorechain/pqc/v1/consensus_status) adresinden okuyun. Test ağı notu: test ağında da etkindir (yukarıdaki duruma bakın).
 
 ## 4. Hibrit p2p {#hybrid-p2p}
 
@@ -185,11 +185,11 @@ enable = true
 rpc_servers = "https://<rpc-1>:443,https://<rpc-2>:443"
 trust_height = <recent height>
 trust_hash = "<block hash at that height>"
-trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation
+trust_pq_hash = "<64 hex characters>"      # after the post-quantum activation (both networks)
 # allow_classical_only = true               # only before any activation is scheduled
 ```
 
-- **`trust_pq_hash`:** `GET /pq_commit?height=<trust_height>` yanıtındaki `keys.binding` değerinin ikinci yarısı (64 hex karakter), `trust_hash` gibi güvendiğiniz iki düğümden okunur. Etkinleşme yüksekliğinde veya sonrasında bir `trust_height` kullanın.
+- **`trust_pq_hash`:** `GET /pq_commit?height=<trust_height>` yanıtındaki `keys.binding` değerinin ikinci yarısı (64 hex karakter), `trust_hash` gibi güvendiğiniz iki düğümden okunur. Etkinleşme yüksekliğinde veya sonrasında bir `trust_height` kullanın (ana ağ 4,924,700, test ağı 11,572,700).
 - **`allow_classical_only = true`:** yalnızca ağ kuantum sonrası konsensüsü hiç planlamamışken. Bunun açık olduğu bir zincirin anlık görüntüsü bu ayarla reddedilir.
 - İki ayar da yoksa, state sync etkin bir düğüm başlamaz. İkisini birden ayarlamak elle düzenlenmiş bir dosyada reddedilir.
 - Docker: `docker-compose.node.yml`, `TRUST_PQ_HASH`, `ALLOW_CLASSICAL_ONLY` ve `TRUST_PERIOD` (varsayılan `168h0m0s`) değerlerini `join-network.sh` betiğine geçirir. `TRUST_PQ_HASH` ve `ALLOW_CLASSICAL_ONLY` birlikte ayarlıysa kuantum sonrası kök kazanır. Bkz. [borsa kılavuzu](/developer-guide/exchange-integration#v330-node-settings).
@@ -245,7 +245,7 @@ SDK'ların yayımlanmış arama yardımcıları, bir yükseklik aralığını ol
 
 ## Sınırlar {#limits}
 
-- Ana ağda hibrit blok imzalama yalnızca stake edilmiş her doğrulayıcı bir anahtar kaydettiğinde başlar. O zamana kadar doğrulayıcılar klasik olarak imzalar.
+- Kuantum sonrası konsensüs doğrulayıcı blok imzalarını kapsar. Hafif istemcilerin ve IBC'nin gördüğü klasik commit değişmemiştir ve bu, IBC'yi, köprüleri, röleleri veya ortakların bağlantılarını kuantum sonrası yapmaz.
 - Hibrit p2p, bağlantıya yönelik kaydet-sonra-çöz saldırısına karşı korur. Sabitlenmemiş bir eşi düğüm kimliğinin ötesinde doğrulamaz.
 - Bu sayfa, v3.3.0'a yerleşik ama ana ağda yönetişimle adım adım açılan özellikleri (Solana uyumlu hat, QCB köprüsü, Quantum Vault, QORel ile IBC, USDT ile gaz ve ek EVM precompile'ları) kapsamaz. Bunlar şu anda test ağında canlıdır. Yukarıdaki adımlarda hiçbir şeyi değiştirmezler.
 - Bu sayfa için test edilmedi: arm64 paketi (sağlama toplamı sürümden alındı, dosyanın kendisi indirilmedi), bir cosmovisor yükseltmesi, çalışan bir doğrulayıcıya karşı `register-consensus-key` ve konsensüs anahtarı işlemlerinin gönderilmesi (bunları doğrulayıcılar gönderir; komut yardımı v3.3.0 sürüm derlemesinde kontrol edildi).

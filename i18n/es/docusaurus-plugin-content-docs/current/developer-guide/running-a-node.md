@@ -40,13 +40,13 @@ Dos ajustes importan desde v3.2.1: mantén el reloj del sistema sincronizado con
 
 | Aspecto               | Solo nodo (esta guía)                              | Validador                                     |
 | --------------------- | --------------------------------------------------- | --------------------------------------------- |
-| Clave de consenso     | Ninguna                                            | Clave de consenso ed25519 (debe protegerse)   |
+| Clave de consenso     | Ninguna                                            | Claves ed25519 y ML-DSA-65 (deben protegerse) |
 | Producción de bloques | No                                                  | Sí — propone y firma bloques                  |
 | Staking / slashing    | No aplica                                          | Autodelegación, riesgo de slashing            |
 | Propósito principal   | Servir RPC/REST/gRPC/EVM (y SVM) a las integraciones | Asegurar la red (se aplican recompensas de staking) |
 | Exposición pública    | Endpoints RPC/EVM normalmente expuestos            | Validador oculto detrás de nodos centinela    |
 
-Los validadores de la mainnet firman solo con Ed25519. En la testnet, desde el bloque 11,572,700 (9 de diciembre de 2026), un validador debe firmar además con ML-DSA-65 junto con Ed25519.
+Los validadores firman los bloques con ML-DSA-65 junto a Ed25519: en la mainnet desde el bloque 4,924,700 (24 de diciembre de 2026), en la testnet desde el bloque 11,572,700 (9 de diciembre de 2026). Desde esos bloques, un voto sin ambas firmas se rechaza.
 
 ---
 
@@ -252,10 +252,11 @@ TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 State sync contrasta el punto de confianza con **dos** servidores RPC. El campo `stateSync.rpcServers` del manifiesto lista `https://rpc.qore.host` dos veces en mainnet (y `https://rpc-testnet.qore.host` dos veces en la testnet): dos entradas idénticas cumplen el recuento pero anulan la verificación cruzada. Añade un segundo RPC que ejecutes o en el que confíes de forma independiente, y compara el hash de confianza con una segunda fuente, por ejemplo `curl -s "https://<second-rpc>/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash`, que debe ser igual a `$TRUST_HASH`.
 :::
 
-**Solo testnet: configura también `trust_pq_hash`.** La testnet exige firmas de validador poscuánticas desde el bloque 11,572,700, y un nodo nuevo de testnet que se une mediante state sync se niega a arrancar sin `trust_pq_hash` en `[statesync]`. El manifiesto no incluye este valor y el script público de incorporación no lo establece, así que añádelo a mano. La altura de confianza debe ser 11,572,700 o posterior. Toma los últimos 32 bytes de `keys.binding` en tu altura de confianza y escríbelos como 64 caracteres hexadecimales:
+**Configura también `trust_pq_hash`.** Ambas redes tienen activas las firmas de bloque poscuánticas, y un nodo nuevo que se une mediante state sync necesita `trust_pq_hash` en `[statesync]`. El manifiesto no incluye este valor, así que añádelo a mano (el script público de incorporación de la testnet no lo establece). La altura de confianza debe ser 4,924,700 o posterior en la mainnet y 11,572,700 o posterior en la testnet; usa la misma altura para `trust_height` y `trust_hash`. Toma los últimos 32 bytes de `keys.binding` en tu altura de confianza y escríbelos como 64 caracteres hexadecimales:
 
 ```bash
-curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
+# testnet: use https://rpc-testnet.qore.host
+curl -s "https://rpc.qore.host/pq_commit?height=$TRUST_HEIGHT" \
   | jq -r .result.keys.binding | base64 -d | tail -c 32 | od -An -tx1 -v | tr -d ' \n'
 ```
 
@@ -264,7 +265,7 @@ curl -s "https://rpc-testnet.qore.host/pq_commit?height=$TRUST_HEIGHT" \
 trust_pq_hash = "<64 HEX CHARACTERS>"
 ```
 
-Añade la línea a tu sección `[statesync]` existente. Esto se leyó del endpoint en vivo el 11 de diciembre de 2026 (`keys.binding` son 64 bytes en base64); para esta página no se arrancó ningún nodo con el valor. La mainnet no necesita `trust_pq_hash`.
+Añade la línea a tu sección `[statesync]` existente. `keys.binding` son 64 bytes en base64 en ambas redes (leído del endpoint de la testnet el 11 de diciembre de 2026 y de la mainnet después de la activación); para esta página no se arrancó ningún nodo con el valor.
 
 Como alternativa o respaldo, puedes obtener tú mismo una altura y un hash de confianza desde el RPC público:
 

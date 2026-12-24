@@ -40,7 +40,7 @@ Fiecare element de mai jos este un mecanism pe care îl puteți verifica în sur
 - **Nu aveți nimic de făcut.** Lăsați nodul să ruleze. Dacă endpoint-urile publice răspund cu erori în timpul comutării, nodul continuă să încerce și trimite heartbeat-ul după ce blocurile reiau.
 - **Semnarea nu se schimbă pentru dumneavoastră.** v3.3.0 cere pe fiecare tranzacție o semnătură clasică și una post-cuantică. Nodul light le semnează pe amândouă din 3.1.8.
 - **Dovada de posesie.** O cheie post-cuantică are nevoie de o dovadă de posesie la înregistrare. Nodul light o trimite automat din 3.1.8, deci `register` funcționează ca înainte, iar cheile deja înregistrate continuă să funcționeze.
-- **Consensul post-cuantic** (validatorii semnând blocurile și cu chei post-cuantice) nu schimbă ce verifică nodul light. Pe testnet este activ din 13 decembrie 2026, iar nodurile light au continuat să verifice blocurile normal.
+- **Consensul post-cuantic** (validatorii semnând blocurile și cu chei post-cuantice) nu schimbă ce verifică nodul light. Validatorii de pe mainnet semnează astfel de la blocul 4,924,700 (24 decembrie 2026). Pe testnet este activ din 13 decembrie 2026, iar nodurile light au continuat să verifice blocurile normal.
 - **Timpul de funcționare se numără acum pe ultimele 14 zile.** Vezi [Recompense și monitorizare](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Nod light 3.1.16 {#v3116}

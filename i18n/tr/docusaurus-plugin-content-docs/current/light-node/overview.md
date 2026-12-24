@@ -40,7 +40,7 @@ Aşağıdaki her madde, kaynakta veya düğümü çalıştırarak kontrol edebil
 - **Yapılacak bir şey yok.** Düğümü çalışır halde tutun. Geçiş sırasında genel uç noktalar hata ile yanıt verirse düğüm denemeye devam eder ve bloklar yeniden başlayınca heartbeat'ini gönderir.
 - **İmzalama sizin için değişmiyor.** v3.3.0, her işlemde klasik ve kuantum sonrası bir imza gerektirir. Hafif düğüm her ikisini de 3.1.8'den beri imzalıyor.
 - **Sahiplik kanıtı.** Kuantum sonrası bir anahtar kaydedilirken sahiplik kanıtı gerekir. Hafif düğüm bunu 3.1.8'den beri otomatik gönderiyor; bu yüzden `register` eskisi gibi çalışır ve zaten kayıtlı anahtarlar çalışmaya devam eder.
-- **Kuantum sonrası uzlaşı** (doğrulayıcıların blokları kuantum sonrası anahtarlarla da imzalaması) hafif düğümün neyi kontrol ettiğini değiştirmez. Testnet'te 13 Aralık 2026'dan beri açık ve hafif düğümler blokları normal şekilde doğrulamayı sürdürdü.
+- **Kuantum sonrası uzlaşı** (doğrulayıcıların blokları kuantum sonrası anahtarlarla da imzalaması) hafif düğümün neyi kontrol ettiğini değiştirmez. Ana ağ doğrulayıcıları 4,924,700 bloğundan (24 Aralık 2026) itibaren bu şekilde imzalar. Testnet'te 13 Aralık 2026'dan beri açık ve hafif düğümler blokları normal şekilde doğrulamayı sürdürdü.
 - **Çalışma süresi artık son 14 güne göre sayılır.** Bkz. [Ödüller ve İzleme](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Hafif düğüm 3.1.16 {#v3116}

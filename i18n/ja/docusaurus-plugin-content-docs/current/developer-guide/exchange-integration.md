@@ -60,7 +60,7 @@ QoreChain は**即時ファイナリティ**(リオーグなし)を備えてい�
 メインネットは 2026 年 12 月 22 日に高さ 4,881,500 で v3.3.0 を適用しました(ガバナンス提案 22)。自前のノードを運用する取引所にとって重要な設定は 3 つあります。ノード運用の完全なガイドは[v3.3.0 でのノード運用](/developer-guide/node-operators-v330)です。
 
 * <strong>検索の上限。</strong>`tx_search` と `block_search` は、一致する結果が `max_search_matches`(`config.toml` の `[rpc]`、デフォルト 100,000。0 で無効)を超えるクエリを拒否します。入金のスキャナーやアカウント履歴のクエリには、高さの範囲 `tx.height >= A AND tx.height <= B` を加えてください。範囲なしで 100,000 件に一致するクエリに比べて、約 15 倍低コストです。2026 年 12 月 20 日にテストネットで読み取った結果: `tx.height>0` はエラー `the query matches too many results: more than 100000 transactions; narrow it (for example with a height range)` を返し、10 ブロックの範囲ではそのトランザクションが返ります。ノード側では、`tx-search-max-concurrent`(`app.toml` の `[qorechain]`、デフォルト 2)が、同時に実行される REST と gRPC のトランザクション検索の数を制限します。
-* <strong>ステートシンクにはポスト量子の信頼の起点が必要です。</strong>`[statesync]` に `trust_pq_hash`(`GET /pq_commit?height=<trust_height>` の `keys.binding` の後半 64 桁の 16 進数。信頼できる 2 つのノードから読み取ります)を設定するか、ネットワークがポスト量子コンセンサスを一度もスケジュールしていない間に限り `allow_classical_only = true` を設定します。どちらもない場合、ノードは起動しません。
+* <strong>ステートシンクにはポスト量子の信頼の起点が必要です。</strong>`[statesync]` に `trust_pq_hash`(`GET /pq_commit?height=<trust_height>` の `keys.binding` の後半 64 桁の 16 進数。信頼できる 2 つのノードから読み取ります)を設定するか、ネットワークがポスト量子コンセンサスを一度もスケジュールしていない間に限り `allow_classical_only = true` を設定します。どちらもない場合、ノードは起動しません。メインネットとテストネットはいずれもポスト量子コンセンサスが有効なので、`trust_pq_hash` を設定し、メインネットでは信頼する高さを 4,924,700 以降にしてください。
 * <strong>Docker。</strong>`docker-compose.node.yml` は、同じ選択のために `TRUST_PQ_HASH` と `ALLOW_CLASSICAL_ONLY`(`1` を設定)を受け取り、ライトクライアントの信頼期間のために `TRUST_PERIOD`(デフォルト `168h0m0s`)を受け取ります。`TRUST_PQ_HASH` と `ALLOW_CLASSICAL_ONLY` の両方が設定されている場合は、ポスト量子の起点が優先されます。
 
 ## パス A — Cosmos(ネイティブ) {#path-a-cosmos}

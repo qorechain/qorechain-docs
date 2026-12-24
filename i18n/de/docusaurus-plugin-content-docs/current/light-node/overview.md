@@ -40,7 +40,7 @@ Jeder der folgenden Punkte ist ein Mechanismus, den Sie im Quellcode oder durch 
 - **Nichts zu tun.** Lassen Sie den Node weiterlaufen. Wenn die öffentlichen Endpunkte während des Wechsels mit Fehlern antworten, versucht der Node es weiter und sendet seinen Heartbeat, sobald wieder Blöcke entstehen.
 - **Das Signieren ändert sich für Sie nicht.** v3.3.0 verlangt auf jeder Transaktion eine klassische und eine Post-Quanten-Signatur. Die Light Node signiert beides seit 3.1.8.
 - **Proof of Possession.** Ein Post-Quanten-Schlüssel braucht bei der Registrierung einen Proof of Possession. Die Light Node sendet ihn seit 3.1.8 automatisch, daher funktioniert `register` wie bisher, und bereits registrierte Schlüssel funktionieren weiter.
-- **Post-Quanten-Konsens** (Validatoren signieren Blöcke zusätzlich mit Post-Quanten-Schlüsseln) ändert nichts an dem, was die Light Node prüft. Im Testnet ist er seit dem 13. Dezember 2026 aktiv, und Light Nodes haben Blöcke weiterhin normal verifiziert.
+- **Post-Quanten-Konsens** (Validatoren signieren Blöcke zusätzlich mit Post-Quanten-Schlüsseln) ändert nichts an dem, was die Light Node prüft. Die Mainnet-Validatoren signieren auf diese Weise ab Block 4.924.700 (24. Dezember 2026). Im Testnet ist er seit dem 13. Dezember 2026 aktiv, und Light Nodes haben Blöcke weiterhin normal verifiziert.
 - **Uptime wird jetzt über die letzten 14 Tage gezählt.** Siehe [Belohnungen und Monitoring](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Light Node 3.1.16 {#v3116}

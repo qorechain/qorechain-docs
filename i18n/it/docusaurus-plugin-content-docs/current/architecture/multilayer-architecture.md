@@ -62,7 +62,7 @@ La main chain è la radice di fiducia per l'intero ecosistema QoreChain.
 | Proprietà       | Valore                                                                                                                  |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Consenso        | Consenso QoreChain (vedi [Meccanismo di consenso](/architecture/consensus-mechanism) per ciò che è attivo oggi)         |
-| Sicurezza       | Firme post-quantistiche degli account (Dilithium-5); i validatori della mainnet firmano i blocchi con Ed25519 |
+| Sicurezza       | Firme post-quantistiche degli account (Dilithium-5); firme dei blocchi dei validatori con ML-DSA-65 accanto a Ed25519 |
 | Ruolo           | Livello di regolamento, archiviazione degli state anchor, QCAI routing engine, radice di fiducia                        |
 | Tempo di blocco | Dipende dalla rete: circa 4,8 secondi sulla mainnet, circa 1,5 secondi sulla testnet (misurato l'11 dicembre 2026)      |
 

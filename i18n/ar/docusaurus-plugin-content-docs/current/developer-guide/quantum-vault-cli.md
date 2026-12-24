@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 كان الغاز الملحوظ لرسالة خزنة نحو 150,000 إلى 225,000، لذا فإن `--gas 600000` يترك هامشاً. الحد الأدنى للرسوم هو 0.1 uqor لكل وحدة غاز.
 
+مع `-b sync`، تعني `code 0` فقط أن المعاملة استُلمت. ويعرض `qorechaind query tx <hash> --node $NODE` النتيجة.
+
 في بقية هذه الصفحة، تعني `SIGN` هاتين الخطوتين. الأوامر التي لا تحتاج توقيعاً من حسابك (أوامر `query` و`slhdsa-keygen` و`slhdsa-sign`) تُنفَّذ كما هي.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. أنشئ مفتاح الاسترداد (دون اتصال) {#recovery-key}
 
 مفتاح الاسترداد هو مفتاح SLH-DSA-SHA2-128s (معيار FIPS 205). أنشئه على جهاز تثق به، ويفضّل أن يكون دون اتصال، واحتفظ بنسخة احتياطية منه قبل إنشاء الخزنة.
+
+:::caution
+وجود ملف مفتاح الاسترداد على الحاسوب نفسه الذي فيه المحفظة يمنح السارق المفتاحين معًا. للاستخدام الحقيقي مكان مفتاح الاسترداد دون اتصال.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ python3 -c "import base64,sys;print(base64.b64encode(bytes.fromhex(sys.argv[1]))
 - مهلة تدوير أقل من مهلة السحب زائد يوم واحد: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 في هذا البناء، تعود إخفاقات السياسة هذه برمز 1 مع ذلك النص (وليس بالرمز المسجَّل 7).
+
+تحتاج المحفظة في `recovery_address` إلى مفتاحها ما بعد الكمومي الخاص كي تنقل أي شيء تستلمه. أنشئ ذلك المفتاح من عبارة الاسترداد الخاصة بها بالأمر `tx pqc recover-key` (تُقرأ العبارة من stdin)، لا بالأمر `tx pqc gen-key`. فالأمر `gen-key` ينشئ مفتاحًا عشوائيًا لا يوجد إلا في ملفه، ولذلك لا يمكن استعادة المحفظة من عبارتها وتَعلق العملات المكنوسة.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+احذف `mnemonic.txt` بعد ذلك. ثم سجّل المفتاح إن لم يكن للحساب مفتاح بعد (انظر [تسجيل المفتاح](/developer-guide/key-registration)).
 
 ### الإنشاء {#create-command}
 
@@ -255,6 +269,8 @@ SIGN qvault rotate-owner 1 <new-owner> rotate.sig
 ## 10. الاسترداد (كنس كل شيء الآن) {#recover}
 
 يكنس مفتاح الاسترداد كل عملة في الخزنة إلى `recovery_address` فوراً ويلغي كل ما هو معلق. استخدمه عندما يكون مفتاح المالك قد تعرض للاختراق.
+
+قبل الكنس، تحقق من أن المحفظة في `recovery_address` لها مفتاح ما بعد كمومي يمكنك استعادته من عبارتها: انظر [حقول السياسة](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

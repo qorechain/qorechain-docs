@@ -40,7 +40,7 @@ Ciascuna voce qui sotto è un meccanismo che puoi verificare nel sorgente o eseg
 - **Niente da fare.** Lascia il nodo in esecuzione. Se gli endpoint pubblici rispondono con errori durante il passaggio, il nodo continua a riprovare e invia il suo heartbeat quando i blocchi riprendono.
 - **La firma non cambia per te.** La v3.3.0 richiede una firma classica e una post-quantistica su ogni transazione. Il light node firma entrambe dalla 3.1.8.
 - **Proof of possession.** Una chiave post-quantistica richiede una proof of possession quando viene registrata. Il light node la invia automaticamente dalla 3.1.8, quindi `register` funziona come prima e le chiavi già registrate continuano a funzionare.
-- **Il consenso post-quantistico** (i validatori firmano i blocchi anche con chiavi post-quantistiche) non cambia ciò che il light node verifica. Sulla testnet è attivo dal 13 dicembre 2026 e i light node hanno continuato a verificare i blocchi normalmente.
+- **Il consenso post-quantistico** (i validatori firmano i blocchi anche con chiavi post-quantistiche) non cambia ciò che il light node verifica. I validatori della mainnet firmano in questo modo dal blocco 4.924.700 (24 dicembre 2026). Sulla testnet è attivo dal 13 dicembre 2026 e i light node hanno continuato a verificare i blocchi normalmente.
 - **L'uptime è ora conteggiato sugli ultimi 14 giorni.** Vedi [Ricompense e monitoraggio](/light-node/rewards-and-monitoring#uptime-14-days).
 
 ## Light node 3.1.16 {#v3116}

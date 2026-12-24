@@ -152,6 +152,8 @@ TRUST_HEIGHT=$(jq -r .stateSync.trustHeight latest.json)
 TRUST_HASH=$(jq -r .stateSync.trustHash latest.json)
 ```
 
+Un nodo nuevo necesita además `trust_pq_hash` en `[statesync]`, porque la mainnet tiene firmas de bloque poscuánticas desde el bloque 4,924,700. El manifiesto no lo incluye, y la altura de confianza debe ser 4,924,700 o posterior: consulta [Ejecutar un Nodo](/developer-guide/running-a-node#fast-bootstrap).
+
 Luego establece la sección `[statesync]` de `config.toml` con esos valores; consulta [Ejecutar un nodo](/developer-guide/running-a-node) para ver el flujo completo, incluyendo un método manual basado en RPC como alternativa si necesitas derivar tú mismo un punto de confianza.
 
 El manifiesto también incluye un snapshot de los datos de la cadena (`snapshot.url`, `snapshot.sha256`, `snapshot.height`). Lee los valores del manifiesto en lugar de fijar un nombre de archivo o una altura, ya que un nuevo snapshot sustituye al anterior. El snapshot es grande (decenas de gigabytes) y, tal como se publicó en octubre de 2026, se tomó en la altura 1,966,629 (21 de agosto de 2026), antes de todas las alturas de actualización indicadas arriba, por lo que un nodo restaurado a partir de él debe reproducir esas actualizaciones; el state sync suele ser más rápido y lo evita:

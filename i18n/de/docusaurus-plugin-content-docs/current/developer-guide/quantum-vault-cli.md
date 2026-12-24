@@ -52,6 +52,8 @@ qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc \
 
 Das beobachtete Gas für eine Vault-Nachricht lag bei etwa 150,000 bis 225,000, daher lässt `--gas 600000` Spielraum. Die Gebührenuntergrenze liegt bei 0.1 uqor pro Gaseinheit.
 
+Mit `-b sync` bedeutet `code 0` nur, dass die Transaktion empfangen wurde. `qorechaind query tx <hash> --node $NODE` zeigt das Ergebnis.
+
 Im Rest dieser Seite steht `SIGN` für diese beiden Schritte. Befehle, die keine Signatur Ihres Kontos brauchen (die `query`-Befehle, `slhdsa-keygen`, `slhdsa-sign`), werden direkt ausgeführt.
 
 :::note SDK
@@ -67,6 +69,10 @@ qorechaind query qvault params --node https://rpc-testnet.qore.host:443
 ## 1. Den Recovery-Schlüssel erzeugen (offline) {#recovery-key}
 
 Der Recovery-Schlüssel ist ein SLH-DSA-SHA2-128s-Schlüssel (FIPS 205). Erzeugen Sie ihn auf einer vertrauenswürdigen Maschine, am besten offline, und sichern Sie ihn, bevor Sie den Vault erstellen.
+
+:::caution
+Eine Recovery-Schlüsseldatei auf demselben Computer wie die Wallet gibt einem Dieb beide Schlüssel. Im echten Betrieb gehört der Recovery-Schlüssel offline.
+:::
 
 ```bash
 qorechaind tx qvault slhdsa-keygen recovery.key
@@ -120,6 +126,14 @@ Bei der Erstellung geprüfte Regeln (die drei Fehler unten wurden im Devnet erze
 - Eine Rotationsverzögerung unter der Auszahlungsverzögerung plus einem Tag: `invalid vault policy: owner rotation delay must be at least the withdrawal delay plus 86400 seconds`.
 
 In diesem Build kommen diese Policy-Fehler als Code 1 mit diesem Text zurück (nicht als der registrierte Code 7).
+
+Die Wallet unter `recovery_address` braucht einen eigenen Post-Quanten-Schlüssel, um etwas bewegen zu können, das sie empfängt. Erzeugen Sie diesen Schlüssel aus ihrer Wiederherstellungsphrase mit `tx pqc recover-key` (die Phrase wird von stdin gelesen), nicht mit `tx pqc gen-key`. `gen-key` erzeugt einen zufälligen Schlüssel, der nur in seiner Datei existiert, sodass sich die Wallet nicht aus ihrer Phrase wiederherstellen ließe und geleerte Coins feststecken würden.
+
+```bash
+qorechaind tx pqc recover-key <name> <recovery-address> < mnemonic.txt
+```
+
+Löschen Sie `mnemonic.txt` danach. Registrieren Sie dann den Schlüssel, falls das Konto noch keinen hat (siehe [Schlüsselregistrierung](/developer-guide/key-registration)).
 
 ### Erstellen {#create-command}
 
@@ -255,6 +269,8 @@ Im Devnet (Rotationsverzögerung 86,460 Sekunden) wurden der Start und der Abbru
 ## 10. Recovery (sofort alles leeren) {#recover}
 
 Der Recovery-Schlüssel überträgt jeden Coin im Vault sofort an `recovery_address` und bricht alles Ausstehende ab. Verwenden Sie das, wenn der Owner-Schlüssel kompromittiert sein könnte.
+
+Bevor Sie leeren, prüfen Sie, ob die Wallet unter `recovery_address` einen Post-Quanten-Schlüssel hat, den Sie aus ihrer Phrase wiederherstellen können: siehe [Policy-Felder](#policy-fields).
 
 ```bash
 qorechaind query qvault digest 1 recover --node $NODE

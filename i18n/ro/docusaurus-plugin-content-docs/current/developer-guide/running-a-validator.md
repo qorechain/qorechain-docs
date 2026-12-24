@@ -35,7 +35,7 @@ Producerea de blocuri folosește rotația standard de validatori ponderată dup�
 
 ## Alăturarea la rețea {#joining}
 
-**Folosește state sync ca modalitate implicită de a te alătura.** Acesta preia de la peer-i o stare recentă a aplicației, în loc să reia fiecare bloc de la genesis. Descărcarea snapshot-ului este doar o variantă de rezervă: snapshot-ul din manifestul mainnet este în continuare arhiva din 21 august 2026 (înălțimea 1.966.629, aproximativ 27 GB), care precede mai multe upgrade-uri și apoi reia aproximativ două luni de blocuri, iar testnet-ul nu publică niciun snapshot. Pe testnet, `[statesync]` are nevoie și de `trust_pq_hash`; vezi [Rularea unui nod: state sync](/developer-guide/running-a-node#fast-bootstrap).
+**Folosește state sync ca modalitate implicită de a te alătura.** Acesta preia de la peer-i o stare recentă a aplicației, în loc să reia fiecare bloc de la genesis. Descărcarea snapshot-ului este doar o variantă de rezervă: snapshot-ul din manifestul mainnet este în continuare arhiva din 21 august 2026 (înălțimea 1.966.629, aproximativ 27 GB), care precede mai multe upgrade-uri și apoi reia aproximativ două luni de blocuri, iar testnet-ul nu publică niciun snapshot. `[statesync]` are nevoie și de `trust_pq_hash` pe ambele rețele; vezi [Rularea unui nod: state sync](/developer-guide/running-a-node#fast-bootstrap).
 
 1. Instalează `qorechaind` de release pe care îl numește manifestul (vezi [Rularea unui Nod](/developer-guide/running-a-node#fetch-the-manifest)), rulează `qorechaind init <moniker> --chain-id qorechain-vladi`, apoi pune la locul lor genesis-ul, peer-ii și seed-urile din manifest, așa cum este descris acolo, și setează `minimum-gas-prices = "0.1uqor"` în `app.toml`.
 2. Ia punctul de încredere din manifest și scrie secțiunea `[statesync]` din `config.toml`:
@@ -153,7 +153,7 @@ qorechaind tx staking create-validator validator.json \
 qorechaind tx pqc cosign tx.json --from mykey --pqc-key mypqc --chain-id qorechain-vladi
 ```
 
-**Semnăturile de bloc.** Validatorii de pe mainnet semnează doar cu Ed25519. Pe testnet, de la blocul 11.572.700 (9 decembrie 2026), un validator trebuie să semneze și cu ML-DSA-65, alături de Ed25519.
+**Semnăturile de bloc.** Validatorii semnează cu ML-DSA-65 alături de Ed25519: pe mainnet de la blocul 4,924,700 (24 decembrie 2026), pe testnet de la blocul 11,572,700 (9 decembrie 2026). Pe mainnet, voturile fără ambele semnături sunt refuzate de la blocul 4,924,700. Prin urmare, un validator nou are nevoie de o cheie de consens ML-DSA-65, înregistrată înainte de `create-validator`; vezi [Înregistrează cheia de consens](/developer-guide/node-operators-v330#register-consensus-key).
 
 Pragul minim de comision al rețelei este de **0,1 uqor per unitate de gas**, deci o limită de gas de 600.000 necesită cel puțin 60.000 uqor.
 
@@ -401,7 +401,7 @@ qorechaind query staking validators --status BOND_STATUS_BONDED | grep "my-valid
 
 4. **Menține software-ul actualizat.** Urmărește lansările QoreChain și aplică actualizările prompt. Coordonează-te cu comunitatea de validatori pentru upgrade-urile de chain.
 
-5. **Asigură-ți cheile.** Protejează cheia de consens a validatorului (`priv_validator_key.json`) și ține backup-urile offline; ia în considerare un semnatar la distanță (remote signer). Semnarea la distanță (`priv_validator_laddr`) nu a fost verificată cu binarul de release `qorechaind`, iar modulul post-cuantic nu schimbă tipul cheii de consens (ed25519), așa că testează orice configurare de semnatar pe testnet înainte să te bazezi pe ea. Ține cheile contului de operator și fișierul său de cheie PQC departe, pe cât posibil, de mașina care rulează validatorul.
+5. **Asigură-ți cheile.** Protejează cheia de consens a validatorului (`priv_validator_key.json`) și ține backup-urile offline; ia în considerare un semnatar la distanță (remote signer). Semnarea la distanță (`priv_validator_laddr`) nu a fost verificată cu binarul de release `qorechaind`, așa că testează orice configurare de semnatar pe testnet înainte să te bazezi pe ea. Cheia de consens clasică rămâne ed25519. Cheia de consens ML-DSA-65 (`priv_validator_pq_key.json`) este un al doilea fișier căruia trebuie să îi faci backup la fel; vezi [fișierul cheii post-cuantice](/developer-guide/node-operators-v330#validator-key). Ține cheile contului de operator și fișierul său de cheie PQC departe, pe cât posibil, de mașina care rulează validatorul.
 
 6. **Înregistrează mai întâi o cheie PQC.** Contul operatorului are nevoie de o cheie ML-DSA-87 înregistrată înainte de a putea crea un validator sau de a trimite orice altă tranzacție pe lane-ul Cosmos.
 
