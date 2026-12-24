@@ -35,7 +35,7 @@ Quantum Vault, QoreChain üzerindeki varlıklar için bir kasadır. Hesabınız 
 2. **Kasayı oluşturun.** Bir kademe (Personal, Business veya Institutional), çekme gecikmesi, isteğe bağlı bir adres defteri ve günlük limitler, ikinci faktör modu ve kurtarma adresini seçersiniz. Hibrit hesap anahtarınızla imzalarsınız.
 3. **Yatırın.** Sahip (veya politikada listelenen bir yatırıcı) coinleri bir yatırma iletisiyle yatırır. Kasa modülüne yapılan düz bir transfer zincir tarafından reddedilir.
 4. **Çekme talep edin.** Varlığı, tutarı ve hedefi belirtirsiniz. Zincir bekleyen bir öğe kaydeder ve onun `pending_id` ile `executable_at` değerini döndürür.
-5. **Bekleyin.** Bekleyen bir öğe yalnızca iki koşul birlikte sağlandığında olgunlaşır: gerçek zaman `executable_at` geçmiş olmalı ve blok yüksekliği `executable_height`'a ulaşılmış olmalıdır. Yavaş veya duran bir zincir gecikmeyi asla kısaltmaz. Gerçek gecikmeye göre planlayın.
+5. **Bekleyin.** Bekleyen bir öğe yalnızca iki koşul birlikte sağlandığında olgunlaşır: gerçek zaman `executable_at` geçmiş olmalı ve blok yüksekliği `executable_height`'a ulaşılmış olmalıdır. Zincirin durmasından sonra, bir talebin yürütülebilmesi için yine de asgari sayıda yeni bloğun geçmesi gerekir. Gerçek gecikmeye göre planlayın.
 6. **İptal edin veya akmasına izin verin.** Talep sizinse hiçbir şey yapmayın. Sizin değilse iptal edin veya kasayı dondurun. Her ikisini de sahip anahtarı veya kurtarma anahtarı yapabilir.
 7. **Yürütün.** Olgunlaşmadan sonra herkes yürütme iletisini gönderebilir (bir izleyici bunu sizin için yapabilir). Coinler 4. adımda sabitlenen hedefe gider, başka hiçbir yere değil.
 
@@ -55,7 +55,7 @@ Komutlar, politika dosyası biçimi, imzalama özetleri ve hata kodları [Quantu
 
 | Durum | Saldırgan ne yapabilir | Onu ne durdurur |
 |---|---|---|
-| Cüzdan (sahip) anahtarınız çalınır | Çekme talep eder. Coinleri hemen taşıyamaz. | Bekleyen öğeyi görür ve iptal eder veya kasayı dondurursunuz. Anahtarı da kaybederseniz kurtarma anahtarı her şeyi kurtarma adresine süpürür. |
+| Cüzdan (sahip) anahtarınız çalınır | Çekme veya politika değişikliği talep eder. Çekme veya daha gevşek bir politika gecikmeyi bekler, bu yüzden coinler hemen taşınamaz. | Bekleyen öğeyi görür ve iptal eder, kasayı dondurur veya kurtarma anahtarını kullanırsınız. Sizin yapmadığınız bir politika değişikliğini bir çekme kadar ciddiye alın. Anahtarı da kaybederseniz kurtarma anahtarı her şeyi kurtarma adresine süpürür. |
 | Kurtarma anahtarınız çalınır | Dondurabilir veya iptal edebilir. Hırsızın seçtiği bir adrese değil, politikada sabitlenmiş kurtarma adresine süpürebilir. Bir sahip değişikliği başlatabilir. | Süpürme hedefi önceden sabitlenmiştir. Bir sahip değişikliğini sahip anahtarınızla iptal edersiniz (kasada varsa ikinci faktör imzasıyla). Bir ikinci faktör anahtarı ek bir engel ekler. |
 | Kafes ailesi (ML-DSA) kırılır | Sahip anahtarı taklit edilebilir. | İkinci faktör (SLH-DSA) gerektiren bir eylem yine onu gerektirir ve kurtarma anahtarı hash tabanlıdır. Gecikmeler yine geçerlidir. |
 | Hash tabanlı aile (SLH-DSA) kırılır | Kurtarma veya ikinci faktör imzası taklit edilebilir. | Sahip anahtarı farklı bir ailedendir. Bir süpürmenin hedefi yine politikada sabittir. Gecikmeler yine geçerlidir. |
@@ -81,6 +81,7 @@ Bu tablo protokolün ne yaptığını anlatır. Hiçbir kaybın mümkün olmadı
 * Kurtarma anahtarı, en çok korunması gereken tek şeydir. Çevrimdışı oluşturun, yazıp saklayın ve yedeği cüzdanınızdan uzakta tutun.
 * Yedeğin ikinci bir kopyasını farklı bir yerde yapın. Hem sahip anahtarını hem de kurtarma anahtarını kaybederseniz kimse size yardım edemez, biz de dahil.
 * Kurtarma adresini, sahip hesabı olmayan, kontrol ettiğiniz bir cüzdana ayarlayın; ideal olarak soğuk bir cüzdana.
+* Kurtarma anahtarını, kurtarma adresinin anahtarından ayrı tutun.
 * Gerçek değer koymadan önce, kasayı oluşturduktan hemen sonra kurtarma anahtarını bir özeti onunla imzalayarak bir kez test edin.
 * Bir kurtarma anahtarını veya bir mnemonic'i asla bir web sitesine, bir sohbete veya bir destek talebine yapıştırmayın.
 

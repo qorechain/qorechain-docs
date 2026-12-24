@@ -35,7 +35,7 @@ Il Quantum Vault è una cassaforte per gli asset su QoreChain. Il tuo account è
 2. **Crea il vault.** Scegli un livello (Personal, Business o Institutional), il ritardo di prelievo, una rubrica e limiti giornalieri opzionali, la modalità del secondo fattore e l'indirizzo di recupero. Firmi con la tua chiave ibrida dell'account.
 3. **Deposita.** Il proprietario (o un depositante elencato nella policy) deposita monete con un messaggio di deposito. Un semplice trasferimento al modulo del vault viene rifiutato dalla chain.
 4. **Richiedi un prelievo.** Indichi asset, importo e destinazione. La chain registra un elemento in sospeso e restituisce il suo `pending_id` e `executable_at`.
-5. **Attendi.** Un elemento in sospeso matura solo quando valgono entrambe le condizioni: l'orario reale `executable_at` è passato e l'altezza di blocco `executable_height` è stata raggiunta. Una chain lenta o ferma non accorcia mai il ritardo. Pianifica il ritardo reale.
+5. **Attendi.** Un elemento in sospeso matura solo quando valgono entrambe le condizioni: l'orario reale `executable_at` è passato e l'altezza di blocco `executable_height` è stata raggiunta. Dopo un arresto della chain, deve comunque passare un numero minimo di nuovi blocchi prima che una richiesta possa essere eseguita. Pianifica il ritardo reale.
 6. **Annulla o lascia correre.** Se la richiesta è tua, non fare nulla. Se non è tua, annullala o congela il vault. La chiave del proprietario o la chiave di recupero possono fare l'una o l'altra cosa.
 7. **Esegui.** Dopo la maturazione chiunque può inviare il messaggio di esecuzione (un watcher può farlo per te). Le monete vanno alla destinazione fissata al passo 4 e da nessun'altra parte.
 
@@ -55,7 +55,7 @@ I comandi, il formato del file di policy, i digest di firma e i codici di errore
 
 | Situazione | Cosa può fare l'attaccante | Cosa lo ferma |
 |---|---|---|
-| La chiave del tuo wallet (proprietario) viene rubata | Richiedere un prelievo. Non può muovere le monete subito. | Vedi l'elemento in sospeso e lo annulli o congeli il vault. Se perdi anche la chiave, la chiave di recupero trasferisce tutto all'indirizzo di recupero. |
+| La chiave del tuo wallet (proprietario) viene rubata | Richiedere un prelievo o una modifica della policy. Un prelievo o una policy più permissiva attende il ritardo, quindi le monete non possono essere mosse subito. | Vedi l'elemento in sospeso e lo annulli, congeli il vault o usi la chiave di recupero. Tratta una modifica della policy che non hai fatto tu con la stessa serietà di un prelievo. Se perdi anche la chiave, la chiave di recupero trasferisce tutto all'indirizzo di recupero. |
 | La tua chiave di recupero viene rubata | Congelare o annullare. Trasferire all'indirizzo di recupero fissato nella policy, non a un indirizzo scelto dal ladro. Avviare un cambio di proprietario. | La destinazione dello sweep era stata fissata in anticipo. Annulli un cambio di proprietario con la tua chiave del proprietario (con la firma del secondo fattore se il vault ne ha uno). Una chiave di secondo fattore aggiunge un'ulteriore barriera. |
 | La famiglia a reticolo (ML-DSA) viene rotta | La chiave del proprietario potrebbe essere falsificata. | Un'azione che richiede il secondo fattore (SLH-DSA) lo richiede ancora, e la chiave di recupero è basata su hash. I ritardi si applicano comunque. |
 | La famiglia basata su hash (SLH-DSA) viene rotta | La firma di recupero o del secondo fattore potrebbe essere falsificata. | La chiave del proprietario è di un'altra famiglia. La destinazione di uno sweep resta fissata nella policy. I ritardi si applicano comunque. |
@@ -81,6 +81,7 @@ Consigli:
 * La chiave di recupero è la cosa da proteggere più di tutte. Generala offline, annotala e conserva il backup lontano dal tuo wallet.
 * Fai una seconda copia del backup in un altro posto. Se perdi sia la chiave del proprietario sia la chiave di recupero, nessuno può aiutarti, noi compresi.
 * Imposta l'indirizzo di recupero su un wallet che controlli e che non sia l'account del proprietario, idealmente uno freddo.
+* Tieni la chiave di recupero separata dalla chiave dell'indirizzo di recupero.
 * Prova la chiave di recupero una volta subito dopo aver creato il vault, firmando un digest con essa, prima di metterci valore reale.
 * Non incollare mai una chiave di recupero o un mnemonico in un sito web, in una chat o in un ticket di supporto.
 

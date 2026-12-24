@@ -35,7 +35,7 @@ La Quantum Vault es una caja fuerte para activos en QoreChain. Tu cuenta ya est�
 2. **Crea la bóveda.** Eliges un nivel (Personal, Business o Institutional), el retraso de retirada, una libreta de direcciones y límites diarios opcionales, el modo de segundo factor y la dirección de recuperación. Firmas con la clave híbrida de tu cuenta.
 3. **Deposita.** El propietario (o un depositante listado en la política) deposita monedas con un mensaje de depósito. La cadena rechaza una transferencia simple al módulo de la bóveda.
 4. **Solicita una retirada.** Indicas el activo, el importe y el destino. La cadena registra un elemento pendiente y devuelve su `pending_id` y `executable_at`.
-5. **Espera.** Un elemento pendiente madura solo cuando se cumplen ambas condiciones: ha pasado el tiempo real `executable_at` y se ha alcanzado la altura de bloque `executable_height`. Una cadena lenta o detenida nunca acorta el retraso. Cuenta con el retraso real.
+5. **Espera.** Un elemento pendiente madura solo cuando se cumplen ambas condiciones: ha pasado el tiempo real `executable_at` y se ha alcanzado la altura de bloque `executable_height`. Tras una parada de la cadena, aún debe pasar un número mínimo de bloques nuevos antes de que una solicitud pueda ejecutarse. Cuenta con el retraso real.
 6. **Cancela o déjalo correr.** Si la solicitud es tuya, no hagas nada. Si no es tuya, cancélala o congela la bóveda. La clave de propietario o la clave de recuperación pueden hacer cualquiera de las dos cosas.
 7. **Ejecuta.** Tras la madurez cualquiera puede enviar el mensaje de ejecución (un vigilante puede hacerlo por ti). Las monedas van al destino fijado en el paso 4 y a ningún otro.
 
@@ -55,7 +55,7 @@ Los comandos, el formato del archivo de política, los resúmenes de firma y los
 
 | Situación | Qué puede hacer el atacante | Qué lo detiene |
 |---|---|---|
-| Te roban la clave de tu wallet (propietario) | Solicitar una retirada. No puede mover monedas de inmediato. | Ves el elemento pendiente y lo cancelas o congelas la bóveda. Si además pierdes la clave, la clave de recuperación barre todo hacia la dirección de recuperación. |
+| Te roban la clave de tu wallet (propietario) | Solicitar una retirada o un cambio de política. Una retirada o una política más laxa esperan el retraso, así que las monedas no pueden moverse de inmediato. | Ves el elemento pendiente y lo cancelas, congelas la bóveda o usas la clave de recuperación. Trata un cambio de política que no hiciste con la misma seriedad que una retirada. Si además pierdes la clave, la clave de recuperación barre todo hacia la dirección de recuperación. |
 | Te roban la clave de recuperación | Congelar o cancelar. Barrer hacia la dirección de recuperación que está fijada en la política, no hacia una dirección que elija el ladrón. Iniciar un cambio de propietario. | El destino del barrido se fijó de antemano. Cancelas un cambio de propietario con tu clave de propietario (con la firma del segundo factor si la bóveda tiene uno). Una clave de segundo factor añade otra barrera. |
 | Se rompe la familia de retículos (ML-DSA) | La clave de propietario podría falsificarse. | Una acción que necesita el segundo factor (SLH-DSA) lo sigue necesitando, y la clave de recuperación se basa en hashes. Los retrasos siguen aplicándose. |
 | Se rompe la familia basada en hashes (SLH-DSA) | La firma de recuperación o del segundo factor podría falsificarse. | La clave de propietario es de otra familia. El destino de un barrido sigue fijado en la política. Los retrasos siguen aplicándose. |
@@ -81,6 +81,7 @@ Consejos:
 * La clave de recuperación es lo que más hay que proteger. Genérala fuera de línea, anótala y guarda la copia de seguridad lejos de tu wallet.
 * Haz una segunda copia de la copia de seguridad en otro lugar. Si pierdes tanto la clave de propietario como la de recuperación, nadie puede ayudarte, nosotros incluidos.
 * Fija la dirección de recuperación en una wallet que controles y que no sea la cuenta de propietario, idealmente una fría.
+* Mantén la clave de recuperación separada de la clave de la dirección de recuperación.
 * Prueba la clave de recuperación una vez justo después de crear la bóveda, firmando un resumen con ella, antes de poner valor real.
 * Nunca pegues una clave de recuperación ni una frase mnemónica en un sitio web, un chat o un ticket de soporte.
 

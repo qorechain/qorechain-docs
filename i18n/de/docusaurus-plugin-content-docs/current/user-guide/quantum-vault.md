@@ -35,7 +35,7 @@ Der Quantum Vault ist ein Tresor für Assets auf QoreChain. Ihr Konto ist bereit
 2. **Den Vault erstellen.** Sie wählen eine Stufe (Personal, Business oder Institutional), die Auszahlungsverzögerung, ein optionales Adressbuch und Tageslimits, den Modus des zweiten Faktors und die Recovery-Adresse. Sie signieren mit Ihrem hybriden Kontoschlüssel.
 3. **Einzahlen.** Der Owner (oder ein in der Richtlinie aufgeführter Einzahler) zahlt Coins mit einer Einzahlungsnachricht ein. Eine einfache Überweisung an das Vault-Modul wird von der Chain abgelehnt.
 4. **Eine Auszahlung anfragen.** Sie nennen Asset, Betrag und Ziel. Die Chain erfasst einen ausstehenden Eintrag und gibt dessen `pending_id` und `executable_at` zurück.
-5. **Warten.** Ein ausstehender Eintrag reift nur, wenn beide Bedingungen gelten: Die echte Zeit `executable_at` ist verstrichen, und die Blockhöhe `executable_height` ist erreicht. Eine langsame oder stehende Chain verkürzt die Verzögerung nie. Planen Sie die echte Verzögerung ein.
+5. **Warten.** Ein ausstehender Eintrag reift nur, wenn beide Bedingungen gelten: Die echte Zeit `executable_at` ist verstrichen, und die Blockhöhe `executable_height` ist erreicht. Nach einem Halt der Chain muss noch eine Mindestzahl neuer Blöcke vergehen, bevor eine Anfrage ausgeführt werden kann. Planen Sie die echte Verzögerung ein.
 6. **Abbrechen oder laufen lassen.** Ist die Anfrage von Ihnen, tun Sie nichts. Ist sie nicht von Ihnen, brechen Sie sie ab oder frieren den Vault ein. Der Owner-Schlüssel oder der Recovery-Schlüssel kann beides.
 7. **Ausführen.** Nach der Reife kann jeder die Execute-Nachricht senden (ein Watcher kann es für Sie tun). Die Coins gehen an das in Schritt 4 festgelegte Ziel und nirgendwohin sonst.
 
@@ -55,7 +55,7 @@ Die Befehle, das Format der Richtliniendatei, die Signatur-Digests und die Fehle
 
 | Situation | Was der Angreifer tun kann | Was ihn aufhält |
 |---|---|---|
-| Ihr Wallet-Schlüssel (Owner) wird gestohlen | Eine Auszahlung anfragen. Kann Coins nicht sofort bewegen. | Sie sehen den ausstehenden Eintrag und brechen ihn ab oder frieren den Vault ein. Verlieren Sie auch den Schlüssel, überführt der Recovery-Schlüssel alles an die Recovery-Adresse. |
+| Ihr Wallet-Schlüssel (Owner) wird gestohlen | Eine Auszahlung oder eine Richtlinienänderung anfragen. Eine Auszahlung oder eine lockerere Richtlinie wartet die Verzögerung ab, sodass Coins nicht sofort bewegt werden können. | Sie sehen den ausstehenden Eintrag und brechen ihn ab, frieren den Vault ein oder nutzen den Recovery-Schlüssel. Nehmen Sie eine Richtlinienänderung, die Sie nicht vorgenommen haben, so ernst wie eine Auszahlung. Verlieren Sie auch den Schlüssel, überführt der Recovery-Schlüssel alles an die Recovery-Adresse. |
 | Ihr Recovery-Schlüssel wird gestohlen | Einfrieren oder abbrechen. An die in der Richtlinie festgelegte Recovery-Adresse überführen, nicht an eine Adresse, die der Dieb wählt. Einen Owner-Wechsel starten. | Das Ziel des Sweeps wurde im Voraus festgelegt. Sie brechen einen Owner-Wechsel mit Ihrem Owner-Schlüssel ab (mit der Signatur des zweiten Faktors, wenn der Vault einen hat). Ein Schlüssel für den zweiten Faktor fügt eine weitere Barriere hinzu. |
 | Die Gitterfamilie (ML-DSA) wird gebrochen | Der Owner-Schlüssel könnte gefälscht werden. | Eine Aktion, die den zweiten Faktor (SLH-DSA) braucht, braucht ihn weiterhin, und der Recovery-Schlüssel ist hashbasiert. Verzögerungen gelten weiter. |
 | Die hashbasierte Familie (SLH-DSA) wird gebrochen | Die Signatur von Recovery oder zweitem Faktor könnte gefälscht werden. | Der Owner-Schlüssel ist eine andere Familie. Das Ziel eines Sweeps ist weiterhin in der Richtlinie festgelegt. Verzögerungen gelten weiter. |
@@ -81,6 +81,7 @@ Hinweise:
 * Der Recovery-Schlüssel ist das, was Sie am meisten schützen sollten. Erzeugen Sie ihn offline, schreiben Sie ihn auf und bewahren Sie die Sicherung getrennt von Ihrem Wallet auf.
 * Machen Sie eine zweite Kopie der Sicherung an einem anderen Ort. Verlieren Sie sowohl den Owner-Schlüssel als auch den Recovery-Schlüssel, kann Ihnen niemand helfen, auch wir nicht.
 * Setzen Sie die Recovery-Adresse auf ein Wallet, das Sie kontrollieren und das nicht der Owner-Account ist, am besten ein Cold Wallet.
+* Bewahren Sie den Recovery-Schlüssel getrennt vom Schlüssel der Recovery-Adresse auf.
 * Testen Sie den Recovery-Schlüssel einmal direkt nach dem Erstellen des Vaults, indem Sie einen Digest damit signieren, bevor Sie echten Wert einzahlen.
 * Fügen Sie einen Recovery-Schlüssel oder eine Mnemonic nie in eine Website, einen Chat oder ein Support-Ticket ein.
 

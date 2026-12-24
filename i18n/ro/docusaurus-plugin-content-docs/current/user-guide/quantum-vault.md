@@ -35,7 +35,7 @@ Quantum Vault este un seif pentru active pe QoreChain. Contul tău este deja pro
 2. **Creează vault-ul.** Alegi un nivel (Personal, Business sau Institutional), întârzierea retragerii, o agendă de adrese opțională și limite zilnice, modul celui de-al doilea factor și adresa de recuperare. Semnezi cu cheia hibridă a contului.
 3. **Depune.** Proprietarul (sau un depunător listat în politică) depune monede cu un mesaj de depunere. Un transfer simplu către modulul vault este refuzat de lanț.
 4. **Cere o retragere.** Numești activul, suma și destinația. Lanțul înregistrează un element în așteptare și returnează `pending_id` și `executable_at`.
-5. **Așteaptă.** Un element în așteptare se maturizează doar când sunt îndeplinite ambele condiții: timpul real `executable_at` a trecut și înălțimea de bloc `executable_height` a fost atinsă. Un lanț lent sau blocat nu scurtează niciodată întârzierea. Planifică întârzierea reală.
+5. **Așteaptă.** Un element în așteptare se maturizează doar când sunt îndeplinite ambele condiții: timpul real `executable_at` a trecut și înălțimea de bloc `executable_height` a fost atinsă. După o oprire a lanțului, trebuie să mai treacă un număr minim de blocuri noi înainte ca o cerere să poată fi executată. Planifică întârzierea reală.
 6. **Anulează sau lasă să ruleze.** Dacă cererea este a ta, nu face nimic. Dacă nu este a ta, anuleaz-o sau îngheață vault-ul. Cheia proprietarului sau cheia de recuperare pot face oricare dintre ele.
 7. **Execută.** După maturizare, oricine poate trimite mesajul de execuție (un observator o poate face pentru tine). Monedele merg la destinația fixată la pasul 4 și nicăieri altundeva.
 
@@ -55,7 +55,7 @@ Comenzile, formatul fișierului de politică, digest-urile de semnare și coduri
 
 | Situație | Ce poate face atacatorul | Ce îl oprește |
 |---|---|---|
-| Cheia wallet-ului tău (proprietar) este furată | Poate cere o retragere. Nu poate muta monede imediat. | Vezi elementul în așteptare și îl anulezi sau îngheți vault-ul. Dacă pierzi și cheia, cheia de recuperare mută totul la adresa de recuperare. |
+| Cheia wallet-ului tău (proprietar) este furată | Poate cere o retragere sau o schimbare de politică. O retragere sau o politică mai permisivă așteaptă întârzierea, deci monedele nu pot fi mutate imediat. | Vezi elementul în așteptare și îl anulezi, îngheți vault-ul sau folosești cheia de recuperare. Tratează o schimbare de politică pe care nu ai făcut-o la fel de serios ca pe o retragere. Dacă pierzi și cheia, cheia de recuperare mută totul la adresa de recuperare. |
 | Cheia ta de recuperare este furată | Poate îngheța sau anula. Poate muta la adresa de recuperare fixată în politică, nu la o adresă aleasă de hoț. Poate porni o schimbare de proprietar. | Destinația mutării a fost fixată dinainte. Anulezi o schimbare de proprietar cu cheia proprietarului (cu semnătura celui de-al doilea factor dacă vault-ul are unul). O cheie de al doilea factor adaugă o barieră suplimentară. |
 | Familia pe rețele (ML-DSA) este spartă | Cheia proprietarului ar putea fi falsificată. | O acțiune care necesită al doilea factor (SLH-DSA) tot îl necesită, iar cheia de recuperare se bazează pe hash-uri. Întârzierile se aplică în continuare. |
 | Familia bazată pe hash-uri (SLH-DSA) este spartă | Semnătura de recuperare sau a celui de-al doilea factor ar putea fi falsificată. | Cheia proprietarului este o altă familie. Destinația unei mutări este în continuare fixată în politică. Întârzierile se aplică în continuare. |
@@ -81,6 +81,7 @@ Sfaturi:
 * Cheia de recuperare este lucrul pe care trebuie să îl protejezi cel mai mult. Generează-o offline, notează-o și păstrează backup-ul departe de wallet.
 * Fă o a doua copie a backup-ului într-un alt loc. Dacă pierzi atât cheia proprietarului, cât și cheia de recuperare, nimeni nu te poate ajuta, nici noi.
 * Setează adresa de recuperare la un wallet pe care îl controlezi și care nu este contul proprietarului, ideal unul rece (cold).
+* Ține cheia de recuperare separată de cheia adresei de recuperare.
 * Testează cheia de recuperare o dată, imediat după crearea vault-ului, semnând un digest cu ea, înainte să pui valoare reală.
 * Nu lipi niciodată o cheie de recuperare sau o mnemonică pe un site, într-un chat sau într-un tichet de suport.
 

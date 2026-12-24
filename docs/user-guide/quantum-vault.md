@@ -35,7 +35,7 @@ The Quantum Vault is a safe for assets on QoreChain. Your account is already pro
 2. **Create the vault.** You choose a tier (Personal, Business or Institutional), the withdrawal delay, an optional address book and daily limits, the second factor mode, and the recovery address. You sign with your hybrid account key.
 3. **Deposit.** The owner (or a depositor listed in the policy) deposits coins with a deposit message. A plain transfer to the vault module is refused by the chain.
 4. **Request a withdrawal.** You name the asset, amount and destination. The chain records a pending item and returns its `pending_id` and `executable_at`.
-5. **Wait.** A pending item matures only when both conditions hold: the real time `executable_at` has passed and the block height `executable_height` has been reached. A slow or stalled chain never shortens the delay. Plan for the real delay.
+5. **Wait.** A pending item matures only when both conditions hold: the real time `executable_at` has passed and the block height `executable_height` has been reached. After a halt of the chain, a minimum number of new blocks must still pass before a request can execute. Plan for the real delay.
 6. **Cancel or let it run.** If the request is yours, do nothing. If it is not yours, cancel it or freeze the vault. The owner key or the recovery key can do either.
 7. **Execute.** After maturity anyone can send the execute message (a watcher can do it for you). The coins go to the destination fixed in step 4 and nowhere else.
 
@@ -55,7 +55,7 @@ The commands, policy file format, signing digests and error codes are in the [Qu
 
 | Situation | What the attacker can do | What stops them |
 |---|---|---|
-| Your wallet (owner) key is stolen | Request a withdrawal. Cannot move coins at once. | You see the pending item and cancel it or freeze the vault. If you also lose the key, the recovery key sweeps everything to the recovery address. |
+| Your wallet (owner) key is stolen | Request a withdrawal or a policy change. A withdrawal or a looser policy waits the delay, so coins cannot move at once. | You see the pending item and cancel it, freeze the vault or use the recovery key. Treat a policy change you did not make as seriously as a withdrawal. If you also lose the key, the recovery key sweeps everything to the recovery address. |
 | Your recovery key is stolen | Freeze or cancel. Sweep to the recovery address that is fixed in the policy, not to an address the thief picks. Start an owner change. | The sweep destination was fixed in advance. You cancel an owner change with your owner key (with the second factor signature if the vault has one). A second factor key adds a further barrier. |
 | The lattice family (ML-DSA) is broken | The owner key could be forged. | An action that needs the second factor (SLH-DSA) still needs it, and the recovery key is hash-based. Delays still apply. |
 | The hash-based family (SLH-DSA) is broken | The recovery or second factor signature could be forged. | The owner key is a different family. The destination of a sweep is still fixed in the policy. Delays still apply. |
@@ -81,6 +81,7 @@ Advice:
 * The recovery key is the one thing to protect most. Generate it offline, write it down, and store the backup away from your wallet.
 * Make a second copy of the backup in a different place. If you lose both the owner key and the recovery key, nobody can help you, including us.
 * Set the recovery address to a wallet you control that is not the owner account, ideally a cold one.
+* Keep the recovery key separate from the key of the recovery address.
 * Test the recovery key once right after creating the vault by signing a digest with it, before you put real value in.
 * Never paste a recovery key or a mnemonic into a website, a chat or a support ticket.
 

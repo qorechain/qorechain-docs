@@ -35,7 +35,7 @@ Le Quantum Vault est un coffre-fort pour les actifs sur QoreChain. Votre compte 
 2. **Créer le coffre.** Vous choisissez un niveau (Personal, Business ou Institutional), le délai de retrait, un carnet d'adresses facultatif et des limites quotidiennes, le mode de second facteur et l'adresse de récupération. Vous signez avec la clé hybride de votre compte.
 3. **Déposer.** Le propriétaire (ou un déposant listé dans la politique) dépose des pièces avec un message de dépôt. Un simple transfert vers le module du coffre est refusé par la chaîne.
 4. **Demander un retrait.** Vous indiquez l'actif, le montant et la destination. La chaîne enregistre un élément en attente et renvoie son `pending_id` et son `executable_at`.
-5. **Attendre.** Un élément en attente n'arrive à maturité que lorsque les deux conditions sont réunies : l'heure réelle `executable_at` est passée et la hauteur de bloc `executable_height` est atteinte. Une chaîne lente ou à l'arrêt ne raccourcit jamais le délai. Prévoyez le délai réel.
+5. **Attendre.** Un élément en attente n'arrive à maturité que lorsque les deux conditions sont réunies : l'heure réelle `executable_at` est passée et la hauteur de bloc `executable_height` est atteinte. Après un arrêt de la chaîne, un nombre minimal de nouveaux blocs doit encore passer avant qu'une demande puisse s'exécuter. Prévoyez le délai réel.
 6. **Annuler ou laisser faire.** Si la demande est la vôtre, ne faites rien. Si elle n'est pas de vous, annulez-la ou gelez le coffre. La clé du propriétaire ou la clé de récupération peut faire l'un ou l'autre.
 7. **Exécuter.** Après maturité, n'importe qui peut envoyer le message d'exécution (un observateur peut le faire pour vous). Les pièces vont à la destination fixée à l'étape 4 et nulle part ailleurs.
 
@@ -55,7 +55,7 @@ Les commandes, le format du fichier de politique, les condensés de signature et
 
 | Situation | Ce que l'attaquant peut faire | Ce qui l'arrête |
 |---|---|---|
-| La clé (propriétaire) de votre portefeuille est volée | Demander un retrait. Ne peut pas déplacer les pièces immédiatement. | Vous voyez l'élément en attente et l'annulez, ou vous gelez le coffre. Si vous perdez aussi la clé, la clé de récupération transfère tout vers l'adresse de récupération. |
+| La clé (propriétaire) de votre portefeuille est volée | Demander un retrait ou un changement de politique. Un retrait ou une politique plus souple attend le délai, les pièces ne peuvent donc pas être déplacées immédiatement. | Vous voyez l'élément en attente et l'annulez, vous gelez le coffre ou vous utilisez la clé de récupération. Traitez un changement de politique que vous n'avez pas fait aussi sérieusement qu'un retrait. Si vous perdez aussi la clé, la clé de récupération transfère tout vers l'adresse de récupération. |
 | Votre clé de récupération est volée | Geler ou annuler. Transférer vers l'adresse de récupération fixée dans la politique, pas vers une adresse choisie par le voleur. Lancer un changement de propriétaire. | La destination du transfert a été fixée à l'avance. Vous annulez un changement de propriétaire avec votre clé de propriétaire (avec la signature du second facteur si le coffre en a un). Une clé de second facteur ajoute une barrière supplémentaire. |
 | La famille à réseaux euclidiens (ML-DSA) est cassée | La clé du propriétaire pourrait être falsifiée. | Une action qui exige le second facteur (SLH-DSA) l'exige toujours, et la clé de récupération repose sur le hachage. Les délais s'appliquent toujours. |
 | La famille fondée sur le hachage (SLH-DSA) est cassée | La signature de récupération ou de second facteur pourrait être falsifiée. | La clé du propriétaire appartient à une autre famille. La destination d'un transfert reste fixée dans la politique. Les délais s'appliquent toujours. |
@@ -81,6 +81,7 @@ Conseils :
 * La clé de récupération est la chose à protéger le plus. Générez-la hors ligne, notez-la, et conservez la sauvegarde loin de votre portefeuille.
 * Faites une seconde copie de la sauvegarde dans un autre endroit. Si vous perdez à la fois la clé du propriétaire et la clé de récupération, personne ne peut vous aider, nous y compris.
 * Définissez l'adresse de récupération sur un portefeuille que vous contrôlez et qui n'est pas le compte du propriétaire, idéalement un portefeuille froid.
+* Gardez la clé de récupération séparée de la clé de l'adresse de récupération.
 * Testez la clé de récupération une fois juste après la création du coffre, en signant un condensé avec elle, avant d'y mettre de la vraie valeur.
 * Ne collez jamais une clé de récupération ou une phrase mnémonique dans un site web, un chat ou un ticket de support.
 
